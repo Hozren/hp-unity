@@ -18,7 +18,7 @@ namespace Hp2.Models
 
         internal struct Settings
         {
-            public bool Hidden, PawnStateGate, Pawn, WizardCard;
+            public bool Hidden, PawnStateGate, Pawn, WizardCard, UseAuthoredMeshPivot;
             public float DrawScale, CollisionRadius;
             public string AnimSequence;
             public float? AnimFrame, AnimRate;
@@ -142,6 +142,10 @@ namespace Hp2.Models
                 className.Equals("HPawn", StringComparison.OrdinalIgnoreCase)) parent.PawnStateGate = true;
             if (owner.Equals("HGame", StringComparison.OrdinalIgnoreCase) &&
                 className.Equals("WizardCardIcon", StringComparison.OrdinalIgnoreCase)) parent.WizardCard = true;
+            if (owner.Equals("HGame", StringComparison.OrdinalIgnoreCase) &&
+                (className.Equals("BronzeCauldron", StringComparison.OrdinalIgnoreCase) ||
+                 className.Equals("CauldronMixing", StringComparison.OrdinalIgnoreCase)))
+                parent.UseAuthoredMeshPivot = true;
             cache.Add(cls, parent);
             return parent;
         }

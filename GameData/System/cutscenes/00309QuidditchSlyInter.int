@@ -1,0 +1,213 @@
+[Thread_0]
+line_0=Trigger Silence
+line_1=Trigger BeforeInterup
+line_2=Capture BaseCam
+line_3=BaseCam Target FlyTo FocusEnd1 *
+line_4=BaseCam FlyTo CamEndLoc1 *
+line_5=WaitFor HarryCloseUp
+line_6=BaseCam Target FlyTo FocusEndHarryHead Z=-40 *
+line_7=BaseCam FlyTo CamEndHarryCloseUp Z=-40 Y=40 *
+line_8=Sleep 1.0
+line_9=BaseCam Target FlyTo FocusEnd1 *
+line_10=BaseCam FlyTo CamEndLoc1 *
+line_11=WaitFor CamOnFred
+line_12=BaseCam Target FlyTo Fred Z=20 *
+line_13=BaseCam FlyTo Fred Y=-10 X=50 Z=20 *
+line_14=Cue ForceBroomWoodFacing
+line_15=WaitFor CamTurn
+line_16=BaseCam Target FlyTo FocusEnd1 *
+line_17=BaseCam FlyTo CamEndLoc1 *
+line_18=Sleep 0.5
+line_19=BaseCam Target FlyTo Draco Time=4 StayLocked *
+line_20=BaseCam FlyTo CamEndLoc2 Time=5 *
+line_21=Sleep 1.5
+line_22=BaseCam FOV Angle=25 Time=0.5
+line_23=Sleep 2.0
+line_24=BaseCam FOV Angle=90 Time=4 *
+line_25=Sleep 4.0
+line_26=BaseCam Target FlyTo FocusEnd3 *
+line_27=BaseCam FlyTo CamEndLoc4 *
+line_28=WaitFor RonCloseUp
+line_29=BaseCam Target FlyTo Ron z=30 *
+line_30=BaseCam FlyTo CamEndRonClose1 *
+line_31=WaitFor DracoCloseUp
+line_32=BaseCam Target FlyTo Draco z=10 *
+line_33=BaseCam FlyTo CamEndDracoClose1 Z=-35 *
+line_34=WaitFor HermioneStepUp
+line_35=BaseCam Target FlyTo FocusEnd4 *
+line_36=BaseCam FlyTo CamEndLoc5 *
+line_37=WaitFor DracoFlyDown
+line_38=BaseCam FlyTo CamEndLoc6 Time=2 *
+line_39=WaitFor RonStepUp
+line_40=BaseCam FlyTo CamEndLoc7 *
+line_41=Waitfor CutEnd
+line_42=BaseCam FadeOut 0.5
+line_43=Trigger Silence
+line_44=Sleep 2.0
+line_45=Trigger LevelLoad1
+[Thread_1]
+line_0=Capture Harry
+line_1=Harry ChangeGameState GState040
+line_2=Harry Teleport HarryEndLoc1
+line_3=Harry Face IP_DracoPath_END
+line_4=WaitFor HarryCloseUp
+line_5=Harry Animate Negative
+line_6=Sleep 1.0
+line_7=Cue FredTalk
+line_8=WaitFor CutEnd
+[Thread_2]
+line_0=Capture Hermione
+line_1=Sleep 0.5
+line_2=Hermione Teleport Teleport_In_LOC
+line_3=Hermione RunTo RunInPath1 HermioneLoc1
+line_4=Hermione TurnTo HarryEndLoc1
+line_5=WaitFor CamTurn
+line_6=Hermione TurnTo FocusEnd2
+line_7=WaitFor CutEnd
+line_8=Release Hermione
+[Thread_3]
+line_0=Trigger OpenPitch
+line_1=Capture Ron
+line_2=Ron Teleport Teleport_In_LOC
+line_3=Ron RunTo RunInPath1 RonLoc1
+line_4=Ron TurnTo HarryEndLoc1
+line_5=WaitFor RonTalk
+line_6=Cue HarryCloseUp
+line_7=Ron Talk PC_Ron_QuidFight_18
+line_8=WaitFor CamTurn
+line_9=Ron TurnTo FocusEnd2
+line_10=WaitFor CutEnd
+line_11=Release Ron
+[Thread_4]
+line_0=Capture BroomWood
+line_1=Capture Wood
+line_2=Wood Teleport GroundWoodOFF
+line_3=BroomWood FlyTo WoodEndLoc1
+line_4=BroomWood Face HarryEndLoc1
+line_5=BroomWood Talk PC_Owd_QuidFight_17
+line_6=Sleep 0.5
+line_7=Cue RonTalk
+line_8=BroomWood DestroyControllers
+line_9=WaitFor ForceBroomWoodFacing
+line_10=BroomWood Face FocusEnd2
+line_11=WaitFor CamTurn
+line_12=BroomWood TurnTo FocusEnd2
+[Thread_5]
+line_0=Capture Fred
+line_1=Fred FlyTo FredEndLoc1
+line_2=Fred Face WoodEndLoc1
+line_3=WaitFor FredTalk
+line_4=Cue CamOnFred
+line_5=Fred Talk PC_Frd_QuidFight_19
+line_6=Cue CamTurn
+line_7=Trigger Silence
+line_8=Trigger SlythInterUpMusic2
+line_9=Cue Dialog1
+[Thread_6]
+line_0=Capture George
+line_1=Capture GryffChaser1
+line_2=Capture GryffChaser2
+line_3=Capture GryffChaser3
+line_4=George FlyTo GeorgeEndLoc1
+line_5=George Face WoodEndLoc1
+line_6=GryffChaser1 FlyTo Chaser1EndLoc1
+line_7=GryffChaser1 Face WoodEndLoc1
+line_8=GryffChaser2 FlyTo Chaser2EndLoc1
+line_9=GryffChaser2 Face WoodEndLoc1
+line_10=GryffChaser3 FlyTo Chaser3EndLoc1
+line_11=GryffChaser3 Face WoodEndLoc1
+line_12=WaitFor CutEnd
+line_13=Release George
+[Thread_7]
+line_0=Capture Draco
+line_1=WaitFor CamTurn
+line_2=Draco Teleport IP_DracoPath_START
+line_3=Draco MatchRot IP_DracoPath_START
+line_4=Draco FollowSpline IP_DracoPath Start=IP_DracoPath_START Dest=IP_DracoPath_END Time=6 Accel=100 Align EaseTo *
+line_5=Draco Face WoodEndLoc1
+line_6=Cue Dialog2
+[Thread_8]
+line_0=Capture SlythChaser1
+line_1=WaitFor CamTurn
+line_2=Sleep 0.25
+line_3=SlythChaser1 Teleport IP_SlythChase1Path_START
+line_4=SlythChaser1 MatchRot IP_SlythChase1Path_START
+line_5=SlythChaser1 FollowSpline IP_SlythChase1Path Start=IP_SlythChase1Path_START Dest=IP_SlythChase1Path_END Time=7 Accel=100 Align EaseTo *
+line_6=SlythChaser1 Face WoodEndLoc1
+[Thread_9]
+line_0=Capture SlythChaser2
+line_1=WaitFor CamTurn
+line_2=Sleep 0.50
+line_3=SlythChaser2 Teleport IP_SlythChase2Path_START
+line_4=SlythChaser2 MatchRot IP_SlythChase2Path_START
+line_5=SlythChaser2 FollowSpline IP_SlythChase2Path Start=IP_SlythChase2Path_START Dest=IP_SlythChase2Path_END Time=7 Accel=100 Align EaseTo *
+line_6=SlythChaser2 Face WoodEndLoc1
+[Thread_10]
+line_0=Capture SlythChaser3
+line_1=WaitFor CamTurn
+line_2=Sleep 0.45
+line_3=SlythChaser3 Teleport IP_SlythChase3Path_START
+line_4=SlythChaser3 MatchRot IP_SlythChase3Path_START
+line_5=SlythChaser3 FollowSpline IP_SlythChase3Path Start=IP_SlythChase3Path_START Dest=IP_SlythChase3Path_END Time=7 Accel=100 Align EaseTo *
+line_6=SlythChaser3 Face WoodEndLoc1
+[Thread_11]
+line_0=Capture SlythBeater1
+line_1=WaitFor CamTurn
+line_2=Sleep 0.10
+line_3=SlythBeater1 Teleport IP_Beater1Path_START
+line_4=SlythBeater1 MatchRot IP_Beater1Path_START
+line_5=SlythBeater1 FollowSpline IP_SlythBeater1Path Start=IP_Beater1Path_START Dest=IP_Beater1Path_END Time=6.3 Accel=100 Align EaseTo *
+line_6=SlythBeater1 Face WoodEndLoc1
+[Thread_12]
+line_0=Capture SlythBeater2
+line_1=WaitFor CamTurn
+line_2=Sleep 0.15
+line_3=SlythBeater2 Teleport IP_Beater2Path_START
+line_4=SlythBeater2 MatchRot IP_Beater2Path_START
+line_5=SlythBeater2 FollowSpline IP_Beater2Path Start=IP_Beater2Path_START Dest=IP_Beater2Path_END Time=6.5 Accel=100 Align EaseTo *
+line_6=SlythBeater2 Face WoodEndLoc1
+[Thread_13]
+line_0=Capture SlythKeeper
+line_1=WaitFor CamTurn
+line_2=Sleep 0.05
+line_3=SlythKeeper Teleport IP_KeeperPath_START
+line_4=SlythKeeper MatchRot IP_KeeperPath_START
+line_5=SlythKeeper FollowSpline IP_KeeperPath Start=IP_KeeperPath_START Dest=IP_KeeperPath_END Time=7 Accel=100 Align EaseTo *
+line_6=SlythKeeper Face WoodEndLoc1
+[Thread_14]
+line_0=WaitFor Dialog1
+line_1=ReCapture Wood
+line_2=ReCapture Ron
+line_3=ReCapture Hermione
+line_4=ReCapture Harry
+line_5=Wood Talk PC_Owd_QuidFight_20
+line_6=Ron Talk PC_Ron_QuidFight_21
+line_7=Wood Talk PC_Owd_QuidFight_23
+line_8=WaitFor Dialog2
+line_9=ReCapture Draco
+line_10=Draco Talk PC_Drc_QuidFight_24
+line_11=Cue RonCloseUp
+line_12=Ron Talk PC_Ron_QuidFight_25 startanim=talk_rhand
+line_13=Cue DracoCloseUp
+line_14=Draco Talk PC_Drc_QuidFight_26
+line_15=Cue HermioneStepUp
+line_16=Hermione RunTo HermioneLoc2
+line_17=Hermione TurnTo IP_DracoPath_END
+line_18=Hermione Talk PC_Her_QuidFight_27 startanim=talk_smug
+line_19=Cue DracoFlyDown
+line_20=Draco MatchRot IP_DracoSHORT_START
+line_21=Draco FollowSpline Draco2ndPathShort Start=IP_DracoSHORT_START Dest=IP_DracoSHORT_End Time=1 Accel=50 Align EaseTo *
+line_22=Draco Face HermioneLoc2
+line_23=Draco Talk PC_Drc_QuidFight_28
+line_24=Cue RonStepUp
+line_25=Ron RunTo RonLoc2
+line_26=Ron TurnTo IP_DracoSHORT_End
+line_27=Ron Animate PointForward *
+line_28=Draco Face RonLoc2
+line_29=Ron Say PC_Ron_QuidFight_29
+line_30=Draco Talk PC_Drc_QuidFight_30
+line_31=Harry FollowSpline Harry_Short Start=IP_HarrySHORT_START Dest=IP_HarrySHORT_End Time=1 Accel=100 Align EaseTo *HarryDone
+line_32=WaitFor HarryDone
+line_33=Harry Face Draco
+line_34=Harry Talk PC_Hry_QuidFight_31
+line_35=Cue CutEnd

@@ -1,0 +1,91 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Lockhart
+line_2=Capture challengescoremanager
+line_3=Capture basecam
+line_4=Cue ThreadPicker *
+line_5=WaitFor ThreadPicker
+line_6=If ChallengeIsFirstTime Cue FirstTimeThread
+line_7=If ChallengePreviouslyBeaten Cue BeatenThread
+line_8=If ChallengePreviouslyMastered Cue MasteredThread
+[Thread_1]
+line_0=WaitFor FirstTimeThread
+line_1=recapture Harry
+line_2=recapture Lockhart
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=Harry runto Point1 *HarryDone1
+line_6=basecam target flyto Harry staylocked time=1 *
+line_7=basecam flyto EntryCam01 time=2
+line_8=Waitfor HarryDone1
+line_9=Trigger EntryBars *
+line_10=basecam flyto IntroCam01 time=2 *
+line_11=Lockhart Talk PC_Gil_Chal4Spong_01 *LockhartDone0
+line_12=sleep 3
+line_13=basecam target flytounlocked
+line_14=basecam target flyto EndStar *
+line_15=basecam flyto IntroCam06
+line_16=sleep 1
+line_17=basecam flyto IntroCam07 time=3
+line_18=basecam flyto IntroCam08 time=2
+line_19=Waitfor LockhartDone0
+line_20=Lockhart Talk PC_Gil_Chal4Spong_02
+line_21=basecam flyto StarCam01 *
+line_22=basecam target flyto Star1 *
+line_23=Lockhart Talk PC_Gil_Chal4Spong_03 *LockhartDone1
+line_24=basecam flyto StarCam02 time=2
+line_25=Waitfor LockhartDone1
+line_26=basecam target flyto Harry *
+line_27=basecam flyto IntroCam03
+line_28=Lockhart Talk PC_Gil_Chal4Spong_04 *LockhartDone2
+line_29=basecam flyto IntroCam02 time=3
+line_30=Waitfor LockhartDone2
+line_31=challengescoremanager beginchallenge *
+line_32=Release challengescoremanager
+line_33=Release Lockhart
+line_34=Release Harry
+line_35=Release basecam
+line_36=ForceFinish
+[Thread_2]
+line_0=WaitFor BeatenThread
+line_1=recapture Harry
+line_2=recapture Lockhart
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=Harry runto Point1 *HarryDone1
+line_6=basecam target flyto Harry staylocked time=1 *
+line_7=basecam flyto EntryCam01 time=2
+line_8=Waitfor HarryDone1
+line_9=basecam flyto IntroCam01 time=2 *
+line_10=Lockhart Talk PC_Gil_Chal4Spong_08 *LockhartDone0
+line_11=sleep 3
+line_12=basecam flyto IntroCam02 time=3
+line_13=Waitfor LockhartDone0
+line_14=challengescoremanager beginchallenge *
+line_15=Release challengescoremanager
+line_16=Release Lockhart
+line_17=Release Harry
+line_18=Release basecam
+line_19=ForceFinish
+[Thread_3]
+line_0=WaitFor MasteredThread
+line_1=recapture Harry
+line_2=recapture Lockhart
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=Harry runto Point1 *HarryDone1
+line_6=basecam target flyto Harry staylocked time=1 *
+line_7=basecam flyto EntryCam01 time=2
+line_8=Waitfor HarryDone1
+line_9=basecam flyto IntroCam01 time=2 *
+line_10=Lockhart Talk PC_Gil_Chal4Spong_13
+line_11=Lockhart Talk PC_Gil_Chal4Spong_14 *LockhartDone0
+line_12=sleep 1
+line_13=basecam flyto IntroCam02 time=3
+line_14=Waitfor LockhartDone0
+line_15=challengescoremanager beginchallenge *
+line_16=Release challengescoremanager
+line_17=Release Lockhart
+line_18=Release Harry
+line_19=Release basecam
+line_20=ForceFinish

@@ -1,0 +1,36 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture BaseCam
+line_2=Capture GMaleGry4
+line_3=SetObjectiveId
+line_4=Harry teleport Cutmark178
+line_5=Harry Face Cutmark177
+line_6=GMaleGry4 Teleport CutMark183
+line_7=basecam flyto CutCameraPos24 y=-50
+line_8=BaseCam Target FlyTo Cutmark178
+line_9=trigger Close_Ch2Bars
+line_10=Trigger ToggleCh2LevelLoad
+line_11=BaseCam FlyTo CutCameraPos24 y=0 time=5 *
+line_12=basecam fadein
+line_13=trigger Close_Ch2Bars
+line_14=sleep 1
+line_15=trigger ComingFrom_Ch2
+line_16=sleep 1
+line_17=BaseCam Target FlyTo Cutmark181 time=4 *
+line_18=Harry RunTo Cutmark177 Cutmark179
+line_19=trigger Close_Ch2Door
+line_20=Harry RunTo CVCutmark180 *HarryDoneRun
+line_21=WaitFor HarryDoneRun
+line_22=Harry TurnTo GMaleGry4 follow*
+line_23=GMaleGry4 RunTo CVCutmark181 *GMaleGry4DoneRun
+line_24=WaitFor GMaleGry4DoneRun
+line_25=GMaleGry4 TurnTo Harry
+line_26=GMaleGry4 Talk PC_Grm_GoToHPCe_03
+line_27=SetObjectiveId PC_Hry_GoToHPc2_00
+line_28=GMaleGry4 LeadActor Harry Chad1GoToHPCStart HPCeremony *
+line_29=BaseCam GoHome
+line_30=Sleep 1.0
+line_31=Release Harry
+line_32=Release BaseCam
+line_33=Release GMaleGry4
+line_34=Trigger ToggleCh2LevelLoad

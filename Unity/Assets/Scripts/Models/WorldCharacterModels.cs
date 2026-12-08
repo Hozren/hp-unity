@@ -1,0 +1,277 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Hp2.Actors;
+using Hp2.Cutscenes;
+using Hp2.Geometry;
+using Hp2.Packages;
+using UnityEngine;
+
+namespace Hp2.Models
+{
+    public sealed class WorldCharacterModels : MonoBehaviour
+    {
+        private static readonly string[] beanSkinNames = {
+            "skBeanBlueSpotTex0", "skJellybeanTex0", "skBeanBlackTex0", "skBeanPurpleTex0",
+            "skBeanRedTex0", "skBeanDarkGreenTex0", "skBeanBogieTex0", "skBlueJellyBeanTex0",
+            "skGreenJellyBeanTex0", "skGreenPurpleCheckerBeanTex0", "skSpottedJellyBeanTex0",
+            "skRedBlackStripeBeanTex0", "skBeanBrownTex0", "skBeanDkBlueTex0", "skBeanMauveTex0",
+            "skBeanOrngeTex0", "skBeanYellowyTex0"
+        };
+        private readonly Dictionary<UnrealPackage, WorldMaterials> skins = new Dictionary<UnrealPackage, WorldMaterials>();
+        private PlacedModelDefaults.SkinReference[] beanSkins;
+
+        private Material SkinMaterial(PlacedModelDefaults.SkinReference skin, uint flags)
+        {
+            if (!skins.TryGetValue(skin.Package, out var materials))
+                skins.Add(skin.Package, materials = new WorldMaterials(skin.Package));
+            return materials.MaterialFor(skin.Index, flags);
+        }
+
+        internal void DressModel(CharacterModel model, PlacedModelDefaults.Settings settings, ActorProperties properties,
+            string beanId = null)
+        {
+            var resolved = settings.ResolveSkins(properties);
+            // Jellybean's mesh has an empty texture slot. PreBeginPlay applies a colour from HProps.
+            if (beanId != null && beanSkins.Length > 0 && !resolved.ContainsKey(-1) && !resolved.ContainsKey(0))
+            {
+                // Use the pickup's persistent ID so restoring a save keeps the same colour.
+                uint hash = 2166136261u;
+                foreach (char ch in beanId) hash = unchecked((hash ^ ch) * 16777619u);
+                resolved[-1] = beanSkins[hash % (uint)beanSkins.Length];
+            }
+            model.ApplySkins(resolved, SkinMaterial, properties.RenderStyle ?? settings.RenderStyle);
+        }
+
+        private void LoadBeanSkins(UnrealPackage props)
+        {
+            var references = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < props.Exports.Length; i++)
+                if (props.ClassName(props.Exports[i]) == "Texture") references[props.Exports[i].Name] = i + 1;
+            var available = new List<PlacedModelDefaults.SkinReference>(beanSkinNames.Length);
+            foreach (string skin in beanSkinNames)
+                if (references.TryGetValue(skin, out int index))
+                    available.Add(new PlacedModelDefaults.SkinReference(props, index));
+            beanSkins = available.ToArray();
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var materials in skins.Values) materials.Dispose();
+        }
+
+        public static int Create(UnrealPackage map, Transform parent, CharacterController player = null, string stateAtLoad = null)
+        {
+            var system = Path.Combine(Directory.GetParent(Path.GetDirectoryName(map.Path)).FullName, "System");
+            var classes = UnrealPackage.Open(Path.Combine(system, "hgame.u"));
+            var models = UnrealPackage.Open(Path.Combine(system, "HPModels.u"));
+            var props = UnrealPackage.Open(Path.Combine(system, "HProps.u"));
+            var packages = new[] { models, props };
+            var defaults = new PlacedModelDefaults(classes, props, models, UnrealPackage.Open(Path.Combine(system, "Engine.u")));
+            var gameCatalogs = new[] { new ClassModelCatalog(classes, models), new ClassModelCatalog(classes, props) };
+            var propCatalogs = new[] { new ClassModelCatalog(props, models), new ClassModelCatalog(props, props) };
+            var meshes = new Dictionary<string, PackageExport>(StringComparer.OrdinalIgnoreCase);
+            foreach (var package in packages)
+                foreach (var export in package.Exports)
+                    if (package.ClassName(export) == "SkeletalMesh")
+                        meshes[Path.GetFileNameWithoutExtension(package.Path) + "." + export.Name] = export;
+
+            var propertiesByClass = new MapLightSettings(map);
+            if (System.Environment.GetEnvironmentVariable("HP2_ACTOR_PROBE") != null)
+                foreach (var export in map.Exports)
+                    if (export.Name.IndexOf("pnt", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        export.Name.IndexOf("housepoint", StringComparison.OrdinalIgnoreCase) >= 0)
+                        Debug.Log($"EXPORTPROBE {export.Name} class={map.ClassName(export)} index={export.SerialOffset}");
+            var follow = player ? player.GetComponentInChildren<Hp2.Preview.StandardFollowCamera>(true) : null;
+            var bindings = parent.gameObject.AddComponent<CutActorRegistry>();
+            var sceneModels = parent.gameObject.AddComponent<WorldCharacterModels>();
+            sceneModels.LoadBeanSkins(props);
+            var bumps = parent.gameObject.AddComponent<Hp2.Dialogue.PawnBumpLines>();
+            bumps.Initialize(system, player);
+            int count = 0;
+            foreach (var actor in LevelActors.InLevel(map))
+            {
+                if (System.Environment.GetEnvironmentVariable("HP2_ACTOR_PROBE") != null &&
+                    (actor.Name.IndexOf("pnt", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     actor.Name.IndexOf("housepoint", StringComparison.OrdinalIgnoreCase) >= 0))
+                    Debug.Log($"LEVELACTOR {actor.Name} classIndex={actor.ClassIndex} class={map.ClassName(actor)}");
+                if (actor.ClassIndex >= 0) continue;
+                var type = map.Imports[-actor.ClassIndex - 1];
+                string origin = map.ObjectName(type.OuterIndex);
+                if (System.Environment.GetEnvironmentVariable("HP2_ACTOR_PROBE") != null &&
+                    (actor.Name.IndexOf("pnt", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     actor.Name.IndexOf("point", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     type.Name.IndexOf("point", StringComparison.OrdinalIgnoreCase) >= 0))
+                {
+                    var probe = ActorProperties.Read(map, actor);
+                    Debug.Log($"ACTORPROBE {actor.Name} type={type.Name} outer={origin} " +
+                              $"pos={probe.Position.ToString("F2")} rot={probe.Rotation.eulerAngles.ToString("F1")} " +
+                              $"mesh={probe.MeshOverride} scale={probe.DrawScale}");
+                }
+                var catalogs = origin.Equals("HGame", StringComparison.OrdinalIgnoreCase) ? gameCatalogs :
+                    origin.Equals("HProps", StringComparison.OrdinalIgnoreCase) ? propCatalogs : null;
+                if (catalogs == null) continue;
+                var properties = ActorProperties.Read(map, actor);
+                var settings = defaults.Get(origin, type.Name);
+                if (settings.PawnStateGate && stateAtLoad != null && !properties.PresentIn(stateAtLoad)) continue;
+                string cutName=catalogs[0].CutName(type.Name, actor.Name, properties.CutName);
+                // The campaign scripts address the playable pawn as Harry on maps with no placed CutName.
+                if (type.Name.Equals("harry", StringComparison.OrdinalIgnoreCase) &&
+                    string.IsNullOrEmpty(properties.CutName) &&
+                    (string.IsNullOrEmpty(cutName) || cutName.Equals(actor.Name, StringComparison.OrdinalIgnoreCase)))
+                    cutName = "Harry";
+                bindings.Declare(cutName);
+                float scale = properties.HasDrawScaleOverride ? properties.DrawScale : settings.DrawScale;
+                bool lessonDisplay = type.Name == "SpellLessonShape" || type.Name == "SpellLessonInterpolationPoint";
+                bool ectoplasm = type.Name == "Ectoplasma" || type.Name == "EctoplasmaBIG" || type.Name == "Ectoblob";
+                if (!ectoplasm && ((!lessonDisplay && (properties.HasHiddenOverride ? properties.Hidden : settings.Hidden)) || scale == 0f)) continue;
+                UnrealPackage source = null;
+                PackageExport mesh = null;
+                if (properties.MeshOverride.HasValue)
+                {
+                    int reference = properties.MeshOverride.Value;
+                    if (reference >= 0) continue;
+                    var imported = map.Imports[-reference - 1];
+                    string owner = map.ObjectName(imported.OuterIndex);
+                    if (!meshes.TryGetValue(owner + "." + imported.Name, out mesh)) continue;
+                    source = owner.Equals("HProps", StringComparison.OrdinalIgnoreCase) ? props : models;
+                }
+                else
+                {
+                    for (int index = 0; index < catalogs.Length; index++)
+                        if (catalogs[index].TryFind(type.Name, out mesh))
+                        {
+                            source = packages[index];
+                            break;
+                        }
+                }
+                if (source == null || mesh == null) continue;
+                var placement = new GameObject(actor.Name).transform;
+                placement.SetParent(parent, false);
+                placement.localPosition = properties.Position;
+                placement.localRotation = properties.Rotation;
+                placement.localScale = Vector3.one * scale;
+                var model = CharacterModel.Create(source, mesh, placement);
+                model.AuthoredPlacement = true;
+                if (System.Environment.GetEnvironmentVariable("HP2_CREST_PROBE") != null && model.Renderer)
+                    foreach (var material in model.Renderer.sharedMaterials)
+                        if (material && material.mainTexture &&
+                            (material.mainTexture.name.IndexOf("stex", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             material.mainTexture.name.IndexOf("gryff", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             material.mainTexture.name.IndexOf("slyth", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             material.mainTexture.name.IndexOf("huff", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             material.mainTexture.name.IndexOf("rave", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             material.name.IndexOf("gryff", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             material.name.IndexOf("slyth", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             material.name.IndexOf("huff", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             material.name.IndexOf("rave", StringComparison.OrdinalIgnoreCase) >= 0))
+                            Debug.Log($"CREST {actor.Name} mat={material.name} tex={material.mainTexture.name} " +
+                                      $"pos={placement.position.ToString("F2")} bounds={model.Renderer.bounds.center.ToString("F2")}/{model.Renderer.bounds.size.ToString("F2")}");
+                if (follow) follow.RegisterActor(placement, propertiesByClass.Read(actor));
+                sceneModels.DressModel(model, settings, properties,
+                    type.Name.Equals("Jellybean", StringComparison.OrdinalIgnoreCase) ? actor.Name : null);
+                bool align = settings.ResolveAlignment(properties, out float halfHeight, out var prePivot) || settings.Pawn;
+                model.SetPlacement(align, halfHeight, prePivot, settings.IsWalkingPawn(properties));
+                // Only skeletal pawns get the original ActorShadow; pickups and props do not.
+                model.EnableActorShadow = settings.Pawn && model.Bones != null && model.Bones.Length >= 10;
+                // The placed Harry can have PHYS_None; give him the live player's cylinder height so
+                // cutscene WalkTo marks resolve a sole and floor sampling keeps him on the ground.
+                if (player != null && type.Name.Equals("harry", StringComparison.OrdinalIgnoreCase))
+                    model.UseWalkingPlayerCylinder(player.height * .5f);
+                if (settings.Pawn)
+                {
+                    if (type.Name.Equals("harry", StringComparison.OrdinalIgnoreCase))
+                        model.SettleToFloor(.02f, 1.6f, 12);
+                    else if (settings.IsWalkingPawn(properties))
+                        model.SettleToFloor(.4f, 2.3f, 8);
+                }
+                if (!settings.ApplyAnimation(model, properties) && settings.Pawn)
+                    if (!model.SetIdle("Idle")) model.SetIdle("Idle1");
+                if (lessonDisplay) model.Renderer.enabled = false;
+                bindings.Bind(cutName, model);
+                if (type.Name.Equals("harry", StringComparison.OrdinalIgnoreCase)) bindings.BindPlayer(cutName, model);
+                if (type.Name == "WhompingWillow")
+                {
+                    WillowTree.Install(map, actor, properties, model, player, classes);
+                    var bark = WillowBark.Create(model.Renderer);
+                    if (follow) follow.RegisterTrunk(bark);
+                }
+                bool hasBumpLines = properties.UseBumpLines ?? settings.UseBumpLines;
+                bool watchesHarry = properties.CouldWatchForHarry ?? settings.CouldWatchForHarry;
+                bool ordinaryNpc = (properties.BumpCollides ?? settings.BumpCollides) &&
+                    (properties.BumpBlocksPlayer ?? settings.BumpBlocksPlayer) &&
+                    propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Characters") &&
+                    !propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Duellist") &&
+                    !propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Ectoplasma") &&
+                    !propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "orangesnail") &&
+                    !type.Name.Equals("SleepingGoyle", StringComparison.OrdinalIgnoreCase);
+                if (hasBumpLines || watchesHarry || ordinaryNpc)
+                    bumps.Register(model, settings, properties, cutName, ordinaryNpc);
+                if (Hp2.Spells.ChocolateFrogMotion.IsFrog(type.Name))
+                    Hp2.Spells.ChocolateFrogMotion.Install(placement, model, propertiesByClass.Read(actor),
+                        parent.Find("Map geometry")?.GetComponent<Collider>(), player, placed: true);
+                if (type.Name.Equals("Horklumps", StringComparison.OrdinalIgnoreCase))
+                {
+                    string gameData = Directory.GetParent(Path.GetDirectoryName(map.Path)).FullName;
+                    Hp2.Spells.HorklumpsPoison.Install(placement, model, player ? player.transform : null,
+                        propertiesByClass.Read(actor), cutName, gameData, models,
+                        parent.Find("Map geometry")?.GetComponent<Collider>());
+                }
+                if (type.Name.Equals("GNOME", StringComparison.OrdinalIgnoreCase))
+                    Hp2.Spells.GnomeAI.Install(placement, model, player ? player.transform : null, properties.GroundSpeed ?? 150f);
+                count++;
+            }
+            AmbientCreatureGenerators.Install(map, parent, player, stateAtLoad, propertiesByClass, bumps, SpawnCreature);
+            if (player != null)
+            {
+                if (!gameCatalogs[0].TryFind("harry",out var playableMesh) || playableMesh == null)
+                    throw new InvalidDataException("No playable mesh on the local Harry class");
+                if (!bindings.Player && bindings.TryFind("Harry", out var rider)) bindings.BindPlayer("Harry", rider);
+                var visual=player.gameObject.AddComponent<PlayableHarryVisual>();
+                visual.Initialize(classes,models,playableMesh,player.transform,player.height,bindings.Player);
+            }
+            return count;
+
+            CharacterModel SpawnCreature(string name, CreatureGeneratorData.Variant variant, Vector3 position,
+                Quaternion rotation, out string animation, out float speed)
+            {
+                animation = null;
+                speed = 0f;
+                int classReference = Array.FindIndex(classes.Exports, item => item.ClassIndex == 0 &&
+                    item.Name.Equals(variant.Class, StringComparison.OrdinalIgnoreCase)) + 1;
+                if (classReference == 0) return null;
+                for (int index = 0; index < gameCatalogs.Length; index++)
+                {
+                    if (!gameCatalogs[index].TryFind(variant.Class, out var mesh)) continue;
+                    var settings = defaults.Get("HGame", variant.Class);
+                    if (settings.Hidden || settings.DrawScale <= 0f) return null;
+                    var properties = propertiesByClass.Resolve(classes, classReference);
+                    var placement = new GameObject(name).transform;
+                    placement.SetParent(parent, false);
+                    placement.SetPositionAndRotation(position, rotation);
+                    placement.localScale = Vector3.one * settings.DrawScale;
+                    var model = CharacterModel.Create(packages[index], mesh, placement);
+                    sceneModels.DressModel(model, settings, properties, null);
+                    settings.ResolveAlignment(properties, out float halfHeight, out var prePivot);
+                    model.SetPlacement(settings.Pawn, halfHeight, prePivot, settings.IsWalkingPawn(properties));
+                    model.EnableActorShadow = settings.Pawn && model.Bones != null && model.Bones.Length >= 10;
+                    if (!model.SetIdle("Idle")) model.SetIdle("Idle1");
+                    bool run = string.Equals(variant.Animation, "run", StringComparison.OrdinalIgnoreCase);
+                    animation = run ? properties.RunAnimName ?? "Run" : properties.WalkAnimName ?? "Walk";
+                    speed = (variant.Speed != 0f ? variant.Speed : properties.GroundSpeed.GetValueOrDefault()) * .0254f;
+                    if (model.HasSequence(animation)) model.PlaySequence(animation, true, tween: .25f);
+                    if (follow) follow.RegisterActor(placement, properties);
+                    if (model.Renderer) parent.GetComponent<WorldLights>()?.RegisterModel(model, placement, properties);
+                    if (propertiesByClass.IsSubclassOf(classes, classReference, "HChar"))
+                        bumps.Register(model, settings, new ActorProperties { BumpLineSet = variant.BumpSet ?? "", UseBumpLines = true });
+                    return model;
+                }
+                return null;
+            }
+        }
+    }
+}
+
+
+
+

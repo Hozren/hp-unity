@@ -1,0 +1,76 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Ron
+line_2=Capture HermioneCauldron
+line_3=Capture Myrtle
+line_4=Capture BaseCam
+line_5=Capture HermCauldronEffectFOOSH
+line_6=SetObjectiveId
+line_7=Myrtle GotoState stateIdle
+line_8=Myrtle flyto MyrtleOrigin time=4 *MrytleDonFlying
+line_9=BaseCam FlyTo CutCameraPos38
+line_10=BaseCam Target FlyTo Harry
+line_11=BaseCam Target FlyTo CutMark119 z=-5 time=6 *CamDoneFlying
+line_12=Harry WalkTo CutMark119 *HarryDoneWalking
+line_13=Ron WalkTo CutMark117 *RonDoneWalkering
+line_14=sleep 2
+line_15=Ron say PC_Ron_BitOfGoyle_13
+line_16=waitfor RonDoneWalkering
+line_17=waitfor MrytleDonFlying
+line_18=Myrtle TurnTo HermioneCauldron
+line_19=waitfor CamDoneFlying
+line_20=Myrtle Talk PC_Myr_BitOfGoyle_19 startanim=fidget_3 *MyrtleDoneTalking
+line_21=Ron TurnTo Myrtle
+line_22=sleep 1
+line_23=BaseCam FlyTo Myrtle x=80 y=-10 z=50
+line_24=BaseCam Target FlyTo Myrtle z=50
+line_25=waitfor HarryDoneWalking
+line_26=Harry TurnTo Myrtle
+line_27=waitfor MyrtleDoneTalking
+line_28=BaseCam FlyTo CutCameraPos38
+line_29=BaseCam Target FlyTo Harry z=-5
+line_30=sleep .5
+line_31=Ron Talk PC_Ron_BitOfGoyle_20 startanim=disgust *RonDoneSkwaking
+line_32=sleep 2
+line_33=Harry TurnTo HermioneCauldron
+line_34=waitfor RonDoneSkwaking
+line_35=Harry Talk PC_Hry_BitOfGoyle_09 startanim=fidget_1 *HarryDonSkwakling
+line_36=sleep 3
+line_37=Ron TurnTo HermioneCauldron *
+line_38=waitfor HarryDonSkwakling
+line_39=BaseCam Target FlyTo HermioneCauldron z=8 x=10
+line_40=BaseCam FlyTo HermioneCauldron x=53 y=-20 z=22
+line_41=HermioneCauldron Talk PC_Her_BitOfGoyle_10 startanim=talk_bothHands
+line_42=HermioneCauldron animate fidget_2 *
+line_43=HermioneCauldron say PC_Her_BitOfGoyle_34
+line_44=BaseCam FlyTo CutCameraPos38
+line_45=BaseCam Target FlyTo Harry z=-5
+line_46=HermioneCauldron say PC_Her_BitOfGoyle_23
+line_47=BaseCam FlyTo ron x=40 z=20 y=10
+line_48=BaseCam Target FlyTo ron x=10 z=20
+line_49=Ron Talk PC_Ron_BitOfGoyle_35 startanim=negative
+line_50=BaseCam FlyTo CutCameraPos38
+line_51=BaseCam Target FlyTo Harry z=-5
+line_52=Ron TurnTo Harry *
+line_53=Harry Talk PC_Hry_BitOfGoyle_36 startanim=talk_dontknow
+line_54=BaseCam Target FlyTo HermioneCauldron z=8 x=10
+line_55=BaseCam FlyTo HermioneCauldron x=53 y=-20 z=22
+line_56=HermioneCauldron Talk PC_Her_BitOfGoyle_30 startanim=fidget_1
+line_57=sleep 1
+line_58=HermioneCauldron Talk PC_Her_BitOfGoyle_31 startanim=fidget_3
+line_59=BaseCam FlyTo CutCameraPos38
+line_60=BaseCam Target FlyTo Harry z=-5
+line_61=Harry TurnTo Ron *
+line_62=Ron Talk PC_Ron_BitOfGoyle_32 startanim=talk_lhand
+line_63=Harry Talk PC_Hry_BitOfGoyle_33 startanim=fidget_2
+line_64=Harry ChangeGameState gstate110
+line_65=SetObjectiveId PC_Hry_GoToGoyle_03
+line_66=BaseCam FadeOut
+line_67=Ron Teleport RonLoc
+line_68=Release Ron
+line_69=Release HermioneCauldron
+line_70=Trigger ChangeLevel_EntryHall
+line_71=Release Harry
+line_72=Release Myrtle
+line_73=Release BaseCam
+line_74=Release HermCauldronEffectFOOSH

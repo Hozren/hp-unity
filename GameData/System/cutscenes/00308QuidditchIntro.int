@@ -1,0 +1,192 @@
+[Thread_0]
+line_0=Capture BaseCam
+line_1=Capture Harry
+line_2=Trigger OpeningCS_Music
+line_3=BaseCam Target FollowSpline IntroFocusPath Start=IntroFocusPathStart Dest=IntroFocusPathEnd Time=6 Accel=30 EaseTo *
+line_4=BaseCam FollowSpline IntroCamPath Start=IntroCamPathStart Dest=IntroCamPathEnd Time=8 Accel=30 EaseTo *
+line_5=Sleep 5.0
+line_6=BaseCam FadeOut 0.5
+line_7=BaseCam Target FlyTo CrazyCamFocus1 *
+line_8=BaseCam FlyTo IntroCamPath2_Start
+line_9=BaseCam FollowSpline IntroCamPath2 Start=IntroCamPath2_Start Dest=IntroCamPath2_End Time=5 Accel=80 *
+line_10=BaseCam FadeIn 0.5
+line_11=Sleep 2.0
+line_12=Sleep 1.0
+line_13=BaseCam FadeOut 0.5
+line_14=BaseCam Target FlyTo IntroCamFocus2
+line_15=BaseCam FlyTo IntroCamLoc1
+line_16=BaseCam FadeIn 0.5
+line_17=Cue QPlayersGetReady
+line_18=Sleep 2.0
+line_19=BaseCam FlyTo IntroCamLoc2 Time=5
+line_20=BaseCam GoHome
+line_21=Cue CamDone
+[Thread_1]
+line_0=Capture LeeJordan
+line_1=LeeJordan Talk PC_Lee_QuidWelcome_01
+line_2=If FinalMatch Cue FinalMatch
+line_3=If NotFirstNorFinalMatch Cue NotFirstNorFinalMatch
+line_4=If FirstMatch Cue FirstMatch
+[Thread_2]
+line_0=WaitFor FirstMatch
+line_1=ReCapture LeeJordan
+line_2=LeeJordan Talk PC_Lee_QuidWelcome_20
+line_3=LeeJordan Talk PC_Lee_QuidWelcome_04
+line_4=Cue StartMatch
+[Thread_3]
+line_0=WaitFor NotFirstNorFinalMatch
+line_1=ReCapture LeeJordan
+line_2=LeeJordan Talk PC_Lee_QuidWelcome_04
+line_3=Cue StartMatch
+[Thread_4]
+line_0=WaitFor FinalMatch
+line_1=ReCapture LeeJordan
+line_2=LeeJordan Talk PC_Lee_QuidWelcome_02
+line_3=Cue StartMatch
+[Thread_5]
+line_0=WaitFor StartMatch
+line_1=ReCapture LeeJordan
+line_2=LeeJordan Talk PC_Lee_QuidWelcome_03
+line_3=WaitFor PlayersReadyForQuid
+line_4=ReCapture Harry
+line_5=ReCapture Wood
+line_6=ReCapture George
+line_7=ReCapture Fred
+line_8=ReCapture GChaser1
+line_9=ReCapture GChaser2
+line_10=ReCapture GChaser3
+line_11=ReCapture Draco
+line_12=ReCapture OKeeper
+line_13=ReCapture OBEATER1
+line_14=ReCapture OBEATER2
+line_15=ReCapture OChaser1
+line_16=ReCapture OChaser2
+line_17=ReCapture OChaser3
+line_18=Release OChaser3
+line_19=Release OChaser2
+line_20=Release OChaser1
+line_21=Release OBEATER2
+line_22=Release OBEATER1
+line_23=Release OKeeper
+line_24=Release Draco
+line_25=Release GChaser3
+line_26=Release GChaser2
+line_27=Release GChaser1
+line_28=Release Fred
+line_29=Release George
+line_30=Release Wood
+line_31=Release Harry
+line_32=Release LeeJordan
+line_33=WaitFor CamDone
+line_34=ReCapture BaseCam
+line_35=Release BaseCam
+line_36=Cue CutEnd
+[Thread_6]
+line_0=WaitFor QPlayersGetReady
+line_1=ReCapture Harry
+line_2=Capture Wood
+line_3=Capture George
+line_4=Capture Fred
+line_5=Capture GChaser1
+line_6=Capture GChaser2
+line_7=Capture GChaser3
+line_8=Capture Draco
+line_9=Capture OKeeper
+line_10=Capture OBEATER1
+line_11=Capture OBEATER2
+line_12=Capture OChaser1
+line_13=Capture OChaser2
+line_14=Capture OChaser3
+line_15=Harry Teleport IPGHarry_Intro_Start
+line_16=Harry MatchRot IPGHarry_Intro_Start
+line_17=Harry FollowSpline IPGHarry_Intro Start=IPGHarry_Intro_Start Dest=IPGHarry_Intro_End Time=1 Accel=200 Align EaseTo *HarryArrive
+line_18=Sleep 0.4
+line_19=Wood Teleport IPGKeeper_IntroStart
+line_20=Wood MatchRot IPGKeeper_IntroStart
+line_21=Wood FollowSpline IPGKeeper_Intro Start=IPGKeeper_IntroStart Dest=IPGKeeper_IntroEnd Time=1 Accel=200 Align EaseTo *WoodArrive
+line_22=Sleep 0.3
+line_23=George Teleport IPGBeater1_IntroStart
+line_24=George MatchRot IPGBeater1_IntroStart
+line_25=George FollowSpline IPGBeater1_Intro Start=IPGBeater1_IntroStart Dest=IPGBeater1_IntroEnd Time=1 Accel=200 Align EaseTo *GeorgeArrive
+line_26=Sleep 0.2
+line_27=Fred Teleport IPGBeater2_IntroStart
+line_28=Fred MatchRot IPGBeater2_IntroStart
+line_29=Fred FollowSpline IPGBeater2_Intro Start=IPGBeater2_IntroStart Dest=IPGBeater2_IntroEnd Time=1 Accel=200 Align EaseTo *FredArrive
+line_30=Sleep 0.4
+line_31=GChaser1 Teleport IPGChaser1_IntroStart
+line_32=GChaser1 MatchRot IPGChaser1_IntroStart
+line_33=GChaser1 FollowSpline IPGChaser1_Intro Start=IPGChaser1_IntroStart Dest=IPGChaser1_IntroEnd Time=1 Accel=200 Align EaseTo *GChaser1Arrive
+line_34=Sleep 0.3
+line_35=GChaser2 Teleport IPGChaser2_IntroStart
+line_36=GChaser2 MatchRot IPGChaser2_IntroStart
+line_37=GChaser2 FollowSpline IPGChaser2_Intro Start=IPGChaser2_IntroStart Dest=IPGChaser2_IntroEnd Time=1 Accel=200 Align EaseTo *GChaser2Arrive
+line_38=Sleep 0.5
+line_39=GChaser3 Teleport IPGChaser3_IntroStart
+line_40=GChaser3 MatchRot IPGChaser3_IntroStart
+line_41=GChaser3 FollowSpline IPGChaser3_Intro Start=IPGChaser3_IntroStart Dest=IPGChaser3_IntroEnd Time=1 Accel=200 Align EaseTo *GChaser3Arrive
+line_42=Draco Teleport IPOSeeker_IntroStart
+line_43=Draco MatchRot IPOSeeker_IntroStart
+line_44=Draco FollowSpline IPOSeeker_Intro Start=IPOSeeker_IntroStart Dest=IPOSeeker_IntroEnd Time=1 Accel=200 Align EaseTo *DracoArrive
+line_45=Sleep 0.2
+line_46=OKeeper Teleport IPOKeeper_IntroStart
+line_47=OKeeper MatchRot IPOKeeper_IntroStart
+line_48=OKeeper FollowSpline IPOKeeper_Intro Start=IPOKeeper_IntroStart Dest=IPOKeeper_IntroEnd Time=1 Accel=200 Align EaseTo *OKeeperArrive
+line_49=Sleep 0.4
+line_50=OBEATER1 Teleport IPOBeater1_IntroStart
+line_51=OBEATER1 MatchRot IPOBeater1_IntroStart
+line_52=OBEATER1 FollowSpline IPOBeater1_Intro Start=IPOBeater1_IntroStart Dest=IPOBeater1_IntroEnd Time=1 Accel=200 Align EaseTo *OBeater1Arrive
+line_53=Sleep 0.3
+line_54=OBEATER2 Teleport IPOBeater2_IntroStart
+line_55=OBEATER2 MatchRot IPOBeater2_IntroStart
+line_56=OBEATER2 FollowSpline IPOBeater2_Intro Start=IPOBeater2_IntroStart Dest=IPOBeater2_IntroEnd Time=1 Accel=200 Align EaseTo *OBeater2Arrive
+line_57=Sleep 0.1
+line_58=OChaser1 Teleport IPOChaser1_IntroStart
+line_59=OChaser1 MatchRot IPOChaser1_IntroStart
+line_60=OChaser1 FollowSpline IPOChaser1_Intro Start=IPOChaser1_IntroStart Dest=IPOChaser1_IntroEnd Time=1 Accel=200 Align EaseTo *OChaser1Arrive
+line_61=Sleep 0.3
+line_62=OChaser2 Teleport IPOChaser2_IntroStart
+line_63=OChaser2 MatchRot IPOChaser2_IntroStart
+line_64=OChaser2 FollowSpline IPOChaser2_Intro Start=IPOChaser2_IntroStart Dest=IPOChaser2_IntroEnd Time=1 Accel=200 Align EaseTo *OChaser2Arrive
+line_65=Sleep 0.4
+line_66=OChaser3 Teleport IPOChaser3_IntroStart
+line_67=OChaser3 MatchRot IPOChaser3_IntroStart
+line_68=OChaser3 FollowSpline IPOChaser3_Intro Start=IPOChaser3_IntroStart Dest=IPOChaser3_IntroEnd Time=1 Accel=200 Align EaseTo *OChaser3Arrive
+line_69=WaitFor HarryArrive
+line_70=WaitFor WoodArrive
+line_71=WaitFor GeorgeArrive
+line_72=WaitFor FredArrive
+line_73=WaitFor GChaser1Arrive
+line_74=WaitFor GChaser2Arrive
+line_75=WaitFor GChaser3Arrive
+line_76=WaitFor DracoArrive
+line_77=WaitFor OKeeperArrive
+line_78=WaitFor OBeater1Arrive
+line_79=WaitFor OBeater2Arrive
+line_80=WaitFor OChaser1Arrive
+line_81=WaitFor OChaser2Arrive
+line_82=WaitFor OChaser3Arrive
+line_83=Cue PlayersReadyForQuid
+[Thread_7]
+line_0=Trigger OpeningCS_Music
+line_1=WaitFor CutEnd
+line_2=If FirstMatch Cue QuidFirstMusic
+line_3=If NotFirstNorFinalMatch Cue QuidNormalMusic
+line_4=If FinalMatch Cue QuidFinalMusic
+[Thread_8]
+line_0=WaitFor QuidFirstMusic
+line_1=Trigger Silence
+line_2=Trigger EarlyQuidMusic
+line_3=Trigger QuidIntroDirectorTalk
+line_4=ForceFinish
+[Thread_9]
+line_0=WaitFor QuidNormalMusic
+line_1=Trigger Silence
+line_2=Trigger EarlyQuidMusic
+line_3=Trigger QuidIntroDirectorTalk
+line_4=ForceFinish
+[Thread_10]
+line_0=WaitFor QuidFinalMusic
+line_1=Trigger Silence
+line_2=Trigger LateQuidMusic
+line_3=Trigger QuidIntroDirectorTalk
+line_4=ForceFinish

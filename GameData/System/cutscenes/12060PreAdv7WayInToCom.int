@@ -1,0 +1,34 @@
+[Thread_0]
+line_0=Capture BaseCam
+line_1=BaseCam Target FlyTo PreSlyWayIn *
+line_2=BaseCam FlyTo PrySlyStartCam *
+line_3=BaseCam FlyTo PrySlyDriftCam Time=3 *
+line_4=WaitFor CloseCam
+line_5=BaseCam Target FlyTo PreSlythFocus1 *
+line_6=BaseCam FlyTo PreSlyDoorCam *
+line_7=WaitFor CutEnd
+line_8=Release BaseCam
+[Thread_1]
+line_0=Capture Harry
+line_1=Harry TurnTo PreSlyWayIn
+line_2=WaitFor HarryTalk
+line_3=Harry Talk PC_AsG_Adv7aIntro_09
+line_4=Cue CutEnd
+line_5=Release Harry
+[Thread_2]
+line_0=Capture GOldMaleSly1
+line_1=GOldMaleSly1 Teleport PreSlyTelLoc
+line_2=GOldMaleSly1 Face PreSlyFaceLoc
+line_3=GOldMaleSly1 RunTo PreSlyWayIn
+line_4=GOldMaleSly1 TurnTo PreSlythFocus1
+line_5=Cue CloseCam
+line_6=GOldMaleSly1 Talk PC_Oms_Adv7aIntro_07
+line_7=Trigger SlythDoor
+line_8=Cue HarryTalk
+line_9=Sleep 1.5
+line_10=GOldMaleSly1 RunTo PreSlythRunInsideLoc
+line_11=Trigger SlythDoor
+line_12=GOldMaleSly1 Teleport ChadsGetOutOfWayLoc
+line_13=Sleep 1.0
+line_14=WaitFor CutEnd
+line_15=Release GOldMaleSly1

@@ -1,0 +1,342 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using Hp2.Packages;
+
+namespace Hp2.Geometry
+{
+    public sealed class SurfaceImage
+    {
+        public string Name;
+        public int Width, Height;
+        public byte[] Rgba;
+    }
+
+    public sealed class SurfaceTextures
+    {
+        internal readonly struct FireSpark
+        {
+            internal readonly byte Type, Heat, X, Y;
+
+            internal FireSpark(BinaryReader reader)
+            {
+                Type = reader.ReadByte();
+                Heat = reader.ReadByte();
+                X = reader.ReadByte();
+                Y = reader.ReadByte();
+                reader.ReadUInt32(); // Extra parameters depend on the spark type.
+            }
+        }
+
+        private readonly UnrealPackage map;
+        private readonly Dictionary<int,uint> drawFlags = new Dictionary<int,uint>();
+        private readonly Dictionary<string, string> files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, UnrealPackage> opened = new Dictionary<string, UnrealPackage>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, Dictionary<string, PackageExport>> exports = new Dictionary<string, Dictionary<string, PackageExport>>(StringComparer.OrdinalIgnoreCase);
+
+        public SurfaceTextures(UnrealPackage map)
+        {
+            this.map = map;
+            string root = Directory.GetParent(Path.GetDirectoryName(map.Path)).FullName;
+            foreach (string folder in new[] {"Textures", "System"})
+            {
+                string dir = Path.Combine(root, folder);
+                if (!Directory.Exists(dir)) continue;
+                foreach (string path in Directory.GetFiles(dir))
+                    if (String.Equals(Path.GetExtension(path), folder == "System" ? ".u" : ".utx", StringComparison.OrdinalIgnoreCase))
+                        files[Path.GetFileNameWithoutExtension(path)] = path;
+            }
+        }
+
+        private static string ObjectPath(UnrealPackage p, int reference)
+        {
+            var path = new List<string>();
+            while (reference != 0)
+            {
+                if (path.Count > 64) throw new InvalidDataException("Cyclic object path");
+                path.Add(p.ObjectName(reference));
+                reference = reference > 0 ? p.Exports[reference - 1].OuterIndex : p.Imports[-reference - 1].OuterIndex;
+            }
+            path.Reverse();
+            return String.Join(".", path.ToArray());
+        }
+
+        public SurfaceImage Read(int reference, bool masked)
+        {
+            return Read(map, reference, masked, 0);
+        }
+
+        internal (int Width, int Height, byte[] Palette, FireSpark[] Sparks) ReadFire(int reference)
+        {
+            var package = map;
+            var export = Resolve(ref package, reference);
+            if (package.ClassName(export) != "FireTexture") throw new InvalidDataException(export.Name);
+            using var reader = new BinaryReader(new MemoryStream(package.ReadPayload(export)));
+            if (package.Version == 115) UnrealPackage.Compact(reader);
+            Header(package, reader, out int palette, out int format, out int source);
+            if (format != 0 || palette <= 0 || source != 0 || reader.ReadByte() != 1)
+                throw new InvalidDataException(export.Name + " fire texture header");
+            if (package.Version >= 63) reader.ReadInt32();
+            if (UnrealPackage.Compact(reader) != 0) throw new InvalidDataException(export.Name + " fire texture mip");
+            int width = reader.ReadInt32(), height = reader.ReadInt32();
+            if (width <= 0 || height <= 0 || width > 256 || height > 256)
+                throw new InvalidDataException(export.Name + " fire texture size");
+            return (width, height, ReadPalette(package, palette), ReadFireSparks(reader, export.Name));
+        }
+
+        private static FireSpark[] ReadFireSparks(BinaryReader reader, string name)
+        {
+            reader.ReadUInt16(); // Mip width and height exponents.
+            int count = UnrealPackage.Compact(reader);
+            if (count < 0 || count > (reader.BaseStream.Length - reader.BaseStream.Position) / 8)
+                throw new InvalidDataException(name + " spark count");
+            var sparks = new FireSpark[count];
+            for (int i = 0; i < sparks.Length; i++) sparks[i] = new FireSpark(reader);
+            return sparks;
+        }
+
+        private static byte[] ReadPalette(UnrealPackage package, int reference)
+        {
+            using var reader = new BinaryReader(new MemoryStream(package.ReadPayload(package.Exports[reference - 1])));
+            if (package.Version == 115) UnrealPackage.Compact(reader);
+            Header(package, reader, out _, out _, out _);
+            if (UnrealPackage.Compact(reader) != 256) throw new InvalidDataException("Palette size");
+            var table = reader.ReadBytes(1024);
+            if (table.Length != 1024) throw new InvalidDataException("Incomplete palette");
+            return table;
+        }
+
+        private SurfaceImage Read(UnrealPackage p, int reference, bool masked, int depth)
+        {
+            if (depth > 8) throw new InvalidDataException("Texture source cycle");
+            if (reference == 0) return null;
+            var e = Resolve(ref p, reference);
+            return ReadBitmap(p, e, masked, depth);
+        }
+
+        internal (int Width, int Height, byte[] Blocks) ReadDxt5(int reference)
+        {
+            var package = map;
+            var export = Resolve(ref package, reference);
+            using var reader = new BinaryReader(new MemoryStream(package.ReadPayload(export)));
+            if (package.Version == 115) UnrealPackage.Compact(reader);
+            Header(package, reader, out _, out _, out _, out int compressedFormat);
+            // HP2 uses format 7 for DXT5 in a second mip array after the palette mips.
+            if (compressedFormat != 7 || package.Version != 115)
+                throw new NotSupportedException("DXT5 texture: " + export.Name);
+            int mipCount = UnrealPackage.Compact(reader);
+            if (mipCount < 0 || mipCount > 15) throw new InvalidDataException(export.Name);
+            for (int mip = 0; mip < mipCount; mip++)
+            {
+                reader.ReadInt32();
+                int length = UnrealPackage.Compact(reader);
+                if (length < 0 || length > reader.BaseStream.Length - reader.BaseStream.Position - 10)
+                    throw new InvalidDataException(export.Name);
+                reader.BaseStream.Position += length + 10; // USize, VSize, UBits, VBits
+            }
+            if (UnrealPackage.Compact(reader) <= 0) throw new InvalidDataException("No DXT5 mips: " + export.Name);
+            reader.ReadInt32();
+            int size = UnrealPackage.Compact(reader);
+            if (size <= 0 || size > reader.BaseStream.Length - reader.BaseStream.Position - 10)
+                throw new InvalidDataException(export.Name);
+            var blocks = reader.ReadBytes(size);
+            int width = reader.ReadInt32(), height = reader.ReadInt32();
+            if (width <= 0 || height <= 0 || width > 16384 || height > 16384 ||
+                ((width + 3) / 4) * ((height + 3) / 4) * 16 != size)
+                throw new InvalidDataException("Invalid DXT5 dimensions: " + export.Name);
+            return (width, height, blocks);
+        }
+
+        public uint Flags(int reference)
+        {
+            if (reference == 0) return 0;
+            if (drawFlags.TryGetValue(reference, out uint flags)) return flags;
+            var p = map;
+            try
+            {
+                var e = Resolve(ref p, reference);
+                using (var r = new BinaryReader(new MemoryStream(p.ReadPayload(e))))
+                {
+                    if (p.Version == 115) UnrealPackage.Compact(r);
+                    flags = Header(p,r,out _,out _,out _);
+                }
+            }
+            catch (IOException) { flags = 0; }
+            catch (InvalidDataException) { flags = 0; }
+            drawFlags.Add(reference, flags);
+            return flags;
+        }
+
+        private PackageExport Resolve(ref UnrealPackage p, int reference)
+        {
+            PackageExport e;
+            if (reference > 0) e = p.Exports[reference - 1];
+            else
+            {
+                string full = ObjectPath(p, reference);
+                int dot = full.IndexOf('.');
+                if (dot < 1) throw new InvalidDataException(full);
+                string package = full.Substring(0, dot);
+                if (!opened.TryGetValue(package, out p))
+                {
+                    string path;
+                    if (!files.TryGetValue(package, out path)) throw new FileNotFoundException(package);
+                    p = UnrealPackage.Open(path);
+                    opened.Add(package, p);
+                    var table = new Dictionary<string, PackageExport>(StringComparer.OrdinalIgnoreCase);
+                    for (int i = 0; i < p.Exports.Length; i++) table[ObjectPath(p, i + 1)] = p.Exports[i];
+                    exports.Add(package, table);
+                }
+                if (!exports[package].TryGetValue(full.Substring(dot + 1), out e)) throw new InvalidDataException(full);
+            }
+            return e;
+        }
+
+        private static uint Header(UnrealPackage p, BinaryReader r, out int palette, out int format, out int sourceTexture)
+            => Header(p, r, out palette, out format, out sourceTexture, out _);
+
+        private static uint Header(UnrealPackage p, BinaryReader r, out int palette, out int format,
+            out int sourceTexture, out int compressedFormat)
+        {
+            uint flags = 0;
+            sourceTexture = 0;
+            palette = 0;
+            format = 0;
+            compressedFormat = 0;
+            while (true)
+            {
+                string name = p.Names[UnrealPackage.Compact(r)];
+                if (name == "None") return flags;
+                byte info = r.ReadByte();
+                int type = info & 15;
+                if (type == 10) UnrealPackage.Compact(r);
+                int size;
+                switch ((info >> 4) & 7)
+                {
+                    case 0: size = 1; break;
+                    case 1: size = 2; break;
+                    case 2: size = 4; break;
+                    case 3: size = 12; break;
+                    case 4: size = 16; break;
+                    case 5: size = r.ReadByte(); break;
+                    case 6: size = r.ReadUInt16(); break;
+                    default: size = r.ReadInt32(); break;
+                }
+                if (type == 3)
+                {
+                    if ((info & 128) != 0) switch (name)
+                    {
+                        case "bMasked": flags |= 2u; break;
+                        case "bTransparent": flags |= 4u; break;
+                        case "bModulate": flags |= 0x40u; break;
+                        case "bFakeBackdrop": flags |= 0x80u; break;
+                        case "bTwoSided": flags |= 0x100u; break;
+                        case "bUnlit": flags |= 0x400000u; break;
+                        case "bAlphaBlend": flags |= 0x20000000u; break;
+                        case "bOcclude": flags |= 0x80000000u; break;
+                    }
+                    continue;
+                }
+                if ((info & 128) != 0)
+                {
+                    int index = r.ReadByte();
+                    if (index >= 128) r.ReadByte();
+                    if (index >= 192) r.ReadUInt16();
+                }
+                long end = r.BaseStream.Position + size;
+                if (size < 0 || end > r.BaseStream.Length) throw new InvalidDataException(name);
+                if (name == "Palette") palette = UnrealPackage.Compact(r);
+                if (name == "SourceTexture") sourceTexture = UnrealPackage.Compact(r);
+                if (name == "Format") format = r.ReadByte();
+                if (name == "CompFormat") compressedFormat = r.ReadByte();
+                r.BaseStream.Position = end;
+            }
+        }
+
+        private SurfaceImage ReadBitmap(UnrealPackage p, PackageExport e, bool masked, int depth)
+        {
+            using (var r = new BinaryReader(new MemoryStream(p.ReadPayload(e))))
+            {
+                int palette, format, sourceTexture;
+                if (p.Version == 115) UnrealPackage.Compact(r);
+                uint flags = Header(p, r, out palette, out format, out sourceTexture);
+                if (sourceTexture != 0) return Read(p, sourceTexture, masked, depth + 1);
+                if (r.ReadByte() == 0) throw new InvalidDataException("No mipmaps in " + e.Name);
+                if (p.Version >= 63) r.ReadInt32(); // lazy array end in package
+                int size = UnrealPackage.Compact(r);
+                if (size < 0 || size > r.BaseStream.Length - r.BaseStream.Position) throw new InvalidDataException(e.Name);
+                byte[] source = r.ReadBytes(size);
+                int width = r.ReadInt32(), height = r.ReadInt32();
+                if (width <= 0 || height <= 0 || width > 16384 || height > 16384) throw new InvalidDataException(e.Name);
+                int pixels = checked(width * height);
+                if (size == 0 && format == 0 && palette > 0 && p.ClassName(e) == "FireTexture")
+                {
+                    source = new byte[pixels];
+                    foreach (var spark in ReadFireSparks(r, e.Name))
+                    {
+                        for (int dy = -3; dy <= 3; dy++)
+                            for (int dx = -3; dx <= 3; dx++)
+                            {
+                                int sx = spark.X + dx, sy = spark.Y + dy;
+                                if (sx < 0 || sx >= width || sy < 0 || sy >= height) continue;
+                                int at = sy * width + sx;
+                                source[at] = (byte)Math.Max(source[at], spark.Heat / (1 + dx * dx + dy * dy));
+                            }
+                    }
+                    size = pixels;
+                }
+                if (format != 0 || palette <= 0 || size != pixels)
+                    throw new NotSupportedException(e.Name + " format=" + format + " palette=" + palette + " bytes=" + size + " dimensions=" + width + "x" + height);
+                byte[] rgba = new byte[checked(pixels * 4)];
+                var table = ReadPalette(p, palette);
+                for (int i = 0; i < pixels; i++)
+                {
+                    int src = source[i] * 4;
+                    int dst = i * 4;
+                    rgba[dst] = table[src];
+                    rgba[dst+1] = table[src+1];
+                    rgba[dst+2] = table[src+2];
+                    rgba[dst+3] = masked && source[i] == 0 ? (byte)0 :
+                        (flags & 0x20000000u) != 0 ? table[src+3] : (byte)255;
+                }
+                if (masked) ExtendMaskedEdges(rgba, source, width, height);
+                return new SurfaceImage { Name = e.Name, Width = width, Height = height, Rgba = rgba };
+            }
+        }
+
+        // Transparent palette entries can be bright green or black. Keep alpha untouched
+        // and extend the adjacent visible colours for bilinear filtering and mip generation.
+        private static void ExtendMaskedEdges(byte[] rgba, byte[] indices, int width, int height)
+        {
+            if (Array.IndexOf(indices, (byte)0) < 0) return;
+            var queue = new Queue<int>();
+            for (int i = 0; i < indices.Length; i++)
+            {
+                if (indices[i] == 0) continue;
+                int x = i % width;
+                if ((x > 0 && indices[i-1] == 0) || (x+1 < width && indices[i+1] == 0) ||
+                    (i >= width && indices[i-width] == 0) || (i+width < indices.Length && indices[i+width] == 0))
+                    queue.Enqueue(i);
+            }
+            while (queue.Count > 0)
+            {
+                int i = queue.Dequeue();
+                int x = i % width;
+                if (x > 0) Copy(i, i-1);
+                if (x+1 < width) Copy(i, i+1);
+                if (i >= width) Copy(i, i-width);
+                if (i+width < indices.Length) Copy(i, i+width);
+            }
+            void Copy(int from, int to)
+            {
+                if (indices[to] != 0) return;
+                indices[to] = indices[from];
+                int s = from * 4, d = to * 4;
+                rgba[d] = rgba[s]; rgba[d+1] = rgba[s+1]; rgba[d+2] = rgba[s+2];
+                queue.Enqueue(to);
+            }
+        }
+    }
+}
+
+

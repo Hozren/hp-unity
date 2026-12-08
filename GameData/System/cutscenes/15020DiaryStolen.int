@@ -1,0 +1,82 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Waitfor HarryShowUp
+line_2=Harry teleport Cutmark132
+line_3=Harry RunTo Cutmark131 Cutmark130
+line_4=Harry TurnTo Hermione
+line_5=Cue HarryHasArrived
+[Thread_1]
+line_0=Capture Ron
+line_1=Capture Hermione
+line_2=Capture Basilisk
+line_3=Capture BaseCam
+line_4=SetObjectiveId
+line_5=Hermione Teleport Cutmark128
+line_6=Ron Teleport Cutmark129
+line_7=Hermione Face Ron
+line_8=Ron Face Hermione
+line_9=BaseCam Target FlyTo Cutmark130
+line_10=BaseCam FlyTo ChadPreCutCameraPos38
+line_11=BaseCam FadeIn
+line_12=BaseCam FlyTo CutCameraPos38 Time=8 *
+line_13=Hermione Talk PC_Her_DiaryStolen_00 startanim=talk_smug
+line_14=Hermione Animate fidget_4 *
+line_15=Ron Talk PC_Ron_DiaryStolen_01 startanim=talk_dontknow
+line_16=Ron Animate fidget_4 *
+line_17=Hermione Talk PC_Her_DiaryStolen_02 startanim=talk_rhand *HermioneDone
+line_18=sleep 3
+line_19=cue HarryShowUp
+line_20=waitfor HarryHasArrived
+line_21=ReCapture Harry
+line_22=waitfor HermioneDone
+line_23=Ron TurnTo Harry *
+line_24=Hermione TurnTo Harry *
+line_25=Harry Talk PC_Hry_DiaryStolen_03 startanim=talk_flustered
+line_26=Ron Talk PC_Ron_DiaryStolen_04 startanim=fidget_1
+line_27=Hermione Talk PC_Her_DiaryStolen_05 startanim=talk_smugloop loopanim=talk_smugloop
+line_28=Harry Talk PC_Hry_DiaryStolen_06 startanim=talk_positive
+line_29=basecam FadeOut time=0 r=70 g=0 b=70 *
+line_30=BaseCam FlyTo BasiliskCameraPos3
+line_31=BaseCam Target FlyTo BasilCutMark3
+line_32=BaseCam FlyTo BasiliskCameraPos4 time=09 linear *
+line_33=BaseCam Target FlyTo BasilCutMark4 time=09 linear *
+line_34=basecam FadeOut r=70 g=0 b=70 a=140 *
+line_35=Sleep .25
+line_36=Basilisk Talk PC_Bas_DiaryStolen_07 *BasiliskDoneTalking
+line_37=Harry Animate fidget_1 rate=.5 *
+line_38=Ron animate fidget_3 rate=.75 *
+line_39=Hermione animate fidget_1 rate=.75 *
+line_40=Harry TurnTo BaseCam FollowPermanent
+line_41=waitfor BasiliskDoneTalking
+line_42=basecam FadeOut r=70 g=0 b=70
+line_43=Harry TurnTo Ron
+line_44=BaseCam Target FlyTo Cutmark130
+line_45=BaseCam FlyTo CutCameraPos38
+line_46=basecam FadeIn time=0
+line_47=Harry TurnTo Ron
+line_48=Harry Talk PC_Hry_DiaryStolen_08 startanim=talk_question
+line_49=Ron Talk PC_Ron_DiaryStolen_09 startanim=talk_dontknow
+line_50=Harry TurnTo Hermione
+line_51=BaseCam Target FlyTo Hermione Z=30
+line_52=BaseCam FlyTo Hermione X=36 Y=7 Z=30
+line_53=Hermione Talk PC_Her_DiaryStolen_10 startanim=talk_bothhands
+line_54=Hermione RunTo Cutmark133 *HerDoneRunning
+line_55=Sleep 0.5
+line_56=BaseCam Target FlyTo Cutmark130
+line_57=BaseCam FlyTo CutCameraPos38
+line_58=WaitFor HerDoneRunning
+line_59=Hermione Teleport HermioneLoc
+line_60=Ron Talk PC_Ron_DiaryStolen_11 startanim=talk_remember
+line_61=Harry TurnTo Ron
+line_62=Harry Talk PC_Hry_DiaryStolen_12 startanim=talk_remember
+line_63=Ron Talk PC_Ron_GoToHut_00
+line_64=Ron Talk PC_Ron_GetPoly_03 startanim=Idle
+line_65=SetObjectiveId PC_Hry_GoToHut_04
+line_66=Ron LeadActor Harry GryfCom RonToHutEnd *
+line_67=sleep 1
+line_68=trigger PinkLadyDoor
+line_69=Release Harry
+line_70=Release Ron
+line_71=Release Hermione
+line_72=Release Basilisk
+line_73=Release BaseCam

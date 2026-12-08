@@ -1,0 +1,41 @@
+[Thread_0]
+line_0=SetObjectiveId
+line_1=Capture Ron
+line_2=Capture Hermione
+line_3=Capture BaseCam
+line_4=Capture Harry
+line_5=Ron FlyTo cutmark21
+line_6=Hermione teleport cutmark20
+line_7=Hermione Face Ron
+line_8=Ron face Hermione
+line_9=Harry teleport cutmark23
+line_10=basecam flyto CutCameraPos5 *
+line_11=basecam target flyto Harry
+line_12=basecam fadein *
+line_13=Harry walkto cutmark22 *HarryDone1
+line_14=Basecam Target flyto Ron time=2 easebetween *
+line_15=sleep .5
+line_16=Hermione turnto harry follow*
+line_17=sleep 1
+line_18=Ron turnto harry follow *
+line_19=sleep .5
+line_20=Hermione Talk PC_Her_GoToHerb_01 startanim=talk_lhand *HermioneDone1
+line_21=waitfor HermioneDone1
+line_22=Hermione SetOnPatrolPointPath RonToDADAStart *
+line_23=Harry turnto ron follow *
+line_24=Ron Talk PC_Ron_GoToHerb_02 startanim=talk_rhand *RonDone1
+line_25=sleep 1
+line_26=BaseCam FlyTo Ron z=15 x=80 y=40
+line_27=BaseCam Target FlyTo Ron z=20
+line_28=waitfor RonDone1
+line_29=Hermione GotoState stateIdle
+line_30=Hermione Teleport HermioneLoc
+line_31=basecam flyto CutCameraPos5
+line_32=Basecam Target flyto Ron
+line_33=Ron leadactor harry GoToHerbStart KidsFromGyrfDormEnd *
+line_34=SetObjectiveId PC_Hry_GoToHerb2_03
+line_35=sleep .2
+line_36=Release Ron
+line_37=Release Hermione
+line_38=Release BaseCam
+line_39=Release Harry

@@ -1,0 +1,88 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Lockhart
+line_2=Capture Challengescoremanager
+line_3=Capture BaseCam
+line_4=If ChallengeIsFirstTime Cue FirstTimeThread
+line_5=If ChallengePreviouslyBeaten Cue BeatenThread
+line_6=If ChallengePreviouslyMastered Cue MasteredThread
+[Thread_1]
+line_0=WaitFor FirstTimeThread
+line_1=ReCapture Harry
+line_2=ReCapture Lockhart
+line_3=ReCapture challengescoremanager
+line_4=ReCapture BaseCam
+line_5=Sleep .11
+line_6=Harry walkto cutmark0 *
+line_7=Sleep 2
+line_8=Trigger EntryBars *
+line_9=BaseCam flyto cutcamerapos0 *
+line_10=BaseCam target flyto Harry staylocked *
+line_11=Lockhart Say PC_Gil_Chal1Ricta_01 *Lockdone1
+line_12=Sleep 3
+line_13=BaseCam flyto cutcamerapos1 *
+line_14=BaseCam target flyto Finalstar
+line_15=WaitFor Lockdone1
+line_16=Lockhart Say PC_Gil_Chal1Ricta_00
+line_17=BaseCam flyto cutcamerapos3 *
+line_18=BaseCam target flyto FirstStar
+line_19=Lockhart Say PC_Gil_Chal1Ricta_02 *Lockdone2
+line_20=BaseCam flyto cutcamerapos2 easebetween time=6
+line_21=Waitfor Lockdone2
+line_22=BaseCam flyto cutcamerapos0 *
+line_23=BaseCam target flyto Harry staylocked *
+line_24=BaseCam FlyTo BackCam EaseTo Time=10 *
+line_25=Lockhart Say PC_Gil_Chal1Ricta_03
+line_26=Lockhart Say PC_Gil_Chal1Ricta_05
+line_27=challengescoremanager beginchallenge *
+line_28=Release Lockhart
+line_29=Release Harry
+line_30=Release BaseCam
+line_31=Release challengescoremanager
+line_32=ForceFinish
+[Thread_2]
+line_0=WaitFor BeatenThread
+line_1=ReCapture Harry
+line_2=ReCapture Lockhart
+line_3=ReCapture challengescoremanager
+line_4=ReCapture BaseCam
+line_5=Sleep .11
+line_6=Harry walkto cutmark0 *
+line_7=Sleep 2
+line_8=BaseCam flyto cutcamerapos0 *
+line_9=BaseCam target flyto Harry staylocked *
+line_10=Lockhart Say PC_Gil_Chal1Ricta_06 *Lockdone1
+line_11=Sleep 3
+line_12=WaitFor Lockdone1
+line_13=BaseCam FlyTo BackCam EaseTo Time=10 *
+line_14=Lockhart Say PC_Gil_Chal1Ricta_05
+line_15=challengescoremanager beginchallenge *
+line_16=Release Lockhart
+line_17=Release Harry
+line_18=Release BaseCam
+line_19=Release challengescoremanager
+line_20=ForceFinish
+[Thread_3]
+line_0=WaitFor MasteredThread
+line_1=ReCapture Harry
+line_2=ReCapture Lockhart
+line_3=ReCapture challengescoremanager
+line_4=ReCapture BaseCam
+line_5=Sleep .11
+line_6=Harry walkto cutmark0 *
+line_7=Sleep 2
+line_8=BaseCam flyto cutcamerapos0 *
+line_9=BaseCam target flyto Harry staylocked *
+line_10=Lockhart Say PC_Gil_Chal1Ricta_22 *Lockdone1
+line_11=Sleep 3
+line_12=Waitfor Lockdone1
+line_13=BaseCam flyto cutcamerapos0 *
+line_14=BaseCam target flyto Harry staylocked *
+line_15=BaseCam FlyTo BackCam EaseTo Time=10 *
+line_16=Lockhart Say PC_Gil_Chal1Ricta_23
+line_17=challengescoremanager beginchallenge *
+line_18=Release Lockhart
+line_19=Release Harry
+line_20=Release BaseCam
+line_21=Release challengescoremanager
+line_22=ForceFinish

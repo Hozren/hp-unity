@@ -1,0 +1,64 @@
+[Thread_0]
+line_0=Capture Narrator
+line_1=Capture basecam
+line_2=Capture Harry
+line_3=Capture Ron
+line_4=Capture Hermione
+line_5=SetObjectiveId
+line_6=Ron FlyTo RonStart
+line_7=Hermione teleport HermioneStart
+line_8=Hermione Face Ron
+line_9=Ron face Hermione
+line_10=Harry teleport HarryStart
+line_11=basecam flyto CameraStart *
+line_12=basecam target flyto CameraTarget1
+line_13=BaseCam FlyTo CameraEnd Time=19 linear *
+line_14=basecam fadein *
+line_15=Narrator Talk PC_Nar_TransJ_00
+line_16=basecam flyto CameraStart3 *
+line_17=basecam target flyto CameraTarget3
+line_18=BaseCam FlyTo CameraEnd3 Time=12 easeto *
+line_19=BaseCam Target FlyTo CameraTarget4 time=12 easeto *
+line_20=Narrator Talk PC_Nar_TransJ_01
+line_21=BaseCam FlyTo CameraStart2
+line_22=BaseCam Target FlyTo CameraTarget2
+line_23=BaseCam FlyTo CameraEnd2 time=18 easeto *
+line_24=BaseCam Target FlyTo RonEnd time=10 easeto *
+line_25=Harry walkto HarryEnd *HarryDone
+line_26=sleep .2
+line_27=Hermione WalkTo HermioneEnd *HermioneDone
+line_28=Ron WalkTo RonEnd *RonDone
+line_29=Narrator Talk PC_Nar_TransJ_02
+line_30=Narrator Talk PC_Nar_TransJ_03 *NarDone
+line_31=Waitfor HarryDone
+line_32=Harry Turnto Hermione Follow
+line_33=Waitfor HermioneDone
+line_34=Hermione turnto harry follow
+line_35=Waitfor RonDone
+line_36=Ron turnto harry follow
+line_37=waitfor NarDone
+line_38=sleep .5
+line_39=Hermione talk PC_Her_LastTask_00
+line_40=Harry TurnTo Ron Follow *
+line_41=Ron Animate talk_remember *
+line_42=Ron say PC_Ron_LastTask_01
+line_43=sleep .5
+line_44=Ron SetOnPatrolPointPath GoToHCCStart *
+line_45=sleep .5
+line_46=Hermione Talk PC_Her_LastTask_02 *HermDone
+line_47=Hermione animate talk_rhand
+line_48=Harry TurnTo Hermione Follow *
+line_49=sleep 1
+line_50=Hermione Animate pointright *
+line_51=Basecam flyto Hermione x=100 z=25 y=-25
+line_52=Basecam target Flyto Hermione z=20
+line_53=waitfor HermDone
+line_54=sleep .5
+line_55=Hermione SetOnPatrolPointPath GoToHCCStart *
+line_56=Release Ron
+line_57=Release Hermione
+line_58=SetObjectiveId PC_Hry_LastChance_08
+line_59=sleep .2
+line_60=release harry
+line_61=release basecam
+line_62=Release Narrator

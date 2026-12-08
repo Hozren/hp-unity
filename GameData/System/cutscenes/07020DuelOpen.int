@@ -1,0 +1,63 @@
+[Thread_0]
+line_0=SetObjectiveId
+line_1=Capture Harry
+line_2=Harry RunTo FAHARRYGETHERE
+line_3=Harry TurnTo AfterAdv3HermioneLoc1
+line_4=WaitFor HarryTalk1
+line_5=Harry Talk PC_Hry_DuelOpen_10 startanim=talk_bothhands
+line_6=Cue HerTalk1
+line_7=WaitFor HerTakeIngredient
+line_8=Harry GiveHermioneBicorn
+line_9=WaitFor GMaleArrive
+line_10=Harry TurnTo GMaleGry4 Follow *
+line_11=WaitFor CutEnd
+line_12=Release Harry
+[Thread_1]
+line_0=Capture BaseCam
+line_1=BaseCam FlyTo AfterAdv3CamLoc1
+line_2=BaseCam Target FlyTo AfterAdv3Focus1
+line_3=WaitFor GMaleComeOnIn
+line_4=BaseCam FlyTo AfterAdv3CamLoc2 Time=3
+line_5=Cue RemoveHermione
+line_6=WaitFor CutEnd
+line_7=BaseCam GoHome
+line_8=Release BaseCam
+[Thread_2]
+line_0=Capture Hermione
+line_1=Hermione Teleport AfterAdv3HermioneTelLoc *
+line_2=Hermione Face FAHARRYGETHERE *
+line_3=Hermione RunTo AfterAdv3HermioneLoc1
+line_4=Hermione TurnTo FAHARRYGETHERE
+line_5=Hermione Talk PC_Her_DuelOpen_09 startanim=fidget_1
+line_6=Cue HarryTalk1
+line_7=WaitFor HerTalk1
+line_8=Hermione Talk PC_Her_DuelOpen_11 startanim=fidget_2
+line_9=Cue HerTakeIngredient
+line_10=Hermione RunTo AfterAdv3HermioneTelLoc *
+line_11=Cue GMaleComeOnIn
+[Thread_3]
+line_0=WaitFor GMaleComeOnIn
+line_1=Sleep 1.0
+line_2=Capture GMaleGry4
+line_3=GMaleGry4 Teleport AfterAdv3GMaleGry4Loc1
+line_4=GMaleGry4 RunTo AfterAdv3GMaleGry4Loc2
+line_5=GMaleGry4 TurnTo FAHARRYGETHERE
+line_6=Cue GMaleArrive
+line_7=GMaleGry4 Talk PC_Grm_DuelOpen_00 startanim=talk_lhand
+line_8=ReCapture Harry
+line_9=Harry Talk PC_Hry_DuelOpen_07 startanim=talk_question
+line_10=GMaleGry4 Talk PC_Grm_DuelOpen_06 startanim=point_left
+line_11=SetObjectiveId PC_Hry_GoToDuel_01
+line_12=GMaleGry4 LeadActor Harry GoToDuelStart GreatHall *
+line_13=Release GMaleGry4
+line_14=Harry TurnTo GMaleGry4 Follow *
+line_15=SetObjectiveId PC_Hry_GoToDuel_01
+line_16=Sleep 2.0
+line_17=Cue CutEnd
+line_18=Release Harry
+[Thread_4]
+line_0=WaitFor RemoveHermione
+line_1=Capture Hermione
+line_2=ReCapture Hermione
+line_3=Hermione Teleport HermioneLOC
+line_4=Release Hermione

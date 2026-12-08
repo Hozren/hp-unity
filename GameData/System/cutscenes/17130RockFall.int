@@ -1,0 +1,81 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Ron
+line_2=Capture Lockhart
+line_3=Capture basecam
+line_4=Capture obliviateFX
+line_5=basecam flyto DuelCam01 *
+line_6=basecam target flyto DuelTarget01 *
+line_7=Lockhart TurnTo Ron *
+line_8=Harry RunTo HPoint01
+line_9=BaseCam Target FlyTo HPoint03
+line_10=BaseCam FlyTo UpThereMark01
+line_11=BaseCam FlyTo UpThereMark02 easeto time=4 *
+line_12=Ron TurnTo HPoint03
+line_13=Ron Talk PC_Ron_RockFall_00 startanim=talk_rhand
+line_14=Ron TurnTo Harry *
+line_15=Harry TurnTo Ron
+line_16=Sleep .75
+line_17=BaseCam FlyTo Lockhart x=40 z=32
+line_18=BaseCam Target FlyTo Lockhart z=32
+line_19=Sleep .5
+line_20=Lockhart TurnTo Ron
+line_21=sleep .5
+line_22=BaseCam Target FlyTo HPoint03
+line_23=BaseCam FlyTo UpThereMark02
+line_24=Harry WalkTo HPoint02 *HWalk
+line_25=Lockhart WalkTo AmbushPoint01 *WalkDone
+line_26=Lockhart say PC_Gil_RockFall_19
+line_27=WaitFor WalkDone
+line_28=Lockhart WalkTo HPoint00 *LockWalk
+line_29=Sleep .25
+line_30=BaseCam FlyTo Harry x=-48 z=32
+line_31=BaseCam Target FlyTo Harry z=32
+line_32=WaitFor LockWalk
+line_33=Lockhart Say PC_Gil_RockFall_23 *LockTalk
+line_34=LockHart Teleport LockTeleMark
+line_35=LockHart Face Harry
+line_36=Ron Teleport RonTeleMark
+line_37=Ron Face Lockhart
+line_38=WaitFor HWalk
+line_39=Harry TurnTo Ron
+line_40=WaitFor LockTalk
+line_41=Harry Talk PC_Hry_RockFall_10
+line_42=BaseCam FlyTo DuelCam01
+line_43=BaseCam Target FlyTo spawnTarget
+line_44=Ron animate Flinch *
+line_45=Lockhart Talk PC_Gil_RockFall_24 startanim=fidget_1 *
+line_46=Lockhart AttachActorToBone obliviateFX righthand
+line_47=sleep 2.2
+line_48=obliviateFX enableemission
+line_49=Lockhart Animate obliviate
+line_50=obliviateFX disableemission
+line_51=Trigger DuelDispatch *
+line_52=Sleep 1
+line_53=Harry animate look_frantic *
+line_54=Sleep 1
+line_55=Basecam flash *
+line_56=Trigger Quake *
+line_57=Harry RunTo HPoint02b
+line_58=BaseCam FlyTo HarryTarget1
+line_59=BaseCam Target FlyTo HarryCam1
+line_60=Harry Talk PC_Hry_RockFall_25 startanim=talk_dontknow
+line_61=Ron Talk PC_Ron_RockFall_26
+line_62=BaseCam FlyTo Harry x=-8 y=48 z=24
+line_63=BaseCam Target FlyTo Harry x=36 z=24
+line_64=Harry Talk PC_Hry_RockFall_27 startanim=talk_remember
+line_65=basecam target Flyto HarryTarget1 *
+line_66=basecam Flyto HarryCam2
+line_67=Harry Turnto Exit
+line_68=Harry Runto HPoint03 *
+line_69=sleep 2
+line_70=basecam target Flyto HarryTarget2 *
+line_71=basecam Flyto HarryCamEnd
+line_72=sleep 1
+line_73=Trigger EndDuelDoor *
+line_74=sleep 2
+line_75=Release Harry
+line_76=Release basecam
+line_77=Release Ron
+line_78=Release Lockhart
+line_79=Release obliviateFX

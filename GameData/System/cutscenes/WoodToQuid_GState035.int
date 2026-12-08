@@ -1,0 +1,38 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Woods
+line_2=Capture Basecam
+line_3=Woods teleport Quid_WoodTelLoc
+line_4=Harry Teleport HarryQuidStart
+line_5=Harry Face Quid_WoodTelLoc
+line_6=BaseCam flyto Quid_Cam1
+line_7=BaseCam Target FlyTo QuidTarget
+line_8=BaseCam FlyTo Quid_CamDues time=10 easeto *
+line_9=Woods RunTo Quid_WoodRunLoc1 *GFemGry1Done0
+line_10=sleep 1
+line_11=Harry WalkTo Quid_HarryRunLoc1 *HarryDone
+line_12=Basecam FadeIn *
+line_13=Waitfor GFemGry1Done0
+line_14=Woods turnto Harry followpermanent
+line_15=Woods talk PC_Owd_GoToQuid_00 startanim=wave *WoodDone1
+line_16=waitfor HarryDone
+line_17=Harry turnto woods followpermanent
+line_18=waitfor WoodDone1
+line_19=Harry say PC_Hry_GoToQuid_01
+line_20=BaseCam FlyTo Woods z=25 x=40 y=-10
+line_21=BaseCam Target FlyTo Woods z=25 x=13
+line_22=Woods talk PC_Owd_GoToQuid_02 startanim=talk_rhand
+line_23=BaseCam FlyTo Harry z=20 x=40 y=10
+line_24=BaseCam Target FlyTo Harry z=20 x=13
+line_25=Harry talk PC_Hry_GoToQuid_03 startanim=talk_dontknow
+line_26=BaseCam Target FlyTo QuidTarget
+line_27=BaseCam FlyTo Quid_CamDues
+line_28=Woods talk PC_Owd_GoToQuid_04 startanim=vendor_idle2
+line_29=Woods LeadActor Harry GoToQuidStart GoToQuidEnd *
+line_30=Release Woods
+line_31=sleep 1
+line_32=SetObjectiveId PC_Hry_GoToQuid2_07
+line_33=Harry StopTurnToFollowing
+line_34=Release Harry
+line_35=BaseCam GoHome
+line_36=Release Basecam

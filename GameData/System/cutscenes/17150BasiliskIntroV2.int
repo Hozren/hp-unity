@@ -1,0 +1,318 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Tom
+line_2=Capture Fawkes
+line_3=Capture Ginny
+line_4=Capture Basecam
+line_5=Capture Sword
+line_6=Capture HarGin
+line_7=Capture BasiliskFawkes
+line_8=capture MusicPlayer
+line_9=MusicPlayer PlayMusic Basil_cutscene_Pt1 fade=0
+line_10=Ginny FacialAnimsOff
+line_11=Harry Turnto Ginny
+line_12=basecam Flyto Harry x=40 z=20 y=10 *
+line_13=basecam target flyto harry z=20
+line_14=Capture Basilisk
+line_15=ginny teleport GinnyHiddenLoc
+line_16=HarGin Teleport HarGinVisibleLoc
+line_17=Harry say PC_Hry_BasiliskIntroV2_02
+line_18=Harry RunTo CutMark0 *
+line_19=sleep 1
+line_20=Harry teleport HarryHiddenLoc
+line_21=Harry RunTo HarryHiddenLoc *
+line_22=HarGin Animate Help *HarGinReadyToIdle
+line_23=sleep .04
+line_24=BaseCam FlyTo CamStartPosition
+line_25=BaseCam Target FlyTo HarGinVisibleLoc z=-15
+line_26=BaseCam FollowSpline CameraMoveToHarGin easeto start=CamStartPosition dest=CamEndPosition Time=10 accel=70 *Camdone
+line_27=sleep 4
+line_28=HarGin Say PC_Hry_BasiliskIntroV2_40 *HarryDoneTalking
+line_29=Tom flyto TomEnter
+line_30=Tom WalkTo Cutmark2 speed=50 *
+line_31=BaseCam Target FlyTo cutmark2 time=10 *
+line_32=sleep 3
+line_33=Tom FadeTo Opacity=0.6 Time=4.0 *
+line_34=waitfor HarryDoneTalking
+line_35=sleep 3
+line_36=Tom say PC_Tmr_BasiliskIntroV2_03 *TomasDone
+line_37=waitfor HarGinReadyToIdle
+line_38=HarGin Animate Hold_Ginny *
+line_39=waitfor TomasDone
+line_40=sleep .5
+line_41=Harry say PC_Hry_BasiliskIntroV2_04
+line_42=Tom Talk PC_Tmr_BasiliskIntroV2_05 *Tomduntalkin
+line_43=sleep 1.3
+line_44=basecam target flyto tom z=20
+line_45=basecam flyto tom x=50 z=10
+line_46=basecam target flyto tom z=20 fixed time=6 *
+line_47=basecam flyto tom x=40 z=18 fixed time=6 *camdonemovin
+line_48=HarGin Teleport GinnyHarryHiddenLoc
+line_49=Harry Teleport CutMark0
+line_50=Harry face Tom follow *
+line_51=Ginny Teleport GinnyVisibleLoc
+line_52=waitfor Tomduntalkin
+line_53=sleep .5
+line_54=Tom Talk PC_Tmr_BasiliskIntroV2_07 *tomDone1
+line_55=sleep 2
+line_56=Tom Turnto Diary rate .7
+line_57=waitfor camdonemovin
+line_58=Tom WalkTo Cutmark6 speed=60 *TomDun
+line_59=sleep 1.5
+line_60=basecam FlyTo DiaryCam
+line_61=BaseCam Target FlyTo CutMark4
+line_62=basecam FlyTo DiaryCam2 time=10 linear *
+line_63=waitfor TomDun
+line_64=Tom Turnto Diary
+line_65=Harry PlayFacialAnim happy
+line_66=waitfor tomDone1
+line_67=sleep .5
+line_68=Tom Talk PC_Tmr_BasiliskIntroV2_33 startanim=talk_LHand
+line_69=basecam flyto Harry x=40 z=20 *
+line_70=basecam target flyto harry z=20
+line_71=sleep .5
+line_72=Harry Say PC_Hry_BasiliskIntroV2_41
+line_73=Tom walkto TomTurnToHarry speed=40 *TomDonewalkun
+line_74=sleep .2
+line_75=basecam flyto cutcamerapos2 *
+line_76=basecam target flyto cutmark1
+line_77=waitfor TomDonewalkun
+line_78=Tom FacialAnimsOff
+line_79=Tom turnto Harry
+line_80=Tom Animate talk_Voldemort *
+line_81=Tom Say PC_Tmr_BasiliskIntroV2_11 *VoldemortDoneRevealing
+line_82=sleep 3
+line_83=Harry PlayFacialAnim sad
+line_84=basecam flyto tom x=43 z=25 y=-10 *
+line_85=basecam target flyto tom z=25 x=15
+line_86=basecam flyto tom x=40 z=25 y=-2 time=7 easeto *
+line_87=sleep 2
+line_88=MusicPlayer PlayMusic StopMusic fade=5
+line_89=sleep 2.5
+line_90=Tom FadeTo Opacity=0.9 Time=.5 *
+line_91=sleep .5
+line_92=trigger ThunderSound
+line_93=MusicPlayer PlayMusic sm_wwa_willowLevel1Stab_01
+line_94=waitfor VoldemortDoneRevealing
+line_95=basecam flyto Harry x=70 z=23 *
+line_96=basecam target flyto harry z=20 *
+line_97=BaseCam FOV Angle=50 *
+line_98=BaseCam FOV Angle=90 easeto Time=3 *camdonzooming
+line_99=BaseCam Target FlyTo Harry z=28 time=3 easeto *
+line_100=basecam flyto Harry x=30 z=28 time=3 easeto *
+line_101=Harry animate talk_negative loop *
+line_102=sleep 1
+line_103=Harry Talk PC_Hry_BasiliskIntroV2_13 *
+line_104=MusicPlayer PlayMusic StopMusic fade=3
+line_105=waitfor camdonzooming
+line_106=Tom FacialAnimsOn
+line_107=Tom animate evil_laugh rate=.8 *
+line_108=Tom say PC_Vol_BasiliskIntroV2_44 *TomDonLaughing
+line_109=basecam flyto CutCameraPosWide *
+line_110=basecam target flyto Cutmark2
+line_111=BaseCam FlyTo CutCameraPosWide z=-200 time=10 linear *
+line_112=sleep .5
+line_113=MusicPlayer PlayMusic Basil_cutscene_Pt2
+line_114=waitfor TomDonLaughing
+line_115=Tom Talk PC_Vol_BasiliskIntroV2_45 startanim=talk_greatest *TomDoneGloating
+line_116=sleep 2
+line_117=basecam flyto tom x=40 z=18 y=-10 *
+line_118=basecam target flyto tom z=22 x=20
+line_119=Harry animate idle *
+line_120=sleep 5
+line_121=basecam flyto tom x=-40 z=30 y=-20 *
+line_122=basecam target flyto Harry
+line_123=sleep 4
+line_124=Harry PlayFacialAnim Mad
+line_125=basecam flyto Harry x=40 z=20 *
+line_126=basecam target flyto harry z=20
+line_127=waitfor TomDoneGloating
+line_128=Harry Talk PC_Hry_BasiliskIntroV2_21 startanim=talk_flustered
+line_129=Harry PlayFacialAnim Mad
+line_130=basecam flyto tom x=40 z=18 y=-10 *
+line_131=basecam target flyto tom z=22 x=20
+line_132=Tom talk PC_Vol_BasiliskIntroV2_46 startanim=talk_gone *VoleDoneThreatening
+line_133=sleep 3
+line_134=basecam flyto cutcamerapos2 *
+line_135=basecam target flyto cutmark1
+line_136=sleep 5
+line_137=basecam flyto tom x=40 z=18 y=-10 *
+line_138=basecam target flyto tom z=22 x=20
+line_139=sleep 3
+line_140=MusicPlayer PlayMusic StopMusic fade=4
+line_141=trigger GrateSound
+line_142=waitfor VoleDoneThreatening
+line_143=trigger Grate
+line_144=Tom PlayFacialAnim sad
+line_145=Tom animate lookup *TomDoneLooking
+line_146=Capture FawkesFire
+line_147=Fawkes AttachActorToBone Sword weapon
+line_148=Fawkes AttachActorToBone FawkesFire bip01
+line_149=FawkesFire EnableEmission
+line_150=Fawkes FollowSpline FawkesFlyInPoints easefrom start=FawkesStartPosition dest=FawkesEndPosition Time=15 accel=70 align *FawkesDOne
+line_151=sleep 1
+line_152=basecam target flyto Fawkes StayLocked *
+line_153=basecam flyto CutCameraPos1 time=5
+line_154=Harry Turnto Fawkes follow *
+line_155=Tom TurnTo Fawkes follow *
+line_156=sleep 1.5
+line_157=basecam flyto tom x=40 z=18 *
+line_158=basecam target flyto tom z=25 x=15
+line_159=Tom say PC_Vol_BasiliskIntroV2_47 startanim=lookuppoint
+line_160=basecam flyto CutCameraPos1 *
+line_161=basecam target flyto Sword StayLocked *
+line_162=Harry Say PC_Hry_BasiliskIntroV2_39
+line_163=BaseCam Target FlyTo DiePoint time=4 *
+line_164=sleep 2
+line_165=Fawkes UnAttachActor Sword
+line_166=trigger DropSwordSound
+line_167=sleep 1
+line_168=trigger SwordLandsSound
+line_169=sleep .5
+line_170=Harry RunTo SwordMark *HarrydunRun
+line_171=Tom setidle Idle
+line_172=Tom Turnto sword
+line_173=sleep .3
+line_174=basecam flyto tom x=40 z=18 *
+line_175=basecam target flyto tom z=25
+line_176=Tom Talk PC_Vol_BasiliskIntroV2_48 startanim=talk_voldemort *TomDoneDude
+line_177=waitfor HarrydunRun
+line_178=Harry Face Tom
+line_179=Harry Face Tom
+line_180=harry ToggleUseSword *
+line_181=sword teleport CutMark10
+line_182=sleep 2
+line_183=Harry animate goyle_standup rate=.8 *HarryDonePickingUpSword
+line_184=sleep 1.3
+line_185=basecam flyto tom x=-40 z=30 y=-15 *
+line_186=basecam target flyto Harry
+line_187=waitfor HarryDonePickingUpSword
+line_188=Harry animate swordaim loop *
+line_189=Harry SetIdle swordaim
+line_190=Waitfor TomDoneDude
+line_191=Tom WalkTo TomTurnToBask
+line_192=Tom TurnTo CutMark4
+line_193=waitfor FawkesDOne
+line_194=fawkes teleport FawkesTemporaryHidyHole
+line_195=slomo .6
+line_196=BaseCam FlyTo BasilCamPos
+line_197=BaseCam Target FlyTo CutMark4
+line_198=tom animate summon rate=.8 *
+line_199=Harry walkto HarryBaskEntersMark
+line_200=Harry turnto TomTurnToBask *
+line_201=basecam flyto tom x=50 z=16 *
+line_202=basecam target flyto tom z=25 x=15
+line_203=Tom say PC_Vol_BasiliskIntroV2_49 *NoOneSaysAnythingForALongTime-Eric
+line_204=sleep 1.7
+line_205=Basecam target flyto BasilScreamTarget
+line_206=BaseCam FlyTo BasilCamPosEnd time=6 *
+line_207=Harry TurnTo cutmark4 *
+line_208=sleep 1
+line_209=trigger BasilSniffSound
+line_210=sleep 1
+line_211=trigger HiddenGearSound
+line_212=sleep 1
+line_213=trigger BasilHissSound
+line_214=sleep 1
+line_215=trigger HiddenGearSound
+line_216=MusicPlayer PlayMusic Enter-Basilisk fade=0
+line_217=basilisk teleport BaskIN
+line_218=basilisk FlyTo CutMark4 Time=.5
+line_219=trigger BasilHissSound
+line_220=Basilisk animate Entrance *BaskDoneEntering
+line_221=sleep 1.5
+line_222=trigger BasilOutHoleSound
+line_223=basecam shake time=2.4 *
+line_224=BaseCam Target FlyTo BasilCUTarget
+line_225=BaseCam FlyTo BasilCUCam
+line_226=BaseCam FlyTo BasilScreamCam Time=4 easeto *
+line_227=BaseCam Target FlyTo BasilScreamTarget Time=4 easeto *
+line_228=sleep 3.2
+line_229=trigger BasilOutHoleSound2
+line_230=basecam shake time=2.2 *
+line_231=sleep 1.1
+line_232=slomo 1
+line_233=basecam flyto tom x=40 z=18 *
+line_234=basecam target flyto tom z=25
+line_235=Basilisk animate idle loop *
+line_236=Tom Talk PC_Vol_BasiliskIntroV2_50 startanim=talk_killhim
+line_237=Fawkes FlyTo FawkesFlyInStartMark
+line_238=Fawkes Face Basilisk
+line_239=Fawkes flyto FawkesFlyInEndMark linear Time=6 *
+line_240=trigger ScreechSound
+line_241=Tom animate lookup *TomDoneLooking
+line_242=sleep .5
+line_243=BaseCam Target FlyTo Fawkes z=25 StayLocked
+line_244=BaseCam FlyTo Fawkes x=115 z=-10 y=20 StayLocked
+line_245=BaseCam FlyTo Fawkes x=115 z=-10 y=-20 StayLocked Linear Time=4 *
+line_246=Basilisk teleport BaskHiddenLoc
+line_247=BasiliskFawkes teleport cutmark4
+line_248=sleep 2
+line_249=slomo .3
+line_250=sleep .6
+line_251=slomo .2
+line_252=Fawkes animate attackdive Loop *
+line_253=trigger ScreechSound
+line_254=sleep .2
+line_255=BasiliskFawkes Animate attack *
+line_256=capture SpewEyeGoo
+line_257=capture SpewEyeGoo2
+line_258=BasiliskFawkes AttachActorToBone SpewEyeGoo Bone118
+line_259=BasiliskFawkes AttachActorToBone FawkesFire bip01
+line_260=Tom animate lookuploop loop *
+line_261=BaseCam FlyTo BlindBaskCUCamPos
+line_262=BaseCam target flyto DiaryCamTarget
+line_263=slomo .6
+line_264=BaseCam FlyTo EForEveryoneCamPos easeto time=2 *
+line_265=BaseCam target flyto DiaryCamTarget z=-15 easeto time=2 *
+line_266=fawkes flyto CutMark9
+line_267=sleep .4
+line_268=sleep .8
+line_269=trigger EyeStabSound
+line_270=basecam shake time=2 *
+line_271=sleep .5
+line_272=trigger BasilBlindedSound
+line_273=SpewEyeGoo DisableEmission
+line_274=MusicPlayer PlayMusic StopMusic fade=2
+line_275=sleep 1
+line_276=MusicPlayer PlayMusic Basil_cutscene_Pt3_Fawkes_eye_poke fade=0
+line_277=sleep 1
+line_278=trigger EyeStabSound
+line_279=basecam shake time=2 *
+line_280=sleep .5
+line_281=trigger BasilBlindedSound
+line_282=slomo 1
+line_283=Tom Talk PC_Tmr_VoldRevealedV2_05 startanim=talk_smellhim *TomDonTalking
+line_284=sleep 3
+line_285=basecam flyto tom x=40 z=18 *
+line_286=basecam target flyto tom z=25
+line_287=Basilisk AttachActorToBone SpewEyeGoo Bone118
+line_288=Basilisk AttachActorToBone SpewEyeGoo2 Bone144
+line_289=BasiliskFawkes teleport BaskFawkesHiddenLoc
+line_290=Basilisk teleport cutmark4
+line_291=Basilisk animate idle rate=.2 *
+line_292=sleep 3
+line_293=BaseCam PlayMusic stopmusic fade=3
+line_294=BaseCam FlyTo BasilCamPos
+line_295=BaseCam target FlyTo CutMark4
+line_296=Tom walkto Cutmark7 *Tomdoneleaving
+line_297=Tom FadeTo Opacity=0.1 Time=3.0 *
+line_298=sleep 1.5
+line_299=Release Harry
+line_300=Release basilisk
+line_301=Release basecam
+line_302=Release Ginny
+line_303=Release Sword
+line_304=Release HarGin
+line_305=Release BasiliskFawkes
+line_306=release FawkesFire
+line_307=MusicPlayer PlayMusic Basil_fight_phase1 fade=0
+line_308=release MusicPlayer
+line_309=Trigger BasiliskEncounterTag *
+line_310=release SpewEyeGoo
+line_311=Release SpewEyeGoo2
+line_312=waitfor Tomdoneleaving
+line_313=tom teleport Cutmark8
+line_314=Tom turnto Harry Follow *
+line_315=Tom FadeTo Opacity=0.8 Time=3.0
+line_316=release tom

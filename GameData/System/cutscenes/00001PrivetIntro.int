@@ -1,0 +1,149 @@
+[Thread_0]
+line_0=capture basecam
+line_1=Capture Owl
+line_2=/*
+line_3=*/
+line_4=basecam target FlyTo StartTargetPosition *
+line_5=BaseCam FlyTo StartCranePosition
+line_6=trigger MusicTrigger
+line_7=sleep 1
+line_8=Cue DoneWithTitleScreens
+line_9=BaseCam FadeIn Time=2 *
+line_10=sleep 1.5
+line_11=Owl flyto owlstart
+line_12=Owl FollowSpline OwlPath start=Owlstart speed=250 align *
+line_13=sleep 3
+line_14=trigger OwlHootSound
+line_15=BaseCam FollowSpline CameraCrane EaseBetween start=StartCranePosition dest=EndCranePosition Time=18 accel=40 *
+line_16=sleep 1
+line_17=BaseCam Target FollowSpline TargetPath EaseBetween start=StartTargetPosition dest=EndTargetPosition Time=12 accel=60 *
+line_18=Sleep 8.3
+line_19=basecam fadeout r=160 g=160 b=220 Time=.5
+line_20=sleep .1
+line_21=basecam fadein Time=.5
+line_22=waitfor dobbyappear
+line_23=sleep 5
+line_24=BaseCam FlyTo CutcameraPos2
+line_25=basecam target flyto dobby z=15 x=10 *
+line_26=waitfor dobbyTalk
+line_27=sleep 3
+line_28=BaseCam Target FlyTo Dobby z=10 *
+line_29=BaseCam FlyTo Dobby x=65 z=10 *
+line_30=BaseCam FlyTo Dobby x=55 z=15 easeto time=8 *
+line_31=waitfor DobbyDoneAgain
+line_32=sleep .5
+line_33=BaseCam target flyto Harry x=50 z=20 *
+line_34=basecam flyto Harry x=50 y=90 z=30
+line_35=release Owl
+line_36=cue Thread0BasecamDone
+[Thread_1]
+line_0=waitfor DoneWithTitleScreens
+line_1=capture harry
+line_2=Harry HideWeapon
+line_3=harry changegamestate gstate000
+line_4=harry teleport cutmark12
+line_5=harry face cutmark23
+line_6=Sleep 18.5
+line_7=Harry animate LeanOnWindow
+line_8=Harry walkto cutmark9
+line_9=harry Turnto cutmark29
+line_10=Harry animate Look_Mirror *HarryDone1
+line_11=sleep 3
+line_12=cue DobbyAppear
+line_13=waitfor HarryDone1
+line_14=harry turnto dobby
+line_15=sleep 1
+line_16=harry walkto cutmark30
+line_17=harry TurnTo dobby
+line_18=cue Thread1HarryDone
+[Thread_2]
+line_0=capture Narrator
+line_1=waitfor DoneWithTitleScreens
+line_2=sleep 9
+line_3=Narrator say PC_Nar_PrivetIntro_57
+line_4=sleep 1
+line_5=Narrator say PC_Nar_PrivetIntro_58
+line_6=sleep .5
+line_7=Narrator say PC_Nar_PrivetIntro_59
+line_8=Cue DobbyTalk
+line_9=cue Thread2NarratorDone
+[Thread_3]
+line_0=capture dobby
+line_1=waitfor DobbyAppear
+line_2=trigger SpawnPreDobbyParticles
+line_3=Trigger DobbySparklesSound
+line_4=sleep 2
+line_5=trigger DobbyAppearSound
+line_6=sleep .3
+line_7=trigger SpawnExplosionParticles
+line_8=dobby teleport cutmark7
+line_9=dobby face harry follow
+line_10=dobby animate appear
+line_11=dobby animate Introduce rate=.8 *
+line_12=sleep 2
+line_13=waitfor DobbyTalk
+line_14=Dobby say PC_Dob_PrivetIntro_61 *DobbyDone
+line_15=sleep 1
+line_16=Dobby Animate shakeheadnostart
+line_17=Dobby Animate shakeheadnoloop loop rate=.7
+line_18=sleep 1
+line_19=Dobby Animate shakeheadnoend
+line_20=waitfor DobbyDone
+line_21=cue DobbyDone1
+line_22=Dobby Talk PC_Dob_PrivetIntro_63 startanim=talk3
+line_23=cue DobbyDoneAgain
+line_24=Dobby animate dissapear *
+line_25=sleep .3
+line_26=trigger DobbyDisAppearSound
+line_27=sleep 1
+line_28=trigger SpawnExplosionParticles
+line_29=dobby teleport cutmark17
+line_30=cue DobbyGone
+line_31=Release Dobby
+line_32=cue Thread3DobbyDone
+[Thread_4]
+line_0=waitfor DobbyGone
+line_1=recapture basecam
+line_2=recapture harry
+line_3=Harry face cutmark7
+line_4=capture FordAnglia
+line_5=recapture Narrator
+line_6=sleep .5
+line_7=Harry animate Look_Frantic rate=.8 *
+line_8=sleep .8
+line_9=basecam FlyTo cutcamerapos7 *
+line_10=basecam target FlyTo harry x=40
+line_11=sleep 1
+line_12=Narrator say PC_Nar_PrivetIntro_64 *NarDone1
+line_13=BaseCam FadeOut time=1
+line_14=FordAnglia teleport cutmarkFord
+line_15=FordAnglia MatchRot FLyingCarStartPoint *
+line_16=FordAnglia flyto FLyingCarStartPoint easeto Time=5 *CarMadeIt
+line_17=Basecam flyto CutCameraPos10 *
+line_18=Basecam target Flyto FLyingCarStartPoint
+line_19=harry walkto cutmark12
+line_20=BaseCam FadeIn Time=1
+line_21=waitfor CarMadeIt
+line_22=harry teleport cutmark19
+line_23=trigger BedroomBars
+line_24=sleep 1.5
+line_25=FordAnglia FollowSpline FLyingCarPath start=FLyingCarStartPoint dest=FLyingCarEndPoint easefrom Time=18 accel=90 align *
+line_26=sleep 3
+line_27=Basecam target Flyto CutMark0 Time=7 *
+line_28=sleep 1
+line_29=Basecam FlyTo CutCameraPos10 z=250 time=6 easebetween *CamDoneDude
+line_30=waitfor NarDone1
+line_31=Narrator say PC_Nar_PrivetIntro_65 *NarDoneBlue
+line_32=waitfor CamDoneDude
+line_33=waitfor NarDoneBlue
+line_34=BaseCam FadeOut time=2
+line_35=sleep .2
+line_36=release Harry
+line_37=release basecam
+line_38=release FordAnglia
+line_39=release Narrator
+line_40=waitfor Thread0BasecamDone
+line_41=waitfor Thread1HarryDone
+line_42=waitfor Thread2NarratorDone
+line_43=waitfor Thread3DobbyDone
+line_44=trigger PrivetIntroPart2

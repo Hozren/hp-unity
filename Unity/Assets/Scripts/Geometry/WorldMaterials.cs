@@ -1,0 +1,174 @@
+using System;
+using System.Collections.Generic;
+using Hp2.Packages;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Hp2.Geometry
+{
+    public sealed class WorldMaterials : IDisposable
+    {
+        private readonly SurfaceTextures source;
+        private readonly Dictionary<long,int> slots = new Dictionary<long,int>();
+        private readonly List<Material> materials = new List<Material>();
+        private readonly List<Texture2D> textures = new List<Texture2D>();
+        private readonly Shader shader;
+        private Shader bakedShader;
+        private Shader meshShader;
+        internal bool MovingBrush { get; set; }
+        private readonly Dictionary<long, int> meshSlots = new Dictionary<long, int>();
+        private Material skyPortal;
+
+        internal void EnableBspLighting()
+        {
+            bakedShader = Resources.Load<Shader>("BspLighting");
+        }
+        private int skySlot = -1;
+        private readonly Dictionary<long, int> surfaceSlots = new Dictionary<long, int>();
+
+        public void EnableSky()
+        {
+            var skyShader = Resources.Load<Shader>("Hp2SkyZone");
+            if (skyShader) skyPortal = new Material(skyShader) { name = "HP2 SkyZone" };
+        }
+
+        public bool UsesSky => skySlot >= 0;
+        internal Material SkyPortal => skyPortal;
+        public void SetSky(Texture sky, Quaternion rotation)
+        {
+            skyPortal.SetTexture("_Sky", sky);
+            skyPortal.SetMatrix("_SkyRotation", Matrix4x4.Rotate(rotation));
+        }
+
+        public WorldMaterials(UnrealPackage p)
+        {
+            source = new SurfaceTextures(p);
+            shader = Shader.Find("Standard");
+        }
+
+        public Material[] Materials { get { return materials.ToArray(); } }
+
+        internal int Slot(BspSurface surface)
+        {
+            if (MovingBrush) return MeshSlot(surface.Texture, surface.Flags);
+            surface.Flags |= source.Flags(surface.Texture);
+            if ((surface.Flags & 0x80u) != 0 && skyPortal)
+            {
+                if (skySlot < 0) { skySlot = materials.Count; materials.Add(skyPortal); }
+                return skySlot;
+            }
+            bool unlit = (surface.Flags & 0x400000u) != 0;
+            bool blended = (surface.Flags & (4u | 0x40u | 0x20000000u)) != 0;
+            if (!unlit && !bakedShader && !blended) return Slot(surface.Texture, surface.Flags);
+
+            const uint materialFlags = 0xA0000000u | 0x400000u | 0x100u | 0x40u | 4u | 2u;
+            long key = ((long)surface.Texture << 32) | (surface.Flags & materialFlags);
+            if (surfaceSlots.TryGetValue(key, out int found)) return found;
+
+            bool translucent = (surface.Flags & 4u) != 0;
+            bool modulated = !translucent && (surface.Flags & 0x40u) != 0;
+            bool alpha = !translucent && !modulated && (surface.Flags & 0x20000000u) != 0;
+            bool masked = (surface.Flags & 2u) != 0;
+            var selected = unlit || !bakedShader ? Resources.Load<Shader>("Hp2UnlitSurface") : bakedShader;
+            int slot = CreateSlot(surface.Texture, masked, key, surfaceSlots, selected);
+            var material = materials[slot];
+            if (material.HasProperty("_Cutoff")) material.SetFloat("_Cutoff", masked ? .5f : 0);
+            ApplyRenderState(material, surface.Flags, translucent, modulated, alpha);
+            return slot;
+        }
+
+        private static void ApplyRenderState(Material material, uint flags, bool translucent, bool modulated, bool alpha)
+        {
+            if ((flags & 0x100u) != 0) material.SetFloat("_Cull", (int)CullMode.Off);
+            if (translucent || modulated || alpha)
+            {
+                material.SetFloat("_SrcBlend", (int)(modulated ? BlendMode.DstColor : alpha ? BlendMode.SrcAlpha : BlendMode.One));
+                material.SetFloat("_DstBlend", (int)(modulated ? BlendMode.SrcColor : alpha ? BlendMode.OneMinusSrcAlpha : BlendMode.OneMinusSrcColor));
+                material.SetFloat("_ZWrite", (flags & 0x80000000u) != 0 ? 1 : 0);
+                material.SetOverrideTag("RenderType", "Transparent");
+                material.renderQueue = (int)RenderQueue.Transparent;
+            }
+
+        }
+        internal int Slot(int textureRef, uint polyFlags)
+        {
+            bool masked = (polyFlags & 2u) != 0;
+            long key = ((long)textureRef << 1) | (masked ? 1L : 0L);
+            if (slots.TryGetValue(key, out int slot)) return slot;
+            return CreateSlot(textureRef, masked, key, slots, shader);
+        }
+
+        internal int MeshSlot(int textureRef, uint flags)
+        {
+            flags |= source.Flags(textureRef);
+            const uint renderFlags = 0xA0400146u;
+            long key = ((long)textureRef << 32) | (flags & renderFlags);
+            if (meshSlots.TryGetValue(key, out int found)) return found;
+            if (!meshShader) meshShader = Resources.Load<Shader>("Hp2MeshLighting");
+            bool translucent = (flags & 4u) != 0;
+            bool modulated = !translucent && (flags & 0x40u) != 0;
+            bool alpha = !translucent && !modulated && (flags & 0x20000000u) != 0;
+            bool masked = (flags & 2u) != 0;
+            int slot = CreateSlot(textureRef, masked, key, meshSlots, meshShader);
+            var material = materials[slot];
+            material.SetFloat("_Masked", masked ? 1 : 0);
+            material.SetFloat("_SurfaceUnlit", (flags & 0x400000u) != 0 ? 1 : 0);
+            ApplyRenderState(material, flags, translucent, modulated, alpha);
+            return slot;
+        }
+
+        internal Material MaterialFor(int textureRef, uint polyFlags) => materials[MeshSlot(textureRef, polyFlags)];
+
+        private int CreateSlot(int textureRef, bool masked, long key, Dictionary<long,int> cache, Shader selected)
+        {
+            int slot = materials.Count;
+            var material = new Material(selected);
+            materials.Add(material);
+            cache.Add(key, slot);
+            if (material.HasProperty("_Glossiness")) material.SetFloat("_Glossiness", 0f);
+            try
+            {
+                var image = source.Read(textureRef, masked);
+                if (image == null) return slot;
+                var texture = new Texture2D(image.Width, image.Height, TextureFormat.RGBA32, true);
+                textures.Add(texture);
+                texture.name = image.Name;
+                texture.SetPixelData(image.Rgba, 0);
+                texture.Apply(true, true);
+                material.name = image.Name;
+                material.mainTexture = texture;
+                if (masked)
+                {
+                    material.SetOverrideTag("RenderType", "TransparentCutout");
+                    material.EnableKeyword("_ALPHATEST_ON");
+                    if (material.HasProperty("_Mode")) material.SetFloat("_Mode", 1);
+                    material.renderQueue = 2450;
+                }
+            }
+            catch (Exception ex) when (ex is System.IO.IOException || ex is System.IO.InvalidDataException || ex is NotSupportedException)
+            {
+                Debug.LogWarning("BSP texture unavailable: " + ex.Message);
+            }
+            return slot;
+        }
+
+        internal Vector2 Size(int slot)
+        {
+            if (slot == skySlot) return Vector2.one;
+            var texture = materials[slot].mainTexture;
+            return texture == null ? Vector2.one : new Vector2(texture.width, texture.height);
+        }
+
+        public void Dispose()
+        {
+            if (skySlot < 0 && skyPortal) UnityEngine.Object.Destroy(skyPortal);
+            foreach (var material in materials) UnityEngine.Object.Destroy(material);
+            foreach (var texture in textures) UnityEngine.Object.Destroy(texture);
+            textures.Clear();
+            materials.Clear();
+            slots.Clear();
+        }
+    }
+}
+
+

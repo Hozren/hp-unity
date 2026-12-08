@@ -1,0 +1,12 @@
+[Thread_0]
+line_0=Capture BaseCam
+line_1=BaseCam Target AttachedTo=Harry z=25
+line_2=BaseCam Locked YawStep=-30 Distance=100
+[Thread_1]
+line_0=Capture Director
+line_1=Director SetEventCue End=Tut3Start
+line_2=WaitFor Tut3Start
+line_3=Release Director
+line_4=ReCapture BaseCam
+line_5=Release BaseCam
+line_6=Trigger Tut3FullTeam

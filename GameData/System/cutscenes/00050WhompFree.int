@@ -1,0 +1,79 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Ron
+line_2=capture Fordcar
+line_3=capture basecam
+line_4=Comment SkipCS_0003
+line_5=capture whompwillow
+line_6=WhompWillow animate ReleaseRon bone=HoldRonRoot *RonReleased
+line_7=trigger RootCreakSound
+line_8=sleep 1
+line_9=BaseCam Target FlyTo Ron
+line_10=BaseCam FlyTo CutCameraPos26 *
+line_11=BaseCam Target FlyTo CutMark15 z=-20 time=3 *
+line_12=BaseCam FlyTo FlyingCarReleaseCam time=6 *
+line_13=Ron Talk PC_Ron_WhompFree_00 startanim=wave *RonDoneBuns
+line_14=setobjectiveid
+line_15=Harry RunTo CutMark4
+line_16=waitfor RonReleased
+line_17=WhompWillow animate ReleaseRonHold Bone=Bone16 loop *
+line_18=Harry TurnTo Ron Follow *
+line_19=waitfor RonDoneBuns
+line_20=Ron animate GetDown *
+line_21=sleep 3
+line_22=Trigger WillowReleaseAngliaSound
+line_23=sleep 1
+line_24=trigger CarLeavingSound
+line_25=Ron Say PC_Ron_WhompFree_08 *RonDoneBlabbing
+line_26=BaseCam PlayMusic StopMusic fade=4
+line_27=sleep .5
+line_28=FordCar MatchRot FirstCarSplinePoint
+line_29=Basecam Target FlyTo FordCar Time=1 StayLocked *
+line_30=WhompWillow Animate ReleaseCar Bone=Bone16
+line_31=WhompWillow Animate ReleaseCarHold Bone=Bone16 loop *
+line_32=FordCar FlyTo FirstCarSplinePoint Time=2 easebetween
+line_33=FordCar FollowSpline SplineSet2 Start=FirstCarSplinePoint Dest=LastCarSplinePoint Time=20 Accel=100 align easebetween *
+line_34=Ron FlyTo CutMark2
+line_35=sleep 4
+line_36=Ron RunTo CutMark8 *RonDone2
+line_37=sleep 1
+line_38=Harry RunTo CutMark0
+line_39=Harry Turnto FordCar Follow
+line_40=waitfor RonDone2
+line_41=Ron TurnTo FordCar Follow
+line_42=BaseCam Target FlyTo CutMark27
+line_43=BaseCam FlyTo CutCameraPos20
+line_44=waitfor RonDoneBlabbing
+line_45=Ron talk PC_Ron_WhompFree_09 startanim=talk_comehere *RonDoneFun
+line_46=Ron TurnTo FordCar Follow
+line_47=sleep .5
+line_48=BaseCam PlayMusic sm_wwa_willowLevel1Stab_01
+line_49=Ron TurnTo FordCar Follow
+line_50=BaseCam FlyTo CutCameraPos25 Time=10 *
+line_51=waitfor RonDoneFun
+line_52=BaseCam Target FlyTo CutMark1 Time=3 *
+line_53=Ron Talk PC_Ron_WhompFree_10 StartAnim=Talk_Flustered EndAnim=idle
+line_54=sleep .5
+line_55=basecam flash a=32 r=255 g=255 b=255 time=0.15 *
+line_56=sleep .5
+line_57=Harry TurnTo Ron Follow *
+line_58=trigger Thunder
+line_59=BaseCam PlayMusic StopMusic fade=3
+line_60=BaseCam Playmusic sm_wwa_willowLevel3_02
+line_61=Ron TurnTo Harry *
+line_62=Ron Talk PC_Ron_WhompFree_06 startanim=talk_remember *RonDone3
+line_63=WaitFor RonDone3
+line_64=release ron
+line_65=cue RonRunOff
+line_66=sleep 1.5
+line_67=Release Harry
+line_68=release Fordcar
+line_69=release basecam
+[Thread_1]
+line_0=waitfor RonRunOff
+line_1=trigger RonGate
+line_2=capture Ron
+line_3=Ron RunTo CutMark10 CutMark11
+line_4=Ron FlyTo RonSend
+line_5=Ron LeadActor Harry RonSend RonBlend *
+line_6=Release Ron

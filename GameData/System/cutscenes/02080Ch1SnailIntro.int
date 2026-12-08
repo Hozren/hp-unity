@@ -1,0 +1,16 @@
+[Thread_0]
+line_0=Capture Lockhart
+line_1=Capture Harry
+line_2=Capture BaseCam
+line_3=Capture Snail1
+line_4=BaseCam FlyTo SnailStartCam *
+line_5=BaseCam Target FlyTo Snail1 StayLocked *
+line_6=Sleep 1.0
+line_7=BaseCam FlyTo Snail1 EaseTo Time=4 X=55 Y=55 Z=60 *
+line_8=Sleep 0.5
+line_9=Lockhart Talk PC_Gil_Chal1Ricta_14
+line_10=Sleep 0.75
+line_11=Release Lockhart
+line_12=Release Harry
+line_13=Release BaseCam
+line_14=Release Snail1

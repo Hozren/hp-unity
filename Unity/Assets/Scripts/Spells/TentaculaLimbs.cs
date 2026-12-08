@@ -1,0 +1,228 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Hp2.Actors;
+using Hp2.Models;
+using Hp2.Packages;
+using UnityEngine;
+
+namespace Hp2.Spells
+{
+    internal sealed partial class TentaculaMotion
+    {
+        private static readonly int[][] LimbBones =
+        {
+            Array.Empty<int>(), new[] { 0 }, new[] { 0, 4 }, new[] { 0, 3, 5 }, new[] { 0, 2, 4, 6 }
+        };
+
+        private enum LimbPose { Idle, Attack, Stun, Stunned, Wake, Severed, Twitch }
+
+        [Serializable] private sealed class LimbSnapshot
+        {
+            public LimbPose pose;
+            public float wait, drop;
+            public bool falling;
+            public string visual;
+        }
+
+        private sealed class Limb
+        {
+            public Transform Root, Anchor, HitBone;
+            public CharacterModel Model;
+            public LimbPose Pose;
+            public float Due, Drop, Scale;
+            public bool Falling;
+            public bool Detached => Pose == LimbPose.Severed || Pose == LimbPose.Twitch;
+            public bool Attached => !Detached && Root.gameObject.activeSelf;
+            public bool CanStun => Pose == LimbPose.Idle || Pose == LimbPose.Attack;
+            public bool CanSever => Attached && CanStun;
+        }
+
+        private sealed class LimbAssets
+        {
+            public readonly UnrealPackage Models;
+            public readonly PackageExport Mesh;
+            public readonly ActorProperties Target;
+            public readonly float DrawScale;
+
+            public LimbAssets(UnrealPackage map, MapLightSettings settings)
+            {
+                string system = Path.Combine(Path.GetDirectoryName(map.Path), "..", "System");
+                var game = UnrealPackage.Open(Path.Combine(system, "HGame.u"));
+                Models = UnrealPackage.Open(Path.Combine(system, "HPModels.u"));
+                new ClassModelCatalog(game, Models).TryFind("TentaculaLimb", out Mesh);
+                int target = Array.FindIndex(game.Exports, export => export.ClassIndex == 0 &&
+                    string.Equals(export.Name, "TentaculaSpell", StringComparison.OrdinalIgnoreCase));
+                if (target >= 0) Target = settings.Resolve(game, target + 1);
+                var engine = UnrealPackage.Open(Path.Combine(system, "Engine.u"));
+                DrawScale = new PlacedModelDefaults(game, Models, engine).Get("HGame", "TentaculaLimb").DrawScale;
+            }
+        }
+
+        private Limb[] limbs = Array.Empty<Limb>();
+        private Transform limbWorldRoot;
+        private Vector2 limbIdle, limbStun;
+
+        private void InstallLimbs(LimbAssets assets, Transform root, SpellInteraction spells, ActorProperties data, float scale)
+        {
+            if (assets.Mesh == null) return;
+            limbWorldRoot = root;
+            limbIdle = data.TentaculaLimbIdle;
+            limbStun = data.TentaculaLimbStun;
+            int[] boneIndices = LimbBones[Mathf.Clamp(data.TentaculaLimbs, 1, LimbBones.Length - 1)];
+            var installed = new List<Limb>(boneIndices.Length);
+            foreach (int index in boneIndices)
+            {
+                if (index >= model.Bones.Length) continue;
+                var anchor = model.Bones[index];
+                var limbRoot = new GameObject(name + " limb " + index).transform;
+                var limbModel = CharacterModel.Create(assets.Models, assets.Mesh, limbRoot);
+                var limb = new Limb
+                {
+                    Root = limbRoot, Anchor = anchor, Model = limbModel, Scale = assets.DrawScale * scale,
+                    HitBone = Array.Find(limbModel.Bones, bone => bone.name.Equals("Bone_Tent04", StringComparison.OrdinalIgnoreCase)) ?? limbRoot
+                };
+                PlaceLimb(limb, anchor);
+                EnterLimb(limb, LimbPose.Idle, "Idle", true, LimbWait(limbIdle));
+                limbRoot.gameObject.SetActive(false);
+                installed.Add(limb);
+                if (assets.Target == null || assets.Target.VulnerableToSpell == 0) continue;
+                var target = assets.Target.CloneLighting();
+                target.ProjTarget = target.CollideActors = true;
+                target.CollisionHeight *= scale;
+                target.CollisionRadius *= scale;
+                spells.RegisterSpawned(limbRoot.name, target, _ => SeverLimb(limb),
+                    () => limb.HitBone.position, () => limb.CanSever);
+            }
+            limbs = installed.ToArray();
+        }
+
+        private static void PlaceLimb(Limb limb, Transform parent)
+        {
+            limb.Root.SetParent(parent, true);
+            Vector3 inheritedScale = parent.lossyScale;
+            limb.Root.localScale = new Vector3(
+                limb.Scale / Mathf.Max(.001f, Mathf.Abs(inheritedScale.x)),
+                limb.Scale / Mathf.Max(.001f, Mathf.Abs(inheritedScale.y)),
+                limb.Scale / Mathf.Max(.001f, Mathf.Abs(inheritedScale.z)));
+            if (parent == limb.Anchor)
+                limb.Root.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+        }
+
+        private void StunLimbs()
+        {
+            foreach (var limb in limbs)
+                if (limb.CanStun) EnterLimb(limb, LimbPose.Stun, "stun");
+        }
+
+        private bool SeverLimb(Limb limb)
+        {
+            if (!limb.CanSever) return false;
+            PlaceLimb(limb, limbWorldRoot);
+            limb.Drop = 0f;
+            limb.Falling = world != null;
+            EnterLimb(limb, LimbPose.Severed, "Die");
+            return true;
+        }
+
+        private void UpdateLimbs()
+        {
+            if (limbs.Length == 0) return;
+            float range = player ? Vector3.Distance(player.position, transform.position) : float.PositiveInfinity;
+            bool near = range <= attachDistance;
+            bool mayAttack = near && pose != Pose.Stunned && range <= stopDistance;
+            Limb candidate = null;
+            float closest = float.PositiveInfinity;
+            foreach (var limb in limbs)
+            {
+                if (limb.Detached)
+                {
+                    if (limb.Falling) MoveDetachedLimb(limb);
+                }
+                else
+                {
+                    if (limb.Root.gameObject.activeSelf != near) limb.Root.gameObject.SetActive(near);
+                    if (!near) continue;
+                }
+
+                if (Time.time >= limb.Due) AdvanceLimb(limb);
+                if (limb.Pose == LimbPose.Attack) mayAttack = false;
+                if (!mayAttack || limb.Pose != LimbPose.Idle || Time.time < limb.Due) continue;
+                float distance = (limb.HitBone.position - player.position).sqrMagnitude;
+                if (distance >= closest) continue;
+                closest = distance;
+                candidate = limb;
+            }
+            if (mayAttack && candidate != null) EnterLimb(candidate, LimbPose.Attack, "attack");
+        }
+
+        private void MoveDetachedLimb(Limb limb)
+        {
+            limb.Drop += 950f * .0254f * Time.deltaTime;
+            float distance = limb.Drop * Time.deltaTime;
+            Vector3 from = limb.Root.position;
+            if (world.Raycast(new Ray(from + Vector3.up * .05f, Vector3.down), out var floor, distance + .05f))
+            {
+                limb.Root.position = floor.point;
+                limb.Falling = false;
+            }
+            else limb.Root.position = from + Vector3.down * distance;
+        }
+
+        private void AdvanceLimb(Limb limb)
+        {
+            switch (limb.Pose)
+            {
+                case LimbPose.Attack:
+                case LimbPose.Wake:
+                    EnterLimb(limb, LimbPose.Idle, "Idle", true, LimbWait(limbIdle));
+                    break;
+                case LimbPose.Stun:
+                    EnterLimb(limb, LimbPose.Stunned, "Stunned", true, LimbWait(limbStun));
+                    break;
+                case LimbPose.Stunned:
+                    EnterLimb(limb, LimbPose.Wake, "wake");
+                    break;
+                case LimbPose.Severed:
+                    EnterLimb(limb, LimbPose.Twitch, "twitch", true);
+                    break;
+            }
+        }
+
+        private static float LimbWait(Vector2 range) =>
+            Mathf.Max(.01f, UnityEngine.Random.Range(Mathf.Min(range.x, range.y), Mathf.Max(range.x, range.y)));
+
+        private static void EnterLimb(Limb limb, LimbPose pose, string clip, bool loop = false, float rest = 0f)
+        {
+            limb.Pose = pose;
+            limb.Model.PlaySequence(clip, loop, holdAtEnd: !loop);
+            limb.Due = Time.time + (loop ? rest : limb.Model.SequenceDuration(clip));
+        }
+
+        private LimbSnapshot[] CaptureLimbs()
+        {
+            return Array.ConvertAll(limbs, limb => new LimbSnapshot
+            {
+                pose = limb.Pose, wait = Mathf.Max(0f, limb.Due - Time.time),
+                drop = limb.Drop, falling = limb.Falling, visual = limb.Model.CaptureVisualState()
+            });
+        }
+
+        private void RestoreLimbs(LimbSnapshot[] saved)
+        {
+            if (saved == null) return;
+            for (int i = 0; i < Mathf.Min(saved.Length, limbs.Length); i++)
+            {
+                var row = saved[i];
+                if (row == null || string.IsNullOrEmpty(row.visual)) continue;
+                var limb = limbs[i];
+                limb.Pose = row.pose;
+                limb.Due = Time.time + row.wait;
+                limb.Drop = row.drop;
+                limb.Falling = row.falling && world != null;
+                PlaceLimb(limb, limb.Detached ? limbWorldRoot : limb.Anchor);
+                limb.Model.RestoreCheckpoint(row.visual);
+            }
+        }
+    }
+}

@@ -1,0 +1,30 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture FawkesPerch
+line_2=Capture Perch
+line_3=Capture BaseCam
+line_4=BaseCam Target FlyTo CutMark80
+line_5=BaseCam FlyTo CutCameraPos36
+line_6=Harry WalkTo CutMark110
+line_7=Harry TurnTo CutMark80
+line_8=Harry Say PC_Hry_DumbOffice_08
+line_9=BaseCam FadeOut R=255 G=128 B=0 Time=0.1
+line_10=Cue BurstIntoFlame
+line_11=Harry Animate Winner *
+line_12=FawkesPerch Teleport CutMark85
+line_13=Sleep 0.1
+line_14=Perch Teleport CutMark80
+line_15=BaseCam FadeIn Time=0.1
+line_16=Sleep 1.0
+line_17=Harry Say PC_Hry_DumbOffice_09
+line_18=Release BaseCam
+line_19=Release Harry
+line_20=Release FawkesPerch
+line_21=Release Perch
+line_22=Trigger CountForDumbEnterCutScene
+[Thread_1]
+line_0=WaitFor BurstIntoFlame
+line_1=Trigger SpawnFlames
+line_2=Trigger FlameSound
+line_3=Sleep 0.4
+line_4=Trigger SpawnAshes

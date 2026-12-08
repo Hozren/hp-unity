@@ -1,0 +1,137 @@
+using Hp2.Geometry;
+using Hp2.Models;
+using UnityEngine;
+
+namespace Hp2.Preview
+{
+    internal sealed class LedgeMount
+    {
+        private readonly CharacterController body;
+        private readonly float limit;
+        private const float MetresPerUnit = .0254f;
+        private const float LandingClearance = 2f * MetresPerUnit;
+        private Vector3 start, destination, feetOffset, animationCorrection;
+        private float elapsed, duration, startClipDuration;
+        private Collider support;
+        private Transform feet;
+        private CharacterModel model;
+        private PlayableHarryVisual player;
+        public bool Active { get; private set; }
+
+        public LedgeMount(CharacterController body, float limit)
+        {
+            this.body = body;
+            this.limit = limit;
+        }
+
+        public bool TryGetWall(ControllerColliderHit contact, Vector3 movement, out RaycastHit wall)
+        {
+            wall = default;
+            var normal = contact.normal;
+            if (!(contact.collider is MeshCollider) || normal.y <= -.1f || normal.y >= .7f ||
+                Vector3.Dot(movement, normal) >= 0f)
+                return false;
+
+            // CharacterController contacts carry no triangle index. Probe the contacted
+            // face on the same mesh to recover its Unreal BSP surface flag.
+            float reach = Mathf.Max(body.skinWidth * 2f, LandingClearance);
+            var ray = new Ray(contact.point + normal * reach, -normal);
+            return contact.collider.Raycast(ray, out wall, 2f * reach) &&
+                wall.normal.y > -.1f && wall.normal.y < .7f &&
+                Vector3.Dot(body.transform.forward, wall.normal) < 0f && WorldGeometry.IsMountable(wall);
+        }
+
+        public bool TryBegin(RaycastHit wall, PlayableHarryVisual visual, bool falling)
+        {
+            if (!visual || !visual.Model || limit <= 0f) return false;
+
+            Vector3 origin = body.transform.position;
+            Vector3 bottom = body.bounds.center - Vector3.up * (body.height * .5f);
+            Vector3 inward = -Vector3.ProjectOnPlane(wall.normal, Vector3.up).normalized;
+            float depth = Vector3.Dot(wall.point - bottom, inward) + body.radius + LandingClearance;
+            Vector3 probe = bottom + inward * depth + Vector3.up * limit;
+            if (!Physics.Raycast(probe, Vector3.down, out var top, limit, ~0, QueryTriggerInteraction.Ignore))
+                return false;
+            float height = top.point.y - bottom.y;
+            if (height <= (falling ? 0f : body.stepOffset) ||
+                Vector3.Angle(top.normal, Vector3.up) > body.slopeLimit)
+                return false;
+
+            Vector3 lift = Vector3.up * (height + LandingClearance);
+            Vector3 across = inward * depth;
+            float radius = Mathf.Max(.01f, body.radius - body.skinWidth);
+            Vector3 lower = bottom + Vector3.up * body.radius;
+            Vector3 upper = bottom + Vector3.up * (body.height - body.radius);
+            if (Physics.CapsuleCast(lower, upper, radius, Vector3.up, lift.magnitude, ~0, QueryTriggerInteraction.Ignore) ||
+                Physics.CapsuleCast(lower + lift, upper + lift, radius, inward, depth, ~0, QueryTriggerInteraction.Ignore) ||
+                Physics.CheckCapsule(lower + lift + across, upper + lift + across, radius, ~0, QueryTriggerInteraction.Ignore))
+                return false;
+
+            support = top.collider;
+            start = support.transform.InverseTransformPoint(origin);
+            destination = support.transform.InverseTransformPoint(origin + lift + across);
+            body.transform.rotation = Quaternion.LookRotation(inward);
+            player = visual;
+            model = visual.Model;
+            feet = model.transform.parent;
+            feetOffset = feet.localPosition;
+            elapsed = 0;
+            float uu = lift.y / MetresPerUnit;
+            bool twoClips = uu >= 80f && !falling;
+            string clip = uu < 48f ? "climb32" : uu < 80f ? "climb64" : twoClips ? "climb96start" : "climb96end";
+            float animatedHeight = uu < 48f ? 32f : uu < 80f ? 64f : twoClips ? 96f : 82f;
+            float tween = clip == "climb96end" ? .2f : 0f;
+            // The Move bone supplies the authored displacement. Correct its nominal
+            // rise and advance to match the ledge found by the collision probes.
+            animationCorrection = new Vector3(0f, lift.y - animatedHeight * MetresPerUnit,
+                depth - 30f * MetresPerUnit);
+            startClipDuration = twoClips ? model.SequenceDuration(clip) : 0f;
+            duration = Mathf.Max(.1f, model.SequenceDuration(clip) + tween +
+                (twoClips ? model.SequenceDuration("climb96end") : 0f));
+            model.PlaySequence(clip, tween: tween, holdAtEnd: true);
+            model.SetSurfaceContact(false);
+            Active = true;
+            Debug.Log($"MOUNT begin clip={clip} height={height:F3} start={origin:F3} dest={origin + lift + across:F3}");
+            return true;
+        }
+
+        public void Advance(float dt)
+        {
+            if (!support || !support.enabled)
+            {
+                End();
+                return;
+            }
+            elapsed += dt;
+            if (startClipDuration > 0f && elapsed >= startClipDuration)
+            {
+                model.PlaySequence("climb96end", holdAtEnd: true);
+                startClipDuration = 0f;
+            }
+            float t = Mathf.Clamp01(elapsed / duration);
+            Vector3 from = support.transform.TransformPoint(start);
+            Vector3 to = support.transform.TransformPoint(destination);
+            Vector3 next = Vector3.Lerp(from, to, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.65f, 1f, t)));
+            next.y = Mathf.Lerp(from.y, to.y, Mathf.SmoothStep(0, 1, Mathf.Clamp01(t / .65f)));
+            var collision = body.Move(next - body.transform.position);
+            feet.localPosition = feetOffset + animationCorrection * t -
+                body.transform.InverseTransformVector(body.transform.position - from);
+            if ((collision & CollisionFlags.Above) != 0 || t >= 1f) End();
+        }
+
+        private void End()
+        {
+            if (!Active) return;
+            Active = false;
+            feet.localPosition = feetOffset;
+            player.ResumeAfterMount();
+        }
+
+        public void Cancel()
+        {
+            if (!Active) return;
+            Active = false;
+            if (feet) feet.localPosition = feetOffset;
+        }
+    }
+}

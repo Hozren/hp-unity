@@ -1,0 +1,127 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture HarryInfirm
+line_2=Capture McGonagall
+line_3=Capture BaseCam
+line_4=BaseCam PlayMusic StopMusic Fade=5
+line_5=Harry say PC_Hry_Adv10GetHerm_05 *HarryTalk2
+line_6=Harry RunTo CutMark133
+line_7=BaseCam Target FlyTo HermInfirm
+line_8=BaseCam FlyTo CutCameraPos46
+line_9=BaseCam PlayMusic sm_cch_charmsTense_01.ogg Fade=3
+line_10=WaitFor HarryTalk2
+line_11=Harry say PC_Hry_Adv10GetHerm_07 *HarryDone1
+line_12=Harry RunTo CutMark132
+line_13=sleep 2
+line_14=Capture Ron
+line_15=Ron TurnTo HermInfirm
+line_16=Ron Animate negative *cantbelieveit
+line_17=Waitfor Cantbelieveit
+line_18=Harry TurnTo HermInfirm
+line_19=BaseCam FlyTo Ron x=64 z=16
+line_20=BaseCam Target FlyTo Ron z=16
+line_21=Ron Animate fidget_4 *
+line_22=Harry Teleport CutMarkBlank
+line_23=Sleep .02
+line_24=HarryInfirm Teleport CutMark132
+line_25=HarryInfirm TurnTo Ron
+line_26=SetObjectiveId
+line_27=Waitfor HarryDone1
+line_28=HarryInfirm Talk PC_Hry_MysterySolved_15
+line_29=BaseCam FlyTo HarryInfirm x=20 z=12
+line_30=BaseCam Target FlyTo HarryInfirm z=24
+line_31=HarryInfirm Talk PC_Hry_MysterySolved_00 LoopAnim=ReadBook *HarryTalk5
+line_32=Sleep 5
+line_33=BaseCam FlyTo Ron x=64 z=16
+line_34=BaseCam Target FlyTo Ron z=16
+line_35=Ron Animate fidget_1 rate=.8 *
+line_36=WaitFor HarryTalk5
+line_37=HarryInfirm Talk PC_Hry_MysterySolved_01 *HarryTalk4
+line_38=BaseCam FlyTo SickBedCam1
+line_39=BaseCam Target FlyTo CutMark306
+line_40=BaseCam FlyTo SickBedCam2 easeto time=7 *
+line_41=BaseCam Target FlyTo CutMark307 easeTo time=7 *
+line_42=Ron WalkTo CutMark307
+line_43=Ron TurnTo CutMark306
+line_44=Ron Animate negative *
+line_45=WaitFor HarryTalk4
+line_46=BaseCam FlyTo HarryInfirm x=20 z=12
+line_47=BaseCam Target FlyTo HarryInfirm z=24
+line_48=HarryInfirm Talk PC_Hry_MysterySolved_02 LoopAnim=ReadBook *harryTalk6
+line_49=Sleep 3
+line_50=BaseCam FlyTo HarryInfirm x=-72 y=30 z=20
+line_51=BaseCam Target AttachedTo=HarryInfirm z=25
+line_52=Ron WalkTo InfirmaryEnd
+line_53=Ron TurnTo HarryInfirm
+line_54=WaitFor HarryTalk6
+line_55=HarryInfirm Talk PC_Hry_MysterySolved_03 *HarryTalk7
+line_56=BaseCam FlyTo HarryInfirm x=20 z=12
+line_57=BaseCam Target FlyTo HarryInfirm z=24
+line_58=Sleep 4
+line_59=BaseCam FlyTo Ron x=64 z=16
+line_60=BaseCam Target FlyTo Ron z=16
+line_61=Ron Animate fidget_2 *
+line_62=WaitFor HarryTalk7
+line_63=HarryInfirm Teleport CutMarkHarryDiary
+line_64=Sleep .02
+line_65=Harry Teleport CutMark132
+line_66=Ron Talk PC_Ron_MysterySolved_04 startanim=talk_dontknow
+line_67=BaseCam Target FlyTo CutMark301
+line_68=BaseCam FlyTo CutCameraPos90
+line_69=Harry WalkTo CutMark298 *298Done
+line_70=Harry Say PC_Hry_MysterySolved_05 *HarryTalk1
+line_71=WaitFor 298Done
+line_72=Harry TurnTo Ron
+line_73=Ron TurnTo Harry
+line_74=WaitFor HarryTalk1
+line_75=BaseCam FlyTo Harry x=50 z=20
+line_76=BaseCam Target FlyTo Harry z=20
+line_77=Harry Say PC_Hry_MysterySolved_06 *HarryTalk3
+line_78=Harry TurnTo CutMark293
+line_79=Sleep 2
+line_80=Harry TurnTo Ron
+line_81=Sleep .5
+line_82=BaseCam FlyTo Harry x=-36 y=24 z=16
+line_83=BaseCam Target FlyTo HermInfirm
+line_84=WaitFor HarryTalk3
+line_85=Harry Say PC_Hry_MysterySolved_07 *HarryTalk8
+line_86=Harry animate talk_dontknow
+line_87=Harry WalkTo CutMark301
+line_88=Harry TurnTo Ron
+line_89=WaitFor HarryTalk8
+line_90=BaseCam FlyTo Ron x=56 z=16
+line_91=BaseCam Target FlyTo Ron z=16
+line_92=Ron TurnTo Harry
+line_93=Ron Talk PC_Ron_MysterySolved_08 startanim=talk_remember
+line_94=BaseCam FlyTo Harry x=50 z=20
+line_95=BaseCam Target FlyTo Harry z=20
+line_96=Harry Talk PC_Hry_MysterySolved_09 startanim=fidget_2
+line_97=BaseCam Target FlyTo CutMark301
+line_98=BaseCam FlyTo CutCameraPos90
+line_99=Harry Talk PC_Hry_MysterySolved_10 startanim=talk_bothhands *BothOfThemTalkAtTheSameTime-Eric
+line_100=Ron Talk PC_Ron_MysterySolved_16 startanim=positive
+line_101=sleep .5
+line_102=McGonagall Talk PC_Mcg_MysterySolved_12 *McGTalk
+line_103=Sleep .75
+line_104=Harry TurnTo ISSecretCam01 *
+line_105=Ron TurnTo ISSecretCam01 *
+line_106=sleep .3
+line_107=Basecam FlyTo AnnouncementCamStart
+line_108=Basecam FlyTo AnnouncementCamEnd easeto Time=10 *
+line_109=WaitFor McGTalk
+line_110=BaseCam Target FlyTo CutMark301
+line_111=BaseCam FlyTo CutCameraPos90
+line_112=sleep .5
+line_113=Harry TurnTo Ron *
+line_114=Ron TurnTo Harry *
+line_115=Ron say PC_Ron_MysterySolved_13
+line_116=Harry RunTo CutMark293 *
+line_117=Ron RunTo CutMark293 *
+line_118=Sleep 2
+line_119=BaseCam FadeOut
+line_120=Harry ChangeGameState GState170
+line_121=trigger TriggerChangeToSameLevel
+line_122=Release Harry
+line_123=Release HarryInfirm
+line_124=Release McGonagall
+line_125=Release BaseCam

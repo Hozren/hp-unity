@@ -1,0 +1,29 @@
+[Thread_0]
+line_0=Capture Narrator
+line_1=Capture Harry
+line_2=Capture BaseCam
+line_3=BaseCam PlayMusic StopMusic Fade=1
+line_4=BaseCam PlayMusic Narration_Music_Edit3.ogg Fade=3
+line_5=basecam flyto twothirds
+line_6=basecam target flyto cutGargoyle
+line_7=basecam flyto middle easebetween time=30 *
+line_8=basecam FOV angle=60 time=30 *
+line_9=basecam fadein
+line_10=Narrator Talk PC_Nar_TransF_00
+line_11=Narrator Talk PC_Nar_TransF_06
+line_12=Narrator Talk PC_Nar_TransF_02
+line_13=Narrator Talk PC_Nar_TransF_03
+line_14=Narrator Talk PC_Nar_TransF_09
+line_15=Narrator Talk PC_Nar_TransF_10 *done
+line_16=waitfor done
+line_17=sleep .5
+line_18=basecam fadeout
+line_19=basecam FOV angle=90
+line_20=Capture Housepoints
+line_21=Housepoints UpdateHousepoints F
+line_22=Release Housepoints
+line_23=Harry changegamestate gstate130
+line_24=Trigger TriggerChangeLevel_EntryHall130
+line_25=Release Harry
+line_26=Release Narrator
+line_27=Release BaseCam

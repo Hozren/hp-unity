@@ -1,0 +1,101 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Harry Teleport CutMark85
+line_2=sleep .2
+line_3=Harry RunTo CutMark89
+line_4=Cue HarryMadeIt
+[Thread_1]
+line_0=Capture Ron
+line_1=Ron Teleport CutMark87
+line_2=Ron RunTo CutMark88
+line_3=Ron TurnTo Harry Follow
+[Thread_2]
+line_0=Capture Hermione
+line_1=Hermione Teleport CutMark86
+line_2=Hermione RunTo CutMark90
+line_3=Hermione TurnTo Harry Follow
+[Thread_3]
+line_0=Capture BaseCam
+line_1=BaseCam FlyTo CutCameraPos15
+line_2=BaseCam Target FlyTo Harry StayLocked *
+line_3=BaseCam FadeIn
+line_4=waitfor HarryMadeIt
+line_5=ReCapture Ron
+line_6=ReCapture Hermione
+line_7=ReCapture Harry
+line_8=Capture Basilisk
+line_9=Hermione TurnTo Harry Follow
+line_10=Ron TurnTo Harry Follow
+line_11=Harry TurnTo Ron *
+line_12=Ron Talk PC_Ron_PotionEnd_05 startanim=talk_remember
+line_13=Hermione Talk PC_Her_PotionEnd_07 startanim=talk_bothhands *HermioneAspects
+line_14=Sleep .5
+line_15=Harry TurnTo Hermione
+line_16=WaitFor HermioneAspects
+line_17=Harry Talk PC_Hry_PotionEnd_08
+line_18=basecam FadeOut time=0 r=70 g=0 b=70 *
+line_19=BaseCam FlyTo Harry
+line_20=BaseCam FlyTo BasiliskCameraPos1
+line_21=BaseCam FlyTo BasiliskCameraPos2 time=13 linear *
+line_22=basecam FadeOut r=70 g=0 b=70 a=140 *
+line_23=sleep 1.5
+line_24=Basilisk say PC_Bas_FollowVoice_39 *BasiliskDoneTalking
+line_25=Harry Animate look_frantic rate=.5 *
+line_26=Ron animate fidget_3 rate=.75 *
+line_27=Hermione animate fidget_1 rate=.75 *
+line_28=Harry TurnTo BaseCam FollowPermanent
+line_29=waitfor BasiliskDoneTalking
+line_30=basecam FadeOut r=70 g=0 b=70
+line_31=BaseCam FlyTo CutCameraPos15
+line_32=BaseCam Target FlyTo Harry StayLocked *
+line_33=Harry TurnTo CutMark91
+line_34=basecam FadeIn time=0
+line_35=Trigger Silence
+line_36=Trigger FVStartChaseMusic
+line_37=Harry Talk PC_Hry_FollowVoice_40
+line_38=Ron Talk PC_Ron_FollowVoice_41 startanim=fidget_1
+line_39=Hermione Animate fidget_1 *
+line_40=Harry Say PC_Hry_FollowVoice_42 *HarryDoesntSayAnythingElseSoThisIsFine-Eric
+line_41=Trigger ToggleHallMusicOff
+line_42=Sleep 2
+line_43=Harry RunTo CutMark91 *HarryDoneRunnin
+line_44=Sleep 1
+line_45=Hermione RunTo CutMark91 *RonDoneRun
+line_46=sleep .5
+line_47=Ron RunTo CutMark91 *
+line_48=Basecam FadeOut
+line_49=Basecam FlyTo CutCameraPos18
+line_50=BaseCam Target FlyTo CutMark92
+line_51=BaseCam Target FlyTo CutMark95 time=10 *
+line_52=waitfor HarryDoneRunnin
+line_53=Harry teleport CutMark92
+line_54=waitfor RonDoneRun
+line_55=Cue RunSomeMore
+line_56=Trigger FVStartChaseMusic2
+line_57=Basecam FadeIn *
+line_58=Harry RunTo CutMark93 CutMark94
+line_59=Harry RunTo CutMark95 *
+line_60=Harry ChangeGamestate GState045
+line_61=sleep 2
+line_62=basecam fadeout
+line_63=ReCapture Ron
+line_64=ReCapture Hermione
+line_65=Ron GotoState stateIdle
+line_66=Ron Teleport RonLoc
+line_67=Hermione GotoState stateIdle
+line_68=Hermione Teleport HermioneLoc
+line_69=Release Ron
+line_70=Release Hermione
+line_71=Trigger ChangeLevelGStaircase
+[Thread_4]
+line_0=waitfor RunSomeMore
+line_1=ReCapture Ron
+line_2=sleep 2
+line_3=Ron teleport CutMark92
+line_4=Ron RunTo CutMark93 CutMark94 CutMark95
+[Thread_5]
+line_0=waitfor RunSomeMore
+line_1=ReCapture Hermione
+line_2=sleep 1
+line_3=Hermione teleport CutMark92
+line_4=Hermione RunTo CutMark93 CutMark94 CutMark95

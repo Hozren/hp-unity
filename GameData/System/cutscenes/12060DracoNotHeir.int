@@ -1,0 +1,85 @@
+[Thread_0]
+line_0=Capture BaseCam
+line_1=BaseCam FlyTo StartCam *
+line_2=BaseCam Target FlyTo Focus1 *
+line_3=Sleep 1.5
+line_4=BaseCam FlyTo Leavecam Time=4 Z=-10 *
+line_5=WaitFor HarryFollow
+line_6=Sleep 1.0
+line_7=BaseCam Target FlyTo Draco StayLocked Time=1 *
+line_8=BaseCam FlyTo HallCam Time=4 *
+line_9=WaitFor CamChangeMainRoom
+line_10=BaseCam Target FlyTo HallFocus *
+line_11=BaseCam FlyTo MainCam1 *
+line_12=BaseCam Target FlyTo Focus2 Time=4 Z=-10 *
+line_13=BaseCam FlyTo MainCam2 EaseTo Time=16 Z=-10 *
+line_14=WaitFor DracoCloseUp1
+line_15=BaseCam Target FlyTo Draco X=10 Z=18 *
+line_16=BaseCam FlyTo Draco X=40 Y=-30 Z=18 *
+line_17=WaitFor PotterCloseUp1
+line_18=BaseCam Target FlyTo PotterAsGoyle X=10 Z=25 *
+line_19=BaseCam FlyTo PotterAsGoyle X=52 Y=20 Z=40 *
+line_20=WaitFor DracoCloseUp2
+line_21=BaseCam Target FlyTo Draco X=10 Z=18 *
+line_22=BaseCam FlyTo Draco X=40 Y=-30 Z=18 *
+line_23=WaitFor PotterCloseUp2
+line_24=BaseCam Target FlyTo PotterAsGoyle X=10 Z=25 *
+line_25=BaseCam FlyTo PotterAsGoyle X=52 Y=20 Z=40
+line_26=WaitFor BackToSideCam
+line_27=BaseCam Target FlyTo Focus2 Z=-10 *
+line_28=BaseCam FlyTo MainCam2 Z=-10 *
+line_29=WaitFor CutDONE
+line_30=Release BaseCam
+line_31=SetObjectiveId
+[Thread_1]
+line_0=Capture PotterAsGoyle
+line_1=PotterAsGoyle RunTo HarryStartLoc
+line_2=PotterAsGoyle TurnTo Draco Follow
+line_3=WaitFor HarryFollow
+line_4=Sleep 1.0
+line_5=PotterAsGoyle RunTo DracoPath2 DracoPath3 DracoPath4 HarryMainLoc
+line_6=PotterAsGoyle TurnTo DracoMainLoc
+line_7=Cue HarryArrive
+line_8=PotterAsGoyle Animate Fidget_2
+line_9=WaitFor CutDone
+line_10=Trigger BackToHarryCut
+[Thread_2]
+line_0=Capture Draco
+line_1=Draco RunTo DracoPath1 DracoStartLoc
+line_2=Draco TurnTo HarryStartLoc
+line_3=Draco Talk PC_Drc_DracoNotHeir_25 startanim=talk_rhand
+line_4=Draco Talk PC_Drc_DracoNotHeir_26 startanim=point_right
+line_5=Draco RunTo DracoPath2 *
+line_6=Cue HarryFollow
+line_7=Draco RunTo DracoPath3
+line_8=Draco RunTo DracoPath4
+line_9=Cue CamChangeMainRoom
+line_10=Draco RunTo DracoMainLoc
+line_11=Draco TurnTo HarryMainLoc
+line_12=WaitFor HarryArrive
+line_13=Draco Talk PC_Drc_DracoNotHeir_00 startanim=talk_lhand
+line_14=Draco Talk PC_Drc_DracoNotHeir_20 startanim=fidget_2
+line_15=Draco Talk PC_Drc_DracoNotHeir_02 startanim=Talk_dontknow
+line_16=ReCapture PotterAsGoyle
+line_17=PotterAsGoyle Talk PC_AsG_DracoNotHeir_05 startanim=talk_question
+line_18=Cue DracoCloseUp1
+line_19=Draco Talk PC_Drc_DracoNotHeir_06 startanim=Talk_dontknow
+line_20=Draco Talk PC_Drc_DracoNotHeir_21 startanim=talk_lhand
+line_21=Draco Talk PC_Drc_DracoNotHeir_08 startanim=fidget_4
+line_22=Cue PotterCloseUp1
+line_23=PotterAsGoyle Talk PC_AsG_DracoNotHeir_11 startanim=talk_flustered
+line_24=Cue DracoCloseUp2
+line_25=Draco Talk PC_Drc_DracoNotHeir_10 startanim=talk_dontknow
+line_26=Cue PotterCloseUp2
+line_27=PotterAsGoyle Talk PC_AsG_DracoNotHeir_22 startanim=Fidget_2
+line_28=Cue BackToSideCam
+line_29=Draco Talk PC_Drc_DracoNotHeir_23 startanim=pointforward
+line_30=PotterAsGoyle Think PC_Hry_DracoNotHeir_24 *
+line_31=Cue CutDONE
+line_32=Release Draco
+line_33=Release PotterAsGoyle
+[Thread_3]
+line_0=Trigger Silence2
+line_1=Trigger DracoNotHeirMusic
+line_2=WaitFor CutDONE
+line_3=Trigger Silence2

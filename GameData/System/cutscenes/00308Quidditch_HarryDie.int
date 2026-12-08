@@ -1,0 +1,10 @@
+[Thread_0]
+line_0=Capture Director
+line_1=Director SetEventCue End=EndMatch
+line_2=Capture BaseCam
+line_3=BaseCam FadeOut
+line_4=Trigger Silence
+line_5=WaitFor EndMatch
+line_6=Release Director
+line_7=Release BaseCam
+line_8=Trigger LoadGrounds

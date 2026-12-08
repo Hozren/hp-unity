@@ -1,0 +1,12 @@
+[Thread_0]
+line_0=Capture BaseCam
+line_1=BaseCam Target AttachedTo=Harry z=22
+line_2=BaseCam Locked YawStep=-20 Distance=120
+[Thread_1]
+line_0=Capture Director
+line_1=Director SetEventCue End=SlythInterNow
+line_2=WaitFor SlythInterNow
+line_3=Release Director
+line_4=ReCapture BaseCam
+line_5=Release BaseCam
+line_6=Trigger END_SlythInterupt

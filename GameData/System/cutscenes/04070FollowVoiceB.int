@@ -1,0 +1,369 @@
+[Thread_0]
+line_0=Trigger MMBathroom
+line_1=Sleep .03
+line_2=Trigger ShowWriting1
+line_3=Trigger StartingFVMusic
+line_4=Trigger Puddle1_Emerge
+line_5=Trigger Puddle2_Emerge
+[Thread_1]
+line_0=Capture Ron
+line_1=Ron Teleport CutMark40
+line_2=Sleep .5
+line_3=Ron RunTo CutMark38
+line_4=Ron Turnto Harry Follow
+line_5=Waitfor Run
+line_6=Sleep .75
+line_7=Ron RunTo CutMark138
+line_8=Ron Teleport ChadCutLoc2ndFloor
+line_9=Ron RunTo FV_RonVarry CutMark114
+line_10=WaitFor CamChange1
+line_11=Ron Teleport FV_RonTelLoc
+line_12=Sleep 0.3
+line_13=Ron WalkTo FV_RonLoc
+line_14=Trigger WetFoot1
+line_15=Ron TurnTo FV_Focus1
+line_16=Ron Animate Negative
+line_17=WaitFor WatchDraco
+line_18=Ron TurnTo Draco
+line_19=WaitFor MovePlease
+line_20=Ron TurnTo Dumbledore Follow
+line_21=WaitFor RonTalk
+line_22=Ron TurnTo Harry
+line_23=Ron Talk PC_Ron_FollowVoice_53 *MultiLangFix1
+line_24=Cue HarryNod
+line_25=WaitFor MultiLangFix1
+line_26=Cue RonDoneTalkingAtEnd
+[Thread_2]
+line_0=Capture Hermione
+line_1=Hermione Teleport CutMark39
+line_2=Sleep 1
+line_3=Hermione RunTo CutMark37
+line_4=Hermione Turnto Harry Follow
+line_5=Waitfor Run
+line_6=Sleep 1
+line_7=Hermione RunTo CutMark138
+line_8=Hermione Teleport ChadCutLoc2ndFloor
+line_9=Hermione RunTo FV_HermioneVarry CutMark114
+line_10=WaitFor CamChange1
+line_11=Hermione Teleport FV_HermioneTelLoc
+line_12=Sleep 0.3
+line_13=Hermione WalkTo FV_HermioneLoc
+line_14=Trigger WetFoot3
+line_15=Hermione TurnTo FV_Focus1
+line_16=WaitFor LookAtWall
+line_17=Sleep 2.0
+line_18=Hermione Talk PC_Her_FollowVoice_54 StartAnim=Negative
+line_19=WaitFor WatchDraco
+line_20=Hermione TurnTo Draco
+line_21=WaitFor MovePlease
+line_22=Sleep 0.3
+line_23=Hermione TurnTo Dumbledore Follow
+line_24=WaitFor HarryNod
+line_25=Sleep 0.75
+line_26=Hermione TurnTo Ron
+[Thread_3]
+line_0=Capture Harry
+line_1=Harry Changegamestate gstate050
+line_2=Harry Teleport CutMark35
+line_3=Harry RunTo CutMark36
+line_4=Harry Animate Look_Frantic *
+line_5=Sleep 1.5
+line_6=Cue Run
+line_7=Harry RunTo CutMark137
+line_8=Harry Teleport ChadCutLoc2ndFloor
+line_9=Cue Run2
+line_10=Harry RunTo CutMark33
+line_11=Cue RoundCorner
+line_12=Harry RunTo CutMark114
+line_13=WaitFor CamChange1
+line_14=Harry Teleport FV_HarryTelLoc
+line_15=Sleep 0.3
+line_16=Harry WalkTo FV_HarryLoc
+line_17=Trigger WetFoot2
+line_18=WaitFor HarryTalk1
+line_19=Sleep 1.0
+line_20=Harry Talk PC_Hry_FollowVoice_45 StartAnim=Talk_DontKnow
+line_21=Trigger CrowdGasps
+line_22=WaitFor WatchDraco
+line_23=Sleep 0.5
+line_24=Harry TurnTo Draco
+line_25=WaitFor MovePlease
+line_26=Harry TurnTo Dumbledore Follow
+line_27=WaitFor HarryNod
+line_28=Sleep 0.5
+line_29=Harry TurnTo Ron
+line_30=Harry Animate Talk_Positive *
+line_31=waitfor RonDoneTalkingAtEnd
+line_32=Cue CutEnd
+[Thread_4]
+line_0=Capture BaseCam
+line_1=Capture Narrator
+line_2=BaseCam FlyTo CutCameraPos25
+line_3=BaseCam Target FLyTo Harry StayLocked
+line_4=Sleep .5
+line_5=BaseCam FlyTo CutCameraPos24 Time=6 easeto *
+line_6=BaseCam FadeIn
+line_7=Waitfor Run
+line_8=Sleep .4
+line_9=BaseCam FadeOut time=0.5
+line_10=BaseCam FlyTo CutCameraPos23
+line_11=BaseCam FlyTo CutCameraPos23 x=50 time=7 *
+line_12=Waitfor Run2
+line_13=BaseCam FadeIn
+line_14=Waitfor RoundCorner
+line_15=Sleep 2.0
+line_16=BaseCam FadeOut
+line_17=Cue CamChange1
+line_18=BaseCam Target FlyTo FV_DollyFocus Z=-10
+line_19=BaseCam FlyTo FV_DollyArrive Z=-10
+line_20=BaseCam FadeIn 0.75
+line_21=BaseCam Target FlyTo FV_DollyFocus Z=30 Time=4 *
+line_22=BaseCam FlyTo FV_DollyArrive Z=30 Time=4
+line_23=Trigger Silence *
+line_24=Trigger SeeWallAndCat *
+line_25=BaseCam Target FlyTo FV_HighFocus Z=60 *
+line_26=BaseCam FlyTo FV_LowCam Z=100 X=120 Y=-10 *
+line_27=Sleep 2.0
+line_28=BaseCam FlyTo FV_CatCam Z=15 Time=2.8 *
+line_29=BaseCam Target FlyTo FV_MrsNorrisHanged Z=15 Time=3.1
+line_30=Cue LookAtWall
+line_31=Sleep 1.0
+line_32=Cue KidsTest
+line_33=BaseCam FlyTo FV_LowCam Time=2 Z=-5
+line_34=Sleep 1.0
+line_35=Cue HarryTalk1
+line_36=Trigger Silence *
+line_37=Trigger StartingFVMusic2 *
+line_38=BaseCam Target FlyTo Harry Z=30
+line_39=BaseCam FlyTo FV_HarryClose Z=-20
+line_40=WaitFor CamMove1
+line_41=BaseCam Target FlyTo Draco Z=18 X=10 Time=2 *
+line_42=BaseCam FlyTo FV_DracoCam Time=3 *
+line_43=WaitFor MovePlease
+line_44=BaseCam Target FlyTo DumbleDore Z=30 Time=3 StayLocked *
+line_45=Sleep 3.0
+line_46=BaseCam FlyTo FV_DumbCam2 *
+line_47=BaseCam Target FlyTo FV_Focus1 Z=30
+line_48=WaitFor OverShoulderShot
+line_49=BaseCam Target FlyTo FV_MrsNorrisHanged Y=20 Z=15 *
+line_50=BaseCam FlyTo FV_OverDumShoulder Z=10 *
+line_51=WaitFor LastShotCam
+line_52=BaseCam Target FlyTo Harry *
+line_53=BaseCam FlyTo FV_OverDumShoulder2 *
+line_54=WaitFor CutEnd
+line_55=BaseCam FadeOut Time=3.0
+line_56=Trigger Silence
+line_57=Sleep 2.0
+line_58=Cue CleanUp
+line_59=WaitFor CleanUpFinished
+line_60=WaitFor RonDoneTalkingAtEnd
+line_61=Trigger goFromStairToTransition
+[Thread_5]
+line_0=Capture Dumbledore
+line_1=WaitFor WatchDraco
+line_2=Dumbledore Teleport FV_KidsTelLoc1
+line_3=Dumbledore WalkTo FV_KidPath1 FV_DumPath66
+line_4=Cue MovePlease
+line_5=Cue WatchDumble
+line_6=Dumbledore WalkTo FV_DumbleDoreLoc2
+line_7=Cue WaterStepSound1
+line_8=Dumbledore WalkTo FV_DumbleDoreLoc1
+line_9=Cue WaterStepSound2
+line_10=Dumbledore TurnTo FV_Focus1
+line_11=Cue OverShoulderShot
+line_12=Dumbledore Talk PC_Dum_FollowVoice_55 StartAnim=talk_rhand
+line_13=Cue LastShotCam
+line_14=Dumbledore TurnTo FV_HermioneLoc
+line_15=Sleep 0.5
+line_16=Dumbledore Talk PC_Dum_FollowVoice_52 StartAnim=Talk_Bothhands
+line_17=Cue RonTalk
+[Thread_6]
+line_0=Capture Draco
+line_1=WaitFor DracoShowUp
+line_2=Draco Teleport FV_KidsTelLoc1
+line_3=Draco RunTo FV_KidPath1
+line_4=Cue Crabbe_Go
+line_5=Sleep 0.4
+line_6=Cue Goyle_Go
+line_7=Draco RunTo FV_KidPath2
+line_8=Cue CamMove1
+line_9=Draco RunTo FV_DracoMoveOtherLoc
+line_10=Cue DracoComing
+line_11=Sleep 0.5
+line_12=Draco WalkTo FV_DracoFinalLoc
+line_13=Draco TurnTo FV_Focus1
+line_14=Draco Talk PC_Drc_FollowVoice_46 *
+line_15=Cue WatchDraco
+line_16=WaitFor Draco_GoBack
+line_17=Draco RunTo FV_KidPath2 FV_KidPath1 FV_KidsTelLoc1
+[Thread_7]
+line_0=WaitFor KidsTest
+line_1=Sleep 1.0
+line_2=Cue GFemGry3_Go
+line_3=Sleep 0.3
+line_4=Cue GFemRav1_Go
+line_5=Sleep 0.4
+line_6=Cue GMaleRav3_Go
+line_7=WaitFor RonTalk
+line_8=Sleep 0.3
+line_9=Cue GMaleRav3_GoBack
+line_10=Sleep 0.5
+line_11=Cue GFemRav1_GoBack
+line_12=Sleep 0.4
+line_13=Cue GFemGry3_GoBack
+[Thread_8]
+line_0=WaitFor KidsTest
+line_1=Sleep 1.0
+line_2=Cue GMaleHuf3_Go
+line_3=Sleep 0.5
+line_4=Cue GFemHuf3_Go
+line_5=Sleep 0.6
+line_6=Cue GMaleGry4_Go
+line_7=WaitFor RonTalk
+line_8=Cue Goyle_GoBack
+line_9=Sleep 0.3
+line_10=Cue Crabbe_GoBack
+line_11=Sleep 0.4
+line_12=Cue GMaleGry4_GoBack
+line_13=Sleep 0.5
+line_14=Cue GFemHuf3_GoBack
+line_15=Sleep 0.6
+line_16=Cue GMaleHuf3_GoBack
+line_17=Sleep 0.3
+line_18=Cue Draco_GoBack
+[Thread_9]
+line_0=Capture GMaleHuf3
+line_1=WaitFor GMaleHuf3_Go
+line_2=GMaleHuf3 Teleport FV_KidsTelLoc1
+line_3=GMaleHuf3 RunTo FV_KidPath1 FV_KidPath2 FV_GMaleHuf3Loc
+line_4=GMaleHuf3 TurnTo FV_Focus1
+line_5=GMaleHuf3 Animate Scared
+line_6=WaitFor DracoComing
+line_7=GMaleHuf3 RunTo FV_GMaleHuf3Loc2
+line_8=GMaleHuf3 TurnTo Draco Follow
+line_9=Sleep 4.0
+line_10=GMaleHuf3 TurnTo FV_Focus1
+line_11=WaitFor LastShotCam
+line_12=GMaleHuf3 Animate Scared
+line_13=WaitFor GMaleHuf3_GoBack
+line_14=GMaleHuf3 RunTo FV_KidPath2 FV_KidPath1 FV_KidsTelLoc1
+[Thread_10]
+line_0=Capture GFemHuf3
+line_1=WaitFor GFemHuf3_Go
+line_2=GFemHuf3 Teleport FV_KidsTelLoc1
+line_3=GFemHuf3 RunTo FV_KidPath1 FV_KidPath2 FV_GFemHuf3Loc
+line_4=GFemHuf3 TurnTo FV_Focus1
+line_5=GFemHuf3 Animate Negative
+line_6=WaitFor DracoComing
+line_7=GFemHuf3 RunTo FV_GFemHuf3Loc2
+line_8=GFemHuf3 TurnTo Draco Follow
+line_9=Sleep 4.0
+line_10=GFemHuf3 TurnTo FV_Focus1
+line_11=WaitFor LastShotCam
+line_12=GFemHuf3 Animate Negative
+line_13=WaitFor GFemHuf3_GoBack
+line_14=GFemHuf3 RunTo FV_KidPath2 FV_KidPath1 FV_KidsTelLoc1
+[Thread_11]
+line_0=Capture GMaleGry4
+line_1=WaitFor GMaleGry4_Go
+line_2=GMaleGry4 Teleport FV_KidsTelLoc1
+line_3=GMaleGry4 RunTo FV_KidPath1 FV_KidPath2 FV_GMaleGry4Loc
+line_4=GMaleGry4 TurnTo FV_Focus1
+line_5=GMaleGry4 Animate Fidget_1
+line_6=WaitFor LastShotCam
+line_7=GMaleGry4 Animate Fidget_1
+line_8=WaitFor GMaleGry4_GoBack
+line_9=GMaleGry4 RunTo FV_KidPath2 FV_KidPath1 FV_KidsTelLoc1
+[Thread_12]
+line_0=Capture GFemGry3
+line_1=WaitFor GFemGry3_Go
+line_2=GFemGry3 Teleport FV_KidsTelLoc2
+line_3=GFemGry3 RunTo FV_KidPath3 FV_KidPath4 FV_GFemGry3Loc
+line_4=GFemGry3 TurnTo FV_Focus1
+line_5=GFemGry3 Animate Fidget_3
+line_6=WaitFor LastShotCam
+line_7=GFemGry3 Animate Fidget_3
+line_8=WaitFor GFemGry3_GoBack
+line_9=GFemGry3 RunTo FV_KidPath4 FV_KidPath3 FV_KidsTelLoc2
+[Thread_13]
+line_0=Capture Ginny
+line_1=WaitFor GFemRav1_Go
+line_2=Ginny Teleport FV_KidsTelLoc2
+line_3=Ginny RunTo FV_KidPath3 FV_KidPath4 FV_GFemRav1Loc
+line_4=Ginny TurnTo FV_Focus1
+line_5=Ginny Animate Fidget_3
+line_6=Cue DracoShowUp
+line_7=WaitFor LastShotCam
+line_8=Ginny Animate Fidget_3
+line_9=WaitFor GFemRav1_GoBack
+line_10=Ginny RunTo FV_KidPath4 FV_KidPath3 FV_KidsTelLoc2
+[Thread_14]
+line_0=Capture GMaleRav3
+line_1=WaitFor GMaleRav3_Go
+line_2=GMaleRav3 Teleport FV_KidsTelLoc2
+line_3=GMaleRav3 RunTo FV_KidPath3 FV_KidPath4 FV_GMaleRav3Loc
+line_4=GMaleRav3 TurnTo FV_Focus1
+line_5=WaitFor LastShotCam
+line_6=GMaleRav3 Animate Fidget_1
+line_7=WaitFor GMaleRav3_GoBack
+line_8=GMaleRav3 RunTo FV_KidPath4 FV_KidPath3 FV_KidsTelLoc2
+[Thread_15]
+line_0=Capture Crabbe
+line_1=WaitFor Crabbe_Go
+line_2=Sleep 0.5
+line_3=Crabbe Teleport FV_KidsTelLoc1
+line_4=Crabbe RunTo FV_KidPath1 FV_KidPath2 FV_CrabbeLoc
+line_5=Crabbe TurnTo FV_Focus1
+line_6=WaitFor Crabbe_GoBack
+line_7=Crabbe RunTo FV_KidPath2 FV_KidPath1 FV_KidsTelLoc1
+[Thread_16]
+line_0=Capture Goyle
+line_1=WaitFor Goyle_Go
+line_2=Sleep 0.5
+line_3=Goyle Teleport FV_KidsTelLoc1
+line_4=Goyle RunTo FV_KidPath1 FV_KidPath2 FV_GoyleLoc
+line_5=Goyle TurnTo FV_Focus1
+line_6=WaitFor Goyle_GoBack
+line_7=Goyle RunTo FV_KidPath2 FV_KidPath1 FV_KidsTelLoc1
+[Thread_17]
+line_0=WaitFor CleanUp
+line_1=ReCapture GMaleHuf3
+line_2=ReCapture GFemHuf3
+line_3=ReCapture GMaleGry4
+line_4=ReCapture GFemGry3
+line_5=ReCapture GMaleRav3
+line_6=ReCapture Draco
+line_7=ReCapture Dumbledore
+line_8=ReCapture Crabbe
+line_9=ReCapture Goyle
+line_10=ReCapture Hermione
+line_11=ReCapture Ron
+line_12=ReCapture Ginny
+line_13=GMaleHuf3 Teleport Cutmark57
+line_14=GFemHuf3 Teleport Cutmark26
+line_15=GMaleGry4 Teleport Cutmark55
+line_16=GFemGry3 Teleport Cutmark52
+line_17=GFemRav1 Teleport Cutmark27
+line_18=GMaleRav3 Teleport Cutmark61
+line_19=Draco Teleport DracoHidden
+line_20=Dumbledore Teleport DumbledoreHidden
+line_21=Crabbe Teleport CrabbeHidden
+line_22=Goyle Teleport GoyleHidden
+line_23=Hermione Teleport HermioneHidden
+line_24=Ron Teleport RonLOC
+line_25=Ginny Teleport GinnyHidden
+line_26=Cue CleanUpFinished
+[Thread_18]
+line_0=WaitFor WaterStepSound1
+line_1=Sleep 0.7
+line_2=Trigger DumbWaterStep1
+line_3=Sleep 0.5
+line_4=Trigger DumbWaterStep2
+line_5=Sleep 0.7
+line_6=Trigger DumbWaterStep2
+line_7=Sleep 0.3
+line_8=Trigger DumbWaterStep3
+line_9=Sleep 0.6
+line_10=Trigger DumbWaterStep2
+line_11=Sleep 0.3
+line_12=Trigger DumbWaterStep1

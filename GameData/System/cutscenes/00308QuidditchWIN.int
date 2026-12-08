@@ -1,0 +1,17 @@
+[Thread_0]
+line_0=Sleep 2.0
+line_1=Capture BaseCam
+line_2=BaseCam Target AttachedTo=harry z=22
+line_3=BaseCam Locked YawStep=-20 Pitch=-35 Distance=120
+[Thread_1]
+line_0=Capture Harry
+line_1=Capture Director
+line_2=Director SetEventCue End=EndMatch
+line_3=WaitFor EndMatch
+line_4=Release Director
+line_5=ReCapture BaseCam
+line_6=BaseCam FadeOut
+line_7=Trigger Silence
+line_8=Sleep 2.0
+line_9=Trigger LoadGrounds
+line_10=Release Harry

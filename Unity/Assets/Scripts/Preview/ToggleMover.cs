@@ -1,0 +1,201 @@
+using System.Collections.Generic;
+using Hp2.Actors;
+using Hp2.Packages;
+using UnityEngine;
+
+namespace Hp2.Preview
+{
+    internal sealed class ToggleMover : MonoBehaviour, Hp2.Player.IMapCheckpoint
+    {
+        public string EventTag { get; private set; }
+        private Vector3 basePosition;
+        private Vector3 baseRotation;
+        private bool smoothGlide, keepRotationDirection;
+        private Vector3[] positions, rotations;
+        private float[] moveTimes;
+        private int lastKey, targetKey, closingFromKey;
+        private MeshCollider surface;
+        private CharacterController player;
+        private MapPreview map;
+        private string finishedEvent;
+        private float delay, startAt;
+        private float duration, progress;
+        internal bool Moving => progress != targetKey;
+        private bool opening;
+        private bool timed, once, used, loop, loopCanToggle;
+        private HashSet<string> controlSources;
+        private float closeAt = float.PositiveInfinity, stay;
+
+        [System.Serializable] private sealed class Saved
+        {
+            public Vector3 location;
+            public Quaternion rotation;
+            public int target, closingFromKey;
+            public float progress, delay, close;
+            public bool used, opening;
+            public List<string> controlSources;
+        }
+        public string CaptureCheckpoint() => JsonUtility.ToJson(new Saved { location=transform.localPosition, rotation=transform.localRotation,
+            target=targetKey, progress=progress, closingFromKey=closingFromKey, delay=Mathf.Max(0, startAt-Time.time),
+            close=float.IsPositiveInfinity(closeAt) ? -1 : Mathf.Max(0,closeAt-Time.time), used=used, opening=opening,
+            controlSources=controlSources == null ? null : new List<string>(controlSources) });
+        public void RestoreCheckpoint(string data)
+        {
+            var saved=JsonUtility.FromJson<Saved>(data);
+            transform.localPosition=saved.location; transform.localRotation=saved.rotation;
+            targetKey=saved.target; progress=saved.progress; startAt=Time.time+saved.delay;
+            closingFromKey=saved.closingFromKey > 0 ? saved.closingFromKey : Mathf.CeilToInt(saved.progress);
+            closeAt=saved.close < 0 ? float.PositiveInfinity : Time.time+saved.close;
+            used=saved.used; opening=saved.opening;
+            controlSources?.Clear();
+            if (saved.controlSources != null) controlSources?.UnionWith(saved.controlSources);
+        }
+
+
+        public static ToggleMover Create(UnrealPackage map, PackageExport actor, ActorProperties props, Transform parent)
+        {
+            var mover = new GameObject(actor.Name).AddComponent<ToggleMover>();
+            mover.transform.SetParent(parent, false);
+            mover.EventTag = props.Tag;
+            mover.finishedEvent = props.Event;
+            mover.timed = string.Equals(props.InitialState, "TriggerOpenTimed", System.StringComparison.OrdinalIgnoreCase);
+            if (string.Equals(props.InitialState, "TriggerControl", System.StringComparison.OrdinalIgnoreCase))
+                mover.controlSources = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+            mover.loop = map.ClassName(actor) == "LoopMover";
+            mover.loopCanToggle = props.LoopCanToggle;
+            mover.once = props.OnceOnly;
+            mover.stay = props.StayOpenTime;
+            mover.lastKey = props.NumKeys - 1;
+            mover.positions = props.Elevator.Positions;
+            mover.rotations = props.Elevator.Rotations;
+            mover.moveTimes = props.Elevator.MoveTimes;
+            mover.delay = props.DelayTime;
+            mover.targetKey = mover.loop ? 0 : props.KeyNum;
+            mover.progress = mover.targetKey;
+            mover.opening = mover.targetKey == mover.lastKey;
+            mover.basePosition = props.Elevator.BasePosition ?? props.Position - mover.positions[props.KeyNum];
+            mover.baseRotation = props.Elevator.BaseRotation ??
+                (props.Elevator.PlacedRotation ?? props.Rotation.eulerAngles) - mover.rotations[props.KeyNum];
+            mover.smoothGlide = (props.Elevator.Glide ?? 1) == 1;
+            mover.keepRotationDirection = props.Elevator.KeepDirection == true;
+            mover.duration = props.MoveTime;
+            mover.transform.localPosition = mover.loop ? mover.basePosition + mover.positions[0] : props.Position;
+            mover.transform.localRotation = mover.loop ? Quaternion.Euler(mover.baseRotation + mover.rotations[0]) : props.Rotation;
+            if (mover.loop && props.LoopStartsMoving) mover.Trigger();
+            mover.surface = MoverBrush.Create(map, actor, props, mover.transform);
+            return mover;
+        }
+
+        private void Start()
+        {
+            player = transform.parent.GetComponentInChildren<CharacterController>();
+            map = GetComponentInParent<MapPreview>();
+        }
+
+        public void Trigger(string touchSource = null)
+        {
+            if (controlSources != null)
+            {
+                if (once && used && progress == lastKey) return;
+                if (!controlSources.Add(touchSource ?? string.Empty) || opening) return;
+                used = true;
+                BeginMove(true, delay);
+                return;
+            }
+            if (loop)
+            {
+                if (used && !loopCanToggle) return;
+                used = true;
+                opening = !opening;
+                if (opening && progress == targetKey) targetKey++;
+                return;
+            }
+            if ((once && used) || (timed && opening)) return;
+            used = true;
+            BeginMove(!opening, delay);
+        }
+
+        public void Release(string touchSource)
+        {
+            if (controlSources == null || !controlSources.Remove(touchSource) || controlSources.Count != 0) return;
+            if (once && used && progress == lastKey) return;
+            BeginMove(false, 0f);
+        }
+
+        private void BeginMove(bool open, float wait)
+        {
+            opening = open;
+            targetKey = opening ? lastKey : 0;
+            if (!opening) closingFromKey = Mathf.CeilToInt(progress);
+            startAt = Time.time + wait;
+        }
+
+        private void Update()
+        {
+            if (Time.time >= closeAt)
+            {
+                opening = false;
+                targetKey = 0;
+                closingFromKey = Mathf.CeilToInt(progress);
+                closeAt = float.PositiveInfinity;
+            }
+            if (Time.time < startAt) return;
+            float target = targetKey;
+            if (progress == target) return;
+            bool carry = PreviewMovement.TryGetPlatformContact(player, surface, out var position);
+            Vector3 riderPoint = carry ? transform.InverseTransformPoint(position) : Vector3.zero;
+            progress = loop
+                ? Mathf.MoveTowards(progress, target, Time.deltaTime / Mathf.Max(.005f, duration))
+                : AdvanceAcrossKeys(progress, targetKey, Time.deltaTime, duration, moveTimes, closingFromKey);
+            int low = Mathf.FloorToInt(progress), high = Mathf.CeilToInt(progress);
+            float t = progress-low;
+            if (loop)
+            {
+                low %= lastKey + 1;
+                high %= lastKey + 1;
+            }
+            if (smoothGlide) t = t*t*(3f-2f*t);
+            transform.localPosition = basePosition + Vector3.Lerp(positions[low],positions[high],t);
+            Vector3 fromRotation = baseRotation + rotations[low];
+            if (keepRotationDirection && low == lastKey && high == 0)
+                fromRotation = ElevatorData.WrapStartRotation(fromRotation, rotations[low], rotations[high]);
+            transform.localRotation = Quaternion.Euler(Vector3.Lerp(fromRotation, baseRotation + rotations[high], t));
+            if (carry) PreviewMovement.CarryOnPlatform(player, transform.TransformPoint(riderPoint)-player.transform.position);
+            if (loop)
+            {
+                if (progress == target)
+                {
+                    if (targetKey > lastKey) progress = targetKey = 0;
+                    if (opening) targetKey++;
+                    if (map && !string.IsNullOrEmpty(finishedEvent)) map.SendTrigger(finishedEvent);
+                }
+                return;
+            }
+            if (progress == lastKey)
+            {
+                if (timed && !once) closeAt = Time.time + stay;
+                if (map && !string.IsNullOrEmpty(finishedEvent)) map.SendTrigger(finishedEvent);
+            }
+            if (progress == target) Debug.Log($"Mover {name} ({EventTag}) reached key {target} at {transform.localPosition}");
+        }
+
+        internal static float AdvanceAcrossKeys(float from, int target, float delta, float defaultTime,
+            float[] times, int closingFrom)
+        {
+            bool forward = target > from;
+            while (from != target && delta > 0)
+            {
+                int edge = forward ? Mathf.FloorToInt(from) + 1 : Mathf.CeilToInt(from) - 1;
+                // DoClose uses the starting key's time for its first segment. Subsequent segments use the lower key.
+                int index = forward ? edge - 1 : edge == closingFrom - 1 ? closingFrom : edge;
+                float interval = times[index] > 0 ? times[index] : defaultTime;
+                interval = Mathf.Max(.005f, interval);
+                float toEdge = Mathf.Abs(edge - from) * interval;
+                if (delta < toEdge) return Mathf.MoveTowards(from, edge, delta / interval);
+                from = edge;
+                delta -= toEdge;
+            }
+            return from;
+        }
+    }
+}

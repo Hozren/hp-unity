@@ -1,0 +1,32 @@
+[Thread_0]
+line_0=capture Harry
+line_1=capture Lockhart
+line_2=capture Hermione
+line_3=capture Basecam
+line_4=Basecam Target Flyto Lockhart z=25 *
+line_5=Basecam Flyto CutCameraPos3
+line_6=Harry Walkto Cutmark7 *HarryDone
+line_7=Basecam Flyto CutCameraPos4 EaseTo Time=6 *
+line_8=Lockhart Talk PC_Gil_SpongeIntro_01 startanim=talk_bothhands
+line_9=Basecam flyto Lockhart z=30 x=70
+line_10=Lockhart Talk PC_Gil_SpongeIntro_02 startanim=fidget_2
+line_11=Lockhart Talk PC_Gil_SpongeIntro_03 startanim=fidget_1 *LockhartDone0
+line_12=sleep 3
+line_13=Basecam target Flyto cutmark27 *
+line_14=Basecam Flyto Harry x=50 y=-100 z=50
+line_15=Hermione Animate fidget_1 *
+line_16=Harry walkto cutmark27 *HarryDone
+line_17=waitfor LockhartDone0
+line_18=Harry say PC_Hry_SpongeIntro_04
+line_19=Basecam Flyto CutCameraPos6
+line_20=waitfor HarryDone
+line_21=Harry runto cutmark28
+line_22=Basecam FlyTo CutCameraPos7 *
+line_23=Basecam Target FlyTo CutMark30
+line_24=Harry turnto Cutmark 30 *
+line_25=LockHart turnto CutMark30 *
+line_26=release Harry
+line_27=release Lockhart
+line_28=release Hermione
+line_29=release Basecam
+line_30=trigger SpellLessonSpongifyTrigger

@@ -1,0 +1,17 @@
+[Thread_0]
+line_0=SetObjectiveId
+line_1=Capture Ron
+line_2=Ron GotoState stateIdle
+line_3=Ron Teleport CutMark123
+line_4=Release Ron
+line_5=Capture Harry
+line_6=Capture BaseCam
+line_7=Harry Teleport GState115HarryStartLoc
+line_8=Harry Face GState115HarryFace
+line_9=BaseCam FlyTo Harry z=15 x=40
+line_10=BaseCam Target FlyTo Harry z=18
+line_11=BaseCam FadeIn
+line_12=Harry Talk PC_Hry_Adv6Goyle_09
+line_13=SetObjectiveId PC_Hry_Adv6Goyle_09
+line_14=Release Harry
+line_15=Release BaseCam

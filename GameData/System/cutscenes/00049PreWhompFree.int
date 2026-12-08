@@ -1,0 +1,26 @@
+[Thread_0]
+line_0=trigger SaveRon
+line_1=capture harry
+line_2=capture ron
+line_3=capture basecam
+line_4=Ron setidle idle *
+line_5=Ron Talk PC_Ron_WhompTut1_62 *RonDone1 StartAnim=Wave LoopAnim=scared
+line_6=Ron TurnTo Harry *
+line_7=Harry TurnTo Ron
+line_8=Harry RunTo Cutmark4 *HarryDone1
+line_9=Basecam Target FlyTo CutMark31 time=3 *CameraDone1
+line_10=waitfor HarryDone1
+line_11=Harry TurnTo Ron
+line_12=sleep 1
+line_13=BaseCam Target FlyTo Ron z=25 *
+line_14=BaseCam FlyTo Ron x=40 z=20 y=-5
+line_15=waitfor RonDone1
+line_16=Ron Talk PC_Ron_WhompTut1_63 StartAnim=idle loopanim=idle endanim=idle *RonDone2
+line_17=Sleep 1
+line_18=BaseCam Target FlyTo CutMark7
+line_19=BaseCam FlyTo CutCameraPos4
+line_20=waitfor RonDone2
+line_21=Sleep 2
+line_22=release Harry
+line_23=release Ron
+line_24=release Basecam

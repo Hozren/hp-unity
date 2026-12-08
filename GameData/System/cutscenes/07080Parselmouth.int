@@ -1,0 +1,80 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Harry Teleport CutMark108
+line_2=Harry Face CutMark113
+line_3=sleep 2.1
+line_4=Harry RunTo CutMark113
+line_5=Harry TurnTo Hermione follow
+[Thread_1]
+line_0=Capture Hermione
+line_1=Hermione Teleport CutMark109
+line_2=Hermione Face CutMark114
+line_3=sleep 2.4
+line_4=Hermione say PC_Her_Parselmouth_14 *HermioneDone
+line_5=Hermione RunTo CutMark114
+line_6=Hermione Turnto Harry Follow
+line_7=waitfor HermioneDone
+line_8=Cue HermioneDoneDude
+[Thread_2]
+line_0=Capture Ron
+line_1=Ron teleport CutMark111
+line_2=Ron Face CutMark115
+line_3=sleep 2.3
+line_4=Ron RunTo CutMark115
+line_5=Ron Turnto Harry Follow
+line_6=Cue RonMadeIt
+[Thread_3]
+line_0=Trigger GreatHallTrigger
+line_1=Capture BaseCam
+line_2=BaseCam FlyTo CutCameraPos31
+line_3=BaseCam Target FlyTo Harry StayLocked
+line_4=Trigger GreatHalldoor
+line_5=Sleep 2
+line_6=BaseCam FadeIn
+line_7=Waitfor RonMadeIt
+line_8=ReCapture Harry
+line_9=ReCapture Ron
+line_10=ReCapture Hermione
+line_11=Harry talk PC_Hry_Parselmouth_15 startanim=talk_question
+line_12=BaseCam FlyTo Hermione z=22 x=40
+line_13=BaseCam Target FlyTo Hermione z=22
+line_14=Hermione Talk PC_Her_Parselmouth_16 startanim=talk_bothhands
+line_15=BaseCam FlyTo CutCameraPos31
+line_16=BaseCam Target FlyTo Harry StayLocked
+line_17=Harry Talk PC_Hry_Parselmouth_27 startanim=talk_negative
+line_18=Harry TurnTo Hermione follow
+line_19=BaseCam FlyTo Ron z=22 x=40
+line_20=BaseCam Target FlyTo Ron z=22
+line_21=Ron Talk PC_Ron_Parselmouth_28 startanim=talk_remember
+line_22=BaseCam FlyTo CutCameraPos31
+line_23=BaseCam Target FlyTo Harry StayLocked
+line_24=Harry Talk PC_Hry_Parselmouth_29 startanim=fidget_2
+line_25=Ron Talk PC_Ron_Parselmouth_30 startanim=talk_lhand endanim=idle
+line_26=Ron WalkTo CutMark116 *
+line_27=Hermione Talk PC_Her_Parselmouth_31 startanim=wave endanim=idle
+line_28=Harry TurnTo Hermione follow
+line_29=Hermione WalkTo CutMark116 *
+line_30=sleep 1
+line_31=Harry TurnTo Hermione follow
+line_32=BaseCam FlyTo Harry x=35 z=18
+line_33=BaseCam Target FlyTo Harry z=20
+line_34=sleep 2
+line_35=BaseCam FadeOut
+line_36=Capture Narrator
+line_37=BaseCam flyto transHeirCutCam1
+line_38=BaseCam Target FlyTo transHeirCutMark
+line_39=BaseCam FlyTo transHeirCutCam2 easeto time=14 *
+line_40=BaseCam fadein
+line_41=Narrator Talk PC_Nar_TransD_00
+line_42=Narrator Talk PC_Nar_TransD_02 *NarrDone
+line_43=WaitFor NarrDone
+line_44=BaseCam FadeOut
+line_45=Release Narrator
+line_46=Release Harry
+line_47=Release Ron
+line_48=Release Hermione
+line_49=Release BaseCam
+line_50=Capture Housepoints
+line_51=Housepoints UpdateHousepoints D
+line_52=Release Housepoints
+line_53=Trigger 08020GoToHerb

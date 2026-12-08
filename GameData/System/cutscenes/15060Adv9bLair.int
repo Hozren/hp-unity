@@ -1,0 +1,77 @@
+[Thread_0]
+line_0=capture Harry
+line_1=capture Aragog
+line_2=Capture SpiderLarge0
+line_3=Harry RunTo HarryWalk
+line_4=Harry WalkTo HarryStand
+line_5=capture Basecam
+line_6=basecam PlayMusic StopMusic fade=0
+line_7=basecam PlayMusic dark_hogwarts_mx fade=0
+line_8=basecam target flyto cutmarkpit easebetween time=2 *
+line_9=basecam Flyto spidercam1 EaseBetween time=2
+line_10=spiderlarge0 turnto Harry
+line_11=spiderlarge0 Talk PC_Spi_Adv9bLair_04 *
+line_12=basecam target flyto spiderlarge0 easebetween time=0.6
+line_13=sleep 1
+line_14=basecam Target flyto Aragog EaseBetween time=2.5 *
+line_15=basecam followspline spidercam easebetween start=spidercam1 dest=spidercam3 time=4 accel=150
+line_16=Aragog Talk PC_Ara_Adv9bLair_05
+line_17=basecam flyto Harry x=384 y=48 z=112
+line_18=basecam target flyto Harry y=32 z=64
+line_19=Harry Say PC_Hry_Adv9bLair_06
+line_20=basecam Flyto Spidercam3
+line_21=basecam Target Flyto Aragog
+line_22=Aragog animate turn_180 rate=.5
+line_23=basecam flyto Harry x=64 y=16 z=40
+line_24=basecam target flyto Harry y=16 z=16
+line_25=Aragog face Harry
+line_26=Aragog Talk PC_Ara_Adv9bLair_07 *AragogDone07
+line_27=Harry Animate eye_blink
+line_28=waitfor AragogDone07
+line_29=Harry Animate eye_blink
+line_30=Harry Animate eye_blink
+line_31=Harry Talk PC_Hry_Adv9bLair_08 startanim=talk_righthand
+line_32=basecam target flyto Aragog
+line_33=Aragog Talk PC_Ara_Adv9bLair_09
+line_34=basecam flyto Harry x=48 y=16 z=32
+line_35=basecam target flyto Harry y=16 z=16
+line_36=Harry Talk PC_Hry_Adv9bLair_10 startanim=talk_dontknow
+line_37=basecam flyto Aragog x=384 y=-384 z=512
+line_38=basecam target flyto Aragog
+line_39=basecam flyto aragog x=256 z=128 easebetween time=12 *
+line_40=Aragog Talk PC_Ara_Adv9bLair_11 startanim=react loopanim=talk
+line_41=Aragog Talk PC_Ara_Adv9bLair_12 startanim=talk loopanim=idle
+line_42=basecam flyto Harry x=128 y=24 z=32
+line_43=basecam target flyto Harry y=24
+line_44=Harry Talk PC_Hry_Adv9bLair_13 startanim=talk_flustered
+line_45=basecam target flyto aragog
+line_46=basecam flyto aragog x=256 z=-64
+line_47=basecam flyto Aragog x=256 z=-512 easebetween time=10 *
+line_48=Aragog Talk PC_Ara_Adv9bLair_14 startanim=talk
+line_49=basecam flyto Harry x=24 z=32
+line_50=basecam target flyto Harry z=24
+line_51=sleep .5
+line_52=Harry turnto cutmark4
+line_53=sleep 1
+line_54=Harry Talk PC_Hry_ArragogFight_18 *
+line_55=basecam flyto cutcampos3
+line_56=basecam target flyto cutmark8
+line_57=Harry face Aragog Follow
+line_58=sleep 1
+line_59=basecam flyto cutcampos4 easebetween time=2 *
+line_60=basecam target flyto cutmark9 easebetween time=2
+line_61=sleep 2
+line_62=basecam FlyTo cutcamHarryJump
+line_63=Harry face spiderlarge0
+line_64=basecam target FlyTo spiderlarge0
+line_65=sleep 1
+line_66=Harry Teleport cutmarkHarryJump2
+line_67=release Harry
+line_68=SloMo .75
+line_69=sleep 1.5
+line_70=SloMo 1
+line_71=BaseCam PlayMusic StopMusic fade=1 *
+line_72=BaseCam PlayMusic sm_wwa_willowBoss_01 fade=0
+line_73=release basecam
+line_74=release Aragog
+line_75=release spiderlarge0

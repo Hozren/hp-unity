@@ -1,0 +1,21 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture BaseCam
+line_2=Harry TurnTo Goyle
+line_3=sleep .5
+line_4=BaseCam FlyTo CutCameraPos32
+line_5=BaseCam Target FlyTo Goyle StayLocked
+line_6=Harry Talk PC_Hry_GoyleFound_01 *HarryDone
+line_7=sleep 2
+line_8=cue GoyleGo
+line_9=waitfor HarryDone
+line_10=sleep 1.5
+line_11=Release Harry
+line_12=Release BaseCam
+[Thread_1]
+line_0=Capture Goyle
+line_1=Waitfor GoyleGo
+line_2=Goyle WalkTo CutMark120
+line_3=Goyle RunTo CutMark117 CutMark118
+line_4=Goyle Teleport CutMark100
+line_5=Release Goyle

@@ -1,0 +1,52 @@
+[Thread_0]
+line_0=Capture BaseCam
+line_1=BaseCam FlyTo StartingCam *
+line_2=BaseCam Target FlyTo BridgeFocus1 *
+line_3=Sleep 1.0
+line_4=BaseCam FlyTo DriftCam1 Time=3 EaseBetween *
+line_5=WaitFor LeadInPosition
+line_6=BaseCam FlyTo BridgeFallCam Time=2 EaseTo *
+line_7=WaitFor CutEnd
+line_8=Sleep 0.5
+line_9=ReCapture PotterAsGoyle
+line_10=Release BaseCam
+line_11=Release PotterAsGoyle
+[Thread_1]
+line_0=Capture LEADSlyth
+line_1=LeadSlyth Teleport SlythTelInTo *
+line_2=Sleep 1.0
+line_3=LeadSlyth RunTo SlythPreCast SlythRunTo
+line_4=LeadSlyth TurnTo PotterAsGoyle *
+line_5=Sleep 1.0
+line_6=Cue LeadInPosition
+line_7=LeadSlyth TurnTo CUTSCENE_Ectoblob3
+line_8=LeadSlyth Animate Cast *
+line_9=Sleep 0.5
+line_10=LeadSlyth CastSpell SpellTarget=CUTSCENE_Ectoblob3 *
+line_11=Sleep 1.1
+line_12=LeadSlyth TurnTo CUTSCENE_Ectoblob2
+line_13=LeadSlyth Animate Cast *
+line_14=Sleep 0.5
+line_15=LeadSlyth CastSpell SpellTarget=CUTSCENE_Ectoblob2 *
+line_16=Sleep 1.1
+line_17=LeadSlyth TurnTo CUTSCENE_Ectoblob1
+line_18=LeadSlyth Animate Cast *
+line_19=Sleep 0.5
+line_20=LeadSlyth CastSpell SpellTarget=CUTSCENE_Ectoblob1 *
+line_21=Sleep 0.5
+line_22=Trigger Bridge_DownDis
+line_23=Sleep 1.1
+line_24=LeadSlyth TurnTo PotterAsGoyle
+line_25=Cue CutEnd
+line_26=LeadSlyth Talk PC_Gms_Adv7bSlyth_16
+line_27=LeadSlyth RunTo RunAway1 RunAway2 RunAway3
+line_28=LeadSlyth Teleport LeadSlyth_KidRoom
+line_29=Release LeadSlyth
+[Thread_2]
+line_0=Capture PotterAsGoyle
+line_1=PotterAsGoyle RunTo HarryLoc1
+line_2=PotterAsGoyle TurnTo SlythRunTo
+[Thread_3]
+line_0=WaitFor CutEnd
+line_1=Trigger Silence
+line_2=Trigger StartingMusic

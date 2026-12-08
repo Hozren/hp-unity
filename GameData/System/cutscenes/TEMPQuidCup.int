@@ -1,0 +1,55 @@
+[Thread_0]
+line_0=Cue WonQuidditch
+[Thread_1]
+line_0=WaitFor WonQuidditch
+line_1=Capture BaseCam
+line_2=BaseCam Target FlyTo QuidCup_Focus1
+line_3=BaseCam FlyTo IP_QuidCupPath1_Start
+line_4=BaseCam FollowSpline IP_QuidCupPath1 Start=IP_QuidCupPath1_Start Dest=IP_QuidCupPath1_End Time=5 Accel=100 EaseFrom
+line_5=BaseCam FollowSpline IP_QuidCupPath2 Start=IP_QuidCupPath2_Start Dest=IP_QuidCupPath2_End Time=11 Accel=100 EaseTo *
+line_6=Cue QuidFly2
+line_7=Sleep 18.0
+line_8=BaseCam FadeOut
+[Thread_2]
+line_0=WaitFor WonQuidditch
+line_1=Capture Harry
+line_2=Harry Teleport QuidCup_HarryLoc z=-60
+line_3=Harry Animate BroomUp_Wait
+line_4=Harry Face IP_QuidCupPath2_End
+line_5=WaitFor CutEnd
+[Thread_3]
+line_0=WaitFor WonQuidditch
+line_1=Capture Draco
+line_2=Draco Teleport QuidCup_DracoLoc z=-30
+line_3=Draco Animate BroomUp_Wait
+line_4=Draco Face QuidCup_DracoLook
+line_5=WaitFor CutEnd
+[Thread_4]
+line_0=WaitFor WonQuidditch
+line_1=Capture Raven
+line_2=Raven Teleport QuidCup_RavenLoc z=-30
+line_3=Raven Animate BroomUp_Wait
+line_4=Raven Face QuidCup_RavenLook
+line_5=WaitFor CutEnd
+[Thread_5]
+line_0=WaitFor WonQuidditch
+line_1=Trigger ExtrasCutScene
+[Thread_6]
+line_0=WaitFor WonQuidditch
+line_1=Capture FlyBy3
+line_2=Sleep 3.5
+line_3=FlyBy3 FlyTo IP_FirstFlyer_Start
+line_4=FlyBy3 MatchRot IP_FirstFlyer_Start
+line_5=FlyBy3 FollowSpline FirstFlyer Start=IP_FirstFlyer_Start Dest=IP_FirstFlyer_End Speed=700 Accel=100 Align *
+[Thread_7]
+line_0=WaitFor QuidFly2
+line_1=Capture FlyBy1
+line_2=Capture FlyBy2
+line_3=Sleep 3.5
+line_4=FlyBy1 FlyTo IP_FlyByPath1_Start
+line_5=FlyBy1 MatchRot IP_FlyByPath1_Start
+line_6=FlyBy1 FollowSpline FlyByPath1 Start=IP_FlyByPath1_Start Dest=IP_FlyByPath1_End Time=3 Accel=100 Align *
+line_7=Sleep 1.0
+line_8=FlyBy2 FlyTo IP_FlyByPath2_Start
+line_9=FlyBy2 MatchRot IP_FlyByPath2_Start
+line_10=FlyBy2 FollowSpline FlyByPath2 Start=IP_FlyByPath2_Start Dest=IP_FlyByPath2_End Time=3 Accel=100 Align *

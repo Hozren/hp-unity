@@ -1,0 +1,104 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Sprout
+line_2=Capture challengescoremanager
+line_3=Capture basecam
+line_4=If ChallengeIsFirstTime Cue FirstTimeThread
+line_5=If ChallengePreviouslyBeaten Cue BeatenThread
+line_6=If ChallengePreviouslyMastered Cue MasteredThread
+[Thread_1]
+line_0=WaitFor FirstTimeThread
+line_1=recapture Harry
+line_2=recapture Sprout
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=Harry runto Point1 *HarryDone1
+line_6=basecam target flyto Harry staylocked time=1 *
+line_7=basecam flyto EntryCam01 time=2
+line_8=Waitfor HarryDone1
+line_9=Trigger EntryBars *
+line_10=Harry runto Point2 *
+line_11=basecam flyto IntroCam01 time=2
+line_12=Sprout Talk PC_Spr_Chal3Diff_01 *SproutDone0
+line_13=basecam flyto IntroCam03 time=3
+line_14=basecam target flytounlocked
+line_15=basecam target flyto EndStar time=2 *
+line_16=sleep 1
+line_17=Waitfor SproutDone0
+line_18=basecam flyto IntroCam05 time=3
+line_19=Sprout Talk PC_Spr_Chal3Diff_02
+line_20=basecam flyto StarCam01 *
+line_21=basecam target flyto StarTarget01
+line_22=Sprout Talk PC_Spr_Chal3Diff_03 *SproutDone1
+line_23=basecam target flyto Star time=2 *
+line_24=basecam flyto StarCam02 time=2
+line_25=basecam flyto StarCam03 time=2
+line_26=Waitfor SproutDone1
+line_27=basecam target flyto Harry *
+line_28=basecam flyto IntroCam04
+line_29=Sprout Talk PC_Spr_Chal3Diff_04 *SproutDone2
+line_30=basecam flyto IntroCam02 time=3
+line_31=Waitfor SproutDone2
+line_32=basecam target flyto Vines1 time=2 *
+line_33=sleep 1
+line_34=basecam flyto Diffindo1 time=2 *
+line_35=Sprout Talk PC_Spr_Chal3Diff_05 *SproutDone3
+line_36=Waitfor SproutDone3
+line_37=challengescoremanager beginchallenge *
+line_38=Release challengescoremanager
+line_39=Release Sprout
+line_40=Release Harry
+line_41=Release basecam
+line_42=ForceFinish
+[Thread_2]
+line_0=WaitFor BeatenThread
+line_1=recapture Harry
+line_2=recapture Sprout
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=Harry runto Point1 *HarryDone1
+line_6=basecam target flyto Harry staylocked time=1 *
+line_7=basecam flyto EntryCam01 time=2
+line_8=Waitfor HarryDone1
+line_9=Harry runto Point2 *
+line_10=basecam flyto IntroCam01 time=2
+line_11=Sprout Talk PC_Spr_Chal3Diff_18 *SproutDone0
+line_12=basecam flyto IntroCam03 time=3
+line_13=Waitfor SproutDone0
+line_14=basecam flyto IntroCam04
+line_15=Sprout Talk PC_Spr_Chal3Diff_21 *SproutDone2
+line_16=basecam flyto IntroCam02 time=3
+line_17=Waitfor SproutDone2
+line_18=challengescoremanager beginchallenge *
+line_19=Release challengescoremanager
+line_20=Release Sprout
+line_21=Release Harry
+line_22=Release basecam
+line_23=ForceFinish
+[Thread_3]
+line_0=WaitFor MasteredThread
+line_1=recapture Harry
+line_2=recapture Sprout
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=Harry runto Point1 *HarryDone1
+line_6=basecam target flyto Harry staylocked time=1 *
+line_7=basecam flyto EntryCam01 time=2
+line_8=Waitfor HarryDone1
+line_9=Harry runto Point2 *
+line_10=basecam flyto IntroCam01 time=2
+line_11=Sprout Talk PC_Spr_Chal3Diff_23 *SproutDone1
+line_12=basecam flyto IntroCam03 time=3
+line_13=WaitFor SproutDone1
+line_14=Sprout Talk PC_Spr_Chal3Diff_24 *SproutDone2
+line_15=basecam flyto IntroCam04
+line_16=Waitfor SproutDone2
+line_17=Sprout Talk PC_Spr_Chal3Diff_21 *SproutDone3
+line_18=basecam flyto IntroCam02 time=3
+line_19=Waitfor SproutDone3
+line_20=challengescoremanager beginchallenge *
+line_21=Release challengescoremanager
+line_22=Release Sprout
+line_23=Release Harry
+line_24=Release basecam
+line_25=ForceFinish

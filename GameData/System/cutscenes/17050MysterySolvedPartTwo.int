@@ -1,0 +1,49 @@
+[Thread_0]
+line_0=Capture Narrator
+line_1=Capture Harry
+line_2=Capture Ron
+line_3=Capture BaseCam
+line_4=Narrator Talk PC_Nar_TransI_01 *NarrTalk
+line_5=BaseCam FlyTo ShiningCam1
+line_6=BaseCam Target FlyTo CutMark308
+line_7=BaseCam FlyTo ShiningCam2 easeto time=15 *flydone
+line_8=BaseCam FadeIn
+line_9=WaitFor NarrTalk
+line_10=Narrator Talk PC_Nar_TransI_02
+line_11=waitFor FlyDone
+line_12=BaseCam FadeOut
+line_13=BaseCam FlyTo CutCameraPos88
+line_14=BaseCam Target FlyTo CutMark294 SL
+line_15=BaseCam FlyTo CutCameraPos89 easeTo time=9 *
+line_16=BaseCam FadeIn
+line_17=Narrator Talk PC_Nar_TransI_03
+line_18=BaseCam FadeOut
+line_19=Release Narrator
+line_20=BaseCam FlyTo CutCameraPos91
+line_21=BaseCam Target AttachedTo=CutMark300
+line_22=BaseCam FlyTo CutCameraPos92 EaseTo Time=12 *
+line_23=Harry Teleport CutMark296
+line_24=Ron Teleport CutMark295
+line_25=BaseCam FadeIn
+line_26=Ron Say PC_Ron_GoToLockhart_02 *RonTalk
+line_27=Ron RunTo CutMark299 *RonRanToMark
+line_28=Sleep .25
+line_29=Harry RunTo CutMark300 *HarryRanToMark
+line_30=WaitFor RonRanToMark
+line_31=Ron TurnTo Harry
+line_32=WaitFor RonTalk
+line_33=WaitFor HarryRanToMark
+line_34=Harry TurnTo Ron
+line_35=Ron Animate fidget_2 *
+line_36=Harry Talk PC_Hry_GoToLockhart_03 startanim=talk_remember
+line_37=Ron Talk PC_Ron_GoToMM_04 startanim=talk_bothhands
+line_38=Ron RunTo CutMark303
+line_39=Ron Teleport RonLOC
+line_40=Sleep 0.5
+line_41=Trigger FakeDoorOpen
+line_42=SetObjectiveId PC_Hry_GoToMMB_05
+line_43=Harry WalkTo CutMark304
+line_44=Sleep .25
+line_45=Release BaseCam
+line_46=Release Harry
+line_47=Release Ron

@@ -1,0 +1,95 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Flitwick
+line_2=Capture challengescoremanager
+line_3=Capture basecam
+line_4=If ChallengeIsFirstTime Cue FirstTimeThread
+line_5=If ChallengePreviouslyBeaten Cue BeatenThread
+line_6=If ChallengePreviouslyMastered Cue MasteredThread
+[Thread_1]
+line_0=WaitFor FirstTimeThread
+line_1=recapture Harry
+line_2=recapture Flitwick
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=basecam FlyTo Start *
+line_6=basecam target FlyTo Cutmark1 x=-10 *
+line_7=Harry walkto cutmark1 *HarryDone1
+line_8=sleep 1
+line_9=Flitwick say PC_Flt_Chal2Skurge_02 *FlitDoneTalk
+line_10=trigger EntryBars
+line_11=sleep .5
+line_12=sleep 3
+line_13=BaseCam FollowSpline IntroFlyThru EaseBetween start=Start dest=End speed=450 accel=75 *BaseCamDone1
+line_14=sleep 4.5
+line_15=BaseCam Target FlyTo EndStar1 Easebetween time=2 *
+line_16=waitfor FlitDoneTalk
+line_17=Flitwick say PC_Flt_Chal2Skurge_08
+line_18=waitfor BaseCamDone1
+line_19=basecam FlyTo CutCameraPos4 *
+line_20=basecam target FlyTo star1
+line_21=Flitwick say PC_Flt_Chal2Skurge_09 *FlitDoneTalk2
+line_22=sleep 1
+line_23=basecam flyto CutCameraPos5 easebetween time=6
+line_24=basecam FlyTo Cutcamerapos0 *
+line_25=BaseCam Target AttachedTo=harry
+line_26=sleep .1
+line_27=BaseCam Locked YawStep=25 MoveTightness=0 *
+line_28=waitfor FlitDoneTalk2
+line_29=Flitwick say PC_Flt_Chal2Skurge_10
+line_30=challengescoremanager beginchallenge *
+line_31=release basecam
+line_32=release challengescoremanager
+line_33=release Harry
+line_34=release Flitwick
+line_35=ForceFinish
+[Thread_2]
+line_0=WaitFor BeatenThread
+line_1=recapture Harry
+line_2=recapture Flitwick
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=basecam FlyTo Cutcamerapos7 *
+line_6=basecam target FlyTo Cutmark1 x=-10 *
+line_7=Harry walkto cutmark1 *HarryDone1
+line_8=sleep 1
+line_9=Flitwick Talk PC_Flt_Chal2Skurge_16 *FlitDoneTalkingLongLine
+line_10=sleep .5
+line_11=sleep 3
+line_12=basecam FlyTo Cutcamerapos0 *
+line_13=BaseCam Target AttachedTo=harry
+line_14=sleep .1
+line_15=BaseCam Locked YawStep=25 MoveTightness=0 *
+line_16=WaitFor FlitDoneTalkingLongLine
+line_17=Flitwick say PC_Flt_Chal2Skurge_15
+line_18=challengescoremanager beginchallenge *
+line_19=release basecam
+line_20=release challengescoremanager
+line_21=release Harry
+line_22=release Flitwick
+line_23=ForceFinish
+[Thread_3]
+line_0=WaitFor MasteredThread
+line_1=recapture Harry
+line_2=recapture Flitwick
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=basecam FlyTo Cutcamerapos7 *
+line_6=basecam target FlyTo Cutmark1 x=-10 *
+line_7=Harry walkto cutmark1 *HarryDone1
+line_8=sleep 1
+line_9=Flitwick Talk PC_Flt_Chal2Skurge_47 *FlitDone1
+line_10=WaitFor FlitDone1
+line_11=Flitwick Talk PC_Flt_Chal2Skurge_48 *FlitDone2
+line_12=basecam FlyTo Cutcamerapos0 *
+line_13=BaseCam Target AttachedTo=harry
+line_14=sleep .1
+line_15=BaseCam Locked YawStep=25 MoveTightness=0 *
+line_16=WaitFor FlitDone2
+line_17=Flitwick say PC_Flt_Chal2Skurge_15
+line_18=challengescoremanager beginchallenge *
+line_19=release basecam
+line_20=release challengescoremanager
+line_21=release Harry
+line_22=release Flitwick
+line_23=ForceFinish

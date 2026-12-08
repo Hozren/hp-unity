@@ -1,0 +1,107 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Dumbledore
+line_2=Capture basecam
+line_3=Trigger BeanBonusBars *
+line_4=Harry WalkTo CutMark33 *
+line_5=Dumbledore Talk PC_Dum_HPCeremony_01 startanim=talk_lhand *DumbDone
+line_6=BaseCam Target FlyTo Dumbledore z=15 Time=5 *
+line_7=BaseCam FlyTo CutCamPos2 EaseTo Time=5 *
+line_8=BaseCam FlyTo CutCamPos3 EaseTo Z=5 Time=14 *
+line_9=WaitFor DumbDone
+line_10=Dumbledore Talk PC_Dum_HPCeremony_02 startanim=Talk_bothhands
+line_11=Dumbledore Talk PC_Dum_HPCeremony_03 startanim=talk_look
+line_12=Cue DumLine8
+line_13=Capture GOldMaleGry1
+line_14=Capture GFemGry0
+line_15=Capture GMaleRav3
+line_16=Capture GFemHuf2
+line_17=Capture GMaleHuf3
+line_18=Capture GFemRav2
+line_19=Capture GMaleRav2
+line_20=Capture GFemRav3
+line_21=Capture GOldMaleSly1
+line_22=Capture GFemSly2
+line_23=Capture GOldMaleSly2
+line_24=Capture GFemSly1
+line_25=Capture GFemSly3
+line_26=Capture Draco
+line_27=Draco Face Harry Follow
+line_28=GOldMaleGry1 face Harry Follow
+line_29=GFemGry0 face Harry Follow
+line_30=GMaleRav3 face Harry Follow
+line_31=GFemHuf2 face Harry Follow
+line_32=GMaleHuf3 face Harry Follow
+line_33=GFemRav2 face Harry Follow
+line_34=GMaleRav2 face Harry Follow
+line_35=GFemRav3 face Harry Follow
+line_36=GOldMaleSly1 face Harry Follow
+line_37=GFemSly2 face Harry Follow
+line_38=GOldMaleSly2 face Harry Follow
+line_39=GFemSly1 face Harry Follow
+line_40=GFemSly3 face Harry Follow
+line_41=BaseCam FlyTo PointsCamPos EaseTo Time=2 *
+line_42=BaseCam Target FlyTo PointsTarget Time=2 *
+line_43=WaitFor DumTalkAgain
+line_44=ReCapture Dumbledore
+line_45=Dumbledore Talk PC_Dum_HPCeremony_12 startanim=Talk_rearR *HarryToBeanDoor
+line_46=WaitFor HarryToBeanDoor
+line_47=BaseCam FlyTo CutCamPos2 EaseTo Time=2 *
+line_48=BaseCam Target FlyTo HarryGetReadyBeanMark *
+line_49=Harry WalkTo HarryGetReadyBeanMark *
+line_50=BaseCam Target FlyTo HarryGoingToBeanRoom Time=8 *
+line_51=Dumbledore Talk PC_Dum_HPCeremony_14 startanim=talk_lhand *MultiLanDumbDone1
+line_52=BaseCam FlyTo BeanCam EaseTo Time=2 *
+line_53=Sleep 3
+line_54=BaseCam FlyTo EndCam EaseTo Time=3 *
+line_55=Trigger BeanDoor *
+line_56=Harry RunTo HarryGoingToBeanRoom FinalBeanCutMark *CutDone
+line_57=Harry changegamestate gstate035
+line_58=SetObjectiveId
+line_59=WaitFor CutDone
+line_60=BaseCam Target FlyTo HarryGoingToBeanRoom
+line_61=Trigger BeanDoor *
+line_62=BaseCam FadeOut
+line_63=GOldMaleGry1 teleport cutmark28
+line_64=GFemGry0 teleport cutmark62f
+line_65=GMaleRav3 teleport cutmark45
+line_66=GFemHuf2 teleport cutmark51f
+line_67=GMaleHuf3 teleport cutmark52
+line_68=GFemRav2 teleport cutmark54f
+line_69=GMaleRav2 teleport cutmark54
+line_70=GFemRav3 teleport cutmark55f
+line_71=GOldMaleSly1 teleport cutmark56
+line_72=GFemSly2 teleport cutmark57f
+line_73=GOldMaleSly2 teleport cutmark57
+line_74=GFemSly1 teleport cutmark56f
+line_75=GFemSly3 teleport cutmark58f
+line_76=release GOldMaleGry1
+line_77=release GFemGry0
+line_78=release GMaleRav3
+line_79=release GFemHuf2
+line_80=release GMaleHuf3
+line_81=release GFemRav2
+line_82=release GMaleRav2
+line_83=release GFemRav3
+line_84=release GOldMaleSly1
+line_85=release GFemSly2
+line_86=release GOldMaleSly2
+line_87=release GFemSly1
+line_88=release GFemSly3
+line_89=Capture GFemGry1
+line_90=GFemGry1 GotoState stateIdle
+line_91=GFemGry1 teleport Cutmark28f
+line_92=Release GFemGry1
+line_93=WaitFor MultiLanDumbDone1
+line_94=Trigger ChangeLevelBeanRoom
+line_95=Release Harry
+line_96=Release Dumbledore
+[Thread_1]
+line_0=Trigger HPSlience
+line_1=Trigger HPC_Music
+line_2=WaitFor CutEnd
+[Thread_2]
+line_0=WaitFor DumLine8
+line_1=ReCapture Dumbledore
+line_2=Dumbledore Talk PC_Dum_HPCeremony_08
+line_3=Cue DumTalkAgain

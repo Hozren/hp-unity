@@ -1,0 +1,137 @@
+[Thread_0]
+line_0=Trigger IntroCutMusic
+line_1=Capture BaseCam
+line_2=BaseCam Target FlyTo CamFocus1 Z=-25
+line_3=BaseCam FlyTo CamLocStart
+line_4=WaitFor EveryOneReady1
+line_5=WaitFor EveryOneReady2
+line_6=BaseCam FadeIn
+line_7=BaseCam FlyTo DriftCam1 Time=8 *
+line_8=Sleep 8.0
+line_9=Cue QuaffleWatch
+line_10=BaseCam Target FlyTo CamFocusTEMP2
+line_11=BaseCam FlyTo QuaffleWatchCam Time=3
+line_12=BaseCam FlyTo QuaffleCamDrift1 Time=7 *
+line_13=Sleep 8.0
+line_14=Cue BludgerWatch
+line_15=BaseCam Target FlyTo CamFocusTEMP3
+line_16=BaseCam FlyTo BludgerWatchCam Time=3
+line_17=WaitFor CamShakeNow
+line_18=BaseCam Shake Magnitude=150 Time=1 *
+line_19=Sleep 5.0
+line_20=Cue SnitchWatch
+line_21=BaseCam Target FlyTo CamFocusTEMP4
+line_22=BaseCam FlyTo SnitchWatchCam Time=2
+line_23=Sleep 5.0
+line_24=Cue Dialog2
+line_25=BaseCam Target FlyTo CamFocus1 Z=-25
+line_26=BaseCam FlyTo DriftCam1 Time=2
+line_27=WaitFor HarryNod
+line_28=BaseCam Target FlyTo Harry Z=15 StayLocked
+line_29=BaseCam FlyTo Harry X=50 Z=13 Y=-6
+line_30=WaitFor BackToWood
+line_31=BaseCam Target FlyTo CamFocus2 *
+line_32=BaseCam FlyTo LowCam2 *
+line_33=BaseCam FlyTo Tut2DriftCam Time=4 *
+line_34=WaitFor HarryTakeOff
+line_35=BaseCam Target FlyTo Snitch StayLocked
+line_36=BaseCam FlyTo Tut1_WatchHarryFlyUp
+line_37=WaitFor CutEnd
+line_38=ReCapture Harry
+line_39=BaseCam GoHome
+line_40=WaitFor SnitchReleased
+line_41=Release BaseCam
+line_42=Release Harry
+line_43=Trigger QuidTut1DirectorTalk
+[Thread_1]
+line_0=Capture Harry
+line_1=Harry Teleport HarryLocStart Z=20
+line_2=Harry Face WoodLocStart
+line_3=Cue EveryOneReady1
+line_4=WaitFor HarryNod
+line_5=Harry Animate Positive *
+line_6=Sleep 1.5
+line_7=Cue BackToWood
+line_8=WaitFor HarryTakeOff
+line_9=Harry FollowSpline HarryPrepForFlight1 Start=HarryPrepForFlight1_Start Dest=HarryPrepForFlight1_End Time=1 Accel=400 Align EaseFrom *DoneFlying
+line_10=WaitFor DoneFlying
+line_11=Harry TurnTo Snitch Follow *
+line_12=Cue CutEnd
+[Thread_2]
+line_0=Capture Wood
+line_1=Wood FlyTo WoodLocStart
+line_2=Wood Face HarryLocStart
+line_3=Cue EveryOneReady2
+line_4=WaitFor Dialog2
+line_5=Wood TurnTo HarryLocStart
+line_6=WaitFor CutEND
+line_7=Release Wood
+[Thread_3]
+line_0=Capture Quaffle
+line_1=WaitFor QuaffleWatch
+line_2=Quaffle Teleport QuaffleLessonIntro_TelLoc
+line_3=Sleep 1.0
+line_4=Quaffle MatchRot GryffChaser2_IntroPath_Start
+line_5=Quaffle FollowSpline QuaffleLessonIntro Start=QuaffleLessonIntro_TelLoc Speed=450 Accel=150 Align *
+line_6=WaitFor Dialog2
+line_7=Quaffle Teleport QuaffleOFF
+line_8=WaitFor CutEnd
+line_9=Release Quaffle
+[Thread_4]
+line_0=Capture Bludger1
+line_1=Capture Bludger2
+line_2=WaitFor BludgerWatch
+line_3=Bludger1 Teleport Bludger1LessonIntro_TelLoc
+line_4=Bludger1 FollowSpline Bludger1TeachPath Start=Bludger1LessonIntro_TelLoc Speed=450 Accel=150 Align *
+line_5=Bludger2 Teleport Bludger2LessonIntro_TelLoc
+line_6=Bludger2 FollowSpline Bludger2TeachPath Start=Bludger2LessonIntro_TelLoc Speed=255 Accel=150 Align *
+line_7=Sleep 3.7
+line_8=Cue CamShakeNow
+line_9=WaitFor Dialog2
+line_10=Bludger1 Teleport Bludger1OFF
+line_11=Bludger2 Teleport Bludger2OFF
+line_12=WaitFor CutEnd
+line_13=Release Bludger1
+line_14=Release Bludger2
+[Thread_5]
+line_0=Capture Snitch
+line_1=Snitch Teleport SnitchOFF
+line_2=WaitFor SnitchWatch
+line_3=Sleep 1.5
+line_4=Snitch Teleport Snitch_LessonPath_Start
+line_5=Snitch FollowSpline Snitch_LessonPath Start=Snitch_LessonPath_Start Dest=Snitch_LessonPath_END Time=2 Accel=100 Align *
+line_6=Sleep 3.5
+line_7=Snitch FollowSpline Snitch_LessonPath2 Start=Snitch_LessonPath2_Start Speed=450 Accel=150 Align *
+line_8=WaitFor Dialog2
+line_9=Snitch Teleport SnitchOFF
+[Thread_6]
+line_0=ReCapture Wood
+line_1=Capture WoodSnitch
+line_2=Wood Talk PC_Owd_QuidIntro_01
+line_3=WaitFor QuaffleWatch
+line_4=Wood Talk PC_Owd_QuidIntro_02
+line_5=WaitFor BludgerWatch
+line_6=Wood Talk PC_Owd_QuidIntro_03
+line_7=WaitFor SnitchWatch
+line_8=Wood Talk PC_Owd_QuidIntro_04
+line_9=WaitFor Dialog2
+line_10=Wood Talk PC_Owd_QuidIntro_05
+line_11=Wood Talk PC_Owd_QuidIntro_08 StartAnim=Talk_rhand
+line_12=Wood Talk PC_Owd_QuidIntro_09 StartAnim=Talk_BothHands
+line_13=Cue HarryNod
+line_14=Wood Teleport GroundWoodOFF
+line_15=WoodSnitch Teleport WoodLocStart
+line_16=WoodSnitch Face LowCam1
+line_17=WaitFor BackToWood
+line_18=WoodSnitch Animate ThrowSnitch *
+line_19=ReCapture Snitch
+line_20=Snitch Teleport SnitchTelLocOnGamePath
+line_21=Release Snitch
+line_22=Cue SnitchReleased
+line_23=Sleep 3.0
+line_24=Cue HarryTakeOff
+line_25=Sleep 1.5
+line_26=WoodSnitch Teleport WoodSnitchOFF
+line_27=Wood Teleport WoodLocStart
+line_28=Wood Face LowCam1
+line_29=Release Wood

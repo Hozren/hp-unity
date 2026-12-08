@@ -1,0 +1,19 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Hermione
+line_2=Capture BaseCam
+line_3=Hermione Talk PC_Her_GoToCharms2_01 EndAnim=comehere *HermioneDone
+line_4=BaseCam FlyTo CutCameraPos19 Time=3 *
+line_5=Basecam target flyto Hermione z=-300 time=3 *
+line_6=Harry RunTo CutMark175
+line_7=Harry TurnTo Hermione
+line_8=waitfor HermioneDone
+line_9=Basecam target flyto Harry *
+line_10=Basecam FlyTo CutCameraPos20
+line_11=Harry Talk PC_Hry_GoToCharms2_03 StartAnim=look_mirror
+line_12=sleep 1
+line_13=Hermione LeadActor Harry CharmsLanding CharmsClass *
+line_14=sleep .5
+line_15=Release Harry
+line_16=Release BaseCam
+line_17=Release Hermione

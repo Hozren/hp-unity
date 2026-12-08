@@ -1,0 +1,110 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=SetObjectiveId
+line_2=Harry RunTo PatrolPoint12
+line_3=Cue HarryMadeIt
+line_4=Harry WalkTo CutMark318
+line_5=Harry TurnTo Flitwick Follow
+[Thread_1]
+line_0=Capture Flitwick
+line_1=Capture Ron
+line_2=Capture BaseCam
+line_3=BaseCam FlyTo CutCameraPos17
+line_4=BaseCam Target FlyTo Flitwick
+line_5=BaseCam FlyTo CutCameraPos18 time=5 easeto *
+line_6=waitfor HarryMadeIt
+line_7=sleep 1
+line_8=Ron TurnTo Flitwick follow
+line_9=sleep .5
+line_10=Capture Hermione
+line_11=Hermione TurnTo Flitwick
+line_12=Flitwick TurnTo CutMark172 *
+line_13=Flitwick Talk PC_Flt_CharmSkurgeInt_00 startanim=talk_rhand
+line_14=BaseCam FlyTo Hermione z=30 x=-60 y=-20
+line_15=BaseCam Target FlyTo FlitWick
+line_16=Hermione TurnTo Flitwick
+line_17=Hermione TurnTo Flitwick
+line_18=Hermione animate wave *
+line_19=sleep 1
+line_20=Flitwick Turnto Hermione
+line_21=sleep .5
+line_22=BaseCam FlyTo Flitwick z=10 x=60 y=20
+line_23=BaseCam Target FlyTo FLitwick z=4
+line_24=Flitwick Talk PC_Flt_CharmSkurgeInt_01 startanim=idle
+line_25=BaseCam FlyTo Hermione z=30 x=60 y=-20
+line_26=BaseCam Target FlyTo Hermione z=15
+line_27=Ron Animate fidget_1 *
+line_28=Hermione Talk PC_Her_CharmSkurgeInt_02 StartAnim=vendor_idle2 loopanim=idle endanim=idle
+line_29=BaseCam FlyTo Flitwick z=10 x=50 y=20
+line_30=BaseCam Target FlyTo FLitwick z=4
+line_31=Flitwick Talk PC_Flt_CharmSkurgeInt_03
+line_32=ReCapture Harry
+line_33=BaseCam FlyTo Hermione z=30 x=60 y=-20
+line_34=BaseCam Target FlyTo Hermione z=15
+line_35=Hermione Animate Positive *
+line_36=Harry Talk PC_Hry_CharmSkurgeInt_07 startanim=look_mirror
+line_37=BaseCam FlyTo Flitwick z=10 x=60 y=20
+line_38=BaseCam Target FlyTo FLitwick z=4
+line_39=Flitwick Talk PC_Flt_CharmSkurgeInt_08
+line_40=Flitwick TurnTo CutMark172
+line_41=BaseCam FlyTo CutCameraPos18
+line_42=BaseCam Target FlyTo Flitwick
+line_43=BaseCam FlyTo Flitwick z=10 x=50 y=20 time=40 *
+line_44=BaseCam PlayMusic sm_cda_dada_cautiousEdit_01_v2 Fade=4
+line_45=Flitwick Talk PC_Flt_CharmSkurgeInt_09 startanim=talk_bothhands *FlitwickDoneTalking
+line_46=Ron Animate fidget_4
+line_47=Hermione Animate fidget_2 *
+line_48=waitfor FlitwickDoneTalking
+line_49=Flitwick Talk PC_Flt_CharmSkurgeInt_10 startanim=idle *FlitwickDun
+line_50=sleep 5
+line_51=Hermione animate wave *
+line_52=waitfor FlitwickDun
+line_53=Hermione animate wave *
+line_54=sleep .5
+line_55=BaseCam FlyTo Hermione z=30 x=-60 y=-20
+line_56=BaseCam Target FlyTo FlitWick
+line_57=sleep .5
+line_58=Flitwick Turnto Hermione
+line_59=Flitwick Talk PC_Flt_CharmSkurgeInt_01 startanim=idle
+line_60=BaseCam FlyTo Hermione z=30 x=60 y=-20
+line_61=BaseCam Target FlyTo Hermione z=15
+line_62=Hermione talk PC_Her_CharmSkurgeInt_17
+line_63=BaseCam FlyTo Flitwick z=10 x=60 y=20
+line_64=BaseCam Target FlyTo FLitwick z=4
+line_65=Flitwick Talk PC_Flt_CharmSkurgeInt_12 startanim=talk_lhand
+line_66=Flitwick TurnTo CutMark172
+line_67=BaseCam FlyTo LastWideCamStart
+line_68=BaseCam Target FlyTo FLitwick x=30
+line_69=BaseCam FlyTo LastWideCamEnd time=12 *CamDone
+line_70=Flitwick Talk PC_Flt_CharmSkurgeInt_13 startanim=talk_bothhands *FlitDoneWithHisCrap
+line_71=waitfor CamDone
+line_72=BaseCam FlyTo Flitwick z=10 x=50
+line_73=BaseCam Target FlyTo FLitwick z=4
+line_74=waitfor FlitDoneWithHisCrap
+line_75=sleep 1
+line_76=Flitwick TurnTo Harry
+line_77=Flitwick Talk PC_Flt_CharmSkurgeInt_14 startanim=talk_lhand *FlitDone2
+line_78=Sleep 4
+line_79=BaseCam PlayMusic StopMusic Fade=2
+line_80=BaseCam FlyTo Harry z=20 x=60 y=-20
+line_81=BaseCam Target FlyTo Harry z=20
+line_82=waitfor FlitDone2
+line_83=Hermione Animate fidget_2 *
+line_84=Harry Talk PC_Hry_CharmSkurgeInt_15 startanim=bow
+line_85=Flitwick TurnTo Harry Follow *
+line_86=sleep .5
+line_87=Hermione TurnTo Harry Follow *
+line_88=Harry WalkTo CutMark173 *HarryDone
+line_89=Basecam FlyTo CutCameraPos18 *
+line_90=BaseCam Target FlyTo Harry StayLocked *
+line_91=sleep .2
+line_92=Ron TurnTo Harry Follow *
+line_93=waitfor HarryDone
+line_94=Harry RunTo CutMark176
+line_95=Harry TurnTo SpellLessonShape
+line_96=Release Harry
+line_97=Release Hermione
+line_98=Release Flitwick
+line_99=Release Ron
+line_100=Release BaseCam
+line_101=Trigger SpellLessonTrigger

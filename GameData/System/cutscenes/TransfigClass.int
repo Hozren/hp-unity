@@ -1,0 +1,80 @@
+[Thread_0]
+line_0=Capture Basecam
+line_1=Capture Harry
+line_2=Capture McGonagall
+line_3=Capture transfigM1
+line_4=Capture transfigM2
+line_5=Capture transfigM3
+line_6=Capture transfigF1
+line_7=Capture transfigF2
+line_8=Capture transfigF3
+line_9=McGonagall teleport McGTeach1
+line_10=transfigM1 TurnTo McGonagall Follow
+line_11=transfigM2 TurnTo McGonagall Follow
+line_12=transfigM3 TurnTo McGonagall Follow
+line_13=transfigF1 TurnTo McGonagall Follow
+line_14=transfigF2 TurnTo McGonagall Follow
+line_15=transfigF3 TurnTo McGonagall Follow
+line_16=McGonagall say PC_MCG_BUMPLINES_655 *
+line_17=Harry RunTo TransfigHarry1 *
+line_18=sleep 1
+line_19=McGonagall walkto McGTeach2 *Cue3
+line_20=BaseCam FlyTo HarryEntersCamPos
+line_21=BaseCam Target Flyto HarryEntersCamTarget
+line_22=WaitFor Cue3
+line_23=McGonagall turnto transfigM2
+line_24=Harry TurnTo McGonagall Follow
+line_25=McGonagall talk PC_MCG_BUMPLINES_589 startanim=talkrighthand endanim=talklefthand
+line_26=McGonagall TurnTo Harry
+line_27=BaseCam FlyTo McGCloseCamPos
+line_28=BaseCam Target FlyTo McGonagall z=20
+line_29=McGonagall talk PC_MCG_BUMPLINES_590 *Cue4
+line_30=sleep 3
+line_31=BaseCam FlyTo farCam
+line_32=	
+line_33=transfigM1 TurnTo Harry Follow
+line_34=transfigF2 TurnTo Harry Follow
+line_35=sleep .2
+line_36=transfigM2 TurnTo Harry Follow
+line_37=transfigF1 TurnTo Harry Follow
+line_38=transfigF3 TurnTo Harry Follow
+line_39=sleep .2
+line_40=transfigM3 TurnTo Harry Follow
+line_41=WaitFor Cue4
+line_42=BaseCam FlyTo Harry x=64 y=-24 z=16
+line_43=Basecam Target flyto Harry y=-16 z=16
+line_44=Harry talk PC_HRY_BUMPLINES_591 startanim=talkbothhands
+line_45=BaseCam flyto McGonagall x=-60 y=32 z=32 *
+line_46=McGonagall WalkTo McGTeach3 *Cue1
+line_47=McGonagall say PC_MCG_BUMPLINES_652 *Cue2
+line_48=BaseCam flyto McGonagall x=-60 z=48 easebetween time=4 *
+line_49=WaitFor Cue1
+line_50=McGonagall TurnTo Harry
+line_51=WaitFor Cue2
+line_52=McGonagall Say PC_MCG_BUMPLINES_594
+line_53=Basecam FlyTo farCam
+line_54=Basecam Target FlyTo McGonagall
+line_55=transfigM1 TurnTo McGonagall Follow
+line_56=transfigF2 TurnTo McGonagall Follow
+line_57=sleep .2
+line_58=transfigM2 TurnTo McGonagall Follow
+line_59=transfigF1 TurnTo McGonagall Follow
+line_60=transfigF3 TurnTo McGonagall Follow
+line_61=sleep .2
+line_62=transfigM3 TurnTo McGonagall Follow
+line_63=McGonagall talk PC_MCG_BUMPLINES_593
+line_64=McGonagall Walkto McGTeach2 *
+line_65=BaseCam Target AttachedTo=harry z=16
+line_66=BaseCam Locked Distance=100
+line_67=sleep .5
+line_68=Harry RunTo TransfigHarry2
+line_69=trigger TransfigHarryLosesPoints
+line_70=Release transfigM1
+line_71=Release transfigM2
+line_72=Release transfigM3
+line_73=Release transfigF1
+line_74=Release transfigF2
+line_75=Release transfigF3
+line_76=Release McGonagall
+line_77=Release Harry
+line_78=Release BaseCam

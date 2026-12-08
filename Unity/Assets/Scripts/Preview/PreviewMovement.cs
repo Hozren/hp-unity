@@ -1,0 +1,256 @@
+using System;
+using System.IO;
+using Hp2.Packages;
+using Hp2.Models;
+using UnityEngine;
+
+namespace Hp2.Preview
+{
+    public sealed class PreviewMovement : MonoBehaviour
+    {
+        private CharacterController controller;
+        private StandardFollowCamera follow;
+        private PlayableHarryVisual visual;
+        private LedgeMount mount;
+        private float verticalSpeed;
+        private bool knockedAirborne;
+        private Vector3 groundVelocity;
+        internal float AragogRunMultiplier { get; set; } = 1f;
+        private float speed, airSpeed, jumpVelocity, groundJumpSpeed, acceleration, airControl, terminalVelocity, maxStepHeight;
+        private bool ordinaryJump, checkingMountContact;
+        private RaycastHit mountWall;
+        internal bool MixingPotion { get; set; }
+        internal bool PickingIngredient { get; set; }
+        internal VendorInteractions Vendors { get; set; }
+        internal bool NpcAlarm { get; set; }
+        // bMoveWhileCasting=False in the original stops horizontal input while a
+        // spell is charged/aimed. SpellInteraction owns this flag each frame.
+        internal bool Casting { get; set; }
+        private int ectoplasmContacts;
+        private float ectoplasmSpeed;
+        internal void EctoplasmContact(bool touching)
+        {
+            ectoplasmContacts = Mathf.Max(0, ectoplasmContacts + (touching ? 1 : -1));
+            if (!visual) visual = GetComponent<PlayableHarryVisual>();
+            if (visual) visual.SetEctoplasm(ectoplasmContacts > 0);
+        }
+        public bool ReplayInput { get; set; }
+        internal Hp2.Spells.SpongifyPads SpongifyPads;
+        private bool spongifyAirborne;
+        private float spongifyGravity;
+
+        private static float Read(UnrealPackage package, PackageExport type, string name)
+        {
+            if (type == null || !TaggedDefaults.TryFloat(package, type, name, out var value))
+                throw new InvalidDataException("Missing player setting " + name);
+            return value;
+        }
+
+        public void Initialize(CharacterController character, Transform cameraTransform, UnrealPackage map, Collider worldCollider)
+        {
+            controller = character;
+            const float metres = .0254f;
+            string system = Path.Combine(Directory.GetParent(Path.GetDirectoryName(map.Path)).FullName, "System");
+            var game = UnrealPackage.Open(Path.Combine(system, "hgame.u"));
+            var engine = UnrealPackage.Open(Path.Combine(system, "Engine.u"));
+            var harry = Array.Find(game.Exports, e => e.ClassIndex == 0 && e.Name.Equals("harry", StringComparison.OrdinalIgnoreCase));
+            var pawn = Array.Find(engine.Exports, e => e.ClassIndex == 0 && e.Name.Equals("Pawn", StringComparison.OrdinalIgnoreCase));
+            controller.height = 2f * metres * Read(game, harry, "CollisionHeight");
+            controller.radius = metres * Read(game, harry, "CollisionRadius");
+            controller.stepOffset = maxStepHeight = metres * Read(engine, pawn, "MaxStepHeight");
+            float mountHeight = metres * Read(game, harry, "MaxMountHeight");
+            mount = new LedgeMount(controller, mountHeight);
+            Debug.Log("MOUNT limit=" + mountHeight);
+            follow=cameraTransform.gameObject.AddComponent<StandardFollowCamera>();
+            follow.Initialize(game,transform,worldCollider);
+            speed = metres * Read(game, harry, "GroundSpeed");
+            airSpeed = TaggedDefaults.TryFloat(game, harry, "AirSpeed", out float air) ? metres * air : speed;
+            if (airSpeed <= 0f) airSpeed = speed;
+            terminalVelocity = TaggedDefaults.TryFloat(game, harry, "ZoneTerminalVelocity", out float terminal) ? metres * terminal : 63.5f;
+            if (terminalVelocity <= 0f) terminalVelocity = 63.5f;
+            ectoplasmSpeed = TaggedDefaults.TryFloat(game, harry, "GroundEctoSpeed", out float stickySpeed) ? metres * stickySpeed : speed;
+            jumpVelocity = metres * Read(game, harry, "JumpZ");
+            groundJumpSpeed = metres * Read(game, harry, "GroundJumpSpeed");
+            acceleration = metres * Read(game, harry, "AccelRate");
+            airControl = Read(game, harry, "AirControl");
+        }
+
+        private void Update()
+        {
+            if (controller == null || ReplayInput || Hp2.Player.CampaignPauseMenu.BlocksGameplayInput) return;
+            if (Input.GetMouseButtonDown(0)) Cursor.lockState = CursorLockMode.Locked;
+            if (Input.GetKeyDown(KeyCode.Escape)) Cursor.lockState = CursorLockMode.None;
+            bool look = Cursor.lockState == CursorLockMode.Locked;
+            bool drink = !MixingPotion && !PickingIngredient && !NpcAlarm && controller.isGrounded && (!follow || !follow.Dueling)
+                && (Input.GetKeyDown(KeyCode.Q) || Input.GetKeyDown(KeyCode.Space))
+                && GetComponentInParent<MapSavePoints>()?.TryDrinkPotion() == true;
+            ApplyInput(new Vector2(Input.GetAxisRaw("Horizontal"),Input.GetAxisRaw("Vertical")),
+                !drink && (Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.LeftControl) || Input.GetKeyDown(KeyCode.RightControl)),look ? Input.GetAxisRaw("Mouse X") * Hp2.Player.CampaignFrontEnd.MouseGain : 0f,
+                look ? Input.GetAxisRaw("Mouse Y") * Hp2.Player.CampaignFrontEnd.MouseGain * (Hp2.Player.CampaignFrontEnd.InvertMouse ? -1f : 1f) : 0f,Time.deltaTime);
+        }
+
+        public void ApplyInput(Vector2 axes, bool jump, float mouseX, float mouseY, float dt)
+        {
+            if (!isActiveAndEnabled || MixingPotion || PickingIngredient || NpcAlarm) return;
+            if (mount != null && mount.Active) { mount.Advance(dt); return; }
+            if (ReplayInput || Cursor.lockState == CursorLockMode.Locked)
+            {
+                follow.MouseLook(mouseX,mouseY);
+                transform.rotation=Quaternion.Euler(0f,follow.OrbitYaw,0f);
+            }
+
+            Simulate(axes,jump,dt);
+        }
+
+        private int lastPlatformContact = -2;
+        private Vector3 platformVelocity;
+
+        internal static bool TryGetPlatformContact(CharacterController rider, MeshCollider surface, out Vector3 position)
+        {
+            position = default;
+            if (!surface || !rider || !rider.enabled ||
+                (rider.TryGetComponent<PreviewMovement>(out var movement) &&
+                    (movement.verticalSpeed > 0f || movement.mount?.Active == true)))
+                return false;
+            var ray = new Ray(rider.transform.TransformPoint(rider.center), Vector3.down);
+            if (!surface.Raycast(ray, out var hit, rider.height * .5f + rider.skinWidth + .0254f) || hit.normal.y <= 0f)
+                return false;
+            position = rider.transform.position;
+            return true;
+        }
+
+        internal static void CarryOnPlatform(CharacterController rider, Vector3 displacement)
+        {
+            if (rider.TryGetComponent<PreviewMovement>(out var movement) && movement.verticalSpeed <= 0f)
+            {
+                movement.lastPlatformContact = Time.frameCount;
+                movement.platformVelocity = Time.deltaTime > 0f ? displacement / Time.deltaTime : Vector3.zero;
+            }
+            rider.Move(displacement);
+        }
+
+        private void OnControllerColliderHit(ControllerColliderHit contact)
+        {
+            Vendors?.Contact(contact.collider);
+            if (!checkingMountContact || !mount.TryGetWall(contact, groundVelocity, out var wall))
+                return;
+            if (!mountWall.collider || Vector3.Dot(groundVelocity, wall.normal) < Vector3.Dot(groundVelocity, mountWall.normal))
+                mountWall = wall;
+        }
+
+        public void Simulate(Vector2 input,bool jump,float delta)
+        {
+            if(!controller || delta<=0f) return;
+            // Original Harry.MoveWhileCasting(): primary fire (bAltFire == 0) always
+            // allows movement; the bMoveWhileCasting ini option only gates alternate
+            // fire. Holding LMB to aim must not stop Harry from running.
+            Vector3 horizontal=transform.right*input.x+transform.forward*input.y;
+            bool platformContact = Time.frameCount - lastPlatformContact <= 1;
+            bool grounded = (controller.isGrounded || platformContact) && verticalSpeed <= 0f;
+            bool jumpPressed = grounded && jump && (!follow || !follow.Dueling);
+            bool jumped = jumpPressed && ectoplasmContacts == 0;
+            bool runningJump = jumped && groundVelocity.sqrMagnitude > .0001f;
+            if (grounded) ordinaryJump = jumped;
+            if (grounded && verticalSpeed <= 0f)
+            {
+                if (jumped)
+                {
+                    groundVelocity = Vector3.ClampMagnitude(groundVelocity, groundJumpSpeed);
+                    verticalSpeed = jumpVelocity;
+                    if (platformContact)
+                    {
+                        groundVelocity += new Vector3(platformVelocity.x, 0f, platformVelocity.z);
+                        verticalSpeed += platformVelocity.y;
+                        lastPlatformContact = -2;
+                    }
+                }
+                else verticalSpeed = -2f;
+            }
+            bool walking = grounded && !jumped;
+            controller.stepOffset = walking ? maxStepHeight : 0f;
+            float gravity = spongifyAirborne ? spongifyGravity : -13.0048f;
+            float startVerticalSpeed = verticalSpeed;
+            verticalSpeed = Mathf.Max(verticalSpeed + gravity * delta, -terminalVelocity);
+            float moveSpeed = ectoplasmContacts > 0 ? ectoplasmSpeed :
+                (ordinaryJump ? groundJumpSpeed : (walking ? speed : airSpeed) * AragogRunMultiplier);
+            if ((!knockedAirborne && !spongifyAirborne && walking) || horizontal.sqrMagnitude > 0f)
+                groundVelocity = Vector3.MoveTowards(groundVelocity, Vector3.ClampMagnitude(horizontal, 1f) * moveSpeed,
+                    acceleration * (!knockedAirborne && walking ? 1f : airControl) * delta);
+            mountWall = default;
+            checkingMountContact = mount != null && groundVelocity.sqrMagnitude > .0001f;
+            var collision = controller.Move((groundVelocity + Vector3.up * (.5f * (startVerticalSpeed + verticalSpeed))) * delta);
+            checkingMountContact = false;
+            controller.stepOffset = maxStepHeight;
+            if (verticalSpeed > 0f && (collision & CollisionFlags.Above) != 0) verticalSpeed = 0f;
+            if (!walking && verticalSpeed <= 0 && (collision & CollisionFlags.Below) != 0)
+            {
+                if (spongifyAirborne)
+                    groundVelocity = Vector3.ClampMagnitude(groundVelocity, speed);
+                spongifyAirborne = false;
+                if (SpongifyPads && SpongifyPads.TryBounce(controller, out var launch, out spongifyGravity))
+                {
+                    spongifyAirborne = true;
+                    verticalSpeed = launch.y;
+                    groundVelocity = new Vector3(launch.x, 0, launch.z);
+                    if (!visual) visual = GetComponent<PlayableHarryVisual>();
+                    if (visual) visual.Spongify();
+                    if (follow) follow.SpongifyPitch();
+                    return;
+                }
+            }
+            if (knockedAirborne && verticalSpeed <= 0 && (collision & CollisionFlags.Below) != 0) knockedAirborne = false;
+            if(!visual) visual=GetComponent<PlayableHarryVisual>();
+            if (mountWall.collider && mount.TryBegin(mountWall, visual, !walking))
+            {
+                if (follow) follow.FaceMount(transform.eulerAngles.y);
+                groundVelocity = Vector3.zero;
+                verticalSpeed = 0;
+                ordinaryJump = spongifyAirborne = knockedAirborne = false;
+                return;
+            }
+            if (visual && !spongifyAirborne)
+                visual.Move(input, controller.isGrounded, jumped, runningJump, jumpPressed && !jumped, delta);
+        }
+
+        internal void ResetAfterCutscene()
+        {
+            verticalSpeed = 0f;
+            groundVelocity = Vector3.zero;
+            knockedAirborne = false;
+            spongifyAirborne = false;
+            ordinaryJump = false;
+            lastPlatformContact = -2;
+            mount?.Cancel();
+        }
+
+        internal bool TryRootKnockback(Vector3 velocity)
+        {
+            if (!isActiveAndEnabled || !controller.enabled || !controller.isGrounded || knockedAirborne ||
+                verticalSpeed > 0 || (mount != null && mount.Active)) return false;
+            verticalSpeed = velocity.y;
+            groundVelocity = new Vector3(velocity.x, 0, velocity.z);
+            knockedAirborne = true;
+            return true;
+        }
+
+        private void OnDisable()
+        {
+            mount?.Cancel();
+            verticalSpeed = 0f;
+            groundVelocity = Vector3.zero;
+            ordinaryJump = false;
+            lastPlatformContact = -2;
+            Cursor.lockState = CursorLockMode.None;
+            if(!visual) visual=GetComponent<PlayableHarryVisual>();
+            if(visual) visual.SetGameplay(false);
+        }
+
+        private void OnEnable()
+        {
+            if(!visual) visual=GetComponent<PlayableHarryVisual>();
+            if(visual) visual.SetGameplay(true);
+        }
+    }
+}
+
+

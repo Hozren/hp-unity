@@ -1,0 +1,32 @@
+[Thread_0]
+line_0=Capture PotterAsGoyle
+line_1=PotterAsGoyle WalkTo HarryGirlDormLoc
+line_2=PotterAsGoyle TurnTo GirlsDormFocus1
+line_3=PotterAsGoyle Animate fidget_2 *
+line_4=WaitFor CutEnd
+line_5=Release PotterAsGoyle
+[Thread_1]
+line_0=Capture BaseCam
+line_1=BaseCam Target FlyTo GirlsDormFocus1
+line_2=BaseCam FlyTo GirlsDormCam1
+line_3=Waitfor CutEnd
+line_4=Release BaseCam
+[Thread_2]
+line_0=Capture GirlDorm1
+line_1=Capture GirlDorm2
+line_2=Capture GirlDorm3
+line_3=Capture GirlDorm4
+line_4=GirlDorm1 TurnTo HarryGirlDormLoc *
+line_5=GirlDorm2 TurnTo HarryGirlDormLoc *
+line_6=GirlDorm3 TurnTo HarryGirlDormLoc *
+line_7=GirlDorm4 TurnTo HarryGirlDormLoc *
+line_8=GirlDorm3 Animate fidget_1 *
+line_9=GirlDorm1 Animate fidget_2 *
+line_10=GirlDorm2 Talk PC_Gfs_Adv7aSlyth_14 startanim=talk_lhand
+line_11=GirlDorm1 TurnTo GirlDorm1FaceMark
+line_12=GirlDorm3 TurnTo GirlDorm3FaceMark
+line_13=Cue CutEnd
+line_14=Release GirlDorm1
+line_15=Release GirlDorm2
+line_16=Release GirlDorm3
+line_17=Release GirlDorm4

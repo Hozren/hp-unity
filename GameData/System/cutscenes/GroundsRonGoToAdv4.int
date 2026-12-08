@@ -1,0 +1,20 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture BaseCam
+line_2=Harry RunTo CutMark23 *HarryDone
+line_3=Sleep 2
+line_4=BaseCam Target FlyTo Ron StayLocked
+line_5=BaseCam FlyTo CutCameraPos2
+line_6=Waitfor HarryDone
+line_7=Harry TurnTo Ron Follow
+line_8=Capture Ron
+line_9=Ron TurnTo Harry
+line_10=Ron Talk PC_Ron_GetPoly_01 startanim=talk_rhand
+line_11=Harry Animate fidget_2 *
+line_12=Ron Talk PC_Ron_GetPoly_03 startanim=point_left
+line_13=SetObjectiveId PC_Hry_GoToHPc2_04
+line_14=Ron LeadActor Harry GoToAd4GreenStart GoToAd4GreenEnd *
+line_15=Release Ron
+line_16=Sleep 0.5
+line_17=Release Harry
+line_18=Release BaseCam

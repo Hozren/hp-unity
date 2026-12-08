@@ -1,0 +1,44 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Harry RunTo GoToHPC3HarryLoc1
+line_2=Harry TurnTo GoToHPC3HermioneLoc1
+line_3=Cue HarryDoneFirstPart
+[Thread_1]
+line_0=SetObjectiveId
+line_1=Capture BaseCam
+line_2=Capture Hermione
+line_3=Capture GMaleGry3
+line_4=BaseCam Target FlyTo GoToHPC3Focus1 Z=-30
+line_5=BaseCam FlyTo GoToHPC3Cam1 Z=-15
+line_6=Hermione Teleport GoToHPC3HermioneTel1
+line_7=Hermione Face GoToHPC3Focus1
+line_8=Hermione RunTo GoToHPC3HermioneLoc1
+line_9=WaitFor HarryDoneFirstPart
+line_10=ReCapture Harry
+line_11=Harry Talk PC_Hry_GoToHPCe_13 startanim=talk_righthand
+line_12=Harry GiveHermioneBoomslang
+line_13=Hermione Talk PC_Her_GoToHPCe_14 startanim=talk_lhand
+line_14=Cue HermioneRunOff
+line_15=GMaleGry3 Teleport GoToHPC3GenKidTel
+line_16=GMaleGry3 Face GoToHPC3GenLoc2
+line_17=BaseCam FlyTo GoToHPC3Cam2 Time=3 Z=-15 *
+line_18=Harry TurnTo GMaleGry3 Follow *
+line_19=GMaleGry3 RunTo GoToHPC3GenLoc2 GoToHPC3HermioneLoc1
+line_20=GMaleGry3 TurnTo Harry
+line_21=GMaleGry3 Talk PC_Grm_GoToHPCe_03 startanim=talk_bothhands
+line_22=Harry Animate fidget_2 *
+line_23=GMaleGry3 Talk PC_Grm_GoToHPCe_04 startanim=point_Right
+line_24=SetObjectiveId PC_Hry_GoToHPc1_01
+line_25=GMaleGry3 LeadActor Harry GoToHousePoint HPCeremony *
+line_26=Harry TurnTo GMaleGry3 Follow
+line_27=Sleep 1.0
+line_28=BaseCam GoHome
+line_29=Release Harry
+line_30=Release BaseCam
+line_31=Release GMaleGry3
+[Thread_2]
+line_0=WaitFor HermioneRunOff
+line_1=ReCapture Hermione
+line_2=Hermione RunTo GoToHPC3HermioneRunOff1 GoToHPC3HermioneRunOff2
+line_3=Hermione Teleport HermioneLOC
+line_4=Release Hermione

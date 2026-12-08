@@ -1,0 +1,23 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture BaseCam
+line_2=Capture Pinklady
+line_3=BaseCam target FlyTo PinkLadyMark time=2 *
+line_4=Harry WalkTo HarryPinkMark
+line_5=Harry TurnTo CutMark8
+line_6=BaseCam FlyTo Pinklady z=140 x=70
+line_7=BaseCam Target FlyTo Pinklady z=150 y=-5
+line_8=PinkLady Animate talk_password rate=.6 *DoneAnimating
+line_9=PinkLady say PC_Fld_FatLadyDialog_225
+line_10=waitfor DoneAnimating
+line_11=sleep 1
+line_12=BaseCam FlyTo PinkLadyDoorCam
+line_13=BaseCam Target FlyTo PinkLadyMark
+line_14=trigger PinkLadyDoor
+line_15=sleep 2
+line_16=Release Harry
+line_17=Release BaseCam
+line_18=Release PinkLady
+line_19=capture Percy
+line_20=Percy SetOnPatrolPointPath PercyPath *
+line_21=Release Percy

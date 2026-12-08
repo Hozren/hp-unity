@@ -1,0 +1,20 @@
+[Thread_0]
+line_0=trigger MultiEntryHallMusic
+line_1=trigger Close_Ch1Bars
+line_2=trigger ToggleCh1LevelLoad
+line_3=sleep .03
+line_4=trigger CloseDungeon
+line_5=sleep .03
+line_6=trigger Close_Ch2Bars
+line_7=trigger ToggleCh2LevelLoad
+line_8=Sleep .03
+line_9=trigger Close_Ch4Bars
+line_10=Trigger ToggleCh4LevelLoad
+line_11=capture GMaleRav2
+line_12=capture GMaleHuf3
+line_13=GMaleRav2 teleport Cutmark180
+line_14=GMaleRav2 face Cutmark182
+line_15=GMaleHuf3 teleport Cutmark182
+line_16=GMaleHuf3 face Cutmark180
+line_17=Release GMaleRav2
+line_18=Release GMaleHuf3

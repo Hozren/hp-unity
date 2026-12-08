@@ -1,0 +1,70 @@
+[Thread_0]
+line_0=capture basecam
+line_1=Capture Harry
+line_2=Capture Ron
+line_3=Capture FlyingFord
+line_4=capture Aragog
+line_5=BaseCam PlayMusic StopMusic fade=1
+line_6=BaseCam PlayMusic sm_wwa_willowLevel3Transp_01 fade=0
+line_7=Aragog animate slump_idle loop *
+line_8=sleep 1
+line_9=BaseCam flyto Harry x=48 z=24
+line_10=BaseCam Target flyto Harry z=12
+line_11=sleep 1
+line_12=Aragog Teleport cutMarkOverHole
+line_13=trigger ElevatorTrigger2 *
+line_14=basecam Target AttachedTo=Aragog z=30
+line_15=release Aragog
+line_16=basecam FlyTo TeleportAragogCamPos
+line_17=trigger AragogWebFX1
+line_18=trigger WebCrashOnFloor
+line_19=sleep .2
+line_20=trigger AragogWebFX2
+line_21=trigger AragogWebFX1
+line_22=sleep 3
+line_23=basecam followspline VictorySweep easeto start=VictorySweep1 dest=victorysweep7 time=5 *vicdone
+line_24=FlyingFord teleport FlyingFordSpline2
+line_25=Harry teleport HarryVictoryMark2
+line_26=Harry Face Aragog
+line_27=Sleep 1
+line_28=BaseCam PlayMusic StopMusic fade=1
+line_29=BaseCam PlayMusic sm_wwa_willowLevel3_02 fade=0
+line_30=waitfor vicdone
+line_31=Harry Talk PC_Hry_RonRescue_07
+line_32=FlyingFord followspline FlyingFordSpline EaseTo start=FlyingFordSpline2 dest=FlyingFordSpline5 time=5 align *
+line_33=basecam target flyto FlyingFord easebetween time=1 SL
+line_34=Harry face FlyingFord Follow
+line_35=sleep 3
+line_36=basecam target flyto Harry y=32 z=24 SL
+line_37=basecam flyto Harry x=128  z=96
+line_38=basecam flyto cutmarkFord5 easeto time=2 *
+line_39=ron flyto cutmarkRon5 *
+line_40=sleep 1
+line_41=Ron Talk PC_Ron_RonRescue_05
+line_42=trigger CarDoorOpen
+line_43=sleep .5
+line_44=trigger CarDoorClose
+line_45=sleep .5
+line_46=Harry TurnTo Ron follow
+line_47=basecam flyto Harry x=-72 y=78 z=32 *
+line_48=basecam target flyto Ron SL *
+line_49=Ron runto cutmarkRon2 *
+line_50=Ron say PC_Ron_RonRescue_01
+line_51=basecam flyto Harry x=64 y=32 z=24
+line_52=basecam target flyto Harry y=16 z=16
+line_53=Harry Say PC_Hry_RonRescue_03 *ohno
+line_54=sleep 1
+line_55=basecam flyto cutcamposRonHarry2 easebetween time=4 *
+line_56=basecam target flyto CutMarkOhNo easebetween time=4 *
+line_57=waitfor ohno
+line_58=Harry runto FlyingFord *
+line_59=Ron runto FlyingFord *
+line_60=Ron say PC_Ron_RonRescue_04 *
+line_61=sleep .5
+line_62=basecam fadeout
+line_63=harry changegamestate gstate160
+line_64=trigger TriggerChangeLevel
+line_65=Release Harry
+line_66=Release Ron
+line_67=release flyingford
+line_68=release basecam

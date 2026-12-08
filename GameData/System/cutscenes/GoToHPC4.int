@@ -1,0 +1,26 @@
+[Thread_0]
+line_0=/GoToHPC4
+[Thread_1]
+line_0=Capture GFemGry1
+line_1=Capture Harry
+line_2=Capture Basecam
+line_3=GFemGry1 teleport CutMark126
+line_4=GFemGry1 face GoToHPC4start
+line_5=GFemGry1 RunTo GoToHPC4start *
+line_6=Harry teleport SmartStartSpongify
+line_7=Harry Face CutMark127
+line_8=Harry RunTo CutMark127 *HarryDone
+line_9=Basecam flyto CutCameraPos36 *
+line_10=Basecam Target Flyto Harry x=40 z=20 Staylocked
+line_11=BaseCam fadein
+line_12=waitfor HarryDone
+line_13=Harry turnto GFemGry1 Follow
+line_14=GFemGry1 say PC_Grf_GoToHPCe_00
+line_15=GFemGry1 Animate talk_bothhands *
+line_16=GFemGry1 say PC_Grf_GoToHPCe_01 startanim=idle
+line_17=GFemGry1 LeadActor Harry GoToHPC4start HPCeremony *
+line_18=sleep 1
+line_19=SetObjectiveId PC_Hry_GoToHPc1_01
+line_20=Release Harry
+line_21=Release GFemGry1
+line_22=Release Basecam

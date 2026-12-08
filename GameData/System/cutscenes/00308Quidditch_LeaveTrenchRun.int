@@ -1,0 +1,133 @@
+[Thread_0]
+line_0=Trigger Silence
+line_1=If GryffindorWon Cue WINLEAVE
+line_2=If GryffindorLost Cue LOSTLEAVE
+[Thread_1]
+line_0=WaitFor LOSTLEAVE
+line_1=Capture BaseCam
+line_2=Capture Draco
+line_3=Capture Harry
+line_4=BaseCam Target FlyTo LEAVETrenchFocus1
+line_5=BaseCam FlyTo LEAVETrenchCam1
+line_6=Draco Teleport IP_LeaveTrench1_Start
+line_7=Draco FollowSpline IPLeaveTrench1 Start=IP_LeaveTrench1_Start Speed=600 Accel=200 Align *
+line_8=Sleep 0.8
+line_9=Harry Teleport IP_LeaveTrench2_Start
+line_10=Harry FollowSpline IPLeaveTrench2 Start=IP_LeaveTrench2_Start Speed=600 Accel=200 Align EaseTo *
+line_11=Trigger CrowdCheer1
+line_12=Trigger ShortBoo
+line_13=Trigger
+line_14=Trigger FanFare_Lose
+line_15=Sleep 3.0
+line_16=BaseCam Target FlyTo Draco StayLocked
+line_17=BaseCam FlyTo LOSS_SeekerCamLocStart
+line_18=BaseCam FlyTo LOSS_SeekerCamLoc Time=6 *
+line_19=Sleep 6.0
+line_20=Trigger LoadGrounds
+line_21=ForceFinish
+[Thread_2]
+line_0=WaitFor WINLEAVE
+line_1=Capture BaseCam
+line_2=Capture Draco
+line_3=Capture Harry
+line_4=BaseCam Target FlyTo LEAVETrenchFocus1
+line_5=BaseCam FlyTo LEAVETrenchCam1
+line_6=Harry Teleport IP_LeaveTrench1_Start
+line_7=Capture Director
+line_8=Director MakeSeekerLetGoOfSnitch
+line_9=Release Director
+line_10=Harry DestroyControllers
+line_11=Harry FollowSpline IPLeaveTrench1 Start=IP_LeaveTrench1_Start Speed=600 Accel=200 Align *
+line_12=Sleep 0.8
+line_13=Draco Teleport IP_LeaveTrench2_Start
+line_14=Draco DestroyControllers
+line_15=Draco FollowSpline IPLeaveTrench2 Start=IP_LeaveTrench2_Start Speed=600 Accel=200 EaseTo Align *
+line_16=Trigger CrowdCheer1
+line_17=Trigger FanFare_Win
+line_18=Sleep 2.0
+line_19=BaseCam Target FlyTo Harry StayLocked
+line_20=BaseCam FlyTo LOSS_SeekerCamLocStart
+line_21=BaseCam FlyTo LOSS_SeekerCamLoc Time=6 *
+line_22=Sleep 6.0
+line_23=Trigger Silence
+line_24=BaseCam FadeOut 3.0
+line_25=Sleep 2.0
+line_26=Cue WonQuidditch
+[Thread_3]
+line_0=WaitFor WonQuidditch
+line_1=ReCapture BaseCam
+line_2=Trigger WinQuidCupMusic
+line_3=BaseCam Target FlyTo QuidCup_Focus1
+line_4=BaseCam FlyTo IP_QuidCupPath1_Start
+line_5=BaseCam FadeIn 1.0 *
+line_6=BaseCam FollowSpline IP_QuidCupPath1 Start=IP_QuidCupPath1_Start Dest=IP_QuidCupPath1_End Time=5 Accel=100 EaseFrom
+line_7=BaseCam FollowSpline IP_QuidCupPath2 Start=IP_QuidCupPath2_Start Dest=IP_QuidCupPath2_End Time=11 Accel=100 EaseTo *
+line_8=Cue QuidFly2
+line_9=Sleep 17.0
+line_10=BaseCam FadeOut
+line_11=Trigger Silence
+line_12=Sleep 2.0
+line_13=Trigger LoadGrounds
+line_14=ForceFinish
+[Thread_4]
+line_0=WaitFor WonQuidditch
+line_1=ReCapture Harry
+line_2=Capture Director
+line_3=Director MakeSeekerLetGoOfSnitch
+line_4=Release Director
+line_5=Sleep 0.5
+line_6=Harry Teleport QuidCup_HarryLoc z=-10
+line_7=Harry DestroyControllers
+line_8=Harry Face IP_QuidCupPath2_End
+line_9=Harry Animate Hover
+line_10=WaitFor CutEnd
+[Thread_5]
+line_0=WaitFor WonQuidditch
+line_1=ReCapture Draco
+line_2=Draco Teleport QuidCup_DracoLoc z=-10
+line_3=Draco DestroyControllers
+line_4=Draco Face QuidCup_DracoLook
+line_5=Draco Animate Hover
+line_6=WaitFor CutEnd
+[Thread_6]
+line_0=WaitFor WonQuidditch
+line_1=Capture Raven
+line_2=Raven Teleport QuidCup_RavenLoc z=-10
+line_3=Raven Face QuidCup_RavenLook
+line_4=WaitFor CutEnd
+[Thread_7]
+line_0=WaitFor WonQuidditch
+line_1=Trigger ExtrasCutScene
+line_2=Trigger Fireworks1
+[Thread_8]
+line_0=WaitFor WonQuidditch
+line_1=Capture FlyBy3
+line_2=Sleep 3.5
+line_3=FlyBy3 FlyTo IP_FirstFlyer_Start
+line_4=FlyBy3 MatchRot IP_FirstFlyer_Start
+line_5=FlyBy3 FollowSpline FirstFlyer Start=IP_FirstFlyer_Start Dest=IP_FirstFlyer_End Speed=700 Accel=100 Align *
+[Thread_9]
+line_0=WaitFor QuidFly2
+line_1=Capture FlyBy1
+line_2=Capture FlyBy2
+line_3=Sleep 3.5
+line_4=FlyBy1 FlyTo IP_FlyByPath1_Start
+line_5=FlyBy1 MatchRot IP_FlyByPath1_Start
+line_6=FlyBy1 FollowSpline FlyByPath1 Start=IP_FlyByPath1_Start Dest=IP_FlyByPath1_End Time=3 Accel=100 Align *
+line_7=Sleep 1.0
+line_8=FlyBy2 FlyTo IP_FlyByPath2_Start
+line_9=FlyBy2 MatchRot IP_FlyByPath2_Start
+line_10=FlyBy2 FollowSpline FlyByPath2 Start=IP_FlyByPath2_Start Dest=IP_FlyByPath2_End Time=3 Accel=100 Align *
+[Thread_10]
+line_0=WaitFor WINLEAVE
+line_1=Capture LeeJordan
+line_2=LeeJordan Talk PC_QCG_WinsCup_08
+[Thread_11]
+line_0=WaitFor LOSTLEAVE
+line_1=Capture LeeJordan
+line_2=LeeJordan Talk PC_QCS_WinsCup_05
+[Thread_12]
+[Thread_13]
+line_0=WaitFor WonQuidditch
+line_1=ReCapture LeeJordan
+line_2=LeeJordan Talk PC_QCG_WinsCup_02

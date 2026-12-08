@@ -1,0 +1,146 @@
+[Thread_0]
+line_0=Capture HarryGlasses
+line_1=Capture HarryAsGoyle
+line_2=Capture HarryFoot
+line_3=Capture HarryHand
+line_4=Capture HarryToGoyle
+line_5=Capture Harry
+line_6=Capture Ron
+line_7=Capture HermioneCauldron
+line_8=Capture BaseCam
+line_9=Capture HermCauldronEffectFOOSH
+line_10=SetObjectiveId
+line_11=Ron TurnTo Harry Follow
+line_12=Harry RunTo CutMark129 *HarryMadeIt
+line_13=sleep 1
+line_14=BaseCam FlyTo CutCameraPos38
+line_15=BaseCam Target FlyTo Harry
+line_16=BaseCam Target FlyTo CutMark119 z=-10 time=3 *
+line_17=Harry Say PC_Hry_Trans2Goyle_12 *HarryDoneBlabling
+line_18=waitfor HarryMadeIt
+line_19=Harry WalkTo CutMark125 *HarryMadeIt2
+line_20=waitfor HarryDoneBlabling
+line_21=Ron Say PC_Ron_Trans2Goyle_13
+line_22=waitfor HarryMadeIt2
+line_23=Harry TurnTo HermioneCauldron
+line_24=Ron TurnTo Harry follow
+line_25=Harry WalkTo CutMark119
+line_26=Harry Turnto HermioneCauldron
+line_27=Harry animate givebittohermione *
+line_28=sleep 2.5
+line_29=trigger FooshSound
+line_30=HermCauldronEffectFOOSH EnableEmission
+line_31=BaseCam Flash r=50 g=100 b= a=30
+line_32=Ron animate FLinch *
+line_33=sleep 1
+line_34=HermCauldronEffectFOOSH DisableEmission
+line_35=Harry animate winner
+line_36=BaseCam Target FlyTo HermioneCauldron z=8 x=10
+line_37=BaseCam FlyTo HermioneCauldron x=53 y=-20 z=22
+line_38=Harry Teleport CutMarkBlank
+line_39=HarryToGoyle Teleport CutMark125
+line_40=HarryToGoyle face HermioneCauldron
+line_41=BaseCam PlayMusic StopMusic fade=3
+line_42=HermioneCauldron animate giveharryjuice *
+line_43=Sleep 1.7
+line_44=BaseCam PlayMusic cutscene_music_Turn_into_Goyle
+line_45=sleep .5
+line_46=HermioneCauldron say PC_Her_Trans2Goyle_17
+line_47=sleep .5
+line_48=BaseCam Target FlyTo Ron z=23
+line_49=BaseCam FlyTo Ron z=23 x=40
+line_50=Ron talk PC_Ron_Trans2Goyle_18 startanim=negative
+line_51=HarryToGoyle Animate DrinkUp tween=0.0 *
+line_52=sleep .1
+line_53=BaseCam FlyTo CutCameraPos38
+line_54=BaseCam Target FlyTo CutMark125
+line_55=sleep .5
+line_56=BaseCam Target FlyTo HarryToGoyle z=15 time=5 *
+line_57=BaseCam FlyTo HarryToGoyle z=15 x=55 time=5 *
+line_58=sleep .5
+line_59=sleep 1.3
+line_60=sleep 1.8
+line_61=Harry Say PC_Hry_Trans2Goyle_19
+line_62=sleep .4
+line_63=trigger GulpSound
+line_64=sleep 2.3
+line_65=Trigger TurnIntoGoyleSound
+line_66=Harry Say PC_Hry_Trans2Goyle_20
+line_67=BaseCam FlyTo CutCameraPos38
+line_68=BaseCam Target FlyTo HarryToGoyle
+line_69=Ron Turnto HarryToGoyle
+line_70=HermioneCauldron say PC_Her_Trans2Goyle_21
+line_71=HarryHand Teleport CutMark128
+line_72=sleep .5
+line_73=HarryHand Animate HandThrob tween=0.0 *
+line_74=BaseCam Target FlyTo HarryHand z=3
+line_75=BaseCam FlyTo HarryHand x=5 z=20
+line_76=sleep 1
+line_77=Ron Say PC_Ron_Trans2Goyle_22
+line_78=BaseCam PlayMusic StopMusic fade=3
+line_79=HarryFoot Teleport CutMark127
+line_80=HarryFoot Animate Foot tween=0.0 *
+line_81=sleep .1
+line_82=BaseCam Target FlyTo HarryFoot z=-40 y=5
+line_83=BaseCam FlyTo HarryFoot z=-25 x=15
+line_84=HarryHand Teleport CutMarkHarryHand
+line_85=HarryToGoyle Teleport CutMarkHarryToGoyle
+line_86=HarryAsGoyle Teleport CutMark125
+line_87=HarryAsGoyle face HermioneCauldron
+line_88=sleep 2
+line_89=BaseCam PlayMusic Harry_As_Goyle
+line_90=sleep 1
+line_91=HarryAsGoyle Animate shakes tween=0.0 *
+line_92=sleep .1
+line_93=BaseCam Target FlyTo HarryAsGoyle x=20 z=-10
+line_94=BaseCam FlyTo GoyleStart
+line_95=HarryFoot Teleport CutMarkHarryFoot
+line_96=sleep 1
+line_97=BaseCam Target FlyTo HarryAsGoyle z=22 x=20 time=6 *
+line_98=BaseCam FollowSpline GoyleSpline start=GoyleStart dest=GoyleEnd easefrom Time=7.5 accel=20
+line_99=BaseCam Target FlyTo Ron z=23
+line_100=BaseCam FlyTo Ron z=23 x=40
+line_101=HarryAsGoyle Teleport CutMarkHarryAsGoyle
+line_102=HarryGlasses Teleport CutMark125
+line_103=HarryGlasses face Ron
+line_104=Ron talk PC_Ron_Trans2Goyle_23 startanim=talk_bothhands
+line_105=HarryGlasses Animate TakeOffGlasses tween=0.0 *
+line_106=sleep .1
+line_107=BaseCam Target FlyTo HarryGlasses z=24
+line_108=BaseCam FlyTo HarryGlasses z=24 x=50
+line_109=sleep 2
+line_110=BaseCam Target FlyTo CutMark119 z=-10
+line_111=BaseCam FlyTo CutCameraPos38
+line_112=HarryGlasses Say PC_AsG_Trans2Goyle_24
+line_113=BaseCam Target FlyTo Ron z=23
+line_114=BaseCam FlyTo Ron z=23 x=40 y=10
+line_115=Ron Talk PC_Ron_Trans2Goyle_26 startanim=point_left *RonDone
+line_116=HarryGlasses Teleport CutMarkHarryGlasses
+line_117=Harry Teleport CutMark125
+line_118=Harry Face Ron
+line_119=trigger HarryToGoyle
+line_120=sleep 3
+line_121=BaseCam FlyTo CutCameraPos38
+line_122=BaseCam Target FlyTo CutMark119 z=-10
+line_123=waitfor RonDone
+line_124=sleep .5
+line_125=Harry Talk PC_AsG_Trans2Goyle_27 startanim=look_mirror
+line_126=HermioneCauldron talk PC_Her_Trans2Goyle_28 startanim=talkrhand *HermioneDone
+line_127=Harry changegamestate gstate120
+line_128=SetObjectiveId PC_AsG_GoToDung_03
+line_129=sleep 1
+line_130=Ron SET BumpSet Trans2GoyleBump
+line_131=Ron GotoState stateIdle
+line_132=HermioneCauldron SET BumpSet Trans2GoyleBump
+line_133=HermioneCauldron GotoState stateIdle
+line_134=Release HarryAsGoyle
+line_135=Release BaseCam
+line_136=waitfor HermioneDone
+line_137=Release HarryGlasses
+line_138=Release HarryFoot
+line_139=Release HarryHand
+line_140=Release HarryToGoyle
+line_141=Release Harry
+line_142=Release Ron
+line_143=Release HermioneCauldron
+line_144=Release HermCauldronEffectFOOSH

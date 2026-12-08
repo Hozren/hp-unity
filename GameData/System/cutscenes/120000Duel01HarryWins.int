@@ -1,0 +1,42 @@
+[Thread_0]
+line_0=Trigger CrowdLose
+line_1=Trigger CrowdWin
+line_2=capture Harry
+line_3=capture Duellist
+line_4=capture basecam
+line_5=BaseCam Target AttachedTo=duellist
+line_6=BaseCam Locked pitch=-15 Yaw=30 Distance=100 *
+line_7=duellist animate loser *DuelestDoneDude
+line_8=Harry walkto HarryStartMark
+line_9=waitfor DuelestDoneDude
+line_10=duellist animate negative *duellistdone
+line_11=Harry TurnTo duellistStartMark
+line_12=harry animate duel_idle loop *
+line_13=waitfor duellistdone
+line_14=capture JarBeans
+line_15=BaseCam FlyTo JarBeans x=256 y=128 z=24
+line_16=BaseCam Target Flyto JarBeans z=35
+line_17=BaseCam Target Flyto JarBeans z=40 easebetween time=4 *
+line_18=BaseCam FlyTo JarBeans x=264 y=136 z=20 easebetween time=4 *
+line_19=sleep .75
+line_20=JarBeans AddBeans 10 *BeansDone
+line_21=WaitFor BeansDone
+line_22=Release JarBeans
+line_23=sleep 1
+line_24=basecam flyto Harry x=100 z=30
+line_25=basecam target flyto Harry
+line_26=sleep .01
+line_27=BaseCam PlayMusic StopMusic fade=1
+line_28=BaseCam PlayMusic sm_dueling_win fade=0 *
+line_29=BaseCam Target AttachedTo=harry z=5
+line_30=BaseCam Locked YawStep=-30 Distance=100 *
+line_31=sleep 1
+line_32=Harry animate fidget_1
+line_33=BaseCam PlayMusic StopMusic fade=3
+line_34=harry animate winner
+line_35=BaseCam FadeOut
+line_36=Sleep 1.5
+line_37=release Harry
+line_38=release Duellist
+line_39=release basecam
+line_40=trigger LoadEntryHall

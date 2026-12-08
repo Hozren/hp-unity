@@ -1,0 +1,142 @@
+[Thread_0]
+line_0=ReCapture Snape
+line_1=Capture Snape
+line_2=Capture Harry
+line_3=Capture Basecam
+line_4=trigger PotionLessonBlocker
+line_5=DisableInput
+line_6=DisablePlayerInput
+line_7=Snape turnto Harry Follow
+line_8=Basecam FlyTo CutCameraPos19
+line_9=Basecam Target FlyTo Harry StayLocked
+line_10=DisablePlayerInput
+line_11=Snape Talk PC_Snp_PotionTeach_05 startanim=idle *SnapeDoneFlip
+line_12=sleep 2
+line_13=DisablePlayerInput
+line_14=sleep 2
+line_15=DisablePlayerInput
+line_16=waitfor SnapeDoneFlip
+line_17=Snape Talk PC_Snp_PotionTeach_06 startanim=talk_lhand *SnapeDone1
+line_18=BaseCam Flyto CutCameraPos17
+line_19=Harry Turnto Snape
+line_20=sleep 1
+line_21=Harry RunTo CutMark79
+line_22=BaseCam target FlyTo Snape time=3 *
+line_23=Harry Turnto Snape
+line_24=waitfor SnapeDone1
+line_25=Snape turnto CutMark82
+line_26=Snape Talk PC_Snp_PotionTeach_09 startanim=talk_rhand *SnapeDone2
+line_27=Harry RunTo CutMark81
+line_28=capture GOldMaleGry1
+line_29=capture GFemGry0
+line_30=capture GMaleGry4
+line_31=capture GFemHuf2
+line_32=capture GMaleHuf3
+line_33=capture GFemRav1
+line_34=capture GMaleRav2
+line_35=capture GFemRav3
+line_36=capture GOldMaleSly1
+line_37=capture GFemSly2
+line_38=capture GOldMaleSly2
+line_39=capture GFemSly1
+line_40=capture GFemSly3
+line_41=capture Hermione
+line_42=Hermione turnto Snape Follow *
+line_43=GOldMaleGry1 turnto Snape Follow *
+line_44=GFemGry0 turnto Snape Follow *
+line_45=GMaleGry4 turnto Snape Follow *
+line_46=GFemHuf2 turnto Snape Follow *
+line_47=GMaleHuf3 turnto Snape Follow *
+line_48=GFemRav1 turnto Snape Follow *
+line_49=GMaleRav2 turnto Snape Follow *
+line_50=GFemRav3 turnto Snape Follow *
+line_51=GOldMaleSly1 turnto Snape Follow *
+line_52=GFemSly2 turnto Snape Follow *
+line_53=GOldMaleSly2 turnto Snape Follow *
+line_54=GFemSly1 turnto Snape Follow *
+line_55=GFemSly3 turnto Snape Follow *
+line_56=release Hermione
+line_57=release GOldMaleGry1
+line_58=release GFemGry0
+line_59=release GMaleGry4
+line_60=release GFemHuf2
+line_61=release GMaleHuf3
+line_62=release GFemRav1
+line_63=release GMaleRav2
+line_64=release GFemRav3
+line_65=release GOldMaleSly1
+line_66=release GFemSly2
+line_67=release GOldMaleSly2
+line_68=release GFemSly1
+line_69=release GFemSly3
+line_70=Harry WalkTo CutMark80 *HarryDonemoop
+line_71=sleep 1
+line_72=BaseCam FlyTo Snape x=50 z=30
+line_73=Basecam Target FlyTo Snape z=30
+line_74=BaseCam FlyTo Snape x=50 z=30
+line_75=Basecam Target FlyTo Snape z=30
+line_76=waitfor HarryDonemoop
+line_77=Harry TurnTo Snape *
+line_78=waitfor SnapeDone2
+line_79=Snape TurnTo Cauldron
+line_80=Snape Talk PC_Snp_PotionTeach_07 startanim=idle *SnapeDonedup
+line_81=BaseCam FlyTo Cauldron x=100 y=100 z=30
+line_82=Basecam Target FlyTo Cauldron
+line_83=BaseCam FlyTo Cauldron x=50 y=50 z=30 time=10 easeto *
+line_84=Snape turnto CutMark82
+line_85=waitfor SnapeDonedup
+line_86=BaseCam FlyTo Snape x=50 z=30
+line_87=Basecam Target FlyTo Snape z=30
+line_88=Snape Talk PC_Snp_PotionTeach_08 startanim=talk_rhand
+line_89=BaseCam FlyTo CutCameraPos17
+line_90=BaseCam Target FlyTo CutCameraPos21
+line_91=Snape Talk PC_Snp_PotionTeach_10 startanim=idle *SnapeDoneFinal
+line_92=sleep 3
+line_93=Snape WalkTo CutMark49 *
+line_94=BaseCam FadeOut
+line_95=waitfor SnapeDoneFinal
+line_96=capture GOldMaleGry1
+line_97=capture GFemGry0
+line_98=capture GMaleGry4
+line_99=capture GFemHuf2
+line_100=capture GMaleHuf3
+line_101=capture GFemRav1
+line_102=capture GMaleRav2
+line_103=capture GFemRav3
+line_104=capture GOldMaleSly1
+line_105=capture GFemSly2
+line_106=capture GOldMaleSly2
+line_107=capture GFemSly1
+line_108=capture GFemSly3
+line_109=GOldMaleGry1 teleport cutmark28
+line_110=GFemGry0 teleport cutmark62f
+line_111=GMaleGry4 teleport cutmark45
+line_112=GFemHuf2 teleport cutmark51f
+line_113=GMaleHuf3 teleport cutmark52
+line_114=GFemRav1 teleport cutmark53f
+line_115=GMaleRav2 teleport cutmark54
+line_116=GFemRav3 teleport cutmark55f
+line_117=GOldMaleSly1 teleport cutmark56
+line_118=GFemSly2 teleport cutmark57f
+line_119=GOldMaleSly2 teleport cutmark57
+line_120=GFemSly1 teleport cutmark56f
+line_121=GFemSly3 teleport cutmark58f
+line_122=release GOldMaleGry1
+line_123=release GFemGry0
+line_124=release GMaleGry4
+line_125=release GFemHuf2
+line_126=release GMaleHuf3
+line_127=release GFemRav1
+line_128=release GMaleRav2
+line_129=release GFemRav3
+line_130=release GOldMaleSly1
+line_131=release GFemSly2
+line_132=release GOldMaleSly2
+line_133=release GFemSly1
+line_134=release GFemSly3
+line_135=EnablePlayerInput
+line_136=trigger SpiderGenerator01
+line_137=Release Snape
+line_138=Release Harry
+line_139=Release Basecam
+line_140=trigger MysteriousVoice

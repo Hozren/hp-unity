@@ -1,0 +1,23 @@
+[Thread_0]
+line_0=Capture BaseCam
+line_1=BaseCam Target FlyTo GOldMaleSly1 StayLocked *
+line_2=BaseCam FlyTo PreSlyth2_CamLoc1
+line_3=Sleep 1.5
+line_4=BaseCam FlyTo PreSlyth2_CamLoc2 Time=2.0
+line_5=Cue CutEnd
+line_6=ReCapture Harry
+line_7=Release Harry
+line_8=Release BaseCam
+line_9=Cue RemoveSlytherin
+[Thread_1]
+line_0=Capture Harry
+line_1=Harry TurnTo GOldMaleSly1
+[Thread_2]
+line_0=Capture GOldMaleSly1
+line_1=GOldMaleSly1 Teleport PreSlyth2_LeadStart
+line_2=GOldMaleSly1 Face PreSlyth2_RunEnd
+line_3=Sleep 1.3
+line_4=GOldMaleSly1 RunTo PreSlyth2_RunEnd
+line_5=WaitFor RemoveSlytherin
+line_6=GOldMaleSly1 Teleport ChadsGetOutOfWayLoc
+line_7=Release GOldMaleSly1

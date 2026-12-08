@@ -1,0 +1,33 @@
+[Thread_0]
+line_0=Capture SNOW1
+line_1=Capture SNOW2
+line_2=Capture SNOW3
+line_3=Capture SNOW4
+line_4=Capture Narrator
+line_5=Capture Harry
+line_6=Capture BaseCam
+line_7=SNOW1 EnableEmission
+line_8=SNOW2 EnableEmission
+line_9=SNOW3 EnableEmission
+line_10=SNOW4 EnableEmission
+line_11=Sleep 0.5
+line_12=BaseCam PlayMusic StopMusic Fade=1
+line_13=BaseCam PlayMusic Narration_Music_Edit.ogg Fade=3
+line_14=basecam flyto start
+line_15=basecam target flyto cutstart
+line_16=basecam flyto middle easebetween time=20 *done
+line_17=basecam target flyto cutmiddle easebetween time=20 *
+line_18=basecam fadein
+line_19=Narrator Talk PC_Nar_TransE_00
+line_20=Narrator Talk PC_Nar_TransE_01
+line_21=Narrator Talk PC_Nar_TransE_03
+line_22=waitfor done
+line_23=sleep .5
+line_24=basecam fadeout
+line_25=Capture Housepoints
+line_26=Housepoints UpdateHousepoints E
+line_27=Release Housepoints
+line_28=Trigger TriggerChangeLevel_EntryHall100
+line_29=Release Harry
+line_30=Release Narrator
+line_31=Release BaseCam

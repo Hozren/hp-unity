@@ -1,0 +1,43 @@
+[Thread_0]
+line_0=capture Harry
+line_1=capture Lockhart
+line_2=capture Basecam
+line_3=Basecam FlyTo CutCameraPos7 *
+line_4=Basecam Target FlyTo CutMark30
+line_5=Basecam FlyTo CutCameraPos7 *
+line_6=Basecam Target FlyTo CutMark30
+line_7=Lockhart Turnto Harry
+line_8=Harry Turnto Lockhart *
+line_9=Lockhart Talk PC_Gil_SpongeEnd_01 startanim=talk_bothhands
+line_10=Harry Animate talk_positive *
+line_11=Lockhart Talk PC_Gil_SpongeEnd_02 startanim=talk_lhand
+line_12=BaseCam FadeOut
+line_13=capture GOldMaleGry1
+line_14=capture GOldMaleGry2
+line_15=capture GFemGry0
+line_16=capture GMaleGry4
+line_17=capture GFemHuf2
+line_18=capture GMaleHuf2
+line_19=GOldMaleGry1 teleport Cutmark54
+line_20=GOldMaleGry2 teleport Cutmark66
+line_21=GFemGry0 teleport Cutmark51
+line_22=GMaleGry4 teleport Cutmark44
+line_23=GFemHuf2 teleport Cutmark25
+line_24=GMaleHuf2 teleport Cutmark56
+line_25=release GOldMaleGry1
+line_26=release GOldMaleGry2
+line_27=release GFemGry0
+line_28=release GMaleGry4
+line_29=release GFemHuf2
+line_30=release GMaleHuf2
+line_31=Capture Ron
+line_32=Capture Hermione
+line_33=Ron teleport RonLoc
+line_34=Hermione Teleport HermioneHidden
+line_35=Release Ron
+line_36=Release Hermione
+line_37=Harry changegamestate gstate140
+line_38=trigger ChangeLevelCh4Spongify
+line_39=release Harry
+line_40=release Lockhart
+line_41=release Basecam

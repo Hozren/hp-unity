@@ -1,0 +1,46 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Nick
+line_2=ReCapture Nick
+line_3=Capture BaseCam
+line_4=Nick TurnTo Harry Follow
+line_5=Harry WalkTo HarryStart *HarryDone1
+line_6=Nick say PC_Nhn_GoldExplain_01 *NickDone1
+line_7=sleep .5
+line_8=BaseCam FlyTo Nick z=30 x=50 y=-10
+line_9=BaseCam Target FlyTo Nick z=30 x=10
+line_10=waitfor HarryDone1
+line_11=Harry TurnTo Nick
+line_12=sleep .5
+line_13=BaseCam FlyTo CameraStart
+line_14=BaseCam Target FlyTo GoldDoorCameraTarget
+line_15=waitfor NickDone1
+line_16=Harry Talk PC_Hry_GoldExplain_02
+line_17=Nick Talk PC_Nhn_GoldExplain_03 startanim=talkrighthand *NickDone
+line_18=sleep 2
+line_19=BaseCam FlyTo CameraEnd Time=20 *
+line_20=Nick WalkTo NickEnd2 *NickDoneDude
+line_21=sleep 1
+line_22=Harry WalkTo HarryEnd *HarryDone2
+line_23=waitfor NickDone
+line_24=Nick say PC_Nhn_GoldExplain_04
+line_25=sleep 1
+line_26=waitfor NickDoneDude
+line_27=Nick turnto Harry
+line_28=Nick talk PC_Nhn_GoldExplain_05 startanim=talkbothhands *NickDone2
+line_29=sleep .2
+line_30=waitfor HarryDone2
+line_31=harry TurnTo Nick follow
+line_32=waitfor NickDone2
+line_33=BaseCam FlyTo GoldTwoShot
+line_34=Nick Talk PC_Nhn_GoldExplain_06 StartAnim=fidget1
+line_35=sleep .4
+line_36=Nick WalkTo NickBye *NickDonDone
+line_37=sleep 1.5
+line_38=Nick FadeTo Opacity=0.0 Time=15.0 *
+line_39=sleep .9
+line_40=Release Harry
+line_41=Release BaseCam
+line_42=waitfor NickDonDone
+line_43=Nick teleport NickLoc
+line_44=Release Nick

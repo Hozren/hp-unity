@@ -1,0 +1,112 @@
+[Thread_0]
+line_0=Capture Dumbledore
+line_1=Dumbledore Teleport CutMark104
+line_2=Dumbledore WalkTo CutMark105
+line_3=Dumbledore TurnTo Harry Follow
+line_4=Dumbledore Say PC_Dum_DumbEnter_14
+line_5=Capture Harry
+line_6=Capture Ron
+line_7=Capture Hermione
+line_8=Cue CaptureCam
+line_9=Harry Talk PC_Hry_DumbEnter_15 startanim=talk_lefthand *HarryDone
+line_10=Harry RunTo CutMark111
+line_11=Harry TurnTo Dumbledore
+line_12=WaitFor HarryDone
+line_13=Dumbledore talk PC_Dum_DumbEnter_16 startanim=talk_lhand *DumDoneTalking1
+line_14=Dumbledore WalkTo DumEnter_DumLoc1 *CamChange
+line_15=Sleep 0.5
+line_16=Cue CamFollowWalk
+line_17=Harry WalkTo DumEnter_HarryLoc1 *HarryDoneWalking
+line_18=WaitFor CamChange
+line_19=Cue FrontCamAgain
+line_20=Dumbledore TurnTo FawkesAsh
+line_21=WaitFor HarryDoneWalking
+line_22=Harry TurnTo FawkesAsh
+line_23=WaitFor DumDoneTalking1
+line_24=Dumbledore Say PC_Dum_DumbEnter_19 *DumDoneTalking2
+line_25=Dumbledore Animate talk_bothhands *
+line_26=Dumbledore TurnTo Harry
+line_27=Sleep 0.4
+line_28=Harry TurnTo Dumbledore
+line_29=WaitFor DumDoneTalking2
+line_30=Dumbledore talk PC_Dum_DumbEnter_20
+line_31=Cue HarryCloseUp1
+line_32=Harry Talk PC_Hry_DumbEnter_21 startanim=talk_dontknow
+line_33=Cue CamBackToWide1
+line_34=Dumbledore Talk PC_Dum_DumbEnter_24 startanim=idle
+line_35=Cue DumCloseUp1
+line_36=Dumbledore Talk PC_Dum_DumbEnter_34 startanim=talk_lhand
+line_37=Cue HarryThinkOfHer
+line_38=Harry Animate Fidget_2 *
+line_39=Hermione Talk PC_Her_DumbEnter_28
+line_40=Cue CamBackToWide2
+line_41=Dumbledore Talk PC_Dum_DumbEnter_29 startanim=talk_rhand
+line_42=Cue HarryThinkOfHer
+line_43=Harry Talk PC_Hry_DumbEnter_30 startanim=Talk_Negative
+line_44=Cue CamBackToWide2
+line_45=Dumbledore Talk PC_Dum_DumbEnter_31 startanim=idle
+line_46=Dumbledore WalkTo DumEnter_DumLoc2 *
+line_47=Sleep 0.4
+line_48=Harry WalkTo DumEnter_HarryLoc2 *HarryDoneWalking2
+line_49=Dumbledore Say PC_Dum_DumbEnter_32
+line_50=Harry Say PC_Hry_DumbEnter_33 *
+line_51=ReCapture BaseCam
+line_52=BaseCam FadeOut
+line_53=Trigger Silence
+line_54=WaitFor HarryDoneWalking2
+line_55=Harry Teleport cutmark86
+line_56=Harry Face cutmark86
+line_57=Ron Teleport cutmark88
+line_58=Ron Face cutmark83
+line_59=BaseCam Target FlyTo Dragon x=-80
+line_60=BaseCam FlyTo CutCameraPos15
+line_61=BaseCam FadeIn
+line_62=Trigger GrandStairDARKMusic
+line_63=Trigger Dragondis
+line_64=Sleep 1
+line_65=Ron RunTo Cutmark83
+line_66=Ron TurnTo Harry Follow
+line_67=Harry RunTo Cutmark82
+line_68=Harry TurnTo Ron
+line_69=Trigger DragonClose
+line_70=BaseCam Target FlyTo Cutmark83 Z=20 Time=4 *
+line_71=BaseCam FlyTo DumEnter_Cam4 Time=6 *
+line_72=Harry Animate fidget_2 *
+line_73=Ron Talk PC_Ron_GoToBathroom_01 startanim=talk_rhand
+line_74=Ron LeadActor Harry DumBOffice GStair *
+line_75=Sleep 2.0
+line_76=Release BaseCam
+line_77=Release Harry
+line_78=Release Ron
+line_79=Release Hermione
+line_80=Release Dumbledore
+line_81=Trigger GrandStairMusic
+[Thread_1]
+line_0=WaitFor CaptureCam
+line_1=Capture BaseCam
+line_2=Capture FawkesAsh
+line_3=FawkesAsh Teleport AshLoc
+line_4=BaseCam Target FlyTo Dumbledore StayLocked
+line_5=BaseCam FlyTo CutCameraPos37
+line_6=WaitFor CamFollowWalk
+line_7=BaseCam FlyTo DumEnter_Cam1 Time=4 *
+line_8=WaitFor FrontCamAgain
+line_9=BaseCam FlyTo DumEnter_Cam2
+line_10=BaseCam Target FlyTo Dumbledore
+line_11=Sleep 5.0
+line_12=BaseCam FlyTo DumEnter_Cam3 Z=10 Time=5 *
+line_13=WaitFor HarryCloseUp1
+line_14=BaseCam Target FlyTo Harry Z=23
+line_15=BaseCam FlyTo Harry X=29 Y=7 Z=30
+line_16=WaitFor CamBackToWide1
+line_17=BaseCam Target FlyTo Dumbledore
+line_18=BaseCam FlyTo DumEnter_Cam3 Z=10
+line_19=WaitFor DumCloseUp1
+line_20=BaseCam Target FlyTo Dumbledore Z=38
+line_21=BaseCam FlyTo Dumbledore X=50 Y=-18 Z=44
+line_22=WaitFor HarryThinkOfHer
+line_23=BaseCam Target FlyTo Harry Z=23
+line_24=BaseCam FlyTo Harry X=27 Y=14 Z=30
+line_25=WaitFor CamBackToWide2
+line_26=BaseCam Target FlyTo Dumbledore StayLocked
+line_27=BaseCam FlyTo DumEnter_Cam3 Z=8

@@ -1,0 +1,25 @@
+[Thread_0]
+line_0=trigger CrowdWin
+line_1=capture Harry
+line_2=capture Duellist
+line_3=capture basecam
+line_4=/sleep 1
+line_5=BaseCam Target AttachedTo=duellist z=5
+line_6=BaseCam Locked pitch=-15 YawStep=30 Distance=100 *
+line_7=duellist animate winner *
+line_8=Harry walkto HarryStartMark
+line_9=duellist animate positive *duellistdone
+line_10=Harry TurnTo duellistStartMark
+line_11=harry animate duel_idle loop *
+line_12=waitfor duellistdone
+line_13=BaseCam Target AttachedTo=harry z=5
+line_14=BaseCam Locked Yaw=20 Distance=100 *
+line_15=trigger CrowdLose
+line_16=Basecam PlayMusic sm_dueling_lose fade=0 *
+line_17=harry animate loser
+line_18=BaseCam FadeOut
+line_19=Sleep 1.5
+line_20=release Harry
+line_21=release Duellist
+line_22=release basecam
+line_23=trigger LoadEntryHall

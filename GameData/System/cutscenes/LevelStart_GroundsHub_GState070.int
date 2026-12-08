@@ -1,0 +1,22 @@
+[Thread_0]
+line_0=capture basecam
+line_1=Trigger CloseHerbology
+line_2=capture Hagrid
+line_3=Hagrid teleport HagridPP1
+line_4=Hagrid SetOnPatrolPointPath HagridPP1 *
+line_5=release Hagrid
+line_6=capture GFemRav1
+line_7=GFemRav1 teleport LawnLoopPP1
+line_8=GFemRav1 SetOnPatrolPointPath LawnLoopPP1 *
+line_9=release GFemRav1
+line_10=sleep 0.5
+line_11=capture GFemRav2
+line_12=GFemRav2 teleport LawnLoopPP1
+line_13=GFemRav2 SetOnPatrolPointPath LawnLoopPP1 *
+line_14=release GFemRav2
+line_15=capture GMaleSly4
+line_16=GMaleSly4 teleport SlySecretPP2
+line_17=GMaleSly4 SetOnPatrolPointPath SlySecretPP2 *
+line_18=release GMaleSly4
+line_19=basecam fadein
+line_20=release basecam

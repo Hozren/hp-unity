@@ -1,0 +1,19 @@
+[Thread_0]
+line_0=Capture BaseCam
+line_1=Capture Harry
+line_2=Capture Hagrid
+line_3=sleep 1
+line_4=Hagrid Teleport HagSurprise1
+line_5=Hagrid WalkTo HagridSurprisePP *
+line_6=Harry RunTo HarryHagridMark1
+line_7=Harry TurnTo Hagrid
+line_8=Harry animate wave
+line_9=BaseCam Target FlyTo HagridSurprisePP
+line_10=BaseCam FlyTo HarryHagridCamPos
+line_11=Harry RunTo HarryHagridMark2
+line_12=Harry TurnTo Hagrid *
+line_13=Hagrid Talk PC_HDW_BUMPLINES_353
+line_14=Hagrid SetOnPatrolPointPath HagridSurprisePP *
+line_15=release Hagrid
+line_16=release Harry
+line_17=release BaseCam

@@ -1,0 +1,131 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Lockhart
+line_2=Capture challengescoremanager
+line_3=Capture basecam
+line_4=Trigger EndMusic
+line_5=Cue ThreadPicker *
+line_6=WaitFor ThreadPicker
+line_7=If ChallengeJustWonFirstTime Cue WonFirstTimeThread
+line_8=If ChallengeWorseThanBefore Cue WorseThread
+line_9=If ChallengeNewBestScore Cue NewBestThread
+line_10=If ChallengeJustMastered Cue JustMasteredThread
+line_11=If ChallengePreviouslyMastered Cue MasteredThread
+[Thread_1]
+line_0=WaitFor WonFirstTimeThread
+line_1=recapture Harry
+line_2=recapture Lockhart
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=Harry PlayMusic StopMusic Fade=1 *
+line_6=Harry walkTo CutMark2 *HarryDone
+line_7=Lockhart Talk PC_Gil_Chal1Ricta_09 *MultiLangFixGil1
+line_8=BaseCam Target AttachedTo=harry z=5
+line_9=BaseCam Locked YawStep=-30 Distance=100 *
+line_10=waitfor HarryDone
+line_11=Harry PlayMusic sm_Challenge_Complete Fade=3 *
+line_12=sleep 2
+line_13=challengescoremanager tallychallenge *TallyDone
+line_14=harry animate celebrate
+line_15=waitfor TallyDone
+line_16=WaitFor MultiLangFixGil1
+line_17=trigger levelexit
+line_18=sleep 1
+line_19=release Lockhart
+line_20=release basecam
+line_21=release challengescoremanager
+line_22=ForceFinish
+[Thread_2]
+line_0=WaitFor WorseThread
+line_1=recapture Harry
+line_2=recapture Lockhart
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=Harry walkTo CutMark2 *HarryDone
+line_6=Lockhart Talk PC_Gil_Chal1Ricta_07 *Lockdone1
+line_7=BaseCam Target AttachedTo=harry z=5
+line_8=BaseCam Locked YawStep=-30 Distance=100 *
+line_9=waitfor HarryDone
+line_10=sleep 2
+line_11=challengescoremanager tallychallenge *TallyDone
+line_12=WaitFor Lockdone1
+line_13=harry animate talk_remember
+line_14=waitfor TallyDone
+line_15=trigger levelexit
+line_16=sleep 1
+line_17=release Lockhart
+line_18=release basecam
+line_19=release challengescoremanager
+line_20=ForceFinish
+[Thread_3]
+line_0=WaitFor NewBestThread
+line_1=recapture Harry
+line_2=recapture Lockhart
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=Harry PlayMusic StopMusic Fade=1 *
+line_6=Harry walkTo CutMark2 *HarryDone
+line_7=Lockhart Talk PC_Gil_Chal1Ricta_13 *Lockdone1
+line_8=BaseCam Target AttachedTo=harry z=5
+line_9=BaseCam Locked YawStep=-30 Distance=100 *
+line_10=waitfor HarryDone
+line_11=Harry PlayMusic sm_Challenge_Complete Fade=3 *
+line_12=sleep 2
+line_13=challengescoremanager tallychallenge *TallyDone
+line_14=WaitFor Lockdone1
+line_15=harry animate celebrate
+line_16=waitfor TallyDone
+line_17=trigger levelexit
+line_18=sleep 1
+line_19=release Lockhart
+line_20=release basecam
+line_21=release challengescoremanager
+line_22=ForceFinish
+[Thread_4]
+line_0=WaitFor JustMasteredThread
+line_1=recapture Harry
+line_2=recapture Lockhart
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=Harry PlayMusic StopMusic Fade=1 *
+line_6=Harry walkTo CutMark2 *HarryDone
+line_7=Lockhart Talk PC_Gil_Chal1Ricta_08 *Lockdone1
+line_8=BaseCam Target AttachedTo=harry z=5
+line_9=BaseCam Locked YawStep=-30 Distance=100 *
+line_10=waitfor HarryDone
+line_11=Harry PlayMusic sm_Challenge_Complete Fade=3 *
+line_12=sleep 2
+line_13=challengescoremanager tallychallenge *TallyDone
+line_14=WaitFor Lockdone1
+line_15=harry animate celebrate
+line_16=waitfor TallyDone
+line_17=trigger levelexit
+line_18=sleep 1
+line_19=release Lockhart
+line_20=release basecam
+line_21=release challengescoremanager
+line_22=ForceFinish
+[Thread_5]
+line_0=WaitFor MasteredThread
+line_1=recapture Harry
+line_2=recapture Lockhart
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=Harry PlayMusic StopMusic Fade=1 *
+line_6=Harry walkTo CutMark2 *HarryDone
+line_7=Lockhart Talk PC_Gil_Chal1Ricta_24 *Lockdone1
+line_8=BaseCam Target AttachedTo=harry z=5
+line_9=BaseCam Locked YawStep=-30 Distance=100 *
+line_10=waitfor HarryDone
+line_11=Harry PlayMusic sm_Challenge_Complete Fade=3 *
+line_12=sleep 2
+line_13=challengescoremanager tallychallenge *TallyDone
+line_14=WaitFor Lockdone1
+line_15=harry animate celebrate
+line_16=waitfor TallyDone
+line_17=trigger levelexit
+line_18=sleep 1
+line_19=release Lockhart
+line_20=release basecam
+line_21=release challengescoremanager
+line_22=ForceFinish

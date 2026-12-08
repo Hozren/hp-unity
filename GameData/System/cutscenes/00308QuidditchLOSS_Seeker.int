@@ -1,0 +1,23 @@
+[Thread_0]
+line_0=Capture BaseCam
+line_1=BaseCam Target FlyTo Draco StayLocked Z=18 *
+line_2=BaseCam FlyTo LOSS_SeekerCamLocStart
+line_3=BaseCam FlyTo LOSS_SeekerCamLoc Time=8 *
+line_4=WaitFor CutEnd
+line_5=BaseCam FadeOut
+line_6=Trigger Silence
+line_7=Sleep 2.0
+line_8=Trigger LoadGrounds
+line_9=Release BaseCam
+[Thread_1]
+line_0=Capture Harry
+line_1=Harry Teleport IPGHarry_Intro_End
+line_2=Harry Face IPGHarry_Intro_End
+line_3=Capture Director
+line_4=Director SetEventCue End=EndMatch
+line_5=WaitFor EndMatch
+line_6=Release Director
+line_7=Sleep 1.5
+line_8=Cue CutEnd
+line_9=Release Harry
+[Thread_2]

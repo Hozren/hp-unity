@@ -1,0 +1,111 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture McGonagall
+line_2=Capture NickPetrified
+line_3=Capture BaseCam
+line_4=BaseCam PlayMusic StopMusic Fade=2 *
+line_5=BaseCam PlayMusic sm_DRC_DRACO_Theme_LP.ogg Fade=3 *
+line_6=Harry WalkTo cutmark50
+line_7=Harry TurnTo NickPetrified
+line_8=sleep .5
+line_9=BaseCam Target FLyTo NickTarget
+line_10=BaseCam FlyTo NickCam
+line_11=Harry Talk PC_Hry_NickFrozen_15 startanim=talk_negative *HarryDoneTalking
+line_12=McGonagall teleport cutmark94
+line_13=McGonagall face cutmark49
+line_14=McGonagall WalkTo cutmark49 *McGonagallDoneWalking
+line_15=sleep 1
+line_16=sleep 2
+line_17=BaseCam Target FlyTo NickPetrified
+line_18=BaseCam FlyTo CutCameraPos29
+line_19=BaseCam FlyTo NickCamEnd Time=8 easeto *
+line_20=waitfor McGonagallDoneWalking
+line_21=McGonagall TurnTo Harry
+line_22=waitfor HarryDoneTalking
+line_23=McGonagall Talk PC_Mcg_NickFrozen_16
+line_24=McGonagall TurnTo NickPetrified
+line_25=McGonagall Talk PC_Mcg_NickFrozen_18 startanim=talklefthand
+line_26=Harry TurnTo McGonagall
+line_27=Harry Talk PC_Hry_NickFrozen_19 startanim=talk_dontknow
+line_28=McGonagall TurnTo Harry
+line_29=sleep .5
+line_30=BaseCam FlyTo McGonagall x=50 z=25 y=-25
+line_31=BaseCam Target FlyTo McGonagall z=25 x=15
+line_32=sleep .5
+line_33=McGonagall say PC_Mcg_NickFrozen_20
+line_34=cue WalkOff
+line_35=sleep 1
+line_36=BaseCam Target FlyTo NickPetrified
+line_37=BaseCam FlyTo CutCameraPos29
+line_38=sleep 3
+line_39=BaseCam FadeOut
+line_40=BaseCam Target FlyTo cutmark79
+line_41=BaseCam FlyTo CutCameraPos16
+line_42=waitfor FadeInCam
+line_43=BaseCam FadeIn
+line_44=BaseCam Target FlyTo Dragon x=-80 Time=4 *BasecamDone
+line_45=BaseCam Say PC_Hry_NickFrozen_21
+line_46=BaseCam Say PC_Mcg_NickFrozen_22
+line_47=waitfor BasecamDone
+line_48=BaseCam FlyTo CutCameraPos14
+line_49=Cue CameraMoved
+line_50=BaseCam FlyTo CutCameraPos15 Time=10
+line_51=waitfor ThroughDoor
+line_52=sleep 2
+line_53=BaseCam Target FlyTo McGonagall
+line_54=BaseCam FlyTo CutCameraPos33
+line_55=waitfor ReleaseAll
+line_56=NickPetrified teleport CutMark95
+line_57=Release NickPetrified
+line_58=Release BaseCam
+[Thread_1]
+line_0=waitfor WalkOff
+line_1=ReCapture McGonagall
+line_2=McGonagall WalkTo cutmark94
+line_3=McGonagall FlyTo cutmark79
+line_4=Cue Harryteleport
+line_5=McGonagall WalkTo cutmark81 cutmark89
+line_6=BaseCam PlayMusic StopMusic Fade=3 *
+line_7=BaseCam PlayMusic sm_scl_StealthSearch_01.ogg Fade=2 *
+line_8=waitfor CameraMoved
+line_9=McGonagall teleport cutmark87
+line_10=sleep 1.5
+line_11=McGonagall WalkTo cutmark82
+line_12=sleep 1
+line_13=McGonagall animate talkbothhands
+line_14=trigger dragondis
+line_15=sleep 2
+line_16=McGonagall WalkTo cutmark84
+line_17=McGonagall TurnTo Harry
+line_18=McGonagall Talk PC_Mcg_SecretToOffice_01 startanim=talklefthand
+line_19=Cue ThroughDoor
+line_20=McGonagall TurnTo Harry Follow
+line_21=sleep 2
+line_22=waitfor ReleaseAll
+line_23=McGonagall teleport Cutmark71
+[Thread_2]
+line_0=waitfor WalkOff
+line_1=ReCapture Harry
+line_2=Harry WalkTo cutmark94
+line_3=waitfor Harryteleport
+line_4=sleep 1
+line_5=Harry Teleport cutmark79
+line_6=Harry Face Cutmark81
+line_7=Harry WalkTo cutmark81 *HarryDone
+line_8=Cue FadeInCam
+line_9=waitfor HarryDone
+line_10=Harry WalkTo cutmark90
+line_11=waitfor CameraMoved
+line_12=Harry teleport cutmark88
+line_13=sleep 1
+line_14=Harry WalkTo cutmark83
+line_15=Harry TurnTo Dragon
+line_16=waitfor ThroughDoor
+line_17=Harry RunTo cutmark86
+line_18=trigger dragonClose
+line_19=Harry TurnTo McGonagall
+line_20=sleep 2
+line_21=Cue ReleaseAll
+line_22=Release Harry
+line_23=Trigger ReadForRonLead
+line_24=Trigger RemoveSilence

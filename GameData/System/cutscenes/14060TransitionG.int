@@ -1,0 +1,23 @@
+[Thread_0]
+line_0=Capture Narrator
+line_1=Capture Harry
+line_2=Capture BaseCam
+line_3=BaseCam PlayMusic StopMusic Fade=1
+line_4=BaseCam PlayMusic Narration_Music_Edit.ogg Fade=3
+line_5=basecam flyto GryfComCamPos
+line_6=basecam target flyto GryfComWindow
+line_7=basecam FOV angle=60 time=25 *
+line_8=basecam fadein
+line_9=Narrator Talk PC_Nar_TransG_00
+line_10=Narrator Talk PC_Nar_TransG_06 *done
+line_11=waitfor done
+line_12=sleep .5
+line_13=basecam fadeout
+line_14=basecam FOV angle=90
+line_15=Capture Housepoints
+line_16=Housepoints UpdateHousepoints G
+line_17=Release Housepoints
+line_18=Trigger TriggerChangeLevel_GryfComRm150
+line_19=Release Harry
+line_20=Release Narrator
+line_21=Release BaseCam

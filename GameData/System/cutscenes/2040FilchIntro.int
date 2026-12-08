@@ -1,0 +1,140 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Basilisk
+line_2=Capture Narrator
+line_3=Capture Filch
+line_4=capture GMaleSly3
+line_5=Capture GMaleSly4
+line_6=capture Norris
+line_7=capture vase
+line_8=capture basecam
+line_9=BaseCam PlayMusic StopMusic Fade=8
+line_10=Harry walkTo HarryMark1 *HarryDone1
+line_11=sleep 1
+line_12=BaseCam FlyTo CLoseOnSlythKidsCam
+line_13=BaseCam Target FlyTo GMaleSly3 x=25 z=20
+line_14=waitfor HarryDone1
+line_15=Harry TurnTo GMaleSly3 Follow
+line_16=GmaleSly4 say PC_Grm_GoToHPCe_04 *NoOneSaysAnythingForALongTime-Eric
+line_17=GMaleSly4 TurnTo GMaleSly3
+line_18=GMaleSly4 animate point_left *
+line_19=sleep 1
+line_20=GMaleSly3 animate positive *DoneNodding
+line_21=sleep .5
+line_22=BaseCam FlyTo OopsCam
+line_23=BaseCam Target FlyTo NorrisMark
+line_24=waitfor DoneNodding
+line_25=GMaleSly3 RunTo Sly3OopsMark *KidDoneBreakingVase
+line_26=sleep .2
+line_27=Vase Animate vaseknockover rate=.7 *VaseDoneFalling
+line_28=GMaleSly4 TurnTo LookAtMeMark
+line_29=GMaleSly4 animate flinch rate=1.5 *
+line_30=waitfor KidDoneBreakingVase
+line_31=trigger VaseBreakingSound
+line_32=GMaleSly3 TurnTo LookAtMeMark *
+line_33=waitfor VaseDoneFalling
+line_34=Vase animate vaseonground loop *
+line_35=Vase ReallySetIdle vaseonground
+line_36=Norris animate breathe loop *
+line_37=Cue Sly3Leave
+line_38=sleep 2
+line_39=Harry WalkTo Sly3OopsMark *HarryDone2
+line_40=Norris turnto Harry follow
+line_41=sleep 1
+line_42=BaseCam FlyTo LookAtThatMessCam
+line_43=BaseCam Target FlyTo LookAtMeMark
+line_44=Filch Teleport HarryDoneMark
+line_45=Filch FadeTo Opacity=0.1 Time=0.1
+line_46=Filch WalkTo FilchSurpriseMark *
+line_47=waitfor HarryDone2
+line_48=Harry TurnTo LookAtMeMark
+line_49=Harry Talk PC_Hry_FilchIntro_04
+line_50=Filch FadeTo Opacity=1.0 Time=0.1
+line_51=BaseCam Target FlyTo Filch z=35 x=40 time=1 *
+line_52=Harry WalkTo HarryTryToLeaveMark
+line_53=Filch TurnTo Harry Follow *
+line_54=Harry TurnTo Filch *
+line_55=sleep .3
+line_56=trigger WoahSound
+line_57=sleep .5
+line_58=Filch Talk PC_Fil_FilchIntro_08 *Filchdoneskwakin
+line_59=sleep 2
+line_60=BaseCam PlayMusic sm_ctr_GhostChamber_LP.ogg Fade=3
+line_61=filch animate talk_1 rate=.6
+line_62=waitfor Filchdoneskwakin
+line_63=BaseCam Target FlyTo Filch z=50 x=10 time=8 *
+line_64=BaseCam FlyTo Filch z=50 x=30 y=20 time=8 *
+line_65=Narrator say PC_Nar_FilchIntro_00
+line_66=BaseCam FlyTo Norris x=45 y=-30 z=20 *
+line_67=BaseCam Target FlyTo Norris x=10 *
+line_68=BaseCam FlyTo Norris x=37 z=18 y=-24 time=8 linear *
+line_69=Narrator say PC_Nar_FilchIntro_18 *NarDone1
+line_70=Norris animate Look
+line_71=Norris animate fidget
+line_72=Norris animate fidget
+line_73=waitfor NarDone1
+line_74=BaseCam Target FlyTo Filch z=35 x=40
+line_75=BaseCam FlyTo LookAtThatMessCam
+line_76=Harry Talk PC_Hry_FilchIntro_09
+line_77=basecam FadeOut time=0 r=70 g=0 b=70 *
+line_78=BaseCam FlyTo Harry
+line_79=BaseCam FlyTo BasiliskCameraPos1
+line_80=BaseCam FlyTo BasiliskCameraPos2 time=13 linear *
+line_81=basecam FadeOut r=70 g=0 b=70 a=140 *
+line_82=Basilisk say PC_Bas_FollowVoice_39 *BasiliskDoneTalking
+line_83=Harry Animate fidget_1 rate=1.2
+line_84=Filch animate fidget_1 *
+line_85=Norris animate Look *
+line_86=Harry TurnTo BaseCam Follow
+line_87=waitfor BasiliskDoneTalking
+line_88=basecam FadeOut r=70 g=0 b=70
+line_89=BaseCam Target FlyTo Filch z=35 x=40 StayLocked *
+line_90=BaseCam FlyTo LookAtThatMessCam
+line_91=basecam FadeIn time=0
+line_92=Harry Talk PC_Hry_FilchIntro_10
+line_93=Filch Talk PC_Fil_FilchIntro_11 startanim=fidget_1
+line_94=Harry TurnTo Filch
+line_95=Harry Talk PC_Hry_FilchIntro_12
+line_96=Filch say PC_Fil_FilchIntro_13 *FilchDoneYapping
+line_97=sleep 3
+line_98=Filch Animate talk_2
+line_99=waitfor FilchDoneYapping
+line_100=Harry TurnTo Filch Follow
+line_101=Filch WalkTo FilchCleanMark
+line_102=Filch TurnTo LookAtMeMark
+line_103=Filch Animate Fidget_2 *
+line_104=sleep 1
+line_105=BaseCam FlyTo Harry x=40 z=20
+line_106=BaseCam Target FlyTo Harry z=20 staylocked
+line_107=Harry Talk PC_Hry_FilchIntro_17 startanim=fidget_1
+line_108=sleep 1.7
+line_109=Harry WalkTo HarryDoneMark
+line_110=Filch ReallySetIdle fidget_2
+line_111=Trigger TURNGetRidOfNorrisCutSceneON
+line_112=Release Basilisk
+line_113=Release Narrator
+line_114=Release Filch
+line_115=release Norris
+line_116=BaseCam GoHome
+line_117=Release Harry
+line_118=release basecam
+line_119=Release Vase
+line_120=Trigger Silence
+line_121=Trigger GrandStairMusic
+[Thread_1]
+line_0=waitfor Sly3Leave
+line_1=ReCapture GMaleSly3
+line_2=sleep 1
+line_3=GMaleSly3 RunTo Sly3Leave1
+line_4=GMaleSly3 RunTo Sly3Leave2
+line_5=sleep 2
+line_6=GMaleSly3 Teleport Cutmark64
+line_7=Release GMaleSly3
+[Thread_2]
+line_0=waitfor Sly3Leave
+line_1=ReCapture GMaleSly4
+line_2=GMaleSly4 RunTo Sly4Leave
+line_3=GMaleSly4 Teleport Cutmark65
+line_4=sleep 1
+line_5=GMaleSly4 Teleport Cutmark65
+line_6=Release GMaleSly4

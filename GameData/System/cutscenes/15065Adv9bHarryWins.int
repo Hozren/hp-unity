@@ -1,0 +1,65 @@
+[Thread_0]
+line_0=capture Harry
+line_1=capture Aragog
+line_2=capture Basecam
+line_3=trigger trigger
+line_4=trigger triggerShakeCamera *
+line_5=basecam target flyto aragog easebetween time=1 staylocked
+line_6=aragog TurnTo Harry
+line_7=trigger Aragog
+line_8=Harry teleport cutmarkford3
+line_9=trigger HoleBlocker
+line_10=sleep 1
+line_11=Harry teleport AragogHarrySafeZone
+line_12=Harry TurnTo Aragog
+line_13=basecam flyto Harry x=48 z=16 *
+line_14=basecam target flyto Harry z=20
+line_15=Harry Animate look_frantic *
+line_16=sleep 2
+line_17=basecam target flyto Aragog z=-200 *
+line_18=basecam followspline WebPopPath easeto start=WebPopPath1 dest=WebPopPath3 time=4 accel=40 *
+line_19=basecam shake magnitude=100 time=0.1
+line_20=trigger AragogWeb1
+line_21=trigger WebPopStompSFX
+line_22=basecam shake magnitude=100 time=0.1
+line_23=trigger AragogWeb2
+line_24=trigger WebPopStompSFX
+line_25=basecam shake magnitude=100 time=0.1
+line_26=trigger AragogWeb3
+line_27=trigger WebPopStompSFX
+line_28=basecam shake magnitude=100 time=0.2
+line_29=trigger AragogWeb4
+line_30=trigger WebPopStompSFX
+line_31=basecam shake magnitude=100 time=0.2
+line_32=trigger AragogWeb5
+line_33=trigger WebPopStompSFX
+line_34=basecam shake magnitude=100 time=0.2
+line_35=trigger AragogWeb6
+line_36=trigger WebPopStompSFX
+line_37=basecam shake magnitude=100 time=0.3
+line_38=trigger AragogWeb7
+line_39=trigger WebPopStompSFX
+line_40=basecam shake magnitude=100 time=0.4
+line_41=trigger AragogWeb8
+line_42=trigger WebPopStompSFX
+line_43=basecam shake magnitude=100 time=1.5
+line_44=trigger AragogPitBlockPlayer
+line_45=basecam flyto Harry x=-64 z=64
+line_46=basecam target flyto Aragog SL
+line_47=trigger triggerShakeCamera
+line_48=trigger ElevatorTrigger1 *
+line_49=trigger OuterWebMover *
+line_50=trigger WebCrashOnFloor
+line_51=aragog animate rearsup
+line_52=aragog animate rearsuploop tween=3
+line_53=sleep .75
+line_54=trigger WebCrashOnFloor
+line_55=sleep 1
+line_56=aragog animate land
+line_57=basecam shake magnitude=100 time=1
+line_58=BaseCam PlayMusic StopMusic fade=1
+line_59=BaseCam PlayMusic SM_ARA_AragogBossOrch_01 fade=.5
+line_60=release Harry
+line_61=release Aragog
+line_62=release basecam
+line_63=trigger BossTrigger

@@ -1,0 +1,231 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Ron
+line_2=Capture Hermione
+line_3=Capture Lockhart
+line_4=Capture Draco
+line_5=Capture GMaleSly9
+line_6=Capture Snake
+line_7=Capture DracoSnake
+line_8=Capture Duellist
+line_9=Capture serpentsoriaPE
+line_10=Capture BaseCam
+line_11=BaseCam PlayMusic StopMusic Fade=3
+line_12=trigger Applause
+line_13=SetObjectiveId
+line_14=Hermione Turnto Harry Follow
+line_15=Lockhart Turnto Harry Follow
+line_16=GMaleSly9 Turnto Harry Follow
+line_17=BaseCam Target AttachedTo=harry z=5
+line_18=BaseCam Locked YawStep=-30 Distance=100 *
+line_19=sleep 1
+line_20=Harry animate fidget_1
+line_21=Harry animate wave
+line_22=Duellist Teleport CutMark3
+line_23=Draco Teleport CutMark7
+line_24=Draco Face CutMark8
+line_25=Draco Animate negative *
+line_26=DracoSnake Teleport CutMark0
+line_27=DracoSnake Face CutMark1
+line_28=DracoSnake AttachActorToBone serpentsoriaPE emit
+line_29=Sleep 1
+line_30=BaseCam Target FlyTo Draco z=30
+line_31=BaseCam FlyTo Draco z=30 x=50
+line_32=BaseCam flyto draco z=33 x=80 easebetween time=3 *
+line_33=Harry teleport CutMark1 *
+line_34=sleep 2.5
+line_35=Basecam target flyto Harry z=30
+line_36=Basecam flyto Harry x=70 z=24
+line_37=Basecam flyto Harry x=50 z=24 time=2.5
+line_38=cue stopclapping
+line_39=BaseCam FlyTo DracoSnake z=30 x=70
+line_40=BaseCam Target FlyTo DracoSnake z=30
+line_41=BaseCam FlyTo DracoSnake z=35 x=215 easeto time=6 *
+line_42=Harry Face DracoSnake
+line_43=DracoSnake Animate Summon *summondone
+line_44=Trigger MalfoyCast
+line_45=sleep 2
+line_46=DracoSnake Say PC_Drc_DuelEnd_01
+line_47=BaseCam Flash time=1 R=100 B=100 *
+line_48=trigger SnakeHiss
+line_49=sleep .75
+line_50=BaseCam Flash time=0.50 R=200 B=200 *
+line_51=BaseCam FlyTo Harry x=280 y=-24 z=30
+line_52=BaseCam FlyTo Harry x=160 y=-24 z=30 time=2 *
+line_53=Basecam target flyto Harry x=64 z=30
+line_54=waitfor summondone
+line_55=DracoSnake Teleport CutMark4
+line_56=sleep .1
+line_57=Draco Teleport CutMark0
+line_58=Draco TurnTo Harry follow
+line_59=Sleep .1
+line_60=Snake teleport CutMark10
+line_61=Snake Face Harry
+line_62=Snake animate birth *birthdone
+line_63=Harry animate duel_idle loop *
+line_64=waitfor birthdone
+line_65=snake animate taunt loop *
+line_66=BaseCam FlyTo CutCameraPos2 easebetween time=1.5 *
+line_67=BaseCam Target FlyTo Harry x=64 z=24 easebetween time=1.5 *
+line_68=snake animate attack *
+line_69=sleep .75
+line_70=trigger SnakeSnap
+line_71=sleep .50
+line_72=Harry Talk PC_Hry_DuelEnd_03 startanim=cast_expelliarmus endanim=idle_1 *
+line_73=sleep 1
+line_74=Snake animate calm *calmdone
+line_75=trigger Shocked
+line_76=WaitFor calmdone
+line_77=Snake animate slither loop *
+line_78=Ron face Harry
+line_79=BaseCam PlayMusic SM_DIA_Knockturn_01 fade=0
+line_80=sleep 1.25
+line_81=basecam flyto Ron x=40 y=-40 z=30 *
+line_82=basecam target flyto Ron z=24 *
+line_83=Ron Talk PC_Ron_DuelSnake_06 startanim=talk_dontknow
+line_84=BaseCam FlyTo SnakeCharmCam1
+line_85=BaseCam Target FlyTo Snake
+line_86=sleep 1.25
+line_87=BaseCam Target FlyTo GMaleSly9
+line_88=BaseCam FlyTo GMaleSly9 x=140 y=40 z=24
+line_89=Hermione TurnTo Harry
+line_90=Hermione Talk PC_Her_DuelSnake_07 *HermDone
+line_91=Sleep 1
+line_92=Percy TurnTo Hermione
+line_93=WaitFor HermDone
+line_94=BaseCam Target FlyTo Lockhart y=12 z=30
+line_95=BaseCam FlyTo Lockhart z=30 y=-8 x=40
+line_96=Lockhart Talk PC_Gil_DuelSnake_08 startanim=talk_rhand
+line_97=BaseCam Target FlyTo Draco z=30
+line_98=BaseCam FlyTo Draco z=30 x=64
+line_99=BaseCam FlyTo Draco z=30 x=96 easeto time=4 *
+line_100=Draco Talk PC_Drc_DuelSnake_09 startanim=negative endanim=idle
+line_101=BaseCam Target FlyTo Snake
+line_102=BaseCam FlyTo SnakeCharmCam1
+line_103=BaseCam FlyTo SnakeCharmCam2 easto time=4
+line_104=Harry ChangeGameState GState080
+line_105=BaseCam PlayMusic StopMusic fade=0
+line_106=BaseCam FadeOut
+line_107=release Harry
+line_108=release Ron
+line_109=release Hermione
+line_110=release Lockhart
+line_111=release Draco
+line_112=release GMaleSly9
+line_113=release Snake
+line_114=release DracoSnake
+line_115=release Duellist
+line_116=release serpentsoriaPE
+line_117=release BaseCam
+line_118=trigger LoadEntryHall
+[Thread_1]
+line_0=Capture Ginny
+line_1=Capture Percy
+line_2=Ron TurnTo Harry
+line_3=Hermione TurnTo Harry
+line_4=Percy TurnTo Harry
+line_5=Ginny TurnTo Harry
+line_6=Ron animate Clap loop *
+line_7=Hermione animate Clap loop *
+line_8=Percy animate Clap loop *
+line_9=Ginny animate Clap loop *
+line_10=waitfor StopClapping
+line_11=release Ginny
+line_12=release Percy
+line_13=Ron animate idle
+line_14=Ginny animate idle
+[Thread_2]
+line_0=capture Kid1
+line_1=capture Kid5
+line_2=capture Kid9
+line_3=capture Kid13
+line_4=capture Kid17
+line_5=Kid1 TurnTo Harry *
+line_6=Kid5 TurnTo Harry *
+line_7=Kid9 TurnTo Harry *
+line_8=Kid13 TurnTo Harry *
+line_9=Kid17 TurnTo Harry *
+line_10=sleep .25
+line_11=Kid1 animate Clap loop *
+line_12=Kid5 animate Clap loop *
+line_13=Kid9 animate Clap loop *
+line_14=Kid13 animate Clap loop *
+line_15=Kid17 animate Clap loop *
+line_16=waitfor stopclapping
+line_17=release Kid1
+line_18=release Kid5
+line_19=release Kid9
+line_20=release Kid13
+line_21=release Kid17
+[Thread_3]
+line_0=capture Kid2
+line_1=capture Kid6
+line_2=capture Kid10
+line_3=capture Kid14
+line_4=capture Kid18
+line_5=sleep .25
+line_6=Kid2 TurnTo Harry *
+line_7=Kid6 TurnTo Harry *
+line_8=Kid10 TurnTo Harry *
+line_9=Kid14 TurnTo Harry *
+line_10=Kid18 TurnTo Harry *
+line_11=sleep .25
+line_12=Kid2 animate Clap loop *
+line_13=Kid6 animate Clap loop *
+line_14=Kid10 animate Clap loop *
+line_15=Kid14 animate Clap loop *
+line_16=Kid18 animate Clap loop *
+line_17=waitfor stopclapping
+line_18=release Kid2
+line_19=release Kid6
+line_20=release Kid10
+line_21=release Kid14
+line_22=release Kid18
+[Thread_4]
+line_0=capture Kid3
+line_1=capture Kid7
+line_2=capture Kid11
+line_3=capture Kid15
+line_4=capture Kid19
+line_5=sleep .5
+line_6=Kid3 TurnTo Harry *
+line_7=Kid7 TurnTo Harry *
+line_8=Kid11 TurnTo Harry *
+line_9=Kid15 TurnTo Harry *
+line_10=Kid19 TurnTo Harry *
+line_11=sleep .25
+line_12=Kid3 animate Clap loop *
+line_13=Kid7 animate Clap loop *
+line_14=Kid11 animate Clap loop *
+line_15=Kid15 animate Clap loop *
+line_16=Kid19 animate Clap loop *
+line_17=waitfor stopclapping
+line_18=release Kid3
+line_19=release Kid7
+line_20=release Kid11
+line_21=release Kid15
+line_22=release Kid19
+[Thread_5]
+line_0=capture Kid4
+line_1=capture Kid8
+line_2=capture Kid12
+line_3=capture Kid16
+line_4=capture Kid20
+line_5=sleep .75
+line_6=Kid4 TurnTo Harry *
+line_7=Kid8 TurnTo Harry *
+line_8=Kid12 TurnTo Harry *
+line_9=Kid16 TurnTo Harry *
+line_10=Kid20 TurnTo Harry *
+line_11=sleep .25
+line_12=Kid4 animate Clap loop *
+line_13=Kid8 animate Clap loop *
+line_14=Kid12 animate Clap loop *
+line_15=Kid16 animate Clap loop *
+line_16=Kid20 animate Clap loop *
+line_17=waitfor stopclapping
+line_18=release Kid4
+line_19=release Kid8
+line_20=release Kid12
+line_21=release Kid16
+line_22=release Kid20

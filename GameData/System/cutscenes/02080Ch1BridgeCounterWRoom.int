@@ -1,0 +1,11 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture BaseCam
+line_2=BaseCam FlyTo CamStartBridgeRoom *
+line_3=BaseCam Target FlyTo BridgeCamFocus StayLocked *
+line_4=Sleep 2.0
+line_5=BaseCam FlyTo CamStartBridgeRoom EaseTo Time=2 z=200 *
+line_6=BaseCam Target FlyTo BridgeCamFocus EaseTo Time=2 Z=200 *
+line_7=Sleep 2.0
+line_8=Release Harry
+line_9=Release BaseCam

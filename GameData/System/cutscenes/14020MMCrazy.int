@@ -1,0 +1,29 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Ron
+line_2=Capture Basecam
+line_3=Ron teleport CutMark36
+line_4=Harry RunTo CutMark35 *HarryDone
+line_5=Ron RunTo CutMark34 *GFemGry1Done0
+line_6=Waitfor GFemGry1Done0
+line_7=Ron TurnTo Harry *
+line_8=Basecam flyto cutcamerapos7 *
+line_9=Basecam Target Flyto Harry x=40 z=15
+line_10=Ron Talk PC_Ron_MMCrazy_00 startanim=talk_remember *WoodDone1
+line_11=waitfor HarryDone
+line_12=Harry turnto Ron Follow
+line_13=Waitfor GFemGry1Done0
+line_14=Ron TurnTo Harry *
+line_15=waitfor WoodDone1
+line_16=Harry Talk PC_Hry_MMCrazy_01 startanim=talk_question
+line_17=Ron Talk PC_Ron_MMCrazy_02 startanim=talk_lhand
+line_18=Ron Animate fidget_2 *
+line_19=Harry Talk PC_Hry_MMCrazy_03 startanim=talk_dontknow
+line_20=Ron Talk PC_Ron_MMCrazy_04 startanim=point_right
+line_21=Ron LeadActor Harry RonGoToMMB GreatHall *
+line_22=Release Ron
+line_23=sleep 1
+line_24=SetObjectiveId PC_Hry_GoToMMB3_01
+line_25=Release Harry
+line_26=Release Basecam
+line_27=Release Ron

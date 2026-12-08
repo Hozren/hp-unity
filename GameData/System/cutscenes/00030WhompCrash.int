@@ -1,0 +1,60 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Ron
+line_2=Capture BaseCam
+line_3=Message Press ENTER to skip cut scenes.
+line_4=BaseCam Message Press ENTER to skip cut scenes.
+line_5=Harry FacialAnimsOff
+line_6=Harry Animate GetUp *HarryDone0
+line_7=BaseCam Target FlyTo CutMark29 *
+line_8=BaseCam FlyTo CutCameraPos2
+line_9=Harry changegamestate gstate010
+line_10=sleep 1
+line_11=BaseCam FadeIn time=2
+line_12=sleep 2
+line_13=basecam flash a=32 r=255 g=255 b=255 time=0.15 *
+line_14=trigger Thunder
+line_15=sleep 2
+line_16=Harry FacialAnimsOn
+line_17=Harry say PC_Hry_WhompCrash_08 *HarryDone1
+line_18=Basecam FlyTo CutCameraPos1 Time=11 easebetween *
+line_19=sleep 1
+line_20=cue yikesMusic
+line_21=waitfor HarryDone0
+line_22=Harry Animate Look_frantic loop Tween=2 *
+line_23=Harry Turnto CutMark30
+line_24=waitfor HarryDone1
+line_25=BaseCam Target FlyTo Ron Time=4 easebetween *
+line_26=sleep 1
+line_27=basecam Playmusic sm_wwa_willowLevel1p_01_part2 fade=3
+line_28=Ron Talk PC_Ron_WhompCrash_09 StartAnim=Wave *RonDone1
+line_29=Harry TurnTo Ron
+line_30=sleep 1
+line_31=Harry animate idle *
+line_32=waitfor RonDone1
+line_33=sleep 2
+line_34=Harry say PC_Hry_WhompCrash_10 *HarryDone2
+line_35=BaseCam Target FlyTo Harry z=21 *
+line_36=BaseCam FlyTo Harry z=25 x=30
+line_37=BaseCam FlyTo Harry z=30 x=40 Time=4 *
+line_38=waitfor HarryDone2
+line_39=BaseCam Target FlyTo Ron z=25 *
+line_40=BaseCam FlyTo Ron z=25 x=40 y=-5
+line_41=BaseCam FlyTo Ron z=25 x=30 y=-5 Time=4 easeto *
+line_42=ron animate scared loop *
+line_43=Harry RunTo HarryRunAwayMark *Harrydun
+line_44=Ron say PC_Ron_WhompCrash_11
+line_45=waitfor Harrydun
+line_46=basecam flash a=32 r=255 g=255 b=255 time=0.15 *
+line_47=trigger Thunder
+line_48=setobjectiveid PC_Hry_ObTxt_04
+line_49=Release Harry
+line_50=Release BaseCam
+line_51=Ron animate idle loop *
+line_52=sleep .2
+line_53=Release Ron
+[Thread_1]
+line_0=waitfor YikesMusic
+line_1=trigger MusicTriggerYikes
+line_2=sleep 3.2
+line_3=trigger MusicTriggerYikes

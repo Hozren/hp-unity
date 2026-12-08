@@ -1,0 +1,72 @@
+[Thread_0]
+line_0=capture BaseCam
+line_1=cue LetsAllGoOutside
+line_2=BaseCam FLyTo cutcamerapos13
+line_3=BaseCam Target FlyTo cutmark25
+line_4=BaseCam FlyTo cutcamerapos11 Time=6 easeto *
+line_5=BaseCam Target FlyTo cutmark35 Time=6 easeto *
+line_6=sleep 1
+line_7=BaseCam FadeIn *
+line_8=sleep 5
+line_9=BaseCam Target FlyTo Ron z=23 x=10 *
+line_10=BaseCam FlyTo Ron x=35 z=23 y=30
+line_11=waitfor RonDone
+line_12=BaseCam Target FlyTo Harry z=21 x=10 *
+line_13=BaseCam FlyTo Harry x=30 z=21 y=-30
+line_14=waitfor HarryDoneTalking1
+line_15=basecam FlyTo cutcamerapos11 *
+line_16=BaseCam Target FlyTo cutmark35
+line_17=Sleep 2
+line_18=BaseCam Target FlyTo Ron z=23 x=10 *
+line_19=BaseCam FlyTo Ron x=35 z=23 y=30
+line_20=waitfor RonDone1
+line_21=BaseCam Target FlyTo Harry z=21 x=10 *
+line_22=BaseCam FlyTo Harry x=30 z=21 y=-30
+line_23=waitfor HarryDoneTalking2
+line_24=basecam FlyTo cutcamerapos11 *
+line_25=BaseCam Target FlyTo cutmark35
+line_26=sleep 2
+line_27=basecam fadeout
+line_28=trigger TriggerChangeLevel
+line_29=release basecam
+[Thread_1]
+line_0=waitfor LetsAllGoOutside
+line_1=capture Harry
+line_2=Harry HideWeapon
+line_3=Harry teleport cutmark20
+line_4=Harry WalkTo cutmark36
+line_5=cue HarryDoneWalking
+line_6=Harry Turnto Ron follow
+line_7=waitfor RonDone
+line_8=Harry talk PC_Hry_DiagonAlley_82 startanim=fidget_2
+line_9=cue HarryDoneTalking1
+line_10=waitfor RonDone1
+line_11=Harry say PC_Hry_DiagonAlley_84 startanim=none
+line_12=cue HarryDoneTalking2
+line_13=Harry ChangeGameState gstate000
+line_14=sleep .3
+line_15=Harry RunTo cutmark19 *
+[Thread_2]
+line_0=waitfor LetsAllGoOutside
+line_1=capture Ron
+line_2=ron teleport cutmark48
+line_3=sleep 2
+line_4=Ron RunTo cutmark51
+line_5=Ron TurnTo Harry follow
+line_6=waitfor HarryDoneWalking
+line_7=Ron TurnTo Harry follow *
+line_8=Ron PlayMusic PrivetDrive2_late2school fade=3
+line_9=Ron say PC_Ron_DiagonAlley_81 *RonDoneTalking
+line_10=Ron animate talk_flustered
+line_11=Ron Animate talk_bothhands
+line_12=waitfor RonDoneTalking
+line_13=cue RonDone
+line_14=waitfor HarryDoneTalking1
+line_15=Ron Talk PC_Ron_DiagonAlley_83 *RonDoneTalkingd2
+line_16=Ron animate talk_remember
+line_17=sleep 1
+line_18=Ron Animate point_left
+line_19=waitfor RonDoneTalkingd2
+line_20=cue RonDone1
+line_21=waitfor HarryDoneTalking2
+line_22=Ron runto cutmark19

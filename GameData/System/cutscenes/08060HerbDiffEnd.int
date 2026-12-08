@@ -1,0 +1,20 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Sprout
+line_2=Capture BaseCam
+line_3=BaseCam FlyTo CutCameraPos1
+line_4=BaseCam Target FlyTo Sprout
+line_5=Harry TurnTo Sprout
+line_6=Sprout TurnTo Harry
+line_7=Sprout Talk PC_Spr_HerbDiffEnd_01 startanim=talk_bothhands
+line_8=Sprout Talk PC_Spr_HerbDiffEnd_02 startanim=talk_rhand
+line_9=BaseCam FadeOut
+line_10=Capture Ron
+line_11=Ron GotoState stateIdle
+line_12=Ron Teleport RonHiddenLoc
+line_13=Release Ron
+line_14=Harry ChangeGameState gstate090
+line_15=Trigger ChangeLevelDifChal
+line_16=Release Harry
+line_17=Release Sprout
+line_18=Release BaseCam

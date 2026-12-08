@@ -1,0 +1,145 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Lockhart
+line_2=Capture Draco
+line_3=Capture DracoSnake
+line_4=Capture Duellist
+line_5=Capture Snape
+line_6=Capture Ron
+line_7=Capture BaseCam
+line_8=BaseCam PlayMusic sm_wwa_willowLevel1p_01 fade=0
+line_9=BaseCam Target FlyTo Lockhart z=30
+line_10=BaseCam FlyTo Lockhart x=800 y=-64 z=64
+line_11=BaseCam FlyTo Lockhart x=700 y=-64 z=48 easeto time=6 *
+line_12=Harry teleport CutMark2
+line_13=Harry Face Lockhart
+line_14=Ron Face Lockhart
+line_15=Basecam FadeIn
+line_16=Lockhart Talk PC_Gil_DuelIntro_04 startanim=wave
+line_17=Lockhart Talk PC_Gil_Dueling_63 startanim=fidget_1 *LockTalk0
+line_18=BaseCam FlyTo Lockhart z=30 x=70
+line_19=BaseCam Target FlyTo Lockhart z=30
+line_20=BaseCam FlyTo Lockhart z=30 x=40 easeto time=9 *
+line_21=waitfor LockTalk0
+line_22=Ron Animate fidget_4 *
+line_23=Lockhart Talk PC_Gil_DuelIntro_17 startanim=fidget_3 *LockTalk1
+line_24=Draco Animate fidget_2 *
+line_25=BaseCam FlyTo Harry z=20 y=-24 x=90
+line_26=BaseCam Target FlyTo Harry y=-24 z=20
+line_27=sleep 3
+line_28=BaseCam FlyTo Draco z=16 x=100
+line_29=BaseCam Target FlyTo Draco z=16
+line_30=sleep 3
+line_31=waitfor LockTalk1
+line_32=BaseCam FlyTo Lockhart z=30 x=70
+line_33=BaseCam Target FlyTo Lockhart z=30
+line_34=Lockhart Talk PC_Gil_Dueling_64
+line_35=BaseCam FlyTo KidShotC
+line_36=BaseCam Target FlyTo LockHart
+line_37=BaseCam FlyTo KidShotC2 easeto time=5 *
+line_38=Lockhart Talk PC_Gil_Dueling_65 startanim=talk_rhand
+line_39=BaseCam FlyTo KidShotD
+line_40=BaseCam Target FlyTo KidCutD
+line_41=BaseCam FlyTo KidShotD2 easeto time=6 *
+line_42=BaseCam Target FlyTo KidCutD2 time=6 *
+line_43=Lockhart Talk PC_Gil_Dueling_66 startanim=talk_lhand
+line_44=BaseCam FlyTo KidShotB
+line_45=BaseCam Target FlyTo LockHart
+line_46=BaseCam FlyTo KidShotB2 easeto time=5 *
+line_47=Lockhart Talk PC_Gil_Dueling_67 startanim=talk_bothhands
+line_48=basecam flyto kidcam1
+line_49=basecam target flyto kidpanpath1
+line_50=basecam followspline kidcam start=kidcam1 dest=kidCam2 time=12 *
+line_51=basecam target followspline kidpanpath start=kidpanpath1 dest=kidpanpath2 time=12 *pathdone
+line_52=Lockhart Talk PC_Gil_Dueling_68
+line_53=Lockhart Talk PC_Gil_Dueling_69 *LockTalk4
+line_54=waitfor pathdone
+line_55=BaseCam FlyTo Lockhart x=60 z=30
+line_56=BaseCam Target FlyTo LockHart z=30
+line_57=sleep 4
+line_58=BaseCam FlyTo Ginny x=128 y=48 z=16
+line_59=BaseCam Target FlyTo Ginny y=40 z=16
+line_60=waitfor LockTalk4
+line_61=BaseCam Target FlyTo Lockhart z=30
+line_62=BaseCam FlyTo Lockhart z=30 x=40
+line_63=Lockhart Talk PC_Gil_Dueling_70 startanim=talk_lhand
+line_64=BaseCam Target flyto Draco
+line_65=BaseCam FlyTo jarCutCam1a
+line_66=Lockhart Say PC_Gil_Dueling_71 *LockTalk3
+line_67=Lockhart animate talk_rhand *
+line_68=sleep 1
+line_69=Lockhart TurnTo JarBeans *
+line_70=BaseCam Target FlyTo JarBeans y=128 easebetween time=3 *
+line_71=BaseCam FlyTo jarCutCam1b easebetween time=3
+line_72=BaseCam FlyTo jarCutCam2
+line_73=BaseCam Target FlyTo JarBeans x=-32
+line_74=BaseCam FlyTo jarCutCam3 easeto time=3
+line_75=Lockhart TurnTo Ginny
+line_76=waitfor LockTalk3
+line_77=BaseCam FlyTo CutcamBehindProfs
+line_78=BaseCam Target FlyTo CutCamBeforeProfs
+line_79=Lockhart Talk PC_Gil_Dueling_72
+line_80=BaseCam FlyTo CutcamBeforeProfs
+line_81=BaseCam Target FlyTo CutcamBehindProfs
+line_82=Lockhart Talk PC_Gil_Dueling_73 startanim=talk_lhand
+line_83=Snape say PC_Snp_Dueling_74 *SnapeTalk1
+line_84=Snape TurnTo Lockhart *
+line_85=Lockhart TurnTo Snape *
+line_86=waitfor SnapeTalk1
+line_87=Snape TurnTo CutMark10 *
+line_88=Lockhart Talk PC_Gil_Dueling_75
+line_89=Lockhart TurnTo Harry
+line_90=Lockhart Talk PC_Gil_DuelIntro_19
+line_91=Ron Animate fidget_1 *
+line_92=BaseCam Target FlyTo Harry z=30
+line_93=BaseCam FlyTo Harry z=30 x=80
+line_94=Lockhart Talk PC_Gil_DuelIntro_20
+line_95=BaseCam FlyTo CutCamBeforeProfs
+line_96=BaseCam Target FlyTo CutmarkBetweenProfs
+line_97=Snape Say PC_Snp_DuelIntro_21 *SnapeDone
+line_98=Sleep 5
+line_99=Snape TurnTo Draco
+line_100=Snape animate talk_lhand
+line_101=Sleep 1
+line_102=BaseCam Target FlyTo Draco z=16
+line_103=BaseCam FlyTo Draco z=16 x=96
+line_104=BaseCam FlyTo Draco z=16 x=64 easebetween time=5 *
+line_105=Draco Animate positive *
+line_106=WaitFor SnapeDone
+line_107=Snape Talk PC_Snp_DuelIntro_22
+line_108=Draco TurnTo Harry
+line_109=Draco Talk PC_Drc_Dueling_01
+line_110=BaseCam FadeOut
+line_111=sleep 1
+line_112=Draco Teleport CutMark5
+line_113=Duellist Teleport CutMark0
+line_114=Harry Teleport CutMark1
+line_115=Harry Face Duellist
+line_116=Duellist Face Harry
+line_117=Harry animate duel_idle loop *
+line_118=Duellist animate duel_idle loop*
+line_119=BaseCam FlyTo CutCameraPos0
+line_120=BaseCam Target FlyTo CutMark1
+line_121=BaseCam FadeIn
+line_122=Lockhart Talk PC_Gil_DuelIntro_23
+line_123=BaseCam Target FlyTo Duellist z=12
+line_124=BaseCam FlyTo Duellist z=12 x=64
+line_125=Duellist Talk PC_Drc_DuelIntro_24 startanim=taunt_1 loopanim=duel_idle
+line_126=BaseCam Target FlyTo Harry z=12
+line_127=BaseCam FlyTo Harry z=12 x=50
+line_128=Harry Talk PC_Hry_DuelIntro_25 loopanim=duel_idle
+line_129=BaseCam PlayMusic StopMusic fade=1 *
+line_130=BaseCam FlyTo CutCameraPos0
+line_131=BaseCam Target FlyTo CutMark1
+line_132=Lockhart Talk PC_Gil_DuelIntro_26
+line_133=BaseCam PlayMusic SM_HRY_Duelling_01 fade=0
+line_134=Release Ron
+line_135=Release BaseCam
+line_136=Release Harry
+line_137=Release Lockhart
+line_138=Release Draco
+line_139=Release DracoSnake
+line_140=Release Duellist
+line_141=Release Snape
+line_142=Release BaseCam
+line_143=Trigger DuelTrigger

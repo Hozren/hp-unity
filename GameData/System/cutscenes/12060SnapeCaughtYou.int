@@ -1,0 +1,47 @@
+[Thread_0]
+line_0=Sleep 1.0
+line_1=Capture BaseCam
+line_2=BaseCam Target FlyTo SnapeFocus1
+line_3=BaseCam FlyTo SnapeCatchCamLoc
+line_4=Sleep 0.5
+line_5=BaseCam FlyTo SnapeCatchCamLoc2 Time=4 *
+line_6=WaitFor Reset
+line_7=BaseCam FadeOut 1.0
+line_8=Cue PlacesEveryone
+line_9=Sleep 2.0
+line_10=BaseCam FadeIn 1.0 *
+line_11=Cue CutEnd
+line_12=Release BaseCam
+[Thread_1]
+line_0=Sleep 1.0
+line_1=Capture PotterAsGoyle
+line_2=PotterAsGoyle Teleport HarryTellInLoc
+line_3=PotterAsGoyle RunTo SnapeCatchHarryLoc
+line_4=PotterAsGoyle TurnTo SnapeFinalLoc
+line_5=WaitFor PlacesEveryone
+line_6=PotterAsGoyle Teleport HarryBackToGoyleLoc2
+line_7=PotterAsGoyle Face PotterFace
+line_8=PotterAsGoyle ResetLevel
+line_9=WaitFor CutEnd
+line_10=PotterAsGoyle Talk PC_Hry_Adv7bSlyth_21
+line_11=Release PotterAsGoyle
+[Thread_2]
+line_0=Sleep 1.0
+line_1=Capture Snape
+line_2=Snape Teleport SnapeTellInto
+line_3=Snape WalkTo SnapeFinalLoc
+line_4=Snape TurnTo SnapeCatchHarryLoc
+line_5=Snape Talk PC_Snp_Adv7bSlyth_02 startanim=talk_lhand
+line_6=Cue Reset
+line_7=WaitFor PlacesEveryone
+line_8=Snape Teleport SnapeLoc_KidRoom
+line_9=WaitFor CutEnd
+line_10=Release Snape
+[Thread_3]
+line_0=Sleep 1.0
+line_1=Trigger Silence2
+line_2=Sleep 1.0
+line_3=Trigger CaughtBySnapeMusic
+line_4=WaitFor CutEnd
+line_5=Trigger Silence2
+line_6=Trigger StealthOutMusic

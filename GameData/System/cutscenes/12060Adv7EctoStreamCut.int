@@ -1,0 +1,14 @@
+[Thread_0]
+line_0=Capture BaseCam
+line_1=BaseCam FlyTo EctoCam1 *
+line_2=BaseCam Target FlyTo EctoStreamFocus1 *
+line_3=Sleep 2.0
+line_4=BaseCam Target FlyTo EctoStreamFocus2 Time=6 EaseBetween *
+line_5=BaseCam FlyTo EctoCam2 Time=5 EaseBetween *
+line_6=Sleep 8.0
+line_7=Cue CutEnd
+line_8=Release BaseCam
+[Thread_1]
+line_0=Capture PotterAsGoyle
+line_1=WaitFor CutEND
+line_2=Release PotterAsGoyle

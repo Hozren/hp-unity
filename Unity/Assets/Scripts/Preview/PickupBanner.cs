@@ -1,0 +1,153 @@
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using Hp2.Cutscenes;
+using Hp2.Geometry;
+using Hp2.Packages;
+using UnityEngine;
+
+namespace Hp2.Preview
+{
+    internal sealed class PickupBanner : MonoBehaviour
+    {
+        internal enum Kind { Beans, Bark, Mucus, Bicorn, Boomslang, Potion, Card, Health }
+        internal static PickupBanner Current { get; private set; }
+
+        private readonly Dictionary<Kind, Texture2D> icons = new Dictionary<Kind, Texture2D>();
+        private Texture2D shownIcon;
+        private Kind shownKind;
+        private int shownCount;
+        private float until, shownAt;
+        private CampaignState tradeBalance;
+        private GUIStyle countStyle;
+
+        internal static PickupBanner Install(GameObject host, string gameData)
+        {
+            var banner = host.AddComponent<PickupBanner>();
+            Current = banner;
+            banner.Load(gameData);
+            return banner;
+        }
+
+        private void Load(string gameData)
+        {
+            try
+            {
+                var menu = UnrealPackage.Open(Path.Combine(gameData, "Textures", "HP2_Menu.utx"));
+                var textures = new SurfaceTextures(menu);
+                void Add(Kind kind, string name)
+                {
+                    var icon = BeanRoomTimer.ReadIcon(menu, textures, name);
+                    if (icon) icons[kind] = icon;
+                }
+                Add(Kind.Beans, "HP2beancounter");
+                Add(Kind.Bark, "HP2WiggentreeBark");
+                Add(Kind.Mucus, "HP2FlobberwormMucus");
+                Add(Kind.Bicorn, "HP2Bicorn");
+                Add(Kind.Boomslang, "HP2boomslang");
+                Add(Kind.Potion, "HP2WiggenwellPotion");
+                Add(Kind.Card, "HP2CardFolio");
+            }
+            catch (System.Exception error) { Debug.LogWarning("Pickup banner textures: " + error.Message); }
+        }
+
+        internal void Show(Kind kind, int count)
+        {
+            if (!icons.TryGetValue(kind, out var icon) || !icon) return;
+            shownIcon = icon;
+            shownKind = kind;
+            shownCount = count;
+            shownAt = Time.time;
+            until = Time.time + 3f;
+        }
+
+        internal void SetTradeBalance(CampaignState state)
+        {
+            if (state == null && tradeBalance != null && shownKind == Kind.Beans)
+                shownCount = tradeBalance.BeanCount;
+            tradeBalance = state;
+        }
+
+        internal static Rect IconRect(Kind kind)
+        {
+            // The original HUD groups use a 640x480 base and draw their 64x64
+            // status icons at the group position. Pickups fly to that same spot:
+            // beans top-left, potion ingredients bottom-left, polyjuice
+            // ingredients top-right, potions bottom-right, cards at 416,4.
+            float sx = Screen.width / 640f;
+            float sy = Screen.height / 480f;
+            float size = 64f * sy;
+            float border = Screen.height / 8f;
+            float x, y;
+            switch (kind)
+            {
+                case Kind.Beans:
+                    x = 4f * sx;
+                    y = 70f * sy;
+                    break;
+                case Kind.Health:
+                    return new Rect(8f * sy, 8f * sy, 22f * sy, 22f * sy);
+                case Kind.Card:
+                    x = 416f * sx;
+                    y = 4f * sy;
+                    break;
+                case Kind.Bicorn:
+                case Kind.Boomslang:
+                    x = Screen.width - 64f * sx - 4f * sx;
+                    y = 166f * sy;
+                    break;
+                case Kind.Bark:
+                case Kind.Mucus:
+                    x = 4f * sx;
+                    y = Screen.height - size - border;
+                    break;
+                default: // potion
+                    x = Screen.width - 64f * sx - 4f * sx;
+                    y = Screen.height - size - border;
+                    break;
+            }
+            return new Rect(x, y, size, size);
+        }
+
+        private void OnGUI()
+        {
+            if (Event.current.type != EventType.Repaint) return;
+            bool showBalance = tradeBalance != null && !Hp2.Player.CampaignPauseMenu.BlocksGameplayInput;
+            if (showBalance && icons.TryGetValue(Kind.Beans, out var beanIcon))
+                DrawStatus(beanIcon, Kind.Beans, tradeBalance.BeanCount, 1f);
+            if (!shownIcon || Time.time >= until || (showBalance && shownKind == Kind.Beans)) return;
+            DrawStatus(shownIcon, shownKind, shownCount, Mathf.Clamp01((until - Time.time) / .4f));
+        }
+
+        private void DrawStatus(Texture2D texture, Kind kind, int count, float alpha)
+        {
+            var icon = IconRect(kind);
+            float x = icon.x, y = icon.y;
+            float sy = Screen.height / 480f;
+            var old = GUI.color;
+            GUI.color = new Color(1f, 1f, 1f, alpha);
+            BeanRoomTimer.DrawIcon(icon, texture);
+            // StatusItem.DrawCount anchors the number at (50,58) in the 64x64 icon.
+            countStyle ??= new GUIStyle(GUI.skin.label)
+            {
+                fontStyle = FontStyle.Bold,
+                alignment = TextAnchor.MiddleCenter
+            };
+            countStyle.fontSize = Mathf.RoundToInt(18f * sy);
+            var rect = new Rect(x + 50f * sy - 24f * sy, y + 58f * sy - 14f * sy, 48f * sy, 28f * sy);
+            string number = count.ToString(CultureInfo.InvariantCulture);
+            countStyle.normal.textColor = new Color(0f, 0f, 0f, alpha);
+            GUI.Label(new Rect(rect.x + 2f * sy, rect.y + 2f * sy, rect.width, rect.height),
+                number, countStyle);
+            countStyle.normal.textColor = new Color(206f / 255f, 200f / 255f, 190f / 255f, alpha);
+            GUI.Label(rect, number, countStyle);
+            GUI.color = old;
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var icon in icons.Values) if (icon) Destroy(icon);
+            if (Current == this) Current = null;
+        }
+    }
+}

@@ -1,0 +1,25 @@
+[Thread_0]
+line_0=Capture SortingHat
+line_1=Capture Harry
+line_2=Harry WalkTo CutMark103Dude
+line_3=Harry TurnTo SortingHat
+line_4=Harry Talk PC_Hry_DumbOffice_07 startanim=talk_remember
+line_5=Harry Animate fidget_2 *
+line_6=SortingHat Talk PC_Soh_DumbOffice_11
+line_7=SortingHat Talk PC_Soh_DumbOffice_12
+line_8=Cue CamChange
+line_9=Harry Talk PC_Hry_DumbOffice_13 startanim=talk_question
+line_10=ReCapture BaseCam
+line_11=Release SortingHat
+line_12=Release BaseCam
+line_13=Release Harry
+line_14=Trigger CountForDumbEnterCutScene
+[Thread_1]
+line_0=Capture BaseCam
+line_1=BaseCam Target FlyTo SortingHat X=10
+line_2=BaseCam FlyTo CutCameraPos35
+line_3=BaseCam FlyTo Sorting_CloseDrift Time=14 *
+line_4=BaseCam Target FlyTo SortingHat X=28 Z=8 Time=14
+line_5=WaitFor CamChange
+line_6=BaseCam Target FlyTo Harry Z=23
+line_7=BaseCam FlyTo Harry X=25 Y=9 Z=30

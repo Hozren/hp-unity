@@ -1,0 +1,14 @@
+[Thread_0]
+line_0=SetObjectiveId
+line_1=Trigger EndMusic
+line_2=Sleep 0.5
+line_3=Capture Harry
+line_4=Capture BaseCam
+line_5=BaseCam Target FlyTo CutCameraPos5 *
+line_6=BaseCam FlyTo CutCameraPos4 *
+line_7=Harry ChangeGameState GState070
+line_8=Harry RunTo HarryLeaveEOL *
+line_9=Sleep 3.0
+line_10=Trigger TriggerChangeLevel
+line_11=Release Harry
+line_12=Release BaseCam

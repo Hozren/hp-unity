@@ -1,0 +1,139 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Ron
+line_2=Capture Hagrid
+line_3=Capture Dumbledore
+line_4=Capture Lucius
+line_5=Capture BaseCam
+line_6=SetObjectiveId
+line_7=Ron TurnTo Harry Follow
+line_8=Harry RunTo CutMark135 *harrydone1
+line_9=Ron Say PC_Ron_HagArrest_16 *RonDone
+line_10=waitfor harrydone1
+line_11=Harry TurnTo DumbMark
+line_12=Sleep 1
+line_13=Ron TurnTo DumbMark
+line_14=WaitFor RonDone
+line_15=Sleep .5
+line_16=Harry RunTo CutMark134 *
+line_17=Ron RunTo RonRun1 *RoneDone1
+line_18=Sleep 2
+line_19=BaseCam FlyTo BoysRunPastCam
+line_20=BaseCam Target FlyTo BoysRunPastTarget
+line_21=WaitFor RoneDone1
+line_22=Harry RunTo HarryRun2 *
+line_23=Ron RunTo RonRun2 *RonDone2
+line_24=WaitFor RonDone2
+line_25=Harry RunTo HarryRun3 *
+line_26=Ron RunTo RonRun3
+line_27=Harry RunTo HarryRun4 *HarryDone
+line_28=Ron RunTo RonRun4 *RonDone3
+line_29=BaseCam FlyTo SpyCam
+line_30=BaseCam Target FlyTo SpyCamTarget
+line_31=WaitFor HarryDone
+line_32=Harry TurnTo Hagrid Follow
+line_33=WaitFor RonDone3
+line_34=Ron TurnTo Hagrid Follow
+line_35=Lucius Teleport LMark
+line_36=Sleep .2
+line_37=Dumbledore Teleport DMark
+line_38=Sleep .2
+line_39=Hagrid Teleport HMark
+line_40=Harry Animate fidget_2 *
+line_41=BaseCam PlayMusic cutscene_dumbledore_expelled.ogg Fade=6
+line_42=Lucius WalkTo LuciusMark *LuciousDoneWalking
+line_43=Lucius say PC_Luc_HagArrest_17 *LuciusTalk
+line_44=Dumbledore WalkTo DumbMark *DUmbDoneWalking
+line_45=Hagrid WalkTo HagridMark *HagridWalk
+line_46=waitfor LuciousDoneWalking
+line_47=Lucius TurnTo Hagrid
+line_48=WaitFor HagridWalk
+line_49=Hagrid TurnTo Lucius
+line_50=waitfor DUmbDoneWalking
+line_51=Dumbledore TurnTo Lucius
+line_52=Ron Animate fidget_3 *
+line_53=BaseCam FlyTo SpyCam3
+line_54=BaseCam Target AttachedTo=Dumbledore z=25
+line_55=BaseCam FlyTo ConverseCam easeto time=16 *
+line_56=WaitFor LuciusTalk
+line_57=Lucius Talk PC_Luc_HagArrest_18 startanim=talklhand
+line_58=Hagrid Talk PC_Hdw_HagArrest_19 startanim=negative
+line_59=BaseCam FlyTo Lucius x=64 z=24
+line_60=BaseCam Target FlyTo Lucius z=24
+line_61=Lucius Talk PC_Luc_HagArrest_20 startanim=fidget2
+line_62=Lucius TurnTo Dumbledore FollowPermanent
+line_63=Lucius Talk PC_Luc_HagArrest_21 startanim=fidget1 *LuciusTalk2
+line_64=Sleep 3
+line_65=BaseCam FlyTo Dumbledore x=64 z=30
+line_66=BaseCam Target FlyTo Dumbledore z=30
+line_67=WaitFor LuciusTalk2
+line_68=BaseCam FlyTo Lucius x=64 z=24
+line_69=BaseCam Target FlyTo Lucius z=24
+line_70=Lucius Talk PC_Luc_HagArrest_22 startanim=talklhand
+line_71=BaseCam FlyTo ConverseCam
+line_72=BaseCam Target FlyTo Dumbledore z=25
+line_73=Dumbledore Say PC_Dum_HagArrest_23 *DumbTalk4
+line_74=Dumbledore WalkTo DumbMark2 *
+line_75=Sleep 3
+line_76=Hagrid turnto Dumbledore
+line_77=WaitFor DumbTalk4
+line_78=Hagrid talk PC_Hdw_HagArrest_24 startanim=negative
+line_79=Dumbledore Talk PC_Dum_HagArrest_25 startanim=talk_rhand *DumbTalk3
+line_80=BaseCam FlyTo Dumbledore x=64 z=30
+line_81=BaseCam Target FlyTo Dumbledore z=30
+line_82=BaseCam FlyTo Dumbledore x=56 z=30 easeto time=12 *
+line_83=WaitFor DumbTalk3
+line_84=Dumbledore Say PC_Dum_HagArrest_26
+line_85=Dumbledore SetOnPatrolPointPath ExeuntCrusters *
+line_86=sleep .5
+line_87=Lucius WalkTo ExeuntCrusters *
+line_88=Hagrid WalkTo HagridTell *HagridTold
+line_89=BaseCam FlyTo BoysRunPastCam
+line_90=BaseCam Target FlyTo ExeuntCrusters
+line_91=WaitFor HagridTold
+line_92=Hagrid turnto SpyCam
+line_93=Hagrid talk PC_Hdw_HagArrest_27 startanim=positive *HagridTalk
+line_94=Sleep 3
+line_95=BaseCam FlyTo HarryRonGlimpseCam
+line_96=BaseCam Target FlyTo Hagrid
+line_97=Sleep 2
+line_98=BaseCam FlyTo BoysRunPastCam
+line_99=BaseCam Target FlyTo ExeuntCrusters
+line_100=WaitFor HagridTalk
+line_101=Lucius turnto Hagrid
+line_102=Hagrid Talk PC_Hdw_HagArrest_28
+line_103=Lucius Talk PC_Luc_HagArrest_30 startanim=talkrhand
+line_104=Lucius SetOnPatrolPointPath ExeuntCrusters *
+line_105=Hagrid Animate positive *
+line_106=Hagrid say PC_Hdw_HagArrest_31 *
+line_107=Sleep 1
+line_108=Hagrid SetOnPatrolPointPath ExeuntCrusters *
+line_109=Sleep 1
+line_110=BaseCam Target FlyTo Harry y=-20 z=18
+line_111=BaseCam FlyTo Harry x=-64 y=-20 z=20
+line_112=Hagrid GotoState stateIdle
+line_113=Hagrid teleport HagridLOC
+line_114=Lucius GotoState stateIdle
+line_115=Lucius teleport LuciusLOC
+line_116=Dumbledore GotoState stateIdle
+line_117=Dumbledore teleport DumbledoreLOC
+line_118=Ron TurnTo Harry
+line_119=Harry TurnTo Ron
+line_120=Ron Talk PC_Ron_HagArrest_32 startanim=negative
+line_121=Harry TurnTo OverThere
+line_122=Harry Talk PC_Hry_HagArrest_33 startanim=talk_lhand
+line_123=Ron TurnTo OverThere
+line_124=BaseCam FlyTo SeeGatesCam
+line_125=BaseCam Target FlyTo OverThere
+line_126=Harry Talk PC_Hry_HagArrest_34
+line_127=SetObjectiveId PC_Hry_ObTxt_01
+line_128=Ron LeadActor Harry RonToForrestStart RonToForrestEnd *
+line_129=Harry RunTo HarryShift
+line_130=Sleep .5
+line_131=Harry TurnTo OverThere
+line_132=Release Harry
+line_133=Release Ron
+line_134=Release Hagrid
+line_135=Release Dumbledore
+line_136=Release Lucius
+line_137=Release BaseCam

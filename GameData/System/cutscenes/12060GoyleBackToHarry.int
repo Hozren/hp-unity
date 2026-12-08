@@ -1,0 +1,38 @@
+[Thread_0]
+line_0=Capture PotterAsGoyle
+line_1=PotterAsGoyle RunTo HarryBackToGoyleLoc1 HarryBackToGoyleLoc2
+line_2=Sleep 0.5
+line_3=PotterAsGoyle Animate Yawn *
+line_4=Trigger ScreenFlashHP
+line_5=Sleep 0.5
+line_6=Trigger HarryToGoyleTrigger2
+line_7=Sleep 1.0
+line_8=PotterAsGoyle Animate Fidget_2 *
+line_9=Sleep 2.0
+line_10=PotterAsGoyle Talk PC_Hry_Adv7bSlyth_13 startanim=Fidget_1
+line_11=Cue CutEnd
+line_12=Release PotterAsGoyle
+line_13=Trigger GirlsKickOutGoyle
+[Thread_1]
+line_0=Capture BaseCam
+line_1=BaseCam FlyTo PotterBackCam *
+line_2=BaseCam Target FlyTo PotterAsGoyle Z=30 StayLocked *
+line_3=Sleep 2.0
+line_4=BaseCam FlyTo PotterBackCam2 Time=3
+line_5=BaseCam FlyTo PotterBackCam3 Time=7 *
+line_6=WaitFor CutEnd
+line_7=Release BaseCam
+line_8=SaveGame
+line_9=Trigger EndingCutScene
+[Thread_2]
+line_0=Capture Draco
+line_1=Draco RunTo DracoPath4 DracoPath3 DracoPath2 DracoPath1
+line_2=Draco Teleport DracoLoc_KidRoom
+line_3=Release Draco
+[Thread_3]
+line_0=Trigger Silence2
+line_1=Sleep 1.0
+line_2=Trigger ChangeBackMusic
+line_3=WaitFor CutEnd
+line_4=Trigger Silence2
+line_5=Trigger StealthOutMusic

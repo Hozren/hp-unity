@@ -1,0 +1,102 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Narrator
+line_2=Capture Myrtle
+line_3=Capture BaseCam
+line_4=Capture HarryInfirm
+line_5=Capture Diary
+line_6=Harry WalkTo DiaryHarryTalkMrytleMark *HarryDoneWalking
+line_7=Myrtle say PC_Myr_Diary_00 *MrytleDoneTalking
+line_8=sleep 1
+line_9=BaseCam Target FlyTo Myrtle
+line_10=BaseCam FlyTo DiaryCamOne
+line_11=Ron ShadowOff
+line_12=BaseCam Target FlyTo Diary Time=12 *
+line_13=BaseCam FlyTo DiaryCamTwo Time=12 *CamDoneFlyin
+line_14=Myrtle FlyTo DiaryMrytleEndMark Easebetween time=3 *
+line_15=Capture Ron
+line_16=Ron TurnTo Myrtle Follow *
+line_17=waitfor HarryDoneWalking
+line_18=Harry TurnTo Myrtle FollowPermanent *
+line_19=waitfor MrytleDoneTalking
+line_20=Harry Talk PC_Hry_Diary_09
+line_21=Myrtle Talk PC_Myr_Diary_12 startanim=fidget_4 endanim=fidget_1 *NoOneTalksForAwhile-Eric
+line_22=sleep 2
+line_23=Myrtle TurnTo Diary
+line_24=Myrtle animate Idle *
+line_25=Ron TurnTo Diary *
+line_26=Harry TurnTo Diary *
+line_27=sleep .5
+line_28=Harry WalkTo HarryLookAtDiaryMark *HarryDoneWalkingTwo
+line_29=sleep .5
+line_30=Ron WalkTo RonLookAtDiaryMark *RonDoneWalking
+line_31=sleep 1
+line_32=Waitfor CamDoneFlyin
+line_33=BaseCam FlyTo DiaryPOVCam
+line_34=BaseCam Target FlyTo Harry
+line_35=sleep .5
+line_36=waitfor HarryDoneWalkingTwo
+line_37=Harry TurnTo Diary
+line_38=waitfor RonDoneWalking
+line_39=Ron TurnTo Harry
+line_40=BaseCam FlyTo Ron x=40 z=23
+line_41=BaseCam Target FlyTo Ron z=23
+line_42=Ron Talk PC_Ron_Diary_11 startanim=negative *RonDoneTalking
+line_43=Harry Teleport CutMarkBlank
+line_44=HarryInfirm Teleport HarryLookAtDiaryMark
+line_45=HarryInfirm Face Diary
+line_46=Diary Teleport DiaryHiddenLoc
+line_47=sleep 4
+line_48=HarryInfirm animate startopenbook *
+line_49=sleep .2
+line_50=BaseCam FlyTo DiaryHarryStandUpCam
+line_51=BaseCam Target FlyTo HarryInfirm z=18
+line_52=BaseCam FlyTo DiaryHarrySlowInCam time=12 *
+line_53=waitfor RonDoneTalking
+line_54=HarryInfirm say PC_Hry_Diary_03 *HarryDoneTalkingAgain
+line_55=waitfor HarryDoneTalkingAgain
+line_56=Myrtle PlayMusic StopMusic Fade=6 *
+line_57=HarryInfirm say PC_Hry_Diary_13 startanim=readbook
+line_58=trigger TomRiddleEffectSound
+line_59=Ron FadeTo Opacity=0.0 Time=4.0 *
+line_60=Myrtle FadeTo Opacity=0.0 Time=4.0 *
+line_61=BaseCam FlyTo DiaryCloseUpCam Time=18 *CamDone
+line_62=BaseCam Target FlyTo HarryInfirm x=25 Time=12 *
+line_63=basecam FadeOut r=40 g=40 b=0 a=90 time=4
+line_64=Diary say PC_Tmr_Riddle_25
+line_65=sleep .5
+line_66=HarryInfirm Talk PC_Hry_Riddle_01 startanim=readbook
+line_67=sleep .5
+line_68=Diary say PC_Tmr_Riddle_27 *TomDone
+line_69=waitfor CamDone
+line_70=HarryInfirm Animate readbook *
+line_71=BaseCam FlyTo HarryInfirm z=17 x=35
+line_72=BaseCam Target FlyTo HarryInfirm z=20
+line_73=waitfor TomDone
+line_74=Diary say PC_Tmr_Riddle_03 *TomDone2
+line_75=sleep 3
+line_76=trigger GiantSuckingSound
+line_77=sleep 1
+line_78=BaseCam FlyTo DiaryCloseUpCam
+line_79=BaseCam Target FlyTo HarryInfirm x=25
+line_80=BaseCam FOV Angle=200 Time=12 *
+line_81=HarryInfirm PlayFacialAnim sad
+line_82=waitfor TomDone2
+line_83=Diary say PC_Tmr_Riddle_30 *TomDoneTalkingggg
+line_84=sleep 3
+line_85=basecam fadeout time=3
+line_86=waitfor TomDoneTalkingggg
+line_87=Ron teleport RonLoc
+line_88=Ron GotoState stateIdle
+line_89=Ron FadeTo Opacity=1.0 Time=0
+line_90=ron ShadowOn
+line_91=Release Ron
+line_92=Harry ChangeGameState GState150
+line_93=BaseCam FOV Angle=90 time=0
+line_94=sleep 1
+line_95=trigger ChangeLevelRiddle
+line_96=Release Basecam
+line_97=Release Harry
+line_98=Release Diary
+line_99=Release Myrtle
+line_100=Release Narrator

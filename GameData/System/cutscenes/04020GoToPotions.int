@@ -1,0 +1,26 @@
+[Thread_0]
+line_0=SetObjectiveId
+line_1=Capture Harry
+line_2=Capture Hermione
+line_3=Capture basecam
+line_4=Hermione teleport cutmark20
+line_5=Hermione Face Harry follow
+line_6=Harry teleport cutmark23
+line_7=basecam flyto CutCameraPos5 *
+line_8=basecam target flyto Harry
+line_9=basecam fadein *
+line_10=Harry walkto cutmark22 *HarryDone1
+line_11=Basecam Target flyto cutmark21 time=2 easebetween *
+line_12=sleep 1.5
+line_13=Hermione Talk PC_Her_GoToPotions_00 startanim=fidget_2 *HermioneDone1
+line_14=waitfor HarryDone1
+line_15=Harry turnto Hermione follow *
+line_16=waitfor HermioneDone1
+line_17=Hermione Talk PC_Her_GoToPotions_01 startanim=idle *NoCueIsFine-Eric
+line_18=sleep .5
+line_19=Hermione leadactor harry HermToPotionsStart HermToPotionsEnd *
+line_20=sleep .5
+line_21=SetObjectiveId PC_Hry_GoToPotions2_03
+line_22=release harry
+line_23=release hermione
+line_24=release basecam

@@ -1,0 +1,120 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Capture Lockhart
+line_2=Capture challengescoremanager
+line_3=Capture basecam
+line_4=Cue ThreadPicker *
+line_5=WaitFor ThreadPicker
+line_6=If ChallengeJustWonFirstTime Cue WonFirstTimeThread
+line_7=If ChallengeWorseThanBefore Cue WorseThread
+line_8=If ChallengeNewBestScore Cue NewBestThread
+line_9=If ChallengeJustMastered Cue JustMasteredThread
+line_10=If ChallengePreviouslyMastered Cue MasteredThread
+[Thread_1]
+line_0=WaitFor WonFirstTimeThread
+line_1=recapture Harry
+line_2=recapture Lockhart
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=sleep 0.1
+line_6=Harry PlayMusic StopMusic Fade=1 *
+line_7=BaseCam Target AttachedTo=harry z=5
+line_8=BaseCam Locked YawStep=-30 Distance=100 *
+line_9=Lockhart Talk PC_Gil_Chal4Spong_07 *LockhartDone1
+line_10=Waitfor LockhartDone1
+line_11=Harry PlayMusic sm_Challenge_Complete Fade=3 *
+line_12=challengescoremanager tallychallenge *TallyDone
+line_13=Harry animate celebrate
+line_14=Waitfor TallyDone
+line_15=trigger levelexit
+line_16=Release challengescoremanager
+line_17=Release Lockhart
+line_18=Release basecam
+line_19=Release Harry
+line_20=ForceFinish
+[Thread_2]
+line_0=WaitFor WorseThread
+line_1=recapture Harry
+line_2=recapture Lockhart
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=sleep 0.1
+line_6=BaseCam Target AttachedTo=harry z=5
+line_7=BaseCam Locked YawStep=-30 Distance=100 *
+line_8=Lockhart Talk PC_Gil_Chal4Spong_16 *LockhartDone1
+line_9=Waitfor LockhartDone1
+line_10=challengescoremanager tallychallenge *TallyDone
+line_11=Harry animate talk_remember
+line_12=Waitfor TallyDone
+line_13=trigger levelexit
+line_14=Release challengescoremanager
+line_15=Release Lockhart
+line_16=Release basecam
+line_17=Release Harry
+line_18=ForceFinish
+[Thread_3]
+line_0=WaitFor NewBestThread
+line_1=recapture Harry
+line_2=recapture Lockhart
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=sleep 0.1
+line_6=Harry PlayMusic StopMusic Fade=1 *
+line_7=BaseCam Target AttachedTo=harry z=5
+line_8=BaseCam Locked YawStep=-30 Distance=100 *
+line_9=Lockhart Talk PC_Gil_Chal4Spong_12 *LockhartDone1
+line_10=Waitfor LockhartDone1
+line_11=Harry PlayMusic sm_Challenge_Complete Fade=3 *
+line_12=challengescoremanager tallychallenge *TallyDone
+line_13=Harry animate celebrate
+line_14=Waitfor TallyDone
+line_15=trigger levelexit
+line_16=Release challengescoremanager
+line_17=Release Lockhart
+line_18=Release basecam
+line_19=Release Harry
+line_20=ForceFinish
+[Thread_4]
+line_0=WaitFor JustMasteredThread
+line_1=recapture Harry
+line_2=recapture Lockhart
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=sleep 0.1
+line_6=Harry PlayMusic StopMusic Fade=1 *
+line_7=BaseCam Target AttachedTo=harry z=5
+line_8=BaseCam Locked YawStep=-30 Distance=100 *
+line_9=Lockhart Talk PC_Gil_Chal4Spong_09 *LockhartDone1
+line_10=Waitfor LockhartDone1
+line_11=Harry PlayMusic sm_Challenge_Complete Fade=3 *
+line_12=challengescoremanager tallychallenge *TallyDone
+line_13=Harry animate celebrate
+line_14=Waitfor TallyDone
+line_15=trigger levelexit
+line_16=Release challengescoremanager
+line_17=Release Lockhart
+line_18=Release basecam
+line_19=Release Harry
+line_20=ForceFinish
+[Thread_5]
+line_0=WaitFor MasteredThread
+line_1=recapture Harry
+line_2=recapture Lockhart
+line_3=recapture challengescoremanager
+line_4=recapture basecam
+line_5=sleep 0.1
+line_6=Harry PlayMusic StopMusic Fade=1 *
+line_7=BaseCam Target AttachedTo=harry z=5
+line_8=BaseCam Locked YawStep=-30 Distance=100 *
+line_9=Lockhart Talk PC_Gil_Chal4Spong_15 *LockhartDone1
+line_10=Waitfor LockhartDone1
+line_11=Harry PlayMusic sm_Challenge_Complete Fade=3 *
+line_12=challengescoremanager tallychallenge *TallyDone
+line_13=Harry animate celebrate
+line_14=Waitfor TallyDone
+line_15=trigger levelexit
+line_16=Release challengescoremanager
+line_17=Release Lockhart
+line_18=Release basecam
+line_19=Release Harry
+line_20=ForceFinish

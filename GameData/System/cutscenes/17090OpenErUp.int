@@ -1,0 +1,179 @@
+[Thread_0]
+line_0=SetObjectiveId
+line_1=Capture BaseCam
+line_2=BaseCam Target FlyTo CoSOpen_HarryPath3
+line_3=BaseCam FlyTo CoSOpen_Cam1
+line_4=BaseCam Target FlyTo CoSOpen_HarryPath4 Time=5
+line_5=BaseCam FlyTo CoSOpen_Cam2 *
+line_6=BaseCam Target FlyTo Harry StayLocked *
+line_7=Sleep 7.0
+line_8=BaseCam Target FlyTo Harry X=70 Z=30 Time=6 *
+line_9=BaseCam FlyTo CoSOpen_Cam3 Time=6
+line_10=WaitFor CamChangeMM1
+line_11=BaseCam Target FlyTo Myrtle Z=40 *
+line_12=BaseCam FlyTo Myrtle Z=30 X=80 Y=-11
+line_13=Sleep 2.0
+line_14=BaseCam FlyTo Myrtle Z=60 X=80 Y=-11 Time=20
+line_15=WaitFor CamChangeMM2
+line_16=BaseCam Target FlyTo Harry X=70 Z=18 *
+line_17=BaseCam FlyTo CoSOpen_Cam3 *
+line_18=WaitFor CamLookAtSink
+line_19=BaseCam Target FlyTo CoSOpen_Focus1 Time=2
+line_20=WaitFor CamBackToSinkRoom
+line_21=BaseCam Target FlyTo CoSOpen_HarryPath1 X=80 *
+line_22=BaseCam FlyTo CoSOpen_Cam4 *
+line_23=BaseCam Target FlyTo CoSOpen_HarryPath5 X=50 Y=30 Time=5
+line_24=WaitFor CamComeCloser
+line_25=BaseCam Target FlyTo COS Time=6 *
+line_26=BaseCam FlyTo CoSOpen_Cam5 Time=6
+line_27=BaseCam Target FlyTo COS Z=-40 Time=14
+line_28=BaseCam Target FlyTo CoSOpen_Focus2 *
+line_29=BaseCam FlyTo CoSOpen_Cam6
+line_30=Cue RonAndLockEnter
+line_31=Sleep 2.0
+line_32=BaseCam Target FlyTo CoSOpen_RonLoc X=40 Y=-20 Time=9 *
+line_33=BaseCam FlyTo CoSOpen_Cam7 Time=9
+line_34=WaitFor CloseUpHarry
+line_35=BaseCam Target FlyTo Harry Z=18
+line_36=BaseCam FlyTo Harry Z=34 X=30 Y=-10
+line_37=Sleep 3.0
+line_38=Cue CutEnd
+line_39=Release BaseCam
+[Thread_1]
+line_0=Capture Harry
+line_1=Harry RunTo CoSOpen_HarryPath3 CoSOpen_HarryPath1 CoSOpen_HarryPath2
+line_2=Harry Animate Fidget_1 *
+line_3=Sleep 4.5
+line_4=Cue MyrtleComeOut
+line_5=WaitFor BackToHarryThread
+line_6=ReCapture Harry
+line_7=Sleep 6.0
+line_8=Harry RunTo CoSOpen_HarryPath4 *NextRunSpot
+line_9=WaitFor MyrtleDoneTalking
+line_10=Harry Say PC_Hry_OpenErUp_14 *
+line_11=WaitFor NextRunSpot
+line_12=Cue CamBackToSinkRoom
+line_13=Harry RunTo CoSOpen_HarryPath1
+line_14=Harry RunTo CoSOpen_HarryPath5
+line_15=Harry WalkTo CoSOpen_HarryPath6
+line_16=Harry TurnTo COS
+line_17=Cue CamComeCloser
+line_18=Harry Talk PC_Hry_OpenErUp_15 startanim=talk_bothhands
+line_19=Harry Talk PC_Hry_OpenErUp_16 startanim=talk_remember *
+line_20=Cue MusicChangeOpenCOS
+line_21=Sleep 0.5
+line_22=Trigger Dis2
+line_23=BaseCam Shake Magnitude=50 Time=1 *
+line_24=WaitFor HarryFaceRon
+line_25=Harry TurnTo Ron Follow *
+line_26=WaitFor HarryRespond
+line_27=Harry Talk PC_Hry_OpenErUp_19 startanim=talk_remember *HarryDoneTalking
+line_28=Cue LockhartLookAtCOS
+line_29=WaitFor HarryDoneTalking
+line_30=Cue LockHartStartTalking
+line_31=WaitFor LockGoIn
+line_32=Harry TurnTo COS
+line_33=WaitFor HarryLast
+line_34=Cue CloseUpHarry
+line_35=Harry Talk PC_Hry_OpenErUp_24 startanim=talk_positive
+line_36=SetObjectiveId PC_Hry_EnterOrDont_01
+line_37=WaitFor CutEnd
+line_38=Release Harry
+[Thread_2]
+line_0=Capture Myrtle
+line_1=Myrtle Teleport CoSOpen_MyrtleTelLoc
+line_2=Myrtle GoToState Idle
+line_3=Myrtle Face CoSOpen_HarryPath2
+line_4=WaitFor MyrtleComeOut
+line_5=Myrtle FlyTo CoSOpen_MyrtleLoc1 Time=2
+line_6=Myrtle TurnTo Harry
+line_7=ReCapture Harry
+line_8=Harry TurnTo Myrtle
+line_9=Myrtle Talk PC_Myr_OpenErUp_00 startanim=talk_bothhands
+line_10=Harry Talk PC_Hry_OpenErUp_01 startanim=talk_question
+line_11=Myrtle Talk PC_Myr_OpenErUp_02 startanim=talklhand *MMDoneTalk1
+line_12=Myrtle FlyTo CoSOpen_MyrtleLoc2 Time=2 Z=-20
+line_13=Sleep 2.0
+line_14=Myrtle TurnTo CoSOpen_MyrtleTurnTo
+line_15=Myrtle Animate talklhand
+line_16=Sleep 0.5
+line_17=Myrtle TurnTo Harry
+line_18=WaitFor MMDoneTalk1
+line_19=Cue CamChangeMM1
+line_20=Myrtle Talk PC_Myr_OpenErUp_03 startanim=fidget_3
+line_21=Myrtle Talk PC_Myr_OpenErUp_04 startanim=fidget_4
+line_22=Harry Animate fidget_2 *
+line_23=Myrtle Talk PC_Myr_OpenErUp_05 StartAnim=talkbothhands
+line_24=Cue CamChangeMM2
+line_25=Cue CustomLoopMusic
+line_26=Harry Talk PC_Hry_OpenErUp_12 startanim=talk_question
+line_27=Myrtle Talk PC_Myr_OpenErUp_13 StartAnim=Talkrhand *MyrtleDialogLineDone
+line_28=Sleep 0.5
+line_29=Harry TurnTo CoSOpen_HarryPath1
+line_30=Cue CamLookAtSink
+line_31=Cue BackToHarryThread
+line_32=WaitFor MyrtleDialogLineDone
+line_33=Cue MyrtleDoneTalking
+line_34=Myrtle TurnTo Harry Follow
+line_35=WaitFor CutEnd
+line_36=Release Myrtle
+[Thread_3]
+line_0=Capture Ron
+line_1=WaitFor RonFollow
+line_2=Ron Teleport CoSOpen_TelCharsInLoc
+line_3=Cue HarryFaceRon
+line_4=Ron WalkTo CoSOpen_HarryPath3
+line_5=Ron Talk PC_Ron_OpenErUp_17 *RonDoneTalking1
+line_6=Ron WalkTo CoSOpen_RonLoc
+line_7=Ron TurnTo COS
+line_8=WaitFor RonDoneTalking1
+line_9=Ron Talk PC_Ron_OpenErUp_18 startanim=talk_dontknow
+line_10=Cue HarryRespond
+line_11=WaitFor RonGuardingLock
+line_12=Ron TurnTo Lockhart
+line_13=Ron Talk PC_Ron_OpenErUp_21 startanim=pointforward
+line_14=Cue LockGoIn
+line_15=WaitFor RonStepUp
+line_16=Ron WalkTo CoSOpen_LockLoc
+line_17=Ron Say PC_Ron_OpenErUp_23 *RonDoneTalking2
+line_18=Ron WalkTo CoSOpen_RonGETTHEFOUT *
+line_19=WaitFor RonDoneTalking2
+line_20=Ron Teleport RonLOC
+line_21=Cue HarryLast
+line_22=WaitFor CutEnd
+line_23=Release Ron
+[Thread_4]
+line_0=Capture Lockhart
+line_1=WaitFor RonAndLockEnter
+line_2=Lockhart Teleport CoSOpen_TelCharsInLoc
+line_3=Lockhart WalkTo CoSOpen_HarryPath3 *
+line_4=Sleep 0.4
+line_5=Cue RonFollow
+line_6=Lockhart WalkTo CoSOpen_LockLoc *LocArrive
+line_7=WaitFor LocArrive
+line_8=Lockhart TurnTo Harry
+line_9=WaitFor LockhartLookAtCOS
+line_10=Lockhart TurnTo COS
+line_11=WaitFor LockHartStartTalking
+line_12=Lockhart TurnTo Harry
+line_13=Lockhart Talk PC_Gil_OpenErUp_20 startanim=fidget_1
+line_14=Cue RonGuardingLock
+line_15=WaitFor LockGoIn
+line_16=Lockhart TurnTo COS
+line_17=Lockhart Say PC_Gil_OpenErUp_22 *
+line_18=Lockhart WalkTo CoSOpen_GoInLoc *LocDoneWalking
+line_19=Sleep 0.4
+line_20=Cue RonStepUp
+line_21=WaitFor LocDoneWalking
+line_22=Lockhart Teleport LockhartLOC
+line_23=WaitFor CutEnd
+line_24=Release Lockhart
+[Thread_5]
+line_0=Trigger MMSilence
+line_1=Trigger MMDiedMusic
+line_2=WaitFor CustomLoopMusic
+line_3=Trigger MMSilence
+line_4=Trigger MMDiedMusic
+line_5=WaitFor MusicChangeOpenCOS
+line_6=Trigger OpeningCOSMusic
+line_7=WaitFor CutEnd

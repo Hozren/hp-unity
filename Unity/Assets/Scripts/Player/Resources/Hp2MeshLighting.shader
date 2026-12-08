@@ -1,0 +1,85 @@
+Shader "HP2/MeshLighting"
+{
+    Properties
+    {
+        _MainTex ("Texture", 2D) = "white" {}
+        _Masked ("Masked", Float) = 0
+        _ActorOpacity ("Actor opacity", Range(0,1)) = 1
+        _SurfaceUnlit ("Unlit surface", Float) = 0
+        _UnlitIntensity ("Unlit intensity", Float) = 1
+        _ZoneAmbient ("Ambient", Vector) = (1,1,1,0)
+        _SrcBlend ("Source blend", Float) = 1
+        _DstBlend ("Destination blend", Float) = 0
+        _ZWrite ("Depth write", Float) = 1
+        _Cull ("Cull", Float) = 2
+    }
+    SubShader
+    {
+        Pass
+        {
+            Blend [_SrcBlend] [_DstBlend]
+            ZWrite [_ZWrite]
+            Cull [_Cull]
+            CGPROGRAM
+            #pragma target 3.0
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "UnityCG.cginc"
+
+            sampler2D _MainTex;
+            float _Masked, _SurfaceUnlit, _UnlitIntensity, _ActorOpacity;
+            float4 _ZoneAmbient, _Specular, _Hp2WandLight, _Hp2WandColor;
+            float4 _SourcePosition[3], _SourceColor[3], _SourceDirection[3];
+
+            struct MeshOutput
+            {
+                float4 position : SV_POSITION;
+                float2 uv : TEXCOORD0;
+                float3 light : COLOR0;
+            };
+
+            MeshOutput vert(appdata_base v)
+            {
+                MeshOutput o;
+                o.position = UnityObjectToClipPos(v.vertex);
+                o.uv = v.texcoord.xy;
+                float3 p = mul(unity_ObjectToWorld, v.vertex).xyz;
+                float3 n = UnityObjectToWorldNormal(v.normal);
+                float3 view = _WorldSpaceCameraPos - p;
+                view *= rsqrt(max(dot(view,view), 1e-8));
+                float3 lighting = _ZoneAmbient.rgb;
+                float scale = _ZoneAmbient.w;
+                float cutoff = 1 - _Specular.y / 170;
+                cutoff *= cutoff;
+                float specular = (abs(scale - .7) < .00001 ? 6 : 2) * _Specular.x / max((1-cutoff)*(1-cutoff), 1e-8);
+                [unroll] for (int i = 0; i < 3; i++)
+                {
+                    if (_SourceColor[i].w <= 0) continue;
+                    float3 ray = _SourcePosition[i].xyz - p;
+                    float dist = length(ray);
+                    float3 dir = ray / max(.00001, dist);
+                    if (_SourceDirection[i].w == 1) dir = _SourceDirection[i].xyz;
+                    if (_SourceDirection[i].w == 2) dir = n;
+                    float cosine = dot(n, dir);
+                    if (abs(scale - .7) < .00001) cosine = (cosine+1)*(cosine+1) - 1.5;
+                    float amount = max(2 * scale * cosine, 0);
+                    float reflected = max(dot(reflect(-dir, n), view), 0);
+                    amount += specular * max(reflected * reflected - cutoff, 0);
+                    float falloff = saturate((_SourcePosition[i].w - dist) * _SourceColor[i].w);
+                    lighting = max(lighting + _SourceColor[i].rgb * falloff * amount, 0);
+                }
+                float attenuation = saturate((_Hp2WandLight.w - distance(p, _Hp2WandLight.xyz)) * _Hp2WandColor.w);
+                o.light = saturate(lighting + attenuation * _Hp2WandColor.rgb);
+                return o;
+            }
+
+            fixed4 frag(MeshOutput i) : SV_Target
+            {
+                fixed4 texel = tex2D(_MainTex, i.uv);
+                if (_Masked > .5) clip(texel.a - .5);
+                return fixed4(texel.rgb * lerp(i.light, _UnlitIntensity, _SurfaceUnlit), texel.a * _ActorOpacity);
+            }
+            ENDCG
+        }
+    }
+}

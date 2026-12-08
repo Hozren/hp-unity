@@ -1,0 +1,92 @@
+[Thread_0]
+line_0=Capture Harry
+line_1=Harry Playmusic stopmusic fade=0
+line_2=Harry teleport CutMark199
+line_3=Sleep .5
+line_4=Harry RunTo CutMark198
+line_5=cue DumbledoreTalk
+line_6=Harry TurnTo Dumbledore
+line_7=waitfor DumbleDoneTalkingDUDE
+line_8=Harry WalkTo CutMark194 *HarryDoneWalking
+line_9=Harry say PC_Hry_WrapUp_49
+line_10=cue DumbledoreSafeToTalk
+line_11=waitfor HarryDoneWalking
+line_12=Harry TurnTo DumbleDore follow *
+line_13=Cue HarryDoneRunning
+[Thread_1]
+line_0=Capture Ron
+line_1=Ron teleport CutMark200
+line_2=sleep 4
+line_3=Ron RunTo CutMark198
+line_4=Ron WalkTo CutMark195
+line_5=Ron TurnTo DumbleDore Follow
+[Thread_2]
+line_0=Capture Hermione
+line_1=Hermione teleport CutMark201
+line_2=sleep 5
+line_3=Hermione RunTo CutMark198
+line_4=Hermione WalkTo CutMark196
+line_5=Hermione TurnTo DumbleDore Follow
+line_6=cue HermioneDoneRunning
+[Thread_3]
+line_0=Capture Dumbledore
+line_1=Dumbledore teleport CutMark197
+line_2=Dumbledore Face Harry Follow
+line_3=waitfor DumbledoreTalk
+line_4=Dumbledore say PC_Dum_WrapUp_54
+line_5=Cue DumbleDoneTalkingDUDE
+[Thread_4]
+line_0=Capture BaseCam
+line_1=SetObjectiveId
+line_2=sleep .2
+line_3=BaseCam Target FlyTo CutMark198
+line_4=BaseCam FlyTo CutCameraPos48
+line_5=BaseCam FadeIn
+line_6=sleep .5
+line_7=BaseCam Target FlyTo CutMark194 Time=5 *
+line_8=waitfor DumbleDoneTalkingDUDE
+line_9=ReCapture Dumbledore
+line_10=sleep 1
+line_11=Dumbledore WalkTo CutMark182
+line_12=Dumbledore TurnTo Harry FollowPermanent *
+line_13=waitfor DumbledoreSafeToTalk
+line_14=Dumbledore Talk PC_Dum_WrapUp_52 startanim=talk_bothhands
+line_15=waitfor HarryDoneRunning
+line_16=ReCapture Harry
+line_17=waitfor HermioneDoneRunning
+line_18=ReCapture Ron
+line_19=ReCapture Hermione
+line_20=Hermione Animate fidget_2 *
+line_21=Dumbledore Talk PC_Dum_WrapUp_53 startanim=talk_look
+line_22=Harry Animate fidget_2 *
+line_23=Ron Talk PC_Ron_WrapUp_58 startanim=talk_remember
+line_24=BaseCam FlyTo Dumbledore z=35 x=40
+line_25=BaseCam Target FlyTo Dumbledore z=35
+line_26=Dumbledore Talk PC_Dum_WrapUp_59 startanim=talk_look
+line_27=BaseCam FlyTo CutCameraPos48
+line_28=BaseCam Target FlyTo CutMark194
+line_29=Ron Animate fidget_2 *
+line_30=Harry Talk PC_Hry_WrapUp_55 startanim=talk_remember
+line_31=Dumbledore Talk PC_Dum_WrapUp_56 startanim=talk_lhand
+line_32=Harry Talk PC_Hry_WrapUp_60 startanim=talk_lefthand
+line_33=Hermione Animate fidget_4 *
+line_34=Dumbledore Talk PC_Dum_WrapUp_23 startanim=talk_bothhands
+line_35=Hermione Animate positive *
+line_36=Ron Animate positive *
+line_37=Ron Talk PC_Ron_WrapUp_50 startanim=talk_lhand
+line_38=Ron animate fidget_1 *
+line_39=Hermione Talk PC_Her_WrapUp_51 startanim=negative loopanim=talk_smugloop
+line_40=Harry Talk PC_Hry_WrapUp_61 startanim=talk_bothhands
+line_41=Hermione Animate fidget_1 *
+line_42=Harry Talk PC_Hry_WrapUp_62 startanim=talk_dontknow
+line_43=Dumbledore Talk PC_Dum_WrapUp_63 startanim=talk_rhand
+line_44=Ron Talk PC_Ron_WrapUp_64 startanim=talk_rhand
+line_45=Hermione Talk PC_Her_WrapUp_65 startanim=positive endanim=idle
+line_46=Harry Talk PC_Hry_WrapUp_66 startanim=talk_positive
+line_47=Basecam FadeOut
+line_48=trigger triggerentrance
+line_49=Release BaseCam
+line_50=Release Harry
+line_51=Release Ron
+line_52=Release Hermione
+line_53=Release Dumbledore

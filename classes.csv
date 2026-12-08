@@ -1,0 +1,2130 @@
+﻿package,class,maps_with_instances
+System/Core.u,Object,
+System/Core.u,XMLNode,
+System/Core.u,XMLAttribute,
+System/Core.u,XML,
+System/Core.u,Commandlet,
+System/Core.u,XMLParseResult,
+System/Core.u,Time,
+System/Core.u,SimpleCommandlet,
+System/Core.u,Locale,
+System/Core.u,HelloWorldCommandlet,
+System/Core.u,XMLDocument,
+System/Core.u,Subsystem,
+System/Editor.u,BrushBuilder,
+System/Editor.u,ViewportPos,
+System/Editor.u,VolumetricBuilder,
+System/Editor.u,TetrahedronBuilder,
+System/Editor.u,TerrainBuilder,
+System/Editor.u,SpiralStairBuilder,
+System/Editor.u,SheetBuilder,
+System/Editor.u,LinearStairBuilder,
+System/Editor.u,EllipticCylinderBuilder,
+System/Editor.u,DomeBuilder,
+System/Editor.u,CylinderBuilder,
+System/Editor.u,CurvedStairBuilder,
+System/Editor.u,CubeBuilder,
+System/Editor.u,ConeBuilder,
+System/Editor.u,CircleSheetBuilder,
+System/Editor.u,BeveledCylinderBuilder,
+System/Editor.u,EditorEngine,
+System/Engine.u,Pawn,
+System/Engine.u,Actor,
+System/Engine.u,LevelInfo,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Credits | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entry | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro | Sepia_Hallway | Transition | startup
+System/Engine.u,PlayerPawn,
+System/Engine.u,Inventory,
+System/Engine.u,EFXReverb,
+System/Engine.u,EAXReverb,
+System/Engine.u,PlayerReplicationInfo,
+System/Engine.u,Weapon,
+System/Engine.u,Canvas,
+System/Engine.u,ZoneInfo,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Credits | Grandstaircase_hub | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro | Sepia_Hallway | Transition | startup
+System/Engine.u,GameInfo,
+System/Engine.u,InterpolationPoint,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Arena | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Credits | FlyingFordCutScene | Grandstaircase_hub | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro
+System/Engine.u,Texture,
+System/Engine.u,StatLog,
+System/Engine.u,SavedMove,
+System/Engine.u,Sound,
+System/Engine.u,NavigationPoint,Ch2Skurge
+System/Engine.u,Mover,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Duel04 | Duel05 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro
+System/Engine.u,Mutator,
+System/Engine.u,Ammo,
+System/Engine.u,HUD,
+System/Engine.u,Material,
+System/Engine.u,Decoration,
+System/Engine.u,Palette,
+System/Engine.u,Trigger,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Credits | Duel06 | Duel07 | Duel08 | Duel09 | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/Engine.u,Info,
+System/Engine.u,I3DL2Listener,
+System/Engine.u,InterpolationManager,Credits | startup
+System/Engine.u,PatrolPoint,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub | PrivetDr
+System/Engine.u,TestInfo,
+System/Engine.u,Font,
+System/Engine.u,Player,
+System/Engine.u,Light,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Credits | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entry | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro | Sepia_Hallway | Transition | startup
+System/Engine.u,ParticleFX,Adv1Willow | BeanRewardRoom | Ch6WizardCard
+System/Engine.u,Accessory,
+System/Engine.u,Keypoint,
+System/Engine.u,GameReplicationInfo,
+System/Engine.u,Projectile,
+System/Engine.u,Menu,
+System/Engine.u,SplineManager,
+System/Engine.u,LiftExit,
+System/Engine.u,Triggers,
+System/Engine.u,LocalMessage,
+System/Engine.u,TitleText,
+System/Engine.u,Carcass,
+System/Engine.u,LocationID,
+System/Engine.u,Mesh,
+System/Engine.u,Teleporter,
+System/Engine.u,cEyeBlinkAnimChannel,
+System/Engine.u,SpawnNotify,
+System/Engine.u,cHeadLookAnimChannel,
+System/Engine.u,cFacialAnimChannel,
+System/Engine.u,ScriptedTexture,
+System/Engine.u,Fragment,
+System/Engine.u,AreaTeleportTrigger,
+System/Engine.u,AnimChannel,
+System/Engine.u,WarpZoneInfo,
+System/Engine.u,TimedCue,
+System/Engine.u,Primitive,
+System/Engine.u,ScoreBoard,
+System/Engine.u,Music,
+System/Engine.u,Console,
+System/Engine.u,TurnToController,
+System/Engine.u,I3DL2Filter,
+System/Engine.u,PlayerStart,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Credits | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entry | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro | Sepia_Hallway | Transition | startup
+System/Engine.u,Pickup,
+System/Engine.u,SkyZoneInfo,Adv12Chamber | Adv1Willow | Adv4Greenhouse | Adv6Goyle | Adv8Forest | Adv9Aragog | Arena | BeanRewardRoom | Ch1Rictusempra | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Credits | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | FlyingFordCutScene | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro | Transition | startup
+System/Engine.u,ElevatorMover,Adv11bSecrets | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Duel06 | Entryhall_hub | Grandstaircase_hub
+System/Engine.u,Decal,
+System/Engine.u,GridMover,Adv1Willow | Adv6Goyle | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor
+System/Engine.u,VoicePack,
+System/Engine.u,Controller,
+System/Engine.u,BlockMonstersLedge,
+System/Engine.u,RTCamera,
+System/Engine.u,Brush,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Credits | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entry | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro | Sepia_Hallway | Transition | startup
+System/Engine.u,Spectator,
+System/Engine.u,ReplicationInfo,
+System/Engine.u,ZoneTrigger,
+System/Engine.u,MusicTrigger,Adv11bSecrets | Adv1Willow | Adv9Aragog | Arena | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | FlyingFordCutScene | Grandstaircase_hub | PrivetDr
+System/Engine.u,InventorySpot,
+System/Engine.u,ParticleEmitter,
+System/Engine.u,Emitter,
+System/Engine.u,JumpTrigger,
+System/Engine.u,SoundContainer,
+System/Engine.u,RenderIterator,
+System/Engine.u,MusicEvent,
+System/Engine.u,Box,
+System/Engine.u,BoxPrim,
+System/Engine.u,Bitmap,
+System/Engine.u,BaseTimer,
+System/Engine.u,BlockMonsters,Adv11bSecrets | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Ch1Rictusempra | Ch3Diffindo | Ch4Spongify
+System/Engine.u,FogLight,Adv8Forest | Ch6WizardCard
+System/Engine.u,SpecialEvent,Adv7SlythComRoom | Grandstaircase_hub | Quidditch
+System/Engine.u,Dispatcher,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv7SlythComRoom | Adv8Forest | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Duel07 | Duel08 | Duel09 | Grandstaircase_hub | Grounds_hub
+System/Engine.u,HaloTitle,
+System/Engine.u,Counter,Adv11bSecrets | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/Engine.u,MessagingSpectator,
+System/Engine.u,Wind,Quidditch
+System/Engine.u,Effects,
+System/Engine.u,MapList,
+System/Engine.u,WayBeacon,
+System/Engine.u,ControllerMovement,
+System/Engine.u,StatLogFile,
+System/Engine.u,LevelSummary,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Credits | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entry | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro | Sepia_Hallway | Transition | startup
+System/Engine.u,Engine,
+System/Engine.u,Gesture,
+System/Engine.u,MusicMetadata,
+System/Engine.u,RTScriptedTexture,
+System/Engine.u,EFXReverbOutdoorsCreek,
+System/Engine.u,EFXReverbOutdoorsDeepCanyon,
+System/Engine.u,EFXReverbOutdoorsBackyard,
+System/Engine.u,EFXReverbOutdoorsRollingPlains,
+System/Engine.u,EFXReverbMountains,
+System/Engine.u,EFXReverbOutdoorsValley,
+System/Engine.u,EFXReverbMoodMemory,
+System/Engine.u,EFXReverbPaddedCell,
+System/Engine.u,EFXReverbParkinglot,
+System/Engine.u,EFXReverbPipeLarge,
+System/Engine.u,EFXReverbMoodHell,
+System/Engine.u,EFXReverbPipeLongThin,
+System/Engine.u,EFXReverbPipeResonant,
+System/Engine.u,EFXReverbMoodHeaven,
+System/Engine.u,EFXReverbLivingroom,
+System/Engine.u,EFXReverbPipeSmall,
+System/Engine.u,EFXReverbIcePalaceSmallRoom,
+System/Engine.u,EFXReverbPlain,
+System/Engine.u,EFXReverbIcePalaceShortPassage,
+System/Engine.u,EFXReverbIcePalaceMediumRoom,
+System/Engine.u,EFXReverbPrefabCaravan,
+System/Engine.u,EFXReverbIcePalaceLongPassage,
+System/Engine.u,EFXReverbIcePalaceLargeRoom,
+System/Engine.u,EFXReverbPrefabOuthouse,
+System/Engine.u,EFXReverbIcePalaceHall,
+System/Engine.u,EFXReverbIcePalaceCupboard,
+System/Engine.u,EFXReverbPrefabPractiseRoom,
+System/Engine.u,EFXReverbPrefabSchoolroom,
+System/Engine.u,EFXReverbPrefabWorkshop,
+System/Engine.u,EFXReverbIcePalaceCourtyard,
+System/Engine.u,EFXReverbPsychotic,
+System/Engine.u,EFXReverbIcePalaceAlcove,
+System/Engine.u,EFXReverbQuarry,
+System/Engine.u,EFXReverbHangar,
+System/Engine.u,EFXReverbHallway,
+System/Engine.u,EFXReverbGeneric,
+System/Engine.u,EFXReverbForest,
+System/Engine.u,EFXReverbFactorySmallRoom,
+System/Engine.u,EFXReverbFactoryShortPassage,
+System/Engine.u,EFXReverbFactoryMediumRoom,
+System/Engine.u,EFXReverbRoom,
+System/Engine.u,EFXReverbFactoryLongPassage,
+System/Engine.u,EFXReverbSewerPipe,
+System/Engine.u,EFXReverbSmallWaterRoom,
+System/Engine.u,EFXReverbSpaceStationAlcove,
+System/Engine.u,EFXReverbSpaceStationCupboard,
+System/Engine.u,EFXReverbFactoryLargeRoom,
+System/Engine.u,EFXReverbSpaceStationHall,
+System/Engine.u,EFXReverbSpaceStationLargeRoom,
+System/Engine.u,EFXReverbFactoryHall,
+System/Engine.u,EFXReverbSpaceStationLongPassage,
+System/Engine.u,EFXReverbSpaceStationMediumRoom,
+System/Engine.u,EFXReverbSpaceStationShortPassage,
+System/Engine.u,EFXReverbSpaceStationSmallRoom,
+System/Engine.u,EFXReverbSportEmptyStadium,
+System/Engine.u,EFXReverbSportFullStadium,
+System/Engine.u,EFXReverbSportGymnasium,
+System/Engine.u,EFXReverbFactoryCupboard,
+System/Engine.u,EFXReverbSportLargeSwimmingPool,
+System/Engine.u,EFXReverbFactoryCourtyard,
+System/Engine.u,EFXReverbSportSmallSwimmingPool,
+System/Engine.u,EFXReverbFactoryAlcove,
+System/Engine.u,EFXReverbSportSquashCourt,
+System/Engine.u,EFXReverbDustyRoom,
+System/Engine.u,EFXReverbSportStadiumTannoy,
+System/Engine.u,EFXReverbStoneCorridor,
+System/Engine.u,EFXReverbStoneRoom,
+System/Engine.u,EFXReverbUnderwater,
+System/Engine.u,EFXReverbWoodenAlcove,
+System/Engine.u,EFXReverbWoodenCourtyard,
+System/Engine.u,EFXReverbDrugged,
+System/Engine.u,EFXReverbWoodenCupboard,
+System/Engine.u,EFXReverbWoodenHall,
+System/Engine.u,EFXReverbWoodenLargeRoom,
+System/Engine.u,EFXReverbDrivingTunnel,
+System/Engine.u,EFXReverbWoodenLongPassage,
+System/Engine.u,EFXReverbDrivingPitGarage,
+System/Engine.u,EFXReverbWoodenMediumRoom,
+System/Engine.u,EFXReverbWoodenShortPassage,
+System/Engine.u,EFXReverbWoodenSmallRoom,
+System/Engine.u,EFXReverbDrivingInCarSports,
+System/Engine.u,EFXReverbDrivingInCarRacer,
+System/Engine.u,EFXReverbDrivingInCarLuxury,
+System/Engine.u,EFXReverbDrivingFullGrandStand,
+System/Engine.u,EFXReverbDrivingEmptyGrandStand,
+System/Engine.u,EFXReverbDrivingCommentator,
+System/Engine.u,EFXReverbDomeTomb,
+System/Engine.u,EFXReverbDomeSaintPauls,
+System/Engine.u,EFXReverbDizzy,
+System/Engine.u,EFXReverbConcertHall,
+System/Engine.u,EFXReverbCityUnderpass,
+System/Engine.u,EFXReverbCitySubway,
+System/Engine.u,EFXReverbCityStreets,
+System/Engine.u,EFXReverbCityMuseum,
+System/Engine.u,EFXReverbCityAbandoned,
+System/Engine.u,EFXReverbCity,
+System/Engine.u,EFXReverbCiryLibrary,
+System/Engine.u,EFXReverbChapel,
+System/Engine.u,EFXReverbCave,
+System/Engine.u,EFXReverbCastleSmallRoom,
+System/Engine.u,EFXReverbCastleShortPassage,
+System/Engine.u,EFXReverbCastleMediumRoom,
+System/Engine.u,EFXReverbCastleLongPassage,
+System/Engine.u,EFXReverbCastleLargeRoom,
+System/Engine.u,EFXReverbCastleHall,
+System/Engine.u,EFXReverbCastleCupboard,
+System/Engine.u,EFXReverbCastleCourtyard,
+System/Engine.u,EFXReverbCastleAlcove,
+System/Engine.u,EFXReverbCarpetedHallway,
+System/Engine.u,EFXReverbBathroom,
+System/Engine.u,EFXReverbAuditorium,
+System/Engine.u,EFXReverbArena,
+System/Engine.u,EFXReverbAlley,
+System/Engine.u,EFXReverbWoodenSmallRoom_EAX,
+System/Engine.u,EFXReverbWoodenShortPassage_EAX,
+System/Engine.u,EFXReverbWoodenMediumRoom_EAX,
+System/Engine.u,EFXReverbWoodenLongPassage_EAX,
+System/Engine.u,EFXReverbWoodenLargeRoom_EAX,
+System/Engine.u,EFXReverbWoodenHall_EAX,
+System/Engine.u,EFXReverbWoodenCupboard_EAX,
+System/Engine.u,EFXReverbWoodenCourtyard_EAX,
+System/Engine.u,EFXReverbWoodenAlcove_EAX,
+System/Engine.u,EFXReverbUnderwater_EAX,
+System/Engine.u,EFXReverbStoneRoom_EAX,
+System/Engine.u,EFXReverbStoneCorridor_EAX,
+System/Engine.u,EFXReverbSportStadiumTannoy_EAX,
+System/Engine.u,EFXReverbSportSquashCourt_EAX,
+System/Engine.u,EFXReverbSportSmallSwimmingPool_EAX,
+System/Engine.u,EFXReverbSportLargeSwimmingPool_EAX,
+System/Engine.u,EFXReverbSportGymnasium_EAX,
+System/Engine.u,EFXReverbSportFullStadium_EAX,
+System/Engine.u,EFXReverbSportEmptyStadium_EAX,
+System/Engine.u,EFXReverbSpaceStationSmallRoom_EAX,
+System/Engine.u,EFXReverbSpaceStationShortPassage_EAX,
+System/Engine.u,EFXReverbSpaceStationMediumRoom_EAX,
+System/Engine.u,EFXReverbSpaceStationLongPassage_EAX,
+System/Engine.u,EFXReverbSpaceStationLargeRoom_EAX,
+System/Engine.u,EFXReverbSpaceStationHall_EAX,
+System/Engine.u,EFXReverbSpaceStationCupboard_EAX,
+System/Engine.u,EFXReverbSpaceStationAlcove_EAX,
+System/Engine.u,EFXReverbSmallWaterRoom_EAX,
+System/Engine.u,EFXReverbSewerPipe_EAX,
+System/Engine.u,EFXReverbRoom_EAX,
+System/Engine.u,EFXReverbQuarry_EAX,
+System/Engine.u,EFXReverbPsychotic_EAX,
+System/Engine.u,EFXReverbPrefabWorkshop_EAX,
+System/Engine.u,EFXReverbPrefabSchoolroom_EAX,
+System/Engine.u,EFXReverbPrefabPractiseRoom_EAX,
+System/Engine.u,EFXReverbPrefabOuthouse_EAX,
+System/Engine.u,EFXReverbPrefabCaravan_EAX,
+System/Engine.u,EFXReverbPlain_EAX,
+System/Engine.u,EFXReverbPipeSmall_EAX,
+System/Engine.u,EFXReverbPipeResonant_EAX,
+System/Engine.u,EFXReverbPipeLongThin_EAX,
+System/Engine.u,EFXReverbPipeLarge_EAX,
+System/Engine.u,EFXReverbParkinglot_EAX,
+System/Engine.u,EFXReverbPaddedCell_EAX,
+System/Engine.u,EFXReverbOutdoorsValley_EAX,
+System/Engine.u,EFXReverbOutdoorsRollingPlains_EAX,
+System/Engine.u,EFXReverbOutdoorsDeepCanyon_EAX,
+System/Engine.u,EFXReverbOutdoorsCreek_EAX,
+System/Engine.u,EFXReverbOutdoorsBackyard_EAX,
+System/Engine.u,EFXReverbMountains_EAX,
+System/Engine.u,EFXReverbMoodMemory_EAX,
+System/Engine.u,EFXReverbMoodHell_EAX,
+System/Engine.u,EFXReverbMoodHeaven_EAX,
+System/Engine.u,EFXReverbLivingroom_EAX,
+System/Engine.u,EFXReverbIcePalaceSmallRoom_EAX,
+System/Engine.u,EFXReverbIcePalaceShortPassage_EAX,
+System/Engine.u,EFXReverbIcePalaceMediumRoom_EAX,
+System/Engine.u,EFXReverbIcePalaceLongPassage_EAX,
+System/Engine.u,EFXReverbIcePalaceLargeRoom_EAX,
+System/Engine.u,EFXReverbIcePalaceHall_EAX,
+System/Engine.u,EFXReverbIcePalaceCupboard_EAX,
+System/Engine.u,EFXReverbIcePalaceCourtyard_EAX,
+System/Engine.u,EFXReverbIcePalaceAlcove_EAX,
+System/Engine.u,EFXReverbHangar_EAX,
+System/Engine.u,EFXReverbHallway_EAX,
+System/Engine.u,EFXReverbGeneric_EAX,
+System/Engine.u,EFXReverbForest_EAX,
+System/Engine.u,EFXReverbFactorySmallRoom_EAX,
+System/Engine.u,EFXReverbFactoryShortPassage_EAX,
+System/Engine.u,EFXReverbFactoryMediumRoom_EAX,
+System/Engine.u,EFXReverbFactoryLongPassage_EAX,
+System/Engine.u,EFXReverbFactoryLargeRoom_EAX,
+System/Engine.u,EFXReverbFactoryHall_EAX,
+System/Engine.u,EFXReverbFactoryCupboard_EAX,
+System/Engine.u,EFXReverbFactoryCourtyard_EAX,
+System/Engine.u,EFXReverbFactoryAlcove_EAX,
+System/Engine.u,EFXReverbDustyRoom_EAX,
+System/Engine.u,EFXReverbDrugged_EAX,
+System/Engine.u,EFXReverbDrivingTunnel_EAX,
+System/Engine.u,EFXReverbDrivingPitGarage_EAX,
+System/Engine.u,EFXReverbDrivingInCarSports_EAX,
+System/Engine.u,EFXReverbDrivingInCarRacer_EAX,
+System/Engine.u,EFXReverbDrivingInCarLuxury_EAX,
+System/Engine.u,EFXReverbDrivingFullGrandStand_EAX,
+System/Engine.u,EFXReverbDrivingEmptyGrandStand_EAX,
+System/Engine.u,EFXReverbDrivingCommentator_EAX,
+System/Engine.u,EFXReverbDomeTomb_EAX,
+System/Engine.u,EFXReverbDomeSaintPauls_EAX,
+System/Engine.u,EFXReverbDizzy_EAX,
+System/Engine.u,EFXReverbConcertHall_EAX,
+System/Engine.u,EFXReverbCityUnderpass_EAX,
+System/Engine.u,EFXReverbCitySubway_EAX,
+System/Engine.u,EFXReverbCityStreets_EAX,
+System/Engine.u,EFXReverbCityMuseum_EAX,
+System/Engine.u,EFXReverbCityAbandoned_EAX,
+System/Engine.u,EFXReverbCity_EAX,
+System/Engine.u,EFXReverbCiryLibrary_EAX,
+System/Engine.u,EFXReverbChapel_EAX,
+System/Engine.u,EFXReverbCave_EAX,
+System/Engine.u,EFXReverbCastleSmallRoom_EAX,
+System/Engine.u,EFXReverbCastleShortPassage_EAX,
+System/Engine.u,EFXReverbCastleMediumRoom_EAX,
+System/Engine.u,EFXReverbCastleLongPassage_EAX,
+System/Engine.u,EFXReverbCastleLargeRoom_EAX,
+System/Engine.u,EFXReverbCastleHall_EAX,
+System/Engine.u,EFXReverbCastleCupboard_EAX,
+System/Engine.u,EFXReverbCastleCourtyard_EAX,
+System/Engine.u,EFXReverbCastleAlcove_EAX,
+System/Engine.u,EFXReverbCarpetedHallway_EAX,
+System/Engine.u,EFXReverbBathroom_EAX,
+System/Engine.u,EFXReverbAuditorium_EAX,
+System/Engine.u,EFXReverbArena_EAX,
+System/Engine.u,EFXReverbAlley_EAX,
+System/Engine.u,LowPassFilter,
+System/Engine.u,HighPassFilter,
+System/Engine.u,BandPassFilter,
+System/Engine.u,EFXVocalMorpher,
+System/Engine.u,EFXRingModulator,
+System/Engine.u,EFXPitchShifter,
+System/Engine.u,EFXGeneric,
+System/Engine.u,EFXFrequencyShifter,
+System/Engine.u,EFXFlanger,
+System/Engine.u,EFXEqualizer,
+System/Engine.u,EFXEcho,
+System/Engine.u,EFXDistortion,
+System/Engine.u,EFXCompressor,
+System/Engine.u,EFXChorus,
+System/Engine.u,EFXAutowah,
+System/Engine.u,TriggerWind,
+System/Engine.u,Torch_light,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_Night | Sepia_Hallway | Transition
+System/Engine.u,TestObj,
+System/Engine.u,Sprite,
+System/Engine.u,Spotlight,Adv11aCorridor | Adv1Willow | Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Adv9Aragog | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr | Sepia_Hallway
+System/Engine.u,SpecialLit,Adv4Greenhouse | Adv6Goyle | Adv8Forest | Adv9Aragog | Ch2Skurge | Ch6WizardCard | Credits | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | Grounds_Night | Grounds_hub | startup
+System/Engine.u,Sound_FX,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Arena | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Credits | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | FlyingFordCutScene | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr | Quidditch | Sepia_Hallway
+System/Engine.u,ScaledSprite,
+System/Engine.u,RoundRobin,Adv11bSecrets | Adv6Goyle | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Grandstaircase_hub
+System/Engine.u,RotatingMover,
+System/Engine.u,MixMover,
+System/Engine.u,M212ChangeLevel,
+System/Engine.u,LoopMover,Adv11aCorridor | Adv11bSecrets | Adv3DungeonQuest | Adv7SlythComRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Duel07 | Duel08 | Duel09
+System/Engine.u,HomeBase,
+System/Engine.u,GridResetTrigger,
+System/Engine.u,GridMover2,
+System/Engine.u,GradualMover,
+System/Engine.u,DynamicLight,
+System/Engine.u,DemoRecSpectator,
+System/Engine.u,Darklight,Adv12Chamber | Adv1Willow | Adv8Forest | Ch6WizardCard | Grandstaircase_hub | Grounds_hub | Quidditch | Sepia_Hallway
+System/Engine.u,DamageType,
+System/Engine.u,candleflame,Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Ch1Rictusempra | Ch2Skurge | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub | PrivetDr
+System/Engine.u,BlockPlayer,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Entryhall_hub | Grandstaircase_hub | Grounds_hub | Quidditch | Quidditch_Intro
+System/Engine.u,BlockAllButProjectile,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10
+System/Engine.u,BlockAll,Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch6WizardCard | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub | PrivetDr | Quidditch
+System/Engine.u,AttachMover,
+System/Engine.u,AssertMover,
+System/Engine.u,AmbushPoint,
+System/Engine.u,AmbientSound,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv8Forest | Adv9Aragog | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Credits | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Sepia_Hallway
+System/Engine.u,Ambient_light,Adv12Chamber | Adv3DungeonQuest | Adv6Goyle | Ch1Rictusempra | Ch2Skurge | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub
+System/Engine.u,ParticleTrigger,Adv7SlythComRoom | Ch6WizardCard
+System/Engine.u,MessageTrigger,Adv1Willow
+System/Engine.u,ElevatorTrigger,Adv11aCorridor | Adv11bSecrets | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Duel06 | Entryhall_hub | Grandstaircase_hub
+System/Engine.u,WaterFallFoglight,
+System/Engine.u,Sunlight,
+System/Engine.u,BlockMonstersLedge_Manager,
+System/Engine.u,Note,
+System/Engine.u,TextureScaler,
+System/Engine.u,GameStateTexture,
+System/Engine.u,SurfaceModifyTrigger,
+System/Engine.u,TriggerLight,Adv1Willow | Entryhall_hub
+System/Engine.u,ClipMarker,
+System/Engine.u,Camera,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Credits | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entry | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro | Sepia_Hallway | Transition | startup
+System/Engine.u,PathNode,Adv12Chamber | Adv7SlythComRoom
+System/Engine.u,Scout,
+System/Engine.u,TriggerMarker,
+System/Engine.u,ButtonMarker,
+System/Engine.u,WarpZoneMarker,
+System/Engine.u,LiftCenter,
+System/Engine.u,InternetInfo,
+System/Engine.u,ActorShadow,
+System/Engine.u,ImpactSoundSet,
+System/Engine.u,GameSaveInfo,
+System/Engine.u,MultiSound,
+System/Engine.u,RespawnPoint,
+System/Engine.u,JumpNode,
+System/Engine.u,ClimbPoint,
+System/Engine.u,Shader,
+System/Engine.u,SpriteEmitter,
+System/Engine.u,ReachSpec,
+System/Engine.u,MouthAnimChannel,
+System/Engine.u,LodMesh,
+System/Engine.u,CountUpTimer,
+System/Engine.u,TitleTextTrigger,
+System/Engine.u,DeusExTitle,
+System/Engine.u,MajoraTitle,
+System/Engine.u,RoboCopTitle,
+System/Engine.u,YakuzaTitle,
+System/Engine.u,YakuzaFightTitle,
+System/Engine.u,GuitarHeroTitle,
+System/Fire.u,FractalTexture,
+System/Fire.u,WaterTexture,
+System/Fire.u,FireTexture,
+System/Fire.u,WaveTexture,
+System/Fire.u,WetTexture,
+System/Fire.u,IceTexture,
+System/hgame.u,harry,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Credits | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entry | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Sepia_Hallway | Transition | startup
+System/hgame.u,HGameButton,
+System/hgame.u,HGameLabelControl,
+System/hgame.u,StatusItem,
+System/hgame.u,Characters,
+System/hgame.u,baseSpell,
+System/hgame.u,HPConsole,
+System/hgame.u,M212HScale,
+System/hgame.u,HPawn,
+System/hgame.u,BaseFEPage,
+System/hgame.u,HProp,
+System/hgame.u,BaseCam,
+System/hgame.u,StatusGroup,
+System/hgame.u,StatusManager,
+System/hgame.u,BroomHarry,Quidditch | Quidditch_Intro
+System/hgame.u,baseWand,
+System/hgame.u,GenericColObj,Adv1Willow
+System/hgame.u,FEBook,
+System/hgame.u,StatusItemWizardCards,
+System/hgame.u,DynamicInterpolationPoint,
+System/hgame.u,BronzeCards,
+System/hgame.u,baseConsole,
+System/hgame.u,HPHud,
+System/hgame.u,HChar,
+System/hgame.u,HGameCheckbox,
+System/hgame.u,HFurniture,
+System/hgame.u,SilverCards,
+System/hgame.u,HDecoration,
+System/hgame.u,Duellist,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10
+System/hgame.u,QuidditchCommentator,Quidditch
+System/hgame.u,StatusGroupWizardCards,
+System/hgame.u,HGameHSlider,
+System/hgame.u,BaseCamTarget,
+System/hgame.u,WizardCardIcon,
+System/hgame.u,BaseHud,
+System/hgame.u,Snitch,Quidditch | Quidditch_Intro
+System/hgame.u,Director,
+System/hgame.u,Seeker,Quidditch | Quidditch_Intro
+System/hgame.u,TentaculaLimb,
+System/hgame.u,SpellLessonInterpolationPoint,Grandstaircase_hub | Grounds_hub
+System/hgame.u,Jellybean,Adv8Forest | BeanRewardRoom | Ch3Diffindo | Ch4Spongify | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,HiddenHPawn,Adv12Chamber | Adv1Willow | Adv4Greenhouse | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | Grounds_hub | PrivetDr | Sepia_Hallway | Transition
+System/hgame.u,FlyingCarHarry,
+System/hgame.u,SpiderLarge,Adv11aCorridor | Adv4Greenhouse | Adv7SlythComRoom | Adv8Forest | Ch4Spongify
+System/hgame.u,QuidditchPlayer,
+System/hgame.u,HPMenuOptionCombo,
+System/hgame.u,WhompWRController,
+System/hgame.u,baseBoss,
+System/hgame.u,HPMessageBox,
+System/hgame.u,BroomHoop,
+System/hgame.u,StatusGroupHousePoints,
+System/hgame.u,SpiderSmall,Adv3DungeonQuest | Adv6Goyle | Adv9Aragog | Ch3Diffindo
+System/hgame.u,HCandlesLamps,
+System/hgame.u,CutScript,
+System/hgame.u,StatusItemGryffindorPts,
+System/hgame.u,SpellCursor,
+System/hgame.u,M212FEBindPage,
+System/hgame.u,SpiderAttendent,Adv9Aragog
+System/hgame.u,QuidditchCrowd,Quidditch
+System/hgame.u,Bludger,Quidditch | Quidditch_Intro
+System/hgame.u,HTrees,
+System/hgame.u,StatusGroupLocks,
+System/hgame.u,SnakeBeam,
+System/hgame.u,BroomHoopTrail,
+System/hgame.u,cHarryAnimChannel,
+System/hgame.u,CutScene,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Credits | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro | Sepia_Hallway | Transition | startup
+System/hgame.u,HGameSmallButton,
+System/hgame.u,CutSceneManager,
+System/hgame.u,Goldcards,
+System/hgame.u,HPMenuRaisedButton,
+System/hgame.u,GOldMaleGry1,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr
+System/hgame.u,FadeViewController,
+System/hgame.u,GFemGry1,Arena | Entryhall_hub | Grandstaircase_hub | Grounds_hub | PrivetDr
+System/hgame.u,ScalingComboBox,
+System/hgame.u,SpellLessonWand,
+System/hgame.u,OliverWoodCommentMgr,
+System/hgame.u,spellFireSmall,
+System/hgame.u,M212WrappedTextArea,
+System/hgame.u,HBottlesJars,
+System/hgame.u,HudItemManager,
+System/hgame.u,SpongifySheet,
+System/hgame.u,Aragog,Adv9Aragog
+System/hgame.u,GenericSpawner,Adv8Forest | BeanRewardRoom | Entryhall_hub
+System/hgame.u,GestureSprite,
+System/hgame.u,ShortCutList,
+System/hgame.u,StatusGroupJellyBeans,
+System/hgame.u,StatusItemGoldCards,
+System/hgame.u,StatusItemJellybeans,
+System/hgame.u,ChallengeScoreManager,Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify
+System/hgame.u,SpiderMarker,Adv11aCorridor | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Ch3Diffindo | Ch4Spongify
+System/hgame.u,StatusItemBronzeCards,
+System/hgame.u,HPMenuOptionHSlider,
+System/hgame.u,StatusItemHealth,
+System/hgame.u,HBooks,
+System/hgame.u,StatusItemSilverCards,
+System/hgame.u,HGreenhouse,
+System/hgame.u,HPlants,
+System/hgame.u,BasiliskAnimChannel,
+System/hgame.u,chestbronze,Adv7SlythComRoom | Ch2Skurge | Ch7Gryffindor | Entryhall_hub
+System/hgame.u,FlyingFordPathGuide,
+System/hgame.u,LumosLight,
+System/hgame.u,EnemyHealthManager,
+System/hgame.u,cAnimChannel,
+System/hgame.u,basePath,
+System/hgame.u,HPMenuOptionCheckBox,
+System/hgame.u,QuidditchBar,
+System/hgame.u,HForest,
+System/hgame.u,ShortCutBrowser,
+System/hgame.u,StatusItemHufflePuffPts,
+System/hgame.u,StatusItemRavenclawPts,
+System/hgame.u,QuidScoreManager,
+System/hgame.u,StatusItemSlytherinPts,
+System/hgame.u,Spider,
+System/hgame.u,Debris,
+System/hgame.u,SpellSelector,
+System/hgame.u,FEInputPage,
+System/hgame.u,SpiderSpawner,Adv7SlythComRoom | Adv8Forest | Adv9Aragog
+System/hgame.u,PoisonCloud,
+System/hgame.u,FlyingFordDirector,
+System/hgame.u,spellDuelExpelliarmus,
+System/hgame.u,spellAcidSpit,
+System/hgame.u,CutLogWindow,
+System/hgame.u,BowTruckleTwig,
+System/hgame.u,VendorManager,
+System/hgame.u,FlyToController,
+System/hgame.u,PotionIngredients,
+System/hgame.u,HDiffindo,
+System/hgame.u,SpellLessonTrigger,Grandstaircase_hub | Grounds_hub
+System/hgame.u,AragogCenterWeb,Adv9Aragog
+System/hgame.u,spellTrigger,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,MiscFunctions,
+System/hgame.u,spellSwordFire,
+System/hgame.u,FlipendoVaseBronzeShard,
+System/hgame.u,StatusGroupPotions,
+System/hgame.u,StatusGroupQGear,
+System/hgame.u,FEInGamePage,
+System/hgame.u,BossRailMove,Ch2Skurge
+System/hgame.u,navShortcut,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub | PrivetDr
+System/hgame.u,HFlipendo,
+System/hgame.u,Version,
+System/hgame.u,StatusItemWiggenWell,
+System/hgame.u,CountdownTimerManager,
+System/hgame.u,spellFireLarge,
+System/hgame.u,TriggerChangeLevel,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro | Sepia_Hallway | Transition
+System/hgame.u,StatusGroupPotionIngr,
+System/hgame.u,StatusGroupPolyIngr,
+System/hgame.u,ShortCutButton,
+System/hgame.u,StatusGroupHealth,
+System/hgame.u,basePopup,
+System/hgame.u,StatusItemLock1,
+System/hgame.u,StatusItemLock2,
+System/hgame.u,StatusItemLock3,
+System/hgame.u,StatusItemLock4,
+System/hgame.u,spellDuelRictusempra,
+System/hgame.u,FESoundBrowser,
+System/hgame.u,OliverWood,Entryhall_hub | Grandstaircase_hub | Grounds_hub | Quidditch | Quidditch_Intro
+System/hgame.u,StatusItemStars,
+System/hgame.u,QuidditchPlayerDialogMgr,
+System/hgame.u,SnailTrail,
+System/hgame.u,MenuMapLocationMarker,Entryhall_hub | Grandstaircase_hub | Grounds_hub
+System/hgame.u,FOVController,
+System/hgame.u,WiggenWell,
+System/hgame.u,QuidditchCameraTarget,
+System/hgame.u,QuidditchCrowdDialogMgr,
+System/hgame.u,AragogStickyWeb,
+System/hgame.u,QuidditchTauntMgr,
+System/hgame.u,AragogSpellAttack,
+System/hgame.u,AragogAttendentSpawner,Adv9Aragog
+System/hgame.u,spellEcto,
+System/hgame.u,BasiliskSpell,
+System/hgame.u,HCauldron,
+System/hgame.u,Ectoplasma,Adv3DungeonQuest | Adv7SlythComRoom | BeanRewardRoom | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Entryhall_hub
+System/hgame.u,WhompingWillow,Adv1Willow
+System/hgame.u,HHagrid,
+System/hgame.u,StatusItemNimbus,
+System/hgame.u,StatusItemQArmor,
+System/hgame.u,HBathroom,
+System/hgame.u,DemoAdDialog,
+System/hgame.u,HPeeves,
+System/hgame.u,HChristmas,
+System/hgame.u,MuggleMeterManager,
+System/hgame.u,ShortCutWindow,
+System/hgame.u,spellDuelMimblewimble,
+System/hgame.u,SpellLessonShape,Grandstaircase_hub | Grounds_hub
+System/hgame.u,AragogWebAnchor,Adv9Aragog
+System/hgame.u,CHGrate,Adv12Chamber
+System/hgame.u,FlyingFordHedwig,
+System/hgame.u,WCPotter,Ch6WizardCard
+System/hgame.u,BlueJellyBean,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Grounds_Night | Grounds_hub
+System/hgame.u,firecrab,
+System/hgame.u,CauldronMixing,Adv12Chamber | Adv8Forest | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,BaseFEBook,
+System/hgame.u,SmartStart,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,HGameComboList,
+System/hgame.u,LightRay,Adv11bSecrets | Adv6Goyle | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Grandstaircase_hub
+System/hgame.u,SpikyPlantSpike,
+System/hgame.u,FlyingFordWind,
+System/hgame.u,FlyingFordLightning,
+System/hgame.u,BronzeCauldron,Adv11aCorridor | Adv11bSecrets | Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch7Gryffindor | Grandstaircase_hub
+System/hgame.u,FireballLarge,
+System/hgame.u,DiffindoRope,
+System/hgame.u,HDishesCutlery,
+System/hgame.u,ActorChaser,
+System/hgame.u,SpongifyPad,Adv11aCorridor | Adv11bSecrets | Adv8Forest | BeanRewardRoom | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,WiggentreeBark,Adv12Chamber
+System/hgame.u,QuidditchPawn,
+System/hgame.u,spellAlohomora,
+System/hgame.u,spellDiffindo,
+System/hgame.u,spellFlipendo,
+System/hgame.u,spellLumos,
+System/hgame.u,spellRictusempra,
+System/hgame.u,spellSkurge,
+System/hgame.u,spellSpongify,
+System/hgame.u,StatusItemFlobberMucus,
+System/hgame.u,StatusItemWiggenBark,
+System/hgame.u,Basilisk,Adv12Chamber
+System/hgame.u,FlobberwormMucus,Adv12Chamber
+System/hgame.u,Fireball,
+System/hgame.u,orangesnail,Adv11bSecrets | Adv3DungeonQuest | Adv6Goyle | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo
+System/hgame.u,SnakeVenomPool,
+System/hgame.u,Adv1TutManager,Adv1Willow
+System/hgame.u,SleepingGoyle,Adv6Goyle
+System/hgame.u,spellSnakeHeadFire,
+System/hgame.u,StatusGroupStars,
+System/hgame.u,ThunderLightning,FlyingFordCutScene
+System/hgame.u,TentaculaSpell,
+System/hgame.u,SpikyHeadnoSpikes,
+System/hgame.u,SpikyBushSmoke,
+System/hgame.u,BossEncounterTrigger,Adv11bSecrets | Adv12Chamber | Adv9Aragog | Ch2Skurge
+System/hgame.u,baseWarning,
+System/hgame.u,SpiderStickyWeb,
+System/hgame.u,SpikyBushNoThorns,
+System/hgame.u,HPCreditsControl,
+System/hgame.u,StatusItemBoomslang,
+System/hgame.u,StatusItemBicorn,
+System/hgame.u,Imp,Adv11aCorridor | Adv11bSecrets | Adv8Forest | Ch4Spongify
+System/hgame.u,ArmTorch,Adv7SlythComRoom | Ch1Rictusempra | Ch2Skurge
+System/hgame.u,HCave,
+System/hgame.u,Boeing747,FlyingFordCutScene
+System/hgame.u,CornishPixie,Adv11aCorridor | Adv11bSecrets | Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch2Skurge | Ch3Diffindo | Ch4Spongify
+System/hgame.u,TargetPoint,Adv11aCorridor | Adv11bSecrets | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch7Gryffindor | Grandstaircase_hub | Grounds_hub
+System/hgame.u,CutCameraPos,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Credits | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro | Transition | startup
+System/hgame.u,HQuidditch,
+System/hgame.u,HAragogLair,
+System/hgame.u,ChickenLeg,Adv6Goyle | Entryhall_hub | FlyingFordCutScene
+System/hgame.u,AcidSpitPool,
+System/hgame.u,M212CustBack,
+System/hgame.u,firecrabSmall,Adv11aCorridor | Adv11bSecrets | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor
+System/hgame.u,FlipendoVaseBronze,
+System/hgame.u,HorklumpsStem,
+System/hgame.u,HorklumpsHead,
+System/hgame.u,FESoundVideoPage,
+System/hgame.u,FELangGrid,
+System/hgame.u,baseBasilisk,
+System/hgame.u,GreenJellyBean,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv4Greenhouse | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,GreenPurpleCheckerBean,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv4Greenhouse | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Grounds_Night | Grounds_hub
+System/hgame.u,RedBlackStripeBean,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv4Greenhouse | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Grounds_Night | Grounds_hub
+System/hgame.u,ProfSnape,Adv7SlythComRoom | Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | FlyingFordCutScene | GreatHall_G | Quidditch
+System/hgame.u,SpottedJellyBean,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv4Greenhouse | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Grounds_hub
+System/hgame.u,FireballGrenadeCenter,
+System/hgame.u,Ron,Adv11aCorridor | Adv1Willow | Adv8Forest | Adv9Aragog | Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro
+System/hgame.u,Keeper,Quidditch | Quidditch_Intro
+System/hgame.u,FlyingFordWindTrigger,
+System/hgame.u,SecretAreaMarker,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,MagicStrengthManager,
+System/hgame.u,FadeActorController,
+System/hgame.u,CutLogClientWindow,
+System/hgame.u,CeremonySTextures,Entryhall_hub
+System/hgame.u,AragogHome,Adv9Aragog
+System/hgame.u,AragogHarrySafeZone,Adv9Aragog
+System/hgame.u,HWeapon,
+System/hgame.u,QuidditchDirector,Quidditch
+System/hgame.u,HSigns,
+System/hgame.u,HogFrontTorch,Grounds_hub
+System/hgame.u,ChocolateFrog,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify
+System/hgame.u,CandlesFloorTrippleCandle,Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Arena | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,CandleF,Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Arena | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G
+System/hgame.u,HAmbientStaticCritters,
+System/hgame.u,HAlohomora,
+System/hgame.u,HPMenuOptionEditBox,
+System/hgame.u,HPMenuOptionComboList,
+System/hgame.u,HPMenuOptionComboButton,
+System/hgame.u,HGameEditBox,
+System/hgame.u,HGameComboControl,
+System/hgame.u,HGameComboButton,
+System/hgame.u,FECreditsPage,
+System/hgame.u,BlackboardWizDuel,
+System/hgame.u,BlackboardQuidditch,
+System/hgame.u,Tentacula,Adv4Greenhouse | Adv6Goyle | Adv8Forest | Ch3Diffindo
+System/hgame.u,HOutside,
+System/hgame.u,ArmorWholeSuit,Ch6WizardCard
+System/hgame.u,ShortCutListSounds,
+System/hgame.u,ShortCutListLevels,
+System/hgame.u,ShortCutListBookmarks,
+System/hgame.u,M212ShortCutListDatabase,
+System/hgame.u,ProfLockhart,Adv11aCorridor | Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | Grounds_hub | PrivetDr | Quidditch
+System/hgame.u,ProfFlitwick,Grandstaircase_hub | GreatHall_G | Quidditch
+System/hgame.u,ProfSprout,GreatHall_G | Grounds_hub
+System/hgame.u,CutScriptDisk,
+System/hgame.u,ShortCutClientWindow,
+System/hgame.u,Horklumps,Adv4Greenhouse | Adv6Goyle | Adv8Forest | Ch3Diffindo | Grounds_hub
+System/hgame.u,ThrownPoisonCloud,
+System/hgame.u,FEChallengesPage,
+System/hgame.u,FEDuelPage,
+System/hgame.u,FEFolioPage,
+System/hgame.u,FEHousepointsPage,
+System/hgame.u,FEMainPage,
+System/hgame.u,FEMapPage,
+System/hgame.u,FEQuidPage,
+System/hgame.u,FireballOnHarry,
+System/hgame.u,PixieMarker,
+System/hgame.u,PoisonCloudCut,Adv7SlythComRoom
+System/hgame.u,ThrownSpike,
+System/hgame.u,FlipendoVaseGreenShard,
+System/hgame.u,FlipendoVaseMingShard,
+System/hgame.u,VendorNimbusBroom,
+System/hgame.u,WWellBlueBottle,
+System/hgame.u,WWellCauldronBottle,
+System/hgame.u,WWellGreenBottle,
+System/hgame.u,QArmor,
+System/hgame.u,AragogSpellWeb,
+System/hgame.u,WCAgrippa,
+System/hgame.u,WCAlderton,
+System/hgame.u,WCAndros,
+System/hgame.u,WCBarbary,
+System/hgame.u,WCBarkwith,
+System/hgame.u,WCBeamish,Grandstaircase_hub
+System/hgame.u,WCBelby,
+System/hgame.u,WCBlane,
+System/hgame.u,WCBloxam,
+System/hgame.u,WCBonham,
+System/hgame.u,WCBott,Ch6WizardCard
+System/hgame.u,WCCatchlove,
+System/hgame.u,WCChittock,
+System/hgame.u,WCCirce,
+System/hgame.u,WCClagg,
+System/hgame.u,WCCliodne,
+System/hgame.u,WCCronk,
+System/hgame.u,WCCrumb,
+System/hgame.u,WCDodderidge,
+System/hgame.u,WCDuke,
+System/hgame.u,WCDumbledore,Ch6WizardCard
+System/hgame.u,WCElphick,Adv11bSecrets
+System/hgame.u,WCEthelred,
+System/hgame.u,WCFancourt,
+System/hgame.u,WCFay,
+System/hgame.u,WCFulbert,
+System/hgame.u,WCFurmage,
+System/hgame.u,WCGoshawk,
+System/hgame.u,WCGraves,
+System/hgame.u,WCGregory,Ch2Skurge
+System/hgame.u,WCGriffindor,Ch6WizardCard
+System/hgame.u,WCGrunnion,
+System/hgame.u,WCGunhilda,
+System/hgame.u,WCHerpo,Ch6WizardCard
+System/hgame.u,WCHipworth,
+System/hgame.u,WCHufflepuff,Ch6WizardCard
+System/hgame.u,WCJones,
+System/hgame.u,WCKegg,
+System/hgame.u,WCKetteridge,
+System/hgame.u,WCKnightley,Ch6WizardCard
+System/hgame.u,WCLufkin,
+System/hgame.u,WCMaeve,
+System/hgame.u,WCMarjoribanks,
+System/hgame.u,WCMerlin,
+System/hgame.u,WCMerwyn,
+System/hgame.u,WCMontmorency,
+System/hgame.u,WCMopsus,
+System/hgame.u,WCMuldoon,
+System/hgame.u,WCNutcombe,
+System/hgame.u,WCOglethorpe,Grounds_Night | Grounds_hub
+System/hgame.u,WCOldridge,
+System/hgame.u,WCOliphant,
+System/hgame.u,WCOllerton,Adv8Forest
+System/hgame.u,WCParacelsus,Ch6WizardCard
+System/hgame.u,WCPeakes,
+System/hgame.u,WCPilliwickle,
+System/hgame.u,WCPinkstone,Ch6WizardCard
+System/hgame.u,WCPlatt,
+System/hgame.u,WCPlumpton,
+System/hgame.u,WCPlunkett,
+System/hgame.u,WCPo,
+System/hgame.u,WCPokeby,
+System/hgame.u,WCRastrick,
+System/hgame.u,WCRavenclaw,Ch6WizardCard
+System/hgame.u,WCSawbridge,
+System/hgame.u,WCScamander,
+System/hgame.u,WCShimpling,
+System/hgame.u,WCShingleton,
+System/hgame.u,WCSlytherin,Ch6WizardCard
+System/hgame.u,WCSmethwyck,
+System/hgame.u,WCStalk,
+System/hgame.u,WCStarkey,Adv1Willow
+System/hgame.u,WCStroulger,
+System/hgame.u,WCStump,
+System/hgame.u,WCSummerbee,
+System/hgame.u,WCSweeting,Grounds_Night | Grounds_hub
+System/hgame.u,WCSykes,Grounds_Night | Grounds_hub
+System/hgame.u,WCThruston,
+System/hgame.u,WCThurkell,
+System/hgame.u,WCToke,
+System/hgame.u,WCToothill,Grandstaircase_hub
+System/hgame.u,WCTremlett,
+System/hgame.u,WCTugwood,
+System/hgame.u,WCTwonk,
+System/hgame.u,WCUlric,
+System/hgame.u,WCVablatsky,
+System/hgame.u,WCWadcock,
+System/hgame.u,WCWaffling,
+System/hgame.u,WCWagtail,
+System/hgame.u,WCWarbeck,
+System/hgame.u,WCWellbeloved,
+System/hgame.u,WCWendelin,
+System/hgame.u,WCWenlock,
+System/hgame.u,WCWhitehorn,
+System/hgame.u,WCWildsmith,
+System/hgame.u,WCWintringham,
+System/hgame.u,WCWithers,
+System/hgame.u,WCWoodcroft,
+System/hgame.u,WCWright,
+System/hgame.u,WCYoudle,
+System/hgame.u,HarryShadow,
+System/hgame.u,Peeves,Grandstaircase_hub
+System/hgame.u,HallwayRunBoss,Adv11bSecrets
+System/hgame.u,BasiliskDie,
+System/hgame.u,BasiliskFawkes,Adv12Chamber
+System/hgame.u,BloodyBaron,Adv7SlythComRoom | Ch2Skurge | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,Crabbe,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Grandstaircase_hub | GreatHall_G | Quidditch
+System/hgame.u,Dobby,PrivetDr
+System/hgame.u,M212Button,
+System/hgame.u,HPath_H,
+System/hgame.u,HPath_G,
+System/hgame.u,HPath_F,
+System/hgame.u,HPath_E,
+System/hgame.u,HPath_D,
+System/hgame.u,HPath_C,
+System/hgame.u,HPath_B,
+System/hgame.u,HPath_A,
+System/hgame.u,CamTarget,Grandstaircase_hub
+System/hgame.u,BlockCamera,
+System/hgame.u,baseDialog,
+System/hgame.u,WillowWisps,Adv1Willow
+System/hgame.u,WillowRoot,
+System/hgame.u,WarnTrigger,
+System/hgame.u,TriggerTurnOnAllSpells,Ch7Gryffindor
+System/hgame.u,TriggerSpwnBsChrOnPPnt,
+System/hgame.u,TriggerShakeCamera,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv7SlythComRoom | Adv9Aragog
+System/hgame.u,TriggerSetBaseCharOnPatrolPath,Ch2Skurge
+System/hgame.u,TriggeredViewFlash,
+System/hgame.u,TriggerChangeActorProps,
+System/hgame.u,TriggerChangeActorMesh,
+System/hgame.u,StarsTrigger,
+System/hgame.u,SpellChallengeTrigger,
+System/hgame.u,SpawnThingy,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Grandstaircase_hub | Grounds_hub | PrivetDr | Quidditch
+System/hgame.u,ResolveHPointTies,Entryhall_hub
+System/hgame.u,ReroutePatrolPointTrigger,
+System/hgame.u,PuzzleTrigger,Adv6Goyle | Ch1Rictusempra | Ch6WizardCard
+System/hgame.u,PopupTrigger,Adv1Willow | Ch2Skurge | Ch3Diffindo | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,NoFallingDamageTrigger,Adv6Goyle
+System/hgame.u,NewMusicTrigger,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub | Quidditch | Quidditch_Intro
+System/hgame.u,LumosTrigger,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,LumosSparkles,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,JumpLineTrigger,
+System/hgame.u,hideTrigger,Adv1Willow
+System/hgame.u,HarryToGoyleTrigger,Adv7SlythComRoom | Entryhall_hub | Grandstaircase_hub | Grounds_hub
+System/hgame.u,giveTrigger,
+System/hgame.u,GiveHousePoints,
+System/hgame.u,FadeViewTrigger,Adv7SlythComRoom | FlyingFordCutScene
+System/hgame.u,EkocTrigger,Entryhall_hub
+System/hgame.u,DuelTrigger,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10
+System/hgame.u,DisableTrigger,Adv1Willow
+System/hgame.u,DestroyTrigger,Ch1Rictusempra
+System/hgame.u,ChristaTrigger1,Ch1Rictusempra | Ch3Diffindo
+System/hgame.u,CardLockTrigger,Grandstaircase_hub
+System/hgame.u,CameraTrigger,
+System/hgame.u,TreeSprite06,Adv6Goyle | Grounds_Night | Grounds_hub
+System/hgame.u,TreeSprite05,
+System/hgame.u,TreeSprite04,Adv6Goyle | Grounds_Night | Grounds_hub | PrivetDr
+System/hgame.u,TreeSprite03,
+System/hgame.u,TreeSprite2,Adv6Goyle | Grounds_Night | Grounds_hub
+System/hgame.u,TreeSprite01,Adv6Goyle | Grounds_Night | Grounds_hub | PrivetDr
+System/hgame.u,MapleTreeFull,Adv4Greenhouse | Adv6Goyle | Ch3Diffindo | Grounds_Night | Grounds_hub | Transition
+System/hgame.u,FirTreeThin,Grounds_Night | Grounds_hub | Transition
+System/hgame.u,FirTreeThick,Adv8Forest | Grounds_Night | Grounds_hub | Quidditch
+System/hgame.u,FirTreeMed,Grounds_Night | Grounds_hub
+System/hgame.u,FirTreeBig,
+System/hgame.u,BirchTree3,Ch3Diffindo | Grounds_Night | Grounds_hub
+System/hgame.u,BirchTree2,Adv6Goyle | Grounds_Night | Grounds_hub | Transition
+System/hgame.u,BirchTree1,
+System/hgame.u,StatusItemBitOGoyle,
+System/hgame.u,spellWeb,
+System/hgame.u,spellFire,
+System/hgame.u,QuidGoal,Quidditch | Quidditch_Intro
+System/hgame.u,QuidditchLessonDirector,Quidditch_Intro
+System/hgame.u,QuidditchKiosk,Grounds_hub
+System/hgame.u,QuidArmor,
+System/hgame.u,Quaffle,Quidditch | Quidditch_Intro
+System/hgame.u,Chaser,Quidditch | Quidditch_Intro
+System/hgame.u,BroomQudditch,
+System/hgame.u,BEATER,Quidditch | Quidditch_Intro
+System/hgame.u,WWellOrangeBottle,
+System/hgame.u,WindCloud,
+System/hgame.u,WiggentreeBark_BAfalse,
+System/hgame.u,WhompedAngliaLow,
+System/hgame.u,WaterPuddle,Grandstaircase_hub
+System/hgame.u,wallsconceCh,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv7SlythComRoom | Entryhall_hub
+System/hgame.u,ToolsWateringCan,Adv4Greenhouse | Adv6Goyle | Ch3Diffindo | Grounds_hub
+System/hgame.u,ThunderClouds,
+System/hgame.u,Sundial,Adv4Greenhouse | Ch3Diffindo | Grounds_Night | Grounds_hub
+System/hgame.u,SpongifyTarget,Adv11aCorridor | Adv11bSecrets | Adv8Forest | BeanRewardRoom | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,SignsArrowFlipendo,Adv8Forest
+System/hgame.u,ShowerHead,Adv4Greenhouse | Grounds_hub
+System/hgame.u,SecretLightRays,Adv1Willow
+System/hgame.u,SculptureClawFoot,
+System/hgame.u,RiddlesDiary,Adv12Chamber | Grandstaircase_hub
+System/hgame.u,Perch,Grandstaircase_hub
+System/hgame.u,Padlock,Adv3DungeonQuest | Adv6Goyle | Ch6WizardCard | Ch7Gryffindor
+System/hgame.u,NorrisTorch,Grandstaircase_hub
+System/hgame.u,MushroomLightBlue,Adv9Aragog
+System/hgame.u,MushroomLight,Adv9Aragog
+System/hgame.u,MrytleSink,Grandstaircase_hub
+System/hgame.u,LightRayBig,Adv3DungeonQuest | Adv9Aragog | Ch2Skurge | Ch4Spongify | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,LessonBackground,
+System/hgame.u,LampWall,Adv6Goyle | Ch1Rictusempra | Grounds_hub | PrivetDr
+System/hgame.u,LampEntrance,Adv4Greenhouse | Entryhall_hub | Grandstaircase_hub | PrivetDr
+System/hgame.u,JellybeanLowRes,
+System/hgame.u,JarWiggentreeBark,
+System/hgame.u,JarPotionIngredient2,Adv3DungeonQuest | Adv6Goyle | Entryhall_hub | Grounds_hub
+System/hgame.u,JarPotionIngredient1,Adv3DungeonQuest | Entryhall_hub | Grounds_hub
+System/hgame.u,JarPotionGreen,Adv3DungeonQuest | Adv6Goyle | Entryhall_hub | Grandstaircase_hub | Grounds_hub
+System/hgame.u,JarPotionBrown,Adv3DungeonQuest | Adv7SlythComRoom | Entryhall_hub | Grandstaircase_hub | Grounds_hub
+System/hgame.u,JarFlobberwormMucus,
+System/hgame.u,JarBeans,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10
+System/hgame.u,ImpHome,Adv11aCorridor | Adv11bSecrets | Adv8Forest | Ch4Spongify
+System/hgame.u,HorklumpsLump,
+System/hgame.u,HogFrontTorch_WithFlame,Adv1Willow | Grounds_Night | Transition
+System/hgame.u,harrybed,PrivetDr
+System/hgame.u,hanginglampGS,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | GreatHall_G
+System/hgame.u,Gryf_Sword,Adv12Chamber
+System/hgame.u,GnomeHome,Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch7Gryffindor | Grandstaircase_hub | Grounds_hub
+System/hgame.u,FordAngliaDamagedLow,Adv1Willow
+System/hgame.u,FordAngliaDamaged,
+System/hgame.u,FordAnglia,Adv9Aragog
+System/hgame.u,FoodPeevesApple,
+System/hgame.u,FlobberwormMucus_BAfalse,
+System/hgame.u,FlipendoVaseMingBroken,
+System/hgame.u,FlipendoVaseMing,
+System/hgame.u,FlipendoVaseGreenBroken,
+System/hgame.u,FlipendoVaseGreen,
+System/hgame.u,FlipendoVaseBronzeBroken,
+System/hgame.u,FinalStar,Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch7Gryffindor
+System/hgame.u,FawkesPerch,Grandstaircase_hub
+System/hgame.u,FawkesAshes,Grandstaircase_hub
+System/hgame.u,DishesPeevesSpoon,
+System/hgame.u,DishesPeevesPot,
+System/hgame.u,DishesHagridTeaPot,
+System/hgame.u,DishesHagridTeaCup,
+System/hgame.u,DishesGoblet,Adv3DungeonQuest | Adv6Goyle
+System/hgame.u,DiffindoWeb3,Adv11aCorridor | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch3Diffindo | Ch6WizardCard | Ch7Gryffindor
+System/hgame.u,DiffindoWeb2,Adv11aCorridor | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch3Diffindo | Ch7Gryffindor
+System/hgame.u,DiffindoWeb1,Adv11aCorridor | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Entryhall_hub
+System/hgame.u,DiffindoVines,Adv11bSecrets | Adv4Greenhouse | Adv6Goyle | Adv8Forest | BeanRewardRoom | Ch3Diffindo | Grounds_Night | Grounds_hub
+System/hgame.u,DiffindoRope256,Adv6Goyle | Adv8Forest | Ch3Diffindo | Ch6WizardCard | Ch7Gryffindor
+System/hgame.u,DiffindoRope128,Adv11bSecrets | Adv6Goyle | Adv7SlythComRoom | Ch3Diffindo | Ch6WizardCard | Ch7Gryffindor | Entryhall_hub
+System/hgame.u,DiffindoRope64,Adv11aCorridor | Adv11bSecrets | Adv4Greenhouse | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,DiffindoRoots,Adv8Forest | Ch3Diffindo | Grounds_Night | Grounds_hub
+System/hgame.u,ChristmasTree,
+System/hgame.u,ChristmasOrnamentStar,
+System/hgame.u,ChristmasOrnamentBird,
+System/hgame.u,ChristmasOrnamentBall,
+System/hgame.u,ChestWood,Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch3Diffindo | Ch4Spongify | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | Sepia_Hallway
+System/hgame.u,ChestIron,Adv11aCorridor | Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch4Spongify | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,ChestGold,Adv11aCorridor | Adv11bSecrets | Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch4Spongify | Entryhall_hub
+System/hgame.u,ChandalierTwoTier,
+System/hgame.u,ChandalierThreeTier,Ch4Spongify
+System/hgame.u,ChandalierSingleTier,Ch3Diffindo
+System/hgame.u,ChallengeStarFinal,
+System/hgame.u,ChallengeStar,Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch7Gryffindor
+System/hgame.u,CauldronTeacher,Grandstaircase_hub
+System/hgame.u,CauldronStudent,Adv3DungeonQuest | Entryhall_hub
+System/hgame.u,CauldronSmall,Adv3DungeonQuest | Adv7SlythComRoom | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,CartMiners,Adv6Goyle
+System/hgame.u,CandlesWallTripleCandle,Adv3DungeonQuest | Adv7SlythComRoom | BeanRewardRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch6WizardCard | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,CandlesWallSingleCandle,Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Ch1Rictusempra | Ch2Skurge | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub | PrivetDr
+System/hgame.u,CandlesTableSingleCandle,Adv3DungeonQuest | Adv6Goyle | Ch2Skurge | Ch4Spongify | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,CandlesTableDoubleCandle,Grandstaircase_hub
+System/hgame.u,CandlesPlainCandle,Adv3DungeonQuest | Arena | BeanRewardRoom | Ch2Skurge | Ch3Diffindo | Ch7Gryffindor | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G
+System/hgame.u,CandlesFloorTrippleCandle_Sepia,Sepia_Hallway
+System/hgame.u,CandlesFloorSingleCandle,Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,CandleF_Sepia,Sepia_Hallway
+System/hgame.u,BugCave,
+System/hgame.u,BoulderChase,Adv11bSecrets
+System/hgame.u,Boulder,
+System/hgame.u,BottlePotionPurple,Adv3DungeonQuest | Adv6Goyle | Entryhall_hub
+System/hgame.u,BottlePotionOrange,Adv3DungeonQuest | Entryhall_hub
+System/hgame.u,BottlePotionGreen2,Adv3DungeonQuest | Entryhall_hub
+System/hgame.u,BottlePotionGreen1,Adv3DungeonQuest | Entryhall_hub
+System/hgame.u,BottlePotionEmpty,Adv3DungeonQuest | Adv6Goyle | Entryhall_hub | Grounds_hub
+System/hgame.u,BottlePotionBlue,Adv3DungeonQuest | Adv6Goyle
+System/hgame.u,Boomslang,Adv4Greenhouse
+System/hgame.u,BooksTablePedestal,Adv6Goyle | Adv7SlythComRoom | Grandstaircase_hub
+System/hgame.u,BooksSmallBook,Adv3DungeonQuest | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,BooksSaveBook,
+System/hgame.u,BooksPeevesThrow,
+System/hgame.u,BooksOwlBookendBooks,Adv3DungeonQuest | Adv6Goyle | Grandstaircase_hub
+System/hgame.u,BooksLargeGroup1,Grandstaircase_hub
+System/hgame.u,BooksFourStacked,Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Entryhall_hub | Grandstaircase_hub | Grounds_hub
+System/hgame.u,BooksFloorPedestal,Grandstaircase_hub
+System/hgame.u,BooksBookRow1,Adv3DungeonQuest | Entryhall_hub | Grandstaircase_hub | PrivetDr
+System/hgame.u,BooksBigFlitwickBook,Adv6Goyle | Adv7SlythComRoom | Grandstaircase_hub | Grounds_hub
+System/hgame.u,Bicorn,Adv3DungeonQuest
+System/hgame.u,BathroomToiletTank,Grandstaircase_hub
+System/hgame.u,BathroomToilet,Grandstaircase_hub
+System/hgame.u,BathroomSink,
+System/hgame.u,BarrelMiners,Adv6Goyle
+System/hgame.u,ArmTorchWithFire,Adv3DungeonQuest | Ch1Rictusempra | Entryhall_hub
+System/hgame.u,ArmTorch_Sepia,Sepia_Hallway
+System/hgame.u,PlantsWindowBox,Adv4Greenhouse | Adv6Goyle | Ch3Diffindo
+System/hgame.u,PlantsHangingPlant1,Adv4Greenhouse | Grounds_hub
+System/hgame.u,PlantsFlowerYellow,Adv4Greenhouse | Adv6Goyle | Ch3Diffindo | Grounds_hub
+System/hgame.u,PlantsFlowerRed,Adv4Greenhouse | Adv6Goyle | Grounds_hub
+System/hgame.u,PlantsEmptyPot,Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Ch3Diffindo | Grounds_hub
+System/hgame.u,PlantsCactus1,Adv4Greenhouse | Adv6Goyle | Ch3Diffindo | Grounds_hub
+System/hgame.u,PlantsBushSprite05,PrivetDr
+System/hgame.u,PlantsBushSprite04,PrivetDr
+System/hgame.u,PlantsBushSprite03,PrivetDr
+System/hgame.u,PlantsBushSprite02,PrivetDr
+System/hgame.u,PlantsBushSprite01,Adv6Goyle | PrivetDr
+System/hgame.u,PlantsBushDragon,Grounds_hub
+System/hgame.u,ForestFlower,Adv4Greenhouse | Adv8Forest
+System/hgame.u,ForestFern4,Adv4Greenhouse | Adv8Forest | Adv9Aragog | Grounds_Night | Grounds_hub
+System/hgame.u,ForestFern3b,Adv8Forest | Adv9Aragog | Grounds_Night | Grounds_hub
+System/hgame.u,ForestFern3,Adv4Greenhouse | Adv8Forest | Adv9Aragog | Grounds_Night | Grounds_hub
+System/hgame.u,ForestFern2,Adv4Greenhouse | Adv8Forest | Adv9Aragog | Grounds_Night | Grounds_hub
+System/hgame.u,ForestFern1,Adv4Greenhouse | Adv8Forest | Adv9Aragog | Grounds_Night | Grounds_hub
+System/hgame.u,ForestBush,
+System/hgame.u,WizDuelKiosk,Entryhall_hub
+System/hgame.u,WizCardTest,
+System/hgame.u,TestChar,
+System/hgame.u,SpikyPlantStem,
+System/hgame.u,SpikyPlantHeadSpikes,
+System/hgame.u,SpiderDead,
+System/hgame.u,SpellBallTrail,
+System/hgame.u,SnakeRay,
+System/hgame.u,SnakeHead,Adv12Chamber
+System/hgame.u,Snake,Arena
+System/hgame.u,SavePoint,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,PlantPotSpawn,Adv4Greenhouse | Ch3Diffindo
+System/hgame.u,Pig,Grandstaircase_hub | Grounds_hub
+System/hgame.u,OilCanSpawn,Adv4Greenhouse | Ch3Diffindo
+System/hgame.u,MusicBoxSpawn,Ch2Skurge | Ch4Spongify | Grandstaircase_hub
+System/hgame.u,MucusSpawn,Adv11aCorridor | Adv11bSecrets | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Entryhall_hub
+System/hgame.u,Knightspawn,Adv1Willow | Adv7SlythComRoom | Ch2Skurge | Ch3Diffindo | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,JewelBoxSpawn,Ch2Skurge | Ch3Diffindo | Grandstaircase_hub
+System/hgame.u,InvisibleSpawn,Ch2Skurge | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,gargoyle,Adv11aCorridor | Adv11bSecrets | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub
+System/hgame.u,FireflyActor,
+System/hgame.u,EctoplasmaBIG,Adv11aCorridor | Adv3DungeonQuest | Adv7SlythComRoom | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,Ectoblob,Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Ch2Skurge
+System/hgame.u,Ectobeast,
+System/hgame.u,Doxie1,
+System/hgame.u,Despawner,Adv11aCorridor | Adv11bSecrets | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch7Gryffindor | Grandstaircase_hub | Grounds_hub
+System/hgame.u,DecanterSpawn,Ch2Skurge | Ch4Spongify | Grandstaircase_hub
+System/hgame.u,DebrisGenerator,Adv11aCorridor | Adv11bSecrets
+System/hgame.u,CreatureGenerator,Entryhall_hub | Grandstaircase_hub | Grounds_Night | Grounds_hub | PrivetDr
+System/hgame.u,CigarBoxSpawn,Ch2Skurge | Ch4Spongify | Grandstaircase_hub
+System/hgame.u,ChLightRay,Adv12Chamber
+System/hgame.u,Basilisk3,
+System/hgame.u,Basilisk2,
+System/hgame.u,BarkSpawn,Adv11aCorridor | Adv11bSecrets | Adv3DungeonQuest | Adv7SlythComRoom | Ch2Skurge | Ch4Spongify | Entryhall_hub
+System/hgame.u,AragogWebBase,
+System/hgame.u,AragogWeb,Adv8Forest | Adv9Aragog
+System/hgame.u,FEOptionsPage,
+System/hgame.u,baseSpellPage,
+System/hgame.u,GoldCardTimerManager,Ch6WizardCard
+System/hgame.u,BeanRoomTimerManager,BeanRewardRoom
+System/hgame.u,PixieDustFloating,
+System/hgame.u,PixieDust,
+System/hgame.u,MovingClouds,
+System/hgame.u,FlyingFordTown,
+System/hgame.u,FlyingFordSafe,
+System/hgame.u,AragogWebFX,Adv9Aragog
+System/hgame.u,TableWoodSquare,Adv6Goyle | Ch2Skurge | Ch4Spongify
+System/hgame.u,TableWoodRound,Ch2Skurge | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,TableWoodRectangle2,Adv4Greenhouse | Adv6Goyle | Ch2Skurge | Ch3Diffindo | Ch7Gryffindor | Entryhall_hub | Grounds_Night | Grounds_hub
+System/hgame.u,TableWoodRectangle1,Adv3DungeonQuest | Adv6Goyle | Arena | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch7Gryffindor | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G
+System/hgame.u,TableVaseKO,Grandstaircase_hub
+System/hgame.u,TableTrestle,Adv6Goyle | Adv7SlythComRoom | Ch2Skurge | Ch3Diffindo | Ch7Gryffindor | Entryhall_hub | Grandstaircase_hub | PrivetDr
+System/hgame.u,TableRoundSlytherin,Adv7SlythComRoom
+System/hgame.u,tablelamp,PrivetDr
+System/hgame.u,TableHagrids,
+System/hgame.u,StoolsSortingHat,
+System/hgame.u,HutchSlytherin,Adv7SlythComRoom
+System/hgame.u,HutchHagrid,
+System/hgame.u,FootStool,Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Arena | Ch2Skurge | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G
+System/hgame.u,Dresser,PrivetDr
+System/hgame.u,DeskTeacher,Adv3DungeonQuest | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,DeskStudentWSeat,Grandstaircase_hub
+System/hgame.u,DeskStudent1,Adv3DungeonQuest | Ch2Skurge | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,DeskDumble,Grandstaircase_hub
+System/hgame.u,CouchSlytherin,Adv7SlythComRoom
+System/hgame.u,commonCouch,Entryhall_hub
+System/hgame.u,commonChair,Entryhall_hub
+System/hgame.u,CoatRack1,Ch2Skurge | Entryhall_hub
+System/hgame.u,ChairsWood1,Adv6Goyle | Adv7SlythComRoom | Entryhall_hub
+System/hgame.u,ChairsTeacher,Adv3DungeonQuest | Adv7SlythComRoom | Entryhall_hub | Grandstaircase_hub | PrivetDr
+System/hgame.u,ChairsSheetDraped,Adv6Goyle | Ch2Skurge
+System/hgame.u,ChairsRedCouch,Adv6Goyle
+System/hgame.u,ChairsRedComfy,Adv6Goyle | Ch7Gryffindor
+System/hgame.u,ChairsHagridsWood,
+System/hgame.u,ChairsHagridsLeather,
+System/hgame.u,ChairsDumbledoresThrone,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | GreatHall_G
+System/hgame.u,ChairLeatherSlytherin,Adv7SlythComRoom
+System/hgame.u,ChairDumble,Ch3Diffindo | Ch4Spongify | Grandstaircase_hub
+System/hgame.u,CabinetSupplyCase,Adv3DungeonQuest | Adv6Goyle | Adv7SlythComRoom | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,CabinetInfirmary,Grandstaircase_hub
+System/hgame.u,BooksFlourishStand,PrivetDr
+System/hgame.u,BookcaseGlassDoors,Adv3DungeonQuest | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,Blackboard1,Adv3DungeonQuest | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,BenchWithArms,Adv6Goyle | Ch3Diffindo | Ch4Spongify | Grandstaircase_hub
+System/hgame.u,BenchTrestle,Adv6Goyle | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,BenchTable,Entryhall_hub | GreatHall_G
+System/hgame.u,BenchHighBack,Adv6Goyle | Ch3Diffindo
+System/hgame.u,BedInfirmary,Grandstaircase_hub
+System/hgame.u,BedGryffindor,
+System/hgame.u,Armoire,Adv6Goyle | Ch2Skurge
+System/hgame.u,SpikyPlant,Adv4Greenhouse | Adv6Goyle | Ch3Diffindo
+System/hgame.u,orangesnailsp1,
+System/hgame.u,GNOME,Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch7Gryffindor | Grandstaircase_hub | Grounds_hub
+System/hgame.u,firecrabSmallNoStrafe,
+System/hgame.u,firecrabSmallNoFallCheck,
+System/hgame.u,firecrabLarge,Adv11aCorridor | Adv11bSecrets | Adv6Goyle | Ch4Spongify | Ch6WizardCard
+System/hgame.u,Bowtruckle,Adv4Greenhouse | Adv6Goyle | Adv8Forest | Ch3Diffindo
+System/hgame.u,TriggerEndDemo,
+System/hgame.u,WoodFirewoodContainer,Adv6Goyle | Adv7SlythComRoom | Grandstaircase_hub
+System/hgame.u,WoodFireplaceLogs,Adv7SlythComRoom | Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G
+System/hgame.u,VaseUrn,Grandstaircase_hub
+System/hgame.u,TrunkHogwarts1,Ch2Skurge | PrivetDr
+System/hgame.u,Trunk,Adv3DungeonQuest | Adv6Goyle | Ch2Skurge | PrivetDr
+System/hgame.u,ToolsMinersPick,Adv6Goyle | Ch2Skurge
+System/hgame.u,Telescope,
+System/hgame.u,StatueOwl,Grandstaircase_hub
+System/hgame.u,StatueHunchbackWitch,Ch2Skurge | Entryhall_hub
+System/hgame.u,StatueGregorySmarmy,Entryhall_hub | Grandstaircase_hub
+System/hgame.u,StatueDragon,Adv1Willow | Adv7SlythComRoom | Ch2Skurge | Grandstaircase_hub | Grounds_Night | Grounds_hub | Transition
+System/hgame.u,ScrollBox,Ch2Skurge | Grandstaircase_hub
+System/hgame.u,Salazar,Adv12Chamber
+System/hgame.u,Rope,Adv6Goyle | Ch2Skurge
+System/hgame.u,LockhartSt08,Ch1Rictusempra
+System/hgame.u,LockhartSt07,Ch1Rictusempra | Ch4Spongify
+System/hgame.u,LockhartSt06,Ch1Rictusempra | Grandstaircase_hub
+System/hgame.u,LockhartSt05,Ch1Rictusempra | Ch4Spongify
+System/hgame.u,LockhartSt04,Ch4Spongify
+System/hgame.u,LockhartSt03,Ch1Rictusempra
+System/hgame.u,LockhartSt02,Ch1Rictusempra
+System/hgame.u,LockhartSt01,Ch1Rictusempra | Ch4Spongify
+System/hgame.u,LockhartEisle,Ch4Spongify | Grandstaircase_hub
+System/hgame.u,Ladder,Adv3DungeonQuest | Adv6Goyle | Ch2Skurge | Grandstaircase_hub
+System/hgame.u,FramesEmpty,Adv3DungeonQuest | Adv6Goyle | Ch2Skurge
+System/hgame.u,facestatue,
+System/hgame.u,EaselB,Grandstaircase_hub
+System/hgame.u,EaselA,Grandstaircase_hub
+System/hgame.u,Easel,Ch2Skurge | Grandstaircase_hub
+System/hgame.u,DragonSkull,Adv3DungeonQuest | Ch2Skurge | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,DragonSkeleton,Grandstaircase_hub
+System/hgame.u,Dragonhead,Adv1Willow
+System/hgame.u,CrystalBall,Adv3DungeonQuest | Adv7SlythComRoom | Ch2Skurge | Grandstaircase_hub
+System/hgame.u,CorSnakehead,Adv11aCorridor | Adv11bSecrets
+System/hgame.u,BoxSmallWooden,Adv6Goyle | Grandstaircase_hub
+System/hgame.u,ArmorWholeSuit_Sepia,Sepia_Hallway
+System/hgame.u,ArmorHelmet,Grandstaircase_hub
+System/hgame.u,CutSceneMarker,
+System/hgame.u,CutMark,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Adv1Willow | Adv3DungeonQuest | Adv4Greenhouse | Adv6Goyle | Adv7SlythComRoom | Adv8Forest | Adv9Aragog | Arena | Ch1Rictusempra | Ch2Skurge | Ch3Diffindo | Ch4Spongify | Ch6WizardCard | Credits | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro | Sepia_Hallway | Transition | startup
+System/hgame.u,YoungAragog,Sepia_Hallway
+System/hgame.u,TomRiddleSepia,Sepia_Hallway
+System/hgame.u,TomRiddle,Adv12Chamber
+System/hgame.u,SortingHat,Grandstaircase_hub
+System/hgame.u,Snape,Grandstaircase_hub | Grounds_hub
+System/hgame.u,SlytherinPrefect,
+System/hgame.u,ProfMcGonagall,Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | Quidditch
+System/hgame.u,ProfDumbleDore,Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | Quidditch
+System/hgame.u,PinkLady,Entryhall_hub
+System/hgame.u,Percy,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G
+System/hgame.u,OliverWoodSnitch,Quidditch_Intro
+System/hgame.u,NorrisPetrified,Grandstaircase_hub
+System/hgame.u,NHNickPetrified,Grandstaircase_hub
+System/hgame.u,NHNick,Entryhall_hub | Grandstaircase_hub
+System/hgame.u,MrsNorris,Entryhall_hub | Grandstaircase_hub
+System/hgame.u,MoaningMyrtle,Grandstaircase_hub
+System/hgame.u,MadamePomfrey,Grandstaircase_hub
+System/hgame.u,LuciousMalfoy,Grandstaircase_hub | Grounds_Night | PrivetDr
+System/hgame.u,LockHarry,PrivetDr
+System/hgame.u,HermioneInfimary,Grandstaircase_hub
+System/hgame.u,HermioneCauldron,Grandstaircase_hub
+System/hgame.u,Hermione,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | Quidditch_Intro
+System/hgame.u,Hedwig,Ch4Spongify | Ch6WizardCard | Credits | Grounds_hub | PrivetDr
+System/hgame.u,HarryToGoyle,Grandstaircase_hub
+System/hgame.u,HarryIsGoyle,Grandstaircase_hub
+System/hgame.u,HarryHand,Grandstaircase_hub
+System/hgame.u,HarryFoot,Grandstaircase_hub
+System/hgame.u,HarryDiary,Grandstaircase_hub
+System/hgame.u,HarryAsGoyle,Grandstaircase_hub
+System/hgame.u,HarGin,Adv12Chamber
+System/hgame.u,HagridYoung,Sepia_Hallway
+System/hgame.u,Hagrid,Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_Night | Grounds_hub | PrivetDr | Quidditch
+System/hgame.u,Goyle,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | Quidditch
+System/hgame.u,GOldMaleSly2,Adv7SlythComRoom | Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr | Quidditch
+System/hgame.u,GOldMaleSly1,Adv7SlythComRoom | Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub
+System/hgame.u,GOldMaleRav1,Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub
+System/hgame.u,GOldMaleHuf1,Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr
+System/hgame.u,GOldMaleGry2,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr
+System/hgame.u,GMaleSly4,Adv7SlythComRoom | Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub
+System/hgame.u,GMaleSly3,Adv7SlythComRoom | Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | Quidditch
+System/hgame.u,GMaleRav3,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | Quidditch
+System/hgame.u,GMaleRav2,Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | Quidditch
+System/hgame.u,GMaleHuf3,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr
+System/hgame.u,GMaleHuf2,Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub
+System/hgame.u,GMaleGry4,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub
+System/hgame.u,GMaleGry3,Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub
+System/hgame.u,GinnyPrivet,PrivetDr
+System/hgame.u,GinnyLucious,PrivetDr
+System/hgame.u,Ginny,Adv12Chamber | Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub
+System/hgame.u,GFemSly4,Adv7SlythComRoom | Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr | Quidditch
+System/hgame.u,GFemSly3,Adv7SlythComRoom | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr | Quidditch
+System/hgame.u,GFemSly2,Adv7SlythComRoom | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | Quidditch
+System/hgame.u,GFemSly1,Adv7SlythComRoom | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr
+System/hgame.u,GFemRav3,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr | Quidditch
+System/hgame.u,GFemRav2,Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | Quidditch
+System/hgame.u,GFemRav1,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr | Quidditch
+System/hgame.u,GFemHuf3,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr
+System/hgame.u,GFemHuf2,Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr
+System/hgame.u,GFemHuf1,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub
+System/hgame.u,GFemGry4,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | Grounds_hub | PrivetDr
+System/hgame.u,GFemGry3,Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | Quidditch
+System/hgame.u,GFemGry2,Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | Quidditch
+System/hgame.u,GeorgeWeasley,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | Quidditch | Quidditch_Intro
+System/hgame.u,GenMale2,
+System/hgame.u,GenMale1,
+System/hgame.u,FredWeasley,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | Quidditch | Quidditch_Intro
+System/hgame.u,FordFlying,Adv1Willow | Credits | FlyingFordCutScene | PrivetDr
+System/hgame.u,Filch,Entryhall_hub | FlyingFordCutScene | Grandstaircase_hub
+System/hgame.u,Fawkes,Adv12Chamber
+System/hgame.u,fatfriar,Ch2Skurge | Entryhall_hub | Grandstaircase_hub
+System/hgame.u,DuelVendor,Entryhall_hub
+System/hgame.u,DracoSnake,Arena
+System/hgame.u,Draco,Adv7SlythComRoom | Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G | Grounds_hub | PrivetDr | Quidditch | Quidditch_Intro
+System/HPModels.u,HPMesh,
+System/HPModels.u,HPMeshActor,
+System/HPModels.u,LevShadow,
+System/HPModels.u,SavePointFloatBook,
+System/HPModels.u,SharedAnimsDigest,
+System/HPModels.u,skAragog,
+System/HPModels.u,skAragogAttack,
+System/HPModels.u,skAragogStickyWeb,
+System/HPModels.u,skAragogWeb,
+System/HPModels.u,skAragogWebBase,
+System/HPModels.u,skbarrel,
+System/HPModels.u,skbasilisk,
+System/HPModels.u,skbasilisk2,
+System/HPModels.u,skbasiliskDie,
+System/HPModels.u,skBasiliskFawkes,
+System/HPModels.u,skBeater,
+System/HPModels.u,skbellows,
+System/HPModels.u,skbloodybaron,
+System/HPModels.u,skBoeing747,
+System/HPModels.u,skboulder,
+System/HPModels.u,skBowtruckle,
+System/HPModels.u,skbronzecauldron,
+System/HPModels.u,skbronzechest,
+System/HPModels.u,skbucket,
+System/HPModels.u,skCHgrate,
+System/HPModels.u,skChickenLeg,
+System/HPModels.u,skCigarBox,
+System/HPModels.u,skcornishpixie,
+System/HPModels.u,skCrabbe,
+System/HPModels.u,skdecanter,
+System/HPModels.u,skdevilplant,
+System/HPModels.u,skdobby,
+System/HPModels.u,skDraco,
+System/HPModels.u,skDracoQuid,
+System/HPModels.u,skDracoSnake,
+System/HPModels.u,skdumbledore,
+System/HPModels.u,skectoblob,
+System/HPModels.u,skectoplasma,
+System/HPModels.u,skEctoplasmaBIG,
+System/HPModels.u,skectosplat,
+System/HPModels.u,skemptyplantpot,
+System/HPModels.u,skfatfriar,
+System/HPModels.u,skFawkes,
+System/HPModels.u,skFawkesPerch,
+System/HPModels.u,skFilch,
+System/HPModels.u,skfirecrab,
+System/HPModels.u,skFlobberWormMucus,
+System/HPModels.u,skFordFlying,
+System/HPModels.u,skForestBush,
+System/HPModels.u,skForestFern1,
+System/HPModels.u,skForestFern2,
+System/HPModels.u,skForestFern3,
+System/HPModels.u,skForestFern3b,
+System/HPModels.u,skForestFern4,
+System/HPModels.u,skForestFlower,
+System/HPModels.u,skFredWeasley,
+System/HPModels.u,skgargoyle,
+System/HPModels.u,skGeorgeWeasley,
+System/HPModels.u,skGeorgeWQuid,
+System/HPModels.u,skGinny,
+System/HPModels.u,skGinnyLucious,
+System/HPModels.u,skGinnyPrivet,
+System/HPModels.u,skgnome,
+System/HPModels.u,skgoldchest,
+System/HPModels.u,skGoyle,
+System/HPModels.u,skGryf_Sword,
+System/HPModels.u,skHagrid,
+System/HPModels.u,skHagridYoung,
+System/HPModels.u,skHarGin,
+System/HPModels.u,skHarry,
+System/HPModels.u,skharry_bottle,
+System/HPModels.u,skHarryAsGoyle,
+System/HPModels.u,skHarryDiary,
+System/HPModels.u,skHarryFoot,
+System/HPModels.u,skHarryHand,
+System/HPModels.u,skHarryIsGoyle,
+System/HPModels.u,skharryquid,
+System/HPModels.u,skHarryToGoyle,
+System/HPModels.u,skhermione,
+System/HPModels.u,skhermioneCauldron,
+System/HPModels.u,skHermioneInfimary,
+System/HPModels.u,skhorklumpchunk,
+System/HPModels.u,skhorklumps,
+System/HPModels.u,skhorklumpsHead,
+System/HPModels.u,skhorklumpsStem,
+System/HPModels.u,skhp2_genfemale1,
+System/HPModels.u,skhp2_genfemale2,
+System/HPModels.u,skhp2_genmale1,
+System/HPModels.u,skhp2_genmale2,
+System/HPModels.u,skimp,
+System/HPModels.u,skironchest,
+System/HPModels.u,skjewelbox,
+System/HPModels.u,skLockHarry,
+System/HPModels.u,sklog,
+System/HPModels.u,skLuciousMalfoy,
+System/HPModels.u,skMadamePomfrey,
+System/HPModels.u,skmoaningmyrtle,
+System/HPModels.u,skMrsNorris,
+System/HPModels.u,skmusicbox,
+System/HPModels.u,skNHNick,
+System/HPModels.u,skNHNickPetrified,
+System/HPModels.u,skNorrisPetrified,
+System/HPModels.u,skoilcan,
+System/HPModels.u,skOliverWood,
+System/HPModels.u,skOliverWoodQuid,
+System/HPModels.u,skOliverWoodSnitch,
+System/HPModels.u,skorangesnail,
+System/HPModels.u,skowlbarn,
+System/HPModels.u,skpeeves,
+System/HPModels.u,skPerch,
+System/HPModels.u,skPercy,
+System/HPModels.u,skPig,
+System/HPModels.u,skpinklady,
+System/HPModels.u,skPorcelainFrags,
+System/HPModels.u,skProfDumbledore,
+System/HPModels.u,skProfFlitwick,
+System/HPModels.u,skProfLockhart,
+System/HPModels.u,skProfMcGonagall,
+System/HPModels.u,skProfSnape,
+System/HPModels.u,skProfSprout,
+System/HPModels.u,skQuidGoal,
+System/HPModels.u,skQuidPlayerF,
+System/HPModels.u,skQuidPlayerM,
+System/HPModels.u,skron,
+System/HPModels.u,skSecretLightRays,
+System/HPModels.u,skSlytherinPrefect,
+System/HPModels.u,sksnake,
+System/HPModels.u,skSnitch,
+System/HPModels.u,skSortingHat,
+System/HPModels.u,skSpiderLarge,
+System/HPModels.u,skSpiderSmall,
+System/HPModels.u,skspikybushnothorns,
+System/HPModels.u,skSpikyPlant,
+System/HPModels.u,skSpikyPlantHeadSpikes,
+System/HPModels.u,skSpikyPlantSpike,
+System/HPModels.u,skSpikyPlantStem,
+System/HPModels.u,skSpongifyRug,
+System/HPModels.u,skstalactite,
+System/HPModels.u,skTableVaseKO,
+System/HPModels.u,skThunderClouds,
+System/HPModels.u,skTomRiddle,
+System/HPModels.u,skTomRiddleSepia,
+System/HPModels.u,skvenomous1,
+System/HPModels.u,skvenomous2,
+System/HPModels.u,skWand,
+System/HPModels.u,skWhompedAngliaLow,
+System/HPModels.u,skWhompingWIllow,
+System/HPModels.u,skWillowRoot,
+System/HPModels.u,skWillowWisps,
+System/HPModels.u,skWindCloud,
+System/HPModels.u,skwoodchest,
+System/HPModels.u,skYoungAragog,
+System/HPModels.u,DirectionFeet,
+System/HPModels.u,DirectionCamera,
+System/HPModels.u,BroomShadow,
+System/HPModels.u,_SharedAnims,
+System/HPParticle.u,AllSpellCast_FX,
+System/HPParticle.u,WizardCardFX,
+System/HPParticle.u,Fireworks,
+System/HPParticle.u,CauldronFX,
+System/HPParticle.u,Fire01,Adv11aCorridor | Adv12Chamber | Adv7SlythComRoom | Entryhall_hub
+System/HPParticle.u,PixieParticles,
+System/HPParticle.u,Dustclouds,
+System/HPParticle.u,WizardPickups,
+System/HPParticle.u,FlyingFord,
+System/HPParticle.u,SmokeExplo_01,
+System/HPParticle.u,HorklumpsFX,
+System/HPParticle.u,Reward01,
+System/HPParticle.u,Serpent_Fountain,Adv12Chamber
+System/HPParticle.u,Skurge_hit,
+System/HPParticle.u,TemplateSparkle01,
+System/HPParticle.u,FireHP2,Adv4Greenhouse | Adv7SlythComRoom | Ch3Diffindo
+System/HPParticle.u,Halo,
+System/HPParticle.u,SpellTarget,
+System/HPParticle.u,WaterShowerFX,
+System/HPParticle.u,WizCard_Explo,
+System/HPParticle.u,Wing_fly,
+System/HPParticle.u,WaterShwrFXWdBase,
+System/HPParticle.u,WaterShowerFXBase,
+System/HPParticle.u,DrawBadPoint,
+System/HPParticle.u,WaterBknSprayBase,
+System/HPParticle.u,GoodDrawPoint,
+System/HPParticle.u,Explosion_01,
+System/HPParticle.u,ParticleFadeFX,
+System/HPParticle.u,SilverSparkle01,
+System/HPParticle.u,Exep_Shield,
+System/HPParticle.u,Explosion_02,
+System/HPParticle.u,FallingWisps,
+System/HPParticle.u,FawkesExplosion,
+System/HPParticle.u,FawkesFire,Adv12Chamber
+System/HPParticle.u,FawkesToAshes,
+System/HPParticle.u,Ecto_fly,Adv7SlythComRoom
+System/HPParticle.u,firecracker,
+System/HPParticle.u,FireCrackerExplode,
+System/HPParticle.u,FireFlies,Ch6WizardCard
+System/HPParticle.u,Firefly2,Grounds_Night
+System/HPParticle.u,FireHP2_bigtorch1,Arena | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | Grandstaircase_hub | GreatHall_G
+System/HPParticle.u,FireHP2Sepia,
+System/HPParticle.u,FireSparks01,
+System/HPParticle.u,Fireworks1,
+System/HPParticle.u,Fireworks2,
+System/HPParticle.u,Fireworks3,
+System/HPParticle.u,Fireworks4,
+System/HPParticle.u,Fireworks5,
+System/HPParticle.u,Fireworks6,
+System/HPParticle.u,Fireworks7,
+System/HPParticle.u,Flin_book,
+System/HPParticle.u,Flip_book,
+System/HPParticle.u,Flip_fly,
+System/HPParticle.u,Flip_hit,
+System/HPParticle.u,Flip_react,
+System/HPParticle.u,Flip_wand,
+System/HPParticle.u,FluffyZ,
+System/HPParticle.u,FlyingClouds,
+System/HPParticle.u,Fordtrail,
+System/HPParticle.u,FSPlantFire,
+System/HPParticle.u,FSSeedFire,
+System/HPParticle.u,FSSeedSmoke,
+System/HPParticle.u,GhostTrail,
+System/HPParticle.u,GlassJarBreak,
+System/HPParticle.u,Godric_41_A,Ch6WizardCard
+System/HPParticle.u,Godric_41_B,
+System/HPParticle.u,GoldPickup,
+System/HPParticle.u,GoldSparkle01,
+System/HPParticle.u,Goldstar01,
+System/HPParticle.u,GoldstarFinal,
+System/HPParticle.u,GrateSteam,Adv11bSecrets
+System/HPParticle.u,DustCloud05_lrg,
+System/HPParticle.u,Harry_100_A,
+System/HPParticle.u,Harry_100_B,Ch6WizardCard
+System/HPParticle.u,Herpo_11_A,
+System/HPParticle.u,Herpo_11_B,Ch6WizardCard
+System/HPParticle.u,Hork01,
+System/HPParticle.u,Hork02,
+System/HPParticle.u,Hork03,
+System/HPParticle.u,Hork04,
+System/HPParticle.u,Incend_book,
+System/HPParticle.u,Incend_fly,
+System/HPParticle.u,Incend_hit,
+System/HPParticle.u,Incend_react,
+System/HPParticle.u,Incend_wand,
+System/HPParticle.u,Jellybean_Pickup,
+System/HPParticle.u,Jellyglow,
+System/HPParticle.u,Les_SpellShape,
+System/HPParticle.u,LessonSparks1,
+System/HPParticle.u,LessonSparks2,
+System/HPParticle.u,Levitate_Fly,
+System/HPParticle.u,levitate_hit,
+System/HPParticle.u,Levitate_hold,
+System/HPParticle.u,Levitate_react,
+System/HPParticle.u,Levitate_wand,
+System/HPParticle.u,Lock,
+System/HPParticle.u,Lumos_fly,
+System/HPParticle.u,Lumos_hit,
+System/HPParticle.u,Lumos_react,
+System/HPParticle.u,LumosLightFX,
+System/HPParticle.u,LumosPlatform,
+System/HPParticle.u,Paracelsus_15_A,Ch6WizardCard
+System/HPParticle.u,Paracelsus_15_B,Ch6WizardCard
+System/HPParticle.u,DustCloud04_med,
+System/HPParticle.u,Petri_book,
+System/HPParticle.u,Petri_fly,
+System/HPParticle.u,Petri_hit,
+System/HPParticle.u,Petri_react,
+System/HPParticle.u,Petri_wand,
+System/HPParticle.u,PixieExplode,
+System/HPParticle.u,PixieFloating,
+System/HPParticle.u,PixieFlying,
+System/HPParticle.u,PixieGroundDust,
+System/HPParticle.u,PixieHit,
+System/HPParticle.u,Potion_correct,
+System/HPParticle.u,Potion_flash,
+System/HPParticle.u,Potion_sparkle,
+System/HPParticle.u,Quaffle_FX,
+System/HPParticle.u,QuestionFX,
+System/HPParticle.u,RainBasic,Adv1Willow
+System/HPParticle.u,Repairo_book,
+System/HPParticle.u,Repairo_fly,
+System/HPParticle.u,Repairo_hit,
+System/HPParticle.u,Repairo_react,
+System/HPParticle.u,Repairo_wand,
+System/HPParticle.u,DustCloud03_med,
+System/HPParticle.u,RewardBronze,
+System/HPParticle.u,RewardFail,
+System/HPParticle.u,RewardSilver,
+System/HPParticle.u,Rictusempra_fly,
+System/HPParticle.u,Rictusempra_hit,
+System/HPParticle.u,Riddleblood,Adv12Chamber
+System/HPParticle.u,Ring1,
+System/HPParticle.u,Ring2,
+System/HPParticle.u,Ring3,
+System/HPParticle.u,Ring4,
+System/HPParticle.u,Ring5,
+System/HPParticle.u,Rockshatter,
+System/HPParticle.u,Salazar_48_A,
+System/HPParticle.u,Salazar_48_B,Ch6WizardCard
+System/HPParticle.u,SaveGameExplo,
+System/HPParticle.u,SB_FlyingLeaves,
+System/HPParticle.u,ScrollFX,
+System/HPParticle.u,secretdust,
+System/HPParticle.u,Serpent_2,
+System/HPParticle.u,Serpent_3,
+System/HPParticle.u,Serpentsoria,Arena
+System/HPParticle.u,SilverPickup,
+System/HPParticle.u,DustCloud02_small,
+System/HPParticle.u,SilverUnlock,
+System/HPParticle.u,Skurge_fly,
+System/HPParticle.u,Skurge_hit2,
+System/HPParticle.u,Skurge_hitHarry,
+System/HPParticle.u,Skurge_react,
+System/HPParticle.u,SkurgeSpell_hit,
+System/HPParticle.u,SleepFX,
+System/HPParticle.u,SmokeExplo_02,
+System/HPParticle.u,SmokeExplo_03,
+System/HPParticle.u,SmokeExplo_04,
+System/HPParticle.u,SnailTrailFX,
+System/HPParticle.u,SnakeHeadFlame,
+System/HPParticle.u,SnakeVenomFX,
+System/HPParticle.u,Snitch_FX,
+System/HPParticle.u,Snitch_Halo,
+System/HPParticle.u,Snow,Transition
+System/HPParticle.u,SorcererStoneFX,
+System/HPParticle.u,Spawn_flash_1,
+System/HPParticle.u,Spawn_flash_2,
+System/HPParticle.u,Spawn_flash_3,
+System/HPParticle.u,Spawn_flash_4,
+System/HPParticle.u,SpellbookFX,
+System/HPParticle.u,SpellDrawFX,
+System/HPParticle.u,SpellFireFX,
+System/HPParticle.u,SpellLearnFX,
+System/HPParticle.u,DustCloud01_tiny,
+System/HPParticle.u,SpellLessonHit,
+System/HPParticle.u,SpellLessonMiss,
+System/HPParticle.u,SpellShape_Aloh,
+System/HPParticle.u,SpellShape_Incend,
+System/HPParticle.u,SpellShape_Lumos,
+System/HPParticle.u,SpellShape_Wing,
+System/HPParticle.u,SpellTarget_Lock,
+System/HPParticle.u,SpellTarget_NonLock,
+System/HPParticle.u,SpellVoldStraightFX,
+System/HPParticle.u,SpellVoldTrackingFX,
+System/HPParticle.u,SpewingBlackInk,
+System/HPParticle.u,Spongify_Fly,
+System/HPParticle.u,Spongify_Hit,
+System/HPParticle.u,SpongifyFlash,
+System/HPParticle.u,Sticks1,
+System/HPParticle.u,Sticks2,
+System/HPParticle.u,Sticks3,
+System/HPParticle.u,SwordBlade2FX,
+System/HPParticle.u,SwordBladeFX,
+System/HPParticle.u,SwordFireball,
+System/HPParticle.u,Target2FX,
+System/HPParticle.u,TargetFX,
+System/HPParticle.u,TargetGlow,
+System/HPParticle.u,TomRiddleFX,
+System/HPParticle.u,TorchFire01,Adv11aCorridor | Adv11bSecrets | Entryhall_hub | Grandstaircase_hub
+System/HPParticle.u,TorchFire02,Adv11aCorridor | Adv11bSecrets | Adv12Chamber | Arena | Ch1Rictusempra | Duel01 | Duel02 | Duel03 | Duel04 | Duel05 | Duel06 | Duel07 | Duel08 | Duel09 | Duel10 | Entryhall_hub | GreatHall_G
+System/HPParticle.u,TorchFire03,Adv12Chamber | Ch3Diffindo
+System/HPParticle.u,TorchFire04,
+System/HPParticle.u,TorchFire05,Adv11aCorridor | Adv11bSecrets
+System/HPParticle.u,Verd_Book,
+System/HPParticle.u,Verd_fly,
+System/HPParticle.u,Verd_hit,
+System/HPParticle.u,VictoryFX,
+System/HPParticle.u,VoldBigFireBall,
+System/HPParticle.u,VoldEffectCircling,
+System/HPParticle.u,VoldEffectLob,
+System/HPParticle.u,WaterBknSpray,
+System/HPParticle.u,Dummyparticle,GreatHall_G
+System/HPParticle.u,WaterDrip,
+System/HPParticle.u,WaterDripCOS,Adv12Chamber
+System/HPParticle.u,duelRictusempra_hit,
+System/HPParticle.u,WaterShwrFXWd,
+System/HPParticle.u,WebDust,
+System/HPParticle.u,WebDustAragog,
+System/HPParticle.u,WebDustBase,
+System/HPParticle.u,WebDustBig,
+System/HPParticle.u,WebFx,
+System/HPParticle.u,WebFxAragog,
+System/HPParticle.u,WebFxBase,
+System/HPParticle.u,WebFxBig,
+System/HPParticle.u,duelRictusempra_fly,
+System/HPParticle.u,Wing_fly_overlay,
+System/HPParticle.u,Wing_hit,
+System/HPParticle.u,WizCard_Explo2,
+System/HPParticle.u,WizCardGiveFX,
+System/HPParticle.u,WizCardSpin,
+System/HPParticle.u,WizCrackSparkle,
+System/HPParticle.u,WrongFX,
+System/HPParticle.u,duelMimblewimble_hit,
+System/HPParticle.u,duelMimblewimble_fly,
+System/HPParticle.u,duelExpelliarmus_hit,
+System/HPParticle.u,duelExpelliarmus_fly,
+System/HPParticle.u,Doxie_fx,
+System/HPParticle.u,DobbyBurst,
+System/HPParticle.u,DizzyStars,
+System/HPParticle.u,Diffindo_WebFx,
+System/HPParticle.u,Diffindo_ropeFx,
+System/HPParticle.u,Diffindo_LeavesFx,
+System/HPParticle.u,Diffindo_hit,
+System/HPParticle.u,Diffindo_Fly,
+System/HPParticle.u,DeathTorch,Ch2Skurge
+System/HPParticle.u,CursorFX,
+System/HPParticle.u,CrabSmoke,
+System/HPParticle.u,Crabfireball,
+System/HPParticle.u,Crabfire3,
+System/HPParticle.u,Crabfire2,
+System/HPParticle.u,Crabfire,
+System/HPParticle.u,CloudWind,
+System/HPParticle.u,CloudPuffs,PrivetDr
+System/HPParticle.u,ChocoFrog,
+System/HPParticle.u,ChessTrail,
+System/HPParticle.u,ChessExplo,Adv7SlythComRoom
+System/HPParticle.u,Cauldron_Violet,
+System/HPParticle.u,Cauldron_Victory,
+System/HPParticle.u,Cauldron_Orange,
+System/HPParticle.u,Cauldron_Neutral,Grandstaircase_hub
+System/HPParticle.u,Cauldron_Mixed,Grandstaircase_hub
+System/HPParticle.u,Cauldron_Green,
+System/HPParticle.u,Cauldron_Blue,
+System/HPParticle.u,Carlotta_40_B,
+System/HPParticle.u,Carlotta_40_A,Ch6WizardCard
+System/HPParticle.u,BronzeStamina,
+System/HPParticle.u,BronzeSparkle01,
+System/HPParticle.u,BronzePickup,
+System/HPParticle.u,BoulderTrail,
+System/HPParticle.u,BoomslangFX,
+System/HPParticle.u,Bludger_Halo,
+System/HPParticle.u,Bludger_FX,Adv7SlythComRoom
+System/HPParticle.u,Bicorn,Adv3DungeonQuest
+System/HPParticle.u,BeansC,
+System/HPParticle.u,BeansB,
+System/HPParticle.u,BeansA,
+System/HPParticle.u,BasilEyeSmoke,
+System/HPParticle.u,BasilEyeGlow,Arena
+System/HPParticle.u,BasaliskHellFire,
+System/HPParticle.u,badkeys,
+System/HPParticle.u,BadDrawPoint,
+System/HPParticle.u,avifors_wand,
+System/HPParticle.u,Avifors_react,
+System/HPParticle.u,avifors_hit,
+System/HPParticle.u,avifors_fly,
+System/HPParticle.u,avif_book,
+System/HPParticle.u,AragogAttackFx,
+System/HPParticle.u,Aloh_hit,
+System/HPParticle.u,Aloh_Fly,
+System/HPParticle.u,Aloh_Book,
+System/HPParticle.u,Albus_101_B,Ch6WizardCard
+System/HPParticle.u,Albus_101_A,Ch6WizardCard
+System/HProps.u,skArmoire,
+System/HProps.u,skArmorHelmet,
+System/HProps.u,skArmorWholeSuit,
+System/HProps.u,skArmorWholeSuitSepia,
+System/HProps.u,skArmTorch,
+System/HProps.u,skArmTorchSepia,
+System/HProps.u,skBarrelMiners,
+System/HProps.u,skBathroomSink,
+System/HProps.u,skBathroomToilet,
+System/HProps.u,skBathroomToiletTank,
+System/HProps.u,skBeanBrown,
+System/HProps.u,skBeanDkBlue,
+System/HProps.u,skBeanMauve,
+System/HProps.u,skBeanOrnge,
+System/HProps.u,skBeanYellowy,
+System/HProps.u,skBedGryffindor,
+System/HProps.u,skBedInfirmary,
+System/HProps.u,skBenchHighBack,
+System/HProps.u,skBenchTable,
+System/HProps.u,skBenchTrestle,
+System/HProps.u,skBenchWithArms,
+System/HProps.u,skBicorn,
+System/HProps.u,skBirchTree1,
+System/HProps.u,skBirchTree2,
+System/HProps.u,skBirchTree3,
+System/HProps.u,skBlackboard1,
+System/HProps.u,skBlackboardQuidditch,
+System/HProps.u,skBlackboardWizDuel,
+System/HProps.u,skBlueJellyBean,
+System/HProps.u,skBookcaseGlassDoors,
+System/HProps.u,skBooksBigFlitwickBook,
+System/HProps.u,skBooksBookRow1,
+System/HProps.u,skBooksFloorPedestal,
+System/HProps.u,skBooksFlourishStand,
+System/HProps.u,skBooksFourStacked,
+System/HProps.u,skBooksLargeGroup1,
+System/HProps.u,skBooksOwlBookendBooks,
+System/HProps.u,skBooksPeevesThrow,
+System/HProps.u,skBooksSaveBook,
+System/HProps.u,skBooksSmallBook,
+System/HProps.u,skBooksTablePedestal,
+System/HProps.u,skBoomSlang,
+System/HProps.u,skBottlePotionBlue,
+System/HProps.u,skBottlePotionEmpty,
+System/HProps.u,skBottlePotionGreen1,
+System/HProps.u,skBottlePotionGreen2,
+System/HProps.u,skBottlePotionOrange,
+System/HProps.u,skBottlePotionPurple,
+System/HProps.u,skBoxSmallWooden,
+System/HProps.u,skBroomHoop,
+System/HProps.u,skBroomQudditch,
+System/HProps.u,skBugCave,
+System/HProps.u,skCabinetInfirmary,
+System/HProps.u,skCabinetSupplyCase,
+System/HProps.u,skCandlesFloorSingleCandle,
+System/HProps.u,skCandlesFloorTrippleCandle,
+System/HProps.u,skCandlesFloorTrippleCandleSepia,
+System/HProps.u,skCandlesPlainCandle,
+System/HProps.u,skCandlesTableDoubleCandle,
+System/HProps.u,skCandlesTableSingleCandle,
+System/HProps.u,skCandlesWallSingleCandle,
+System/HProps.u,skCandlesWallTripleCandle,Adv7SlythComRoom
+System/HProps.u,skCartMiners,
+System/HProps.u,skCauldronSmall,
+System/HProps.u,skCauldronStudent,
+System/HProps.u,skCauldronTeacher,
+System/HProps.u,skChairDumble,
+System/HProps.u,skChairLeatherSlytherin,
+System/HProps.u,skChairsDumbledoresThrone,
+System/HProps.u,skChairsHagridsLeather,
+System/HProps.u,skChairsHagridsWood,
+System/HProps.u,skChairsRedComfy,
+System/HProps.u,skChairsRedCouch,
+System/HProps.u,skChairsSheetDraped,
+System/HProps.u,skChairsTeacher,
+System/HProps.u,skChairsWood1,
+System/HProps.u,skChallengeStar,
+System/HProps.u,skChallengeStarFinal,
+System/HProps.u,skChandalierSingleTier,
+System/HProps.u,skChandalierThreeTier,
+System/HProps.u,skChandalierTwoTier,
+System/HProps.u,skChLightRay,
+System/HProps.u,skChocolateFrog,
+System/HProps.u,skChristmasOrnamentBall,
+System/HProps.u,skChristmasOrnamentBird,
+System/HProps.u,skChristmasOrnamentStar,
+System/HProps.u,skChristmasTree,
+System/HProps.u,skCoatRack1,
+System/HProps.u,skcommonChair,
+System/HProps.u,skcommonCouch,
+System/HProps.u,skCorSnakehead,
+System/HProps.u,skCouchSlytherin,
+System/HProps.u,skCrystalBall,
+System/HProps.u,skCutSceneMarker,
+System/HProps.u,skDeskDumble,
+System/HProps.u,skDeskStudent1,
+System/HProps.u,skDeskStudentWSeat,
+System/HProps.u,skDeskTeacher,
+System/HProps.u,skDiffindoRoots,
+System/HProps.u,skDiffindoRope64,
+System/HProps.u,skDiffindoRope128,
+System/HProps.u,skDiffindoRope256,
+System/HProps.u,skDiffindoVines,
+System/HProps.u,skDiffindoWeb1,
+System/HProps.u,skDiffindoWeb2,
+System/HProps.u,skDiffindoWeb3,
+System/HProps.u,skDishesGoblet,
+System/HProps.u,skDishesHagridTeaCup,
+System/HProps.u,skDishesHagridTeaPot,
+System/HProps.u,skDishesPeevesPot,
+System/HProps.u,skDishesPeevesSpoon,
+System/HProps.u,skDragonHead,
+System/HProps.u,skDragonSkeleton,
+System/HProps.u,skDragonSkull,
+System/HProps.u,skDresser,
+System/HProps.u,skEasel,
+System/HProps.u,skEaselA,
+System/HProps.u,skEaselB,
+System/HProps.u,skfacestatue,
+System/HProps.u,skFawkesAshes,
+System/HProps.u,skFirTreeBig,
+System/HProps.u,skFirTreeMed,
+System/HProps.u,skFirTreeThick,
+System/HProps.u,skFirTreeThin,
+System/HProps.u,skFlipendoVaseBronze,
+System/HProps.u,skFlipendoVaseBronzeBroken,
+System/HProps.u,skFlipendoVaseBronzeShard,
+System/HProps.u,skFlipendoVaseGreen,
+System/HProps.u,skFlipendoVaseGreenBroken,
+System/HProps.u,skFlipendoVaseGreenShard,
+System/HProps.u,skFlipendoVaseMing,
+System/HProps.u,skFlipendoVaseMingBroken,
+System/HProps.u,skFlipendoVaseMingShard,
+System/HProps.u,skFoodPeevesApple,
+System/HProps.u,skFootStool,
+System/HProps.u,skFordAnglia,
+System/HProps.u,skFordAngliaDamaged,
+System/HProps.u,skFordAngliaDamagedLow,
+System/HProps.u,skFramesEmpty,
+System/HProps.u,skGnomeHome,
+System/HProps.u,skGreenJellyBean,
+System/HProps.u,skGreenPurpleCheckerBean,
+System/HProps.u,skhanginglampGS,
+System/HProps.u,skharrybed,
+System/HProps.u,skHogFrontTorch,
+System/HProps.u,skHutchHagrid,
+System/HProps.u,skHutchSlytherin,
+System/HProps.u,skImpHome,
+System/HProps.u,skJarBeans,
+System/HProps.u,skJarFlobberwormMucus,
+System/HProps.u,skJarPotionBrown,
+System/HProps.u,skJarPotionGreen,
+System/HProps.u,skJarPotionIngredient1,
+System/HProps.u,skJarPotionIngredient2,
+System/HProps.u,skJarWiggentreeBark,
+System/HProps.u,skJellybean,
+System/HProps.u,skJellybeanLowRes,
+System/HProps.u,skKnight,
+System/HProps.u,skLadder,
+System/HProps.u,skLampEntrance,
+System/HProps.u,skLampWall,
+System/HProps.u,skLightRay,
+System/HProps.u,skLightRayBig,
+System/HProps.u,skLockhartEisle,
+System/HProps.u,skLockhartSt01,
+System/HProps.u,skLockhartSt02,
+System/HProps.u,skLockhartSt03,
+System/HProps.u,skLockhartSt04,
+System/HProps.u,skLockhartSt05,
+System/HProps.u,skLockhartSt06,
+System/HProps.u,skLockhartSt07,
+System/HProps.u,skLockhartSt08,
+System/HProps.u,skMapleTreeFull,
+System/HProps.u,skMrytleSink,
+System/HProps.u,SkMushroomLight,
+System/HProps.u,skMushroomLightBlue,
+System/HProps.u,skNorrisTorch,
+System/HProps.u,skPadlock,
+System/HProps.u,skPlantsBushDragon,
+System/HProps.u,skPlantsCactus1,
+System/HProps.u,skPlantsEmptyPot,
+System/HProps.u,skPlantsFlowerRed,
+System/HProps.u,skPlantsFlowerYellow,
+System/HProps.u,skPlantsHangingPlant1,
+System/HProps.u,skPlantsWindowBox,
+System/HProps.u,skQuidArmor,
+System/HProps.u,skQuidditchBludger,
+System/HProps.u,skQuidditchQuaffle,
+System/HProps.u,skRedBlackStripeBean,
+System/HProps.u,skRiddlesDiary,
+System/HProps.u,skRope,
+System/HProps.u,skSalazar,
+System/HProps.u,skScrollBox,
+System/HProps.u,skSculptureClawFoot,
+System/HProps.u,skSheetTest,
+System/HProps.u,skSheetTest1,
+System/HProps.u,skShowerHead,
+System/HProps.u,skSignsArrowFlipendo,
+System/HProps.u,skSnakeBeam,
+System/HProps.u,skSnakeHead,
+System/HProps.u,skSnakeRay,
+System/HProps.u,skSpellBall,
+System/HProps.u,skSpottedJellyBean,
+System/HProps.u,skStatueDragon,
+System/HProps.u,skStatueGregorySmarmy,Adv7SlythComRoom
+System/HProps.u,skStatueHunchbackWitch,Adv7SlythComRoom
+System/HProps.u,skStatueOwl,
+System/HProps.u,skStoolsSortingHat,
+System/HProps.u,skSundial,
+System/HProps.u,skTableHagrids,
+System/HProps.u,sktablelamp,
+System/HProps.u,skTableRoundSlytherin,
+System/HProps.u,skTableTrestle,
+System/HProps.u,skTableWoodRectangle1,
+System/HProps.u,skTableWoodRectangle2,
+System/HProps.u,skTableWoodRound,
+System/HProps.u,skTableWoodSquare,
+System/HProps.u,skTelescope,
+System/HProps.u,skTitleTest,
+System/HProps.u,skToolsMinersPick,
+System/HProps.u,skToolsWateringCan,
+System/HProps.u,skTreeSprite01,
+System/HProps.u,skTreeSprite02,
+System/HProps.u,skTreeSprite2,
+System/HProps.u,skTreeSprite03,
+System/HProps.u,skTreeSprite04,
+System/HProps.u,skTreeSprite05,
+System/HProps.u,skTreeSprite06,
+System/HProps.u,skTrunk,
+System/HProps.u,skTrunkHogwarts1,
+System/HProps.u,skVaseUrn,
+System/HProps.u,skvenom,
+System/HProps.u,skwallsconceCh,
+System/HProps.u,skwaterpuddle,
+System/HProps.u,skWiggentreeBark,
+System/HProps.u,skWizardCardIcon,
+System/HProps.u,skWizCardTest,
+System/HProps.u,skWoodFireplaceLogs,
+System/HProps.u,skWoodFirewoodContainer,
+System/HPSounds.u,PackSounds,
+System/IpDrv.u,InternetLink,
+System/IpDrv.u,UdpBeacon,
+System/IpDrv.u,UdpLink,
+System/IpDrv.u,TcpLink,
+System/IpDrv.u,ClientBeaconReceiver,
+System/IpServer.u,UdpServerQuery,
+System/IpServer.u,UdpServerUplink,
+System/M212Share.u,M212OrderedPuzzleTrigger,
+System/M212Share.u,M212FlipendoVaseBronzeShard,
+System/M212Share.u,M212FlipendoVaseBronze,
+System/M212Share.u,M212StatusItemTrigger,
+System/M212Share.u,M212FlipendoVaseMingShard,
+System/M212Share.u,M212FlipendoVaseGreenShard,
+System/M212Share.u,SpiderLargePoof,
+System/M212Share.u,M212SetGlobalString,
+System/M212Share.u,M212GetGlobalString,
+System/M212Share.u,M212CaveNoiseGenerator,
+System/M212Share.u,M212TimedTrigger,
+System/M212Share.u,M212TextureTrigger,
+System/M212Share.u,M212spellTrigger,
+System/M212Share.u,M212SpellPuzzleTrigger,
+System/M212Share.u,M212SpellBookTrigger,
+System/M212Share.u,M212SpawnBeany,
+System/M212Share.u,M212SoundFX,
+System/M212Share.u,M212SetPropertyTrigger,
+System/M212Share.u,M212PuzzleTrigger,
+System/M212Share.u,M212MoverPuzzleTrigger,
+System/M212Share.u,M212LumosSwitchTrigger,
+System/M212Share.u,M212IterativeMusicTrigger,
+System/M212Share.u,M212HideTrigger,
+System/M212Share.u,M212FlushTrigger,
+System/M212Share.u,M212DestroyTrigger,
+System/M212Share.u,M212CollisionTrigger,
+System/M212Share.u,M212CheckRemoveItemTrigger,
+System/M212Share.u,M212BumpLinesTrigger,
+System/M212Share.u,M212AttachToOwner,
+System/M212Share.u,M212AttachToBone,
+System/M212Share.u,DD39PuzzleTrigger,
+System/M212Share.u,SpeedrunTimer,
+System/M212Share.u,M212SpongifyPad,
+System/M212Share.u,M212FlipendoVaseMing,
+System/M212Share.u,M212FlipendoVaseGreen,
+System/M212Share.u,M212Bean,
+System/M212Share.u,SpongifyPadEnhanced,
+System/M212Share.u,M212CauldronMixing,
+System/M212Share.u,M212Blocker,
+System/UnrealEd.u,MeshProps,
+System/UnrealEd.u,LODMeshProps,
+System/UnrealEd.u,SkeletalMeshProps,
+System/UnrealEd.u,TestActor,
+System/UnrealEd.u,AnimationSeqProps,
+System/UnrealEd.u,AnimationPackProps,
+System/UnrealShare.u,Eightball,
+System/UnrealShare.u,BabyCowCarcass,
+System/UWeb.u,WebResponse,
+System/UWeb.u,WebRequest,
+System/UWeb.u,WebApplication,
+System/UWeb.u,WebServer,
+System/UWeb.u,WebConnection,
+System/UWeb.u,ImageServer,
+System/UWeb.u,HelloWeb,
+System/UWindow.u,UWindowWindow,
+System/UWindow.u,UWindowList,
+System/UWindow.u,UWindowRootWindow,
+System/UWindow.u,UWindowLookAndFeel,
+System/UWindow.u,UWindowVScrollBar,
+System/UWindow.u,UWindowTabControlItem,
+System/UWindow.u,UWindowPulldownMenuItem,
+System/UWindow.u,UWindowDynamicTextRow,
+System/UWindow.u,UWindowComboControl,
+System/UWindow.u,UWindowMenuBarItem,
+System/UWindow.u,UWindowPageControlPage,
+System/UWindow.u,UWindowFramedWindow,
+System/UWindow.u,UWindowPulldownMenu,
+System/UWindow.u,UWindowHTMLTextRow,
+System/UWindow.u,UWindowComboListItem,
+System/UWindow.u,UWindowEditControl,
+System/UWindow.u,UWindowSmallButton,
+System/UWindow.u,UWindowEditBox,
+System/UWindow.u,UWindowHScrollBar,
+System/UWindow.u,UWindowDialogControl,
+System/UWindow.u,UWindowComboList,
+System/UWindow.u,UWindowTabControlTabArea,
+System/UWindow.u,UWindowGrid,
+System/UWindow.u,UWindowTabControl,
+System/UWindow.u,UWindowPageWindow,
+System/UWindow.u,UWindowGridColumn,
+System/UWindow.u,UWindowHotkeyWindowList,
+System/UWindow.u,UWindowEditBoxHistory,
+System/UWindow.u,UWindowCheckbox,
+System/UWindow.u,UWindowDialogClientWindow,
+System/UWindow.u,UWindowComboButton,
+System/UWindow.u,WindowConsole,
+System/UWindow.u,UWindowMenuBar,
+System/UWindow.u,UWindowButton,
+System/UWindow.u,UWindowTabControlRightButton,
+System/UWindow.u,UWindowTabControlLeftButton,
+System/UWindow.u,UWindowListBoxItem,
+System/UWindow.u,UWindowMessageBox,
+System/UWindow.u,UWindowSBLeftButton,
+System/UWindow.u,UWindowSBRightButton,
+System/UWindow.u,UWindowSBUpButton,
+System/UWindow.u,UWindowSBDownButton,
+System/UWindow.u,UWindowLayoutRow,
+System/UWindow.u,UWindowFrameCloseBox,
+System/UWindow.u,UWindowBitmap,
+System/UWindow.u,UWindowListBox,
+System/UWindow.u,UWindowPageControl,
+System/UWindow.u,UWindowLayoutCell,
+System/UWindow.u,UWindowConsoleWindow,
+System/UWindow.u,UWindowConsoleTextAreaControl,
+System/UWindow.u,UWindowGridClient,
+System/UWindow.u,UWindowListControl,
+System/UWindow.u,UWindowConsoleClientWindow,
+System/UWindow.u,UWindowComboRightButton,
+System/UWindow.u,UWindowComboLeftButton,
+System/UWindow.u,UWindowClientWindow,
+System/UWindow.u,UWindowMessageBoxArea,
+System/UWindow.u,UWindowDynamicTextArea,
+System/UWindow.u,UWindowLayoutBase,
+System/UWindow.u,UWindowBase,
+System/UWindow.u,UWindowLayoutControl,
+System/UWindow.u,UWindowMessageBoxCW,
+System/UWindow.u,UWindowTextAreaControl,
+System/UWindow.u,UWindowSmallCloseButton,
+System/UWindow.u,UWindowControlFrame,
+System/UWindow.u,UWindowWrappedTextArea,
+System/UWindow.u,UWindowWin95LookAndFeel,
+System/UWindow.u,UWindowVSplitter,
+System/UWindow.u,UWindowURLTextArea,
+System/UWindow.u,UWindowSmallOKButton,
+System/UWindow.u,UWindowSmallCancelButton,
+System/UWindow.u,UWindowScrollingDialogClient,
+System/UWindow.u,UWindowRightClickMenu,
+System/UWindow.u,UWindowProgressBar,
+System/UWindow.u,UWindowLabelControl,
+System/UWindow.u,UWindowHTMLTextArea,
+System/UWindow.u,UWindowHSplitter,
+System/UWindow.u,UWindowHSliderControl,

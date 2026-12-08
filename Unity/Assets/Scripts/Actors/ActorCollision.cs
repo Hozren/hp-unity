@@ -1,0 +1,60 @@
+using UnityEngine;
+
+namespace Hp2.Actors
+{
+    internal static class ActorCollision
+    {
+        internal static bool IntersectsSpellTarget(Ray ray, Vector3 center, ActorProperties data,
+            float padding, float limit, out float enter)
+        {
+            if (data.VulnerableToSpell != 21 || data.CollideType != 2)
+                return IntersectsCylinder(ray, center, data.CollisionRadius + padding, data.CollisionHeight + padding, limit, out enter);
+            var inverse = Quaternion.Inverse(data.Rotation);
+            var local = new Ray(inverse * (ray.origin - center), inverse * ray.direction);
+            var half = new Vector3(data.CollisionWidth, data.CollisionHeight, data.CollisionRadius) + Vector3.one * padding;
+            var bounds = new Bounds(Vector3.zero, 2f * half);
+            if (bounds.Contains(local.origin))
+            {
+                enter = 0f;
+                return limit >= 0f;
+            }
+            return bounds.IntersectRay(local, out enter) && enter <= limit;
+        }
+
+        internal static bool IntersectsCylinder(Ray ray, Vector3 center, float radius,
+            float halfHeight, float maximum, out float enter)
+        {
+            var p = ray.origin - center;
+            var d = ray.direction;
+            enter = 0f;
+            float leave = maximum;
+            float a = d.x * d.x + d.z * d.z;
+            float c = p.x * p.x + p.z * p.z - radius * radius;
+            if (a < 1e-8f)
+            {
+                if (c > 0) return false;
+            }
+            else
+            {
+                float b = p.x * d.x + p.z * d.z;
+                float square = b * b - a * c;
+                if (square < 0f) return false;
+                float root = Mathf.Sqrt(square);
+                enter = Mathf.Max(enter, (-b - root) / a);
+                leave = Mathf.Min(leave, (-b + root) / a);
+            }
+            if (Mathf.Abs(d.y) < 1e-6f)
+            {
+                if (Mathf.Abs(p.y) > halfHeight) return false;
+            }
+            else
+            {
+                float t0 = (-halfHeight - p.y) / d.y;
+                float t1 = (halfHeight - p.y) / d.y;
+                enter = Mathf.Max(enter, Mathf.Min(t0, t1));
+                leave = Mathf.Min(leave, Mathf.Max(t0, t1));
+            }
+            return enter <= leave;
+        }
+    }
+}

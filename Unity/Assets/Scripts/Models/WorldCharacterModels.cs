@@ -183,7 +183,9 @@ namespace Hp2.Models
                 sceneModels.DressModel(model, settings, properties,
                     type.Name.Equals("Jellybean", StringComparison.OrdinalIgnoreCase) ? actor.Name : null);
                 bool align = settings.ResolveAlignment(properties, out float halfHeight, out var prePivot) || settings.Pawn;
-                model.SetPlacement(align, halfHeight, prePivot, settings.IsWalkingPawn(properties));
+                // Cauldron collision cylinders define interaction reach. The meshes use the map pivot.
+                bool walkingPawn = !settings.UseAuthoredMeshPivot && settings.IsWalkingPawn(properties);
+                model.SetPlacement(align && !settings.UseAuthoredMeshPivot, halfHeight, prePivot, walkingPawn);
                 // Only skeletal pawns get the original ActorShadow; pickups and props do not.
                 model.EnableActorShadow = settings.Pawn && model.Bones != null && model.Bones.Length >= 10;
                 // The placed Harry can have PHYS_None; give him the live player's cylinder height so
@@ -194,7 +196,7 @@ namespace Hp2.Models
                 {
                     if (type.Name.Equals("harry", StringComparison.OrdinalIgnoreCase))
                         model.SettleToFloor(.02f, 1.6f, 12);
-                    else if (settings.IsWalkingPawn(properties))
+                    else if (walkingPawn)
                         model.SettleToFloor(.4f, 2.3f, 8);
                 }
                 if (!settings.ApplyAnimation(model, properties) && settings.Pawn)

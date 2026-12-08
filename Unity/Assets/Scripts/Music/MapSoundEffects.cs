@@ -9,10 +9,19 @@ using UnityEngine;
 
 namespace Hp2.Music
 {
-    public sealed class MapSoundEffects : MonoBehaviour
+    public sealed class MapSoundEffects : MonoBehaviour, Hp2.Player.IMapCheckpoint
     {
+        private sealed class AmbientTrigger
+        {
+            internal AudioSource Source;
+            internal int Sound, InitialSound;
+            internal bool Triggered;
+        }
+
         private readonly Dictionary<string, List<AudioSource>> sources =
             new Dictionary<string, List<AudioSource>>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, List<AmbientTrigger>> ambientTriggers =
+            new Dictionary<string, List<AmbientTrigger>>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<int, AudioClip> clips = new Dictionary<int, AudioClip>();
         private readonly Dictionary<AudioSource, int> references = new Dictionary<AudioSource, int>();
         private readonly Dictionary<AudioSource, float> gains = new Dictionary<AudioSource, float>();
@@ -87,8 +96,10 @@ namespace Hp2.Music
                 var spec = ActorProperties.Read(map, actor);
                 if (!spec.PresentIn(state) || (hiddenPawn && spec.AmbientSound >= 0)) continue;
                 bool playerSound = spec.InitialState == "PlayersPlaySoundEffect";
-                if (type == "SpecialEvent" && !playerSound && spec.InitialState != "PlaySoundEffect") continue;
-                if (type == "Sound_FX" && !playerSound &&
+                bool ambientTrigger = spec.InitialState == "PlayAmbientSoundEffect" &&
+                    (type == "Sound_FX" || type == "SpecialEvent");
+                if (type == "SpecialEvent" && !playerSound && !ambientTrigger && spec.InitialState != "PlaySoundEffect") continue;
+                if (type == "Sound_FX" && !playerSound && !ambientTrigger &&
                     !string.IsNullOrEmpty(spec.InitialState) && spec.InitialState != "PlaySoundEffect") continue;
                 var source = new GameObject(actor.Name).AddComponent<AudioSource>();
                 source.transform.SetParent(parent, false);
@@ -114,6 +125,14 @@ namespace Hp2.Music
                     if (source.clip) source.Play();
                     continue;
                 }
+                if (ambientTrigger)
+                {
+                    if (!result.ambientTriggers.TryGetValue(spec.Tag, out var ambientGroup))
+                        result.ambientTriggers.Add(spec.Tag, ambientGroup = new List<AmbientTrigger>());
+                    ambientGroup.Add(new AmbientTrigger { Source = source, Sound = spec.SoundReference,
+                        InitialSound = spec.AmbientSound });
+                    continue;
+                }
                 if (type == "AmbientSound") continue;
                 if (playerSound && spec.SoundReference < 0) source.spatialBlend = 0f;
                 if (!result.sources.TryGetValue(spec.Tag, out var group))
@@ -126,8 +145,13 @@ namespace Hp2.Music
 
         public bool SendTrigger(string tag)
         {
-            if (!sources.TryGetValue(tag, out var group)) return false;
             bool played = false;
+            if (ambientTriggers.TryGetValue(tag, out var ambient))
+            {
+                foreach (var trigger in ambient) ApplyAmbientTrigger(trigger, true);
+                played = true;
+            }
+            if (!sources.TryGetValue(tag, out var group)) return played;
             foreach (var source in group)
             {
                 int reference = references[source];
@@ -140,6 +164,41 @@ namespace Hp2.Music
                 played = true;
             }
             return played;
+        }
+
+        private void ApplyAmbientTrigger(AmbientTrigger trigger, bool triggered)
+        {
+            // SpecialEvent.PlayAmbientSoundEffect assigns Sound to AmbientSound, including None.
+            if (trigger.Triggered == triggered) return;
+            trigger.Triggered = triggered;
+            var source = trigger.Source;
+            int reference = triggered ? trigger.Sound : trigger.InitialSound;
+            source.Stop();
+            source.clip = reference < 0 ? GetClip(reference, source.name) : null;
+            source.volume = gains[source];
+            source.loop = true;
+            source.playOnAwake = source.clip;
+            if (source.clip && source.isActiveAndEnabled) source.Play();
+        }
+
+        [Serializable] private sealed class SavedAmbient { public List<string> changed = new List<string>(); }
+
+        public string CaptureCheckpoint()
+        {
+            if (ambientTriggers.Count == 0) return null;
+            var saved = new SavedAmbient();
+            foreach (var group in ambientTriggers.Values)
+                foreach (var trigger in group)
+                    if (trigger.Triggered) saved.changed.Add(trigger.Source.name);
+            return JsonUtility.ToJson(saved);
+        }
+
+        public void RestoreCheckpoint(string data)
+        {
+            var changed = new HashSet<string>(JsonUtility.FromJson<SavedAmbient>(data).changed, StringComparer.OrdinalIgnoreCase);
+            foreach (var group in ambientTriggers.Values)
+                foreach (var trigger in group)
+                    ApplyAmbientTrigger(trigger, changed.Contains(trigger.Source.name));
         }
 
         private AudioClip GetClip(int reference, string tag)

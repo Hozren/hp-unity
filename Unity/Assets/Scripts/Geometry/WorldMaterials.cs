@@ -15,8 +15,8 @@ namespace Hp2.Geometry
         private readonly Shader shader;
         private Shader bakedShader;
         private Shader meshShader;
-        internal bool MovingBrush { get; set; }
         private readonly Dictionary<long, int> meshSlots = new Dictionary<long, int>();
+        private readonly Dictionary<long, int> seamSlots = new Dictionary<long, int>();
         private Material skyPortal;
 
         internal void EnableBspLighting()
@@ -47,11 +47,11 @@ namespace Hp2.Geometry
         }
 
         public Material[] Materials { get { return materials.ToArray(); } }
+        internal uint SurfaceFlags(BspSurface surface) => surface.Flags | source.Flags(surface.Texture);
 
         internal int Slot(BspSurface surface)
         {
-            if (MovingBrush) return MeshSlot(surface.Texture, surface.Flags);
-            surface.Flags |= source.Flags(surface.Texture);
+            surface.Flags = SurfaceFlags(surface);
             if ((surface.Flags & 0x80u) != 0 && skyPortal)
             {
                 if (skySlot < 0) { skySlot = materials.Count; materials.Add(skyPortal); }
@@ -98,26 +98,33 @@ namespace Hp2.Geometry
             return CreateSlot(textureRef, masked, key, slots, shader);
         }
 
-        internal int MeshSlot(int textureRef, uint flags)
+        internal int MeshSlot(int textureRef, uint flags, bool seam = false)
         {
             flags |= source.Flags(textureRef);
             const uint renderFlags = 0xA0400146u;
             long key = ((long)textureRef << 32) | (flags & renderFlags);
-            if (meshSlots.TryGetValue(key, out int found)) return found;
+            var cache = seam ? seamSlots : meshSlots;
+            if (cache.TryGetValue(key, out int found)) return found;
             if (!meshShader) meshShader = Resources.Load<Shader>("Hp2MeshLighting");
             bool translucent = (flags & 4u) != 0;
             bool modulated = !translucent && (flags & 0x40u) != 0;
             bool alpha = !translucent && !modulated && (flags & 0x20000000u) != 0;
             bool masked = (flags & 2u) != 0;
-            int slot = CreateSlot(textureRef, masked, key, meshSlots, meshShader);
+            int slot = CreateSlot(textureRef, masked, key, cache, meshShader);
             var material = materials[slot];
             material.SetFloat("_Masked", masked ? 1 : 0);
             material.SetFloat("_SurfaceUnlit", (flags & 0x400000u) != 0 ? 1 : 0);
+            if (seam) material.EnableKeyword("HP2_BRUSH_SEAM");
             ApplyRenderState(material, flags, translucent, modulated, alpha);
             return slot;
         }
 
         internal Material MaterialFor(int textureRef, uint polyFlags) => materials[MeshSlot(textureRef, polyFlags)];
+
+        internal void ApplyBrushAtlas(Texture2D atlas)
+        {
+            foreach (int slot in seamSlots.Values) materials[slot].SetTexture("_BspLight", atlas);
+        }
 
         private int CreateSlot(int textureRef, bool masked, long key, Dictionary<long,int> cache, Shader selected)
         {

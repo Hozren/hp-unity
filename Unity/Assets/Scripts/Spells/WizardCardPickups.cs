@@ -17,6 +17,7 @@ namespace Hp2.Spells
             public ActorProperties Data;
             public Transform Platform;
             public Vector3 PlatformOffset;
+            public Quaternion PlatformRotation;
             public PickupFlight Flight;
         }
 
@@ -37,6 +38,7 @@ namespace Hp2.Spells
             cards.harry = root.GetComponentInChildren<CharacterController>(true);
             cards.sounds = root.GetComponent<MapSoundEffects>();
             cards.send = dispatch;
+            var attachments = root.GetComponent<MapMoverAttachments>();
             var actors = LevelActors.InLevel(map);
             foreach (var actor in actors)
             {
@@ -45,18 +47,8 @@ namespace Hp2.Spells
                 if (!data.PresentIn(stateAtLoad)) continue;
                 var placed = root.Find(actor.Name);
                 if (!placed) continue;
-                Transform platform = null;
-                if (!string.IsNullOrEmpty(data.AttachTag) && !data.AttachTag.Equals("None", StringComparison.OrdinalIgnoreCase))
-                {
-                    foreach (var candidate in actors)
-                    {
-                        var type = map.ClassName(candidate);
-                        if (type != "Mover" && type != "ElevatorMover" && type != "LoopMover") continue;
-                        if (!string.Equals(settings.Read(candidate).Tag, data.AttachTag, StringComparison.OrdinalIgnoreCase)) continue;
-                        platform = root.Find(candidate.Name);
-                        if (platform) break;
-                    }
-                }
+                var platform = attachments ? attachments.GetParent(actor) : null;
+                if (platform) attachments.DisableTransformFollow(actor);
                 cards.Add(placed, data, platform);
             }
             return cards;
@@ -69,6 +61,7 @@ namespace Hp2.Spells
             if (Owns(data.WizardCardId)) actor.gameObject.SetActive(false);
             else available.Add(new Card { Actor = actor, Data = data, Platform = platform,
                 PlatformOffset = platform ? platform.InverseTransformPoint(actor.position) : Vector3.zero,
+                PlatformRotation = platform ? Quaternion.Inverse(platform.rotation) * actor.rotation : Quaternion.identity,
                 Flight = PickupFlight.Attach(actor, mapRoot, data, PickupBanner.Kind.Card, () => Collect(actor, data))
             });
         }
@@ -89,8 +82,15 @@ namespace Hp2.Spells
                     continue;
                 }
                 if (!card.Actor.gameObject.activeInHierarchy || (card.Flight && card.Flight.Busy)) continue;
-                if (card.Platform) card.Actor.position = card.Platform.TransformPoint(card.PlatformOffset);
-                card.Actor.Rotate(Vector3.up, 50000f * (360f / 65536f) * Time.deltaTime, Space.World);
+                var spin = Quaternion.AngleAxis(50000f * (360f / 65536f) * Time.deltaTime, Vector3.up);
+                if (card.Platform)
+                {
+                    card.PlatformRotation = spin * card.PlatformRotation;
+                    card.Actor.SetPositionAndRotation(card.Platform.TransformPoint(card.PlatformOffset),
+                        card.Platform.rotation * card.PlatformRotation);
+                    available[i] = card;
+                }
+                else card.Actor.rotation = spin * card.Actor.rotation;
                 if (!canCollect || !data.PickupOnTouch) continue;
                 var delta = card.Actor.position - center;
                 float radius = harry.radius + data.CollisionRadius;

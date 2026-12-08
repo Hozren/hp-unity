@@ -132,6 +132,9 @@ namespace Hp2.Preview
         private void OnControllerColliderHit(ControllerColliderHit contact)
         {
             Vendors?.Contact(contact.collider);
+            if (contact.collider.TryGetComponent<MoverBrush>(out var brush) &&
+                brush.transform.parent.TryGetComponent<ToggleMover>(out var mover))
+                mover.PlayerBumped();
             if (!checkingMountContact || !mount.TryGetWall(contact, groundVelocity, out var wall))
                 return;
             if (!mountWall.collider || Vector3.Dot(groundVelocity, wall.normal) < Vector3.Dot(groundVelocity, mountWall.normal))

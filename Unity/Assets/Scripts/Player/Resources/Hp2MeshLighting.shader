@@ -12,6 +12,8 @@ Shader "HP2/MeshLighting"
         _DstBlend ("Destination blend", Float) = 0
         _ZWrite ("Depth write", Float) = 1
         _Cull ("Cull", Float) = 2
+        [HideInInspector] _BspLight ("Closed brush lighting", 2D) = "white" {}
+        [HideInInspector] _BrushSeamWeight ("Closed brush weight", Range(0,1)) = 0
     }
     SubShader
     {
@@ -24,6 +26,7 @@ Shader "HP2/MeshLighting"
             #pragma target 3.0
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_local _ HP2_BRUSH_SEAM
             #include "UnityCG.cginc"
 
             sampler2D _MainTex;
@@ -31,19 +34,45 @@ Shader "HP2/MeshLighting"
             float4 _ZoneAmbient, _Specular, _Hp2WandLight, _Hp2WandColor;
             float4 _SourcePosition[3], _SourceColor[3], _SourceDirection[3];
 
+            struct MeshInput
+            {
+                float4 vertex : POSITION;
+                float3 normal : NORMAL;
+                float2 textureUv : TEXCOORD0;
+                #if defined(HP2_BRUSH_SEAM)
+                float4 seamUv : TEXCOORD2;
+                float4 seamBounds : TEXCOORD3;
+                #endif
+            };
+
             struct MeshOutput
             {
                 float4 position : SV_POSITION;
                 float2 uv : TEXCOORD0;
                 float3 light : COLOR0;
+                #if defined(HP2_BRUSH_SEAM)
+                float4 seamUv : TEXCOORD1;
+                float4 seamBounds : TEXCOORD2;
+                float3 world : TEXCOORD3;
+                #endif
             };
 
-            MeshOutput vert(appdata_base v)
+            #if defined(HP2_BRUSH_SEAM)
+            sampler2D _BspLight;
+            float _BrushSeamWeight;
+            #endif
+
+            MeshOutput vert(MeshInput v)
             {
                 MeshOutput o;
                 o.position = UnityObjectToClipPos(v.vertex);
-                o.uv = v.texcoord.xy;
+                o.uv = v.textureUv;
                 float3 p = mul(unity_ObjectToWorld, v.vertex).xyz;
+                #if defined(HP2_BRUSH_SEAM)
+                o.seamUv = v.seamUv;
+                o.seamBounds = v.seamBounds;
+                o.world = p;
+                #endif
                 float3 n = UnityObjectToWorldNormal(v.normal);
                 float3 view = _WorldSpaceCameraPos - p;
                 view *= rsqrt(max(dot(view,view), 1e-8));
@@ -77,7 +106,18 @@ Shader "HP2/MeshLighting"
             {
                 fixed4 texel = tex2D(_MainTex, i.uv);
                 if (_Masked > .5) clip(texel.a - .5);
-                return fixed4(texel.rgb * lerp(i.light, _UnlitIntensity, _SurfaceUnlit), texel.a * _ActorOpacity);
+                float3 dynamicColor = texel.rgb * lerp(i.light, _UnlitIntensity, _SurfaceUnlit);
+                #if defined(HP2_BRUSH_SEAM)
+                if (_BrushSeamWeight > 0)
+                {
+                    float2 lightUv = clamp(i.seamUv.zw, i.seamBounds.xy, i.seamBounds.zw);
+                    float attenuation = saturate((_Hp2WandLight.w - distance(i.world, _Hp2WandLight.xyz)) * _Hp2WandColor.w);
+                    float3 bakedColor = tex2D(_MainTex, i.seamUv.xy).rgb *
+                        (2 * tex2D(_BspLight, lightUv).rgb + attenuation * _Hp2WandColor.rgb);
+                    dynamicColor = lerp(dynamicColor, bakedColor, _BrushSeamWeight);
+                }
+                #endif
+                return fixed4(dynamicColor, texel.a * _ActorOpacity);
             }
             ENDCG
         }

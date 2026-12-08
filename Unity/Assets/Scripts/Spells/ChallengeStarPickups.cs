@@ -4,6 +4,7 @@ using Hp2.Actors;
 using Hp2.Cutscenes;
 using Hp2.Music;
 using Hp2.Packages;
+using Hp2.Preview;
 using UnityEngine;
 
 namespace Hp2.Spells
@@ -58,20 +59,7 @@ namespace Hp2.Spells
             ChallengeStarPickups pickups = null;
             var settings = new MapLightSettings(map);
             var placed = LevelActors.InLevel(map);
-            var bases = new Dictionary<string,Transform>(StringComparer.OrdinalIgnoreCase);
-            var moversByTag = new Dictionary<string,Transform>(StringComparer.OrdinalIgnoreCase);
-            foreach (var e in placed)
-            {
-                string type = map.ClassName(e);
-                if (type != "Mover" && type != "ElevatorMover") continue;
-                var mover = settings.Read(e);
-                var platform = root.Find(e.Name);
-                if (!platform) continue;
-                if (!string.IsNullOrEmpty(mover.Tag) && !moversByTag.ContainsKey(mover.Tag))
-                    moversByTag.Add(mover.Tag, platform);
-                if (!string.IsNullOrEmpty(mover.AttachTag) && !mover.AttachTag.Equals("None",StringComparison.OrdinalIgnoreCase))
-                    bases[mover.AttachTag] = platform;
-            }
+            var attachments = root.GetComponent<MapMoverAttachments>();
             foreach (var e in placed)
             {
                 string type = map.ClassName(e);
@@ -88,10 +76,12 @@ namespace Hp2.Spells
                     pickups.director = director;
                     pickups.dispatch = dispatch;
                 }
-                var star = new Star { Actor = actor, Data = data, Final = type == "FinalStar" };
-                if ((!string.IsNullOrEmpty(data.AttachTag) && moversByTag.TryGetValue(data.AttachTag, out star.Base)) ||
-                    (!string.IsNullOrEmpty(data.Tag) && bases.TryGetValue(data.Tag, out star.Base)))
+                var star = new Star { Actor = actor, Data = data, Final = type == "FinalStar",
+                    Base = attachments ? attachments.GetParent(e) : null };
+                if (star.Base)
                 {
+                    attachments.DisableTransformFollow(e);
+                    star.Data = data.CloneLighting();
                     star.BaseOffset = star.Base.InverseTransformPoint(actor.position);
                     star.BaseRotation = Quaternion.Inverse(star.Base.rotation) * actor.rotation;
                 }
@@ -110,8 +100,12 @@ namespace Hp2.Spells
                 if (!star.Touched)
                 {
                     if (star.Base)
+                    {
                         star.Actor.SetPositionAndRotation(star.Base.TransformPoint(star.BaseOffset), star.Base.rotation * star.BaseRotation);
-                    var sample = center - (star.Actor.position - star.Data.Position);
+                        star.Data.Position = star.Actor.position;
+                        star.Data.Rotation = star.Actor.rotation;
+                    }
+                    var sample = star.Base ? center : center - (star.Actor.position - star.Data.Position);
                     if (!TriggerVolume.Overlaps(star.Data, sample, player.radius, player.height * .5f)) continue;
                     star.Touched = true;
                     string sound = star.Data.PickupSound;

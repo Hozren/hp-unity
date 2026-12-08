@@ -20,6 +20,7 @@ namespace Hp2.Models
         };
         private readonly Dictionary<UnrealPackage, WorldMaterials> skins = new Dictionary<UnrealPackage, WorldMaterials>();
         private PlacedModelDefaults.SkinReference[] beanSkins;
+        private CandleFlameSprites attachedFlames;
 
         private Material SkinMaterial(PlacedModelDefaults.SkinReference skin, uint flags)
         {
@@ -58,6 +59,7 @@ namespace Hp2.Models
         private void OnDestroy()
         {
             foreach (var materials in skins.Values) materials.Dispose();
+            attachedFlames?.Dispose();
         }
 
         public static int Create(UnrealPackage map, Transform parent, CharacterController player = null, string stateAtLoad = null)
@@ -66,8 +68,9 @@ namespace Hp2.Models
             var classes = UnrealPackage.Open(Path.Combine(system, "hgame.u"));
             var models = UnrealPackage.Open(Path.Combine(system, "HPModels.u"));
             var props = UnrealPackage.Open(Path.Combine(system, "HProps.u"));
+            var engine = UnrealPackage.Open(Path.Combine(system, "Engine.u"));
             var packages = new[] { models, props };
-            var defaults = new PlacedModelDefaults(classes, props, models, UnrealPackage.Open(Path.Combine(system, "Engine.u")));
+            var defaults = new PlacedModelDefaults(classes, props, models, engine);
             var gameCatalogs = new[] { new ClassModelCatalog(classes, models), new ClassModelCatalog(classes, props) };
             var propCatalogs = new[] { new ClassModelCatalog(props, models), new ClassModelCatalog(props, props) };
             var meshes = new Dictionary<string, PackageExport>(StringComparer.OrdinalIgnoreCase);
@@ -125,6 +128,15 @@ namespace Hp2.Models
                 bool lessonDisplay = type.Name == "SpellLessonShape" || type.Name == "SpellLessonInterpolationPoint";
                 bool ectoplasm = type.Name == "Ectoplasma" || type.Name == "EctoplasmaBIG" || type.Name == "Ectoblob";
                 if (!ectoplasm && ((!lessonDisplay && (properties.HasHiddenOverride ? properties.Hidden : settings.Hidden)) || scale == 0f)) continue;
+                if (type.Name == "CandleF" && !string.IsNullOrEmpty(properties.AttachTag) &&
+                    !properties.AttachTag.Equals("None", StringComparison.OrdinalIgnoreCase))
+                {
+                    // The class draws Can_F as a sprite. Its serialized fallback Mesh is a skull.
+                    sceneModels.attachedFlames ??= new CandleFlameSprites(engine);
+                    sceneModels.attachedFlames.Place(parent, actor.Name, properties.Position, properties.Rotation, scale);
+                    count++;
+                    continue;
+                }
                 UnrealPackage source = null;
                 PackageExport mesh = null;
                 if (properties.MeshOverride.HasValue)

@@ -14,6 +14,7 @@ namespace Hp2.Preview
         private Mesh collisionMesh;
         private WorldMaterials worldMaterials;
         private BspLighting lighting;
+        private BspBrushSeams brushSeams;
         private ActorProperties skyZone;
         private RenderTexture sky, stormSky;
         private BspLighting calmLighting;
@@ -53,6 +54,7 @@ namespace Hp2.Preview
         internal MapBlockers Blockers { get; private set; }
         public CharacterController Player { get; private set; }
         internal BspWorld Bsp { get; private set; }
+        internal BspBrushSeams BrushSeams => brushSeams ??= new BspBrushSeams(Bsp, worldMaterials, lighting);
 
         public void Build(UnrealPackage package, string stateAtLoad, string previousLevel = null)
         {
@@ -131,28 +133,36 @@ namespace Hp2.Preview
                 string type = package.ClassName(actor);
                 if (type != "Mover" && type != "LoopMover") continue;
                 var props = ActorProperties.Read(package, actor);
+                bool validKeys = props.NumKeys >= 2 && props.NumKeys <= 8 && props.KeyNum < props.NumKeys;
+                // The escape-route buttons inherit Engine.Mover's BumpOpenTimed state and dispatch their authored event.
+                if (type == "Mover" && validKeys && string.IsNullOrEmpty(props.InitialState) &&
+                    !string.IsNullOrEmpty(props.Event) && !props.Event.Equals("None", StringComparison.OrdinalIgnoreCase) &&
+                    HasKeyTravel(props))
+                    props.InitialState = "BumpOpenTimed";
+                bool bump = string.Equals(props.InitialState, "BumpOpenTimed", StringComparison.OrdinalIgnoreCase);
                 if (((type == "LoopMover" && string.Equals(props.InitialState, "LoopMove", StringComparison.OrdinalIgnoreCase)) ||
                     string.Equals(props.InitialState, "TriggerToggle", StringComparison.OrdinalIgnoreCase) ||
                     string.Equals(props.InitialState, "TriggerOpenTimed", StringComparison.OrdinalIgnoreCase) ||
                     (type == "Mover" && props.PresentIn(stateAtLoad) &&
-                        string.Equals(props.InitialState, "TriggerControl", StringComparison.OrdinalIgnoreCase))) &&
-                    props.Brush > 0 && props.NumKeys >= 2 && props.NumKeys <= 8 && props.KeyNum < props.NumKeys)
+                        (bump || string.Equals(props.InitialState, "TriggerControl", StringComparison.OrdinalIgnoreCase)))) &&
+                    props.Brush > 0 && validKeys)
                 {
                     var mover = ToggleMover.Create(package, actor, props, transform);
-                    if (string.IsNullOrEmpty(mover.EventTag)) continue;
+                    if (bump || string.IsNullOrEmpty(mover.EventTag)) continue;
                     if (!movers.TryGetValue(mover.EventTag, out var group))
                         movers.Add(mover.EventTag, group = new List<ToggleMover>());
                     group.Add(mover);
                 }
-                else if (type == "Mover" && props.Brush > 0 && props.PresentIn(stateAtLoad) &&
-                    Array.TrueForAll(props.Elevator.Positions, position => position == Vector3.zero) &&
-                    Array.TrueForAll(props.Elevator.Rotations, rotation => rotation == Vector3.zero))
+                else if (props.Brush > 0 && props.PresentIn(stateAtLoad) &&
+                    (props.MoverSlave || (type == "Mover" &&
+                        Array.TrueForAll(props.Elevator.Positions, position => position == Vector3.zero) &&
+                        Array.TrueForAll(props.Elevator.Rotations, rotation => rotation == Vector3.zero))))
                 {
                     // Unmoving mover brushes can still form walkable architecture (the office spiral stairs).
                     var placed = new GameObject(actor.Name).transform;
                     placed.SetParent(transform, false);
                     placed.SetLocalPositionAndRotation(props.Position, props.Rotation);
-                    MoverBrush.Create(package, actor, props, placed, false);
+                    MoverBrush.Create(package, actor, props, placed, moving: false);
                     if (props.Hidden) placed.GetComponentInChildren<MeshRenderer>().enabled = false;
                 }
             }
@@ -176,6 +186,14 @@ namespace Hp2.Preview
             player.AddComponent<PreviewMovement>().Initialize(controller, eyes.transform, package, worldCollider);
             WorldCharacterModels.Create(package, transform, controller, stateAtLoad);
             WorldLights.Create(package, transform, bsp, worldCollider);
+        }
+
+        private static bool HasKeyTravel(ActorProperties props)
+        {
+            var keys = props.Elevator;
+            for (int i = 1; i < props.NumKeys; i++)
+                if (keys.Positions[i] != keys.Positions[0] || keys.Rotations[i] != keys.Rotations[0]) return true;
+            return false;
         }
 
         // Diagnostic: HP2_BSP_NEAR="x,z,radius" (metres, Unity axes) lists every near-horizontal
@@ -255,6 +273,8 @@ namespace Hp2.Preview
                     stormSky = new RenderTexture(sky) { name = "Original sky zone with lightning" };
                     camera.RenderToCubemap(stormSky);
                     calmLighting.Apply(worldMaterials.Materials);
+                    foreach (var brush in GetComponentsInChildren<MoverBrush>(true))
+                        brush.UseBspAtlas(calmLighting.Atlas);
                 }
                 if (camera.RenderToCubemap(sky))
                 {
@@ -288,6 +308,7 @@ namespace Hp2.Preview
             lighting?.Dispose();
             lighting = null;
             worldMaterials = null;
+            brushSeams = null;
             worldMesh = null;
             collisionMesh = null;
         }

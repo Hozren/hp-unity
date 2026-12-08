@@ -1,0 +1,100 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.063 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.417000 ms
+Campaign build 2026-12-08 18:52:40 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6035 mapped surfaces, 1024x512 atlas, 245555 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+HOUSEPNTS Grifpnt house=0 center=(-25.603, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS SlythPnt house=3 center=(-30.074, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS HuffPnt house=2 center=(-21.133, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS RavePnt house=1 center=(-34.544, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+Loaded campaign slot 6: Entryhall_hub.unr
+Diffindo obstacles loaded: 4
+MECH MAP Entryhall_hub.unr state=GState090
+MECH CMD tp -35.54 -10.23 10.232 pos=(-17.64, -6.50, -19.01)
+NPC spawn CreatureGenerator23 CreatureGenerator23_GFemGry1_0 class=GFemGry1 at=(-52.043, -1.115, 22.404)
+NPC spawn CreatureGenerator32 CreatureGenerator32_GMaleHuf2_0 class=GMaleHuf2 at=(-72.427, 2.085, -54.099)
+MECH CMD wait 1 pos=(-35.54, -10.23, 10.23)
+Scene check Entryhall_hub #1 start LevelStart_EntryHallHub_GState090.int frame=3 time=0.35 state=GState090 playerCaptures=0
+Level-start cutscene LevelStart_EntryHallHub_GState090.int
+Scene check Entryhall_hub #1 finish LevelStart_EntryHallHub_GState090.int frame=3 time=0.35 state=GState090 playerCaptures=0
+Music playing happy_hogwarts_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+MECH CMD lookat -37.191 -10.338 10.232 pos=(-35.54, -10.23, 10.23)
+MECH LOOKAT (-37.19, -10.34, 10.23) yaw=-90.0 pitch=-42.3
+MECH CMD move 0 1 0.58 pos=(-35.54, -10.23, 10.23)
+MECH MOVE start pos=(-35.540, -10.232, 10.232) axes=(0.00, 1.00)
+Vendor engage DuelVendor0 product=Duel price=10 beans=25
+Mover Mover42 (Close_Ch4Bars) reached key 0 at (-71.53, 2.44, -59.74)
+Mover Mover44 (Close_Ch4Bars) reached key 0 at (-71.53, 4.06, -59.74)
+MECH MOVE end pos=(-36.349, -10.232, 10.232)
+MECH CMD wait 2 pos=(-36.35, -10.23, 10.23)
+MECH WAIT health=100 pos=(-36.35, -10.23, 10.23)
+MECH CMD shot duel-vendor-offer pos=(-36.35, -10.23, 10.23)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-vendor-duel-20261208-190330-1\duel-vendor-offer.png
+MECH CMD wait 13 pos=(-36.35, -10.23, 10.23)
+MECH WAIT health=100 pos=(-36.35, -10.23, 10.23)
+Vendor ready DuelVendor0 product=Duel price=10
+MECH CMD shot trade-offer-ready pos=(-36.35, -10.23, 10.23)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-vendor-duel-20261208-190330-1\trade-offer-ready.png
+MECH CMD wait 12 pos=(-36.35, -10.23, 10.23)
+Vendor purchase DuelVendor0 duel=Duel01 price=10 beans=15
+BSP lighting: 270 mapped surfaces, 256x256 atlas, 35684 shadow bytes
+MOUNT limit=2.4511
+Campaign checkpoint Duel01.unr GState090
+Scene check Duel01 #1 start 120000Duel01LevelLoad.int frame=311 time=5.94 state=GState090 playerCaptures=0
+Level-start cutscene 120000Duel01LevelLoad.int
+Scene 120000Duel01LevelLoad.int waiting at line 6, cues 
+MECH WAIT health=100 pos=(-21.05, -8.38, 45.16)
+Scene 120000Duel01LevelLoad.int waiting at line 9, cues 
+Music playing SM_HRY_Duelling_01 (loop=True, volume=0.00, isPlaying=True)
+MECH WAIT health=100 pos=(-21.05, -8.38, 45.16)
+MECH WAIT health=100 pos=(-21.05, -8.38, 45.16)
+MECH WAIT health=100 pos=(-21.05, -8.38, 45.16)
+Duel camera started, horizontal FOV 50, distance 5.08
+Duel started: intellect=0, charge=1, speeds=12.7/10.16, saved health=100, Harry=(-21.05, -8.69, 45.16), opponent=(-21.21, -8.53, 57.94)
+Scene check Duel01 #1 finish 120000Duel01LevelLoad.int frame=687 time=12.24 state=GState090 playerCaptures=0
+MECH WAIT health=100 pos=(-21.05, -8.61, 45.16)
+Duel shot opponent 25 charge=1.00
+Duel impact 25: Harry=75, opponent=100, damage=25
+MECH WAIT health=75 pos=(-21.05, -8.61, 45.16)
+Duel shot opponent 26 charge=1.00
+MECH CMD beans pos=(-21.05, -8.61, 45.16)
+MECH BEANS 15
+MECH CMD shot trade-result pos=(-21.05, -8.61, 45.16)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-vendor-duel-20261208-190330-1\trade-result.png
+MECH CMD wait 1 pos=(-21.05, -8.61, 45.16)
+Duel impact 26: Harry=75, opponent=100, damage=0
+MECH WAIT health=75 pos=(-21.05, -8.61, 45.16)
+Duel shot opponent 26 charge=1.00
+MECH CMD stop pos=(-21.05, -8.61, 45.16)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

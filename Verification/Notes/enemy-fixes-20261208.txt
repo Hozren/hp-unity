@@ -1,0 +1,23 @@
+﻿Enemy behavior verification, 8 December 2026
+Original map and actor inventory: ../../../enemy_inventory.csv.
+Windows build 23:43:44 +01:00: enemy-build-20261208-234341.log
+Ch3Diffindo: DiffindoWeb3 removed with event=SpiderGroup1, SpiderSmall0..4 woke.
+Adv8Forest: DiffindoWeb9 event=Yikes, four authored spawners emitted 20 small spiders.
+Runtime finding: at least one spider retained the raised spawner position because its floor probe only looked 1 m down.
+
+Windows build 23:47:03 +01:00: enemy-build-20261208-234655.log
+Adv4Greenhouse: SpikyPlant5 received Diffindo and fired 10 spikes while switching to Wilting; SpikyPlant6 fired 10 in Regrowing on proximity.
+Adv3DungeonQuest: 7 placed spiders; logs show SpiderSmall7, SpiderSmall8, SpiderSmall3 squashed.
+Adv6Goyle: 18 placed spiders; SpikyPlant3 fired after Diffindo; raw spike damage 8 (health 100 to 91); two small spiders squashed in the nearby hallway.
+Adv7SlythComRoom: authentic contact event SSHallSpiders1 spawned 4 spiders from two original spawners; they landed. Refined route reached the floor and squashed two spawned spiders.
+Adv8Forest: second test confirmed all 20 authored small spiders and captured frames after their initial descent. Wave save saved IDs 0–3 and the trigger state, reload generated IDs 4–19 with no duplicate prefix.
+
+Windows build 23:52:39 +01:00: enemy-build-20261208-235236.log
+Assembly SHA-256 A39E7F9DB12C1157C145CB0EA5CDA74C29D4798F162DF400A2D138E26743287C.
+Two Windows runs per affected scene are being collected; per-run assembly hash, build time, route inputs, logs and screenshots are in Routes/enemy-final-*. Do not treat a map load or exit code 0 alone as a passing mechanic check.
+
+Windows build 00:06:13 +01:00, 9 December: EnemyPlayer-20261209/Campaign.exe.
+SHA-256 for Assembly-CSharp.dll: 5628612A547A5E829590C9051571FC3586D80CDEBC92E781E1F2EFA257B1E56D.
+The fixed-path build and pinned build matched on 136 of 137 files, excluding timestamps. The sole content difference was the Unity build GUID in boot.config.
+The previous repeat of Adv8Forest had exited with a native Unity crash while resources.assets was rewritten. Both pinned-opening repeats exited normally, with walk2jump, webattack and DeathFromAbove landing evidenced in both logs.
+Pinned-grenade Adv6Goyle evidence records four shots and a grenade launch from firecrabLarge5; camera frames show projectile fragments and Rictusempra flip.

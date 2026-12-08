@@ -6,13 +6,12 @@ Usage:
 The player is started with --load-slot 6 in an isolated save directory. When the
 environment variable HERB_QA_FILE is set, HerbWalkQA consumes the input file with
 commands such as ``nav``, ``rim``, ``pushpit``, ``walk``, ``hold`` and ``wait``.
-The log, input and final save slots, route input and exit code are stored in
-hp2_campaign/Builds/Verification/Routes/<run-name>/.
+The log, input and final save slots, route input, PNG frames and exit code
+are stored in hp2_campaign/Verification/Routes/<run-name>/.
 Use a new run name for every invocation, including repeats.
 For a pair of runs, pass the same --require-build timestamp to both invocations.
 """
 import argparse
-import json
 import os
 import re
 import shutil
@@ -21,10 +20,8 @@ import tempfile
 import time
 from pathlib import Path
 
-CAMPAIGN = Path(__file__).resolve().parents[1]
-ROOT = CAMPAIGN.parent
-VERIFY = CAMPAIGN / "Builds" / "Verification"
-DEFAULT_EXE = CAMPAIGN / "Builds" / "Windows" / "Campaign.exe"
+from route_files import GAME_DATA, PLAYER, VERIFICATION, copy_frames, prepare_slot
+
 DRIVER_BLOCK = re.compile(rb"^DRV BLOCK .+ pos=", re.M)
 DRIVER_RESPAWN = re.compile(rb"^DRV RESPAWN \(", re.M)
 
@@ -68,7 +65,9 @@ def main():
     parser.add_argument("run", help="run name, also the output folder")
     parser.add_argument("slot", type=Path, help="campaign-slot-6.json to load")
     parser.add_argument("--input", type=Path, help="route input file for HerbWalkQA")
-    parser.add_argument("--exe", type=Path, default=DEFAULT_EXE)
+    parser.add_argument("--exe", type=Path, default=PLAYER)
+    parser.add_argument("--output", type=Path, default=VERIFICATION / "Routes",
+                        help="Parent directory for per-run evidence")
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--slot-number", type=int, default=6)
     parser.add_argument("--flag", action="append", default=[], help="extra player flag, repeatable")
@@ -96,7 +95,8 @@ def main():
         if installed_build != args.require_build:
             parser.error(f"expected build {args.require_build}; installed build is {installed_build}")
 
-    out = VERIFY / "Routes" / args.run
+    args.output.mkdir(parents=True, exist_ok=True)
+    out = args.output.resolve() / args.run
     profile = Path(tempfile.gettempdir()) / ("hp2-route-" + args.run)
     if profile.exists():
         parser.error(f"run profile already exists: {profile}. Use a new run name.")
@@ -112,8 +112,7 @@ def main():
     slot_name = f"campaign-slot-{args.slot_number}.json"
     initial_slot = out / f"initial-slot-{args.slot_number}.json"
     target = profile / slot_name
-    shutil.copyfile(args.slot, initial_slot)
-    shutil.copyfile(initial_slot, target)
+    prepare_slot(args.slot, initial_slot, target)
 
     env = dict(os.environ)
     env["HP2_CAMPAIGN_SAVE_DIR"] = str(profile)
@@ -128,7 +127,7 @@ def main():
     missing_assertions = out / "missing-assertions.txt"
     cmd = [
         str(args.exe),
-        "--game-data", str(CAMPAIGN / "GameData"),
+        "--game-data", str(GAME_DATA),
         "--load-slot", str(args.slot_number),
         "--verify-scenes",
         "--trace-cutscene-lines",
@@ -154,6 +153,7 @@ def main():
             code = "timeout"
     if target.exists():
         shutil.copyfile(target, out / slot_name)
+    copy_frames(profile, out)
     missing = list(args.assert_regex)
     fresh_log = log.is_file()
     if fresh_log:

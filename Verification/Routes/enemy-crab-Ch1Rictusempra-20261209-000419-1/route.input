@@ -1,0 +1,24 @@
+wait 1
+learn 22
+tp 6.8 -3.0 -36.7
+wait .55
+pos
+lookat 8.75 -4.45 -39.03
+shot open-crab-one
+wait 2.8
+shot open-crab-two
+wait 2.5
+health
+aim firecrabSmall1
+wait 1.8
+shot open-crab-after-spell
+health
+tp 6.0 -3.0 -23.3
+wait .55
+pos
+lookat 8.0 -4.45 -25.62
+shot second-crab-one
+wait 4.5
+shot second-crab-two
+health
+stop

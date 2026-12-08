@@ -1,0 +1,117 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.061 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.351200 ms
+Campaign build 2026-12-08 18:52:40 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 3125 mapped surfaces, 1024x512 atlas, 702544 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+Opened campaign map Grounds_hub.unr in GState040
+Diffindo obstacles loaded: 7
+MECH MAP Grounds_hub.unr state=GState040
+MECH CMD wait 4 pos=(-58.70, 1.78, 1.96)
+NPC spawn CreatureGenerator3 CreatureGenerator3_GOldMaleRav1_0 class=GOldMaleRav1 at=(-66.458, 4.470, -1.599)
+Scene check Grounds_hub #1 start LevelStart_GroundsHub_GState040.int frame=3 time=0.35 state=GState040 playerCaptures=0
+Level-start cutscene LevelStart_GroundsHub_GState040.int
+Scene LevelStart_GroundsHub_GState040.int waiting at line 14, cues 
+Pig Pig3 played Critters_sfx.Pig_snort04
+Pig Pig2 played Critters_sfx.Pig_snort10
+Scene LevelStart_GroundsHub_GState040.int waiting at line 22, cues 
+Pig Pig1 played Critters_sfx.Pig_snort10
+Mover Mover30 (CloseHerbology) reached key 0 at (0.00, 0.81, -28.85)
+Mover Mover32 (CloseHerbology) reached key 0 at (0.00, 1.63, -29.26)
+Mover Mover23 (CloseHerbology) reached key 0 at (-1.63, 0.00, -30.07)
+Scene check Grounds_hub #1 finish LevelStart_GroundsHub_GState040.int frame=87 time=1.87 state=GState040 playerCaptures=0
+Hedwig Hedwig0 follows HedwigSpline: InterpolationPoint0 -> InterpolationPoint1
+MECH WAIT health=100 pos=(-58.70, 2.37, 1.96)
+MECH WAIT health=100 pos=(-58.70, 2.37, 1.96)
+MECH CMD tp 86.6 -5.1 44.6 pos=(-58.70, 2.37, 1.96)
+MECH CMD lookat 87.88 -5.77 46.68 pos=(86.60, -5.10, 44.60)
+MECH LOOKAT (87.88, -5.77, 46.68) yaw=31.6 pitch=-40.2
+MECH CMD wait 3.4 pos=(86.60, -5.14, 44.60)
+MECH WAIT health=100 pos=(86.60, -5.36, 44.60)
+Pig Pig1 Squeal: pig_squeal1 audio=True
+Pig Pig2 Squeal: pig_squeal1 audio=True
+Pig Pig3 Squeal: pig_squeal1 audio=True
+MECH CMD shot pig-proximity pos=(86.60, -5.36, 44.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-animal-grounds-20261208-185310-2\pig-proximity.png
+MECH CMD learn 22 pos=(86.60, -5.36, 44.60)
+MECH LEARN 22
+MECH CMD aim Pig3 pos=(86.60, -5.36, 44.60)
+Scripted spell 22 aimed at Pig3
+MECH AIM Pig3 hit=True
+MECH CMD wait 0.27 pos=(86.60, -5.36, 44.60)
+Pig Pig3 React: pig_squeal1 audio=True
+MECH CMD shot pig-rictusempra pos=(86.60, -5.36, 44.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-animal-grounds-20261208-185310-2\pig-rictusempra.png
+MECH CMD wait 19 pos=(86.60, -5.36, 44.60)
+MECH WAIT health=100 pos=(86.60, -5.36, 44.60)
+NPC spawn CreatureGenerator15 CreatureGenerator15_GOldMaleRav1_0 class=GOldMaleRav1 at=(60.271, 7.048, -0.324)
+Pig Pig1 Squeal: pig_squeal1 audio=True
+Pig Pig2 Squeal: pig_squeal1 audio=True
+Pig Pig3 Squeal: pig_squeal1 audio=True
+MECH WAIT health=100 pos=(86.60, -5.36, 44.60)
+Pig Pig1 Squeal: pig_squeal1 audio=True
+Pig Pig2 Squeal: pig_squeal1 audio=True
+Pig Pig3 Squeal: pig_squeal1 audio=True
+MECH WAIT health=100 pos=(86.60, -5.36, 44.60)
+Pig Pig1 Squeal: pig_squeal1 audio=True
+Pig Pig2 Squeal: pig_squeal1 audio=True
+MECH WAIT health=100 pos=(86.60, -5.36, 44.60)
+Pig Pig3 Squeal: pig_squeal1 audio=True
+NPC spawn CreatureGenerator15 CreatureGenerator15_GFemGry4_1 class=GFemGry4 at=(60.271, 7.048, -0.324)
+Pig Pig1 Squeal: pig_squeal1 audio=True
+Pig Pig2 Squeal: pig_squeal1 audio=True
+Gnome collected bean, held=1
+MECH WAIT health=100 pos=(86.60, -5.36, 44.60)
+Pig Pig3 Squeal: pig_squeal1 audio=True
+Gnome collected bean, held=2
+Pig Pig1 Squeal: pig_squeal1 audio=True
+Pig Pig2 Squeal: pig_squeal1 audio=True
+MECH WAIT health=100 pos=(86.60, -5.36, 44.60)
+Pig Pig3 Squeal: pig_squeal1 audio=True
+MECH WAIT health=100 pos=(86.60, -5.36, 44.60)
+Pig Pig1 Squeal: pig_squeal1 audio=True
+Pig Pig2 Squeal: pig_squeal1 audio=True
+Hedwig Hedwig0 reached InterpolationPoint1 at (-41.86, 21.80, -46.63)
+Pig Pig3 Squeal: pig_squeal1 audio=True
+MECH WAIT health=100 pos=(86.60, -5.36, 44.60)
+NPC spawn CreatureGenerator3 CreatureGenerator3_GOldMaleGry2_1 class=GOldMaleGry2 at=(-66.458, 4.470, -1.599)
+Pig Pig1 Squeal: pig_squeal1 audio=True
+Pig Pig2 Squeal: pig_squeal1 audio=True
+Pig Pig3 Squeal: pig_squeal1 audio=True
+MECH WAIT health=100 pos=(86.60, -5.36, 44.60)
+Pig Pig1 Squeal: pig_squeal1 audio=True
+Pig Pig2 Squeal: pig_squeal1 audio=True
+Pig Pig3 Squeal: pig_squeal1 audio=True
+MECH WAIT health=100 pos=(86.60, -5.36, 44.60)
+MECH CMD stop pos=(86.60, -5.36, 44.60)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

@@ -1,0 +1,19 @@
+wait 1
+learn 19
+tp -130.53 -19.55 -111.85
+wait 0.65
+lookat -129.62 -18.46 -109.61
+aim DiffindoWeb8
+wait 1.35
+tp -128.10 -19.76 -108.55
+lookat -125.10 -18.36 -105.09
+shot spiders-before
+aim DiffindoWeb9
+wait 0.7
+shot spiders-spawn-one
+wait 1.7
+shot spiders-spawn-two
+npc SpawnedSpiderSmall 0.7
+wait 0.4
+shot spiders-after-contact
+stop

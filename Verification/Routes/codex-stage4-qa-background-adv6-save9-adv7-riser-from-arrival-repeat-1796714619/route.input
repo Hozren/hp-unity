@@ -1,0 +1,25 @@
+wait .85
+speed 2
+waitdone 20
+walk -42.25 -1.37 .82
+wait .8
+walk -50.40 -1.37 .81
+wait 1.15
+waitdone 40
+hold -50.40 -1.29 7.25
+hold -50.40 -1.29 14.10
+hold -50.40 -1.29 20.70
+hold -50.40 -1.29 25.85
+hold -50.40 -1.29 27.03
+aim spellTrigger30
+wait 5.1
+hold -50.43 -1.29 25.75
+aim spellTrigger31
+wait 5.1
+hold -50.39 -1.29 23.50
+hold -50.39 -6.25 20.30
+wait .52
+state
+shot adv7-smarmy-shaft-repeat
+save
+stop

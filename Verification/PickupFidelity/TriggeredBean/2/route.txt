@@ -1,0 +1,14 @@
+wait .2
+tp -24.25 -5.05 -36.60
+lookat -22.1 -5.4 -36.60
+trigger SnailBeans1
+wait .50
+shot drop-before
+beans
+tp -22.08 -5.05 -36.61
+wait .06
+shot drop-in-flight
+wait .45
+beans
+shot drop-collected
+stop

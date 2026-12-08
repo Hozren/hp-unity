@@ -1,0 +1,158 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+Forcing GfxDevice: Direct3D 11
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.063 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.391900 ms
+Campaign build 2026-12-08 22:01:13 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4954 mapped surfaces, 1024x512 atlas, 268949 shadow bytes
+MOUNT limit=2.4511
+Can not play a disabled audio source
+Spongify pads loaded: 9, destinations 9
+Mover attachment StatueDragon0 -> ElevatorMover11
+Mover attachment MrytleSink5 -> Mover19
+Mover attachment MrytleSink6 -> Mover18
+Mover attachment MrytleSink7 -> Mover17
+Opened campaign map Grandstaircase_hub.unr in GState100
+Diffindo obstacles loaded: 1
+MECH MAP Grandstaircase_hub.unr state=GState100
+MECH CMD tp -159.3 38.3 -61 pos=(-121.09, 17.88, -9.60)
+MECH CMD lookat -165.81 36.5 -58.93 pos=(-159.30, 38.30, -61.00)
+MECH LOOKAT (-165.81, 36.50, -58.93) yaw=-72.4 pitch=-25.1
+MECH CMD wait .6 pos=(-159.30, 38.30, -61.00)
+MECH CMD staticmovers pos=(-159.30, 35.57, -61.00)
+MECH MOVER Model146 pos=(-171.50, 21.54, 45.16) tex=Writing2 shader=HP2/MeshLighting
+MECH MOVER Model448 pos=(-167.06, 38.20, -58.55) tex=arch2_R1 shader=HP2/MeshLighting
+MECH MOVER Model149 pos=(-160.92, 31.70, 22.80) tex=trim_A_B_GS shader=HP2/MeshLighting
+MECH MOVER Model216 pos=(-153.62, 50.39, -102.62) tex=GrandstaircaseStone shader=HP2/Baked BSP
+MECH MOVER Model494 pos=(-182.07, 31.70, 22.96) tex=trim_A_B_GS shader=HP2/MeshLighting
+MECH MOVER Model432 pos=(-165.81, 35.36, -61.37) tex=GrandstaircaseStone shader=HP2/MeshLighting
+MECH MOVER Model508 pos=(-205.44, 29.26, 18.08) tex=none shader=none
+MECH MOVER Model528 pos=(9.75, 3.25, 0.41) tex=arch1_WoodDoor_1 shader=HP2/MeshLighting
+MECH MOVER Model1047 pos=(14.63, -3.66, 0.81) tex=Rwall_D shader=HP2/MeshLighting
+MECH MOVER Model513 pos=(-144.68, 38.61, -22.76) tex=Column_01_1 shader=HP2/MeshLighting
+MECH MOVER Model434 pos=(-165.81, 31.73, -58.93) tex=arch2_R1 shader=HP2/MeshLighting
+MECH MOVER Model27 pos=(-171.50, 34.95, 45.47) tex=Writing1 shader=HP2/MeshLighting
+MECH MOVER Model534 pos=(-206.45, 25.60, 5.49) tex=none shader=none
+MECH MOVER Model410 pos=(-171.50, 26.01, 40.84) tex=water2 shader=HP2/MeshLighting
+MECH MOVER Model415 pos=(-192.43, 26.42, 40.44) tex=none shader=none
+MECH MOVER Model413 pos=(-179.83, 26.42, 41.05) tex=none shader=none
+MECH MOVER Model411 pos=(-198.53, 26.21, 43.08) tex=water2 shader=HP2/MeshLighting
+MECH MOVER Model501 pos=(-209.70, 26.42, 26.42) tex=none shader=none
+MECH MOVER Model215 pos=(-166.62, 50.39, -102.62) tex=GrandstaircaseStone shader=HP2/Baked BSP
+MECH MOVER Model244 pos=(-165.81, 35.36, -68.28) tex=GrandstaircaseStone shader=HP2/Baked BSP
+MECH MOVER Model497 pos=(-205.23, 26.42, 33.93) tex=none shader=none
+MECH MOVER Model370 pos=(-130.05, 19.10, -21.13) tex=Column_01_1 shader=HP2/MeshLighting
+MECH MOVER Model512 pos=(-144.68, 32.11, -9.75) tex=Column_01_1 shader=HP2/MeshLighting
+MECH MOVER Model418 pos=(-199.95, 26.42, 39.42) tex=none shader=none
+MECH MOVER Model710 pos=(-181.21, 39.01, -44.51) tex=arch1_WoodDoor_1 shader=HP2/MeshLighting
+MECH MOVER Model915 pos=(-143.05, 25.60, -29.26) tex=Column_01_1 shader=HP2/MeshLighting
+MECH MOVER Model422 pos=(-187.28, 30.89, 43.41) tex=arch2_wooddoor shader=HP2/MeshLighting
+MECH CMD shot dragon-at-key-0 pos=(-159.30, 35.57, -61.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-grand-dragon-rqakoa9e\dragon-at-key-0.png
+MECH CMD trigger DragonBaseET1 pos=(-159.30, 35.57, -61.00)
+MECH TRIGGER DragonBaseET1
+MECH CMD wait 1.0 pos=(-159.30, 35.57, -61.00)
+Pig Pig0 played Critters_sfx.Pig_snort03
+MECH CMD shot dragon-moving pos=(-159.30, 20.29, -61.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-grand-dragon-rqakoa9e\dragon-moving.png
+MECH CMD wait 3.3 pos=(-159.30, 20.29, -61.00)
+MECH WAIT health=100 pos=(-159.30, 13.63, -61.00)
+MECH WAIT health=100 pos=(-159.30, -63.04, -61.00)
+MECH CMD lookat -165.81 31 -58.93 pos=(-159.30, -122.97, -61.00)
+MECH LOOKAT (-165.81, 31.00, -58.93) yaw=-72.4 pitch=87.4
+MECH CMD staticmovers pos=(-159.30, -124.11, -61.00)
+MECH MOVER Model146 pos=(-171.50, 21.54, 45.16) tex=Writing2 shader=HP2/MeshLighting
+MECH MOVER Model448 pos=(-167.87, 38.20, -58.57) tex=arch2_R1 shader=HP2/MeshLighting
+MECH MOVER Model149 pos=(-160.92, 31.70, 22.80) tex=trim_A_B_GS shader=HP2/MeshLighting
+MECH MOVER Model216 pos=(-153.62, 50.39, -102.62) tex=GrandstaircaseStone shader=HP2/Baked BSP
+MECH MOVER Model494 pos=(-182.07, 31.70, 22.96) tex=trim_A_B_GS shader=HP2/MeshLighting
+MECH MOVER Model432 pos=(-165.81, 35.36, -61.37) tex=GrandstaircaseStone shader=HP2/MeshLighting
+MECH MOVER Model508 pos=(-205.44, 29.26, 18.08) tex=none shader=none
+MECH MOVER Model528 pos=(9.75, 3.25, 0.41) tex=arch1_WoodDoor_1 shader=HP2/MeshLighting
+MECH MOVER Model1047 pos=(14.63, -3.66, 0.81) tex=Rwall_D shader=HP2/MeshLighting
+MECH MOVER Model513 pos=(-144.68, 38.61, -22.76) tex=Column_01_1 shader=HP2/MeshLighting
+MECH MOVER Model434 pos=(-165.81, 30.07, -58.93) tex=arch2_R1 shader=HP2/MeshLighting
+MECH MOVER Model27 pos=(-171.50, 34.95, 45.47) tex=Writing1 shader=HP2/MeshLighting
+MECH MOVER Model534 pos=(-206.45, 25.60, 5.49) tex=none shader=none
+MECH MOVER Model410 pos=(-171.50, 26.01, 40.84) tex=water2 shader=HP2/MeshLighting
+MECH MOVER Model415 pos=(-192.43, 26.42, 40.44) tex=none shader=none
+MECH MOVER Model413 pos=(-179.83, 26.42, 41.05) tex=none shader=none
+MECH MOVER Model411 pos=(-198.53, 26.21, 43.08) tex=water2 shader=HP2/MeshLighting
+MECH MOVER Model501 pos=(-209.70, 26.42, 26.42) tex=none shader=none
+MECH MOVER Model215 pos=(-166.62, 50.39, -102.62) tex=GrandstaircaseStone shader=HP2/Baked BSP
+MECH MOVER Model244 pos=(-165.81, 35.36, -68.28) tex=GrandstaircaseStone shader=HP2/Baked BSP
+MECH MOVER Model497 pos=(-205.23, 26.42, 33.93) tex=none shader=none
+MECH MOVER Model370 pos=(-130.05, 19.10, -21.13) tex=Column_01_1 shader=HP2/MeshLighting
+MECH MOVER Model512 pos=(-144.68, 32.11, -9.75) tex=Column_01_1 shader=HP2/MeshLighting
+MECH MOVER Model418 pos=(-199.95, 26.42, 39.42) tex=none shader=none
+MECH MOVER Model710 pos=(-181.21, 39.01, -44.51) tex=arch1_WoodDoor_1 shader=HP2/MeshLighting
+MECH MOVER Model915 pos=(-143.05, 25.60, -29.26) tex=Column_01_1 shader=HP2/MeshLighting
+MECH MOVER Model422 pos=(-187.28, 30.89, 43.41) tex=arch2_wooddoor shader=HP2/MeshLighting
+MECH CMD shot dragon-at-key-1 pos=(-159.30, -124.11, -61.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-grand-dragon-rqakoa9e\dragon-at-key-1.png
+MECH CMD trigger DragonBaseET2 pos=(-159.30, -124.11, -61.00)
+MECH TRIGGER DragonBaseET2
+MECH CMD wait 4 pos=(-159.30, -124.11, -61.00)
+MECH WAIT health=100 pos=(-159.30, -181.26, -61.00)
+MECH WAIT health=100 pos=(-159.30, -308.26, -61.00)
+MECH CMD staticmovers pos=(-159.30, -379.17, -61.00)
+MECH MOVER Model146 pos=(-171.50, 21.54, 45.16) tex=Writing2 shader=HP2/MeshLighting
+MECH MOVER Model448 pos=(-167.87, 38.20, -58.57) tex=arch2_R1 shader=HP2/MeshLighting
+MECH MOVER Model149 pos=(-160.92, 31.70, 22.80) tex=trim_A_B_GS shader=HP2/MeshLighting
+MECH MOVER Model216 pos=(-153.62, 50.39, -102.62) tex=GrandstaircaseStone shader=HP2/Baked BSP
+MECH MOVER Model494 pos=(-182.07, 31.70, 22.96) tex=trim_A_B_GS shader=HP2/MeshLighting
+MECH MOVER Model432 pos=(-165.81, 35.36, -61.37) tex=GrandstaircaseStone shader=HP2/MeshLighting
+MECH MOVER Model508 pos=(-205.44, 29.26, 18.08) tex=none shader=none
+MECH MOVER Model528 pos=(9.75, 3.25, 0.41) tex=arch1_WoodDoor_1 shader=HP2/MeshLighting
+MECH MOVER Model1047 pos=(14.63, -3.66, 0.81) tex=Rwall_D shader=HP2/MeshLighting
+MECH MOVER Model513 pos=(-144.68, 38.61, -22.76) tex=Column_01_1 shader=HP2/MeshLighting
+MECH MOVER Model434 pos=(-165.81, 36.58, -58.93) tex=arch2_R1 shader=HP2/MeshLighting
+MECH MOVER Model27 pos=(-171.50, 34.95, 45.47) tex=Writing1 shader=HP2/MeshLighting
+MECH MOVER Model534 pos=(-206.45, 25.60, 5.49) tex=none shader=none
+MECH MOVER Model410 pos=(-171.50, 26.01, 40.84) tex=water2 shader=HP2/MeshLighting
+MECH MOVER Model415 pos=(-192.43, 26.42, 40.44) tex=none shader=none
+MECH MOVER Model413 pos=(-179.83, 26.42, 41.05) tex=none shader=none
+MECH MOVER Model411 pos=(-198.53, 26.21, 43.08) tex=water2 shader=HP2/MeshLighting
+MECH MOVER Model501 pos=(-209.70, 26.42, 26.42) tex=none shader=none
+MECH MOVER Model215 pos=(-166.62, 50.39, -102.62) tex=GrandstaircaseStone shader=HP2/Baked BSP
+MECH MOVER Model244 pos=(-165.81, 35.36, -68.28) tex=GrandstaircaseStone shader=HP2/Baked BSP
+MECH MOVER Model497 pos=(-205.23, 26.42, 33.93) tex=none shader=none
+MECH MOVER Model370 pos=(-130.05, 19.10, -21.13) tex=Column_01_1 shader=HP2/MeshLighting
+MECH MOVER Model512 pos=(-144.68, 32.11, -9.75) tex=Column_01_1 shader=HP2/MeshLighting
+MECH MOVER Model418 pos=(-199.95, 26.42, 39.42) tex=none shader=none
+MECH MOVER Model710 pos=(-181.21, 39.01, -44.51) tex=arch1_WoodDoor_1 shader=HP2/MeshLighting
+MECH MOVER Model915 pos=(-143.05, 25.60, -29.26) tex=Column_01_1 shader=HP2/MeshLighting
+MECH MOVER Model422 pos=(-187.28, 30.89, 43.41) tex=arch2_wooddoor shader=HP2/MeshLighting
+MECH CMD shot dragon-returned pos=(-159.30, -379.17, -61.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-grand-dragon-rqakoa9e\dragon-returned.png
+MECH CMD stop pos=(-159.30, -379.17, -61.00)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

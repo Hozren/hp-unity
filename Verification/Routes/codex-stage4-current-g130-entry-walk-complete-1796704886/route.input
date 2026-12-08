@@ -1,0 +1,14 @@
+wait 0.8
+speed 2
+waitdone 30
+state
+nav -74.20 -15.11 -64.20
+state
+save
+hold -76.69 -14.00 -64.23
+nav -86.28 -14.00 -64.18
+waitmap Adv7SlythComRoom 28
+waitdone 45
+state
+save
+stop

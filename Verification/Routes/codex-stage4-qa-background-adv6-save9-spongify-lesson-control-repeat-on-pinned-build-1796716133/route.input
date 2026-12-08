@@ -1,0 +1,19 @@
+wait 1.0
+speed 3
+waitdone 24
+nav -85.50 9.27 -17.80
+hold -86.90 9.27 -17.80
+waitmap Grandstaircase_hub 16
+wait 1
+waitdone 24
+state
+tp -177.9 40.7 -41.15
+wait 0.7
+hold -181.85 39.7 -41.16
+waitmap Ch4Spongify 285
+wait 1.2
+waitdone 105
+state
+shot spongify-challenge-repeat-on-pinned-build
+save
+stop

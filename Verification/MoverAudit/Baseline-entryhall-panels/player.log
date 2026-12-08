@@ -1,0 +1,77 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/MoverAudit/Baseline-20261208-205442/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/MoverAudit/Baseline-20261208-205442/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Verification/MoverAudit/Baseline-20261208-205442/Campaign_Data/UnitySubsystems
+Forcing GfxDevice: Direct3D 11
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  2.250 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.852100 ms
+Campaign build 2026-12-08 20:54:42 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6035 mapped surfaces, 1024x512 atlas, 245555 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+HOUSEPNTS Grifpnt house=0 center=(-25.603, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS SlythPnt house=3 center=(-30.074, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS HuffPnt house=2 center=(-21.133, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS RavePnt house=1 center=(-34.544, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+Opened campaign map Entryhall_hub.unr in GState020
+Diffindo obstacles loaded: 4
+MECH MAP Entryhall_hub.unr state=GState020
+MECH CMD tp -72.11 6.18 -25.96 pos=(-17.64, -6.50, -19.01)
+NPC spawn CreatureGenerator6 CreatureGenerator6_GFemHuf1_0 class=GFemHuf1 at=(-48.641, -1.115, -8.627)
+NPC spawn CreatureGenerator20 CreatureGenerator20_GOldMaleGry2_0 class=GOldMaleGry2 at=(-52.043, -1.115, 22.404)
+MECH CMD lookat -67.46 11.38 -31.70 pos=(-72.11, 6.18, -25.96)
+MECH LOOKAT (-67.46, 11.38, -31.70) yaw=141.0 pitch=27.2
+MECH CMD wait 1 pos=(-72.11, 6.18, -25.96)
+MECH CMD shot entryhall-secretwall01-closed pos=(-72.11, 6.02, -25.96)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mover-baseline-2lkvtvw5\entryhall-secretwall01-closed.png
+MECH CMD aim spellTrigger0 pos=(-72.11, 6.02, -25.96)
+Scripted spell 1 aimed at spellTrigger0
+MECH AIM spellTrigger0 hit=True
+MECH CMD wait 2.1 pos=(-72.11, 6.02, -25.96)
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+MECH WAIT health=100 pos=(-72.11, 6.02, -25.96)
+MECH CMD shot entryhall-secretwall01-open pos=(-72.11, 6.02, -25.96)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mover-baseline-2lkvtvw5\entryhall-secretwall01-open.png
+MECH CMD tp -33.66 0.36 -26.58 pos=(-72.11, 6.02, -25.96)
+MECH CMD lookat -23.57 1.63 -39.01 pos=(-33.66, 0.36, -26.58)
+MECH LOOKAT (-23.57, 1.63, -39.01) yaw=140.9 pitch=-0.5
+MECH CMD wait .85 pos=(-33.66, 0.32, -26.36)
+Mover Mover32 (SecretWall01) reached key 2 at (-67.26, 4.88, -30.07)
+MECH WAIT health=100 pos=(-33.66, -0.48, -26.36)
+MECH CMD shot entryhall-hpsecret01-closed pos=(-33.66, -0.48, -26.36)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mover-baseline-2lkvtvw5\entryhall-hpsecret01-closed.png
+MECH CMD aim spellTrigger17 pos=(-33.66, -0.48, -26.36)
+Scripted spell 1 aimed at spellTrigger17
+MECH AIM spellTrigger17 hit=True
+MECH CMD wait 2.1 pos=(-33.66, -0.48, -26.36)
+MECH WAIT health=100 pos=(-33.66, -0.48, -26.36)
+MECH CMD shot entryhall-hpsecret01-open pos=(-33.66, -0.48, -26.36)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mover-baseline-2lkvtvw5\entryhall-hpsecret01-open.png
+MECH CMD stop pos=(-33.66, -0.48, -26.36)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

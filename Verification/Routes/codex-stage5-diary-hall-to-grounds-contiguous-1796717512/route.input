@@ -1,0 +1,28 @@
+wait .8
+speed 2
+waitdone 30
+hold -43.51 9.27 52.72
+hold -48.36 9.27 52.72
+hold -48.36 9.27 45.00
+hold -48.36 9.27 39.10
+hold -48.36 9.27 31.50
+hold -48.36 9.27 28.85
+hold -51.97 9.27 28.55
+hold -51.86 7.90 22.81
+hold -45.84 5.45 21.36
+hold -42.86 3.10 26.17
+hold -46.99 .40 30.88
+hold -52.53 -.48 27.66
+hold -50.66 -.48 22.09
+hold -47.90 -.48 19.37
+walk -47.90 -.48 3.50
+walk -47.90 -.48 -14.85
+nav -15.60 -5.21 -17.85
+hold -15.54 -5.21 -17.88
+waitmap Grounds_Night 55
+wait 1.2
+waitdone 75
+state
+shot diary-grounds-arrival-repeat
+save
+stop

@@ -1,0 +1,377 @@
+{
+    "map": "Adv1Willow",
+    "state": "GState000",
+    "build": "2026-12-08 22:01:13 +01:00",
+    "attachments": [
+        {
+            "mover": "Mover16",
+            "child": "StatueDragon1",
+            "selectedParent": "Mover16",
+            "status": "pose_and_checkpoint_observed",
+            "simulatedTransit": false,
+            "otherStates": [],
+            "hasEndpoint": true,
+            "colliders": 0,
+            "poses": [
+                {
+                    "key": 0,
+                    "exists": true,
+                    "active": true,
+                    "positionError": 0.0,
+                    "rotationError": 0.0,
+                    "colliderError": 0.0,
+                    "moverPosition": {
+                        "x": 40.030399322509769,
+                        "y": -18.084800720214845,
+                        "z": -49.174400329589847
+                    },
+                    "childPosition": {
+                        "x": 40.03137969970703,
+                        "y": -8.093164443969727,
+                        "z": -49.17573547363281
+                    },
+                    "moverRotation": {
+                        "x": 0.0,
+                        "y": -0.19509033858776093,
+                        "z": 0.0,
+                        "w": 0.9807853102684021
+                    },
+                    "childRotation": {
+                        "x": 0.0,
+                        "y": -0.8409329056739807,
+                        "z": 0.0,
+                        "w": 0.5411393642425537
+                    }
+                },
+                {
+                    "key": 1,
+                    "exists": true,
+                    "active": true,
+                    "positionError": 0.0,
+                    "rotationError": 0.0,
+                    "colliderError": 0.0,
+                    "moverPosition": {
+                        "x": 40.030399322509769,
+                        "y": -18.084800720214845,
+                        "z": -49.174400329589847
+                    },
+                    "childPosition": {
+                        "x": 40.03203582763672,
+                        "y": -8.093164443969727,
+                        "z": -49.174652099609378
+                    },
+                    "moverRotation": {
+                        "x": 0.0,
+                        "y": -0.5555702447891235,
+                        "z": 0.0,
+                        "w": 0.8314695954322815
+                    },
+                    "childRotation": {
+                        "x": 0.0,
+                        "y": -0.9840058088302612,
+                        "z": 0.0,
+                        "w": 0.17813648283481599
+                    }
+                }
+            ],
+            "restoredMover": true,
+            "restoredEndpoint": true
+        },
+        {
+            "mover": "Mover0",
+            "child": "StatueDragon1",
+            "selectedParent": "Mover16",
+            "status": "different_parent_selected",
+            "simulatedTransit": false,
+            "otherStates": [],
+            "hasEndpoint": false,
+            "colliders": 0,
+            "poses": [],
+            "restoredMover": false,
+            "restoredEndpoint": false
+        }
+    ],
+    "panels": [
+        {
+            "mover": "GridMover1",
+            "review": "neutral_different_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "GridMover1-closed.png",
+            "openScreenshot": "GridMover1-flipendo.png",
+            "sightCollider": "Adv1Willow",
+            "openPose": "flipendo_push",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "spellOrigin": {
+                "x": -39.01434326171875,
+                "y": -11.785599708557129,
+                "z": 37.921600341796878
+            },
+            "spellDisplacement": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.6814689636230469
+            },
+            "textures": [
+                "FlipBlockTall_WW",
+                "BflipendoTall_WW",
+                "Frame_B"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover12",
+            "review": "secret_signal_only",
+            "status": "mesh_observed_only",
+            "screenshot": "",
+            "openScreenshot": "",
+            "sightCollider": "",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "spellOrigin": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "spellDisplacement": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "textures": [
+                "ExWallBorder_WW",
+                "greyslate_WW"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover13",
+            "review": "secret_same_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover13-closed.png",
+            "openScreenshot": "Mover13-open.png",
+            "sightCollider": "Mover13",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "spellOrigin": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "spellDisplacement": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "textures": [
+                "HogBrickMold_WW",
+                "HogBrickMold_WW"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover19",
+            "review": "secret_signal_only",
+            "status": "mesh_observed_only",
+            "screenshot": "",
+            "openScreenshot": "",
+            "sightCollider": "",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "spellOrigin": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "spellDisplacement": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "textures": [
+                "Gate1_WW",
+                "Dfurnace"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover16",
+            "review": "secret_signal_only",
+            "status": "mesh_observed_only",
+            "screenshot": "",
+            "openScreenshot": "",
+            "sightCollider": "",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "spellOrigin": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "spellDisplacement": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "textures": [
+                "greyslate_WW"
+            ],
+            "shaders": [
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover26",
+            "review": "secret_same_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover26-closed.png",
+            "openScreenshot": "Mover26-open.png",
+            "sightCollider": "Mover26",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "spellOrigin": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "spellDisplacement": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "textures": [
+                "HogBrickMold_WW",
+                "HogBrickMold_WW",
+                "HogBrickMold_WW"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover0",
+            "review": "secret_signal_only",
+            "status": "mesh_observed_only",
+            "screenshot": "",
+            "openScreenshot": "",
+            "sightCollider": "",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "spellOrigin": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "spellDisplacement": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "textures": [
+                "greyslate_WW"
+            ],
+            "shaders": [
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover38",
+            "review": "neutral_different_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover38-closed.png",
+            "openScreenshot": "Mover38-open.png",
+            "sightCollider": "Mover38",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "spellOrigin": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "spellDisplacement": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "textures": [
+                "ExWallBorder_WW",
+                "ExWallBorder_WW"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        }
+    ],
+    "unresolved": []
+}

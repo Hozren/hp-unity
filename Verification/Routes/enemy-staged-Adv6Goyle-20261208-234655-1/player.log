@@ -1,0 +1,92 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.063 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.413300 ms
+Campaign build 2026-12-08 23:47:03 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6588 mapped surfaces, 1024x1024 atlas, 770498 shadow bytes
+MOUNT limit=2.4511
+Small spiders loaded: 18 placed, 0 spawners
+Opened campaign map Adv6Goyle.unr in GState110
+Diffindo obstacles loaded: 22
+MECH MAP Adv6Goyle.unr state=GState110
+MECH CMD wait 1 pos=(-50.02, -8.36, -22.70)
+MECH CMD learn 19 pos=(-50.02, -8.61, -22.70)
+MECH LEARN 19
+MECH CMD tp 13.0 12.0 3.37 pos=(-50.02, -8.61, -22.70)
+MECH CMD wait 0.55 pos=(13.00, 12.00, 3.37)
+MECH CMD pos pos=(13.00, 10.90, 3.37)
+MECH POS (13.000, 10.900, 3.370) ground=True
+MECH CMD lookat 13.07 10.26 1.37 pos=(13.00, 10.90, 3.37)
+MECH LOOKAT (13.07, 10.26, 1.37) yaw=178.0 pitch=-45.5
+MECH CMD shot plant-before pos=(13.00, 10.90, 3.37)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-staged-Adv6Goyle-20261208-234655-1\plant-before.png
+MECH CMD aim SpikyPlant3 pos=(13.00, 10.90, 3.37)
+Scripted spell 19 aimed at SpikyPlant3
+MECH AIM SpikyPlant3 hit=True
+MECH CMD wait 1.55 pos=(13.00, 10.90, 3.37)
+SpikyPlant3 fired 10 spikes (Wilting)
+Harry damaged 9 (raw 8), health 91
+MECH WAIT health=91 pos=(13.00, 10.90, 3.37)
+Pixie AI distance 47.78212 at (-21.01, 29.22, -24.75)
+Pixie AI distance 111.0619 at (-83.59, 20.50, -50.60)
+Pixie AI distance 133.0131 at (-119.36, 22.65, 9.29)
+Pixie AI distance 99.44724 at (-57.29, 33.59, -63.22)
+Pixie AI distance 33.16542 at (-6.64, 28.05, -17.13)
+MECH CMD shot plant-after-spell pos=(13.00, 10.90, 3.37)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-staged-Adv6Goyle-20261208-234655-1\plant-after-spell.png
+MECH CMD health pos=(13.00, 10.90, 3.37)
+MECH HEALTH 91
+MECH CMD tp -34.7 3.65 26.6 pos=(13.00, 10.90, 3.37)
+MECH CMD lookat -35.17 3.45 26.99 pos=(-34.70, 3.65, 26.60)
+MECH LOOKAT (-35.17, 3.45, 26.99) yaw=-50.3 pitch=-69.1
+MECH CMD wait 0.5 pos=(-34.70, 4.40, 26.60)
+MECH CMD shot hall-spiders-one pos=(-34.70, 4.40, 26.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-staged-Adv6Goyle-20261208-234655-1\hall-spiders-one.png
+MECH CMD wait 0.9 pos=(-34.70, 4.40, 26.60)
+MECH WAIT health=91 pos=(-34.70, 4.40, 26.60)
+Pixie AI distance 59.93214 at (-22.28, 28.21, -26.98)
+Pixie AI distance 95.15056 at (-84.86, 19.48, -52.84)
+Pixie AI distance 89.79306 at (-120.63, 21.64, 7.06)
+Pixie AI distance 99.18266 at (-58.56, 32.58, -65.45)
+Pixie AI distance 57.81728 at (-7.91, 27.04, -19.36)
+MECH CMD shot hall-spiders-two pos=(-34.70, 4.40, 26.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-staged-Adv6Goyle-20261208-234655-1\hall-spiders-two.png
+MECH CMD npc SpiderSmall 0.7 pos=(-34.70, 4.40, 26.60)
+MECH NPC target SpiderSmall9 at=(-34.716, 4.197, 26.072)
+Small spider SpiderSmall11 squashed
+Small spider SpiderSmall9 squashed
+MECH NPC finish SpiderSmall9 player=(-35.001, 4.398, 26.559) grounded=True
+MECH CMD wait 0.3 pos=(-35.00, 4.40, 26.56)
+MECH CMD shot hall-spiders-after-contact pos=(-34.86, 4.40, 26.54)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-staged-Adv6Goyle-20261208-234655-1\hall-spiders-after-contact.png
+MECH CMD stop pos=(-34.86, 4.40, 26.54)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

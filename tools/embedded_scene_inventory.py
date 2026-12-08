@@ -33,7 +33,7 @@ EVENT = re.compile(
 BUILD_PREFIX = "Campaign build "
 
 WORK = Path(__file__).resolve().parent.parent
-DEFAULT_ROOT = WORK / "Builds" / "Verification"
+DEFAULT_ROOT = WORK / "Verification"
 DEFAULT_MANIFEST = DEFAULT_ROOT / "EmbeddedSceneManifest.csv"
 DEFAULT_OUTPUT = DEFAULT_ROOT / "EmbeddedSceneInventory.csv"
 

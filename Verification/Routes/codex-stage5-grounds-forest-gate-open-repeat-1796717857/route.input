@@ -1,0 +1,14 @@
+wait .8
+speed 2
+hold 85.80 -5.36 93.00
+wait 1.2
+state
+hold 86.66 -5.36 96.41
+walk 86.75 -4.90 104.65
+waitmap Adv8Forest 40
+wait .8
+waitdone 35
+state
+shot grounds-forest-handoff-repeat
+save
+stop

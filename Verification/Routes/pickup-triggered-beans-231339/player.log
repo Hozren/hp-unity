@@ -1,0 +1,83 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.066 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.425500 ms
+Campaign build 2026-12-08 23:13:39 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4962 mapped surfaces, 512x1024 atlas, 183657 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Ch1Rictusempra.unr in GState000
+MECH MAP Ch1Rictusempra.unr state=GState000
+MECH CMD wait 4 pos=(-0.72, -17.95, 120.47)
+Scene check Ch1Rictusempra #1 start Ch1RictuIntro.int frame=13 time=0.20 state=GState000 playerCaptures=0
+Level-start cutscene Ch1RictuIntro.int
+Scene Ch1RictuIntro.int waiting at line 6, cues FirstTimeThread
+Scene Ch1RictuIntro.int waiting at line 8, cues FirstTimeThread
+MECH WAIT health=100 pos=(-0.72, -18.30, 117.08)
+Scene Ch1RictuIntro.int waiting at line 13, cues FirstTimeThread
+MECH WAIT health=100 pos=(-0.71, -18.34, 113.02)
+Scene Ch1RictuIntro.int waiting at line 15, cues FirstTimeThread
+Mover Mover56 (EntryBars) reached key 1 at (0.81, -18.69, 124.36)
+Mover Mover73 (EntryBars) reached key 1 at (-2.44, -17.88, 124.36)
+Scene Ch1RictuIntro.int waiting at line 16, cues FirstTimeThread,Lockdone1
+Scene Ch1RictuIntro.int waiting at line 20, cues FirstTimeThread,Lockdone1
+Scene Ch1RictuIntro.int waiting at line 21, cues FirstTimeThread,Lockdone1
+Scene Ch1RictuIntro.int waiting at line 25, cues FirstTimeThread,Lockdone1,Lockdone2
+Scene Ch1RictuIntro.int waiting at line 26, cues FirstTimeThread,Lockdone1,Lockdone2
+Challenge Ch1Rictusempra started at 2500, star value 200, maximum 4130
+Scene check Ch1Rictusempra #1 finish Ch1RictuIntro.int frame=2212 time=37.07 state=GState000 playerCaptures=0
+MECH CMD tp -24.25 -5.05 -36.60 pos=(-0.71, -18.44, 108.73)
+MECH CMD lookat -22.1 -5.4 -36.60 pos=(-24.25, -5.05, -36.60)
+MECH LOOKAT (-22.10, -5.40, -36.60) yaw=90.0 pitch=-39.1
+MECH CMD trigger SnailBeans1 pos=(-24.25, -5.09, -36.60)
+Dropped item SpawnThingy15/0 (SpottedJellyBean) requested=(-22.334, -5.403, -36.606) placed=(-22.334, -5.403, -36.606)
+Triggered item SpawnThingy15 (SpottedJellyBean) at (-22.33, -5.40, -36.61) from SnailBeans1
+Dropped item SpawnThingy3/0 (SpottedJellyBean) requested=(-21.768, -5.403, -36.618) placed=(-21.768, -5.403, -36.618)
+Triggered item SpawnThingy3 (SpottedJellyBean) at (-21.77, -5.40, -36.62) from SnailBeans1
+MECH TRIGGER SnailBeans1
+MECH CMD wait .50 pos=(-24.25, -5.09, -36.60)
+MECH WAIT health=100 pos=(-24.25, -5.17, -36.60)
+MECH CMD shot drop-before pos=(-24.25, -5.36, -36.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-pickup-triggered-beans-231339\drop-before.png
+MECH CMD beans pos=(-24.25, -5.36, -36.60)
+MECH BEANS 0
+MECH CMD tp -22.08 -5.05 -36.61 pos=(-24.25, -5.36, -36.60)
+MECH CMD wait .06 pos=(-22.08, -5.05, -36.61)
+MECH CMD shot drop-in-flight pos=(-22.08, -5.26, -36.61)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-pickup-triggered-beans-231339\drop-in-flight.png
+MECH CMD wait .45 pos=(-22.08, -5.26, -36.61)
+Collected Ch1Rictusempra/SpawnThingy15/0, beans=1
+MECH CMD beans pos=(-22.08, -5.36, -36.61)
+MECH BEANS 1
+MECH CMD shot drop-collected pos=(-22.08, -5.36, -36.61)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-pickup-triggered-beans-231339\drop-collected.png
+MECH CMD stop pos=(-22.08, -5.36, -36.61)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

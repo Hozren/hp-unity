@@ -1,0 +1,12 @@
+wait .8
+speed 2
+waitdone 30
+nav -15.60 -5.21 -17.85
+hold -15.54 -5.21 -17.88
+waitmap Grounds_Night 55
+wait 1.2
+waitdone 75
+state
+shot diary-grounds-arrival
+save
+stop

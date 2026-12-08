@@ -1,7 +1,7 @@
 """Inventory external ``.int`` cutscene scripts in verification logs.
 
 For every non-empty ``GameData/System/cutscenes/*.int`` script this tool
-scans all ``*.log`` files under ``Builds/Verification`` and records how many
+scans all ``*.log`` files under ``Verification`` and records how many
 distinct logs completed the script on the same build.  Pairing follows
 ``verify_scene_runs.py``: a ``start`` is keyed by ``(level, actor#, script)``
 and is completed by the next ``finish`` for the same ``(level, actor#)`` when
@@ -30,7 +30,7 @@ EVENT = re.compile(
 BUILD_PREFIX = "Campaign build "
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_LOG_ROOT = ROOT / "Builds" / "Verification"
+DEFAULT_LOG_ROOT = ROOT / "Verification"
 DEFAULT_CUTSCENES = ROOT / "GameData" / "System" / "cutscenes"
 DEFAULT_MAPS = ROOT / "GameData" / "Maps"
 DEFAULT_OUTPUT = DEFAULT_LOG_ROOT / "ScriptCompletionInventory.csv"

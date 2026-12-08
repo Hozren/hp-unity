@@ -1,0 +1,75 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.361 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.419500 ms
+Campaign build 2026-12-08 19:20:05 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4954 mapped surfaces, 1024x512 atlas, 268949 shadow bytes
+MOUNT limit=2.4511
+Can not play a disabled audio source
+Spongify pads loaded: 9, destinations 9
+Opened campaign map Grandstaircase_hub.unr in GState030
+Diffindo obstacles loaded: 1
+MECH MAP Grandstaircase_hub.unr state=GState030
+MECH CMD wait 1 pos=(-121.09, 17.88, -9.60)
+NPC spawn CreatureGenerator5 CreatureGenerator5_GMaleHuf2_0 class=GMaleHuf2 at=(-146.464, 10.300, -18.598)
+Pig Pig0 played Critters_sfx.Pig_snort02
+Scene check Grandstaircase_hub #1 start LevelStart_GrandStair_GState030.int frame=3 time=0.35 state=GState030 playerCaptures=0
+Level-start cutscene LevelStart_GrandStair_GState030.int
+Scene LevelStart_GrandStair_GState030.int waiting at line 4, cues 
+Music playing hogwarts_neutral_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+Scene LevelStart_GrandStair_GState030.int waiting at line 28, cues 
+Mover Mover23 (MMBathroom_Bars) reached key 0 at (-185.32, 30.07, 40.64)
+Mover Mover24 (MMBathroom_Bars) reached key 0 at (-185.72, 31.70, 40.64)
+Mover Mover55 (charms) reached key 0 at (-163.37, 30.07, 24.38)
+Mover Mover56 (charms) reached key 0 at (-162.97, 31.70, 24.38)
+Scene check Grandstaircase_hub #1 finish LevelStart_GrandStair_GState030.int frame=55 time=1.40 state=GState030 playerCaptures=0
+MECH CMD tp -133.1 11.2 -21.46 pos=(-121.09, 17.40, -9.60)
+MECH CMD wait 0.25 pos=(-133.10, 11.20, -21.46)
+MECH CMD lookat -130.271 10.973 -21.464 pos=(-133.10, 10.90, -21.46)
+MECH LOOKAT (-130.27, 10.97, -21.46) yaw=90.1 pitch=-25.1
+MECH CMD shot before-caption pos=(-133.10, 10.90, -21.46)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-grand-caption-20261208-192018-A\before-caption.png
+MECH CMD move 0 1 0.75 pos=(-133.10, 10.90, -21.46)
+MECH MOVE start pos=(-133.100, 10.900, -21.460) axes=(0.00, 1.00)
+NPC bump GOldMaleSly0 set=Oms_Hub3Bump line=PC_OMS_BUMPLINES_954
+MECH MOVE end pos=(-131.113, 10.900, -21.463)
+MECH CMD pos pos=(-131.11, 10.90, -21.46)
+MECH POS (-131.113, 10.900, -21.463) ground=True
+MECH CMD shot npc-caption pos=(-131.11, 10.90, -21.46)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-grand-caption-20261208-192018-A\npc-caption.png
+MECH CMD wait 4 pos=(-131.11, 10.90, -21.46)
+MECH WAIT health=100 pos=(-131.11, 10.90, -21.46)
+MECH WAIT health=100 pos=(-131.11, 10.90, -21.46)
+MECH WAIT health=100 pos=(-131.11, 10.90, -21.46)
+MECH CMD shot after-caption pos=(-131.11, 10.90, -21.46)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-grand-caption-20261208-192018-A\after-caption.png
+MECH CMD stop pos=(-131.11, 10.90, -21.46)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

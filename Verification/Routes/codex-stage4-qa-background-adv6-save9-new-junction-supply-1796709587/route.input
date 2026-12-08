@@ -1,0 +1,22 @@
+wait 0.7
+speed 2
+nav 35.2 4.8 27.6
+state
+aim CabinetSupplyCase1
+wait 1
+shot adv6-next-yard-supply
+wait 0.55
+nav 22.7 4.8 22.65
+state
+hold 16.0 4.40 27.6
+state
+hold 10.1 4.40 30.9
+state
+shot adv6-next-yard-upper-approach
+wait 0.6
+hold 9.80 4.40 34.0
+state
+shot adv6-next-yard-step-edge
+wait 0.55
+save
+stop

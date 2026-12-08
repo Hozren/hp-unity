@@ -1,0 +1,13 @@
+wait .7
+speed 3
+waitmap Sepia_Hallway 340
+state
+shot diary-sepia-contiguous
+waitmap Transition 440
+state
+waitmap Entryhall_hub 170
+waitdone 190
+state
+shot diary-hall-contiguous
+save
+stop

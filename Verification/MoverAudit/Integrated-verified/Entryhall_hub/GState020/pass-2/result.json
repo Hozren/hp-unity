@@ -1,0 +1,5069 @@
+{
+  "map": "Entryhall_hub",
+  "attempt": 2,
+  "state": "GState020",
+  "exit": 0,
+  "folder": "D:\\repos\\hp_claude\\hp2_campaign\\Builds\\Verification\\MoverAudit\\Integrated-verified\\Entryhall_hub\\GState020\\pass-2",
+  "planned_panels": 34,
+  "planned_attachments": 1,
+  "planned_unresolved": 0,
+  "build": "2026-12-08 22:01:13 +01:00",
+  "attachments": [
+    {
+      "mover": "Mover33",
+      "child": "StatueGregorySmarmy0",
+      "selectedParent": "Mover33",
+      "status": "pose_and_checkpoint_observed",
+      "simulatedTransit": false,
+      "otherStates": [],
+      "hasEndpoint": true,
+      "colliders": 0,
+      "poses": [
+        {
+          "key": 0,
+          "exists": true,
+          "active": true,
+          "positionError": 0.0,
+          "rotationError": 0.0,
+          "colliderError": 0.0,
+          "moverPosition": {
+            "x": -76.80960083007812,
+            "y": 2.0320000648498535,
+            "z": 10.566399574279785
+          },
+          "childPosition": {
+            "x": -76.7698745727539,
+            "y": 4.595068454742432,
+            "z": 10.567357063293457
+          },
+          "moverRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "childRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "key": 1,
+          "exists": true,
+          "active": true,
+          "positionError": 0.0,
+          "rotationError": 0.0,
+          "colliderError": 0.0,
+          "moverPosition": {
+            "x": -79.24800109863281,
+            "y": 2.0320000648498535,
+            "z": 10.566399574279785
+          },
+          "childPosition": {
+            "x": -79.2082748413086,
+            "y": 4.595068454742432,
+            "z": 10.567357063293457
+          },
+          "moverRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "childRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        }
+      ],
+      "restoredMover": true,
+      "restoredEndpoint": true
+    }
+  ],
+  "panels": [
+    {
+      "mover": "Mover7",
+      "review": "neutral_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover7-closed.png",
+      "openScreenshot": "Mover7-open.png",
+      "sightCollider": "Mover7",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "arch2_R1",
+        "GH_Door_1",
+        "GH_Door_1",
+        ""
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "2480",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "6169",
+          "mover_texture": "-140",
+          "wall_texture": "-197",
+          "overlap_uu": "201.84",
+          "normal_gap_uu": "0.028",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "2911",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2480",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "6169",
+          "mover_texture": "-140",
+          "wall_texture": "-197",
+          "overlap_uu": "201.84",
+          "normal_gap_uu": "0.028",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "2911",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2480",
+          "key": "0",
+          "projected_faces": "1"
+        },
+        {
+          "ref": "2480",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "2480",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "2480",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover0",
+      "review": "neutral_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover0-closed.png",
+      "openScreenshot": "Mover0-open.png",
+      "sightCollider": "Mover0",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "greyslate",
+        "greyslate"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "2210",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "7375",
+          "mover_texture": "-28",
+          "wall_texture": "-52",
+          "overlap_uu": "39.99",
+          "normal_gap_uu": "0.043",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3447",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2210",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "7381",
+          "mover_texture": "-28",
+          "wall_texture": "-52",
+          "overlap_uu": "31.991",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3447",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2210",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "7327",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3451",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2210",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "7328",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "56",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3451",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2210",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "7329",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3451",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2210",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "7375",
+          "mover_texture": "-28",
+          "wall_texture": "-52",
+          "overlap_uu": "39.99",
+          "normal_gap_uu": "0.043",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3447",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2210",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "7328",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "56",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3451",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2210",
+          "key": "0",
+          "projected_faces": "2"
+        },
+        {
+          "ref": "2210",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "2210",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "2210",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover9",
+      "review": "neutral_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover9-closed.png",
+      "openScreenshot": "Mover9-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "greyslate",
+        "greyslate"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3510",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "7375",
+          "mover_texture": "-28",
+          "wall_texture": "-52",
+          "overlap_uu": "40.009",
+          "normal_gap_uu": "0.043",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3447",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3510",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "9663",
+          "mover_texture": "-28",
+          "wall_texture": "-52",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0.043",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3447",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3510",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "7328",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "56",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3451",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3510",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "9671",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3451",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3510",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "9672",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3451",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3510",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "7375",
+          "mover_texture": "-28",
+          "wall_texture": "-52",
+          "overlap_uu": "40.009",
+          "normal_gap_uu": "0.043",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3447",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3510",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "7328",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "56",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3451",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3510",
+          "key": "0",
+          "projected_faces": "2"
+        },
+        {
+          "ref": "3510",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "3510",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "3510",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover10",
+      "review": "neutral_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover10-closed.png",
+      "openScreenshot": "Mover10-open.png",
+      "sightCollider": "Mover10",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "greyslate",
+        "greyslate"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "2547",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "7381",
+          "mover_texture": "-28",
+          "wall_texture": "-52",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0.042",
+          "lateral_gap_uu": "0.009",
+          "wall_lightmap": "3447",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2547",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "9663",
+          "mover_texture": "-28",
+          "wall_texture": "-52",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0.042",
+          "lateral_gap_uu": "0.009",
+          "wall_lightmap": "3447",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2547",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "7381",
+          "mover_texture": "-28",
+          "wall_texture": "-52",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0.042",
+          "lateral_gap_uu": "0.009",
+          "wall_lightmap": "3447",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2547",
+          "key": "0",
+          "projected_faces": "1"
+        },
+        {
+          "ref": "2547",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "2547",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "2547",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover11",
+      "review": "neutral_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover11-closed.png",
+      "openScreenshot": "Mover11-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "E_door1_1",
+        "E_door1_1",
+        ""
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "4487",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "2",
+          "wall_node": "8641",
+          "mover_texture": "-108",
+          "wall_texture": "-60",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4067",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4487",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "2",
+          "wall_node": "8641",
+          "mover_texture": "-108",
+          "wall_texture": "-60",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4067",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "4487",
+          "key": "0",
+          "projected_faces": "1"
+        },
+        {
+          "ref": "4487",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "4487",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "4487",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover36",
+      "review": "neutral_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover36-closed.png",
+      "openScreenshot": "Mover36-open.png",
+      "sightCollider": "Mover36",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "E_door1_1",
+        "E_door1_1",
+        ""
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "2942",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "8357",
+          "mover_texture": "-108",
+          "wall_texture": "-60",
+          "overlap_uu": "13.857",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3908",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2942",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "8357",
+          "mover_texture": "-108",
+          "wall_texture": "-60",
+          "overlap_uu": "13.857",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3908",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2942",
+          "key": "0",
+          "projected_faces": "1"
+        },
+        {
+          "ref": "2942",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "2942",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "2942",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover37",
+      "review": "neutral_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover37-closed.png",
+      "openScreenshot": "Mover37-open.png",
+      "sightCollider": "Mover37",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "Bubing_Wood_GH1",
+        "entryhallDoor",
+        "entryhallDoor"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "2444",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "1098",
+          "mover_texture": "-322",
+          "wall_texture": "-9",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "558",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2444",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "1098",
+          "mover_texture": "-322",
+          "wall_texture": "-9",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "558",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2444",
+          "key": "0",
+          "projected_faces": "1"
+        },
+        {
+          "ref": "2444",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "2444",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "2444",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover12",
+      "review": "neutral_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover12-closed.png",
+      "openScreenshot": "Mover12-open.png",
+      "sightCollider": "Mover12",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "Bubing_Wood_GH1",
+        "entryhallDoor",
+        "entryhallDoor"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3294",
+          "key": "0",
+          "mover_node": "4",
+          "source_node": "4",
+          "wall_node": "1098",
+          "mover_texture": "-322",
+          "wall_texture": "-9",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "558",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3294",
+          "key": "0",
+          "mover_node": "4",
+          "source_node": "4",
+          "wall_node": "1098",
+          "mover_texture": "-322",
+          "wall_texture": "-9",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "558",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3294",
+          "key": "0",
+          "projected_faces": "1"
+        },
+        {
+          "ref": "3294",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "3294",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "3294",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover24",
+      "review": "neutral_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover24-closed.png",
+      "openScreenshot": "Mover24-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "greyslate",
+        "greyslate"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "7338",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "80",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "12",
+          "source_node": "12",
+          "wall_node": "7349",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "13",
+          "source_node": "13",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "80",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "15",
+          "source_node": "15",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "7338",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "0",
+          "wall_node": "7338",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "0",
+          "wall_node": "7338",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "0",
+          "wall_node": "7338",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "4",
+          "source_node": "0",
+          "wall_node": "7338",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "5",
+          "source_node": "0",
+          "wall_node": "7338",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "6",
+          "source_node": "0",
+          "wall_node": "7338",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "0",
+          "wall_node": "7338",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "8",
+          "source_node": "0",
+          "wall_node": "7338",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "9",
+          "source_node": "0",
+          "wall_node": "7338",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "10",
+          "source_node": "0",
+          "wall_node": "7338",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "11",
+          "source_node": "0",
+          "wall_node": "7338",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "12",
+          "source_node": "12",
+          "wall_node": "7349",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "13",
+          "source_node": "12",
+          "wall_node": "7349",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "14",
+          "source_node": "12",
+          "wall_node": "7349",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "15",
+          "source_node": "12",
+          "wall_node": "7349",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "16",
+          "source_node": "12",
+          "wall_node": "7349",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "17",
+          "source_node": "12",
+          "wall_node": "7349",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "18",
+          "source_node": "12",
+          "wall_node": "7349",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "19",
+          "source_node": "12",
+          "wall_node": "7349",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "20",
+          "source_node": "12",
+          "wall_node": "7349",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "21",
+          "source_node": "12",
+          "wall_node": "7349",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "22",
+          "source_node": "12",
+          "wall_node": "7349",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "mover_node": "23",
+          "source_node": "12",
+          "wall_node": "7349",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "projected_faces": "24"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "3119",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover25",
+      "review": "neutral_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover25-closed.png",
+      "openScreenshot": "Mover25-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "greyslate",
+        "greyslate"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "14",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "4",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "5",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "6",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "8",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "9",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "10",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "11",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "12",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "13",
+          "source_node": "0",
+          "wall_node": "7337",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "14",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "15",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "16",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "17",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "18",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "19",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "20",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "21",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "22",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "23",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "24",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "25",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "26",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "mover_node": "27",
+          "source_node": "14",
+          "wall_node": "7350",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "176",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "projected_faces": "28"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "3364",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover26",
+      "review": "neutral_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover26-closed.png",
+      "openScreenshot": "Mover26-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "greyslate",
+        "greyslate"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "16",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "4",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "5",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "6",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "8",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "9",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "10",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "11",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "12",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "13",
+          "source_node": "2",
+          "wall_node": "9657",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3394",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "14",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "15",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "16",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "17",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "18",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "19",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "20",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "21",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "22",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "23",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "24",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "25",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "26",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "mover_node": "27",
+          "source_node": "16",
+          "wall_node": "9651",
+          "mover_texture": "-28",
+          "wall_texture": "-85",
+          "overlap_uu": "112",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3403",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "projected_faces": "28"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "2661",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover32",
+      "review": "secret_same_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover32-closed.png",
+      "openScreenshot": "Mover32-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "arch1_R1_GS",
+        "arch1_R1_GS",
+        "",
+        "HWStone"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "4416",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "1204",
+          "mover_texture": "-18",
+          "wall_texture": "-96",
+          "overlap_uu": "24",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "141",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "1205",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "24",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "802",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "7589",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "256",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "801",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "1203",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "256",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "801",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "1204",
+          "mover_texture": "-18",
+          "wall_texture": "-96",
+          "overlap_uu": "24",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "141",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "1205",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "24",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "802",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "2",
+          "wall_node": "1204",
+          "mover_texture": "-18",
+          "wall_texture": "-96",
+          "overlap_uu": "80",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "141",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "1205",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "80",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "802",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "7589",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "256",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "801",
+          "treatment": "project_uv_light"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "0",
+          "wall_node": "7589",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "256",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "801",
+          "treatment": "project_uv_light"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "0",
+          "wall_node": "7589",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "256",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "801",
+          "treatment": "project_uv_light"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "0",
+          "wall_node": "7589",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "256",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "801",
+          "treatment": "project_uv_light"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "projected_faces": "4"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "4416",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover33",
+      "review": "secret_signal_only",
+      "status": "mesh_observed_only",
+      "screenshot": "",
+      "openScreenshot": "",
+      "sightCollider": "",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "DumblePillar2"
+      ],
+      "shaders": [
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3303",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    },
+    {
+      "mover": "Mover35",
+      "review": "secret_same_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover35-closed.png",
+      "openScreenshot": "Mover35-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "arch1_R1_GS",
+        "arch1_R1_GS",
+        ""
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "2439",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "2305",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1172",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2439",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "2306",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1172",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2439",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "2307",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1172",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2439",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "2311",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1172",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2439",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "2306",
+          "mover_texture": "-18",
+          "wall_texture": "-18",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1172",
+          "treatment": "project_uv_light"
+        },
+        {
+          "ref": "2439",
+          "key": "0",
+          "projected_faces": "1"
+        },
+        {
+          "ref": "2439",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "2439",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "2439",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover50",
+      "review": "secret_signal_only",
+      "status": "mesh_observed_only",
+      "screenshot": "",
+      "openScreenshot": "",
+      "sightCollider": "",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        ""
+      ],
+      "shaders": [
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3128",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    },
+    {
+      "mover": "Mover51",
+      "review": "secret_signal_only",
+      "status": "mesh_observed_only",
+      "screenshot": "",
+      "openScreenshot": "",
+      "sightCollider": "",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        ""
+      ],
+      "shaders": [
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3401",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    },
+    {
+      "mover": "Mover56",
+      "review": "secret_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover56-closed.png",
+      "openScreenshot": "Mover56-open.png",
+      "sightCollider": "Mover56",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "HWStone",
+        "HWStone"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3391",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "3644",
+          "mover_texture": "-9",
+          "wall_texture": "-35",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0.167",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1684",
+          "treatment": "preserve_offset"
+        },
+        {
+          "ref": "3391",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "3645",
+          "mover_texture": "-9",
+          "wall_texture": "-35",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0.167",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1684",
+          "treatment": "preserve_offset"
+        },
+        {
+          "ref": "3391",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "3646",
+          "mover_texture": "-9",
+          "wall_texture": "-35",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1684",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3391",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "3647",
+          "mover_texture": "-9",
+          "wall_texture": "-35",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1684",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3391",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "3647",
+          "mover_texture": "-9",
+          "wall_texture": "-35",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1684",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3391",
+          "key": "0",
+          "projected_faces": "1"
+        },
+        {
+          "ref": "3391",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "3391",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "3391",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover58",
+      "review": "secret_signal_only",
+      "status": "mesh_observed_only",
+      "screenshot": "",
+      "openScreenshot": "",
+      "sightCollider": "",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "HWStone",
+        "MBStoneFloor_GS"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3672",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    },
+    {
+      "mover": "Mover63",
+      "review": "secret_signal_only",
+      "status": "mesh_observed_only",
+      "screenshot": "",
+      "openScreenshot": "",
+      "sightCollider": "",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "PotionWallDark",
+        "PotionWall",
+        "GreyFlagstonefl_Ptn",
+        "DarkStoneRun_GS"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "2613",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    },
+    {
+      "mover": "Mover64",
+      "review": "secret_signal_only",
+      "status": "mesh_observed_only",
+      "screenshot": "",
+      "openScreenshot": "",
+      "sightCollider": "",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "PotionWallDark",
+        "PotionWall",
+        "PotionWall",
+        "DarkStoneRun_GS"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3144",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    },
+    {
+      "mover": "Mover65",
+      "review": "secret_signal_only",
+      "status": "mesh_observed_only",
+      "screenshot": "",
+      "openScreenshot": "",
+      "sightCollider": "",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "PotionWallDark",
+        "PotionWall",
+        "PotionWall",
+        "DarkStoneRun_GS"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "4193",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    },
+    {
+      "mover": "Mover66",
+      "review": "secret_same_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover66-closed.png",
+      "openScreenshot": "Mover66-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "PotionWall",
+        "PotionWall"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "4898",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "2",
+          "wall_node": "10610",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "6005",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4898",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "2",
+          "wall_node": "10612",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "6005",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4898",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "2",
+          "wall_node": "10612",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "6005",
+          "treatment": "project_uv_light"
+        },
+        {
+          "ref": "4898",
+          "key": "0",
+          "projected_faces": "1"
+        },
+        {
+          "ref": "4898",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "4898",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "4898",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover67",
+      "review": "secret_signal_only",
+      "status": "mesh_observed_only",
+      "screenshot": "",
+      "openScreenshot": "",
+      "sightCollider": "",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "greyslate"
+      ],
+      "shaders": [
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3221",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    },
+    {
+      "mover": "Mover71",
+      "review": "secret_signal_only",
+      "status": "mesh_observed_only",
+      "screenshot": "",
+      "openScreenshot": "",
+      "sightCollider": "",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "graystone",
+        "flagstone_SL"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "5144",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    },
+    {
+      "mover": "Mover72",
+      "review": "secret_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover72-closed.png",
+      "openScreenshot": "Mover72-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "graystone",
+        "skurge_Runner_SL",
+        "flagstone_SL",
+        "graystone"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "5145",
+          "key": "0",
+          "mover_node": "11",
+          "source_node": "11",
+          "wall_node": "7707",
+          "mover_texture": "-104",
+          "wall_texture": "-133",
+          "overlap_uu": "64",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3583",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5145",
+          "key": "0",
+          "mover_node": "11",
+          "source_node": "11",
+          "wall_node": "7707",
+          "mover_texture": "-104",
+          "wall_texture": "-133",
+          "overlap_uu": "64",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3583",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "5145",
+          "key": "0",
+          "projected_faces": "1"
+        },
+        {
+          "ref": "5145",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "5145",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "5145",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover73",
+      "review": "neutral_different_material_edge",
+      "status": "mesh_observed_only",
+      "screenshot": "Mover73-closed.png",
+      "openScreenshot": "Mover73-open.png",
+      "sightCollider": "Mover73",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "IronGate2",
+        "Dfurnace"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "4036",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "10443",
+          "mover_texture": "-126",
+          "wall_texture": "-42",
+          "overlap_uu": "64",
+          "normal_gap_uu": "4",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5034",
+          "treatment": "preserve_render_flags"
+        },
+        {
+          "ref": "4036",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "10444",
+          "mover_texture": "-126",
+          "wall_texture": "-42",
+          "overlap_uu": "64",
+          "normal_gap_uu": "4",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5034",
+          "treatment": "preserve_render_flags"
+        },
+        {
+          "ref": "4036",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "10445",
+          "mover_texture": "-126",
+          "wall_texture": "-42",
+          "overlap_uu": "128",
+          "normal_gap_uu": "4",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5034",
+          "treatment": "preserve_render_flags"
+        },
+        {
+          "ref": "4036",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "2",
+          "wall_node": "10440",
+          "mover_texture": "-126",
+          "wall_texture": "-42",
+          "overlap_uu": "64",
+          "normal_gap_uu": "4",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5033",
+          "treatment": "preserve_render_flags"
+        },
+        {
+          "ref": "4036",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "2",
+          "wall_node": "10441",
+          "mover_texture": "-126",
+          "wall_texture": "-42",
+          "overlap_uu": "64",
+          "normal_gap_uu": "4",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5033",
+          "treatment": "preserve_render_flags"
+        },
+        {
+          "ref": "4036",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "2",
+          "wall_node": "10442",
+          "mover_texture": "-126",
+          "wall_texture": "-42",
+          "overlap_uu": "128",
+          "normal_gap_uu": "4",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5033",
+          "treatment": "preserve_render_flags"
+        },
+        {
+          "ref": "4036",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    },
+    {
+      "mover": "Mover69",
+      "review": "secret_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover69-closed.png",
+      "openScreenshot": "Mover69-open.png",
+      "sightCollider": "Mover69",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "HWStone",
+        "HWStone",
+        ""
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3047",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "3662",
+          "mover_texture": "-9",
+          "wall_texture": "-35",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1704",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3047",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "3663",
+          "mover_texture": "-9",
+          "wall_texture": "-35",
+          "overlap_uu": "40",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1704",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3047",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "3665",
+          "mover_texture": "-9",
+          "wall_texture": "-35",
+          "overlap_uu": "56",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1704",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3047",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "4670",
+          "mover_texture": "-9",
+          "wall_texture": "-35",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1704",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3047",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "3662",
+          "mover_texture": "-9",
+          "wall_texture": "-35",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1704",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3047",
+          "key": "0",
+          "projected_faces": "1"
+        },
+        {
+          "ref": "3047",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "3047",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "3047",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover70",
+      "review": "secret_same_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover70-closed.png",
+      "openScreenshot": "Mover70-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "PotionWall",
+        "PotionWall"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "5141",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "11420",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5613",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "0",
+          "wall_node": "11422",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "111.999",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5721",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "11421",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5613",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "11423",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "144",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5721",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "11424",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5721",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "11422",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "32.001",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5721",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "11424",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "96",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5721",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "mover_node": "0",
+          "source_node": "1",
+          "wall_node": "11423",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "144",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5721",
+          "treatment": "project_uv_light"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "11423",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "144",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5721",
+          "treatment": "project_uv_light"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "1",
+          "wall_node": "11423",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "144",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5721",
+          "treatment": "project_uv_light"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "1",
+          "wall_node": "11423",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "144",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5721",
+          "treatment": "project_uv_light"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "mover_node": "4",
+          "source_node": "1",
+          "wall_node": "11423",
+          "mover_texture": "-36",
+          "wall_texture": "-36",
+          "overlap_uu": "144",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "5721",
+          "treatment": "project_uv_light"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "projected_faces": "5"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "5141",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover13",
+      "review": "secret_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover13-closed.png",
+      "openScreenshot": "Mover13-open.png",
+      "sightCollider": "Mover13",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "HWStone",
+        "StoweGone104"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3262",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "146",
+          "mover_texture": "-285",
+          "wall_texture": "-35",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "28",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "2297",
+          "mover_texture": "-285",
+          "wall_texture": "-35",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "28",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "mover_node": "4",
+          "source_node": "4",
+          "wall_node": "146",
+          "mover_texture": "-285",
+          "wall_texture": "-35",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "28",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "mover_node": "4",
+          "source_node": "4",
+          "wall_node": "147",
+          "mover_texture": "-285",
+          "wall_texture": "-35",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "28",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "mover_node": "4",
+          "source_node": "4",
+          "wall_node": "2297",
+          "mover_texture": "-285",
+          "wall_texture": "-35",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "28",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "mover_node": "5",
+          "source_node": "5",
+          "wall_node": "146",
+          "mover_texture": "-285",
+          "wall_texture": "-35",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "28",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "mover_node": "5",
+          "source_node": "5",
+          "wall_node": "148",
+          "mover_texture": "-285",
+          "wall_texture": "-35",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "28",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "mover_node": "5",
+          "source_node": "5",
+          "wall_node": "2297",
+          "mover_texture": "-285",
+          "wall_texture": "-35",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "28",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "4",
+          "wall_node": "147",
+          "mover_texture": "-285",
+          "wall_texture": "-35",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "28",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "mover_node": "4",
+          "source_node": "4",
+          "wall_node": "147",
+          "mover_texture": "-285",
+          "wall_texture": "-35",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "28",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "mover_node": "5",
+          "source_node": "4",
+          "wall_node": "147",
+          "mover_texture": "-285",
+          "wall_texture": "-35",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "28",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "projected_faces": "3"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "3262",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover14",
+      "review": "secret_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover14-closed.png",
+      "openScreenshot": "Mover14-open.png",
+      "sightCollider": "Mover14",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "DungeonStonewall",
+        "DungeonStonewall"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "6",
+          "source_node": "6",
+          "wall_node": "8090",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "7",
+          "wall_node": "8090",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "7",
+          "wall_node": "8092",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "7",
+          "wall_node": "8093",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "8",
+          "source_node": "8",
+          "wall_node": "8090",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "40",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "9",
+          "source_node": "9",
+          "wall_node": "8092",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "96",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "10",
+          "source_node": "10",
+          "wall_node": "8090",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "10",
+          "source_node": "10",
+          "wall_node": "8091",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "10",
+          "source_node": "10",
+          "wall_node": "8092",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "11",
+          "source_node": "11",
+          "wall_node": "8090",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "40",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "6",
+          "source_node": "7",
+          "wall_node": "8093",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "7",
+          "wall_node": "8093",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "8",
+          "source_node": "7",
+          "wall_node": "8093",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "9",
+          "source_node": "7",
+          "wall_node": "8093",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "10",
+          "source_node": "7",
+          "wall_node": "8093",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "mover_node": "11",
+          "source_node": "7",
+          "wall_node": "8093",
+          "mover_texture": "-22",
+          "wall_texture": "-77",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3740",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "projected_faces": "6"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "5296",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover17",
+      "review": "secret_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover17-closed.png",
+      "openScreenshot": "Mover17-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "HWStone",
+        "devilface_B"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3298",
+          "key": "0",
+          "mover_node": "6",
+          "source_node": "6",
+          "wall_node": "8943",
+          "mover_texture": "-405",
+          "wall_texture": "-18",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4214",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "mover_node": "6",
+          "source_node": "6",
+          "wall_node": "8945",
+          "mover_texture": "-405",
+          "wall_texture": "-18",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4214",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "mover_node": "6",
+          "source_node": "6",
+          "wall_node": "8946",
+          "mover_texture": "-405",
+          "wall_texture": "-18",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4214",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "7",
+          "wall_node": "8944",
+          "mover_texture": "-405",
+          "wall_texture": "-18",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4214",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "7",
+          "wall_node": "8945",
+          "mover_texture": "-405",
+          "wall_texture": "-18",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4214",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "7",
+          "wall_node": "8946",
+          "mover_texture": "-405",
+          "wall_texture": "-18",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4214",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "mover_node": "8",
+          "source_node": "8",
+          "wall_node": "8945",
+          "mover_texture": "-405",
+          "wall_texture": "-18",
+          "overlap_uu": "64",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4214",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "mover_node": "9",
+          "source_node": "9",
+          "wall_node": "8946",
+          "mover_texture": "-405",
+          "wall_texture": "-18",
+          "overlap_uu": "64",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4214",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "mover_node": "5",
+          "source_node": "6",
+          "wall_node": "8943",
+          "mover_texture": "-405",
+          "wall_texture": "-18",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4214",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "mover_node": "6",
+          "source_node": "6",
+          "wall_node": "8943",
+          "mover_texture": "-405",
+          "wall_texture": "-18",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4214",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "6",
+          "wall_node": "8943",
+          "mover_texture": "-405",
+          "wall_texture": "-18",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4214",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "mover_node": "8",
+          "source_node": "6",
+          "wall_node": "8943",
+          "mover_texture": "-405",
+          "wall_texture": "-18",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4214",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "mover_node": "9",
+          "source_node": "6",
+          "wall_node": "8943",
+          "mover_texture": "-405",
+          "wall_texture": "-18",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4214",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "projected_faces": "5"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "3298",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover20",
+      "review": "secret_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover20-closed.png",
+      "openScreenshot": "Mover20-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "HWStone",
+        "devilface_B"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "4409",
+          "key": "0",
+          "mover_node": "6",
+          "source_node": "6",
+          "wall_node": "9016",
+          "mover_texture": "-405",
+          "wall_texture": "-35",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "595",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4409",
+          "key": "0",
+          "mover_node": "6",
+          "source_node": "6",
+          "wall_node": "9017",
+          "mover_texture": "-405",
+          "wall_texture": "-35",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "595",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4409",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "7",
+          "wall_node": "9015",
+          "mover_texture": "-405",
+          "wall_texture": "-35",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "595",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4409",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "7",
+          "wall_node": "9017",
+          "mover_texture": "-405",
+          "wall_texture": "-35",
+          "overlap_uu": "32",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "595",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4409",
+          "key": "0",
+          "mover_node": "9",
+          "source_node": "9",
+          "wall_node": "9017",
+          "mover_texture": "-405",
+          "wall_texture": "-35",
+          "overlap_uu": "64",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "595",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4409",
+          "key": "0",
+          "mover_node": "5",
+          "source_node": "6",
+          "wall_node": "9016",
+          "mover_texture": "-405",
+          "wall_texture": "-35",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "595",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "4409",
+          "key": "0",
+          "mover_node": "6",
+          "source_node": "6",
+          "wall_node": "9016",
+          "mover_texture": "-405",
+          "wall_texture": "-35",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "595",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "4409",
+          "key": "0",
+          "mover_node": "7",
+          "source_node": "6",
+          "wall_node": "9016",
+          "mover_texture": "-405",
+          "wall_texture": "-35",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "595",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "4409",
+          "key": "0",
+          "mover_node": "8",
+          "source_node": "6",
+          "wall_node": "9016",
+          "mover_texture": "-405",
+          "wall_texture": "-35",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "595",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "4409",
+          "key": "0",
+          "mover_node": "9",
+          "source_node": "6",
+          "wall_node": "9016",
+          "mover_texture": "-405",
+          "wall_texture": "-35",
+          "overlap_uu": "192",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "595",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "4409",
+          "key": "0",
+          "projected_faces": "5"
+        },
+        {
+          "ref": "4409",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "4409",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "4409",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    },
+    {
+      "mover": "Mover49",
+      "review": "secret_signal_only",
+      "status": "mesh_observed_only",
+      "screenshot": "",
+      "openScreenshot": "",
+      "sightCollider": "",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "greyslate"
+      ],
+      "shaders": [
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3386",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    },
+    {
+      "mover": "Mover15",
+      "review": "neutral_different_material_edge",
+      "status": "closed_open_blend_observed",
+      "screenshot": "Mover15-closed.png",
+      "openScreenshot": "Mover15-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": true,
+      "uv2": true,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 1.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "Arch2_wooddoor_1",
+        "Arch2_wooddoor_1",
+        ""
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "2432",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "3985",
+          "mover_texture": "-102",
+          "wall_texture": "-35",
+          "overlap_uu": "104",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1818",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2432",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "3986",
+          "mover_texture": "-102",
+          "wall_texture": "-35",
+          "overlap_uu": "32.985",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1818",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2432",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "3987",
+          "mover_texture": "-102",
+          "wall_texture": "-35",
+          "overlap_uu": "40",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1818",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2432",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "3988",
+          "mover_texture": "-102",
+          "wall_texture": "-35",
+          "overlap_uu": "30",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1818",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2432",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "3989",
+          "mover_texture": "-102",
+          "wall_texture": "-35",
+          "overlap_uu": "10",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1818",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2432",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "3990",
+          "mover_texture": "-102",
+          "wall_texture": "-35",
+          "overlap_uu": "40",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1818",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2432",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "3991",
+          "mover_texture": "-102",
+          "wall_texture": "-35",
+          "overlap_uu": "40",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1818",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2432",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "3992",
+          "mover_texture": "-102",
+          "wall_texture": "-35",
+          "overlap_uu": "32.985",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1818",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2432",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "3993",
+          "mover_texture": "-102",
+          "wall_texture": "-35",
+          "overlap_uu": "104",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1818",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2432",
+          "key": "0",
+          "mover_node": "1",
+          "source_node": "1",
+          "wall_node": "3985",
+          "mover_texture": "-102",
+          "wall_texture": "-35",
+          "overlap_uu": "104",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "1818",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2432",
+          "key": "0",
+          "projected_faces": "1"
+        },
+        {
+          "ref": "2432",
+          "key": "0",
+          "lighting": "closed_bsp"
+        },
+        {
+          "ref": "2432",
+          "key": "0",
+          "lighting": "dynamic"
+        },
+        {
+          "ref": "2432",
+          "key": "0",
+          "lighting": "closed_bsp"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

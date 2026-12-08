@@ -1,0 +1,87 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.063 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.326900 ms
+Campaign build 2026-12-08 19:10:13 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 3125 mapped surfaces, 1024x512 atlas, 702544 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+Opened campaign map Grounds_hub.unr in GState040
+Diffindo obstacles loaded: 7
+MECH MAP Grounds_hub.unr state=GState040
+MECH CMD wait 2 pos=(-58.70, 1.78, 1.96)
+NPC spawn CreatureGenerator3 CreatureGenerator3_GOldMaleSly1_0 class=GOldMaleSly1 at=(-66.458, 4.470, -1.599)
+Pig Pig3 played Critters_sfx.Pig_snort09
+Scene check Grounds_hub #1 start LevelStart_GroundsHub_GState040.int frame=3 time=0.35 state=GState040 playerCaptures=0
+Level-start cutscene LevelStart_GroundsHub_GState040.int
+Scene LevelStart_GroundsHub_GState040.int waiting at line 14, cues 
+Scene LevelStart_GroundsHub_GState040.int waiting at line 22, cues 
+Mover Mover30 (CloseHerbology) reached key 0 at (0.00, 0.81, -28.85)
+Mover Mover32 (CloseHerbology) reached key 0 at (0.00, 1.63, -29.26)
+Mover Mover23 (CloseHerbology) reached key 0 at (-1.63, 0.00, -30.07)
+Pig Pig1 played Critters_sfx.Pig_snort07
+Pig Pig2 played Critters_sfx.Pig_snort02
+Scene check Grounds_hub #1 finish LevelStart_GroundsHub_GState040.int frame=87 time=1.87 state=GState040 playerCaptures=0
+Hedwig Hedwig0 follows HedwigSpline: InterpolationPoint0 -> InterpolationPoint1
+MECH WAIT health=100 pos=(-58.70, 2.37, 1.96)
+MECH CMD tp 38.072 7.36 -0.019 pos=(-58.70, 2.37, 1.96)
+MECH CMD wait 0.25 pos=(38.07, 7.36, -0.02)
+MECH CMD lookat 34.0 7.0 -0.019 pos=(38.07, 7.65, -0.02)
+MECH LOOKAT (34.00, 7.00, -0.02) yaw=-90.0 pitch=-26.7
+MECH CMD pos pos=(38.07, 7.65, -0.02)
+MECH POS (38.072, 7.649, -0.019) ground=True
+MECH CMD npc CreatureGenerator15_ 33 pos=(38.07, 7.65, -0.02)
+Gnome collected bean, held=1
+Gnome collected bean, held=1
+Gnome collected bean, held=2
+Gnome collected bean, held=2
+Gnome collected bean, held=3
+Gnome collected bean, held=4
+Gnome collected bean, held=5
+Gnome collected bean, held=6
+Gnome collected bean, held=7
+Gnome collected bean, held=8
+NPC spawn CreatureGenerator15 CreatureGenerator15_GFemSly2_0 class=GFemSly2 at=(60.271, 7.048, -0.324)
+MECH NPC target CreatureGenerator15_GFemSly2_0 at=(60.271, 7.048, -0.324)
+NPC bump CreatureGenerator15_GFemSly2_0 set=Gfs_Hub4Bump line=PC_GFS_BUMPLINES_12
+Hedwig Hedwig0 reached InterpolationPoint1 at (-41.86, 21.80, -46.63)
+NPC spawn CreatureGenerator26 CreatureGenerator26_GFemRav2_0 class=GFemRav2 at=(75.815, -5.992, 78.277)
+MECH NPC finish CreatureGenerator15_GFemSly2_0 player=(-34.335, 1.147, -3.093) grounded=True
+MECH CMD shot grounds-ambient-lane pos=(-34.34, 1.15, -3.09)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-ground-ambient-lane-20261208-191606-B\grounds-ambient-lane.png
+MECH CMD pos pos=(-34.34, 1.15, -3.09)
+MECH POS (-34.335, 1.147, -3.093) ground=True
+MECH CMD wait 2 pos=(-34.34, 1.15, -3.09)
+MECH WAIT health=100 pos=(-34.42, 1.15, -3.09)
+NPC spawn CreatureGenerator15 CreatureGenerator15_GMaleHuf2_1 class=GMaleHuf2 at=(60.271, 7.048, -0.324)
+MECH WAIT health=100 pos=(-34.84, 1.15, -3.07)
+MECH CMD stop pos=(-34.84, 1.15, -3.07)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

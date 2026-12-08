@@ -1,0 +1,762 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.526500 ms
+Campaign build 2026-12-08 23:43:44 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 2112 mapped surfaces, 512x1024 atlas, 271800 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Adv1Willow.unr in GState000
+MECH MAP Adv1Willow.unr state=GState000
+MECH CMD tp 37.41963 -9.99383 -47.69572 pos=(6.65, -11.54, 23.93)
+MECH CMD lookat 40.11963 -10.69383 -47.69572 pos=(37.42, -9.99, -47.70)
+MECH LOOKAT (40.12, -10.69, -47.70) yaw=90.0 pitch=-37.8
+MECH CMD wait 0.25 pos=(37.42, -10.00, -47.70)
+MECH CMD fxappearance ParticleFX12 pos=(37.42, -10.58, -47.70)
+MECH FX SAMPLE ParticleFX12 seed=1 age=0.26676 life=0.86382 rgba=88,200,255,255 size=0.28197,0.28197
+MECH FX SAMPLE ParticleFX12 seed=2 age=0.21678 life=0.93974 rgba=90,158,255,255 size=0.26858,0.26858
+MECH FX SAMPLE ParticleFX12 seed=3 age=0.16675 life=0.76901 rgba=116,108,255,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX12 seed=4 age=0.10010 life=0.89474 rgba=66,180,203,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX12 seed=5 age=0.05012 life=0.75802 rgba=59,155,255,255 size=0.22520,0.22520
+MECH CMD fxappearance ParticleFX13 pos=(37.42, -10.58, -47.70)
+MECH FX SAMPLE ParticleFX13 seed=1 age=0.29979 life=0.84251 rgba=108,90,255,255 size=0.28197,0.28197
+MECH FX SAMPLE ParticleFX13 seed=2 age=0.23341 life=0.92661 rgba=118,218,255,255 size=0.26858,0.26858
+MECH FX SAMPLE ParticleFX13 seed=3 age=0.18339 life=0.84876 rgba=60,114,255,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX13 seed=4 age=0.11674 life=0.84741 rgba=83,147,214,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX13 seed=5 age=0.06675 life=0.85519 rgba=61,136,217,255 size=0.22520,0.22520
+MECH CMD fxappearance ParticleFX14 pos=(37.42, -10.58, -47.70)
+MECH FX SAMPLE ParticleFX14 seed=1 age=0.30000 life=0.83776 rgba=117,155,255,255 size=0.28197,0.28197
+MECH FX SAMPLE ParticleFX14 seed=2 age=0.25001 life=0.77314 rgba=100,159,255,255 size=0.26858,0.26858
+MECH FX SAMPLE ParticleFX14 seed=3 age=0.19999 life=0.94708 rgba=98,109,255,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX14 seed=4 age=0.13334 life=0.89913 rgba=83,145,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX14 seed=5 age=0.08336 life=0.87487 rgba=57,196,227,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX14 seed=6 age=0.03323 life=0.91864 rgba=57,182,255,255 size=0.22092,0.22092
+MECH CMD fxappearance ParticleFX15 pos=(37.42, -10.58, -47.70)
+MECH FX SAMPLE ParticleFX15 seed=1 age=0.31669 life=0.90088 rgba=115,97,255,255 size=0.28197,0.28197
+MECH FX SAMPLE ParticleFX15 seed=2 age=0.26670 life=0.89070 rgba=115,194,255,255 size=0.26858,0.26858
+MECH FX SAMPLE ParticleFX15 seed=3 age=0.20001 life=0.75784 rgba=77,194,255,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX15 seed=4 age=0.15002 life=0.79224 rgba=120,161,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX15 seed=5 age=0.08333 life=0.78080 rgba=115,106,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX15 seed=6 age=0.03329 life=0.83733 rgba=99,132,255,255 size=0.22092,0.22092
+MECH CMD fxappearance ParticleFX8 pos=(37.42, -10.58, -47.70)
+MECH FX SAMPLE ParticleFX8 seed=1 age=0.33334 life=0.91420 rgba=92,101,232,255 size=0.28197,0.28197
+MECH FX SAMPLE ParticleFX8 seed=2 age=0.28335 life=0.85182 rgba=94,191,255,255 size=0.26858,0.26858
+MECH FX SAMPLE ParticleFX8 seed=3 age=0.23333 life=0.90489 rgba=66,185,236,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX8 seed=4 age=0.16668 life=0.78391 rgba=101,190,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX8 seed=5 age=0.11670 life=0.88122 rgba=118,108,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX8 seed=6 age=0.04994 life=0.94499 rgba=76,109,255,255 size=0.22092,0.22092
+MECH CMD fxappearance ParticleFX10 pos=(37.42, -10.58, -47.70)
+MECH FX SAMPLE ParticleFX10 seed=1 age=0.35000 life=0.80648 rgba=86,78,255,255 size=0.28197,0.28197
+MECH FX SAMPLE ParticleFX10 seed=2 age=0.30001 life=0.75180 rgba=114,94,255,255 size=0.26858,0.26858
+MECH FX SAMPLE ParticleFX10 seed=3 age=0.24999 life=0.93435 rgba=67,83,255,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX10 seed=4 age=0.18334 life=0.84681 rgba=76,180,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX10 seed=5 age=0.13336 life=0.77840 rgba=91,177,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX10 seed=6 age=0.08323 life=0.77395 rgba=70,102,201,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX10 seed=7 age=0.01666 life=0.78102 rgba=87,182,255,255 size=0.22980,0.22980
+MECH CMD fxappearance ParticleFX0 pos=(37.42, -10.58, -47.70)
+MECH FX SAMPLE ParticleFX0 seed=1 age=0.36665 life=0.76800 rgba=77,198,255,255 size=0.28197,0.28197
+MECH FX SAMPLE ParticleFX0 seed=2 age=0.31667 life=0.79199 rgba=101,164,255,255 size=0.26858,0.26858
+MECH FX SAMPLE ParticleFX0 seed=3 age=0.26664 life=0.85903 rgba=121,192,246,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX0 seed=4 age=0.19999 life=0.92801 rgba=97,122,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX0 seed=5 age=0.15001 life=0.92694 rgba=94,69,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX0 seed=6 age=0.08326 life=0.80598 rgba=102,107,255,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX0 seed=7 age=0.03331 life=0.84464 rgba=109,142,255,255 size=0.22980,0.22980
+MECH CMD fxappearance ParticleFX1 pos=(37.42, -10.58, -47.70)
+MECH FX SAMPLE ParticleFX1 seed=1 age=0.38332 life=0.91397 rgba=73,127,255,255 size=0.28197,0.28197
+MECH FX SAMPLE ParticleFX1 seed=2 age=0.33334 life=0.83912 rgba=119,90,255,255 size=0.26858,0.26858
+MECH FX SAMPLE ParticleFX1 seed=3 age=0.28332 life=0.75084 rgba=82,72,255,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX1 seed=4 age=0.21666 life=0.87555 rgba=110,171,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX1 seed=5 age=0.16668 life=0.86879 rgba=67,194,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX1 seed=6 age=0.11656 life=0.83720 rgba=99,79,255,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX1 seed=7 age=0.04998 life=0.82186 rgba=69,210,201,255 size=0.22980,0.22980
+MECH CMD fxappearance ParticleFX2 pos=(37.42, -10.58, -47.70)
+MECH FX SAMPLE ParticleFX2 seed=1 age=0.40002 life=0.81960 rgba=112,77,255,255 size=0.28197,0.28197
+MECH FX SAMPLE ParticleFX2 seed=2 age=0.35003 life=0.91989 rgba=117,101,255,255 size=0.26858,0.26858
+MECH FX SAMPLE ParticleFX2 seed=3 age=0.30001 life=0.86753 rgba=59,73,255,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX2 seed=4 age=0.23336 life=0.84371 rgba=60,73,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX2 seed=5 age=0.18338 life=0.94341 rgba=80,179,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX2 seed=6 age=0.11662 life=0.77306 rgba=77,204,255,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX2 seed=7 age=0.06668 life=0.90832 rgba=64,85,255,255 size=0.22980,0.22980
+MECH CMD fxappearance ParticleFX3 pos=(37.42, -10.58, -47.70)
+MECH FX SAMPLE ParticleFX3 seed=1 age=0.43308 life=0.80499 rgba=95,206,255,255 size=0.28197,0.28197
+MECH FX SAMPLE ParticleFX3 seed=2 age=0.36670 life=0.82198 rgba=102,153,227,255 size=0.26858,0.26858
+MECH FX SAMPLE ParticleFX3 seed=3 age=0.31668 life=0.91503 rgba=64,207,255,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX3 seed=4 age=0.26667 life=0.94859 rgba=82,108,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX3 seed=5 age=0.20005 life=0.92415 rgba=88,76,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX3 seed=6 age=0.14993 life=0.86900 rgba=70,154,255,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX3 seed=7 age=0.10000 life=0.84905 rgba=62,76,255,255 size=0.22980,0.22980
+MECH FX SAMPLE ParticleFX3 seed=8 age=0.03336 life=0.86806 rgba=70,212,255,255 size=0.21101,0.21101
+MECH CMD shot sample-0 pos=(37.42, -10.58, -47.70)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\ParticleAppearance\Adv1Willow\2\sample-0.png
+MECH CMD wait 0.42 pos=(37.42, -10.58, -47.70)
+MECH CMD fxappearance ParticleFX12 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX12 seed=16 age=0.05003 life=0.83946 rgba=121,212,255,255 size=0.24409,0.24409
+MECH FX SAMPLE ParticleFX12 seed=2 age=0.85008 life=0.93974 rgba=90,158,255,255 size=0.26858,0.26858
+MECH FX SAMPLE ParticleFX12 seed=15 age=0.10000 life=0.75325 rgba=114,82,255,255 size=0.29993,0.29993
+MECH FX SAMPLE ParticleFX12 seed=4 age=0.73340 life=0.89474 rgba=66,180,203,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX12 seed=5 age=0.68342 life=0.75802 rgba=59,155,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX12 seed=6 age=0.61667 life=0.83935 rgba=90,116,242,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX12 seed=7 age=0.56672 life=0.89525 rgba=102,177,255,255 size=0.22980,0.22980
+MECH FX SAMPLE ParticleFX12 seed=8 age=0.51674 life=0.87692 rgba=112,127,255,255 size=0.21101,0.21101
+MECH FX SAMPLE ParticleFX12 seed=9 age=0.45003 life=0.86777 rgba=67,113,222,255 size=0.24219,0.24219
+MECH FX SAMPLE ParticleFX12 seed=10 age=0.40005 life=0.92611 rgba=121,100,255,255 size=0.21755,0.21755
+MECH FX SAMPLE ParticleFX12 seed=11 age=0.33335 life=0.80310 rgba=101,114,255,255 size=0.23016,0.23016
+MECH FX SAMPLE ParticleFX12 seed=12 age=0.28334 life=0.84184 rgba=95,74,255,255 size=0.22266,0.22266
+MECH FX SAMPLE ParticleFX12 seed=13 age=0.21667 life=0.78986 rgba=93,111,255,255 size=0.23827,0.23827
+MECH FX SAMPLE ParticleFX12 seed=14 age=0.16663 life=0.78708 rgba=93,211,251,255 size=0.28583,0.28583
+MECH CMD fxappearance ParticleFX13 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX13 seed=15 age=0.13325 life=0.93745 rgba=83,116,255,255 size=0.29993,0.29993
+MECH FX SAMPLE ParticleFX13 seed=2 age=0.86672 life=0.92661 rgba=118,218,255,255 size=0.26858,0.26858
+MECH FX SAMPLE ParticleFX13 seed=3 age=0.81670 life=0.84876 rgba=60,114,255,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX13 seed=4 age=0.75004 life=0.84741 rgba=83,147,214,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX13 seed=5 age=0.70006 life=0.85519 rgba=61,136,217,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX13 seed=6 age=0.63331 life=0.79291 rgba=121,85,231,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX13 seed=7 age=0.58336 life=0.88246 rgba=100,92,255,255 size=0.22980,0.22980
+MECH FX SAMPLE ParticleFX13 seed=8 age=0.53338 life=0.90548 rgba=107,185,255,255 size=0.21101,0.21101
+MECH FX SAMPLE ParticleFX13 seed=9 age=0.46668 life=0.83347 rgba=92,85,255,255 size=0.24219,0.24219
+MECH FX SAMPLE ParticleFX13 seed=10 age=0.41669 life=0.90206 rgba=57,208,255,255 size=0.21755,0.21755
+MECH FX SAMPLE ParticleFX13 seed=11 age=0.35000 life=0.86813 rgba=59,119,255,255 size=0.23016,0.23016
+MECH FX SAMPLE ParticleFX13 seed=12 age=0.29999 life=0.75594 rgba=86,174,255,255 size=0.22266,0.22266
+MECH FX SAMPLE ParticleFX13 seed=13 age=0.23332 life=0.81737 rgba=116,217,238,255 size=0.23827,0.23827
+MECH FX SAMPLE ParticleFX13 seed=14 age=0.18328 life=0.83742 rgba=75,186,255,255 size=0.28583,0.28583
+MECH FX SAMPLE ParticleFX13 seed=16 age=0.06667 life=0.89723 rgba=72,131,255,255 size=0.24409,0.24409
+MECH FX SAMPLE ParticleFX13 seed=17 age=0.01664 life=0.89203 rgba=117,78,255,255 size=0.26869,0.26869
+MECH CMD fxappearance ParticleFX14 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX14 seed=14 age=0.19997 life=0.91181 rgba=107,185,255,255 size=0.28583,0.28583
+MECH FX SAMPLE ParticleFX14 seed=15 age=0.14994 life=0.81322 rgba=74,212,255,255 size=0.29993,0.29993
+MECH FX SAMPLE ParticleFX14 seed=3 age=0.83339 life=0.94708 rgba=98,109,255,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX14 seed=4 age=0.76674 life=0.89913 rgba=83,145,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX14 seed=5 age=0.71675 life=0.87487 rgba=57,196,227,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX14 seed=6 age=0.66663 life=0.91864 rgba=57,182,255,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX14 seed=7 age=0.60006 life=0.91452 rgba=68,186,255,255 size=0.22980,0.22980
+MECH FX SAMPLE ParticleFX14 seed=8 age=0.55007 life=0.75242 rgba=109,136,255,255 size=0.21101,0.21101
+MECH FX SAMPLE ParticleFX14 seed=9 age=0.50005 life=0.81659 rgba=85,172,255,255 size=0.24219,0.24219
+MECH FX SAMPLE ParticleFX14 seed=10 age=0.43338 life=0.82592 rgba=85,124,255,255 size=0.21755,0.21755
+MECH FX SAMPLE ParticleFX14 seed=11 age=0.38336 life=0.88839 rgba=103,115,255,255 size=0.23016,0.23016
+MECH FX SAMPLE ParticleFX14 seed=12 age=0.31668 life=0.78295 rgba=82,85,211,255 size=0.22266,0.22266
+MECH FX SAMPLE ParticleFX14 seed=13 age=0.26667 life=0.89478 rgba=97,200,255,255 size=0.23827,0.23827
+MECH FX SAMPLE ParticleFX14 seed=16 age=0.08336 life=0.78916 rgba=92,86,255,255 size=0.24409,0.24409
+MECH FX SAMPLE ParticleFX14 seed=17 age=0.03333 life=0.75190 rgba=58,161,224,255 size=0.26869,0.26869
+MECH CMD fxappearance ParticleFX15 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX15 seed=17 age=0.04998 life=0.88031 rgba=113,111,218,255 size=0.26869,0.26869
+MECH FX SAMPLE ParticleFX15 seed=15 age=0.16659 life=0.85558 rgba=118,102,255,255 size=0.29993,0.29993
+MECH FX SAMPLE ParticleFX15 seed=16 age=0.11665 life=0.89571 rgba=88,90,217,255 size=0.24409,0.24409
+MECH FX SAMPLE ParticleFX15 seed=4 age=0.78338 life=0.79224 rgba=120,161,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX15 seed=5 age=0.71669 life=0.78080 rgba=115,106,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX15 seed=6 age=0.66664 life=0.83733 rgba=99,132,255,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX15 seed=7 age=0.61670 life=0.88229 rgba=83,130,255,255 size=0.22980,0.22980
+MECH FX SAMPLE ParticleFX15 seed=8 age=0.55002 life=0.86861 rgba=111,133,252,255 size=0.21101,0.21101
+MECH FX SAMPLE ParticleFX15 seed=9 age=0.50001 life=0.94048 rgba=114,198,255,255 size=0.24219,0.24219
+MECH FX SAMPLE ParticleFX15 seed=10 age=0.43332 life=0.85410 rgba=61,167,242,255 size=0.21755,0.21755
+MECH FX SAMPLE ParticleFX15 seed=11 age=0.38333 life=0.91665 rgba=114,123,234,255 size=0.23016,0.23016
+MECH FX SAMPLE ParticleFX15 seed=12 age=0.33332 life=0.75500 rgba=107,114,255,255 size=0.22266,0.22266
+MECH FX SAMPLE ParticleFX15 seed=13 age=0.26665 life=0.91966 rgba=107,133,255,255 size=0.23827,0.23827
+MECH FX SAMPLE ParticleFX15 seed=14 age=0.21661 life=0.80679 rgba=112,150,255,255 size=0.28583,0.28583
+MECH CMD fxappearance ParticleFX8 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX8 seed=15 age=0.14993 life=0.76965 rgba=89,89,255,255 size=0.29993,0.29993
+MECH FX SAMPLE ParticleFX8 seed=16 age=0.10000 life=0.93147 rgba=108,149,206,255 size=0.24409,0.24409
+MECH FX SAMPLE ParticleFX8 seed=3 age=0.86669 life=0.90489 rgba=66,185,236,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX8 seed=17 age=0.04999 life=0.88505 rgba=73,137,255,255 size=0.26869,0.26869
+MECH FX SAMPLE ParticleFX8 seed=5 age=0.75005 life=0.88122 rgba=118,108,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX8 seed=6 age=0.68330 life=0.94499 rgba=76,109,255,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX8 seed=7 age=0.63335 life=0.91400 rgba=68,214,213,255 size=0.22980,0.22980
+MECH FX SAMPLE ParticleFX8 seed=8 age=0.56668 life=0.90566 rgba=72,126,255,255 size=0.21101,0.21101
+MECH FX SAMPLE ParticleFX8 seed=9 age=0.51667 life=0.90968 rgba=59,205,255,255 size=0.24219,0.24219
+MECH FX SAMPLE ParticleFX8 seed=10 age=0.44997 life=0.83709 rgba=97,179,255,255 size=0.21755,0.21755
+MECH FX SAMPLE ParticleFX8 seed=11 age=0.38333 life=0.85593 rgba=73,69,242,255 size=0.23016,0.23016
+MECH FX SAMPLE ParticleFX8 seed=12 age=0.33324 life=0.75422 rgba=88,70,255,255 size=0.22266,0.22266
+MECH FX SAMPLE ParticleFX8 seed=13 age=0.26665 life=0.86988 rgba=81,104,255,255 size=0.23827,0.23827
+MECH FX SAMPLE ParticleFX8 seed=14 age=0.21658 life=0.87638 rgba=81,199,255,255 size=0.28583,0.28583
+MECH CMD fxappearance ParticleFX10 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX10 seed=14 age=0.24995 life=0.88275 rgba=110,199,255,255 size=0.28583,0.28583
+MECH FX SAMPLE ParticleFX10 seed=15 age=0.19993 life=0.88195 rgba=120,143,255,255 size=0.29993,0.29993
+MECH FX SAMPLE ParticleFX10 seed=3 age=0.88337 life=0.93435 rgba=67,83,255,255 size=0.21963,0.21963
+MECH FX SAMPLE ParticleFX10 seed=4 age=0.81672 life=0.84681 rgba=76,180,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX10 seed=5 age=0.76674 life=0.77840 rgba=91,177,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX10 seed=6 age=0.71662 life=0.77395 rgba=70,102,201,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX10 seed=7 age=0.65004 life=0.78102 rgba=87,182,255,255 size=0.22980,0.22980
+MECH FX SAMPLE ParticleFX10 seed=8 age=0.60006 life=0.75805 rgba=103,190,255,255 size=0.21101,0.21101
+MECH FX SAMPLE ParticleFX10 seed=9 age=0.55003 life=0.80300 rgba=89,179,199,255 size=0.24219,0.24219
+MECH FX SAMPLE ParticleFX10 seed=10 age=0.48337 life=0.84892 rgba=102,189,230,255 size=0.21755,0.21755
+MECH FX SAMPLE ParticleFX10 seed=11 age=0.43334 life=0.90644 rgba=120,130,230,255 size=0.23016,0.23016
+MECH FX SAMPLE ParticleFX10 seed=12 age=0.36666 life=0.76818 rgba=71,159,255,255 size=0.22266,0.22266
+MECH FX SAMPLE ParticleFX10 seed=13 age=0.31665 life=0.85010 rgba=65,194,255,255 size=0.23827,0.23827
+MECH FX SAMPLE ParticleFX10 seed=16 age=0.14999 life=0.82803 rgba=68,188,255,255 size=0.24409,0.24409
+MECH FX SAMPLE ParticleFX10 seed=17 age=0.08332 life=0.84939 rgba=74,180,255,255 size=0.26869,0.26869
+MECH FX SAMPLE ParticleFX10 seed=18 age=0.03334 life=0.91516 rgba=64,148,255,255 size=0.20965,0.20965
+MECH CMD fxappearance ParticleFX0 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX0 seed=14 age=0.26662 life=0.77770 rgba=97,82,255,255 size=0.28583,0.28583
+MECH FX SAMPLE ParticleFX0 seed=15 age=0.21659 life=0.86363 rgba=87,169,255,255 size=0.29993,0.29993
+MECH FX SAMPLE ParticleFX0 seed=17 age=0.09998 life=0.92742 rgba=100,204,255,255 size=0.26869,0.26869
+MECH FX SAMPLE ParticleFX0 seed=4 age=0.83339 life=0.92801 rgba=97,122,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX0 seed=5 age=0.78341 life=0.92694 rgba=94,69,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX0 seed=6 age=0.71665 life=0.80598 rgba=102,107,255,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX0 seed=7 age=0.66671 life=0.84464 rgba=109,142,255,255 size=0.22980,0.22980
+MECH FX SAMPLE ParticleFX0 seed=8 age=0.60003 life=0.87015 rgba=94,86,255,255 size=0.21101,0.21101
+MECH FX SAMPLE ParticleFX0 seed=9 age=0.55002 life=0.82229 rgba=89,77,255,255 size=0.24219,0.24219
+MECH FX SAMPLE ParticleFX0 seed=10 age=0.50003 life=0.81417 rgba=120,96,255,255 size=0.21755,0.21755
+MECH FX SAMPLE ParticleFX0 seed=11 age=0.43334 life=0.94161 rgba=64,206,255,255 size=0.23016,0.23016
+MECH FX SAMPLE ParticleFX0 seed=12 age=0.38333 life=0.85351 rgba=72,80,255,255 size=0.22266,0.22266
+MECH FX SAMPLE ParticleFX0 seed=13 age=0.31666 life=0.89497 rgba=58,125,245,255 size=0.23827,0.23827
+MECH FX SAMPLE ParticleFX0 seed=16 age=0.15002 life=0.87198 rgba=73,74,255,255 size=0.24409,0.24409
+MECH FX SAMPLE ParticleFX0 seed=18 age=0.03335 life=0.89637 rgba=71,210,255,255 size=0.20965,0.20965
+MECH CMD fxappearance ParticleFX1 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX1 seed=17 age=0.11665 life=0.94528 rgba=90,145,221,255 size=0.26869,0.26869
+MECH FX SAMPLE ParticleFX1 seed=15 age=0.23326 life=0.84744 rgba=120,113,255,255 size=0.29993,0.29993
+MECH FX SAMPLE ParticleFX1 seed=16 age=0.16668 life=0.75594 rgba=75,100,255,255 size=0.24409,0.24409
+MECH FX SAMPLE ParticleFX1 seed=4 age=0.85006 life=0.87555 rgba=110,171,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX1 seed=5 age=0.80007 life=0.86879 rgba=67,194,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX1 seed=6 age=0.74995 life=0.83720 rgba=99,79,255,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX1 seed=7 age=0.68338 life=0.82186 rgba=69,210,201,255 size=0.22980,0.22980
+MECH FX SAMPLE ParticleFX1 seed=8 age=0.63339 life=0.93252 rgba=98,210,255,255 size=0.21101,0.21101
+MECH FX SAMPLE ParticleFX1 seed=9 age=0.56669 life=0.93581 rgba=72,200,255,255 size=0.24219,0.24219
+MECH FX SAMPLE ParticleFX1 seed=10 age=0.51670 life=0.85974 rgba=81,144,255,255 size=0.21755,0.21755
+MECH FX SAMPLE ParticleFX1 seed=11 age=0.46668 life=0.86186 rgba=104,187,255,255 size=0.23016,0.23016
+MECH FX SAMPLE ParticleFX1 seed=12 age=0.40000 life=0.79655 rgba=100,112,255,255 size=0.22266,0.22266
+MECH FX SAMPLE ParticleFX1 seed=13 age=0.34999 life=0.93233 rgba=71,125,241,255 size=0.23827,0.23827
+MECH FX SAMPLE ParticleFX1 seed=14 age=0.28329 life=0.91549 rgba=116,93,239,255 size=0.28583,0.28583
+MECH FX SAMPLE ParticleFX1 seed=18 age=0.05002 life=0.94265 rgba=95,164,249,255 size=0.20965,0.20965
+MECH CMD fxappearance ParticleFX2 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX2 seed=15 age=0.23336 life=0.80378 rgba=109,84,255,255 size=0.29993,0.29993
+MECH FX SAMPLE ParticleFX2 seed=17 age=0.11671 life=0.81359 rgba=110,71,255,255 size=0.26869,0.26869
+MECH FX SAMPLE ParticleFX2 seed=18 age=0.06672 life=0.89319 rgba=79,181,255,255 size=0.20965,0.20965
+MECH FX SAMPLE ParticleFX2 seed=16 age=0.18339 life=0.86260 rgba=84,219,255,255 size=0.24409,0.24409
+MECH FX SAMPLE ParticleFX2 seed=5 age=0.81677 life=0.94341 rgba=80,179,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX2 seed=6 age=0.75002 life=0.77306 rgba=77,204,255,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX2 seed=7 age=0.70008 life=0.90832 rgba=64,85,255,255 size=0.22980,0.22980
+MECH FX SAMPLE ParticleFX2 seed=8 age=0.63340 life=0.87175 rgba=62,100,255,255 size=0.21101,0.21101
+MECH FX SAMPLE ParticleFX2 seed=9 age=0.58339 life=0.87116 rgba=88,184,255,255 size=0.24219,0.24219
+MECH FX SAMPLE ParticleFX2 seed=10 age=0.51669 life=0.82202 rgba=66,86,255,255 size=0.21755,0.21755
+MECH FX SAMPLE ParticleFX2 seed=11 age=0.46671 life=0.89946 rgba=121,173,200,255 size=0.23016,0.23016
+MECH FX SAMPLE ParticleFX2 seed=12 age=0.39997 life=0.83920 rgba=63,165,255,255 size=0.22266,0.22266
+MECH FX SAMPLE ParticleFX2 seed=13 age=0.35003 life=0.82535 rgba=98,115,255,255 size=0.23827,0.23827
+MECH FX SAMPLE ParticleFX2 seed=14 age=0.28330 life=0.90283 rgba=97,93,255,255 size=0.28583,0.28583
+MECH CMD fxappearance ParticleFX3 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX3 seed=15 age=0.26665 life=0.80235 rgba=57,129,255,255 size=0.29993,0.29993
+MECH FX SAMPLE ParticleFX3 seed=16 age=0.21671 life=0.82331 rgba=79,93,255,255 size=0.24409,0.24409
+MECH FX SAMPLE ParticleFX3 seed=19 age=0.05005 life=0.92628 rgba=109,217,255,255 size=0.24257,0.24257
+MECH FX SAMPLE ParticleFX3 seed=4 age=0.90008 life=0.94859 rgba=82,108,255,255 size=0.23074,0.23074
+MECH FX SAMPLE ParticleFX3 seed=5 age=0.83346 life=0.92415 rgba=88,76,255,255 size=0.22520,0.22520
+MECH FX SAMPLE ParticleFX3 seed=6 age=0.78333 life=0.86900 rgba=70,154,255,255 size=0.22092,0.22092
+MECH FX SAMPLE ParticleFX3 seed=7 age=0.73341 life=0.84905 rgba=62,76,255,255 size=0.22980,0.22980
+MECH FX SAMPLE ParticleFX3 seed=8 age=0.66677 life=0.86806 rgba=70,212,255,255 size=0.21101,0.21101
+MECH FX SAMPLE ParticleFX3 seed=9 age=0.61675 life=0.75284 rgba=71,112,255,255 size=0.24219,0.24219
+MECH FX SAMPLE ParticleFX3 seed=10 age=0.56674 life=0.88414 rgba=104,110,255,255 size=0.21755,0.21755
+MECH FX SAMPLE ParticleFX3 seed=11 age=0.50006 life=0.78048 rgba=94,176,255,255 size=0.23016,0.23016
+MECH FX SAMPLE ParticleFX3 seed=12 age=0.45002 life=0.76894 rgba=72,77,255,255 size=0.22266,0.22266
+MECH FX SAMPLE ParticleFX3 seed=13 age=0.40007 life=0.79760 rgba=60,123,255,255 size=0.23827,0.23827
+MECH FX SAMPLE ParticleFX3 seed=14 age=0.33332 life=0.83938 rgba=84,112,255,255 size=0.28583,0.28583
+MECH FX SAMPLE ParticleFX3 seed=17 age=0.15004 life=0.79692 rgba=114,194,255,255 size=0.26869,0.26869
+MECH FX SAMPLE ParticleFX3 seed=18 age=0.10006 life=0.82481 rgba=92,192,224,255 size=0.20965,0.20965
+MECH CMD wait 0.8 pos=(37.42, -11.05, -47.70)
+MECH CMD fxappearance ParticleFX12 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX12 seed=30 age=0.25002 life=0.85152 rgba=78,103,255,255 size=0.29189,0.29189
+MECH FX SAMPLE ParticleFX12 seed=32 age=0.13332 life=0.81028 rgba=69,159,255,255 size=0.28212,0.28212
+MECH FX SAMPLE ParticleFX12 seed=28 age=0.36670 life=0.79150 rgba=93,114,255,255 size=0.29177,0.29177
+MECH FX SAMPLE ParticleFX12 seed=33 age=0.08337 life=0.90467 rgba=121,98,255,255 size=0.20809,0.20809
+MECH FX SAMPLE ParticleFX12 seed=31 age=0.18338 life=0.90091 rgba=104,198,255,255 size=0.22785,0.22785
+MECH FX SAMPLE ParticleFX12 seed=29 age=0.30004 life=0.91191 rgba=121,76,200,255 size=0.23112,0.23112
+MECH FX SAMPLE ParticleFX12 seed=22 age=0.68336 life=0.90561 rgba=72,216,255,255 size=0.25537,0.25537
+MECH FX SAMPLE ParticleFX12 seed=23 age=0.63332 life=0.89484 rgba=67,108,255,255 size=0.27035,0.27035
+MECH FX SAMPLE ParticleFX12 seed=24 age=0.56663 life=0.79234 rgba=60,78,255,255 size=0.25954,0.25954
+MECH FX SAMPLE ParticleFX12 seed=26 age=0.46670 life=0.76839 rgba=113,183,255,255 size=0.26390,0.26390
+MECH FX SAMPLE ParticleFX12 seed=25 age=0.51671 life=0.89435 rgba=87,136,255,255 size=0.23907,0.23907
+MECH FX SAMPLE ParticleFX12 seed=21 age=0.75002 life=0.81338 rgba=66,128,226,255 size=0.25809,0.25809
+MECH FX SAMPLE ParticleFX12 seed=27 age=0.41669 life=0.77430 rgba=106,129,255,255 size=0.27976,0.27976
+MECH FX SAMPLE ParticleFX12 seed=34 age=0.01669 life=0.90132 rgba=88,210,255,255 size=0.21188,0.21188
+MECH CMD fxappearance ParticleFX13 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX13 seed=31 age=0.20006 life=0.82085 rgba=73,185,255,255 size=0.22785,0.22785
+MECH FX SAMPLE ParticleFX13 seed=29 age=0.31671 life=0.79081 rgba=90,215,223,255 size=0.23112,0.23112
+MECH FX SAMPLE ParticleFX13 seed=32 age=0.13338 life=0.77224 rgba=95,110,255,255 size=0.28212,0.28212
+MECH FX SAMPLE ParticleFX13 seed=30 age=0.25000 life=0.81189 rgba=117,190,255,255 size=0.29189,0.29189
+MECH FX SAMPLE ParticleFX13 seed=33 age=0.08336 life=0.77209 rgba=63,118,255,255 size=0.20809,0.20809
+MECH FX SAMPLE ParticleFX13 seed=34 age=0.01667 life=0.91439 rgba=114,139,255,255 size=0.21188,0.21188
+MECH FX SAMPLE ParticleFX13 seed=22 age=0.71671 life=0.84895 rgba=59,72,255,255 size=0.25537,0.25537
+MECH FX SAMPLE ParticleFX13 seed=23 age=0.64999 life=0.78449 rgba=84,175,252,255 size=0.27035,0.27035
+MECH FX SAMPLE ParticleFX13 seed=21 age=0.76670 life=0.80547 rgba=83,146,255,255 size=0.25809,0.25809
+MECH FX SAMPLE ParticleFX13 seed=24 age=0.60004 life=0.89160 rgba=61,113,255,255 size=0.25954,0.25954
+MECH FX SAMPLE ParticleFX13 seed=26 age=0.48337 life=0.75911 rgba=61,76,255,255 size=0.26390,0.26390
+MECH FX SAMPLE ParticleFX13 seed=25 age=0.53338 life=0.82872 rgba=94,152,255,255 size=0.23907,0.23907
+MECH FX SAMPLE ParticleFX13 seed=27 age=0.43336 life=0.86734 rgba=106,159,255,255 size=0.27976,0.27976
+MECH FX SAMPLE ParticleFX13 seed=28 age=0.36668 life=0.86483 rgba=88,178,255,255 size=0.29177,0.29177
+MECH CMD fxappearance ParticleFX14 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX14 seed=30 age=0.28340 life=0.77238 rgba=114,182,255,255 size=0.29189,0.29189
+MECH FX SAMPLE ParticleFX14 seed=29 age=0.33342 life=0.80498 rgba=91,154,211,255 size=0.23112,0.23112
+MECH FX SAMPLE ParticleFX14 seed=33 age=0.11675 life=0.90691 rgba=100,218,255,255 size=0.20809,0.20809
+MECH FX SAMPLE ParticleFX14 seed=32 age=0.16670 life=0.83830 rgba=62,86,255,255 size=0.28212,0.28212
+MECH FX SAMPLE ParticleFX14 seed=20 age=0.83340 life=0.87139 rgba=75,159,255,255 size=0.26195,0.26195
+MECH FX SAMPLE ParticleFX14 seed=22 age=0.73342 life=0.88855 rgba=72,101,255,255 size=0.25537,0.25537
+MECH FX SAMPLE ParticleFX14 seed=23 age=0.66670 life=0.88512 rgba=102,84,255,255 size=0.27035,0.27035
+MECH FX SAMPLE ParticleFX14 seed=21 age=0.78340 life=0.94818 rgba=93,154,255,255 size=0.25809,0.25809
+MECH FX SAMPLE ParticleFX14 seed=27 age=0.45007 life=0.86797 rgba=89,96,255,255 size=0.27976,0.27976
+MECH FX SAMPLE ParticleFX14 seed=24 age=0.61674 life=0.82333 rgba=117,153,255,255 size=0.25954,0.25954
+MECH FX SAMPLE ParticleFX14 seed=26 age=0.50008 life=0.75146 rgba=120,210,255,255 size=0.26390,0.26390
+MECH FX SAMPLE ParticleFX14 seed=25 age=0.56674 life=0.92771 rgba=91,181,255,255 size=0.23907,0.23907
+MECH FX SAMPLE ParticleFX14 seed=28 age=0.40008 life=0.77684 rgba=110,174,255,255 size=0.29177,0.29177
+MECH FX SAMPLE ParticleFX14 seed=31 age=0.23342 life=0.87066 rgba=95,170,255,255 size=0.22785,0.22785
+MECH FX SAMPLE ParticleFX14 seed=34 age=0.05007 life=0.75723 rgba=102,73,237,255 size=0.21188,0.21188
+MECH CMD fxappearance ParticleFX15 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX15 seed=26 age=0.53338 life=0.92793 rgba=72,205,255,255 size=0.26390,0.26390
+MECH FX SAMPLE ParticleFX15 seed=30 age=0.30004 life=0.76951 rgba=81,100,255,255 size=0.29189,0.29189
+MECH FX SAMPLE ParticleFX15 seed=31 age=0.23340 life=0.93203 rgba=59,113,255,255 size=0.22785,0.22785
+MECH FX SAMPLE ParticleFX15 seed=32 age=0.18334 life=0.82942 rgba=118,145,255,255 size=0.28212,0.28212
+MECH FX SAMPLE ParticleFX15 seed=28 age=0.40003 life=0.76345 rgba=111,161,255,255 size=0.29177,0.29177
+MECH FX SAMPLE ParticleFX15 seed=34 age=0.05002 life=0.87217 rgba=94,216,255,255 size=0.21188,0.21188
+MECH FX SAMPLE ParticleFX15 seed=22 age=0.75005 life=0.77565 rgba=113,98,255,255 size=0.25537,0.25537
+MECH FX SAMPLE ParticleFX15 seed=23 age=0.70003 life=0.84249 rgba=65,145,255,255 size=0.27035,0.27035
+MECH FX SAMPLE ParticleFX15 seed=33 age=0.11671 life=0.84663 rgba=121,141,255,255 size=0.20809,0.20809
+MECH FX SAMPLE ParticleFX15 seed=24 age=0.63338 life=0.87238 rgba=115,73,255,255 size=0.25954,0.25954
+MECH FX SAMPLE ParticleFX15 seed=27 age=0.46671 life=0.94810 rgba=116,98,255,255 size=0.27976,0.27976
+MECH FX SAMPLE ParticleFX15 seed=25 age=0.58338 life=0.89710 rgba=82,202,255,255 size=0.23907,0.23907
+MECH FX SAMPLE ParticleFX15 seed=29 age=0.35006 life=0.91534 rgba=74,172,255,255 size=0.23112,0.23112
+MECH CMD fxappearance ParticleFX8 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX8 seed=27 age=0.46667 life=0.83497 rgba=110,210,255,255 size=0.27976,0.27976
+MECH FX SAMPLE ParticleFX8 seed=32 age=0.18336 life=0.89637 rgba=101,114,255,255 size=0.28212,0.28212
+MECH FX SAMPLE ParticleFX8 seed=34 age=0.06665 life=0.76949 rgba=83,174,255,255 size=0.21188,0.21188
+MECH FX SAMPLE ParticleFX8 seed=31 age=0.25004 life=0.89255 rgba=70,100,255,255 size=0.22785,0.22785
+MECH FX SAMPLE ParticleFX8 seed=19 age=0.91664 life=0.92984 rgba=92,203,238,255 size=0.24257,0.24257
+MECH FX SAMPLE ParticleFX8 seed=22 age=0.75002 life=0.76708 rgba=99,110,255,255 size=0.25537,0.25537
+MECH FX SAMPLE ParticleFX8 seed=21 age=0.79996 life=0.88340 rgba=87,137,202,255 size=0.25809,0.25809
+MECH FX SAMPLE ParticleFX8 seed=23 age=0.68335 life=0.86666 rgba=106,191,255,255 size=0.27035,0.27035
+MECH FX SAMPLE ParticleFX8 seed=33 age=0.11663 life=0.82498 rgba=109,160,255,255 size=0.20809,0.20809
+MECH FX SAMPLE ParticleFX8 seed=24 age=0.63328 life=0.78247 rgba=82,87,255,255 size=0.25954,0.25954
+MECH FX SAMPLE ParticleFX8 seed=26 age=0.53335 life=0.76219 rgba=91,213,255,255 size=0.26390,0.26390
+MECH FX SAMPLE ParticleFX8 seed=25 age=0.58336 life=0.94311 rgba=88,197,255,255 size=0.23907,0.23907
+MECH FX SAMPLE ParticleFX8 seed=28 age=0.41666 life=0.83745 rgba=64,180,255,255 size=0.29177,0.29177
+MECH FX SAMPLE ParticleFX8 seed=29 age=0.35001 life=0.84612 rgba=120,187,255,255 size=0.23112,0.23112
+MECH FX SAMPLE ParticleFX8 seed=30 age=0.29998 life=0.76846 rgba=57,129,255,255 size=0.29189,0.29189
+MECH FX SAMPLE ParticleFX8 seed=35 age=0.01663 life=0.90868 rgba=97,72,208,255 size=0.30351,0.30351
+Mover Mover16 (SS1) reached key 1 at (40.03, -18.08, -49.17)
+MECH CMD fxappearance ParticleFX10 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX10 seed=29 age=0.38336 life=0.81368 rgba=60,78,255,255 size=0.23112,0.23112
+MECH FX SAMPLE ParticleFX10 seed=30 age=0.33334 life=0.79962 rgba=85,169,255,255 size=0.29189,0.29189
+MECH FX SAMPLE ParticleFX10 seed=32 age=0.21664 life=0.88422 rgba=115,167,255,255 size=0.28212,0.28212
+MECH FX SAMPLE ParticleFX10 seed=31 age=0.26671 life=0.78958 rgba=95,84,255,255 size=0.22785,0.22785
+MECH FX SAMPLE ParticleFX10 seed=23 age=0.71664 life=0.90210 rgba=66,127,255,255 size=0.27035,0.27035
+MECH FX SAMPLE ParticleFX10 seed=28 age=0.43333 life=0.94050 rgba=61,155,255,255 size=0.29177,0.29177
+MECH FX SAMPLE ParticleFX10 seed=33 age=0.15001 life=0.89488 rgba=66,148,255,255 size=0.20809,0.20809
+MECH FX SAMPLE ParticleFX10 seed=34 age=0.10001 life=0.78729 rgba=100,143,220,255 size=0.21188,0.21188
+MECH FX SAMPLE ParticleFX10 seed=22 age=0.78336 life=0.78872 rgba=80,207,233,255 size=0.25537,0.25537
+MECH FX SAMPLE ParticleFX10 seed=24 age=0.66668 life=0.91962 rgba=104,91,255,255 size=0.25954,0.25954
+MECH FX SAMPLE ParticleFX10 seed=26 age=0.55002 life=0.90953 rgba=85,204,255,255 size=0.26390,0.26390
+MECH FX SAMPLE ParticleFX10 seed=25 age=0.61668 life=0.90728 rgba=83,113,255,255 size=0.23907,0.23907
+MECH FX SAMPLE ParticleFX10 seed=27 age=0.50001 life=0.83038 rgba=83,203,199,255 size=0.27976,0.27976
+MECH FX SAMPLE ParticleFX10 seed=35 age=0.04994 life=0.83657 rgba=112,102,248,255 size=0.30351,0.30351
+MECH CMD fxappearance ParticleFX0 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX0 seed=27 age=0.50002 life=0.76751 rgba=81,178,255,255 size=0.27976,0.27976
+MECH FX SAMPLE ParticleFX0 seed=29 age=0.40004 life=0.88087 rgba=84,84,238,255 size=0.23112,0.23112
+MECH FX SAMPLE ParticleFX0 seed=33 age=0.16669 life=0.75146 rgba=64,83,255,255 size=0.20809,0.20809
+MECH FX SAMPLE ParticleFX0 seed=34 age=0.11669 life=0.88573 rgba=66,68,231,255 size=0.21188,0.21188
+MECH FX SAMPLE ParticleFX0 seed=30 age=0.33333 life=0.77967 rgba=91,218,255,255 size=0.29189,0.29189
+MECH FX SAMPLE ParticleFX0 seed=35 age=0.04998 life=0.94220 rgba=82,216,255,255 size=0.30351,0.30351
+MECH FX SAMPLE ParticleFX0 seed=32 age=0.23332 life=0.82601 rgba=65,214,255,255 size=0.28212,0.28212
+MECH FX SAMPLE ParticleFX0 seed=23 age=0.73332 life=0.82035 rgba=84,209,245,255 size=0.27035,0.27035
+MECH FX SAMPLE ParticleFX0 seed=22 age=0.78336 life=0.94778 rgba=86,91,255,255 size=0.25537,0.25537
+MECH FX SAMPLE ParticleFX0 seed=24 age=0.68336 life=0.76554 rgba=64,196,255,255 size=0.25954,0.25954
+MECH FX SAMPLE ParticleFX0 seed=25 age=0.61671 life=0.80649 rgba=81,173,255,255 size=0.23907,0.23907
+MECH FX SAMPLE ParticleFX0 seed=26 age=0.56670 life=0.79738 rgba=88,172,255,255 size=0.26390,0.26390
+MECH FX SAMPLE ParticleFX0 seed=28 age=0.45001 life=0.80878 rgba=98,71,211,255 size=0.29177,0.29177
+MECH FX SAMPLE ParticleFX0 seed=31 age=0.28338 life=0.93973 rgba=57,161,221,255 size=0.22785,0.22785
+MECH CMD fxappearance ParticleFX1 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX1 seed=33 age=0.18334 life=0.93877 rgba=67,78,255,255 size=0.20809,0.20809
+MECH FX SAMPLE ParticleFX1 seed=27 age=0.51666 life=0.77965 rgba=103,127,244,255 size=0.27976,0.27976
+MECH FX SAMPLE ParticleFX1 seed=29 age=0.40001 life=0.86549 rgba=118,199,255,255 size=0.23112,0.23112
+MECH FX SAMPLE ParticleFX1 seed=35 age=0.06663 life=0.92223 rgba=118,197,255,255 size=0.30351,0.30351
+MECH FX SAMPLE ParticleFX1 seed=32 age=0.23335 life=0.81006 rgba=57,147,255,255 size=0.28212,0.28212
+MECH FX SAMPLE ParticleFX1 seed=34 age=0.11665 life=0.79034 rgba=110,155,255,255 size=0.21188,0.21188
+MECH FX SAMPLE ParticleFX1 seed=21 age=0.86667 life=0.93642 rgba=96,155,255,255 size=0.25809,0.25809
+MECH FX SAMPLE ParticleFX1 seed=23 age=0.74996 life=0.93791 rgba=111,80,255,255 size=0.27035,0.27035
+MECH FX SAMPLE ParticleFX1 seed=25 age=0.63335 life=0.85976 rgba=65,151,241,255 size=0.23907,0.23907
+MECH FX SAMPLE ParticleFX1 seed=24 age=0.68328 life=0.84857 rgba=113,90,255,255 size=0.25954,0.25954
+MECH FX SAMPLE ParticleFX1 seed=26 age=0.58335 life=0.87658 rgba=69,111,255,255 size=0.26390,0.26390
+MECH FX SAMPLE ParticleFX1 seed=22 age=0.80001 life=0.94003 rgba=117,94,255,255 size=0.25537,0.25537
+MECH FX SAMPLE ParticleFX1 seed=28 age=0.46665 life=0.90233 rgba=82,159,225,255 size=0.29177,0.29177
+MECH FX SAMPLE ParticleFX1 seed=30 age=0.34998 life=0.77470 rgba=81,211,255,255 size=0.29189,0.29189
+MECH FX SAMPLE ParticleFX1 seed=31 age=0.30003 life=0.88590 rgba=118,129,255,255 size=0.22785,0.22785
+MECH FX SAMPLE ParticleFX1 seed=36 age=0.01665 life=0.90953 rgba=104,149,240,255 size=0.29219,0.29219
+MECH CMD fxappearance ParticleFX2 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX2 seed=29 age=0.41665 life=0.76033 rgba=97,162,208,255 size=0.23112,0.23112
+MECH FX SAMPLE ParticleFX2 seed=28 age=0.48330 life=0.82116 rgba=99,103,255,255 size=0.29177,0.29177
+MECH FX SAMPLE ParticleFX2 seed=33 age=0.19998 life=0.79008 rgba=99,181,226,255 size=0.20809,0.20809
+MECH FX SAMPLE ParticleFX2 seed=31 age=0.31667 life=0.94571 rgba=106,108,255,255 size=0.22785,0.22785
+MECH FX SAMPLE ParticleFX2 seed=21 age=0.88331 life=0.88705 rgba=102,74,255,255 size=0.25809,0.25809
+MECH FX SAMPLE ParticleFX2 seed=35 age=0.08327 life=0.87596 rgba=103,69,255,255 size=0.30351,0.30351
+MECH FX SAMPLE ParticleFX2 seed=36 age=0.01664 life=0.91403 rgba=65,171,255,255 size=0.29219,0.29219
+MECH FX SAMPLE ParticleFX2 seed=23 age=0.76660 life=0.78705 rgba=61,124,255,255 size=0.27035,0.27035
+MECH FX SAMPLE ParticleFX2 seed=24 age=0.71665 life=0.92808 rgba=72,108,255,255 size=0.25954,0.25954
+MECH FX SAMPLE ParticleFX2 seed=20 age=0.93330 life=0.93376 rgba=77,135,255,255 size=0.26195,0.26195
+MECH FX SAMPLE ParticleFX2 seed=26 age=0.59999 life=0.87277 rgba=87,159,255,255 size=0.26390,0.26390
+MECH FX SAMPLE ParticleFX2 seed=25 age=0.64999 life=0.83118 rgba=80,127,255,255 size=0.23907,0.23907
+MECH FX SAMPLE ParticleFX2 seed=27 age=0.53331 life=0.92282 rgba=102,195,255,255 size=0.27976,0.27976
+MECH FX SAMPLE ParticleFX2 seed=30 age=0.36662 life=0.91931 rgba=80,161,255,255 size=0.29189,0.29189
+MECH FX SAMPLE ParticleFX2 seed=32 age=0.25000 life=0.90283 rgba=117,147,255,255 size=0.28212,0.28212
+MECH FX SAMPLE ParticleFX2 seed=34 age=0.13329 life=0.94569 rgba=89,164,255,255 size=0.21188,0.21188
+MECH CMD fxappearance ParticleFX3 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX3 seed=29 age=0.45001 life=0.83944 rgba=104,138,244,255 size=0.23112,0.23112
+MECH FX SAMPLE ParticleFX3 seed=30 age=0.39999 life=0.84099 rgba=107,94,255,255 size=0.29189,0.29189
+MECH FX SAMPLE ParticleFX3 seed=33 age=0.21666 life=0.78473 rgba=94,84,255,255 size=0.20809,0.20809
+MECH FX SAMPLE ParticleFX3 seed=34 age=0.16666 life=0.77292 rgba=84,111,245,255 size=0.21188,0.21188
+MECH FX SAMPLE ParticleFX3 seed=32 age=0.26668 life=0.88193 rgba=117,165,255,255 size=0.28212,0.28212
+MECH FX SAMPLE ParticleFX3 seed=35 age=0.09995 life=0.78421 rgba=92,94,255,255 size=0.30351,0.30351
+MECH FX SAMPLE ParticleFX3 seed=27 age=0.56666 life=0.86696 rgba=120,161,255,255 size=0.27976,0.27976
+MECH FX SAMPLE ParticleFX3 seed=36 age=0.04997 life=0.89502 rgba=84,182,215,255 size=0.29219,0.29219
+MECH FX SAMPLE ParticleFX3 seed=31 age=0.33335 life=0.81862 rgba=99,80,255,255 size=0.22785,0.22785
+MECH FX SAMPLE ParticleFX3 seed=28 age=0.51667 life=0.88377 rgba=65,129,247,255 size=0.29177,0.29177
+MECH FX SAMPLE ParticleFX3 seed=24 age=0.75000 life=0.78764 rgba=106,86,255,255 size=0.25954,0.25954
+MECH FX SAMPLE ParticleFX3 seed=25 age=0.68333 life=0.85519 rgba=80,108,255,255 size=0.23907,0.23907
+MECH FX SAMPLE ParticleFX3 seed=26 age=0.61667 life=0.94637 rgba=85,112,255,255 size=0.26390,0.26390
+MECH CMD wait 1.7 pos=(37.42, -11.05, -47.70)
+MECH WAIT health=100 pos=(37.42, -11.05, -47.70)
+MECH CMD fxappearance ParticleFX12 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX12 seed=57 age=0.60001 life=0.85309 rgba=108,80,255,255 size=0.27765,0.27765
+MECH FX SAMPLE ParticleFX12 seed=60 age=0.43333 life=0.82129 rgba=103,70,255,255 size=0.22644,0.22644
+MECH FX SAMPLE ParticleFX12 seed=55 age=0.71669 life=0.81808 rgba=84,106,255,255 size=0.24961,0.24961
+MECH FX SAMPLE ParticleFX12 seed=64 age=0.21667 life=0.86514 rgba=62,178,255,255 size=0.22692,0.22692
+MECH FX SAMPLE ParticleFX12 seed=63 age=0.26665 life=0.81488 rgba=118,177,255,255 size=0.28215,0.28215
+MECH FX SAMPLE ParticleFX12 seed=58 age=0.53333 life=0.75830 rgba=102,164,255,255 size=0.22332,0.22332
+MECH FX SAMPLE ParticleFX12 seed=54 age=0.76668 life=0.85993 rgba=112,185,255,255 size=0.29588,0.29588
+MECH FX SAMPLE ParticleFX12 seed=52 age=0.88331 life=0.89552 rgba=60,78,255,255 size=0.24235,0.24235
+MECH FX SAMPLE ParticleFX12 seed=66 age=0.09998 life=0.92491 rgba=75,104,255,255 size=0.30366,0.30366
+MECH FX SAMPLE ParticleFX12 seed=67 age=0.04998 life=0.82999 rgba=67,148,228,255 size=0.25515,0.25515
+MECH FX SAMPLE ParticleFX12 seed=59 age=0.48334 life=0.92331 rgba=97,78,255,255 size=0.20417,0.20417
+MECH FX SAMPLE ParticleFX12 seed=62 age=0.31666 life=0.87938 rgba=62,128,217,255 size=0.26281,0.26281
+MECH FX SAMPLE ParticleFX12 seed=61 age=0.36667 life=0.86997 rgba=115,198,255,255 size=0.28915,0.28915
+MECH FX SAMPLE ParticleFX12 seed=56 age=0.64998 life=0.75319 rgba=76,154,255,255 size=0.28140,0.28140
+MECH FX SAMPLE ParticleFX12 seed=65 age=0.14998 life=0.87416 rgba=73,185,255,255 size=0.22640,0.22640
+MECH CMD fxappearance ParticleFX13 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX13 seed=59 age=0.46665 life=0.85171 rgba=58,161,200,255 size=0.20417,0.20417
+MECH FX SAMPLE ParticleFX13 seed=54 age=0.76669 life=0.79509 rgba=85,216,222,255 size=0.29588,0.29588
+MECH FX SAMPLE ParticleFX13 seed=53 age=0.81666 life=0.89952 rgba=118,93,200,255 size=0.23096,0.23096
+MECH FX SAMPLE ParticleFX13 seed=57 age=0.58332 life=0.91099 rgba=101,209,255,255 size=0.27765,0.27765
+MECH FX SAMPLE ParticleFX13 seed=61 age=0.34998 life=0.86175 rgba=120,91,255,255 size=0.28915,0.28915
+MECH FX SAMPLE ParticleFX13 seed=64 age=0.19999 life=0.86830 rgba=60,85,255,255 size=0.22692,0.22692
+MECH FX SAMPLE ParticleFX13 seed=63 age=0.24998 life=0.93524 rgba=66,137,255,255 size=0.28215,0.28215
+MECH FX SAMPLE ParticleFX13 seed=56 age=0.64997 life=0.90494 rgba=101,161,217,255 size=0.28140,0.28140
+MECH FX SAMPLE ParticleFX13 seed=62 age=0.29996 life=0.77155 rgba=81,160,255,255 size=0.26281,0.26281
+MECH FX SAMPLE ParticleFX13 seed=60 age=0.41664 life=0.89505 rgba=87,196,232,255 size=0.22644,0.22644
+MECH FX SAMPLE ParticleFX13 seed=51 age=0.93330 life=0.93558 rgba=70,116,255,255 size=0.21203,0.21203
+MECH FX SAMPLE ParticleFX13 seed=66 age=0.06663 life=0.78017 rgba=110,99,255,255 size=0.30366,0.30366
+MECH FX SAMPLE ParticleFX13 seed=55 age=0.69997 life=0.82994 rgba=79,81,255,255 size=0.24961,0.24961
+MECH FX SAMPLE ParticleFX13 seed=58 age=0.53329 life=0.85833 rgba=79,109,255,255 size=0.22332,0.22332
+MECH FX SAMPLE ParticleFX13 seed=65 age=0.13331 life=0.87011 rgba=77,166,201,255 size=0.22640,0.22640
+MECH FX SAMPLE ParticleFX13 seed=67 age=0.01665 life=0.84921 rgba=71,170,255,255 size=0.25515,0.25515
+MECH CMD fxappearance ParticleFX14 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX14 seed=61 age=0.38331 life=0.88495 rgba=87,130,255,255 size=0.28915,0.28915
+MECH FX SAMPLE ParticleFX14 seed=58 age=0.54996 life=0.75334 rgba=93,197,228,255 size=0.22332,0.22332
+MECH FX SAMPLE ParticleFX14 seed=60 age=0.44999 life=0.84377 rgba=77,196,229,255 size=0.22644,0.22644
+MECH FX SAMPLE ParticleFX14 seed=59 age=0.50001 life=0.81267 rgba=59,91,223,255 size=0.20417,0.20417
+MECH FX SAMPLE ParticleFX14 seed=62 age=0.31664 life=0.94771 rgba=98,217,253,255 size=0.26281,0.26281
+MECH FX SAMPLE ParticleFX14 seed=63 age=0.26665 life=0.76302 rgba=119,85,255,255 size=0.28215,0.28215
+MECH FX SAMPLE ParticleFX14 seed=53 age=0.84994 life=0.91457 rgba=105,83,255,255 size=0.23096,0.23096
+MECH FX SAMPLE ParticleFX14 seed=66 age=0.09998 life=0.93991 rgba=92,155,219,255 size=0.30366,0.30366
+MECH FX SAMPLE ParticleFX14 seed=56 age=0.66664 life=0.92193 rgba=103,162,255,255 size=0.28140,0.28140
+MECH FX SAMPLE ParticleFX14 seed=65 age=0.14999 life=0.88198 rgba=76,68,255,255 size=0.22640,0.22640
+MECH FX SAMPLE ParticleFX14 seed=67 age=0.03333 life=0.75487 rgba=82,134,255,255 size=0.25515,0.25515
+MECH FX SAMPLE ParticleFX14 seed=57 age=0.61669 life=0.87097 rgba=119,167,255,255 size=0.27765,0.27765
+MECH FX SAMPLE ParticleFX14 seed=55 age=0.73332 life=0.83317 rgba=79,139,255,255 size=0.24961,0.24961
+MECH FX SAMPLE ParticleFX14 seed=64 age=0.21666 life=0.79622 rgba=71,210,255,255 size=0.22692,0.22692
+MECH CMD fxappearance ParticleFX15 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX15 seed=65 age=0.19996 life=0.79804 rgba=69,216,255,255 size=0.22640,0.22640
+MECH FX SAMPLE ParticleFX15 seed=59 age=0.53333 life=0.78823 rgba=95,139,255,255 size=0.20417,0.20417
+MECH FX SAMPLE ParticleFX15 seed=62 age=0.36664 life=0.92027 rgba=105,130,255,255 size=0.26281,0.26281
+MECH FX SAMPLE ParticleFX15 seed=61 age=0.43329 life=0.82165 rgba=62,169,255,255 size=0.28915,0.28915
+MECH FX SAMPLE ParticleFX15 seed=55 age=0.76667 life=0.82425 rgba=59,79,255,255 size=0.24961,0.24961
+MECH FX SAMPLE ParticleFX15 seed=63 age=0.31664 life=0.82200 rgba=90,130,255,255 size=0.28215,0.28215
+MECH FX SAMPLE ParticleFX15 seed=64 age=0.24996 life=0.79024 rgba=105,104,255,255 size=0.22692,0.22692
+MECH FX SAMPLE ParticleFX15 seed=66 age=0.14996 life=0.81299 rgba=94,93,255,255 size=0.30366,0.30366
+MECH FX SAMPLE ParticleFX15 seed=60 age=0.48331 life=0.76025 rgba=75,176,218,255 size=0.22644,0.22644
+MECH FX SAMPLE ParticleFX15 seed=53 age=0.86660 life=0.92297 rgba=107,97,255,255 size=0.23096,0.23096
+MECH FX SAMPLE ParticleFX15 seed=56 age=0.69997 life=0.92663 rgba=64,112,255,255 size=0.28140,0.28140
+MECH FX SAMPLE ParticleFX15 seed=68 age=0.03333 life=0.81529 rgba=72,110,232,255 size=0.29254,0.29254
+MECH FX SAMPLE ParticleFX15 seed=58 age=0.59998 life=0.85371 rgba=100,198,255,255 size=0.22332,0.22332
+MECH FX SAMPLE ParticleFX15 seed=57 age=0.65000 life=0.76809 rgba=69,133,229,255 size=0.27765,0.27765
+MECH FX SAMPLE ParticleFX15 seed=67 age=0.08331 life=0.93293 rgba=82,210,247,255 size=0.25515,0.25515
+MECH CMD fxappearance ParticleFX8 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX8 seed=55 age=0.74998 life=0.89566 rgba=60,147,210,255 size=0.24961,0.24961
+MECH FX SAMPLE ParticleFX8 seed=58 age=0.56668 life=0.84265 rgba=109,76,255,255 size=0.22332,0.22332
+MECH FX SAMPLE ParticleFX8 seed=60 age=0.46666 life=0.90826 rgba=107,201,237,255 size=0.22644,0.22644
+MECH FX SAMPLE ParticleFX8 seed=61 age=0.39999 life=0.84451 rgba=71,98,255,255 size=0.28915,0.28915
+MECH FX SAMPLE ParticleFX8 seed=65 age=0.16664 life=0.90059 rgba=71,161,255,255 size=0.22640,0.22640
+MECH FX SAMPLE ParticleFX8 seed=56 age=0.68333 life=0.83718 rgba=117,133,255,255 size=0.28140,0.28140
+MECH FX SAMPLE ParticleFX8 seed=63 age=0.29999 life=0.94870 rgba=109,107,255,255 size=0.28215,0.28215
+MECH FX SAMPLE ParticleFX8 seed=54 age=0.80002 life=0.81235 rgba=105,88,255,255 size=0.29588,0.29588
+MECH FX SAMPLE ParticleFX8 seed=59 age=0.51667 life=0.77551 rgba=100,93,255,255 size=0.20417,0.20417
+MECH FX SAMPLE ParticleFX8 seed=67 age=0.06667 life=0.77421 rgba=115,125,213,255 size=0.25515,0.25515
+MECH FX SAMPLE ParticleFX8 seed=53 age=0.85001 life=0.86194 rgba=72,151,227,255 size=0.23096,0.23096
+MECH FX SAMPLE ParticleFX8 seed=52 age=0.91661 life=0.94437 rgba=62,92,255,255 size=0.24235,0.24235
+MECH FX SAMPLE ParticleFX8 seed=57 age=0.63333 life=0.84769 rgba=91,115,255,255 size=0.27765,0.27765
+MECH FX SAMPLE ParticleFX8 seed=62 age=0.34997 life=0.80774 rgba=77,93,255,255 size=0.26281,0.26281
+MECH FX SAMPLE ParticleFX8 seed=64 age=0.23332 life=0.76385 rgba=76,71,255,255 size=0.22692,0.22692
+MECH FX SAMPLE ParticleFX8 seed=66 age=0.11664 life=0.81712 rgba=72,143,255,255 size=0.30366,0.30366
+MECH CMD fxappearance ParticleFX10 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX10 seed=58 age=0.59999 life=0.82488 rgba=89,81,255,255 size=0.22332,0.22332
+MECH FX SAMPLE ParticleFX10 seed=66 age=0.15001 life=0.77230 rgba=83,96,255,255 size=0.30366,0.30366
+MECH FX SAMPLE ParticleFX10 seed=61 age=0.43334 life=0.79487 rgba=69,91,255,255 size=0.28915,0.28915
+MECH FX SAMPLE ParticleFX10 seed=64 age=0.25002 life=0.78328 rgba=70,90,255,255 size=0.22692,0.22692
+MECH FX SAMPLE ParticleFX10 seed=65 age=0.20002 life=0.88627 rgba=105,73,220,255 size=0.22640,0.22640
+MECH FX SAMPLE ParticleFX10 seed=59 age=0.55004 life=0.94356 rgba=118,126,255,255 size=0.20417,0.20417
+MECH FX SAMPLE ParticleFX10 seed=60 age=0.48335 life=0.76361 rgba=109,160,255,255 size=0.22644,0.22644
+MECH FX SAMPLE ParticleFX10 seed=62 age=0.36667 life=0.78407 rgba=91,118,219,255 size=0.26281,0.26281
+MECH FX SAMPLE ParticleFX10 seed=57 age=0.65003 life=0.85061 rgba=96,125,248,255 size=0.27765,0.27765
+MECH FX SAMPLE ParticleFX10 seed=55 age=0.76667 life=0.82443 rgba=66,68,255,255 size=0.24961,0.24961
+MECH FX SAMPLE ParticleFX10 seed=68 age=0.03337 life=0.75117 rgba=66,202,255,255 size=0.29254,0.29254
+MECH FX SAMPLE ParticleFX10 seed=54 age=0.83339 life=0.88537 rgba=108,130,255,255 size=0.29588,0.29588
+MECH FX SAMPLE ParticleFX10 seed=56 age=0.71667 life=0.81852 rgba=112,180,255,255 size=0.28140,0.28140
+MECH FX SAMPLE ParticleFX10 seed=63 age=0.31668 life=0.84244 rgba=110,186,255,255 size=0.28215,0.28215
+MECH FX SAMPLE ParticleFX10 seed=67 age=0.08336 life=0.77307 rgba=82,172,255,255 size=0.25515,0.25515
+MECH CMD fxappearance ParticleFX0 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX0 seed=68 age=0.06671 life=0.85320 rgba=114,149,255,255 size=0.29254,0.29254
+MECH FX SAMPLE ParticleFX0 seed=56 age=0.75002 life=0.92796 rgba=60,93,255,255 size=0.28140,0.28140
+MECH FX SAMPLE ParticleFX0 seed=60 age=0.51670 life=0.87835 rgba=111,132,255,255 size=0.22644,0.22644
+MECH FX SAMPLE ParticleFX0 seed=64 age=0.28337 life=0.83566 rgba=109,146,248,255 size=0.22692,0.22692
+MECH FX SAMPLE ParticleFX0 seed=59 age=0.56672 life=0.87754 rgba=102,79,230,255 size=0.20417,0.20417
+MECH FX SAMPLE ParticleFX0 seed=65 age=0.23337 life=0.87355 rgba=119,128,255,255 size=0.22640,0.22640
+MECH FX SAMPLE ParticleFX0 seed=61 age=0.46670 life=0.87528 rgba=104,81,255,255 size=0.28915,0.28915
+MECH FX SAMPLE ParticleFX0 seed=66 age=0.18334 life=0.91676 rgba=120,219,255,255 size=0.30366,0.30366
+MECH FX SAMPLE ParticleFX0 seed=63 age=0.35001 life=0.81141 rgba=80,214,255,255 size=0.28215,0.28215
+MECH FX SAMPLE ParticleFX0 seed=62 age=0.40001 life=0.94436 rgba=114,150,255,255 size=0.26281,0.26281
+MECH FX SAMPLE ParticleFX0 seed=57 age=0.68339 life=0.75376 rgba=106,182,235,255 size=0.27765,0.27765
+MECH FX SAMPLE ParticleFX0 seed=55 age=0.80003 life=0.93910 rgba=77,203,255,255 size=0.24961,0.24961
+MECH FX SAMPLE ParticleFX0 seed=58 age=0.63336 life=0.87769 rgba=80,206,255,255 size=0.22332,0.22332
+MECH FX SAMPLE ParticleFX0 seed=67 age=0.11663 life=0.76831 rgba=105,148,255,255 size=0.25515,0.25515
+MECH CMD fxappearance ParticleFX1 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX1 seed=63 age=0.36667 life=0.82496 rgba=68,186,255,255 size=0.28215,0.28215
+MECH FX SAMPLE ParticleFX1 seed=61 age=0.48336 life=0.77957 rgba=100,136,249,255 size=0.28915,0.28915
+MECH FX SAMPLE ParticleFX1 seed=56 age=0.76667 life=0.86271 rgba=118,133,255,255 size=0.28140,0.28140
+MECH FX SAMPLE ParticleFX1 seed=64 age=0.30003 life=0.82518 rgba=77,105,255,255 size=0.22692,0.22692
+MECH FX SAMPLE ParticleFX1 seed=60 age=0.53336 life=0.77217 rgba=85,157,255,255 size=0.22644,0.22644
+MECH FX SAMPLE ParticleFX1 seed=62 age=0.41667 life=0.88833 rgba=101,174,255,255 size=0.26281,0.26281
+MECH FX SAMPLE ParticleFX1 seed=66 age=0.18335 life=0.92387 rgba=59,68,255,255 size=0.30366,0.30366
+MECH FX SAMPLE ParticleFX1 seed=65 age=0.25003 life=0.92614 rgba=98,122,255,255 size=0.22640,0.22640
+MECH FX SAMPLE ParticleFX1 seed=55 age=0.81669 life=0.93746 rgba=57,121,240,255 size=0.24961,0.24961
+MECH FX SAMPLE ParticleFX1 seed=67 age=0.13328 life=0.82780 rgba=64,149,255,255 size=0.25515,0.25515
+MECH FX SAMPLE ParticleFX1 seed=58 age=0.65002 life=0.87631 rgba=69,185,255,255 size=0.22332,0.22332
+MECH FX SAMPLE ParticleFX1 seed=54 age=0.88337 life=0.91742 rgba=85,95,255,255 size=0.29588,0.29588
+MECH FX SAMPLE ParticleFX1 seed=59 age=0.60004 life=0.80489 rgba=99,154,255,255 size=0.20417,0.20417
+MECH FX SAMPLE ParticleFX1 seed=57 age=0.71670 life=0.92867 rgba=57,107,255,255 size=0.27765,0.27765
+MECH FX SAMPLE ParticleFX1 seed=68 age=0.06671 life=0.80655 rgba=111,196,255,255 size=0.29254,0.29254
+MECH FX SAMPLE ParticleFX1 seed=69 age=0.01666 life=0.79478 rgba=84,173,232,255 size=0.28896,0.28896
+MECH CMD fxappearance ParticleFX2 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX2 seed=66 age=0.16665 life=0.88699 rgba=91,147,255,255 size=0.30366,0.30366
+MECH FX SAMPLE ParticleFX2 seed=55 age=0.80000 life=0.93303 rgba=67,114,255,255 size=0.24961,0.24961
+MECH FX SAMPLE ParticleFX2 seed=60 age=0.51663 life=0.78765 rgba=64,213,255,255 size=0.22644,0.22644
+MECH FX SAMPLE ParticleFX2 seed=62 age=0.39997 life=0.81913 rgba=109,110,255,255 size=0.26281,0.26281
+MECH FX SAMPLE ParticleFX2 seed=64 age=0.28330 life=0.91575 rgba=107,200,255,255 size=0.22692,0.22692
+MECH FX SAMPLE ParticleFX2 seed=63 age=0.34999 life=0.75302 rgba=72,114,255,255 size=0.28215,0.28215
+MECH FX SAMPLE ParticleFX2 seed=65 age=0.23330 life=0.82579 rgba=85,83,255,255 size=0.22640,0.22640
+MECH FX SAMPLE ParticleFX2 seed=56 age=0.74999 life=0.89968 rgba=67,138,255,255 size=0.28140,0.28140
+MECH FX SAMPLE ParticleFX2 seed=67 age=0.11667 life=0.79711 rgba=68,182,255,255 size=0.25515,0.25515
+MECH FX SAMPLE ParticleFX2 seed=57 age=0.68332 life=0.85642 rgba=64,199,255,255 size=0.27765,0.27765
+MECH FX SAMPLE ParticleFX2 seed=61 age=0.46665 life=0.85893 rgba=68,162,255,255 size=0.28915,0.28915
+MECH FX SAMPLE ParticleFX2 seed=68 age=0.04997 life=0.85492 rgba=99,107,255,255 size=0.29254,0.29254
+MECH FX SAMPLE ParticleFX2 seed=58 age=0.63334 life=0.92592 rgba=107,172,255,255 size=0.22332,0.22332
+MECH FX SAMPLE ParticleFX2 seed=59 age=0.56665 life=0.83057 rgba=86,110,255,255 size=0.20417,0.20417
+MECH CMD fxappearance ParticleFX3 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX3 seed=66 age=0.21665 life=0.88221 rgba=78,74,220,255 size=0.30366,0.30366
+MECH FX SAMPLE ParticleFX3 seed=56 age=0.79997 life=0.83847 rgba=84,204,255,255 size=0.28140,0.28140
+MECH FX SAMPLE ParticleFX3 seed=59 age=0.61668 life=0.93986 rgba=105,178,231,255 size=0.20417,0.20417
+MECH FX SAMPLE ParticleFX3 seed=61 age=0.49998 life=0.84107 rgba=64,133,255,255 size=0.28915,0.28915
+MECH FX SAMPLE ParticleFX3 seed=54 age=0.90003 life=0.94128 rgba=114,117,203,255 size=0.29588,0.29588
+MECH FX SAMPLE ParticleFX3 seed=62 age=0.44997 life=0.75203 rgba=119,210,255,255 size=0.26281,0.26281
+MECH FX SAMPLE ParticleFX3 seed=57 age=0.73335 life=0.89834 rgba=100,90,225,255 size=0.27765,0.27765
+MECH FX SAMPLE ParticleFX3 seed=67 age=0.16658 life=0.76066 rgba=92,170,255,255 size=0.25515,0.25515
+MECH FX SAMPLE ParticleFX3 seed=58 age=0.68332 life=0.94107 rgba=65,169,255,255 size=0.22332,0.22332
+MECH FX SAMPLE ParticleFX3 seed=63 age=0.39997 life=0.76247 rgba=111,150,255,255 size=0.28215,0.28215
+MECH FX SAMPLE ParticleFX3 seed=64 age=0.33333 life=0.82325 rgba=81,112,255,255 size=0.22692,0.22692
+MECH FX SAMPLE ParticleFX3 seed=69 age=0.06663 life=0.76188 rgba=63,140,220,255 size=0.28896,0.28896
+MECH FX SAMPLE ParticleFX3 seed=68 age=0.11666 life=0.91760 rgba=110,90,255,255 size=0.29254,0.29254
+MECH FX SAMPLE ParticleFX3 seed=60 age=0.56666 life=0.80248 rgba=117,190,255,255 size=0.22644,0.22644
+MECH FX SAMPLE ParticleFX3 seed=65 age=0.28332 life=0.75490 rgba=92,199,242,255 size=0.22640,0.22640
+MECH CMD shot sample-3 pos=(37.42, -11.05, -47.70)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\ParticleAppearance\Adv1Willow\2\sample-3.png
+MECH CMD wait 1.15 pos=(37.42, -11.05, -47.70)
+MECH WAIT health=100 pos=(37.42, -11.05, -47.70)
+MECH CMD fxappearance ParticleFX12 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX12 seed=86 age=0.31665 life=0.80668 rgba=102,217,255,255 size=0.21367,0.21367
+MECH FX SAMPLE ParticleFX12 seed=89 age=0.14999 life=0.77259 rgba=98,189,255,255 size=0.26647,0.26647
+MECH FX SAMPLE ParticleFX12 seed=81 age=0.60006 life=0.92267 rgba=87,75,210,255 size=0.21544,0.21544
+MECH FX SAMPLE ParticleFX12 seed=79 age=0.71674 life=0.91508 rgba=76,140,220,255 size=0.22015,0.22015
+MECH FX SAMPLE ParticleFX12 seed=77 age=0.81674 life=0.90513 rgba=113,195,255,255 size=0.20550,0.20550
+MECH FX SAMPLE ParticleFX12 seed=85 age=0.36672 life=0.75145 rgba=101,183,255,255 size=0.24027,0.24027
+MECH FX SAMPLE ParticleFX12 seed=83 age=0.48339 life=0.90827 rgba=119,177,202,255 size=0.28322,0.28322
+MECH FX SAMPLE ParticleFX12 seed=80 age=0.65009 life=0.92314 rgba=79,90,214,255 size=0.28955,0.28955
+MECH FX SAMPLE ParticleFX12 seed=82 age=0.55007 life=0.75055 rgba=91,76,255,255 size=0.21823,0.21823
+MECH FX SAMPLE ParticleFX12 seed=78 age=0.76675 life=0.78051 rgba=59,192,255,255 size=0.25552,0.25552
+MECH FX SAMPLE ParticleFX12 seed=75 age=0.93331 life=0.94104 rgba=63,188,255,255 size=0.24241,0.24241
+MECH FX SAMPLE ParticleFX12 seed=87 age=0.25005 life=0.90428 rgba=72,192,255,255 size=0.23653,0.23653
+MECH FX SAMPLE ParticleFX12 seed=90 age=0.09999 life=0.94032 rgba=117,219,255,255 size=0.28763,0.28763
+MECH FX SAMPLE ParticleFX12 seed=84 age=0.43338 life=0.87416 rgba=107,100,255,255 size=0.22634,0.22634
+MECH FX SAMPLE ParticleFX12 seed=88 age=0.20005 life=0.91757 rgba=64,213,255,255 size=0.22204,0.22204
+MECH FX SAMPLE ParticleFX12 seed=91 age=0.03329 life=0.88542 rgba=98,89,255,255 size=0.30476,0.30476
+MECH CMD fxappearance ParticleFX13 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX13 seed=86 age=0.28339 life=0.83410 rgba=106,156,255,255 size=0.21367,0.21367
+MECH FX SAMPLE ParticleFX13 seed=80 age=0.63341 life=0.87442 rgba=110,156,255,255 size=0.28955,0.28955
+MECH FX SAMPLE ParticleFX13 seed=82 age=0.51674 life=0.83333 rgba=72,118,255,255 size=0.21823,0.21823
+MECH FX SAMPLE ParticleFX13 seed=88 age=0.18338 life=0.77736 rgba=108,174,219,255 size=0.22204,0.22204
+MECH FX SAMPLE ParticleFX13 seed=90 age=0.06663 life=0.91881 rgba=117,93,255,255 size=0.28763,0.28763
+MECH FX SAMPLE ParticleFX13 seed=79 age=0.68340 life=0.84437 rgba=60,146,229,255 size=0.22015,0.22015
+MECH FX SAMPLE ParticleFX13 seed=78 age=0.73341 life=0.81997 rgba=113,132,255,255 size=0.25552,0.25552
+MECH FX SAMPLE ParticleFX13 seed=84 age=0.40007 life=0.75537 rgba=121,139,255,255 size=0.22634,0.22634
+MECH FX SAMPLE ParticleFX13 seed=87 age=0.23336 life=0.83384 rgba=82,195,255,255 size=0.23653,0.23653
+MECH FX SAMPLE ParticleFX13 seed=75 age=0.89995 life=0.93865 rgba=99,151,255,255 size=0.24241,0.24241
+MECH FX SAMPLE ParticleFX13 seed=81 age=0.56673 life=0.81321 rgba=110,69,255,255 size=0.21544,0.21544
+MECH FX SAMPLE ParticleFX13 seed=77 age=0.80008 life=0.87682 rgba=71,170,255,255 size=0.20550,0.20550
+MECH FX SAMPLE ParticleFX13 seed=83 age=0.46670 life=0.89734 rgba=66,145,255,255 size=0.28322,0.28322
+MECH FX SAMPLE ParticleFX13 seed=85 age=0.35003 life=0.88994 rgba=89,189,255,255 size=0.24027,0.24027
+MECH FX SAMPLE ParticleFX13 seed=89 age=0.11666 life=0.90469 rgba=81,172,255,255 size=0.26647,0.26647
+MECH CMD fxappearance ParticleFX14 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX14 seed=90 age=0.08329 life=0.85501 rgba=118,158,255,255 size=0.28763,0.28763
+MECH FX SAMPLE ParticleFX14 seed=84 age=0.41672 life=0.83536 rgba=108,146,238,255 size=0.22634,0.22634
+MECH FX SAMPLE ParticleFX14 seed=87 age=0.25002 life=0.75641 rgba=103,98,255,255 size=0.23653,0.23653
+MECH FX SAMPLE ParticleFX14 seed=89 age=0.13331 life=0.93371 rgba=91,199,255,255 size=0.26647,0.26647
+MECH FX SAMPLE ParticleFX14 seed=78 age=0.76674 life=0.93465 rgba=76,216,218,255 size=0.25552,0.25552
+MECH FX SAMPLE ParticleFX14 seed=91 age=0.01665 life=0.78440 rgba=92,170,219,255 size=0.30476,0.30476
+MECH FX SAMPLE ParticleFX14 seed=81 age=0.60005 life=0.93245 rgba=82,195,255,255 size=0.21544,0.21544
+MECH FX SAMPLE ParticleFX14 seed=82 age=0.53339 life=0.76300 rgba=107,131,255,255 size=0.21823,0.21823
+MECH FX SAMPLE ParticleFX14 seed=83 age=0.46669 life=0.82787 rgba=79,138,255,255 size=0.28322,0.28322
+MECH FX SAMPLE ParticleFX14 seed=79 age=0.70005 life=0.87143 rgba=119,148,255,255 size=0.22015,0.22015
+MECH FX SAMPLE ParticleFX14 seed=80 age=0.65006 life=0.83949 rgba=96,105,255,255 size=0.28955,0.28955
+MECH FX SAMPLE ParticleFX14 seed=88 age=0.20003 life=0.76113 rgba=119,216,208,255 size=0.22204,0.22204
+MECH FX SAMPLE ParticleFX14 seed=85 age=0.36668 life=0.90529 rgba=57,102,212,255 size=0.24027,0.24027
+MECH FX SAMPLE ParticleFX14 seed=86 age=0.30004 life=0.79668 rgba=85,89,255,255 size=0.21367,0.21367
+MECH CMD fxappearance ParticleFX15 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX15 seed=88 age=0.25007 life=0.90619 rgba=101,157,241,255 size=0.22204,0.22204
+MECH FX SAMPLE ParticleFX15 seed=87 age=0.30007 life=0.92604 rgba=88,114,255,255 size=0.23653,0.23653
+MECH FX SAMPLE ParticleFX15 seed=78 age=0.80007 life=0.88412 rgba=86,104,255,255 size=0.25552,0.25552
+MECH FX SAMPLE ParticleFX15 seed=90 age=0.13332 life=0.89597 rgba=63,213,225,255 size=0.28763,0.28763
+MECH FX SAMPLE ParticleFX15 seed=84 age=0.46668 life=0.93185 rgba=106,80,255,255 size=0.22634,0.22634
+MECH FX SAMPLE ParticleFX15 seed=79 age=0.75010 life=0.79027 rgba=61,204,255,255 size=0.22015,0.22015
+MECH FX SAMPLE ParticleFX15 seed=89 age=0.18339 life=0.80113 rgba=121,169,255,255 size=0.26647,0.26647
+MECH FX SAMPLE ParticleFX15 seed=80 age=0.70010 life=0.80748 rgba=119,81,236,255 size=0.28955,0.28955
+MECH FX SAMPLE ParticleFX15 seed=86 age=0.35008 life=0.92165 rgba=57,138,255,255 size=0.21367,0.21367
+MECH FX SAMPLE ParticleFX15 seed=83 age=0.53340 life=0.88774 rgba=74,170,252,255 size=0.28322,0.28322
+MECH FX SAMPLE ParticleFX15 seed=81 age=0.63339 life=0.91534 rgba=64,203,255,255 size=0.21544,0.21544
+MECH FX SAMPLE ParticleFX15 seed=82 age=0.58342 life=0.92307 rgba=65,165,255,255 size=0.21823,0.21823
+MECH FX SAMPLE ParticleFX15 seed=85 age=0.41674 life=0.89105 rgba=90,108,255,255 size=0.24027,0.24027
+MECH FX SAMPLE ParticleFX15 seed=91 age=0.06665 life=0.91671 rgba=93,157,255,255 size=0.30476,0.30476
+MECH FX SAMPLE ParticleFX15 seed=92 age=0.01670 life=0.86256 rgba=73,91,255,255 size=0.27086,0.27086
+MECH CMD fxappearance ParticleFX8 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX8 seed=86 age=0.33340 life=0.82977 rgba=107,117,255,255 size=0.21367,0.21367
+MECH FX SAMPLE ParticleFX8 seed=88 age=0.21666 life=0.77093 rgba=72,87,255,255 size=0.22204,0.22204
+MECH FX SAMPLE ParticleFX8 seed=89 age=0.16666 life=0.77081 rgba=121,130,255,255 size=0.26647,0.26647
+MECH FX SAMPLE ParticleFX8 seed=90 age=0.09996 life=0.79956 rgba=91,74,220,255 size=0.28763,0.28763
+MECH FX SAMPLE ParticleFX8 seed=76 age=0.88341 life=0.89862 rgba=115,169,203,255 size=0.29518,0.29518
+MECH FX SAMPLE ParticleFX8 seed=85 age=0.38332 life=0.83821 rgba=63,128,255,255 size=0.24027,0.24027
+MECH FX SAMPLE ParticleFX8 seed=79 age=0.71676 life=0.79332 rgba=118,214,255,255 size=0.22015,0.22015
+MECH FX SAMPLE ParticleFX8 seed=82 age=0.55006 life=0.76796 rgba=82,93,255,255 size=0.21823,0.21823
+MECH FX SAMPLE ParticleFX8 seed=84 age=0.43339 life=0.92471 rgba=99,148,255,255 size=0.22634,0.22634
+MECH FX SAMPLE ParticleFX8 seed=78 age=0.76676 life=0.90220 rgba=76,161,255,255 size=0.25552,0.25552
+MECH FX SAMPLE ParticleFX8 seed=80 age=0.66673 life=0.87527 rgba=99,201,255,255 size=0.28955,0.28955
+MECH FX SAMPLE ParticleFX8 seed=77 age=0.83342 life=0.90996 rgba=61,159,237,255 size=0.20550,0.20550
+MECH FX SAMPLE ParticleFX8 seed=83 age=0.50005 life=0.78671 rgba=85,96,255,255 size=0.28322,0.28322
+MECH FX SAMPLE ParticleFX8 seed=81 age=0.60008 life=0.84526 rgba=114,70,255,255 size=0.21544,0.21544
+MECH FX SAMPLE ParticleFX8 seed=87 age=0.26672 life=0.75208 rgba=66,170,255,255 size=0.23653,0.23653
+MECH FX SAMPLE ParticleFX8 seed=91 age=0.05001 life=0.83710 rgba=87,200,255,255 size=0.30476,0.30476
+MECH CMD fxappearance ParticleFX10 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX10 seed=85 age=0.41682 life=0.88971 rgba=111,124,255,255 size=0.24027,0.24027
+MECH FX SAMPLE ParticleFX10 seed=79 age=0.75019 life=0.76505 rgba=119,86,255,255 size=0.22015,0.22015
+MECH FX SAMPLE ParticleFX10 seed=90 age=0.13343 life=0.88602 rgba=71,135,255,255 size=0.28763,0.28763
+MECH FX SAMPLE ParticleFX10 seed=83 age=0.53349 life=0.83598 rgba=78,69,255,255 size=0.28322,0.28322
+MECH FX SAMPLE ParticleFX10 seed=80 age=0.70020 life=0.81572 rgba=121,189,255,255 size=0.28955,0.28955
+MECH FX SAMPLE ParticleFX10 seed=88 age=0.25017 life=0.79957 rgba=117,170,255,255 size=0.22204,0.22204
+MECH FX SAMPLE ParticleFX10 seed=87 age=0.31678 life=0.82400 rgba=105,79,255,255 size=0.23653,0.23653
+MECH FX SAMPLE ParticleFX10 seed=89 age=0.21683 life=0.77342 rgba=99,209,255,255 size=0.26647,0.26647
+MECH FX SAMPLE ParticleFX10 seed=84 age=0.48349 life=0.78694 rgba=103,113,255,255 size=0.22634,0.22634
+MECH FX SAMPLE ParticleFX10 seed=78 age=0.81688 life=0.94562 rgba=82,101,255,255 size=0.25552,0.25552
+MECH FX SAMPLE ParticleFX10 seed=81 age=0.65019 life=0.75561 rgba=116,71,255,255 size=0.21544,0.21544
+MECH FX SAMPLE ParticleFX10 seed=82 age=0.58353 life=0.90730 rgba=58,72,255,255 size=0.21823,0.21823
+MECH FX SAMPLE ParticleFX10 seed=86 age=0.36684 life=0.78416 rgba=107,197,212,255 size=0.21367,0.21367
+MECH FX SAMPLE ParticleFX10 seed=91 age=0.08345 life=0.75823 rgba=104,88,255,255 size=0.30476,0.30476
+MECH FX SAMPLE ParticleFX10 seed=92 age=0.01678 life=0.88066 rgba=121,76,255,255 size=0.27086,0.27086
+MECH CMD fxappearance ParticleFX0 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX0 seed=81 age=0.66680 life=0.80613 rgba=65,193,206,255 size=0.21544,0.21544
+MECH FX SAMPLE ParticleFX0 seed=87 age=0.33339 life=0.82781 rgba=117,169,238,255 size=0.23653,0.23653
+MECH FX SAMPLE ParticleFX0 seed=90 age=0.16671 life=0.93921 rgba=91,183,240,255 size=0.28763,0.28763
+MECH FX SAMPLE ParticleFX0 seed=77 age=0.88348 life=0.92264 rgba=90,87,255,255 size=0.20550,0.20550
+MECH FX SAMPLE ParticleFX0 seed=89 age=0.23344 life=0.81482 rgba=100,205,242,255 size=0.26647,0.26647
+MECH FX SAMPLE ParticleFX0 seed=80 age=0.73348 life=0.86024 rgba=58,211,200,255 size=0.28955,0.28955
+MECH FX SAMPLE ParticleFX0 seed=91 age=0.10006 life=0.81591 rgba=119,77,255,255 size=0.30476,0.30476
+MECH FX SAMPLE ParticleFX0 seed=82 age=0.61681 life=0.81146 rgba=99,119,220,255 size=0.21823,0.21823
+MECH FX SAMPLE ParticleFX0 seed=85 age=0.45012 life=0.77333 rgba=111,171,255,255 size=0.24027,0.24027
+MECH FX SAMPLE ParticleFX0 seed=83 age=0.55010 life=0.80002 rgba=84,69,255,255 size=0.28322,0.28322
+MECH FX SAMPLE ParticleFX0 seed=84 age=0.50010 life=0.78948 rgba=95,71,255,255 size=0.22634,0.22634
+MECH FX SAMPLE ParticleFX0 seed=86 age=0.38345 life=0.86291 rgba=81,149,255,255 size=0.21367,0.21367
+MECH FX SAMPLE ParticleFX0 seed=88 age=0.26678 life=0.90526 rgba=66,196,255,255 size=0.22204,0.22204
+MECH FX SAMPLE ParticleFX0 seed=79 age=0.78347 life=0.80989 rgba=120,152,255,255 size=0.22015,0.22015
+MECH FX SAMPLE ParticleFX0 seed=92 age=0.05005 life=0.85949 rgba=95,93,220,255 size=0.27086,0.27086
+MECH CMD fxappearance ParticleFX1 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX1 seed=92 age=0.06668 life=0.93660 rgba=94,209,255,255 size=0.27086,0.27086
+MECH FX SAMPLE ParticleFX1 seed=88 age=0.30004 life=0.81130 rgba=114,109,255,255 size=0.22204,0.22204
+MECH FX SAMPLE ParticleFX1 seed=90 age=0.18334 life=0.89513 rgba=110,197,221,255 size=0.28763,0.28763
+MECH FX SAMPLE ParticleFX1 seed=89 age=0.25007 life=0.76625 rgba=92,79,255,255 size=0.26647,0.26647
+MECH FX SAMPLE ParticleFX1 seed=87 age=0.35003 life=0.91709 rgba=75,93,255,255 size=0.23653,0.23653
+MECH FX SAMPLE ParticleFX1 seed=91 age=0.11670 life=0.78993 rgba=75,73,217,255 size=0.30476,0.30476
+MECH FX SAMPLE ParticleFX1 seed=82 age=0.63344 life=0.76420 rgba=103,71,229,255 size=0.21823,0.21823
+MECH FX SAMPLE ParticleFX1 seed=81 age=0.68343 life=0.85844 rgba=80,107,218,255 size=0.21544,0.21544
+MECH FX SAMPLE ParticleFX1 seed=86 age=0.40008 life=0.83362 rgba=68,175,255,255 size=0.21367,0.21367
+MECH FX SAMPLE ParticleFX1 seed=80 age=0.75011 life=0.77358 rgba=87,116,255,255 size=0.28955,0.28955
+MECH FX SAMPLE ParticleFX1 seed=85 age=0.46676 life=0.92168 rgba=71,123,221,255 size=0.24027,0.24027
+MECH FX SAMPLE ParticleFX1 seed=83 age=0.56673 life=0.83266 rgba=107,208,255,255 size=0.28322,0.28322
+MECH FX SAMPLE ParticleFX1 seed=79 age=0.80010 life=0.89942 rgba=78,106,211,255 size=0.22015,0.22015
+MECH FX SAMPLE ParticleFX1 seed=84 age=0.51673 life=0.88238 rgba=72,152,255,255 size=0.22634,0.22634
+MECH CMD fxappearance ParticleFX2 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX2 seed=81 age=0.65014 life=0.81374 rgba=77,145,255,255 size=0.21544,0.21544
+MECH FX SAMPLE ParticleFX2 seed=83 age=0.53343 life=0.85174 rgba=82,126,255,255 size=0.28322,0.28322
+MECH FX SAMPLE ParticleFX2 seed=85 age=0.43346 life=0.87887 rgba=103,128,227,255 size=0.24027,0.24027
+MECH FX SAMPLE ParticleFX2 seed=84 age=0.48346 life=0.91008 rgba=120,174,255,255 size=0.22634,0.22634
+MECH FX SAMPLE ParticleFX2 seed=91 age=0.08338 life=0.85539 rgba=63,82,255,255 size=0.30476,0.30476
+MECH FX SAMPLE ParticleFX2 seed=89 age=0.20004 life=0.91797 rgba=96,174,255,255 size=0.26647,0.26647
+MECH FX SAMPLE ParticleFX2 seed=79 age=0.76681 life=0.78920 rgba=90,180,255,255 size=0.22015,0.22015
+MECH FX SAMPLE ParticleFX2 seed=87 age=0.31674 life=0.78749 rgba=96,147,255,255 size=0.23653,0.23653
+MECH FX SAMPLE ParticleFX2 seed=80 age=0.71677 life=0.79263 rgba=104,201,255,255 size=0.28955,0.28955
+MECH FX SAMPLE ParticleFX2 seed=82 age=0.60015 life=0.77574 rgba=117,93,215,255 size=0.21823,0.21823
+MECH FX SAMPLE ParticleFX2 seed=88 age=0.26677 life=0.79324 rgba=116,194,255,255 size=0.22204,0.22204
+MECH FX SAMPLE ParticleFX2 seed=77 age=0.88345 life=0.90275 rgba=121,188,255,255 size=0.20550,0.20550
+MECH FX SAMPLE ParticleFX2 seed=86 age=0.36672 life=0.93419 rgba=68,195,255,255 size=0.21367,0.21367
+MECH FX SAMPLE ParticleFX2 seed=90 age=0.13339 life=0.88798 rgba=111,175,255,255 size=0.28763,0.28763
+MECH FX SAMPLE ParticleFX2 seed=92 age=0.03333 life=0.87532 rgba=116,201,255,255 size=0.27086,0.27086
+MECH CMD fxappearance ParticleFX3 pos=(37.42, -11.05, -47.70)
+MECH FX SAMPLE ParticleFX3 seed=81 age=0.73339 life=0.88856 rgba=115,192,221,255 size=0.21544,0.21544
+MECH FX SAMPLE ParticleFX3 seed=85 age=0.51674 life=0.93743 rgba=112,210,248,255 size=0.24027,0.24027
+MECH FX SAMPLE ParticleFX3 seed=87 age=0.40007 life=0.92782 rgba=67,187,255,255 size=0.23653,0.23653
+MECH FX SAMPLE ParticleFX3 seed=93 age=0.04995 life=0.82722 rgba=63,143,255,255 size=0.25400,0.25400
+MECH FX SAMPLE ParticleFX3 seed=92 age=0.10000 life=0.82553 rgba=97,168,253,255 size=0.27086,0.27086
+MECH FX SAMPLE ParticleFX3 seed=89 age=0.28339 life=0.91521 rgba=71,151,255,255 size=0.26647,0.26647
+MECH FX SAMPLE ParticleFX3 seed=86 age=0.45008 life=0.87877 rgba=118,97,255,255 size=0.21367,0.21367
+MECH FX SAMPLE ParticleFX3 seed=80 age=0.80010 life=0.87481 rgba=91,219,235,255 size=0.28955,0.28955
+MECH FX SAMPLE ParticleFX3 seed=88 age=0.33336 life=0.83563 rgba=64,149,255,255 size=0.22204,0.22204
+MECH FX SAMPLE ParticleFX3 seed=83 age=0.61677 life=0.94386 rgba=71,133,255,255 size=0.28322,0.28322
+MECH FX SAMPLE ParticleFX3 seed=90 age=0.21666 life=0.78493 rgba=103,109,255,255 size=0.28763,0.28763
+MECH FX SAMPLE ParticleFX3 seed=82 age=0.68342 life=0.94347 rgba=115,186,210,255 size=0.21823,0.21823
+MECH FX SAMPLE ParticleFX3 seed=84 age=0.56668 life=0.82235 rgba=104,163,234,255 size=0.22634,0.22634
+MECH FX SAMPLE ParticleFX3 seed=91 age=0.16665 life=0.90242 rgba=72,185,255,255 size=0.30476,0.30476
+MECH CMD stop pos=(37.42, -11.05, -47.70)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

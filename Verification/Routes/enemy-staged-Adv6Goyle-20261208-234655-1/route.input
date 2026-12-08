@@ -1,0 +1,21 @@
+wait 1
+learn 19
+tp 13.0 12.0 3.37
+wait 0.55
+pos
+lookat 13.07 10.26 1.37
+shot plant-before
+aim SpikyPlant3
+wait 1.55
+shot plant-after-spell
+health
+tp -34.7 3.65 26.6
+lookat -35.17 3.45 26.99
+wait 0.5
+shot hall-spiders-one
+wait 0.9
+shot hall-spiders-two
+npc SpiderSmall 0.7
+wait 0.3
+shot hall-spiders-after-contact
+stop

@@ -1,0 +1,15 @@
+wait .8
+tp -2.18079 -2.33393 4.06514
+lookat -0.08079 -2.68393 4.06514
+shot before
+pawnparticles ChallengeStar2
+tp -0.08079 -2.50393 4.06514
+wait .06
+shot in-flight
+pawnparticles ChallengeStar2
+wait .4
+shot after
+pawnparticles ChallengeStar2
+wait 2.3
+pawnparticles ChallengeStar2
+stop

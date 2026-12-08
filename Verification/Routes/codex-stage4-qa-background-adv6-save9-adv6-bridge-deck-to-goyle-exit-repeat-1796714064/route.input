@@ -1,0 +1,28 @@
+speed 2
+hold -145.45 -2.10 44.85
+hold -145.45 -2.10 41.45
+hold -145.45 -2.10 38.50
+hold -139.00 -2.10 38.50
+hold -132.10 -2.10 38.00
+hold -127.46 -2.10 35.75
+hold -127.46 -2.10 30.70
+hold -127.46 -2.10 27.85
+aim Padlock1
+wait 1.5
+waitdone 35
+state
+hold -123.15 -2.10 24.00
+walk -123.15 -2.10 20
+walk -123.15 -2.10 10
+walk -123.20 -2.10 -1.4
+walk -123.23 -2.10 -11.70
+state
+jump -123.25 -0.42 -17
+wait 0.80
+waitmap Grandstaircase_hub 15
+wait 1.2
+waitdone 30
+state
+shot adv6-barn-goyle-exit-repeat
+save
+stop

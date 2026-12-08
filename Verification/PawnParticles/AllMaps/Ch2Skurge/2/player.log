@@ -1,0 +1,66 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.066 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.365900 ms
+Campaign build 2026-12-08 23:25:18 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6628 mapped surfaces, 1024x512 atlas, 217504 shadow bytes
+MOUNT limit=2.4511
+Peeves rail loaded: 5 hits, projectile speed 10.16
+Opened campaign map Ch2Skurge.unr in GState000
+MECH MAP Ch2Skurge.unr state=GState000
+MECH CMD wait .8 pos=(33.26, 20.80, -0.03)
+Mover LoopMover3 entered Trigger35 (SwingSFX2)
+Played map sound SwingSFX2 (pendulum_hit)
+Mover LoopMover2 entered Trigger36 (SwingSFX3)
+Played map sound SwingSFX3 (pendulum_swing2)
+MECH CMD pawnparticles pos=(33.26, 20.65, -0.03)
+MECH PAWN PARTICLES ChallengeStar0 Goldstar01 active=True live=18 owner=(-41.054, 10.786, 8.129) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar1 Goldstar01 active=True live=18 owner=(-52.035, 5.706, -37.390) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar2 Goldstar01 active=True live=18 owner=(-52.024, 5.941, -29.265) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar4 Goldstar01 active=True live=18 owner=(-16.242, 2.454, -8.097) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar6 Goldstar01 active=True live=18 owner=(30.871, -5.674, 29.261) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar7 Goldstar01 active=True live=18 owner=(56.082, -17.815, 13.007) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar8 Goldstar01 active=True live=18 owner=(69.072, -23.555, 2.460) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar9 Goldstar01 active=True live=18 owner=(-16.249, -12.176, 8.186) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar10 Goldstar01 active=True live=18 owner=(22.771, -13.802, -17.851) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar11 Goldstar01 active=True live=18 owner=(26.821, -5.674, -17.804) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES FinalStar1 GoldstarFinal active=True live=18 owner=(-1.081, -19.964, 0.011) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -18.74194 3.00436 -8.09750 pos=(33.26, 20.65, -0.03)
+MECH CMD lookat -16.24194 2.45436 -8.09750 pos=(-18.74, 3.00, -8.10)
+MECH LOOKAT (-16.24, 2.45, -8.10) yaw=90.0 pitch=-37.9
+MECH CMD shot active-a pos=(-18.74, 2.97, -8.10)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pawn-particles-h8yxd5wj\active-a.png
+MECH CMD wait .35 pos=(-18.74, 2.97, -8.10)
+MECH CMD shot active-b pos=(-18.74, 2.77, -8.10)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pawn-particles-h8yxd5wj\active-b.png
+MECH CMD stop pos=(-18.74, 2.77, -8.10)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

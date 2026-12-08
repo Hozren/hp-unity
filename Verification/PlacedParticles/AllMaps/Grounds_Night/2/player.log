@@ -1,0 +1,57 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.068 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.517700 ms
+Campaign build 2026-12-08 23:35:26 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 2496 mapped surfaces, 1024x512 atlas, 246314 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+Opened campaign map Grounds_Night.unr in GState000
+Diffindo obstacles loaded: 3
+MECH MAP Grounds_Night.unr state=GState000
+MECH CMD tp 84.31438 -2.49704 38.46840 pos=(60.10, 7.82, -1.65)
+MECH CMD lookat 87.81438 -3.14704 38.46840 pos=(84.31, -2.50, 38.47)
+MECH LOOKAT (87.81, -3.15, 38.47) yaw=90.0 pitch=-30.3
+MECH CMD wait .9 pos=(84.31, -2.50, 38.47)
+MECH CMD mapfx pos=(84.31, -5.27, 38.47)
+MECH MAP FX Firefly0 emits=True live=0 euler=(0.00, 0.00, 0.00)
+MECH MAP FX Firefly7 emits=True live=0 euler=(0.00, 0.00, 0.00)
+MECH MAP FX Firefly8 emits=True live=0 euler=(0.00, 0.00, 0.00)
+MECH MAP FX Firefly10 emits=True live=0 euler=(0.00, 0.00, 0.00)
+MECH MAP FX Firefly11 emits=True live=0 euler=(0.00, 0.00, 0.00)
+MECH MAP FX Firefly12 emits=True live=0 euler=(0.00, 0.00, 0.00)
+MECH CMD shot ambient-a pos=(84.31, -5.27, 38.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-placed-particles-a8hzu2s0\ambient-a.png
+MECH CMD wait .4 pos=(84.31, -5.27, 38.47)
+MECH CMD shot ambient-b pos=(84.31, -5.36, 38.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-placed-particles-a8hzu2s0\ambient-b.png
+MECH CMD stop pos=(84.31, -5.36, 38.47)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

@@ -1,0 +1,227 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.394 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.337400 ms
+Campaign build 2026-12-09 00:04:03 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 510 mapped surfaces, 256x256 atlas, 25031 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Adv12Chamber.unr in GState000
+Fawkes Fawkes0 loop: Fawkes_eerie_music_loop
+MECH MAP Adv12Chamber.unr state=GState000
+MECH CMD tp -0.31000000000000005 -6.9 -10.6 pos=(0.01, 1.73, -93.19)
+MECH CMD lookat -2.41 -6.9 -8.44 pos=(-0.31, -6.90, -10.60)
+MECH LOOKAT (-2.41, -6.90, -8.44) yaw=-44.2 pitch=-24.9
+MECH CMD wait .35 pos=(-0.31, -6.90, -10.60)
+MECH CMD fxtexture pos=(-0.31, -6.98, -10.60)
+MECH FX TEXTURE RiddleInk frame=0 pixels=76efddc5 owners=Riddleblood0:0
+MECH CMD shot before pos=(-0.31, -6.98, -10.60)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\ProceduralParticles\Adv12Chamber\1\before.png
+MECH CMD wait .37 pos=(-0.31, -6.98, -10.60)
+MECH CMD fxtexture pos=(-0.31, -6.98, -10.60)
+MECH FX TEXTURE RiddleInk frame=0 pixels=76efddc5 owners=Riddleblood0:0
+MECH CMD fxemit SpewRiddlesInk on pos=(-0.31, -6.98, -10.60)
+MECH FX EMIT SpewRiddlesInk on handled=True
+MECH CMD wait .42 pos=(-0.31, -6.98, -10.60)
+MECH CMD fxtexture pos=(-0.31, -6.98, -10.60)
+MECH FX TEXTURE RiddleInk frame=28 pixels=e208e4f6 owners=Riddleblood0:70
+MECH CMD shot anim-a pos=(-0.31, -6.98, -10.60)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\ProceduralParticles\Adv12Chamber\1\anim-a.png
+MECH CMD wait .41 pos=(-0.31, -6.98, -10.60)
+MECH CMD fxtexture pos=(-0.31, -6.98, -10.60)
+MECH FX TEXTURE RiddleInk frame=56 pixels=7ecb1587 owners=Riddleblood0:140
+MECH CMD shot anim-b pos=(-0.31, -6.98, -10.60)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\ProceduralParticles\Adv12Chamber\1\anim-b.png
+MECH CMD fxappearance Riddleblood0 pos=(-0.31, -6.98, -10.60)
+MECH FX SAMPLE Riddleblood0 seed=1 age=0.96672 life=3.92420 rgba=63,63,63,192 size=0.22300,0.27317
+MECH FX SAMPLE Riddleblood0 seed=2 age=0.96672 life=4.57720 rgba=54,54,54,201 size=0.22020,0.24130
+MECH FX SAMPLE Riddleblood0 seed=3 age=0.95008 life=4.25911 rgba=57,57,57,198 size=0.16224,0.20687
+MECH FX SAMPLE Riddleblood0 seed=4 age=0.95008 life=5.30764 rgba=46,46,46,209 size=0.18578,0.23674
+MECH FX SAMPLE Riddleblood0 seed=5 age=0.95008 life=3.81716 rgba=63,63,63,192 size=0.20217,0.27176
+MECH FX SAMPLE Riddleblood0 seed=6 age=0.93337 life=4.39201 rgba=54,54,54,201 size=0.19076,0.21215
+MECH FX SAMPLE Riddleblood0 seed=7 age=0.93336 life=4.01999 rgba=59,59,59,196 size=0.21087,0.21108
+MECH FX SAMPLE Riddleblood0 seed=8 age=0.91674 life=3.75155 rgba=62,62,62,193 size=0.21236,0.25880
+MECH FX SAMPLE Riddleblood0 seed=9 age=0.91674 life=5.09499 rgba=46,46,46,209 size=0.20345,0.26905
+MECH FX SAMPLE Riddleblood0 seed=10 age=0.90005 life=4.52863 rgba=51,51,51,204 size=0.18107,0.26368
+MECH FX SAMPLE Riddleblood0 seed=11 age=0.90005 life=4.51736 rgba=51,51,51,204 size=0.22287,0.24815
+MECH FX SAMPLE Riddleblood0 seed=12 age=0.90005 life=4.70956 rgba=49,49,49,206 size=0.18643,0.27157
+MECH FX SAMPLE Riddleblood0 seed=13 age=0.88340 life=5.00055 rgba=45,45,45,210 size=0.18299,0.22369
+MECH FX SAMPLE Riddleblood0 seed=14 age=0.88340 life=5.03004 rgba=45,45,45,210 size=0.18548,0.25986
+MECH FX SAMPLE Riddleblood0 seed=15 age=0.86674 life=3.97852 rgba=56,56,56,199 size=0.20460,0.17961
+MECH FX SAMPLE Riddleblood0 seed=16 age=0.86674 life=5.43338 rgba=41,41,41,214 size=0.18920,0.27505
+MECH FX SAMPLE Riddleblood0 seed=17 age=0.86674 life=5.15861 rgba=43,43,43,212 size=0.17016,0.21832
+MECH FX SAMPLE Riddleblood0 seed=18 age=0.85007 life=4.59304 rgba=47,47,47,208 size=0.21356,0.18105
+MECH FX SAMPLE Riddleblood0 seed=19 age=0.85007 life=4.00740 rgba=54,54,54,201 size=0.18547,0.22675
+MECH FX SAMPLE Riddleblood0 seed=20 age=0.85007 life=3.83772 rgba=56,56,56,199 size=0.16537,0.25009
+MECH FX SAMPLE Riddleblood0 seed=21 age=0.83319 life=3.51648 rgba=60,60,60,195 size=0.20186,0.23619
+MECH FX SAMPLE Riddleblood0 seed=22 age=0.83319 life=4.34396 rgba=49,49,49,206 size=0.21787,0.21465
+MECH FX SAMPLE Riddleblood0 seed=23 age=0.81673 life=4.20377 rgba=50,50,50,205 size=0.19856,0.20357
+MECH FX SAMPLE Riddleblood0 seed=24 age=0.81673 life=4.46055 rgba=47,47,47,208 size=0.22174,0.24308
+MECH FX SAMPLE Riddleblood0 seed=25 age=0.81673 life=3.59619 rgba=58,58,58,197 size=0.22286,0.24224
+MECH FX SAMPLE Riddleblood0 seed=26 age=0.80001 life=4.99070 rgba=41,41,41,214 size=0.17926,0.21506
+MECH FX SAMPLE Riddleblood0 seed=27 age=0.80001 life=4.85641 rgba=42,42,42,213 size=0.16460,0.21233
+MECH FX SAMPLE Riddleblood0 seed=28 age=0.78334 life=5.27874 rgba=38,38,38,217 size=0.22068,0.18734
+MECH FX SAMPLE Riddleblood0 seed=29 age=0.78334 life=4.92563 rgba=41,41,41,214 size=0.16010,0.27456
+MECH FX SAMPLE Riddleblood0 seed=30 age=0.76673 life=4.95550 rgba=39,39,39,216 size=0.17496,0.23454
+MECH FX SAMPLE Riddleblood0 seed=31 age=0.76673 life=4.82009 rgba=41,41,41,214 size=0.19712,0.26480
+MECH FX SAMPLE Riddleblood0 seed=32 age=0.76673 life=4.55830 rgba=43,43,43,212 size=0.16661,0.23850
+MECH FX SAMPLE Riddleblood0 seed=33 age=0.75003 life=4.90128 rgba=39,39,39,216 size=0.17569,0.20461
+MECH FX SAMPLE Riddleblood0 seed=34 age=0.75003 life=5.13260 rgba=37,37,37,218 size=0.19995,0.20029
+MECH FX SAMPLE Riddleblood0 seed=35 age=0.73340 life=4.26583 rgba=44,44,44,211 size=0.18629,0.25333
+MECH FX SAMPLE Riddleblood0 seed=36 age=0.73340 life=4.04531 rgba=46,46,46,209 size=0.17436,0.23535
+MECH FX SAMPLE Riddleblood0 seed=37 age=0.73340 life=5.09947 rgba=37,37,37,218 size=0.20387,0.19359
+MECH FX SAMPLE Riddleblood0 seed=38 age=0.71669 life=5.41899 rgba=34,34,34,221 size=0.16089,0.19620
+MECH FX SAMPLE Riddleblood0 seed=39 age=0.71670 life=4.59917 rgba=40,40,40,215 size=0.22045,0.24959
+MECH FX SAMPLE Riddleblood0 seed=40 age=0.71670 life=4.80167 rgba=38,38,38,217 size=0.18697,0.18505
+MECH FX SAMPLE Riddleblood0 seed=41 age=0.70004 life=5.13437 rgba=35,35,35,220 size=0.21362,0.18260
+MECH FX SAMPLE Riddleblood0 seed=42 age=0.70004 life=5.24018 rgba=34,34,34,221 size=0.15670,0.23139
+MECH FX SAMPLE Riddleblood0 seed=43 age=0.68338 life=4.84200 rgba=36,36,36,219 size=0.20513,0.18708
+MECH FX SAMPLE Riddleblood0 seed=44 age=0.68338 life=3.53269 rgba=49,49,49,206 size=0.17405,0.20712
+MECH FX SAMPLE Riddleblood0 seed=45 age=0.68338 life=4.40458 rgba=40,40,40,215 size=0.22431,0.22011
+MECH FX SAMPLE Riddleblood0 seed=46 age=0.66671 life=3.89872 rgba=44,44,44,211 size=0.19174,0.25271
+MECH FX SAMPLE Riddleblood0 seed=47 age=0.66671 life=4.47987 rgba=38,38,38,217 size=0.18949,0.23997
+MECH FX SAMPLE Riddleblood0 seed=48 age=0.65007 life=3.87291 rgba=43,43,43,212 size=0.19111,0.24887
+MECH FX SAMPLE Riddleblood0 seed=49 age=0.65007 life=5.33942 rgba=31,31,31,224 size=0.18140,0.20875
+MECH FX SAMPLE Riddleblood0 seed=50 age=0.65007 life=5.43821 rgba=30,30,30,225 size=0.22659,0.18466
+MECH FX SAMPLE Riddleblood0 seed=51 age=0.63338 life=4.95758 rgba=33,33,33,222 size=0.15827,0.27451
+MECH FX SAMPLE Riddleblood0 seed=52 age=0.63338 life=4.32060 rgba=37,37,37,218 size=0.20754,0.26746
+MECH FX SAMPLE Riddleblood0 seed=53 age=0.61672 life=4.64956 rgba=34,34,34,221 size=0.16290,0.19951
+MECH FX SAMPLE Riddleblood0 seed=54 age=0.61672 life=5.21148 rgba=30,30,30,225 size=0.15915,0.18325
+MECH FX SAMPLE Riddleblood0 seed=55 age=0.61672 life=4.43529 rgba=35,35,35,220 size=0.22551,0.26775
+MECH FX SAMPLE Riddleblood0 seed=56 age=0.60002 life=3.66119 rgba=42,42,42,213 size=0.22567,0.19226
+MECH FX SAMPLE Riddleblood0 seed=57 age=0.60002 life=4.04352 rgba=38,38,38,217 size=0.15777,0.18136
+MECH FX SAMPLE Riddleblood0 seed=58 age=0.58328 life=3.53055 rgba=42,42,42,213 size=0.21549,0.24038
+MECH FX SAMPLE Riddleblood0 seed=59 age=0.58328 life=3.66904 rgba=41,41,41,214 size=0.15286,0.17823
+MECH FX SAMPLE Riddleblood0 seed=60 age=0.58328 life=3.72635 rgba=40,40,40,215 size=0.18207,0.24940
+MECH FX SAMPLE Riddleblood0 seed=61 age=0.56668 life=4.26669 rgba=34,34,34,221 size=0.22059,0.22036
+MECH FX SAMPLE Riddleblood0 seed=62 age=0.56668 life=4.47361 rgba=32,32,32,223 size=0.22392,0.18117
+MECH FX SAMPLE Riddleblood0 seed=63 age=0.55004 life=3.85525 rgba=36,36,36,219 size=0.16091,0.27149
+MECH FX SAMPLE Riddleblood0 seed=64 age=0.55004 life=4.05309 rgba=35,35,35,220 size=0.18227,0.19055
+MECH FX SAMPLE Riddleblood0 seed=65 age=0.55004 life=4.46953 rgba=31,31,31,224 size=0.17375,0.22241
+MECH FX SAMPLE Riddleblood0 seed=66 age=0.53336 life=3.63323 rgba=37,37,37,218 size=0.18846,0.24334
+MECH FX SAMPLE Riddleblood0 seed=67 age=0.53336 life=4.75148 rgba=29,29,29,226 size=0.17860,0.23173
+MECH FX SAMPLE Riddleblood0 seed=68 age=0.51662 life=5.08710 rgba=26,26,26,229 size=0.16940,0.21068
+MECH FX SAMPLE Riddleblood0 seed=69 age=0.51662 life=3.83102 rgba=34,34,34,221 size=0.20722,0.19053
+MECH FX SAMPLE Riddleblood0 seed=70 age=0.51662 life=4.66253 rgba=28,28,28,227 size=0.17819,0.22466
+MECH FX SAMPLE Riddleblood0 seed=71 age=0.50005 life=4.81785 rgba=26,26,26,229 size=0.22617,0.21847
+MECH FX SAMPLE Riddleblood0 seed=72 age=0.50005 life=3.84898 rgba=33,33,33,222 size=0.17902,0.17848
+MECH FX SAMPLE Riddleblood0 seed=73 age=0.48340 life=5.43827 rgba=23,23,23,232 size=0.16279,0.23999
+MECH FX SAMPLE Riddleblood0 seed=74 age=0.48340 life=5.27043 rgba=23,23,23,232 size=0.18045,0.27895
+MECH FX SAMPLE Riddleblood0 seed=75 age=0.48340 life=4.02632 rgba=31,31,31,224 size=0.16905,0.21620
+MECH FX SAMPLE Riddleblood0 seed=76 age=0.46668 life=4.82482 rgba=25,25,25,230 size=0.20893,0.18830
+MECH FX SAMPLE Riddleblood0 seed=77 age=0.46668 life=4.54348 rgba=26,26,26,229 size=0.18805,0.24098
+MECH FX SAMPLE Riddleblood0 seed=78 age=0.45004 life=3.86096 rgba=30,30,30,225 size=0.19466,0.23045
+MECH FX SAMPLE Riddleblood0 seed=79 age=0.45004 life=3.83373 rgba=30,30,30,225 size=0.16223,0.21720
+MECH FX SAMPLE Riddleblood0 seed=80 age=0.45004 life=4.50561 rgba=25,25,25,230 size=0.16345,0.27264
+MECH FX SAMPLE Riddleblood0 seed=81 age=0.43336 life=5.39883 rgba=20,20,20,235 size=0.17366,0.22478
+MECH FX SAMPLE Riddleblood0 seed=82 age=0.43336 life=3.81553 rgba=29,29,29,226 size=0.18302,0.20778
+MECH FX SAMPLE Riddleblood0 seed=83 age=0.41668 life=4.09990 rgba=26,26,26,229 size=0.17772,0.20192
+MECH FX SAMPLE Riddleblood0 seed=84 age=0.41668 life=5.13825 rgba=21,21,21,234 size=0.22724,0.18513
+MECH FX SAMPLE Riddleblood0 seed=85 age=0.41668 life=4.11956 rgba=26,26,26,229 size=0.20891,0.23317
+MECH FX SAMPLE Riddleblood0 seed=86 age=0.40004 life=3.56426 rgba=29,29,29,226 size=0.17850,0.18275
+MECH FX SAMPLE Riddleblood0 seed=87 age=0.40004 life=4.31006 rgba=24,24,24,231 size=0.20431,0.27113
+MECH FX SAMPLE Riddleblood0 seed=88 age=0.38337 life=5.41122 rgba=18,18,18,237 size=0.21803,0.18879
+MECH FX SAMPLE Riddleblood0 seed=89 age=0.38337 life=5.14602 rgba=19,19,19,236 size=0.22751,0.18554
+MECH FX SAMPLE Riddleblood0 seed=90 age=0.38337 life=4.72720 rgba=21,21,21,234 size=0.15266,0.19235
+MECH FX SAMPLE Riddleblood0 seed=91 age=0.36667 life=5.29598 rgba=18,18,18,237 size=0.21387,0.21869
+MECH FX SAMPLE Riddleblood0 seed=92 age=0.36667 life=3.50550 rgba=27,27,27,228 size=0.20206,0.18376
+MECH FX SAMPLE Riddleblood0 seed=93 age=0.34999 life=4.98638 rgba=18,18,18,237 size=0.17864,0.26917
+MECH FX SAMPLE Riddleblood0 seed=94 age=0.34999 life=4.62473 rgba=19,19,19,236 size=0.19697,0.23944
+MECH FX SAMPLE Riddleblood0 seed=95 age=0.34999 life=5.15111 rgba=17,17,17,238 size=0.15858,0.23359
+MECH FX SAMPLE Riddleblood0 seed=96 age=0.33329 life=4.55266 rgba=19,19,19,236 size=0.20993,0.18298
+MECH FX SAMPLE Riddleblood0 seed=97 age=0.33328 life=3.55107 rgba=24,24,24,231 size=0.17110,0.23484
+MECH FX SAMPLE Riddleblood0 seed=98 age=0.31671 life=4.56010 rgba=18,18,18,237 size=0.16806,0.20947
+MECH FX SAMPLE Riddleblood0 seed=99 age=0.31671 life=3.63567 rgba=22,22,22,233 size=0.19316,0.18033
+MECH FX SAMPLE Riddleblood0 seed=100 age=0.31671 life=5.05934 rgba=16,16,16,239 size=0.19076,0.26070
+MECH FX SAMPLE Riddleblood0 seed=101 age=0.30003 life=3.56208 rgba=21,21,21,234 size=0.15968,0.23080
+MECH FX SAMPLE Riddleblood0 seed=102 age=0.30003 life=3.98334 rgba=19,19,19,236 size=0.17432,0.27385
+MECH FX SAMPLE Riddleblood0 seed=103 age=0.28334 life=4.35077 rgba=17,17,17,238 size=0.15278,0.26581
+MECH FX SAMPLE Riddleblood0 seed=104 age=0.28335 life=3.95383 rgba=18,18,18,237 size=0.22328,0.20719
+MECH FX SAMPLE Riddleblood0 seed=105 age=0.28334 life=5.30986 rgba=14,14,14,241 size=0.21590,0.18418
+MECH FX SAMPLE Riddleblood0 seed=106 age=0.26667 life=4.17330 rgba=16,16,16,239 size=0.17209,0.18118
+MECH FX SAMPLE Riddleblood0 seed=107 age=0.26667 life=4.53680 rgba=15,15,15,240 size=0.21383,0.18413
+MECH FX SAMPLE Riddleblood0 seed=108 age=0.25000 life=4.59892 rgba=14,14,14,241 size=0.16020,0.23797
+MECH FX SAMPLE Riddleblood0 seed=109 age=0.25000 life=3.79897 rgba=17,17,17,238 size=0.19661,0.24601
+MECH FX SAMPLE Riddleblood0 seed=110 age=0.25000 life=3.79810 rgba=17,17,17,238 size=0.20937,0.27297
+MECH FX SAMPLE Riddleblood0 seed=111 age=0.23335 life=3.65054 rgba=16,16,16,239 size=0.16143,0.23138
+MECH FX SAMPLE Riddleblood0 seed=112 age=0.23335 life=5.01381 rgba=12,12,12,243 size=0.16997,0.21635
+MECH FX SAMPLE Riddleblood0 seed=113 age=0.21670 life=4.45868 rgba=12,12,12,243 size=0.22468,0.22712
+MECH FX SAMPLE Riddleblood0 seed=114 age=0.21670 life=5.30287 rgba=10,10,10,245 size=0.20224,0.18677
+MECH FX SAMPLE Riddleblood0 seed=115 age=0.21670 life=5.23293 rgba=11,11,11,244 size=0.18729,0.21524
+MECH FX SAMPLE Riddleblood0 seed=116 age=0.20000 life=4.64453 rgba=11,11,11,244 size=0.16680,0.20771
+MECH FX SAMPLE Riddleblood0 seed=117 age=0.20000 life=4.15017 rgba=12,12,12,243 size=0.17661,0.20524
+MECH FX SAMPLE Riddleblood0 seed=118 age=0.18333 life=3.98817 rgba=12,12,12,243 size=0.20191,0.22911
+MECH FX SAMPLE Riddleblood0 seed=119 age=0.18333 life=4.41991 rgba=11,11,11,244 size=0.22271,0.23227
+MECH FX SAMPLE Riddleblood0 seed=120 age=0.18333 life=3.60844 rgba=13,13,13,242 size=0.16764,0.27823
+MECH FX SAMPLE Riddleblood0 seed=121 age=0.16661 life=4.55105 rgba=9,9,9,246 size=0.21857,0.18734
+MECH FX SAMPLE Riddleblood0 seed=122 age=0.16661 life=3.62003 rgba=12,12,12,243 size=0.21394,0.25974
+MECH FX SAMPLE Riddleblood0 seed=123 age=0.15000 life=4.25896 rgba=9,9,9,246 size=0.15778,0.22099
+MECH FX SAMPLE Riddleblood0 seed=124 age=0.15000 life=5.03186 rgba=8,8,8,247 size=0.18330,0.27607
+MECH FX SAMPLE Riddleblood0 seed=125 age=0.15000 life=4.15246 rgba=9,9,9,246 size=0.16524,0.26449
+MECH FX SAMPLE Riddleblood0 seed=126 age=0.13329 life=3.51296 rgba=10,10,10,245 size=0.20227,0.19454
+MECH FX SAMPLE Riddleblood0 seed=127 age=0.13329 life=3.73229 rgba=9,9,9,246 size=0.16746,0.22175
+MECH FX SAMPLE Riddleblood0 seed=128 age=0.11668 life=3.57204 rgba=8,8,8,247 size=0.16835,0.21426
+MECH FX SAMPLE Riddleblood0 seed=129 age=0.11668 life=4.90060 rgba=6,6,6,249 size=0.19933,0.18429
+MECH FX SAMPLE Riddleblood0 seed=130 age=0.11668 life=3.91178 rgba=8,8,8,247 size=0.17728,0.24420
+MECH FX SAMPLE Riddleblood0 seed=131 age=0.10004 life=4.91149 rgba=5,5,5,250 size=0.22817,0.26282
+MECH FX SAMPLE Riddleblood0 seed=132 age=0.10004 life=5.32428 rgba=5,5,5,250 size=0.15562,0.19887
+MECH FX SAMPLE Riddleblood0 seed=133 age=0.08334 life=3.74628 rgba=6,6,6,249 size=0.18928,0.20721
+MECH FX SAMPLE Riddleblood0 seed=134 age=0.08334 life=4.37657 rgba=5,5,5,250 size=0.19058,0.22417
+MECH FX SAMPLE Riddleblood0 seed=135 age=0.08334 life=4.17575 rgba=5,5,5,250 size=0.17693,0.26120
+MECH FX SAMPLE Riddleblood0 seed=136 age=0.06671 life=4.69900 rgba=4,4,4,251 size=0.21336,0.18847
+MECH FX SAMPLE Riddleblood0 seed=137 age=0.06671 life=4.19880 rgba=4,4,4,251 size=0.21949,0.25798
+MECH FX SAMPLE Riddleblood0 seed=138 age=0.05005 life=5.15341 rgba=2,2,2,253 size=0.21126,0.22797
+MECH FX SAMPLE Riddleblood0 seed=139 age=0.05005 life=5.15501 rgba=2,2,2,253 size=0.17504,0.19498
+MECH FX SAMPLE Riddleblood0 seed=140 age=0.05005 life=4.97079 rgba=3,3,3,252 size=0.20404,0.20055
+MECH FX SAMPLE Riddleblood0 seed=141 age=0.03337 life=4.58990 rgba=2,2,2,253 size=0.16817,0.25205
+MECH FX SAMPLE Riddleblood0 seed=142 age=0.03337 life=4.94991 rgba=2,2,2,253 size=0.19513,0.19267
+MECH FX SAMPLE Riddleblood0 seed=143 age=0.01669 life=4.39614 rgba=1,1,1,254 size=0.17183,0.22378
+MECH FX SAMPLE Riddleblood0 seed=144 age=0.01669 life=3.60024 rgba=1,1,1,254 size=0.15680,0.22987
+MECH FX SAMPLE Riddleblood0 seed=145 age=0.01669 life=5.02425 rgba=1,1,1,254 size=0.15536,0.18603
+MECH CMD fxemit SpewRiddlesInk off pos=(-0.31, -6.98, -10.60)
+MECH FX EMIT SpewRiddlesInk off handled=True
+MECH CMD wait .3 pos=(-0.31, -6.98, -10.60)
+MECH WAIT health=100 pos=(-0.31, -6.98, -10.60)
+MECH CMD fxtexture pos=(-0.31, -6.98, -10.60)
+MECH FX TEXTURE RiddleInk frame=79 pixels=2191ebab owners=Riddleblood0:147
+MECH CMD shot tail pos=(-0.31, -6.98, -10.60)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\ProceduralParticles\Adv12Chamber\1\tail.png
+MECH CMD wait 5.65 pos=(-0.31, -6.98, -10.60)
+MECH WAIT health=100 pos=(-0.31, -6.98, -10.60)
+MECH WAIT health=100 pos=(-0.31, -6.98, -10.60)
+MECH CMD fxtexture pos=(-0.31, -6.98, -10.60)
+MECH FX TEXTURE RiddleInk frame=386 pixels=759f009b owners=Riddleblood0:0
+MECH CMD wait .4 pos=(-0.31, -6.98, -10.60)
+MECH WAIT health=100 pos=(-0.31, -6.98, -10.60)
+MECH CMD fxtexture pos=(-0.31, -6.98, -10.60)
+MECH FX TEXTURE RiddleInk frame=386 pixels=759f009b owners=Riddleblood0:0
+MECH CMD stop pos=(-0.31, -6.98, -10.60)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

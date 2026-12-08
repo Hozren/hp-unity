@@ -1,0 +1,17 @@
+tp -159.3 38.3 -61
+lookat -165.81 36.5 -58.93
+wait .6
+staticmovers
+shot dragon-at-key-0
+trigger DragonBaseET1
+wait 1.0
+shot dragon-moving
+wait 3.3
+lookat -165.81 31 -58.93
+staticmovers
+shot dragon-at-key-1
+trigger DragonBaseET2
+wait 4
+staticmovers
+shot dragon-returned
+stop

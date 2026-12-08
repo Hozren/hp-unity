@@ -1,0 +1,54 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.373 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.408500 ms
+Campaign build 2026-12-08 23:25:18 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 2361 mapped surfaces, 512x512 atlas, 92064 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 5, destinations 5
+Opened campaign map Adv11bSecrets.unr in GState000
+Diffindo obstacles loaded: 10
+MECH MAP Adv11bSecrets.unr state=GState000
+MECH CMD wait .8 pos=(-89.57, -50.72, -74.75)
+MECH CMD pawnparticles pos=(-89.57, -51.08, -74.75)
+MECH PAWN PARTICLES LightRay2 secretdust active=True live=23 owner=(-30.960, -76.403, -90.229) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES LightRay4 secretdust active=True live=23 owner=(-30.909, -76.403, -98.320) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -33.45954 -75.85271 -90.22886 pos=(-89.57, -51.08, -74.75)
+MECH CMD lookat -30.95954 -76.40271 -90.22886 pos=(-33.46, -75.85, -90.23)
+MECH LOOKAT (-30.96, -76.40, -90.23) yaw=90.0 pitch=-37.9
+MECH CMD shot active-a pos=(-33.46, -75.89, -90.23)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pawn-particles-gt8xki68\active-a.png
+MECH CMD wait .35 pos=(-33.46, -75.89, -90.23)
+MECH CMD shot active-b pos=(-33.46, -77.23, -90.23)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pawn-particles-gt8xki68\active-b.png
+MECH CMD stop pos=(-33.46, -77.23, -90.23)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

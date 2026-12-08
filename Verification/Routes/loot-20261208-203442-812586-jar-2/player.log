@@ -1,0 +1,79 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.063 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.200000 ms
+Campaign build 2026-12-08 20:30:40 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 270 mapped surfaces, 256x256 atlas, 35684 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Duel01.unr in GState090
+MECH MAP Duel01.unr state=GState090
+MECH CMD beans pos=(-21.05, -8.37, 45.16)
+MECH BEANS 0
+MECH CMD trigger HarryWonDuel pos=(-21.05, -8.37, 45.16)
+Scene check Duel01 #1 start 120000Duel01HarryWins.int frame=2 time=0.02 state=GState090 playerCaptures=0
+MECH TRIGGER HarryWonDuel
+Played map sound CrowdLose (Dueling_aww2)
+Scene 120000Duel01HarryWins.int waiting at line 8, cues 
+Scene 120000Duel01HarryWins.int waiting at line 9, cues 
+Scene 120000Duel01HarryWins.int waiting at line 11, cues DuelestDoneDude
+Scene 120000Duel01HarryWins.int waiting at line 13, cues DuelestDoneDude
+Scene 120000Duel01HarryWins.int waiting at line 20, cues DuelestDoneDude,duellistdone
+Scene 120000Duel01HarryWins.int waiting at line 21, cues DuelestDoneDude,duellistdone
+Scene 120000Duel01HarryWins.int waiting at line 24, cues DuelestDoneDude,duellistdone,BeansDone
+Scene 120000Duel01HarryWins.int waiting at line 27, cues DuelestDoneDude,duellistdone,BeansDone
+Scene 120000Duel01HarryWins.int waiting at line 32, cues DuelestDoneDude,duellistdone,BeansDone
+Music playing sm_dueling_win (loop=True, volume=1.00, isPlaying=True)
+Scene 120000Duel01HarryWins.int waiting at line 34, cues DuelestDoneDude,duellistdone,BeansDone
+Scene 120000Duel01HarryWins.int waiting at line 35, cues DuelestDoneDude,duellistdone,BeansDone
+Scene 120000Duel01HarryWins.int waiting at line 37, cues DuelestDoneDude,duellistdone,BeansDone
+Scene check Duel01 #1 finish 120000Duel01HarryWins.int frame=11904 time=22.65 state=GState090 playerCaptures=0
+BSP lighting: 6035 mapped surfaces, 1024x512 atlas, 245555 shadow bytes
+SmartStart SmartStart12 from Duel01 at (-21.92, -7.06, 14.02)
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+HOUSEPNTS Grifpnt house=0 center=(-25.603, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS SlythPnt house=3 center=(-30.074, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS HuffPnt house=2 center=(-21.133, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS RavePnt house=1 center=(-34.544, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+Diffindo obstacles loaded: 4
+MECH CMD wait 5 pos=(-21.92, -7.06, 14.02)
+MECH WAIT health=100 pos=(-21.92, -7.06, 14.02)
+NPC spawn CreatureGenerator10 CreatureGenerator10_GMaleHuf2_0 class=GMaleHuf2 at=(-48.641, -1.115, -8.627)
+NPC spawn CreatureGenerator23 CreatureGenerator23_GOldMaleGry2_0 class=GOldMaleGry2 at=(-52.043, -1.115, 22.404)
+NPC spawn CreatureGenerator32 CreatureGenerator32_GMaleHuf2_0 class=GMaleHuf2 at=(-72.427, 2.085, -54.099)
+MECH WAIT health=100 pos=(-21.92, -6.98, 14.02)
+MECH WAIT health=100 pos=(-21.92, -6.98, 14.02)
+MECH CMD beans pos=(-21.92, -6.98, 14.02)
+MECH BEANS 10
+MECH CMD shot jar pos=(-21.92, -6.98, 14.02)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\Routes\loot-20261208-203442-812586-jar-2\jar.png
+Failed to capture screen shot.
+MECH CMD wait .3 pos=(-21.92, -6.98, 14.02)
+MECH CMD stop pos=(-21.92, -6.98, 14.02)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

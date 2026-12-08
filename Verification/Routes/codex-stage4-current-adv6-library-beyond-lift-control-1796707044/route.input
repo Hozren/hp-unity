@@ -1,0 +1,16 @@
+speed 2
+tp -39.82 17.50 -36.80
+wait 0.25
+state
+aim firecrabLarge0
+wait 0.25
+hold -39.82 17.40 -29.40
+state
+shot library-beyond-crab-gate
+wait 0.5
+hold -39.82 17.40 -23.80
+state
+shot library-lower-corridor
+wait 0.5
+save
+stop

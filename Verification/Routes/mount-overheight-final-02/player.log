@@ -1,0 +1,73 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.081 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.443300 ms
+Campaign build 2026-12-08 03:01:49 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 5439 mapped surfaces, 1024x1024 atlas, 651818 shadow bytes
+SmartStart SmartStart0 from Grounds_hub at (55.16, -8.53, -12.80)
+MOUNT limit=2.4511
+Loaded campaign slot 6: Ch3Diffindo.unr
+Diffindo obstacles loaded: 43
+MECH MAP Ch3Diffindo.unr state=GState090
+MECH CMD tp 13.548 -5.39 -49.506 pos=(-45.20, -5.36, -82.00)
+MECH CMD wait 0.4 pos=(13.55, -5.39, -49.51)
+MECH CMD lookat 13.548 -3.0 -55 pos=(13.55, -5.39, -49.51)
+MECH LOOKAT (13.55, -3.00, -55.00) yaw=180.0 pitch=10.2
+MECH CMD move 0 1 0.75 pos=(13.55, -5.39, -49.51)
+MECH MOVE start pos=(13.548, -5.390, -49.506) axes=(0.00, 1.00)
+Mover LoopMover5 entered Trigger1 (S1right)
+Played map sound S1right (Wide_block_slide_R)
+Harry damaged 12 (raw 10), health 69
+Horklumps poison hit for 10
+MECH MOVE end pos=(13.548, -5.356, -50.745)
+MECH CMD pos pos=(13.55, -5.36, -50.75)
+MECH POS (13.548, -5.356, -50.745) ground=True
+MECH CMD shot ch3-tall-grounded-block pos=(13.55, -5.36, -50.75)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mount-overheight-final-02\ch3-tall-grounded-block.png
+MECH CMD jump 0 1 pos=(13.55, -5.36, -50.75)
+MOUNT begin clip=climb96end height=2.384 start=(13.548, -4.568, -50.745) dest=(13.548, -2.134, -51.638)
+Pixie AI distance 128.0401 at (-11.48, -1.07, 74.81)
+Pixie AI distance 127.1119 at (-19.61, 1.93, 71.86)
+Pixie AI distance 69.27773 at (-40.74, 8.58, -9.31)
+Pixie AI distance 32.04908 at (-5.68, -4.78, -25.16)
+Pixie AI distance 42.59781 at (-20.16, -4.78, -24.76)
+Mover LoopMover4 entered Trigger4 (S1left)
+Played map sound S1left (Wide_block_slide_R)
+MECH JUMP clip=Jump2 speed=0.000 rise=3.222 landed=True
+MECH CMD wait 0.4 pos=(13.55, -2.13, -51.64)
+MECH WAIT health=69 pos=(13.55, -2.13, -51.64)
+MECH CMD shot ch3-tall-after-jump pos=(13.55, -2.13, -51.64)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mount-overheight-final-02\ch3-tall-after-jump.png
+MECH CMD pos pos=(13.55, -2.13, -51.64)
+MECH POS (13.548, -2.134, -51.640) ground=True
+MECH CMD stop pos=(13.55, -2.13, -51.64)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

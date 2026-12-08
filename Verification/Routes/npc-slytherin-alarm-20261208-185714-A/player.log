@@ -1,0 +1,101 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.065 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.356900 ms
+Campaign build 2026-12-08 18:52:40 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4248 mapped surfaces, 1024x512 atlas, 323881 shadow bytes
+MOUNT limit=2.4511
+Forest spiders loaded: placed=2 spawners=7 vuln=22
+Opened campaign map Adv7SlythComRoom.unr in GState120
+Diffindo obstacles loaded: 9
+MECH MAP Adv7SlythComRoom.unr state=GState120
+MECH CMD wait 1 pos=(-26.19, -1.30, 0.82)
+Scene check Adv7SlythComRoom #1 start Adv7SlythComRoom.unr.CutScene4 frame=3 time=0.35 state=GState120 playerCaptures=0
+Level-start cutscene Adv7SlythComRoom.unr.CutScene4
+Campaign objective 
+HarryToGoyleTrigger changed player mesh to skGoyleMesh
+Scene Adv7SlythComRoom.unr.CutScene4 waiting at line 24, cues 
+Scene Adv7SlythComRoom.unr.CutScene4 waiting at line 28, cues 
+Pixie AI distance 111.8745 at (-143.43, -0.83, -21.88)
+Pixie AI distance 115.7749 at (-140.90, 5.19, -42.88)
+Pixie AI distance 123.0365 at (-143.65, 0.64, -54.74)
+Pixie AI distance 115.0826 at (-142.55, 0.31, -37.06)
+Campaign objective PC_Hry_ObTxt_02
+Scene check Adv7SlythComRoom #1 finish Adv7SlythComRoom.unr.CutScene4 frame=145 time=2.85 state=GState120 playerCaptures=0
+MECH CMD tp -245.6 -7.03 -53.719 pos=(-33.88, -1.37, 0.81)
+MECH CMD wait 0.25 pos=(-245.60, -7.03, -53.72)
+MECH WAIT health=100 pos=(-245.60, -7.03, -53.72)
+MECH CMD lookat -242.730 -7.287 -53.719 pos=(-245.60, -7.03, -53.72)
+MECH LOOKAT (-242.73, -7.29, -53.72) yaw=90.0 pitch=-30.0
+MECH CMD move 0 1 0.8 pos=(-245.60, -7.03, -53.72)
+MECH MOVE start pos=(-245.600, -7.030, -53.719) axes=(0.00, 1.00)
+Mover Mover24 (SlythDoor) reached key 1 at (-28.85, 2.44, 2.44)
+Mover Mover25 (SlythDoor) reached key 1 at (-28.85, -2.44, 2.44)
+Mover Mover26 (SlythDoor) reached key 1 at (-28.85, -2.44, -0.81)
+NPC bump GOldMaleSly1 set=Oms_SlythComBumps line=PC_OMS_BUMPLINES_954
+MECH MOVE end pos=(-243.572, -7.388, -53.719)
+MECH CMD pos pos=(-243.57, -7.39, -53.72)
+MECH POS (-243.572, -7.388, -53.719) ground=True
+MECH CMD shot slytherin-alarm pos=(-243.57, -7.39, -53.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-slytherin-alarm-20261208-185714-A\slytherin-alarm.png
+MECH CMD wait 12 pos=(-243.57, -7.39, -53.72)
+Pixie AI distance 102.8263 at (-145.34, -1.23, -23.95)
+Pixie AI distance 101.8716 at (-142.81, 4.79, -44.95)
+Pixie AI distance 98.36008 at (-145.56, 0.25, -56.81)
+Pixie AI distance 100.4501 at (-144.46, -0.08, -39.13)
+MECH WAIT health=100 pos=(-243.57, -7.39, -53.72)
+Pixie AI distance 101.0342 at (-147.35, -0.24, -23.74)
+Pixie AI distance 100.0263 at (-144.82, 5.78, -44.74)
+Pixie AI distance 96.43227 at (-147.57, 1.23, -56.60)
+Pixie AI distance 98.57552 at (-146.47, 0.90, -38.91)
+MECH WAIT health=100 pos=(-243.57, -7.39, -53.72)
+Pixie AI distance 102.7608 at (-146.16, -1.57, -21.50)
+Pixie AI distance 101.2577 at (-143.64, 4.45, -42.50)
+Pixie AI distance 97.46569 at (-146.38, -0.10, -54.36)
+Pixie AI distance 100.0008 at (-145.28, -0.43, -36.68)
+MECH WAIT health=100 pos=(-243.57, -7.39, -53.72)
+Pixie AI distance 105.5263 at (-143.76, -0.32, -20.19)
+Pixie AI distance 103.9286 at (-141.24, 5.70, -41.19)
+Pixie AI distance 99.95912 at (-143.98, 1.15, -53.05)
+Pixie AI distance 102.681 at (-142.88, 0.82, -35.36)
+MECH WAIT health=100 pos=(-243.57, -7.39, -53.72)
+Pixie AI distance 104.7809 at (-144.09, -1.18, -21.40)
+Pixie AI distance 103.3612 at (-141.56, 4.84, -42.40)
+Pixie AI distance 99.56222 at (-144.31, 0.30, -54.27)
+Pixie AI distance 102.0833 at (-143.21, -0.03, -36.58)
+MECH WAIT health=100 pos=(-243.57, -7.39, -53.72)
+Pixie AI distance 101.6683 at (-146.67, -0.94, -23.62)
+Pixie AI distance 100.6176 at (-144.15, 5.08, -44.62)
+Pixie AI distance 97.04469 at (-146.89, 0.53, -56.49)
+Pixie AI distance 99.20541 at (-145.79, 0.20, -38.80)
+MECH WAIT health=100 pos=(-243.57, -7.39, -53.72)
+MECH CMD stop pos=(-243.57, -7.39, -53.72)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

@@ -1,0 +1,79 @@
+wait 0.65
+speed 2
+nav -154.35 -1.29 1.70
+state
+aim gargoyle6
+wait 1.25
+waitdone 30
+state
+shot ramp-lumos-start
+wait 0.65
+hold -154.35 -1.29 -6.20
+hold -154.35 -4.00 -15.10
+hold -154.35 -9.00 -22.75
+state
+hold -154.35 -3.32 -33.68
+hold -154.35 -5.20 -43.30
+hold -156.00 -5.80 -46.60
+state
+hold -159.85 -7.39 -46.65
+hold -160.15 -7.39 -40.70
+hold -165.55 -6.05 -33.70
+state
+shot after-lumos-gates
+wait 0.65
+wait 0.8
+speed 3
+walk -179.00 -7.39 -33.70
+walk -200.00 -7.39 -33.70
+walk -221.00 -7.39 -33.70
+state
+hold -221.18 -7.39 -23.80
+hold -225.00 -7.39 -23.80
+hold -229.80 -7.39 -19.20
+hold -232.50 -7.39 -20.00
+hold -240.00 -7.39 -18.00
+hold -247.80 -7.39 -12.00
+state
+hold -245.00 -7.39 -21.24
+state
+nav -257.10 -7.39 -33.72
+hold -257.05 -7.39 -33.65
+hold -265.30 -10.64 -28.73
+hold -268.68 -10.64 -23.62
+state
+hold -273.35 -10.64 -27.39
+walk -274.58 -10.64 -6.91
+walk -263.76 -10.64 -4.41
+hold -260.70 -10.64 -4.91
+wait 1.2
+waitdone 195
+shot draco-dormitory
+wait 0.65
+state
+hold -265.30 -10.64 -28.73
+hold -257.10 -7.39 -33.72
+wait 1
+waitdone 75
+shot harry-restored
+wait 0.65
+state
+wait 0.8
+speed 2
+nav -222.10 -7.39 -33.72
+state
+walk -201.00 -7.39 -33.72
+walk -181.00 -7.39 -33.72
+hold -168.55 -7.39 -33.72
+waitmap Transition 20
+speed 3
+wait 1.5
+waitdone 105
+waitmap Entryhall_hub 20
+speed 3
+wait 1.2
+waitdone 20
+state
+shot adv7-return-entryhall-repeat
+save
+stop

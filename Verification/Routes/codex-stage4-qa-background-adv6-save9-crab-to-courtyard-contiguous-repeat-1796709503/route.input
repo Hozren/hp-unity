@@ -1,0 +1,31 @@
+wait 0.7
+nav -28.74 5.58 22.73
+state
+aim firecrabLarge5
+wait 0.43
+aim firecrabLarge5
+wait 0.50
+aim firecrabLarge5
+wait 0.46
+aim firecrabLarge5
+wait 0.45
+walk -26.0 4.40 22.73
+hold -22.76 4.40 22.76
+wait 0.5
+state
+walk -20.0 4.40 22.80
+walk -17.0 4.40 22.60
+walk -13.10 4.40 22.40
+walk -5.20 4.40 22.75
+state
+nav 22.70 4.40 22.65
+rim DiffindoWeb1
+wait 2
+walk 25.0 4.8 22.65
+walk 28.5 4.8 22.65
+hold 30.0 4.8 22.65
+state
+save
+shot adv6-next-courtyard-without-reload
+wait 0.6
+stop

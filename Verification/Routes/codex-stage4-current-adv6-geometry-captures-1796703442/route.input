@@ -1,0 +1,14 @@
+wait 1.4
+state
+shot bridge-control
+wait 0.8
+hold -149.15 2.37 54.0
+state
+shot bridge-from-ramp
+wait 0.8
+tp -133.54 17.40 10.70
+wait 1.2
+state
+shot hatch-roof-lip
+wait 1.1
+stop

@@ -8,6 +8,7 @@ import struct
 import subprocess
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -39,7 +40,7 @@ def check_map(map_path, game_data, player, directory, output, digest, keep_frame
         error = "Requested map was not confirmed in the player log"
     if not error and not any("Direct3D 11" in line for line in lines):
         error = "D3D11 device was not confirmed in the player log"
-    if error and log.exists():
+    if log.exists():
         shutil.copyfile(log, output / log.name)
     if png.exists() and (keep_frames or error or map_path.stem in SAMPLES):
         shutil.copyfile(png, output / png.name)
@@ -50,7 +51,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game-data", type=Path, default=ROOT / "GameData")
     parser.add_argument("--player", type=Path, default=ROOT / "Builds/Windows/Campaign.exe")
-    parser.add_argument("--output", type=Path, default=ROOT / "Builds/Verification")
+    default_output = ROOT / "Verification" / "WindowsMaps" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    parser.add_argument("--output", type=Path, default=default_output)
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--keep-frames", action="store_true", help="Save every rendered map frame for visual review")
     args = parser.parse_args()

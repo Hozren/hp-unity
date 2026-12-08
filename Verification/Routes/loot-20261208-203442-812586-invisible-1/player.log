@@ -1,0 +1,74 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.063 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.258500 ms
+Campaign build 2026-12-08 20:30:40 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6628 mapped surfaces, 1024x512 atlas, 217504 shadow bytes
+MOUNT limit=2.4511
+Peeves rail loaded: 5 hits, projectile speed 10.16
+Opened campaign map Ch2Skurge.unr in GState070
+MECH MAP Ch2Skurge.unr state=GState070
+MECH CMD tp -34.4 6.65 -8.1 pos=(33.26, 20.80, -0.03)
+Mover LoopMover3 entered Trigger35 (SwingSFX2)
+Played map sound SwingSFX2 (pendulum_hit)
+Mover LoopMover2 entered Trigger36 (SwingSFX3)
+Played map sound SwingSFX3 (pendulum_swing2)
+MECH CMD spawners pos=(-34.40, 6.65, -8.10)
+MECH SPAWNER BarkSpawn1 {"lives":1,"serial":0,"nextItem":0,"phase":0,"pending":[],"remaining":0.0,"visible":true}
+MECH SPAWNER CigarBoxSpawn0 {"lives":2,"serial":0,"nextItem":0,"phase":0,"pending":[],"remaining":0.0,"visible":true}
+MECH SPAWNER JewelBoxSpawn1 {"lives":3,"serial":0,"nextItem":0,"phase":0,"pending":[],"remaining":0.0,"visible":true}
+MECH SPAWNER Knightspawn0 {"lives":4,"serial":0,"nextItem":0,"phase":0,"pending":[],"remaining":0.0,"visible":true}
+MECH SPAWNER DecanterSpawn0 {"lives":1,"serial":0,"nextItem":0,"phase":0,"pending":[],"remaining":0.0,"visible":true}
+MECH SPAWNER InvisibleSpawn0 {"lives":2,"serial":0,"nextItem":0,"phase":0,"pending":[],"remaining":0.0,"visible":true}
+MECH SPAWNER MucusSpawn2 {"lives":1,"serial":0,"nextItem":0,"phase":0,"pending":[],"remaining":0.0,"visible":true}
+MECH SPAWNER DecanterSpawn1 {"lives":1,"serial":0,"nextItem":0,"phase":0,"pending":[],"remaining":0.0,"visible":true}
+MECH SPAWNER MusicBoxSpawn0 {"lives":3,"serial":0,"nextItem":0,"phase":0,"pending":[],"remaining":0.0,"visible":true}
+MECH SPAWNER Knightspawn1 {"lives":2,"serial":0,"nextItem":0,"phase":0,"pending":[],"remaining":0.0,"visible":true}
+MECH CMD aim InvisibleSpawn0 pos=(-34.40, 6.65, -8.10)
+Scripted spell 13 aimed at InvisibleSpawn0
+MECH AIM InvisibleSpawn0 hit=True
+MECH CMD wait 2.3 pos=(-34.40, 6.65, -8.10)
+Pixie AI distance 70.14717 at (32.04, -17.83, -3.53)
+Dropped item InvisibleSpawn0/0 (Jellybean) requested=(-35.320, 10.160, -8.136) placed=(-35.320, 10.160, -8.136)
+Dropped item InvisibleSpawn0/1 (Jellybean) requested=(-35.320, 10.160, -8.136) placed=(-35.320, 10.160, -8.136)
+Pixie AI distance 70.36426 at (32.53, -16.96, -2.90)
+Pixie AI distance 70.82529 at (33.20, -16.39, -2.82)
+Pixie AI distance 71.0953 at (33.51, -16.37, -3.06)
+Collected Ch2Skurge/InvisibleSpawn0/0, beans=1
+Pixie AI distance 71.33052 at (33.74, -16.49, -3.38)
+Collected Ch2Skurge/InvisibleSpawn0/1, beans=2
+MECH WAIT health=100 pos=(-33.83, 5.87, -8.10)
+Pixie AI distance 71.50085 at (33.87, -16.73, -3.76)
+MECH CMD shot invisible pos=(-33.83, 5.87, -8.10)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\Routes\loot-20261208-203442-812586-invisible-1\invisible.png
+Failed to capture screen shot.
+MECH CMD wait .3 pos=(-33.83, 5.87, -8.10)
+Pixie AI distance 71.58443 at (33.88, -17.03, -4.16)
+MECH CMD stop pos=(-33.83, 5.87, -8.10)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

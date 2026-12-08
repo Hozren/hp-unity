@@ -1,0 +1,22 @@
+wait 0.9
+waitdone 20
+speed 2
+tp -123.12 -0.65 27.85
+wait 0.65
+aim Padlock1
+wait 1.4
+waitdone 65
+save
+walk -123.15 -2.10 20
+walk -123.15 -2.10 10
+walk -123.20 -2.10 -1.4
+walk -123.23 -2.10 -12
+state
+jump -123.25 -0.42 -17
+wait 0.8
+waitmap Grandstaircase_hub 10
+wait 1.2
+waitdone 26
+state
+save
+stop

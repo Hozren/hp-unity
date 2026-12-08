@@ -1,0 +1,87 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.072 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.402400 ms
+Campaign build 2026-12-09 00:04:03 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4954 mapped surfaces, 1024x512 atlas, 268949 shadow bytes
+MOUNT limit=2.4511
+Can not play a disabled audio source
+Spongify pads loaded: 9, destinations 9
+Opened campaign map Grandstaircase_hub.unr in GState070
+Diffindo obstacles loaded: 1
+MECH MAP Grandstaircase_hub.unr state=GState070
+MECH CMD tp -211.9 29.4 32.8 pos=(-121.09, 17.88, -9.60)
+NPC spawn CreatureGenerator5 CreatureGenerator5_GMaleHuf2_0 class=GMaleHuf2 at=(-146.464, 10.300, -18.598)
+NPC spawn CreatureGenerator1 CreatureGenerator1_GFemSly4_0 class=GFemSly4 at=(-205.616, 30.620, -8.337)
+NPC spawn CreatureGenerator2 CreatureGenerator2_GMaleGry4_0 class=GMaleGry4 at=(-152.145, 29.807, 17.633)
+MECH CMD lookat -210.1 29.92 34.08 pos=(-211.90, 29.40, 32.80)
+MECH LOOKAT (-210.10, 29.92, 34.08) yaw=54.6 pitch=-21.7
+MECH CMD wait .35 pos=(-211.90, 29.40, 32.80)
+Pig Pig0 played Critters_sfx.Pig_snort01
+MECH CMD fxtexture pos=(-211.90, 28.41, 32.80)
+MECH FX TEXTURE SpinG frame=50 pixels=c010db8f owners=Cauldron_Mixed0:0
+MECH CMD shot before pos=(-211.90, 28.41, 32.80)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\ProceduralParticles\Grandstaircase_hub\2\before.png
+MECH CMD wait .37 pos=(-211.90, 28.41, 32.80)
+MECH CMD fxtexture pos=(-211.90, 25.33, 32.80)
+MECH FX TEXTURE SpinG frame=50 pixels=c010db8f owners=Cauldron_Mixed0:0
+MECH CMD fxemit HermCauldronEffectFOOSH on pos=(-211.90, 25.33, 32.80)
+MECH FX EMIT HermCauldronEffectFOOSH on handled=True
+MECH CMD wait .42 pos=(-211.90, 25.33, 32.80)
+MECH CMD fxtexture pos=(-211.90, 19.38, 32.80)
+MECH FX TEXTURE SpinG frame=60 pixels=b38dd73b owners=Cauldron_Mixed0:43
+MECH CMD shot anim-a pos=(-211.90, 19.38, 32.80)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\ProceduralParticles\Grandstaircase_hub\2\anim-a.png
+MECH CMD wait .41 pos=(-211.90, 19.38, 32.80)
+MECH CMD fxtexture pos=(-211.90, 11.17, 32.80)
+MECH FX TEXTURE SpinG frame=71 pixels=0822c567 owners=Cauldron_Mixed0:86
+MECH CMD shot anim-b pos=(-211.90, 11.17, 32.80)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\ProceduralParticles\Grandstaircase_hub\2\anim-b.png
+MECH CMD fxemit HermCauldronEffectFOOSH off pos=(-211.90, 11.17, 32.80)
+MECH FX EMIT HermCauldronEffectFOOSH off handled=True
+MECH CMD wait .3 pos=(-211.90, 11.17, 32.80)
+MECH WAIT health=100 pos=(-211.90, 6.96, 32.80)
+MECH CMD fxtexture pos=(-211.90, 3.62, 32.80)
+MECH FX TEXTURE SpinG frame=80 pixels=ca73469b owners=Cauldron_Mixed0:89
+MECH CMD shot tail pos=(-211.90, 3.62, 32.80)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\ProceduralParticles\Grandstaircase_hub\2\tail.png
+MECH CMD wait 5.65 pos=(-211.90, 3.62, 32.80)
+MECH WAIT health=100 pos=(-211.90, -65.71, 32.80)
+MECH WAIT health=100 pos=(-211.90, -185.44, 32.80)
+MECH CMD fxtexture pos=(-211.90, -301.85, 32.80)
+MECH FX TEXTURE SpinG frame=182 pixels=1e012623 owners=Cauldron_Mixed0:0
+MECH CMD wait .4 pos=(-211.90, -301.85, 32.80)
+MECH WAIT health=100 pos=(-211.90, -311.38, 32.80)
+MECH CMD fxtexture pos=(-211.90, -329.37, 32.80)
+MECH FX TEXTURE SpinG frame=182 pixels=1e012623 owners=Cauldron_Mixed0:0
+MECH CMD stop pos=(-211.90, -329.37, 32.80)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

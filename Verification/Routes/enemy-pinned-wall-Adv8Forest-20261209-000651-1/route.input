@@ -1,0 +1,15 @@
+wait 1
+tp -135.78 -19.84 -107.88
+wait .07
+tp -136.8 -18.8 -104.4
+lookat -140.15 -15.5 -101.49
+shot wall-path-a
+wait .25
+shot wall-path-b
+wait .45
+shot wall-path-c
+wait .7
+pos
+npc SpiderLarge1 .22
+shot wall-path-d
+stop

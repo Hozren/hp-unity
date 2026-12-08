@@ -1,0 +1,15 @@
+wait .8
+tp 10.50087 -1.62735 13.00480
+lookat 12.60087 -1.97735 13.00480
+shot before
+pawnparticles BoomSlang0
+tp 12.60087 -1.79735 13.00480
+wait .06
+shot in-flight
+pawnparticles BoomSlang0
+wait .4
+shot after
+pawnparticles BoomSlang0
+wait 2.3
+pawnparticles BoomSlang0
+stop

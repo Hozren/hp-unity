@@ -1,0 +1,69 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+Forcing GfxDevice: Direct3D 11
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.064 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.429700 ms
+Campaign build 2026-12-08 22:01:13 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4750 mapped surfaces, 1024x512 atlas, 196775 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 28, destinations 28
+Forest spiders loaded: placed=5 spawners=0 vuln=22
+Opened campaign map Ch4Spongify.unr in GState140
+Diffindo obstacles loaded: 3
+MECH MAP Ch4Spongify.unr state=GState140
+MECH CMD wait .45 pos=(0.15, -5.13, -55.36)
+MECH CMD targets spellTrigger14 pos=(0.15, -5.36, -55.36)
+MECH TARGET spellTrigger14 (-34.06, 30.78, 10.96)
+MECH CMD wait 4.5 pos=(0.15, -5.36, -55.36)
+Pixie AI distance 82.44926 at (-69.46, 30.43, -29.47)
+Pixie AI distance 75.52602 at (-59.71, 32.72, -29.45)
+Pixie AI distance 56.25321 at (-47.48, 24.03, -49.69)
+Pixie AI distance 56.18547 at (-44.97, 26.62, -65.27)
+Pixie AI distance 76.3289 at (39.76, 27.74, 0.87)
+Pixie AI distance 84.99115 at (54.99, 27.74, 0.51)
+Pixie AI distance 87.35378 at (-33.42, 30.06, 17.09)
+Pixie AI distance 84.64716 at (51.95, 20.63, 6.35)
+Hedwig Hedwig0 follows Hedwig: InterpolationPoint0 -> InterpolationPoint1
+MECH WAIT health=100 pos=(0.15, -5.36, -55.36)
+Pixie AI distance 82.31675 at (-70.65, 29.35, -31.72)
+Pixie AI distance 75.19506 at (-60.89, 31.64, -31.70)
+Pixie AI distance 56.53023 at (-48.66, 22.95, -51.94)
+Pixie AI distance 56.98076 at (-46.15, 25.54, -67.52)
+Pixie AI distance 73.58699 at (38.58, 26.66, -1.38)
+Pixie AI distance 82.32915 at (53.81, 26.66, -1.75)
+Pixie AI distance 85.52449 at (-34.60, 28.99, 14.84)
+Pixie AI distance 81.95083 at (50.76, 19.55, 4.09)
+MECH WAIT health=100 pos=(0.15, -5.36, -55.36)
+MECH CMD targets spellTrigger14 pos=(0.15, -5.36, -55.36)
+MECH TARGET spellTrigger14 (-33.91, 36.42, 8.99)
+MECH CMD stop pos=(0.15, -5.36, -55.36)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

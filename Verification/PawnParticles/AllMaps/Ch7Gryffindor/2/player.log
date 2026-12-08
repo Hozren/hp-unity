@@ -1,0 +1,67 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.065 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.404000 ms
+Campaign build 2026-12-08 23:25:18 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 3059 mapped surfaces, 512x512 atlas, 112116 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 4, destinations 4
+Opened campaign map Ch7Gryffindor.unr in GState000
+Diffindo obstacles loaded: 13
+MECH MAP Ch7Gryffindor.unr state=GState000
+MECH CMD wait .8 pos=(23.60, 20.80, 0.04)
+MECH CMD pawnparticles pos=(23.60, 20.65, 0.04)
+MECH PAWN PARTICLES Padlock2 Lock active=True live=33 owner=(-20.588, 73.496, 20.771) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES Padlock0 Lock active=True live=33 owner=(10.381, 27.815, 18.974) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES FinalStar0 GoldstarFinal active=True live=18 owner=(-62.586, 75.489, 88.595) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar0 Goldstar01 active=True live=18 owner=(-48.768, 76.436, 52.019) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar9 Goldstar01 active=True live=18 owner=(-15.177, 82.702, 55.757) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar2 Goldstar01 active=True live=18 owner=(-38.902, 69.698, 50.513) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES Padlock1 Lock active=True live=33 owner=(-52.985, 76.544, 45.019) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES Padlock3 Lock active=True live=33 owner=(-60.671, 70.092, 58.885) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar3 Goldstar01 active=True live=18 owner=(14.427, 20.726, -0.203) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar4 Goldstar01 active=True live=18 owner=(14.585, 27.432, 10.116) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar5 Goldstar01 active=True live=18 owner=(-15.399, 72.898, 18.664) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar6 Goldstar01 active=True live=19 owner=(-48.768, 76.352, 37.186) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar8 Goldstar01 active=True live=18 owner=(-40.308, 76.200, 10.716) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar10 Goldstar01 active=True live=18 owner=(-43.853, 83.515, 27.241) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar11 Goldstar01 active=True live=18 owner=(-79.429, 69.342, 67.003) offset=(0.000, 0.000, 0.000)
+MECH CMD tp 11.92720 21.27640 -0.20320 pos=(23.60, 20.65, 0.04)
+MECH CMD lookat 14.42720 20.72640 -0.20320 pos=(11.93, 21.28, -0.20)
+MECH LOOKAT (14.43, 20.73, -0.20) yaw=90.0 pitch=-37.9
+MECH CMD shot active-a pos=(11.93, 21.24, -0.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pawn-particles-ro6tttqy\active-a.png
+MECH CMD wait .35 pos=(11.93, 21.24, -0.20)
+MECH CMD shot active-b pos=(11.93, 19.55, -0.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pawn-particles-ro6tttqy\active-b.png
+MECH CMD stop pos=(11.93, 19.55, -0.20)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

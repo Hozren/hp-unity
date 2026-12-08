@@ -1,0 +1,28 @@
+wait 1
+waitdone 15
+state
+walk -50.2 -8.6 -22.8
+hold -49.2 -8.6 -16.0
+state
+nav -59.3 -1.8 -13.1
+state
+nav -62 -2.10 14.0
+aim Bowtruckle0
+wait 0.9
+nav -63.6 -2.10 23.0
+aim Bowtruckle1
+wait 0.9
+aim Bowtruckle1
+wait 0.9
+nav -63.7 -2.10 27.7
+aim DiffindoVines5
+wait 0.8
+walk -64.85 -2.10 28.9
+aim spellTrigger8
+wait 1
+waitdone 30
+state
+save
+shot adv6-first-yard-revealed
+wait 0.7
+stop

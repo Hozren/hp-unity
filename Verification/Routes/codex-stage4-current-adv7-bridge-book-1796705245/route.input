@@ -1,0 +1,26 @@
+wait 1.0
+speed 2
+waitdone 20
+walk -42.25 -1.37 0.82
+wait 0.8
+walk -50.40 -1.37 0.81
+wait 1.1
+waitdone 40
+state
+save
+tp -62.25 1.50 0.81
+wait 0.70
+hold -64.05 0.75 0.81
+wait 0.60
+waitdone 44
+shot bridge-cut-complete
+wait 0.65
+hold -70.20 -1.29 0.81
+walk -74.30 -1.29 0.79
+hold -75.24 -1.29 0.77
+wait 1
+shot bridge-savepoint
+wait 0.65
+state
+save
+stop

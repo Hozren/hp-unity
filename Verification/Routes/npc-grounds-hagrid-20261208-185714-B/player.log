@@ -1,0 +1,80 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.063 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.331300 ms
+Campaign build 2026-12-08 18:52:40 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 3125 mapped surfaces, 1024x512 atlas, 702544 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+Opened campaign map Grounds_hub.unr in GState030
+Diffindo obstacles loaded: 7
+MECH MAP Grounds_hub.unr state=GState030
+MECH CMD wait 1 pos=(-58.70, 1.78, 1.96)
+Scene check Grounds_hub #1 start LevelStart_GroundsHub_GState030.int frame=3 time=0.35 state=GState030 playerCaptures=0
+Level-start cutscene LevelStart_GroundsHub_GState030.int
+Scene check Grounds_hub #2 start HagridFrontEntrance.int frame=3 time=0.35 state=GState030 playerCaptures=0
+Level-start cutscene HagridFrontEntrance.int
+Scene LevelStart_GroundsHub_GState030.int waiting at line 18, cues 
+Scene HagridFrontEntrance.int waiting at line 4, cues 
+Pig Pig1 played Critters_sfx.Pig_snort06
+Scene LevelStart_GroundsHub_GState030.int waiting at line 26, cues 
+Mover Mover30 (CloseHerbology) reached key 0 at (0.00, 0.81, -28.85)
+Mover Mover32 (CloseHerbology) reached key 0 at (0.00, 1.63, -29.26)
+Mover Mover23 (CloseHerbology) reached key 0 at (-1.63, 0.00, -30.07)
+Scene HagridFrontEntrance.int waiting at line 6, cues 
+Pig Pig2 played Critters_sfx.Pig_snort01
+Pig Pig3 played Critters_sfx.Pig_snort06
+Scene check Grounds_hub #1 finish LevelStart_GroundsHub_GState030.int frame=86 time=1.87 state=GState030 playerCaptures=1
+Hedwig Hedwig0 follows HedwigSpline: InterpolationPoint0 -> InterpolationPoint1
+Music playing sm_scl_daywander_01.ogg (loop=True, volume=0.00, isPlaying=True)
+Scene HagridFrontEntrance.int waiting at line 7, cues 
+Scene HagridFrontEntrance.int waiting at line 8, cues 
+Scene HagridFrontEntrance.int waiting at line 11, cues 
+Scene HagridFrontEntrance.int waiting at line 13, cues 
+Scene check Grounds_hub #2 finish HagridFrontEntrance.int frame=681 time=11.89 state=GState030 playerCaptures=0
+MECH CMD tp -33.6 1.62 -87.186 pos=(-48.61, 1.07, -4.50)
+MECH CMD wait 0.25 pos=(-33.60, 1.62, -87.19)
+MECH WAIT health=100 pos=(-33.60, 1.58, -87.19)
+MECH CMD lookat -30.709 1.374 -87.186 pos=(-33.60, 1.15, -87.19)
+MECH LOOKAT (-30.71, 1.37, -87.19) yaw=90.0 pitch=-22.0
+MECH CMD move 0 1 0.8 pos=(-33.60, 1.15, -87.19)
+MECH MOVE start pos=(-33.600, 1.147, -87.186) axes=(0.00, 1.00)
+MECH MOVE end pos=(-29.747, 1.147, -87.186)
+MECH CMD pos pos=(-29.75, 1.15, -87.19)
+MECH POS (-29.747, 1.147, -87.186) ground=True
+MECH CMD shot grounds-hagrid-bump pos=(-29.75, 1.15, -87.19)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-grounds-hagrid-20261208-185714-B\grounds-hagrid-bump.png
+MECH CMD wait 3 pos=(-29.75, 1.15, -87.19)
+MECH WAIT health=100 pos=(-29.24, 1.15, -87.19)
+Gnome collected bean, held=1
+MECH WAIT health=100 pos=(-29.24, 1.15, -87.19)
+MECH CMD stop pos=(-29.24, 1.15, -87.19)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

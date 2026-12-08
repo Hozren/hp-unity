@@ -1,0 +1,41 @@
+wait 0.8
+speed 3
+walk -179.00 -7.39 -33.70
+walk -200.00 -7.39 -33.70
+walk -221.00 -7.39 -33.70
+state
+save
+hold -221.18 -7.39 -23.80
+hold -225.00 -7.39 -23.80
+hold -229.80 -7.39 -19.20
+hold -232.50 -7.39 -20.00
+hold -240.00 -7.39 -18.00
+hold -247.80 -7.39 -12.00
+state
+hold -245.00 -7.39 -21.24
+state
+nav -257.10 -7.39 -33.72
+hold -257.05 -7.39 -33.65
+hold -265.30 -10.64 -28.73
+hold -268.68 -10.64 -23.62
+state
+save
+hold -273.35 -10.64 -27.39
+walk -274.58 -10.64 -6.91
+walk -263.76 -10.64 -4.41
+hold -260.70 -10.64 -4.91
+wait 1.2
+waitdone 195
+shot draco-dormitory
+wait 0.65
+state
+save
+hold -265.30 -10.64 -28.73
+hold -257.10 -7.39 -33.72
+wait 1
+waitdone 75
+shot harry-restored
+wait 0.65
+state
+save
+stop

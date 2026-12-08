@@ -1,0 +1,169 @@
+{
+  "map": "Adv8Forest",
+  "output": "D:\\repos\\hp_claude\\hp2_campaign\\Builds\\Verification\\MoverCommit-20261208-222018\\Inventory\\Adv8Forest\\GState150\\pass-1",
+  "screenshots": false,
+  "panels": [
+    {
+      "mover": "Mover50",
+      "mover_ref": 1257,
+      "review": "neutral_same_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 5694,
+      "point": {
+        "x": -143.4592,
+        "y": -26.8224,
+        "z": 28.44801
+      }
+    },
+    {
+      "mover": "Mover60",
+      "mover_ref": 1163,
+      "review": "neutral_same_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 5666,
+      "point": {
+        "x": -141.0208,
+        "y": -28.447956,
+        "z": 27.635206
+      }
+    },
+    {
+      "mover": "Mover2",
+      "mover_ref": 1100,
+      "review": "neutral_same_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 5692,
+      "point": {
+        "x": -138.78561,
+        "y": -36.576,
+        "z": 28.651188
+      }
+    },
+    {
+      "mover": "Mover3",
+      "mover_ref": 2090,
+      "review": "neutral_same_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 5658,
+      "point": {
+        "x": -137.9728,
+        "y": -38.20155,
+        "z": 31.0896
+      }
+    },
+    {
+      "mover": "ElevatorMover0",
+      "mover_ref": 1272,
+      "review": "neutral_different_material_edge",
+      "unity_brush_path": "elevator",
+      "visibility": "check_game_state",
+      "best_wall_node": 3709,
+      "point": {
+        "x": -105.867035,
+        "y": -33.319485,
+        "z": 53.848587
+      }
+    },
+    {
+      "mover": "Mover31",
+      "mover_ref": 862,
+      "review": "neutral_same_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 1100,
+      "point": {
+        "x": -104.54641,
+        "y": -23.469599,
+        "z": -105.66397
+      }
+    },
+    {
+      "mover": "Mover33",
+      "mover_ref": 850,
+      "review": "neutral_same_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 885,
+      "point": {
+        "x": -96.72321,
+        "y": -23.469599,
+        "z": -105.66399
+      }
+    },
+    {
+      "mover": "Mover34",
+      "mover_ref": 781,
+      "review": "neutral_same_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 872,
+      "point": {
+        "x": -97.535995,
+        "y": -23.469599,
+        "z": -102.8192
+      }
+    },
+    {
+      "mover": "Mover36",
+      "mover_ref": 785,
+      "review": "neutral_same_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 1065,
+      "point": {
+        "x": -104.5464,
+        "y": -23.469599,
+        "z": -102.819176
+      }
+    },
+    {
+      "mover": "Mover0",
+      "mover_ref": 1026,
+      "review": "secret_signal_only",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": -1,
+      "point": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "mover": "Mover6",
+      "mover_ref": 915,
+      "review": "neutral_same_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 5050,
+      "point": {
+        "x": -144.272,
+        "y": -45.5168,
+        "z": -56.4896
+      }
+    }
+  ],
+  "attachments": [
+    {
+      "mover": "ElevatorMover0",
+      "mover_ref": 1272,
+      "child": "spellTrigger5",
+      "child_ref": 807,
+      "child_class": "spellTrigger",
+      "status": "specialized_binding_check_in_game"
+    },
+    {
+      "mover": "Mover11",
+      "mover_ref": 806,
+      "child": "BlockPlayer1",
+      "child_ref": 1039,
+      "child_class": "BlockPlayer",
+      "status": "binding_gap_in_code"
+    }
+  ],
+  "unresolved": []
+}

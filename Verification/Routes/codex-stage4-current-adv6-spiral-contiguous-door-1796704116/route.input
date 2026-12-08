@@ -1,0 +1,39 @@
+wait 1.0
+speed 2
+tp -67.20 30.95 -65.03
+wait 0.16
+aim gargoyle8
+wait 1.2
+waitdone 45
+hold -68.90 30.00 -66.70
+hold -65.90 30.41 -67.45
+hold -61.86 30.41 -72.30
+hold -56.20 30.40 -72.36
+hold -54.00 30.41 -72.36
+hold -52.50 30.41 -69.80
+hold -49.70 30.41 -69.50
+hold -48.90 30.00 -66.60
+hold -48.90 30.00 -62.30
+hold -50.80 29.59 -60.30
+hold -50.35 29.05 -59.45
+hold -50.30 27.90 -56.75
+hold -47.80 26.60 -55.40
+hold -45.37 25.12 -54.93
+state
+aim Padlock5
+wait 2.2
+shot lever-door-open
+wait 0.65
+hold -44.56 24.72 -55.13
+hold -42.24 23.91 -55.28
+state
+shot through-lever-door
+wait 0.65
+save
+hold -41.20 23.91 -55.28
+hold -39.20 23.91 -55.28
+state
+shot lever-room-ahead
+wait 0.65
+save
+stop

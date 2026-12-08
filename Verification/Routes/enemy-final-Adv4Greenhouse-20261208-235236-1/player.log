@@ -1,0 +1,114 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.066 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.377500 ms
+Campaign build 2026-12-08 23:52:39 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 1325 mapped surfaces, 512x512 atlas, 70698 shadow bytes
+MOUNT limit=2.4511
+Forest spiders loaded: placed=3 spawners=0 vuln=22
+Opened campaign map Adv4Greenhouse.unr in GState090
+Diffindo obstacles loaded: 12
+MECH MAP Adv4Greenhouse.unr state=GState090
+MECH CMD wait 1 pos=(-38.99, -8.38, 76.46)
+Scene check Adv4Greenhouse #1 start Adv4Greenhouse.unr.CutScene3 frame=14 time=0.22 state=GState090 playerCaptures=0
+Level-start cutscene Adv4Greenhouse.unr.CutScene3
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 10, cues 
+Gnome collected bean, held=1
+Mover Mover4 (EntryBars) reached key 1 at (-39.22, -8.94, 81.08)
+Mover Mover10 (EntryBars) reached key 1 at (-38.81, -7.32, 80.87)
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 12, cues 
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 15, cues HarryDoneIntro
+Scene check Adv4Greenhouse #1 finish Adv4Greenhouse.unr.CutScene3 frame=263 time=4.45 state=GState090 playerCaptures=0
+MECH CMD learn 19 pos=(-39.01, -8.69, 69.94)
+MECH LEARN 19
+MECH CMD tp 10.0 -0.3 33.2 pos=(-39.01, -8.69, 69.94)
+MECH CMD wait 0.6 pos=(10.00, -0.30, 33.20)
+MECH WAIT health=100 pos=(10.00, -0.34, 33.20)
+MECH CMD pos pos=(10.00, -2.10, 33.20)
+MECH POS (10.000, -2.104, 33.200) ground=True
+MECH CMD lookat 8.0 -2.6 31.64 pos=(10.00, -2.10, 33.20)
+MECH LOOKAT (8.00, -2.60, 31.64) yaw=-128.0 pitch=-36.7
+MECH CMD shot plant-before pos=(10.00, -2.10, 33.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-final-Adv4Greenhouse-20261208-235236-1\plant-before.png
+MECH CMD aim SpikyPlant5 pos=(10.00, -2.10, 33.20)
+Scripted spell 19 aimed at SpikyPlant5
+MECH AIM SpikyPlant5 hit=True
+MECH CMD wait .9 pos=(10.00, -2.10, 33.20)
+SpikyPlant5 fired 10 spikes (Wilting)
+MECH CMD shot plant-wilting-one pos=(10.00, -2.10, 33.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-final-Adv4Greenhouse-20261208-235236-1\plant-wilting-one.png
+MECH CMD wait .7 pos=(10.00, -2.10, 33.20)
+MECH WAIT health=100 pos=(10.00, -2.10, 33.20)
+MECH CMD shot plant-wilting-two pos=(10.00, -2.10, 33.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-final-Adv4Greenhouse-20261208-235236-1\plant-wilting-two.png
+MECH CMD health pos=(10.00, -2.10, 33.20)
+MECH HEALTH 100
+MECH CMD tp 12.9 -0.3 36.5 pos=(10.00, -2.10, 33.20)
+MECH CMD wait 0.6 pos=(12.90, -0.30, 36.50)
+MECH CMD pos pos=(12.90, -2.10, 36.50)
+MECH POS (12.900, -2.104, 36.500) ground=True
+MECH CMD lookat 15.06 -2.6 37.84 pos=(12.90, -2.10, 36.50)
+MECH LOOKAT (15.06, -2.60, 37.84) yaw=58.2 pitch=-36.7
+MECH CMD shot plant-before-proximity pos=(12.90, -2.10, 36.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-final-Adv4Greenhouse-20261208-235236-1\plant-before-proximity.png
+MECH CMD wait 2.7 pos=(12.90, -2.10, 36.50)
+MECH WAIT health=100 pos=(12.90, -2.10, 36.50)
+SpikyPlant6 fired 10 spikes (Regrowing)
+MECH CMD shot proximity-1 pos=(12.90, -2.10, 36.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-final-Adv4Greenhouse-20261208-235236-1\proximity-1.png
+MECH CMD wait .4 pos=(12.90, -2.10, 36.50)
+MECH WAIT health=100 pos=(12.90, -2.10, 36.50)
+MECH CMD shot proximity-2 pos=(12.90, -2.10, 36.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-final-Adv4Greenhouse-20261208-235236-1\proximity-2.png
+MECH CMD wait .4 pos=(12.90, -2.10, 36.50)
+MECH CMD shot proximity-3 pos=(12.90, -2.10, 36.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-final-Adv4Greenhouse-20261208-235236-1\proximity-3.png
+MECH CMD wait .4 pos=(12.90, -2.10, 36.50)
+MECH CMD shot proximity-4 pos=(12.90, -2.10, 36.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-final-Adv4Greenhouse-20261208-235236-1\proximity-4.png
+MECH CMD wait .4 pos=(12.90, -2.10, 36.50)
+MECH CMD shot proximity-5 pos=(12.90, -2.10, 36.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-final-Adv4Greenhouse-20261208-235236-1\proximity-5.png
+MECH CMD npc SpikyPlant6 1.4 pos=(12.90, -2.10, 36.50)
+MECH NPC target SpikyPlant6 at=(15.058, -2.593, 37.834)
+SpikyPlant6 fired 10 spikes (Wilting)
+Harry damaged 9 (raw 8), health 91
+Harry damaged 9 (raw 8), health 82
+MECH NPC finish SpikyPlant6 player=(14.941, -2.104, 37.762) grounded=True
+MECH CMD wait 1.2 pos=(14.94, -2.10, 37.76)
+MECH WAIT health=82 pos=(14.99, -2.10, 37.79)
+MECH CMD shot plant-after-contact pos=(15.18, -2.10, 37.91)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-final-Adv4Greenhouse-20261208-235236-1\plant-after-contact.png
+MECH CMD health pos=(15.18, -2.10, 37.91)
+MECH HEALTH 82
+MECH CMD stop pos=(15.18, -2.10, 37.91)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

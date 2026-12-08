@@ -1,0 +1,16 @@
+state
+wait 1.5
+waitdone 30
+speed 2
+nav -194.66 30.41 40.21
+state
+shot grandstaircase-approach
+wait 0.65
+save
+hold -198.37 31.75 40.53
+waitdone 150
+shot goyle-transformed
+wait 0.65
+state
+save
+stop

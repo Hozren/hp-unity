@@ -1,0 +1,25 @@
+wait 1
+learn 19
+tp -22.42 1.15 -79.6
+wait 0.25
+pos
+lookat -27.63 0.35 -82.91
+shot plant-before
+aim SpikyPlant7
+wait 1.75
+shot plant-after-spell
+health
+tp -53.8 -1.65 4.7
+wait 0.1
+lookat -56.92 -0.66 3.21
+shot spiders-waiting
+aim DiffindoWeb3
+wait 0.8
+shot spiders-entry-one
+wait 0.45
+shot spiders-entry-two
+tp -53.8 -2.3 -0.3
+wait 0.1
+npc SpiderSmall 1.2
+shot spiders-after-contact
+stop

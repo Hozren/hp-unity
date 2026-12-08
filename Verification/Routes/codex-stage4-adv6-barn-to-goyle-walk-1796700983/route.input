@@ -1,0 +1,18 @@
+wait 0.8
+state
+walk -123.15 -2.10 20.0
+state
+save
+walk -123.15 -2.10 10.0
+state
+save
+walk -123.2 -2.10 -1.4
+state
+save
+hold -123.23 -1.24 -14.41
+waitmap Grandstaircase_hub 18
+wait 1.2
+waitdone 28
+state
+save
+stop

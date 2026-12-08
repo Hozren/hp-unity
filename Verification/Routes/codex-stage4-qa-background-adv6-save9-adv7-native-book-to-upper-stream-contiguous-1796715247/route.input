@@ -1,0 +1,49 @@
+wait 1
+speed 2
+waitdone 20
+hold -80.50 -1.29 .81
+hold -79.00 -1.29 -4.20
+aim spellTrigger25
+wait 1.3
+waitdone 30
+hold -81.28 -1.29 -5.90
+speed 1
+wait 2.18
+state
+leaprun -81.28 -1.29 -11.00 -76
+wait .82
+state
+wait 1.20
+state
+walk -82.30 -1.29 -16.80
+state
+wait 1.39
+state
+leaprun -87.35 -1.29 -17.88 -80
+walk -88.64 2.00 -17.88
+wait .35
+state
+wait .80
+state
+wait 5.50
+state
+leaprun -89.45 8.87 -12.80 -85
+hold -89.50 8.87 -11.50
+state
+hold -91.40 8.87 -10.15
+speed 2
+hold -89.45 8.87 -7.35
+hold -93.33 8.87 -6.23
+aim EctoplasmaBIG4
+wait 1.0
+walk -96.50 8.87 -3.20
+wait .65
+jump -97.90 8.87 .15
+walk -97.93 8.87 1.49
+aim spellTrigger19
+wait 1.2
+waitdone 35
+state
+shot adv7-platform-sequence-repeat
+save
+stop

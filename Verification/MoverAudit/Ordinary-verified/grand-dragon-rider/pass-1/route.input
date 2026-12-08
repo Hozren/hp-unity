@@ -1,0 +1,20 @@
+wait .3
+staticmovers
+tp -165.68 38.25 -57.45
+lookat -165.81 38.0 -58.93
+wait .35
+pos
+shot dragon-platform-closed
+trigger DragonBaseET1
+wait .70
+shot dragon-platform-moving
+wait 2.4
+pos
+staticmovers
+shot dragon-platform-lowered
+trigger DragonBaseET2
+wait 3
+pos
+staticmovers
+shot dragon-platform-returned
+stop

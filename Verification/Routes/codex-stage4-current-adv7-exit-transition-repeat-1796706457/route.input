@@ -1,0 +1,16 @@
+wait 0.8
+speed 2
+nav -222.10 -7.39 -33.72
+state
+walk -201.00 -7.39 -33.72
+walk -181.00 -7.39 -33.72
+hold -168.55 -7.39 -33.72
+waitmap Transition 20
+wait 1.5
+waitdone 105
+waitmap Entryhall_hub 20
+wait 1.2
+waitdone 20
+state
+save
+stop

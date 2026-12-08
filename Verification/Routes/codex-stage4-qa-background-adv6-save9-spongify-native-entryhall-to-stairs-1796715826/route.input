@@ -1,0 +1,18 @@
+wait 1.0
+speed 2
+waitdone 24
+nav -85.50 9.27 -17.80
+hold -86.90 9.27 -17.80
+waitmap Grandstaircase_hub 16
+wait 0.9
+waitdone 24
+state
+shot sponge-stair-arrival
+wait 1
+hold -131.45 17.40 -12.25
+state
+wait 26
+state
+shot spongify-stair-approach-06-30
+save
+stop

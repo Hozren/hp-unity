@@ -1,0 +1,101 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.062 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.322700 ms
+Campaign build 2026-12-09 00:04:03 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4962 mapped surfaces, 512x1024 atlas, 183657 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Ch1Rictusempra.unr in GState020
+MECH MAP Ch1Rictusempra.unr state=GState020
+MECH CMD wait 1 pos=(-0.72, -17.95, 120.47)
+Scene check Ch1Rictusempra #1 start Ch1RictuIntro.int frame=14 time=0.21 state=GState020 playerCaptures=0
+Level-start cutscene Ch1RictuIntro.int
+Scene Ch1RictuIntro.int waiting at line 6, cues FirstTimeThread
+Scene Ch1RictuIntro.int waiting at line 8, cues FirstTimeThread
+Scene Ch1RictuIntro.int waiting at line 13, cues FirstTimeThread
+Scene Ch1RictuIntro.int waiting at line 15, cues FirstTimeThread
+Mover Mover56 (EntryBars) reached key 1 at (0.81, -18.69, 124.36)
+Mover Mover73 (EntryBars) reached key 1 at (-2.44, -17.88, 124.36)
+Scene Ch1RictuIntro.int waiting at line 16, cues FirstTimeThread,Lockdone1
+Scene Ch1RictuIntro.int waiting at line 20, cues FirstTimeThread,Lockdone1
+Scene Ch1RictuIntro.int waiting at line 21, cues FirstTimeThread,Lockdone1
+Scene Ch1RictuIntro.int waiting at line 25, cues FirstTimeThread,Lockdone1,Lockdone2
+Scene Ch1RictuIntro.int waiting at line 26, cues FirstTimeThread,Lockdone1,Lockdone2
+Challenge Ch1Rictusempra started at 2500, star value 200, maximum 4130
+Scene check Ch1Rictusempra #1 finish Ch1RictuIntro.int frame=2212 time=37.06 state=GState020 playerCaptures=0
+MECH CMD learn 22 pos=(-0.71, -18.44, 108.73)
+MECH LEARN 22
+MECH CMD tp 6.8 -3.0 -36.7 pos=(-0.71, -18.44, 108.73)
+MECH CMD wait .55 pos=(6.80, -3.00, -36.70)
+MECH WAIT health=100 pos=(6.80, -3.18, -37.03)
+MECH CMD pos pos=(6.80, -4.14, -37.03)
+MECH POS (6.800, -4.136, -37.029) ground=True
+MECH CMD lookat 8.75 -4.45 -39.03 pos=(6.80, -4.14, -37.03)
+MECH LOOKAT (8.75, -4.45, -39.03) yaw=135.7 pitch=-31.5
+MECH CMD shot open-crab-one pos=(6.80, -4.14, -37.03)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-crab-Ch1Rictusempra-20261209-000419-1\open-crab-one.png
+MECH CMD wait 2.8 pos=(6.80, -4.14, -37.03)
+MECH WAIT health=100 pos=(6.80, -4.14, -37.03)
+MECH CMD shot open-crab-two pos=(6.80, -4.14, -37.03)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-crab-Ch1Rictusempra-20261209-000419-1\open-crab-two.png
+MECH CMD wait 2.5 pos=(6.80, -4.14, -37.03)
+MECH WAIT health=100 pos=(6.80, -4.14, -37.03)
+MECH CMD health pos=(6.80, -4.14, -37.03)
+MECH HEALTH 100
+MECH CMD aim firecrabSmall1 pos=(6.80, -4.14, -37.03)
+Scripted spell 22 aimed at firecrabSmall1
+MECH AIM firecrabSmall1 hit=True
+MECH CMD wait 1.8 pos=(6.80, -4.14, -37.03)
+MECH WAIT health=100 pos=(6.80, -4.14, -37.03)
+Spell 22 hit firecrabSmall1 (Crab)
+MECH CMD shot open-crab-after-spell pos=(6.80, -4.14, -37.03)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-crab-Ch1Rictusempra-20261209-000419-1\open-crab-after-spell.png
+MECH CMD health pos=(6.80, -4.14, -37.03)
+MECH HEALTH 100
+MECH CMD tp 6.0 -3.0 -23.3 pos=(6.80, -4.14, -37.03)
+MECH CMD wait .55 pos=(6.00, -3.00, -23.30)
+MECH WAIT health=100 pos=(6.00, -3.45, -23.30)
+MECH CMD pos pos=(6.00, -4.14, -23.30)
+MECH POS (6.000, -4.136, -23.300) ground=True
+MECH CMD lookat 8.0 -4.45 -25.62 pos=(6.00, -4.14, -23.30)
+MECH LOOKAT (8.00, -4.45, -25.62) yaw=139.2 pitch=-29.2
+MECH CMD shot second-crab-one pos=(6.00, -4.14, -23.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-crab-Ch1Rictusempra-20261209-000419-1\second-crab-one.png
+MECH CMD wait 4.5 pos=(6.00, -4.14, -23.30)
+MECH WAIT health=100 pos=(6.00, -4.14, -23.30)
+MECH WAIT health=100 pos=(6.00, -4.14, -23.30)
+MECH CMD shot second-crab-two pos=(6.00, -4.14, -23.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-crab-Ch1Rictusempra-20261209-000419-1\second-crab-two.png
+MECH CMD health pos=(6.00, -4.14, -23.30)
+MECH HEALTH 100
+MECH CMD stop pos=(6.00, -4.14, -23.30)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

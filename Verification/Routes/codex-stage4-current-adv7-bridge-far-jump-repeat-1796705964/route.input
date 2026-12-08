@@ -1,0 +1,19 @@
+wait 0.65
+speed 2
+walk -80.40 -1.29 0.81
+wait 3.20
+state
+walk -90.75 -1.29 0.81
+state
+walk -94.80 -1.29 0.81
+state
+shot raised-bridge
+wait 0.68
+jump -101.25 -1.29 1.27
+state
+hold -101.60 -1.29 1.27
+state
+save
+shot far-bank
+wait 0.65
+stop

@@ -1,0 +1,13 @@
+wait .8
+speed 2
+hold 88.00 -5.35 98.60
+shot grounds-forest-gate-near
+save
+nav 87.41 -4.90 104.20
+waitmap Adv8Forest 40
+wait .8
+waitdone 35
+state
+shot grounds-forest-handoff
+save
+stop

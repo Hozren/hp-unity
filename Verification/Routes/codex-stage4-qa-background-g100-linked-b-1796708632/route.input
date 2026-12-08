@@ -1,0 +1,52 @@
+wait 1
+waitdone 20
+speed 2
+hold -131.45 17.40 -12.25
+hold -131.48 17.40 -19.30
+hold -132.00 19.50 -25.00
+state
+hold -132.25 22.68 -27.42
+state
+hold -135.85 23.91 -29.85
+state
+waitdone 35
+wait 0.65
+hold -165.44 36.91 -55.00
+state
+trigger dragondis
+wait 4
+hold -165.44 36.91 -54.08
+state
+hold -165.05 36.91 -46.50
+hold -165.55 37.5 -38.50
+hold -164.70 36.91 -31.97
+hold -164.60 36.91 -23.10
+hold -153.20 36.91 -22.70
+state
+hold -148.56 36.91 -20.16
+state
+wait 0.55
+jump -148.64 30.41 -16.12
+wait 0.8
+state
+shot g100-linked-after-jump
+wait 0.55
+hold -152.51 30.41 -13.04
+state
+nav -194.66 30.41 40.21
+state
+speed 3
+hold -198.37 31.75 40.53
+waitmap Entryhall_hub 235
+wait 1.2
+waitdone 35
+nav -60.18 -4.47 -135.05
+hold -60.18 -4.47 -135.05
+waitmap Adv6Goyle 28
+wait 1
+waitdone 30
+state
+shot g100-linked-adv6-arrival
+wait 0.65
+save
+stop

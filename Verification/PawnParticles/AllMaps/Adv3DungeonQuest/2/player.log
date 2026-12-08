@@ -1,0 +1,53 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.064 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.551400 ms
+Campaign build 2026-12-08 23:25:18 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 5363 mapped surfaces, 1024x512 atlas, 278243 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Adv3DungeonQuest.unr in GState000
+MECH MAP Adv3DungeonQuest.unr state=GState000
+MECH CMD wait .8 pos=(-108.38, 0.94, -77.84)
+MECH CMD pawnparticles pos=(-108.38, 0.74, -77.84)
+MECH PAWN PARTICLES Padlock0 Lock active=True live=32 owner=(-108.075, 1.626, -63.947) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES Padlock1 Lock active=True live=32 owner=(-82.457, -47.142, -119.149) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES Padlock2 Lock active=True live=32 owner=(-100.389, -27.635, -156.751) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES Bicorn0 Bicorn active=True live=20 owner=(-83.187, -30.499, -166.955) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -85.68657 -29.94937 -166.95462 pos=(-108.38, 0.74, -77.84)
+MECH CMD lookat -83.18657 -30.49937 -166.95462 pos=(-85.69, -29.95, -166.95)
+MECH LOOKAT (-83.19, -30.50, -166.95) yaw=90.0 pitch=-37.9
+MECH CMD shot active-a pos=(-85.69, -29.99, -166.95)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pawn-particles-qaompirz\active-a.png
+MECH CMD wait .35 pos=(-85.69, -29.99, -166.95)
+MECH CMD shot active-b pos=(-85.69, -31.68, -166.95)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pawn-particles-qaompirz\active-b.png
+MECH CMD stop pos=(-85.69, -31.68, -166.95)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

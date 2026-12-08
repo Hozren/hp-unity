@@ -1,0 +1,81 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.063 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.427100 ms
+Campaign build 2026-12-08 19:10:13 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4954 mapped surfaces, 1024x512 atlas, 268949 shadow bytes
+MOUNT limit=2.4511
+Can not play a disabled audio source
+Spongify pads loaded: 9, destinations 9
+Loaded campaign slot 6: Grandstaircase_hub.unr
+Diffindo obstacles loaded: 1
+MECH MAP Grandstaircase_hub.unr state=GState080
+MECH CMD tp -145.96 11.03 -18.65 pos=(-121.09, 17.88, -9.60)
+MECH CMD wait 1 pos=(-145.96, 11.03, -18.65)
+Scene check Grandstaircase_hub #1 start levelStart_GrandStairHub_GState080.int frame=3 time=0.35 state=GState080 playerCaptures=0
+Level-start cutscene levelStart_GrandStairHub_GState080.int
+Scene check Grandstaircase_hub #1 finish levelStart_GrandStairHub_GState080.int frame=3 time=0.35 state=GState080 playerCaptures=0
+Pig Pig0 played Critters_sfx.Pig_snort02
+Music playing hogwarts_neutral_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+MECH CMD lookat -147.609 10.973 -19.086 pos=(-145.96, 10.90, -18.65)
+MECH LOOKAT (-147.61, 10.97, -19.09) yaw=-104.8 pitch=-37.8
+MECH CMD move 0 1 0.62 pos=(-145.96, 10.90, -18.65)
+MECH MOVE start pos=(-145.960, 10.900, -18.650) axes=(0.00, 1.00)
+Vendor engage GFemSly0 product=Mucus price=50 beans=250
+MECH MOVE end pos=(-146.779, 10.900, -18.867)
+MECH CMD wait 7 pos=(-146.78, 10.90, -18.87)
+MECH WAIT health=100 pos=(-146.78, 10.90, -18.87)
+MECH WAIT health=100 pos=(-146.78, 10.90, -18.87)
+MECH WAIT health=100 pos=(-146.78, 10.90, -18.87)
+MECH WAIT health=100 pos=(-146.78, 10.90, -18.87)
+MECH CMD shot staircase-offer pos=(-146.78, 10.90, -18.87)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-vendor-stair-buy-20261208-191121-1\staircase-offer.png
+MECH CMD wait 12 pos=(-146.78, 10.90, -18.87)
+MECH WAIT health=100 pos=(-146.78, 10.90, -18.87)
+Vendor ready GFemSly0 product=Mucus price=50
+MECH CMD shot trade-offer-ready pos=(-146.78, 10.90, -18.87)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-vendor-stair-buy-20261208-191121-1\trade-offer-ready.png
+MECH CMD wait 8 pos=(-146.78, 10.90, -18.87)
+Vendor purchase GFemSly0 item=FlobberwormMucus price=50 beans=200
+Vendor ready GFemSly0 product=Mucus price=50
+Vendor decline GFemSly0 bought=1
+Potion ingredient Grandstaircase_hub/GFemSly0/vendor/GState080/FlobberwormMucus/0 bark=0 mucus=1
+MECH WAIT health=100 pos=(-146.78, 10.90, -18.87)
+MECH WAIT health=100 pos=(-146.78, 10.90, -18.87)
+MECH WAIT health=100 pos=(-146.78, 10.90, -18.87)
+MECH WAIT health=100 pos=(-146.78, 10.90, -18.87)
+MECH CMD beans pos=(-146.78, 10.90, -18.87)
+MECH BEANS 200
+MECH CMD shot trade-result pos=(-146.78, 10.90, -18.87)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-npc-vendor-stair-buy-20261208-191121-1\trade-result.png
+MECH CMD wait 1 pos=(-146.78, 10.90, -18.87)
+MECH CMD stop pos=(-146.78, 10.90, -18.87)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

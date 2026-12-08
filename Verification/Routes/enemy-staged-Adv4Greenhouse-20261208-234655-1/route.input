@@ -1,0 +1,20 @@
+wait 1
+learn 19
+tp 10.0 -0.3 33.2
+wait 0.6
+pos
+lookat 8.0 -2.6 31.64
+shot plant-before
+aim SpikyPlant5
+wait 1.6
+shot plant-after-spell
+health
+tp 12.9 -0.3 36.5
+wait 0.6
+pos
+lookat 15.06 -2.6 37.84
+shot plant-before-proximity
+wait 3.6
+shot plant-after-proximity
+health
+stop

@@ -1,0 +1,17 @@
+wait 1
+waitdone 20
+speed 2
+hold -131.45 17.40 -12.25
+state
+shot g100-stair-first-landing
+wait 0.45
+hold -131.48 17.40 -19.30
+state
+shot g100-stair-base
+wait 0.45
+hold -132.00 19.50 -25.00
+state
+shot g100-stair-edge
+wait 0.55
+save
+stop

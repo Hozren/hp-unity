@@ -1,0 +1,13 @@
+wait 1
+tp -190.27 -8.25 -46.75
+wait 0.65
+tp -189.0 -7.50 -54.4
+lookat -188.28 -8.15 -54.48
+shot spiders-spawn-one
+wait 0.8
+pos
+shot spiders-spawn-two
+npc SpawnedSpiderSmall 1.0
+wait 0.4
+shot spiders-after-contact
+stop

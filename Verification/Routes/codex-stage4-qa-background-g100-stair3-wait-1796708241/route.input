@@ -1,0 +1,19 @@
+wait 0.8
+speed 2
+hold -149.25 36.91 -22.70
+hold -148.22 36.91 -27.50
+hold -148.15 36.91 -30.03
+state
+shot g100-stair3-before
+wait 4.25
+state
+shot g100-stair3-ready
+wait 0.55
+hold -145.10 36.91 -30.03
+state
+wait 4.5
+state
+shot g100-stair3-after
+wait 0.65
+save
+stop

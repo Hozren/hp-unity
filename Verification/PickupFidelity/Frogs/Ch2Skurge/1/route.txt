@@ -1,0 +1,30 @@
+wait .2
+beans
+tp -67.669143 5.922900 -14.630400
+lookat -69.669143 5.422900 -14.630400
+shot 0-before
+tp -69.669143 5.602900 -14.630400
+wait .06
+shot 0-flight
+wait .35
+shot 0-after
+beans
+tp -50.019212 7.548500 11.371052
+lookat -52.019212 7.048500 11.371052
+shot 1-before
+tp -52.019212 7.228500 11.371052
+wait .06
+shot 1-flight
+wait .35
+shot 1-after
+beans
+tp 50.768000 -23.337900 16.256000
+lookat 48.768000 -23.837900 16.256000
+shot 2-before
+tp 48.768000 -23.657900 16.256000
+wait .06
+shot 2-flight
+wait .35
+shot 2-after
+beans
+stop

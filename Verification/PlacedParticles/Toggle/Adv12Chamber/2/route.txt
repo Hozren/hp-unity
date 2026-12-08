@@ -1,0 +1,20 @@
+tp -5.34241 2.64810 1.68040
+lookat -1.84241 1.99810 1.68040
+wait .25
+mapfx Serpent_Fountain1
+shot disabled
+fxemit SpewEyeGoo on
+wait .5
+mapfx Serpent_Fountain1
+shot emitting
+fxemit SpewEyeGoo off
+wait .05
+mapfx Serpent_Fountain1
+shot tail
+wait 1.2
+mapfx Serpent_Fountain1
+shot cleared
+fxemit SpewEyeGoo on
+wait .5
+mapfx Serpent_Fountain1
+stop

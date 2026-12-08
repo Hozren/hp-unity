@@ -1,0 +1,117 @@
+{
+  "map": "Adv11bSecrets",
+  "output": "D:\\repos\\hp_claude\\hp2_campaign\\Builds\\Verification\\MoverAudit\\Integrated-final\\Adv11bSecrets\\GState000\\pass-1",
+  "screenshots": true,
+  "panels": [
+    {
+      "mover": "Mover29",
+      "mover_ref": 1698,
+      "review": "secret_signal_only",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": -1,
+      "point": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "mover": "Mover32",
+      "mover_ref": 1862,
+      "review": "secret_signal_only",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": -1,
+      "point": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "mover": "Mover49",
+      "mover_ref": 1705,
+      "review": "secret_same_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 1745,
+      "point": {
+        "x": -40.64,
+        "y": -42.2656,
+        "z": -52.0192
+      }
+    },
+    {
+      "mover": "Mover70",
+      "mover_ref": 2181,
+      "review": "secret_same_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 2008,
+      "point": {
+        "x": -34.137592,
+        "y": -74.777596,
+        "z": -71.5264
+      }
+    },
+    {
+      "mover": "Mover71",
+      "mover_ref": 2182,
+      "review": "secret_different_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 2010,
+      "point": {
+        "x": -29.6672,
+        "y": -68.2752,
+        "z": -78.0288
+      }
+    },
+    {
+      "mover": "Mover75",
+      "mover_ref": 1961,
+      "review": "neutral_different_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 3033,
+      "point": {
+        "x": -25.80671,
+        "y": -160.9344,
+        "z": 21.132812
+      }
+    },
+    {
+      "mover": "Mover76",
+      "mover_ref": 2184,
+      "review": "neutral_different_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 3033,
+      "point": {
+        "x": -29.261091,
+        "y": -160.9344,
+        "z": 21.132812
+      }
+    }
+  ],
+  "attachments": [
+    {
+      "mover": "Mover18",
+      "mover_ref": 1762,
+      "child": "CutCameraPos14",
+      "child_ref": 708,
+      "child_class": "CutCameraPos",
+      "status": "binding_gap_in_code"
+    },
+    {
+      "mover": "ElevatorMover6",
+      "mover_ref": 1950,
+      "child": "WCElphick0",
+      "child_ref": 1420,
+      "child_class": "WCElphick",
+      "status": "specialized_binding_check_in_game"
+    }
+  ],
+  "unresolved": []
+}

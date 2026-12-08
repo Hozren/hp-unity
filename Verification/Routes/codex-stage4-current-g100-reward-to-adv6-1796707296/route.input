@@ -1,0 +1,27 @@
+wait 1
+speed 3
+nav 30 -19 -0.88
+hold 30 -19 -0.88
+waitmap Entryhall_hub 170
+wait 1.3
+waitdone 35
+nav -85.50 9.27 -17.80
+hold -86.90 9.27 -17.80
+waitmap Grandstaircase_hub 25
+wait 1.3
+waitdone 20
+tp -194.66 31.8 40.21
+wait 0.8
+hold -198.37 31.75 40.53
+waitmap Entryhall_hub 205
+wait 1.2
+waitdone 35
+state
+nav -60.18 -4.47 -135.05
+hold -60.18 -4.47 -135.05
+waitmap Adv6Goyle 28
+wait 1
+waitdone 30
+state
+save
+stop

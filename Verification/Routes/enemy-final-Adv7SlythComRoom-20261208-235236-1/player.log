@@ -1,0 +1,93 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.067 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.418900 ms
+Campaign build 2026-12-08 23:52:39 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4248 mapped surfaces, 1024x512 atlas, 323881 shadow bytes
+MOUNT limit=2.4511
+Small spiders loaded: 0 placed, 7 spawners
+Forest spiders loaded: placed=2 spawners=0 vuln=22
+Opened campaign map Adv7SlythComRoom.unr in GState130
+Diffindo obstacles loaded: 9
+MECH MAP Adv7SlythComRoom.unr state=GState130
+MECH CMD wait 1 pos=(-26.19, -1.30, 0.82)
+Scene check Adv7SlythComRoom #1 start Adv7SlythComRoom.unr.CutScene4 frame=14 time=0.22 state=GState130 playerCaptures=0
+Level-start cutscene Adv7SlythComRoom.unr.CutScene4
+Campaign objective 
+HarryToGoyleTrigger changed player mesh to skGoyleMesh
+Scene Adv7SlythComRoom.unr.CutScene4 waiting at line 24, cues 
+Scene Adv7SlythComRoom.unr.CutScene4 waiting at line 28, cues 
+Pixie AI distance 111.814 at (-143.44, -0.56, -21.53)
+Pixie AI distance 115.6655 at (-140.91, 5.46, -42.52)
+Pixie AI distance 122.8896 at (-143.66, 0.91, -54.39)
+Pixie AI distance 114.9794 at (-142.56, 0.58, -36.70)
+Campaign objective PC_Hry_ObTxt_02
+Scene check Adv7SlythComRoom #1 finish Adv7SlythComRoom.unr.CutScene4 frame=156 time=2.72 state=GState130 playerCaptures=0
+MECH CMD tp -190.27 -8.25 -46.75 pos=(-33.88, -1.37, 0.81)
+MECH CMD wait 0.65 pos=(-190.27, -8.25, -46.75)
+MECH WAIT health=100 pos=(-190.27, -8.29, -46.75)
+Small spider SpawnedSpiderSmall0 spawned from SpiderSpawner9 (SSHallSpiders1)
+Small spider SpawnedSpiderSmall1 spawned from SpiderSpawner10 (SSHallSpiders1)
+Small spider SpawnedSpiderSmall2 spawned from SpiderSpawner9 (SSHallSpiders1)
+Small spider SpawnedSpiderSmall3 spawned from SpiderSpawner10 (SSHallSpiders1)
+Mover Mover24 (SlythDoor) reached key 1 at (-28.85, 2.44, 2.44)
+Mover Mover25 (SlythDoor) reached key 1 at (-28.85, -2.44, 2.44)
+Mover Mover26 (SlythDoor) reached key 1 at (-28.85, -2.44, -0.81)
+Small spider SpawnedSpiderSmall1 landed at (-188.281, -8.357, -54.481)
+Small spider SpawnedSpiderSmall0 landed at (-192.000, -8.357, -60.159)
+MECH CMD tp -189.0 -7.50 -54.4 pos=(-190.27, -12.47, -46.75)
+MECH CMD lookat -188.28 -8.15 -54.48 pos=(-189.00, -7.50, -54.40)
+MECH LOOKAT (-188.28, -8.15, -54.48) yaw=96.3 pitch=-70.5
+MECH CMD shot spiders-spawn-one pos=(-189.00, -7.39, -54.40)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-final-Adv7SlythComRoom-20261208-235236-1\spiders-spawn-one.png
+Small spider SpawnedSpiderSmall1 squashed
+MECH CMD wait 0.8 pos=(-189.00, -7.39, -54.40)
+Small spider SpawnedSpiderSmall3 landed at (-188.281, -8.357, -54.481)
+Small spider SpawnedSpiderSmall2 landed at (-192.000, -8.357, -60.159)
+Pixie AI distance 54.13977 at (-144.81, -1.48, -23.69)
+Pixie AI distance 49.19047 at (-142.28, 4.54, -44.69)
+Pixie AI distance 44.64466 at (-145.02, 0.00, -56.55)
+Pixie AI distance 48.19955 at (-143.92, -0.33, -38.86)
+MECH CMD pos pos=(-189.00, -7.39, -54.40)
+MECH POS (-189.000, -7.388, -54.400) ground=True
+MECH CMD shot spiders-spawn-two pos=(-189.00, -7.39, -54.40)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-final-Adv7SlythComRoom-20261208-235236-1\spiders-spawn-two.png
+MECH CMD npc SpawnedSpiderSmall 1.0 pos=(-189.00, -7.39, -54.40)
+MECH NPC target SpawnedSpiderSmall1 at=(-188.404, -8.357, -54.184)
+Small spider SpawnedSpiderSmall3 squashed
+MECH NPC finish SpawnedSpiderSmall1 player=(-188.433, -7.388, -54.190) grounded=True
+MECH CMD wait 0.4 pos=(-188.43, -7.39, -54.19)
+MECH WAIT health=100 pos=(-188.47, -7.39, -54.20)
+MECH CMD shot spiders-after-contact pos=(-188.58, -7.39, -54.21)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-enemy-final-Adv7SlythComRoom-20261208-235236-1\spiders-after-contact.png
+MECH CMD stop pos=(-188.58, -7.39, -54.21)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

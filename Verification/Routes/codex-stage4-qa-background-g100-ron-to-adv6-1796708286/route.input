@@ -1,0 +1,19 @@
+wait 0.8
+waitdone 20
+speed 2
+nav -194.66 30.41 40.21
+state
+save
+speed 3
+hold -198.37 31.75 40.53
+waitmap Entryhall_hub 235
+wait 1.2
+waitdone 35
+nav -60.18 -4.47 -135.05
+hold -60.18 -4.47 -135.05
+waitmap Adv6Goyle 28
+wait 1
+waitdone 30
+state
+save
+stop

@@ -1,0 +1,61 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.065 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.333100 ms
+Campaign build 2026-12-08 23:25:18 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4962 mapped surfaces, 512x1024 atlas, 183657 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Ch1Rictusempra.unr in GState000
+MECH MAP Ch1Rictusempra.unr state=GState000
+MECH CMD wait .8 pos=(-0.72, -17.95, 120.47)
+MECH CMD pawnparticles pos=(-0.72, -18.36, 120.47)
+MECH PAWN PARTICLES ChallengeStar0 Goldstar01 active=True live=18 owner=(-0.026, -2.684, 21.969) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar2 Goldstar01 active=True live=18 owner=(-0.081, -2.684, 4.065) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar4 Goldstar01 active=True live=18 owner=(-0.908, -18.487, 69.513) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar3 Goldstar01 active=True live=18 owner=(-32.579, -0.041, 9.704) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar6 Goldstar01 active=True live=18 owner=(-61.072, 5.445, 51.882) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar8 Goldstar01 active=True live=18 owner=(-72.264, -2.408, -0.821) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES FinalStar0 GoldstarFinal active=True live=18 owner=(-0.847, 43.254, 89.182) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar5 Goldstar01 active=True live=18 owner=(-12.761, -4.745, -32.491) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar11 Goldstar01 active=True live=18 owner=(-7.971, 4.614, 49.714) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar7 Goldstar01 active=True live=18 owner=(-19.602, 1.529, -20.303) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar1 Goldstar01 active=True live=18 owner=(-17.968, 4.843, 89.026) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -2.58079 -2.13393 4.06514 pos=(-0.72, -18.36, 120.47)
+MECH CMD lookat -0.08079 -2.68393 4.06514 pos=(-2.58, -2.13, 4.07)
+MECH LOOKAT (-0.08, -2.68, 4.07) yaw=90.0 pitch=-37.9
+MECH CMD shot active-a pos=(-2.58, -2.17, 4.07)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pawn-particles-kta1ftkt\active-a.png
+MECH CMD wait .35 pos=(-2.58, -2.17, 4.07)
+MECH CMD shot active-b pos=(-2.58, -3.98, 4.07)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pawn-particles-kta1ftkt\active-b.png
+MECH CMD stop pos=(-2.58, -3.98, 4.07)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

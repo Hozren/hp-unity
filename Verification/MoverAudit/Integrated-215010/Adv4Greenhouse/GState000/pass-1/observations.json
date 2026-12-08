@@ -1,0 +1,109 @@
+{
+    "map": "Adv4Greenhouse",
+    "state": "GState000",
+    "build": "2026-12-08 21:50:10 +01:00",
+    "attachments": [],
+    "panels": [
+        {
+            "mover": "Mover7",
+            "review": "secret_same_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover7-closed.png",
+            "openScreenshot": "Mover7-open.png",
+            "sightCollider": "Mover7",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "ExWallBorder_GH4",
+                "ExWallBorder_GH4",
+                "greenstoneFloor_Diff"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover8",
+            "review": "secret_signal_only",
+            "status": "mesh_observed_only",
+            "screenshot": "",
+            "openScreenshot": "",
+            "sightCollider": "",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "greenstoneFloor_Diff",
+                "Frame_B_GH4"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover1",
+            "review": "neutral_different_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover1-closed.png",
+            "openScreenshot": "Mover1-open.png",
+            "sightCollider": "Adv4Greenhouse",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "WoodBeam_GH4",
+                "WoodBeam_GH4",
+                "HHut_Inside_Floor_GH4"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover9",
+            "review": "secret_different_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover9-closed.png",
+            "openScreenshot": "Mover9-open.png",
+            "sightCollider": "Mover9",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "devilface_B",
+                "HogBrick2_GH4"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        }
+    ],
+    "unresolved": []
+}

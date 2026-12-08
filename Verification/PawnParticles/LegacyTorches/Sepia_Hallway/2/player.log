@@ -1,0 +1,50 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.067 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.354400 ms
+Campaign build 2026-12-08 23:25:18 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 624 mapped surfaces, 256x256 atlas, 24619 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Sepia_Hallway.unr in GState000
+MECH MAP Sepia_Hallway.unr state=GState000
+MECH CMD wait .8 pos=(-40.23, -11.79, -65.84)
+MECH CMD pawnparticles pos=(-40.23, -11.86, -65.84)
+MECH CMD tp -38.33980 -7.52720 -70.26665 pos=(-40.23, -11.86, -65.84)
+MECH CMD lookat -35.83980 -8.07720 -70.26665 pos=(-38.34, -7.53, -70.27)
+MECH LOOKAT (-35.84, -8.08, -70.27) yaw=90.0 pitch=-37.9
+MECH CMD shot active-a pos=(-38.34, -7.57, -70.27)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pawn-particles-pa7ple0r\active-a.png
+MECH CMD wait .35 pos=(-38.34, -7.57, -70.27)
+MECH CMD shot active-b pos=(-38.34, -9.26, -70.27)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pawn-particles-pa7ple0r\active-b.png
+MECH CMD stop pos=(-38.34, -9.26, -70.27)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

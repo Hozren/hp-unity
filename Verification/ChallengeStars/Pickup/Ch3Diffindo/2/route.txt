@@ -1,0 +1,19 @@
+wait .35
+tp -11.44887 7.72203 -78.83677
+lookat -9.14887 7.37203 -78.83677
+shot idle-a
+wait .35
+shot idle-b
+tp -9.14887 6.82203 -78.83677
+wait .06
+shot pickup-flight
+wait .4
+shot pickup-done
+tp 35.47241 -1.11908 -0.00857
+lookat 37.77241 -1.36908 -0.00857
+shot final-a
+wait .35
+shot final-b
+tp 37.77241 -1.91908 -0.00857
+wait .6
+stop

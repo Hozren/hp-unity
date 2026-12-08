@@ -1,0 +1,80 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.064 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.233500 ms
+Campaign build 2026-12-08 20:30:40 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 2112 mapped surfaces, 512x1024 atlas, 271800 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Adv1Willow.unr in GState000
+MECH MAP Adv1Willow.unr state=GState000
+MECH CMD tp 39 -9.7 -45.5 pos=(6.65, -11.54, 23.93)
+MECH CMD beans pos=(39.00, -9.70, -45.50)
+MECH BEANS 0
+MECH CMD aim spellTrigger3 pos=(39.00, -9.70, -45.50)
+Scripted spell 13 aimed at spellTrigger3
+MECH AIM spellTrigger3 hit=True
+MECH CMD wait 1.5 pos=(39.00, -9.70, -45.50)
+Dropped item SpawnThingy0/0 (BlueJellyBean) requested=(38.509, -10.655, -49.088) placed=(38.509, -10.655, -49.088)
+Triggered item SpawnThingy0 (BlueJellyBean) at (38.51, -10.66, -49.09) from FountainDragonBeans
+Dropped item SpawnThingy1/0 (GreenPurpleCheckerBean) requested=(40.041, -10.642, -47.627) placed=(40.041, -10.642, -47.627)
+Triggered item SpawnThingy1 (GreenPurpleCheckerBean) at (40.04, -10.64, -47.63) from FountainDragonBeans
+Spawned map particles FountainDragonBeans (Spawn_flash_3)
+Spawned map particles FountainDragonBeans (Spawn_flash_2)
+Scene check Adv1Willow #1 start 00020FlyingFordEnd.int frame=205 time=0.25 state=GState000 playerCaptures=0
+Level-start cutscene 00020FlyingFordEnd.int
+Played map sound CarIncomingSound (Anglia_incoming)
+Scene 00020FlyingFordEnd.int waiting at line 6, cues 
+Scene 00020FlyingFordEnd.int waiting at line 5, cues 
+Scene 00020FlyingFordEnd.int waiting at line 3, cues 
+Music playing sm_bur_playfulFail_01.ogg (loop=True, volume=1.00, isPlaying=True)
+Scene 00020FlyingFordEnd.int waiting at line 8, cues 
+Mover Mover16 (SS1) reached key 1 at (40.03, -18.08, -49.17)
+Scene 00020FlyingFordEnd.int waiting at line 10, cues 
+Played map sound CarCrashSound (Anglia_crash_short)
+Scene 00020FlyingFordEnd.int waiting at line 13, cues 
+Scene 00020FlyingFordEnd.int waiting at line 14, cues 
+Scene 00020FlyingFordEnd.int waiting at line 16, cues 
+Scene 00020FlyingFordEnd.int waiting at line 20, cues CutEnd
+Scene check Adv1Willow #2 start 00030WhompCrash.int frame=17546 time=10.45 state=GState000 playerCaptures=0
+Scene check Adv1Willow #1 finish 00020FlyingFordEnd.int frame=17546 time=10.45 state=GState000 playerCaptures=0
+Scene 00030WhompCrash.int waiting at line 11, cues 
+Scene 00030WhompCrash.int waiting at line 13, cues 
+Played map sound Thunder (thunder2)
+Scene 00030WhompCrash.int waiting at line 16, cues 
+Scene 00030WhompCrash.int waiting at line 20, cues 
+Scene 00030WhompCrash.int waiting at line 21, cues yikesMusic
+Scene 00030WhompCrash.int waiting at line 3, cues yikesMusic
+Music playing sm_wwa_willow1hit_02.ogg (loop=True, volume=1.00, isPlaying=True)
+Scene 00030WhompCrash.int waiting at line 23, cues yikesMusic,HarryDone1,HarryDone0
+Scene 00030WhompCrash.int waiting at line 27, cues yikesMusic,HarryDone1,HarryDone0
+Scene 00030WhompCrash.int waiting at line 29, cues yikesMusic,HarryDone1,HarryDone0
+Music playing sm_wwa_willowLevel1p_01_part2 (loop=True, volume=0.00, isPlaying=True)
+Scene 00030WhompCrash.int waiting at line 31, cues yikesMusic,HarryDone1,HarryDone0
+Scene 00030WhompCrash.int waiting at line 32, cues yikesMusic,HarryDone1,HarryDone0
+Scene 00030WhompCrash.int waiting at line 34, cues yikesMusic,HarryDone1,HarryDone0,RonDone1
+Scene 00030WhompCrash.int waiting at line 38, cues yikesMusic,HarryDone1,HarryDone0,RonDone1
+Scene 00030WhompCrash.int waiting at line 44, cues yikesMusic,HarryDone1,HarryDone0,RonDone1,HarryDone2
+Mover Mover18 (Block02) reached key 1 at (36.78, -12.19, -34.54)
+Mover Mover25 (Block02) reached key 1 at (36.37, -10.57, -34.54)

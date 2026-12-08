@@ -1,0 +1,130 @@
+{
+  "map": "Adv1Willow",
+  "output": "D:\\repos\\hp_claude\\hp2_campaign\\Builds\\Verification\\MoverCommit-20261208-222018\\Inventory\\Adv1Willow\\GState000\\pass-2",
+  "screenshots": false,
+  "panels": [
+    {
+      "mover": "GridMover1",
+      "mover_ref": 2107,
+      "review": "neutral_different_material_edge",
+      "unity_brush_path": "grid_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 1535,
+      "point": {
+        "x": -39.827145,
+        "y": -13.208,
+        "z": 38.2016
+      }
+    },
+    {
+      "mover": "Mover12",
+      "mover_ref": 1211,
+      "review": "secret_signal_only",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": -1,
+      "point": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "mover": "Mover13",
+      "mover_ref": 1583,
+      "review": "secret_same_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 1383,
+      "point": {
+        "x": -32.512,
+        "y": -9.7536,
+        "z": -3.2512
+      }
+    },
+    {
+      "mover": "Mover19",
+      "mover_ref": 1513,
+      "review": "secret_signal_only",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": -1,
+      "point": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "mover": "Mover16",
+      "mover_ref": 1228,
+      "review": "secret_signal_only",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": -1,
+      "point": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "mover": "Mover26",
+      "mover_ref": 1866,
+      "review": "secret_same_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 127,
+      "point": {
+        "x": -31.6992,
+        "y": -9.7536,
+        "z": 289.3568
+      }
+    },
+    {
+      "mover": "Mover0",
+      "mover_ref": 1841,
+      "review": "secret_signal_only",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": -1,
+      "point": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "mover": "Mover38",
+      "mover_ref": 1773,
+      "review": "neutral_different_material_edge",
+      "unity_brush_path": "toggle_mover",
+      "visibility": "check_game_state",
+      "best_wall_node": 1924,
+      "point": {
+        "x": 39.014397,
+        "y": -10.16,
+        "z": -26.0096
+      }
+    }
+  ],
+  "attachments": [
+    {
+      "mover": "Mover16",
+      "mover_ref": 1228,
+      "child": "StatueDragon1",
+      "child_ref": 2455,
+      "child_class": "StatueDragon",
+      "status": "ambiguous_parent"
+    },
+    {
+      "mover": "Mover0",
+      "mover_ref": 1841,
+      "child": "StatueDragon1",
+      "child_ref": 2455,
+      "child_class": "StatueDragon",
+      "status": "ambiguous_parent"
+    }
+  ],
+  "unresolved": []
+}

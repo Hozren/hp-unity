@@ -19,7 +19,7 @@ import csv
 from pathlib import Path
 
 WORK = Path(__file__).resolve().parent.parent
-DEFAULT_ROOT = WORK / "Builds" / "Verification"
+DEFAULT_ROOT = WORK / "Verification"
 DEFAULT_OUTPUT = DEFAULT_ROOT / "SceneRunCoverage.csv"
 
 HEADER = [

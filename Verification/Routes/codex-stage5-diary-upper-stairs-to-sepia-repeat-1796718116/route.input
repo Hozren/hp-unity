@@ -1,0 +1,20 @@
+wait .8
+speed 2
+waitdone 30
+walk -169.38 30.41 -12.54
+hold -171.07 30.41 -9.08
+walk -171.62 30.41 12.50
+walk -171.62 30.41 36.37
+walk -182.11 30.41 40.61
+walk -201.77 30.41 40.63
+hold -209.69 30.41 29.20
+state
+shot diary-bathroom-approach-repeat
+save
+speed 3
+hold -209.65 31.34 24.62
+waitmap Sepia_Hallway 340
+state
+shot diary-earned-sepia-arrival-repeat
+save
+stop

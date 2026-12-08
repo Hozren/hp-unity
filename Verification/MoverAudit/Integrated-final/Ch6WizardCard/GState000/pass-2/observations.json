@@ -1,0 +1,822 @@
+{
+    "map": "Ch6WizardCard",
+    "state": "GState000",
+    "build": "2026-12-08 21:54:12 +01:00",
+    "attachments": [
+        {
+            "mover": "ElevatorMover0",
+            "child": "WCGriffindor0",
+            "selectedParent": "ElevatorMover0",
+            "status": "pose_and_checkpoint_observed",
+            "simulatedTransit": false,
+            "otherStates": [],
+            "hasEndpoint": true,
+            "colliders": 0,
+            "poses": [
+                {
+                    "key": 0,
+                    "exists": true,
+                    "active": true,
+                    "positionError": 0.0,
+                    "rotationError": 25.647443771362306,
+                    "colliderError": 0.0,
+                    "moverPosition": {
+                        "x": -76.4031982421875,
+                        "y": 39.014400482177737,
+                        "z": 16.256000518798829
+                    },
+                    "childPosition": {
+                        "x": -76.27003479003906,
+                        "y": 43.37303924560547,
+                        "z": 16.14432144165039
+                    },
+                    "moverRotation": {
+                        "x": 0.0,
+                        "y": -0.7071068286895752,
+                        "z": 0.0,
+                        "w": 0.7071068286895752
+                    },
+                    "childRotation": {
+                        "x": 0.0,
+                        "y": 0.20077484846115113,
+                        "z": 0.0,
+                        "w": -0.9796374440193176
+                    }
+                },
+                {
+                    "key": 1,
+                    "exists": true,
+                    "active": true,
+                    "positionError": 0.0,
+                    "rotationError": 30.581363677978517,
+                    "colliderError": 0.0,
+                    "moverPosition": {
+                        "x": -76.4031982421875,
+                        "y": 40.63999938964844,
+                        "z": 16.256000518798829
+                    },
+                    "childPosition": {
+                        "x": -76.27003479003906,
+                        "y": 44.99863815307617,
+                        "z": 16.14432144165039
+                    },
+                    "moverRotation": {
+                        "x": 0.0,
+                        "y": -0.7071068286895752,
+                        "z": 0.0,
+                        "w": 0.7071068286895752
+                    },
+                    "childRotation": {
+                        "x": 0.0,
+                        "y": 0.1584223061800003,
+                        "z": 0.0,
+                        "w": -0.9873714447021484
+                    }
+                },
+                {
+                    "key": 2,
+                    "exists": true,
+                    "active": true,
+                    "positionError": 0.0,
+                    "rotationError": 35.79788589477539,
+                    "colliderError": 0.0,
+                    "moverPosition": {
+                        "x": -76.4031982421875,
+                        "y": 42.265602111816409,
+                        "z": 16.256000518798829
+                    },
+                    "childPosition": {
+                        "x": -76.27003479003906,
+                        "y": 46.62424087524414,
+                        "z": 16.14432144165039
+                    },
+                    "moverRotation": {
+                        "x": 0.0,
+                        "y": -0.7071068286895752,
+                        "z": 0.0,
+                        "w": 0.7071068286895752
+                    },
+                    "childRotation": {
+                        "x": 0.0,
+                        "y": 0.11332567036151886,
+                        "z": 0.0,
+                        "w": -0.9935579299926758
+                    }
+                },
+                {
+                    "key": 3,
+                    "exists": true,
+                    "active": true,
+                    "positionError": 0.0,
+                    "rotationError": 41.53899002075195,
+                    "colliderError": 0.0,
+                    "moverPosition": {
+                        "x": -76.4031982421875,
+                        "y": 43.89120101928711,
+                        "z": 16.256000518798829
+                    },
+                    "childPosition": {
+                        "x": -76.27003479003906,
+                        "y": 48.249839782714847,
+                        "z": 16.14432144165039
+                    },
+                    "moverRotation": {
+                        "x": 0.0,
+                        "y": -0.7071068286895752,
+                        "z": 0.0,
+                        "w": 0.7071068286895752
+                    },
+                    "childRotation": {
+                        "x": 0.0,
+                        "y": 0.06342671811580658,
+                        "z": 0.0,
+                        "w": -0.9979864954948425
+                    }
+                },
+                {
+                    "key": 4,
+                    "exists": true,
+                    "active": true,
+                    "positionError": 0.0,
+                    "rotationError": 47.188232421875,
+                    "colliderError": 0.0,
+                    "moverPosition": {
+                        "x": -76.4031982421875,
+                        "y": 45.51679992675781,
+                        "z": 16.256000518798829
+                    },
+                    "childPosition": {
+                        "x": -76.27003479003906,
+                        "y": 49.87543869018555,
+                        "z": 16.14432144165039
+                    },
+                    "moverRotation": {
+                        "x": 0.0,
+                        "y": -0.7071068286895752,
+                        "z": 0.0,
+                        "w": 0.7071068286895752
+                    },
+                    "childRotation": {
+                        "x": 0.0,
+                        "y": 0.014169900678098202,
+                        "z": 0.0,
+                        "w": -0.9998996257781982
+                    }
+                }
+            ],
+            "restoredMover": true,
+            "restoredEndpoint": true
+        }
+    ],
+    "panels": [
+        {
+            "mover": "Mover11",
+            "review": "secret_different_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover11-closed.png",
+            "openScreenshot": "Mover11-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "LSgone96",
+                "arch2_R2"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover37",
+            "review": "neutral_different_material_edge",
+            "status": "mesh_observed_only",
+            "screenshot": "Mover37-closed.png",
+            "openScreenshot": "Mover37-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "IronGate2_GS"
+            ],
+            "shaders": [
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover38",
+            "review": "neutral_different_material_edge",
+            "status": "mesh_observed_only",
+            "screenshot": "Mover38-closed.png",
+            "openScreenshot": "Mover38-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "IronGate2_GS"
+            ],
+            "shaders": [
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover39",
+            "review": "neutral_different_material_edge",
+            "status": "mesh_observed_only",
+            "screenshot": "Mover39-closed.png",
+            "openScreenshot": "Mover39-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "IronGate2_GS"
+            ],
+            "shaders": [
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover40",
+            "review": "neutral_different_material_edge",
+            "status": "mesh_observed_only",
+            "screenshot": "Mover40-closed.png",
+            "openScreenshot": "Mover40-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "IronGate2_GS"
+            ],
+            "shaders": [
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover41",
+            "review": "neutral_different_material_edge",
+            "status": "mesh_observed_only",
+            "screenshot": "Mover41-closed.png",
+            "openScreenshot": "Mover41-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "IronGate2_GS"
+            ],
+            "shaders": [
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover42",
+            "review": "neutral_different_material_edge",
+            "status": "mesh_observed_only",
+            "screenshot": "Mover42-closed.png",
+            "openScreenshot": "Mover42-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "IronGate2_GS"
+            ],
+            "shaders": [
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover43",
+            "review": "neutral_different_material_edge",
+            "status": "mesh_observed_only",
+            "screenshot": "Mover43-closed.png",
+            "openScreenshot": "Mover43-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "IronGate2_GS"
+            ],
+            "shaders": [
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover44",
+            "review": "neutral_different_material_edge",
+            "status": "mesh_observed_only",
+            "screenshot": "Mover44-closed.png",
+            "openScreenshot": "Mover44-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "IronGate2_GS"
+            ],
+            "shaders": [
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover45",
+            "review": "neutral_different_material_edge",
+            "status": "mesh_observed_only",
+            "screenshot": "Mover45-closed.png",
+            "openScreenshot": "Mover45-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "IronGate2_GS"
+            ],
+            "shaders": [
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover47",
+            "review": "neutral_different_material_edge",
+            "status": "mesh_observed_only",
+            "screenshot": "Mover47-closed.png",
+            "openScreenshot": "Mover47-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "IronGate2_GS"
+            ],
+            "shaders": [
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover48",
+            "review": "neutral_different_material_edge",
+            "status": "mesh_observed_only",
+            "screenshot": "Mover48-closed.png",
+            "openScreenshot": "Mover48-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "IronGate2_GS"
+            ],
+            "shaders": [
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover52",
+            "review": "neutral_same_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover52-closed.png",
+            "openScreenshot": "Mover52-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "SpongifyRug_SP",
+                "arch2_R2",
+                "arch2_R2",
+                "LumosStone"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "GridMover4",
+            "review": "secret_signal_only",
+            "status": "mesh_observed_only",
+            "screenshot": "",
+            "openScreenshot": "",
+            "sightCollider": "",
+            "openPose": "",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": false,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "FlipBlockShortA",
+                "LumosStone",
+                "arch2_R2"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "GridMover5",
+            "review": "secret_signal_only",
+            "status": "mesh_observed_only",
+            "screenshot": "",
+            "openScreenshot": "",
+            "sightCollider": "",
+            "openPose": "",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": false,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "FlipBlockShortA",
+                "LumosStone",
+                "arch2_R2"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "GridMover6",
+            "review": "secret_signal_only",
+            "status": "mesh_observed_only",
+            "screenshot": "",
+            "openScreenshot": "",
+            "sightCollider": "",
+            "openPose": "",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": false,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "FlipBlockShortA",
+                "LumosStone",
+                "arch2_R2"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover15",
+            "review": "neutral_same_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover15-closed.png",
+            "openScreenshot": "Mover15-open.png",
+            "sightCollider": "Mover15",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "Arch2_wooddoor_1",
+                "Arch2_wooddoor_1",
+                "LumosStone"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover17",
+            "review": "neutral_different_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover17-closed.png",
+            "openScreenshot": "Mover17-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "Arch2_wooddoor_1",
+                "Arch2_wooddoor_1",
+                "LumosStone"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover29",
+            "review": "neutral_different_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover29-closed.png",
+            "openScreenshot": "Mover29-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "Arch2_wooddoor_1",
+                "Arch2_wooddoor_1",
+                "LumosStone"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover35",
+            "review": "neutral_different_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover35-closed.png",
+            "openScreenshot": "Mover35-open.png",
+            "sightCollider": "Mover35",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "Arch2_wooddoor_1",
+                "Arch2_wooddoor_1",
+                "LumosStone"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover22",
+            "review": "neutral_same_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover22-closed.png",
+            "openScreenshot": "Mover22-open.png",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "Arch2_wooddoor_1",
+                "Arch2_wooddoor_1",
+                "LumosStone"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "Mover9",
+            "review": "neutral_same_material_edge",
+            "status": "closed_open_blend_observed",
+            "screenshot": "Mover9-closed.png",
+            "openScreenshot": "Mover9-open.png",
+            "sightCollider": "Mover9",
+            "openPose": "authored_open_key",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": true,
+            "closedSeamWeight": 1.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "Arch2_wooddoor_1",
+                "Arch2_wooddoor_1",
+                "LumosStone"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "GridMover8",
+            "review": "neutral_different_material_edge",
+            "status": "projection_streams_observed",
+            "screenshot": "GridMover8-placed.png",
+            "openScreenshot": "",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": false,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "LumosStone",
+                "FlipBlockShortA",
+                "FlipBlockShortA"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "GridMover9",
+            "review": "neutral_different_material_edge",
+            "status": "projection_streams_observed",
+            "screenshot": "GridMover9-placed.png",
+            "openScreenshot": "",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": true,
+            "uv2": true,
+            "hasBrushCollider": true,
+            "openingObserved": false,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "LumosStone",
+                "FlipBlockShortA",
+                "FlipBlockShortA"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        },
+        {
+            "mover": "GridMover10",
+            "review": "neutral_different_material_edge",
+            "status": "mesh_observed_only",
+            "screenshot": "GridMover10-placed.png",
+            "openScreenshot": "",
+            "sightCollider": "Ch6WizardCard",
+            "openPose": "",
+            "otherStates": [],
+            "rendering": true,
+            "bakedAtlas": false,
+            "uv2": false,
+            "hasBrushCollider": true,
+            "openingObserved": false,
+            "closedSeamWeight": 0.0,
+            "openSeamWeight": 0.0,
+            "textures": [
+                "LumosStone",
+                "FlipBlockShortA"
+            ],
+            "shaders": [
+                "HP2/MeshLighting",
+                "HP2/MeshLighting"
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "actor": "Mover4",
+            "property": "mover_attach_tag",
+            "value": "leftlamp",
+            "status": "no_serialized_target_in_level",
+            "knownTargets": "",
+            "selectedParent": "",
+            "actorLoaded": true
+        },
+        {
+            "actor": "Mover5",
+            "property": "mover_attach_tag",
+            "value": "rightlamp",
+            "status": "no_serialized_target_in_level",
+            "knownTargets": "",
+            "selectedParent": "",
+            "actorLoaded": true
+        }
+    ]
+}

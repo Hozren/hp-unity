@@ -3,6 +3,7 @@
 import argparse
 import csv
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from itertools import product
 import json
 import os
@@ -11,7 +12,6 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "Builds/Verification/CauldronAudit/Runtime"
 GRAND_STAIRCASE = "Grandstaircase_hub"
 HERMIONE_SCENE = f"{GRAND_STAIRCASE}-Hermione"
 
@@ -31,8 +31,8 @@ def fixture(entry):
     }
 
 
-def verify(trial, scene, placements):
-    directory = OUTPUT / str(trial) / scene
+def verify(trial, scene, placements, output):
+    directory = output / str(trial) / scene
     directory.mkdir(parents=True, exist_ok=True)
     hermione = scene == HERMIONE_SCENE
     map_name = GRAND_STAIRCASE if hermione else scene
@@ -66,6 +66,8 @@ def verify(trial, scene, placements):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scene", nargs="?", help="Run only this map or the Hermione scene")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    parser.add_argument("--output", type=Path, default=ROOT / "Verification/CauldronAudit/Runtime" / stamp)
     args = parser.parse_args()
     placements = {}
     with (ROOT / "cauldron_placements.csv").open(encoding="utf-8-sig", newline="") as stream:
@@ -78,7 +80,7 @@ def main():
             parser.error(f"Unknown scene {args.scene}")
         scenes = [args.scene]
     with ThreadPoolExecutor(max_workers=3) as pool:
-        results = list(pool.map(lambda case: verify(*case, placements), product((1, 2), scenes)))
+        results = list(pool.map(lambda case: verify(*case, placements, args.output.resolve()), product((1, 2), scenes)))
     for trial, scene, passed, log in results:
         print(trial, scene, "PASS" if passed else "FAIL", log)
     return 0 if all(result[2] for result in results) else 1

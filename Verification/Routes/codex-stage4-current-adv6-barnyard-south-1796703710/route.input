@@ -1,0 +1,24 @@
+wait 1.1
+speed 2
+hold -123.0 -2.10 28.90
+state
+shot fence-at-z29
+wait 0.65
+hold -117.05 -2.10 25.50
+state
+hold -123.0 -2.10 25.50
+state
+shot fence-at-z25
+wait 0.65
+hold -117.05 -2.10 21.40
+state
+hold -123.0 -2.10 21.40
+state
+shot fence-at-z21
+wait 0.65
+aim Padlock1
+wait 1.3
+waitdone 40
+state
+save
+stop

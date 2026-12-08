@@ -1,0 +1,197 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.065 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.390500 ms
+Campaign build 2026-12-08 23:52:39 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 510 mapped surfaces, 256x256 atlas, 25031 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Adv12Chamber.unr in GState000
+Fawkes Fawkes0 loop: Fawkes_eerie_music_loop
+MECH MAP Adv12Chamber.unr state=GState000
+MECH CMD tp 2.76 1.7 -14.45 pos=(0.01, 1.73, -93.19)
+MECH CMD lookat 0.96 2.85 -16.2 pos=(2.76, 1.70, -14.45)
+MECH LOOKAT (0.96, 2.85, -16.20) yaw=-134.2 pitch=-5.6
+MECH CMD wait .16 pos=(2.76, 1.70, -14.45)
+MECH CMD fxliquid pos=(2.76, 1.44, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH FX LIQUID Serpent_Fountain0 emits=False live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH FX LIQUID Serpent_Fountain3 emits=False live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH FX LIQUID Serpent_Fountain4 emits=False live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH FX LIQUID WaterDripCOS1 emits=True live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH FX LIQUID Serpent_Fountain1 emits=False live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH FX LIQUID Serpent_Fountain2 emits=False live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH CMD wait .23 pos=(2.76, 1.44, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, 0.38, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH FX LIQUID WaterDripCOS1 emits=True live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH CMD wait .23 pos=(2.76, 0.38, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -1.49, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH FX LIQUID WaterDripCOS1 emits=True live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH CMD wait .23 pos=(2.76, -1.49, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -4.18, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH FX LIQUID WaterDripCOS1 emits=True live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH CMD wait .23 pos=(2.76, -4.18, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH FX LIQUID WaterDripCOS1 emits=True live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+Mover Mover3 (ChamberDoor) reached key 1 at (0.00, 0.00, -21.54)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH FX LIQUID WaterDripCOS1 emits=True live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH CMD shot drip-4 pos=(2.76, -6.98, -14.45)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\LiquidParticles\Adv12Chamber\1\drip-4.png
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=1 hanging=1 vertices=4 tailRatio=0.000
+MECH FX LIQUID WaterDripCOS1 emits=True live=1 hanging=1 vertices=4 tailRatio=0.000
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH WAIT health=100 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=1 hanging=1 vertices=4 tailRatio=0.000
+MECH FX LIQUID WaterDripCOS1 emits=True live=1 hanging=1 vertices=4 tailRatio=0.000
+MECH CMD shot drip-6 pos=(2.76, -6.98, -14.45)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\LiquidParticles\Adv12Chamber\1\drip-6.png
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=1 hanging=0 vertices=4 tailRatio=2.346
+MECH FX LIQUID WaterDripCOS1 emits=True live=1 hanging=0 vertices=4 tailRatio=6.946
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=1 hanging=0 vertices=4 tailRatio=19.933
+MECH FX LIQUID WaterDripCOS1 emits=True live=1 hanging=0 vertices=4 tailRatio=22.448
+MECH CMD shot drip-8 pos=(2.76, -6.98, -14.45)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\LiquidParticles\Adv12Chamber\1\drip-8.png
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=1 hanging=0 vertices=4 tailRatio=33.069
+MECH FX LIQUID WaterDripCOS1 emits=True live=1 hanging=0 vertices=4 tailRatio=35.188
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=1 hanging=0 vertices=4 tailRatio=43.873
+MECH FX LIQUID WaterDripCOS1 emits=True live=1 hanging=0 vertices=4 tailRatio=45.798
+MECH CMD shot drip-10 pos=(2.76, -6.98, -14.45)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\LiquidParticles\Adv12Chamber\1\drip-10.png
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=2 hanging=1 vertices=8 tailRatio=54.400
+MECH FX LIQUID WaterDripCOS1 emits=True live=2 hanging=1 vertices=8 tailRatio=56.189
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=2 hanging=1 vertices=8 tailRatio=63.692
+MECH FX LIQUID WaterDripCOS1 emits=True live=2 hanging=1 vertices=8 tailRatio=65.387
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH WAIT health=100 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=2 hanging=1 vertices=8 tailRatio=72.537
+MECH FX LIQUID WaterDripCOS1 emits=True live=2 hanging=1 vertices=8 tailRatio=74.158
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=2 hanging=0 vertices=8 tailRatio=81.015
+MECH FX LIQUID WaterDripCOS1 emits=True live=2 hanging=0 vertices=8 tailRatio=82.577
+MECH CMD shot drip-14 pos=(2.76, -6.98, -14.45)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\LiquidParticles\Adv12Chamber\1\drip-14.png
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=2 hanging=0 vertices=8 tailRatio=89.704
+MECH FX LIQUID WaterDripCOS1 emits=True live=2 hanging=0 vertices=8 tailRatio=91.212
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=2 hanging=0 vertices=8 tailRatio=97.622
+MECH FX LIQUID WaterDripCOS1 emits=True live=2 hanging=0 vertices=8 tailRatio=99.088
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=3 hanging=1 vertices=12 tailRatio=105.325
+MECH FX LIQUID WaterDripCOS1 emits=True live=3 hanging=1 vertices=12 tailRatio=106.753
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=2 hanging=1 vertices=8 tailRatio=59.300
+MECH FX LIQUID WaterDripCOS1 emits=True live=3 hanging=1 vertices=12 tailRatio=114.237
+MECH CMD wait .23 pos=(2.76, -6.98, -14.45)
+MECH CMD fxliquid WaterDrip pos=(2.76, -6.98, -14.45)
+MECH FX LIQUID WaterDripCOS0 emits=True live=2 hanging=1 vertices=8 tailRatio=68.344
+MECH FX LIQUID WaterDripCOS1 emits=True live=3 hanging=1 vertices=12 tailRatio=121.554
+MECH CMD tp -1.15 1.45 -4.8 pos=(2.76, -6.98, -14.45)
+MECH CMD lookat -2.3 1.35 0.1 pos=(-1.15, 1.45, -4.80)
+MECH LOOKAT (-2.30, 1.35, 0.10) yaw=-13.2 pitch=-16.6
+MECH CMD fxemit SpewRiddlesInkNOT on pos=(-1.15, 1.41, -4.80)
+MECH FX EMIT SpewRiddlesInkNOT on handled=True
+MECH CMD fxemit SpewEyeGooNot on pos=(-1.15, 1.41, -4.80)
+MECH FX EMIT SpewEyeGooNot on handled=True
+MECH CMD fxemit SpewEyeGoo2Not on pos=(-1.15, 1.41, -4.80)
+MECH FX EMIT SpewEyeGoo2Not on handled=True
+MECH CMD fxemit SpewEyeGoo on pos=(-1.15, 1.41, -4.80)
+MECH FX EMIT SpewEyeGoo on handled=True
+MECH CMD fxemit SpewEyeGoo2 on pos=(-1.15, 1.41, -4.80)
+MECH FX EMIT SpewEyeGoo2 on handled=True
+MECH CMD wait .55 pos=(-1.15, 1.41, -4.80)
+MECH WAIT health=100 pos=(-1.15, 0.35, -4.80)
+MECH CMD fxliquid pos=(-1.15, -1.94, -4.80)
+MECH FX LIQUID WaterDripCOS0 emits=True live=2 hanging=0 vertices=0 tailRatio=0.000
+MECH FX LIQUID Serpent_Fountain0 emits=True live=145 hanging=0 vertices=580 tailRatio=9.805
+MECH FX LIQUID Serpent_Fountain3 emits=True live=28 hanging=0 vertices=112 tailRatio=6.698
+MECH FX LIQUID Serpent_Fountain4 emits=True live=27 hanging=0 vertices=108 tailRatio=5.486
+MECH FX LIQUID WaterDripCOS1 emits=True live=3 hanging=0 vertices=4 tailRatio=129.867
+MECH FX LIQUID Serpent_Fountain1 emits=True live=11 hanging=0 vertices=44 tailRatio=2.906
+MECH FX LIQUID Serpent_Fountain2 emits=True live=11 hanging=0 vertices=44 tailRatio=2.846
+MECH CMD shot fluids-running pos=(-1.15, -1.94, -4.80)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\LiquidParticles\Adv12Chamber\1\fluids-running.png
+MECH CMD fxemit SpewRiddlesInkNOT off pos=(-1.15, -1.94, -4.80)
+MECH FX EMIT SpewRiddlesInkNOT off handled=True
+MECH CMD fxemit SpewEyeGooNot off pos=(-1.15, -1.94, -4.80)
+MECH FX EMIT SpewEyeGooNot off handled=True
+MECH CMD fxemit SpewEyeGoo2Not off pos=(-1.15, -1.94, -4.80)
+MECH FX EMIT SpewEyeGoo2Not off handled=True
+MECH CMD fxemit SpewEyeGoo off pos=(-1.15, -1.94, -4.80)
+MECH FX EMIT SpewEyeGoo off handled=True
+MECH CMD fxemit SpewEyeGoo2 off pos=(-1.15, -1.94, -4.80)
+MECH FX EMIT SpewEyeGoo2 off handled=True
+MECH CMD wait .03 pos=(-1.15, -1.94, -4.80)
+MECH CMD fxliquid Serpent pos=(-1.15, -2.44, -4.80)
+MECH FX LIQUID Serpent_Fountain0 emits=False live=152 hanging=0 vertices=564 tailRatio=9.225
+MECH FX LIQUID Serpent_Fountain3 emits=False live=30 hanging=0 vertices=120 tailRatio=7.208
+MECH FX LIQUID Serpent_Fountain4 emits=False live=30 hanging=0 vertices=120 tailRatio=6.343
+MECH FX LIQUID Serpent_Fountain1 emits=False live=11 hanging=0 vertices=44 tailRatio=3.474
+MECH FX LIQUID Serpent_Fountain2 emits=False live=12 hanging=0 vertices=48 tailRatio=3.252
+MECH CMD shot fluids-tails pos=(-1.15, -2.44, -4.80)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\LiquidParticles\Adv12Chamber\1\fluids-tails.png
+MECH CMD wait 1.25 pos=(-1.15, -2.44, -4.80)
+MECH CMD fxliquid Serpent pos=(-1.15, -6.98, -4.80)
+MECH FX LIQUID Serpent_Fountain0 emits=False live=152 hanging=0 vertices=336 tailRatio=9.127
+MECH FX LIQUID Serpent_Fountain3 emits=False live=10 hanging=0 vertices=40 tailRatio=10.062
+MECH FX LIQUID Serpent_Fountain4 emits=False live=8 hanging=0 vertices=32 tailRatio=9.659
+MECH FX LIQUID Serpent_Fountain1 emits=False live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH FX LIQUID Serpent_Fountain2 emits=False live=0 hanging=0 vertices=0 tailRatio=0.000
+MECH CMD stop pos=(-1.15, -6.98, -4.80)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

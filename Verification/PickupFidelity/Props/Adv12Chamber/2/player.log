@@ -1,0 +1,74 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.067 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.597000 ms
+Campaign build 2026-12-08 23:13:39 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 510 mapped surfaces, 256x256 atlas, 25031 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Adv12Chamber.unr in GState000
+Fawkes Fawkes0 loop: Fawkes_eerie_music_loop
+MECH MAP Adv12Chamber.unr state=GState000
+MECH CMD wait .2 pos=(0.01, 1.73, -93.19)
+MECH CMD beans pos=(0.01, 1.39, -93.19)
+MECH BEANS 0
+MECH CMD tp 15.933372 -2.344800 -45.518325 pos=(0.01, 1.39, -93.19)
+MECH CMD lookat 17.933372 -2.844800 -45.518325 pos=(15.93, -2.34, -45.52)
+MECH LOOKAT (17.93, -2.84, -45.52) yaw=90.0 pitch=-43.5
+MECH CMD shot 0-before pos=(15.93, -2.10, -45.52)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-hud-pickup-b_95o83r\0-before.png
+MECH CMD tp 17.933372 -2.664800 -45.518325 pos=(15.93, -2.10, -45.52)
+MECH CMD wait .06 pos=(17.93, -2.66, -45.52)
+MECH CMD shot 0-flight pos=(17.93, -2.10, -45.52)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-hud-pickup-b_95o83r\0-flight.png
+MECH CMD wait .35 pos=(17.93, -2.10, -45.52)
+Potion ingredient Adv12Chamber/FlobberwormMucus12 bark=0 mucus=1
+MECH CMD shot 0-after pos=(17.93, -2.10, -45.52)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-hud-pickup-b_95o83r\0-after.png
+MECH CMD beans pos=(17.93, -2.10, -45.52)
+MECH BEANS 0
+MECH CMD tp 13.988626 -2.344800 -48.275044 pos=(17.93, -2.10, -45.52)
+MECH CMD lookat 15.988626 -2.844800 -48.275044 pos=(13.99, -2.34, -48.28)
+MECH LOOKAT (15.99, -2.84, -48.28) yaw=90.0 pitch=-43.5
+MECH CMD shot 1-before pos=(13.99, -2.10, -48.28)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-hud-pickup-b_95o83r\1-before.png
+MECH CMD tp 15.988626 -2.664800 -48.275044 pos=(13.99, -2.10, -48.28)
+MECH CMD wait .06 pos=(15.99, -2.66, -48.28)
+MECH CMD shot 1-flight pos=(15.99, -2.10, -48.28)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-hud-pickup-b_95o83r\1-flight.png
+MECH CMD wait .35 pos=(15.99, -2.10, -48.28)
+Potion ingredient Adv12Chamber/WiggentreeBark12 bark=1 mucus=1
+MECH CMD shot 1-after pos=(15.99, -2.10, -48.28)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-hud-pickup-b_95o83r\1-after.png
+MECH CMD beans pos=(15.99, -2.10, -48.28)
+MECH BEANS 0
+MECH CMD stop pos=(15.99, -2.10, -48.28)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

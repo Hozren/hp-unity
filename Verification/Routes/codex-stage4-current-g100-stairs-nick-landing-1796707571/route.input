@@ -1,0 +1,17 @@
+wait 1
+waitdone 20
+speed 2
+hold -132.40 23.91 -33.10
+state
+shot g100-first-stair-end
+wait 0.45
+hold -136.90 23.91 -33.10
+state
+shot g100-nick-landing
+wait 0.45
+hold -139.00 23.91 -31.70
+state
+shot g100-nick-landing-turn
+wait 0.55
+save
+stop

@@ -1,0 +1,54 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.359400 ms
+Campaign build 2026-12-08 23:35:26 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 1895 mapped surfaces, 512x1024 atlas, 115584 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map PrivetDr.unr in GState000
+MECH MAP PrivetDr.unr state=GState000
+MECH CMD tp 51.53338 45.57236 -12.23863 pos=(15.85, 18.29, -42.27)
+NPC spawn CreatureGenerator1 CreatureGenerator1_GOldMaleGry2_0 class=GOldMaleGry2 at=(18.992, 0.546, 164.620)
+NPC spawn CreatureGenerator3 CreatureGenerator3_GOldMaleGry2_0 class=GOldMaleGry2 at=(21.827, 5.728, 167.523)
+NPC spawn CreatureGenerator4 CreatureGenerator4_GMaleRav2_0 class=GMaleRav2 at=(2.300, 0.546, 174.897)
+MECH CMD lookat 48.03338 44.92236 -12.23863 pos=(51.53, 45.57, -12.24)
+MECH LOOKAT (48.03, 44.92, -12.24) yaw=-90.0 pitch=-30.3
+MECH CMD wait .9 pos=(51.53, 45.57, -12.24)
+MECH CMD mapfx pos=(51.53, 42.80, -12.24)
+MECH MAP FX CloudPuffs0 emits=True live=0 euler=(0.00, 298.65, 0.00)
+MECH CMD shot ambient-a pos=(51.53, 42.80, -12.24)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-placed-particles-ne4fc35g\ambient-a.png
+MECH CMD wait .4 pos=(51.53, 42.80, -12.24)
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+MECH CMD shot ambient-b pos=(51.53, 38.13, -12.24)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-placed-particles-ne4fc35g\ambient-b.png
+MECH CMD stop pos=(51.53, 38.13, -12.24)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

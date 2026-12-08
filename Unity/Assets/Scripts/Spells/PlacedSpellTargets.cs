@@ -6,6 +6,7 @@ using Hp2.Cutscenes;
 using Hp2.Models;
 using Hp2.Music;
 using Hp2.Packages;
+using Hp2.Preview;
 using UnityEngine;
 
 namespace Hp2.Spells
@@ -154,7 +155,7 @@ namespace Hp2.Spells
 
 
         internal static void Install(UnrealPackage map, Transform root, SpellInteraction spells,
-            Func<string, bool> dispatch, string stateAtLoad, CampaignState state, Dictionary<string, Transform> moverAttachments)
+            Func<string, bool> dispatch, string stateAtLoad, CampaignState state, MapMoverAttachments moverAttachments)
         {
             var settings = new MapLightSettings(map);
             var pickups = MapBeanPickups.Install(map, root, state, settings, stateAtLoad);
@@ -204,8 +205,10 @@ namespace Hp2.Spells
                 {
                     obj.patrolPoints = points;
                     obj.patrolTarget = data.FirstPatrolPoint;
-                    if (!string.IsNullOrEmpty(data.Tag) && moverAttachments.TryGetValue(data.Tag, out obj.authoredBase))
+                    obj.authoredBase = moverAttachments ? moverAttachments.GetParent(actor) : null;
+                    if (obj.authoredBase)
                     {
+                        moverAttachments.DisableTransformFollow(actor);
                         obj.attached = true;
                         obj.baseMover = obj.authoredBase.GetComponent<Hp2.Preview.ToggleMover>();
                         obj.baseOffset = obj.authoredBase.InverseTransformPoint(placed.position);
@@ -224,7 +227,9 @@ namespace Hp2.Spells
                 }
                 if (type == Reaction.Chest) model.SetIdle(data.Opened ? "End" : "Start");
                 if (type == Reaction.Cauldron && data.Opened) model.SetIdle("tipped");
-                spells.Register(actor, data, obj.Hit, () => placed.position, () => placed && placed.gameObject.activeInHierarchy && !data.Opened);
+                Func<Quaternion> hitRotation = moverAttachments && moverAttachments.GetParent(actor) ? () => placed.rotation : null;
+                spells.Register(actor, data, obj.Hit, () => placed.position,
+                    () => placed && placed.gameObject.activeInHierarchy && !data.Opened, hitRotation);
             }
         }
 

@@ -238,9 +238,10 @@ namespace Hp2.Cutscenes
             host.dispatchTrigger = trigger;
             host.state = state;
             host.actorPaths = new CutsceneActorPaths(map);
-            host.marks = new CutsceneMarks(map);
+            host.marks = new CutsceneMarks(map, root.GetComponent<Hp2.Preview.MapMoverAttachments>());
             host.cameraMap = map;
             host.cameraRig = root.gameObject.AddComponent<CutsceneCamera>();
+            host.cameraRig.SetMarks(host.marks);
             if (root.TryGetComponent<Hp2.Preview.MapSceneContents>(out var scene))
                 HousePointPlaques.Install(map, scene.Bsp, root, state);
             host.characters = root.GetComponent<CutActorRegistry>();

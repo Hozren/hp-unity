@@ -35,6 +35,8 @@ namespace Hp2.Preview
         private CharacterController player;
         private MapSoundEffects sounds;
         private MapMoverTouches moverTouches;
+        private MapMoverAttachments attachments;
+        private MapMoverAttachments Attachments => attachments ??= GetComponent<MapMoverAttachments>();
         private Func<string,bool> send;
         [Serializable] private sealed class Saved
         {
@@ -54,9 +56,13 @@ namespace Hp2.Preview
         {
             var saved=new Saved();
             foreach(var s in switches){saved.inside.Add(s.Inside);saved.used.Add(s.Used);}
-            foreach(var p in platforms) saved.platforms.Add(new PlatformSave {name=p.Root.name,position=p.Root.localPosition,
-                rotation=p.Root.localRotation,from=p.From,fromRotation=p.FromRotation,toRotation=p.ToRotation,current=p.Current,
-                next=p.Next,goal=p.Goal,unit=p.UnitTime,duration=p.Duration,time=p.Time,moving=p.Moving,pending=p.Pending});
+            foreach(var p in platforms)
+            {
+                var pose = NativePose(p);
+                saved.platforms.Add(new PlatformSave {name=p.Root.name,position=pose.position,
+                    rotation=pose.rotation,from=p.From,fromRotation=p.FromRotation,toRotation=p.ToRotation,current=p.Current,
+                    next=p.Next,goal=p.Goal,unit=p.UnitTime,duration=p.Duration,time=p.Time,moving=p.Moving,pending=p.Pending});
+            }
             return JsonUtility.ToJson(saved);
         }
         public void RestoreCheckpoint(string data)
@@ -67,12 +73,21 @@ namespace Hp2.Preview
             {
                 var p=platforms.Find(item=>item.Root.name==row.name);
                 if(p==null)continue;
-                p.Root.localPosition=row.position; p.Root.localRotation=row.rotation; p.From=row.from; p.FromRotation=row.fromRotation;
+                SetPose(p, row.position, row.rotation); p.From=row.from; p.FromRotation=row.fromRotation;
                 p.ToRotation=row.toRotation; p.Current=row.current; p.Next=row.next; p.Goal=row.goal; p.UnitTime=row.unit;
                 p.Duration=row.duration; p.Time=row.time; p.Moving=row.moving; p.Pending=row.pending;
                 if(p.Moving && p.Data.Elevator.AmbientMove!=0 && sounds)
                 { p.Ambient=Speaker(p.Root);sounds.PlayLoop(p.Ambient,p.Data.Elevator.AmbientMove); }
             }
+        }
+
+        private Pose NativePose(Platform platform) => Attachments ? Attachments.NativePose(platform.Root)
+            : new Pose(platform.Root.localPosition, platform.Root.localRotation);
+
+        private void SetPose(Platform platform, Vector3 position, Quaternion rotation)
+        {
+            if (Attachments) Attachments.Move(platform.Root, position, rotation);
+            else platform.Root.SetLocalPositionAndRotation(position, rotation);
         }
 
         internal static MapElevators Install(UnrealPackage map, Transform root, string state, Func<string,bool> send)
@@ -120,7 +135,8 @@ namespace Hp2.Preview
                     Orientation=keys.BaseRotation ?? (keys.PlacedRotation ?? data.Rotation.eulerAngles)-keys.Rotations[data.KeyNum]};
                 actor.localPosition=platform.Origin+keys.Positions[data.KeyNum];
                 actor.localRotation=Quaternion.Euler(platform.Orientation+keys.Rotations[data.KeyNum]);
-                platform.Surface=MoverBrush.Create(map,e,data,actor);
+                var closed = new Pose(platform.Origin + keys.Positions[0], Quaternion.Euler(platform.Orientation + keys.Rotations[0]));
+                platform.Surface=MoverBrush.Create(map,e,data,actor,closed);
                 result.platforms.Add(platform);
             }
             return result;
@@ -162,7 +178,8 @@ namespace Hp2.Preview
             {
                 var keys=platform.Data.Elevator;
                 int key=trigger.Elevator.GotoKey;
-                if (!string.Equals(trigger.Event,platform.Data.Tag,StringComparison.OrdinalIgnoreCase) ||
+                if ((Attachments && Attachments.IsPassive(platform.Root)) ||
+                    !string.Equals(trigger.Event,platform.Data.Tag,StringComparison.OrdinalIgnoreCase) ||
                     platform.Moving || key==platform.Current || (uint)key>=keys.Positions.Length) continue;
                 platform.Goal=key;
                 platform.UnitTime=keys.TriggerTime==true ? trigger.MoveTime / Mathf.Abs(key-platform.Current) : platform.Data.MoveTime;
@@ -178,7 +195,7 @@ namespace Hp2.Preview
             p.Next=keys.Straight==true ? p.Goal : p.Current+step;
             p.Time=0;
             p.Duration=Mathf.Max(.005f,p.UnitTime * (keys.KeepDirection==true ? 1 : Mathf.Abs(p.Next-p.Current)));
-            p.From=p.Root.localPosition;
+            p.From=NativePose(p).position;
             p.FromRotation=p.Orientation+keys.Rotations[p.Current];
             p.ToRotation=p.Orientation+keys.Rotations[p.Next];
             if (keys.KeepDirection==true && p.Next==0 && p.Current==p.Data.NumKeys-1)
@@ -242,6 +259,7 @@ namespace Hp2.Preview
             }
             foreach (var p in platforms)
             {
+                if (Attachments && Attachments.IsPassive(p.Root)) continue;
                 if (p.Pending)
                 {
                     p.Pending=false;
@@ -254,7 +272,8 @@ namespace Hp2.Preview
         private void Advance(Platform p,float delta)
         {
             var keys=p.Data.Elevator;
-            bool carry = PreviewMovement.TryGetPlatformContact(player, p.Surface, out var position);
+            bool carry = Attachments ? Attachments.TryGetCarriedRider(p.Root, player, p.Surface, out var position)
+                : PreviewMovement.TryGetPlatformContact(player, p.Surface, out position);
             Vector3 local = carry ? p.Root.InverseTransformPoint(position) : default;
             while (p.Moving && delta>0)
             {
@@ -263,8 +282,8 @@ namespace Hp2.Preview
                 delta-=elapsed;
                 float t=Mathf.Min(p.Time/p.Duration,1f);
                 if (keys.Glide==1) t=t*t*(3f-2f*t);
-                p.Root.localPosition=Vector3.LerpUnclamped(p.From,p.Origin+keys.Positions[p.Next],t);
-                p.Root.localRotation=Quaternion.Euler(Vector3.LerpUnclamped(p.FromRotation,p.ToRotation,t));
+                SetPose(p, Vector3.LerpUnclamped(p.From,p.Origin+keys.Positions[p.Next],t),
+                    Quaternion.Euler(Vector3.LerpUnclamped(p.FromRotation,p.ToRotation,t)));
                 if (p.Time<p.Duration) break;
                 bool descending=p.Next<p.Current;
                 p.Current=p.Next;

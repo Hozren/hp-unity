@@ -41,8 +41,11 @@ namespace Hp2.Player
             {
                 if (previous.TryGetValue(key, out var data)) item.RestoreCheckpoint(data);
             }
+            var attachments = root.GetComponent<MapMoverAttachments>();
+            attachments?.BeginRestore();
             Restore("map", map);
             Visit(root, "", Restore);
+            attachments?.FinishRestore();
             Physics.SyncTransforms();
         }
 

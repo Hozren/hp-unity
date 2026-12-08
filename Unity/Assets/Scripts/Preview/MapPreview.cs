@@ -102,6 +102,7 @@ namespace Hp2.Preview
                 var nextSounds = MapSoundEffects.Install(package, next.transform, State.Current);
                 var nextTransformation = HarryTransformation.Install(package, next.transform, State, nextParticles);
                 var nextElevators = MapElevators.Install(package, next.transform, stateAtLoad, SendTrigger);
+                var nextAttachments = MapMoverAttachments.Prepare(package, next.transform);
                 PicturePuzzleTriggers.Install(package,next.transform,stateAtLoad,nextElevators,SendTrigger);
                 var nextMusic = MapMusic.Install(package, next.transform, tag => SendTrigger(tag), stateAtLoad);
                 if (playCampaign) SleepingGoyle.Install(package, next.transform, stateAtLoad, nextMusic, exit => Request(exit));
@@ -116,6 +117,7 @@ namespace Hp2.Preview
                 FawkesAudio.Install(package, next.transform, animalSettings, stateAtLoad);
                 MixingCauldrons.Install(package, next.transform, State, SendTrigger);
                 ChallengeStarPickups.Install(package, next.transform, stateAtLoad, nextDirector, SendTrigger);
+                nextAttachments.Complete();
                 if (current)
                 {
                     Hp2.Player.CampaignSaves.FinishEntry(this);

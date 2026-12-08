@@ -21,10 +21,10 @@ namespace Hp2.Cutscenes
         internal sealed class Move
         {
             public Vector3 Start, End, Offset;
-            public string ActorName, Cue;
+            public string ActorName, MarkName, Cue;
             public string[] PathArgs;
             public int PathIndex, Track;
-            public bool Relative, StayLocked;
+            public bool Relative, StayLocked, MarkRelativeOffset;
             public bool Present, HasCompletion;
             public float Seconds, Elapsed;
             public Ease Curve;
@@ -44,6 +44,8 @@ namespace Hp2.Cutscenes
         }
 
         private Camera gameplay, shot;
+        private CutsceneMarks marks;
+        internal void SetMarks(CutsceneMarks source) => marks = source;
         private bool zooming, zoomEase;
         private double zoomStart;
         private float zoomFrom, zoomTo, zoomSeconds;
@@ -507,7 +509,15 @@ namespace Hp2.Cutscenes
                     attachment.Actor = subject.transform.parent;
                     attachment.ActorName = anchorName;
                 }
-                else if (!marks.TryPose(anchorName, out attachment.End, out anchorRotation)) return false;
+                else
+                {
+                    if (!marks.TryPose(anchorName, out attachment.End, out anchorRotation, out bool followsMover)) return false;
+                    if (followsMover)
+                    {
+                        attachment.MarkName = anchorName;
+                        attachment.MarkRelativeOffset = true;
+                    }
+                }
                 for (int i = op + 1; i < words.Length; i++)
                 {
                     var pair = words[i].Split('=');
@@ -520,7 +530,7 @@ namespace Hp2.Cutscenes
                         default: return false;
                     }
                 }
-                if (!attachment.Actor) attachment.Offset = anchorRotation * attachment.Offset;
+                if (!attachment.Actor && !attachment.MarkRelativeOffset) attachment.Offset = anchorRotation * attachment.Offset;
                 ReplaceMove(ref targetMove, attachment);
                 Advance(clock);
                 return true;
@@ -577,13 +587,14 @@ namespace Hp2.Cutscenes
             Transform actor = null;
             Vector3 point;
             Quaternion rotation;
+            bool followsMark = false;
             if (models && models.TryFindCameraTarget(name, out var character))
             {
                 actor = character.transform.parent;
                 point = actor.position;
                 rotation = actor.rotation;
             }
-            else if (!marks.TryPose(name, out point, out rotation))
+            else if (!marks.TryPose(name, out point, out rotation, out followsMark))
             {
                 if (action != "flyto") return false;
                 // HPawn.CutCommand_FlyTo sends its completion cue even when the named actor is absent.
@@ -627,8 +638,17 @@ namespace Hp2.Cutscenes
                     default: return false;
                 }
             }
-            if (!fixedOffset) move.Offset = rotation * move.Offset;
-            if (!actor && move.Relative) move.Offset = rotation * move.Offset;
+            if (followsMark)
+            {
+                move.MarkName = name;
+                move.MarkRelativeOffset = move.Relative && !fixedOffset;
+                if (!fixedOffset && !move.MarkRelativeOffset) move.Offset = rotation * move.Offset;
+            }
+            else
+            {
+                if (!fixedOffset) move.Offset = rotation * move.Offset;
+                if (!actor && move.Relative) move.Offset = rotation * move.Offset;
+            }
             if (speed > 0) move.Seconds = Vector3.Distance(move.Start, point) / speed;
             if (snap) move.Seconds = 0;
             if (target) ReplaceMove(ref targetMove, move);
@@ -768,7 +788,7 @@ namespace Hp2.Cutscenes
 
         }
 
-        private static Vector3 Sample(ref Move move, double now)
+        private Vector3 Sample(ref Move move, double now)
         {
             if (move.Path != null)
             {
@@ -797,7 +817,14 @@ namespace Hp2.Cutscenes
                     break;
             }
             Vector3 destination = move.Actor ? move.Actor.position : move.End;
-            destination += move.Actor && move.Relative ? move.Actor.rotation * move.Offset : move.Offset;
+            var offset = move.Actor && move.Relative ? move.Actor.rotation * move.Offset : move.Offset;
+            if (marks != null && !string.IsNullOrEmpty(move.MarkName) &&
+                marks.TryPose(move.MarkName, out var position, out var rotation))
+            {
+                destination = position;
+                if (move.MarkRelativeOffset) offset = rotation * move.Offset;
+            }
+            destination += offset;
             Vector3 value = Vector3.Lerp(move.Start, destination, blend);
             if (t >= 1f)
             {

@@ -16,6 +16,10 @@ namespace Hp2.Spells
         private bool moving, used;
         private AudioSource sound;
         private MapSoundEffects sounds;
+        private MapMoverAttachments attachments;
+
+        private Pose NativePose => attachments ? attachments.NativePose(transform)
+            : new Pose(transform.localPosition, transform.localRotation);
 
         internal static void Install(UnrealPackage map, Transform root, SpellInteraction spells, string stateAtLoad)
         {
@@ -29,6 +33,7 @@ namespace Hp2.Spells
                 mover.transform.localPosition = data.Position;
                 mover.transform.localRotation = data.Rotation;
                 mover.data = data;
+                mover.attachments = root.GetComponent<MapMoverAttachments>();
                 mover.brush = MoverBrush.Create(map, actor, data, mover.transform);
                 mover.sounds = root.GetComponent<MapSoundEffects>();
                 mover.sound = mover.gameObject.AddComponent<AudioSource>();
@@ -52,7 +57,7 @@ namespace Hp2.Spells
         }
 
         public string CaptureCheckpoint() => JsonUtility.ToJson(new Snapshot {
-            position = transform.position, start = start, destination = destination, progress = progress,
+            position = NativePose.position, start = start, destination = destination, progress = progress,
             delay = Mathf.Max(0, delayUntil - Time.time), cooldown = Mathf.Max(0, nextBump - Time.time),
             used = used, moving = moving, fallSpeed = fallSpeed
         });
@@ -60,7 +65,7 @@ namespace Hp2.Spells
         public void RestoreCheckpoint(string json)
         {
             var saved = JsonUtility.FromJson<Snapshot>(json);
-            transform.position = saved.position;
+            Move(saved.position);
             start = saved.start;
             destination = saved.destination;
             progress = saved.progress;
@@ -71,11 +76,31 @@ namespace Hp2.Spells
             nextBump = Time.time + saved.cooldown;
         }
 
+        private Vector3 ToNative(Vector3 world)
+        {
+            var mapPoint = new Pose(transform.parent.InverseTransformPoint(world), transform.localRotation);
+            return attachments ? attachments.NativePose(transform, mapPoint).position : mapPoint.position;
+        }
+
+        private Vector3 ToWorld(Vector3 native)
+        {
+            var pose = new Pose(native, NativePose.rotation);
+            if (attachments) pose = attachments.ProjectPose(transform, pose);
+            return transform.parent.TransformPoint(pose.position);
+        }
+
+        private void Move(Vector3 native)
+        {
+            if (attachments) attachments.Move(transform, native, NativePose.rotation);
+            else transform.localPosition = native;
+        }
+
         private void Bump(Ray projectile)
         {
-            if (moving || fallSpeed > 0f || (used && data.OnceOnly) || Time.time < nextBump) return;
-            start = transform.position;
-            Vector3 push = Vector3.ProjectOnPlane(start - projectile.origin, Vector3.up);
+            if ((attachments && attachments.IsPassive(transform)) || moving || fallSpeed > 0f ||
+                (used && data.OnceOnly) || Time.time < nextBump) return;
+            start = NativePose.position;
+            Vector3 push = Vector3.ProjectOnPlane(start - ToNative(projectile.origin), Vector3.up);
             if (push.sqrMagnitude < .0001f) return;
             if (data.OmniGridMover)
             {
@@ -131,11 +156,12 @@ namespace Hp2.Spells
                 drop = Mathf.Min(drop, bounds.min.y - hit.point.y);
                 fallSpeed = 0f;
             }
-            if (Mathf.Abs(drop) > .0001f) transform.position += Vector3.down * drop;
+            if (Mathf.Abs(drop) > .0001f) Move(ToNative(transform.position + Vector3.down * drop));
         }
 
         private void Update()
         {
+            if (attachments && attachments.IsPassive(transform)) return;
             if (!moving)
             {
                 if (used && brush) SettleOnFloor();
@@ -143,7 +169,7 @@ namespace Hp2.Spells
             }
             if (Time.time < delayUntil) return;
             progress = data.MoveTime > 0 ? Mathf.Clamp01(progress + Time.deltaTime / data.MoveTime) : 1;
-            Vector3 point = Vector3.Lerp(start, destination, progress);
+            Vector3 point = ToWorld(Vector3.Lerp(start, destination, progress));
             Vector3 displacement = point - transform.position;
             float distance = displacement.magnitude;
             if (distance > 0)
@@ -159,7 +185,7 @@ namespace Hp2.Spells
                     distance = Mathf.Min(distance, Mathf.Max(0, hit.distance - inset));
                     if (distance < displacement.magnitude) progress = 1f;
                 }
-                transform.position += direction * distance;
+                Move(ToNative(transform.position + direction * distance));
             }
             if (progress < 1f) return;
             moving = false;

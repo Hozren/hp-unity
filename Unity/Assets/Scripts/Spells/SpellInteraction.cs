@@ -26,11 +26,21 @@ namespace Hp2.Spells
             public Action<Ray> Bump;
             public Func<double, bool> OnHit;
             public Func<Vector3> GetPosition;
+            public Func<Quaternion> GetRotation;
+            public Func<Pose> GetAttachedPose;
             public Func<bool> IsActive;
-            public Vector3 Position => GetPosition == null ? Data.Position : GetPosition();
+            public Pose Pose => GetAttachedPose != null ? GetAttachedPose() : new Pose(
+                GetPosition == null ? Data.Position : GetPosition(), GetRotation == null ? Data.Rotation : GetRotation());
+            public Vector3 Position => Pose.position;
             public bool Available => !Spent && (IsActive == null || IsActive());
             public Func<Vector3> PaintedMark;
-            public Vector3 CursorOffset;
+            public Vector3 CursorOffsetAtTarget { get; private set; }
+            public Vector3 CursorOffset
+            {
+                get => ToWorldOffset(CursorOffsetAtTarget);
+                set => CursorOffsetAtTarget = GetAttachedPose == null ? value : Quaternion.Inverse(Pose.rotation) * value;
+            }
+            public Vector3 ToWorldOffset(Vector3 local) => GetAttachedPose == null ? local : Pose.rotation * local;
             public bool Spent;
             public double? LastHit;
         }
@@ -70,10 +80,10 @@ namespace Hp2.Spells
         private SpellCursorFx cursor;
 
         public void Register(PackageExport actor, ActorProperties properties, Func<double, bool> onHit,
-            Func<Vector3> getPosition = null, Func<bool> isActive = null)
+            Func<Vector3> getPosition = null, Func<bool> isActive = null, Func<Quaternion> getRotation = null)
         {
             targets.Add(new Target { Name = actor.Name, Data = properties, Gesture = actorSettings.Read(actor), OnHit = onHit,
-                GetPosition = getPosition, IsActive = isActive });
+                GetPosition = getPosition, GetRotation = getRotation, IsActive = isActive });
         }
 
         internal Action RegisterSpawned(string name, ActorProperties data, Func<double,bool> hit, Func<Vector3> position, Func<bool> active)
@@ -104,19 +114,7 @@ namespace Hp2.Spells
             caster.movement = root.GetComponentInChildren<PreviewMovement>(true);
             caster.cursor = SpellCursorFx.Create(root, Path.GetDirectoryName(Path.GetDirectoryName(map.Path)));
             var actors = LevelActors.InLevel(map);
-            var moverTags = new Dictionary<string, Transform>(StringComparer.OrdinalIgnoreCase);
-            var anchors = new Dictionary<string, Transform>(StringComparer.OrdinalIgnoreCase);
-            foreach (var actor in actors)
-            {
-                string type = map.ClassName(actor);
-                if (type != "Mover" && type != "LoopMover" && type != "ElevatorMover") continue;
-                var anchor = root.Find(actor.Name);
-                if (!anchor) continue;
-                var mover = ActorProperties.Read(map, actor);
-                if (!string.IsNullOrEmpty(mover.Tag) && !moverTags.ContainsKey(mover.Tag)) moverTags.Add(mover.Tag, anchor);
-                var tag = mover.AttachTag;
-                if (!string.IsNullOrEmpty(tag) && !tag.Equals("None", StringComparison.OrdinalIgnoreCase) && !anchors.ContainsKey(tag)) anchors.Add(tag, anchor);
-            }
+            var attachments = root.GetComponent<MapMoverAttachments>();
             foreach (var actor in actors)
             {
                 if (!map.ClassName(actor).Equals("spellTrigger", StringComparison.OrdinalIgnoreCase)) continue;
@@ -125,19 +123,14 @@ namespace Hp2.Spells
                 var target = new Target { Name = actor.Name, Data = properties, Gesture = caster.actorSettings.Read(actor) };
                 if (properties.Tag == "SaveRon" && properties.Event == "RonFree")
                     target.PaintedMark = WillowSpellMark.Find(root);
-                Transform anchor = null;
-                if (!string.IsNullOrEmpty(properties.Tag)) anchors.TryGetValue(properties.Tag, out anchor);
-                if (!anchor && !string.IsNullOrEmpty(properties.AttachTag)) moverTags.TryGetValue(properties.AttachTag, out anchor);
-                if (anchor)
-                {
-                    Vector3 localPoint = anchor.InverseTransformPoint(properties.Position);
-                    target.GetPosition = () => anchor.TransformPoint(localPoint);
-                }
+                if (attachments && attachments.GetParent(actor))
+                    target.GetAttachedPose = () => attachments.TryGetPose(actor, properties.Position, properties.Rotation,
+                        out var position, out var rotation) ? new Pose(position, rotation) : new Pose(properties.Position, properties.Rotation);
                 caster.targets.Add(target);
             }
             caster.visuals = new SpellVisuals(map, root);
             caster.swordMap = map;
-            PlacedSpellTargets.Install(map, root, caster, dispatch, stateAtLoad, state, anchors);
+            PlacedSpellTargets.Install(map, root, caster, dispatch, stateAtLoad, state, attachments);
             GridSpellMovers.Install(map, root, caster, stateAtLoad);
             SpellObjectLumos.Install(map, root, caster, dispatch, stateAtLoad);
             caster.lumos = root.GetComponent<SpellObjectLumos>();
@@ -353,7 +346,7 @@ namespace Hp2.Spells
             }
             flying.Add(new Projectile
             {
-                Type = type, Aim = target, TargetOffset = target.CursorOffset, Position = ray.origin, Direction = ray.direction,
+                Type = type, Aim = target, TargetOffset = target.CursorOffsetAtTarget, Position = ray.origin, Direction = ray.direction,
                 Visual = visuals.CreateProjectile(type, ray.origin), Speed = speed * .0254f, Seek = seek, LastTime = now, Expires = now + SpellLifetime
             });
         }
@@ -384,7 +377,7 @@ namespace Hp2.Spells
 
         private bool Fly(Projectile shot, float delta)
         {
-            Vector3 toward = (shot.Aim.Position + shot.TargetOffset - shot.Position).normalized;
+            Vector3 toward = (shot.Aim.Position + shot.Aim.ToWorldOffset(shot.TargetOffset) - shot.Position).normalized;
             shot.Direction = Vector3.Lerp(shot.Direction, toward, Mathf.Min(1f, shot.Seek * delta)).normalized;
             var ray = new Ray(shot.Position, shot.Direction);
             float limit = shot.Speed * delta;
@@ -399,7 +392,7 @@ namespace Hp2.Spells
                     if (target.Brush == wall && touched == null) touched = target;
                     continue;
                 }
-                if (!Hp2.Actors.ActorCollision.IntersectsSpellTarget(ray, target.Position, p, SpellRadius, limit, out float distance)) continue;
+                if (!ActorCollision.IntersectsSpellTarget(ray, target.Pose, p, SpellRadius, limit, out float distance)) continue;
                 touched = target;
                 limit = distance;
             }
@@ -468,9 +461,10 @@ namespace Hp2.Spells
                     if (target.Brush == wall && wallDistance <= distance) { closest = target; distance = wallDistance; }
                     continue;
                 }
-                if (p.HitJustFromFront && Vector3.Dot(ray.direction, p.Rotation * Vector3.forward) >= 0f)
+                var pose = target.Pose;
+                if (p.HitJustFromFront && Vector3.Dot(ray.direction, pose.rotation * Vector3.forward) >= 0f)
                     continue;
-                if (!Hp2.Actors.ActorCollision.IntersectsSpellTarget(ray, target.Position, p, 0, distance, out float enter)) continue;
+                if (!ActorCollision.IntersectsSpellTarget(ray, pose, p, 0, distance, out float enter)) continue;
                 distance = enter;
                 closest = target;
             }
@@ -486,8 +480,9 @@ namespace Hp2.Spells
                     var p = target.Data;
                     if (target.Brush || !target.Available || !p.ProjTarget || !p.CollideActors ||
                         !state.KnowsSpell(p.VulnerableToSpell)) continue;
-                    if (p.HitJustFromFront && Vector3.Dot(ray.direction, p.Rotation * Vector3.forward) >= 0f) continue;
-                    var toTarget = target.Position - ray.origin;
+                    var pose = target.Pose;
+                    if (p.HitJustFromFront && Vector3.Dot(ray.direction, pose.rotation * Vector3.forward) >= 0f) continue;
+                    var toTarget = pose.position - ray.origin;
                     float reach = toTarget.magnitude;
                     if (reach > distance || reach < .0001f) continue;
                     float angle = Vector3.Angle(ray.direction, toTarget);

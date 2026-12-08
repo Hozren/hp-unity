@@ -4,13 +4,13 @@ namespace Hp2.Actors
 {
     internal static class ActorCollision
     {
-        internal static bool IntersectsSpellTarget(Ray ray, Vector3 center, ActorProperties data,
+        internal static bool IntersectsSpellTarget(Ray ray, Pose pose, ActorProperties data,
             float padding, float limit, out float enter)
         {
             if (data.VulnerableToSpell != 21 || data.CollideType != 2)
-                return IntersectsCylinder(ray, center, data.CollisionRadius + padding, data.CollisionHeight + padding, limit, out enter);
-            var inverse = Quaternion.Inverse(data.Rotation);
-            var local = new Ray(inverse * (ray.origin - center), inverse * ray.direction);
+                return IntersectsCylinder(ray, pose.position, data.CollisionRadius + padding, data.CollisionHeight + padding, limit, out enter);
+            var inverse = Quaternion.Inverse(pose.rotation);
+            var local = new Ray(inverse * (ray.origin - pose.position), inverse * ray.direction);
             var half = new Vector3(data.CollisionWidth, data.CollisionHeight, data.CollisionRadius) + Vector3.one * padding;
             var bounds = new Bounds(Vector3.zero, 2f * half);
             if (bounds.Contains(local.origin))

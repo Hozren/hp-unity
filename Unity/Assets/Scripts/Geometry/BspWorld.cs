@@ -30,6 +30,18 @@ namespace Hp2.Geometry
 
     public sealed class BspWorld
     {
+        internal readonly struct TextureFrame
+        {
+            internal readonly BspVector Origin, U, V;
+
+            internal TextureFrame(BspVector origin, BspVector u, BspVector v)
+            {
+                Origin = origin;
+                U = u;
+                V = v;
+            }
+        }
+
         public struct LightMapIndex
         {
             public int Offset, Width, Height, FirstLight;
@@ -43,6 +55,12 @@ namespace Hp2.Geometry
         public int[] VertexPool;
         public BspNode[] Nodes;
         public BspSurface[] Surfaces;
+        private TextureFrame[] brushTextureFrames;
+
+        internal TextureFrame TextureProjection(BspSurface surface) =>
+            brushTextureFrames != null && (uint)surface.BrushPoly < brushTextureFrames.Length
+                ? brushTextureFrames[surface.BrushPoly]
+                : new TextureFrame(Points[surface.BasePoint], Vectors[surface.U], Vectors[surface.V]);
 
         private static int Index(BinaryReader r) { return UnrealPackage.Compact(r); }
 
@@ -172,18 +190,22 @@ namespace Hp2.Geometry
 
         private void ReadBrushMaterials(UnrealPackage package, PackageExport polys)
         {
-            // Moving brushes draw the source FPoly material. Their prebuilt collision BSP can
-            // retain an older texture and panning after an artist edits the polygon.
+            // The source FPoly stores the complete authored texture projection. The collision
+            // BSP can retain an older projection after an artist edits the polygon.
             using (var r = NativeData(package, polys))
             {
                 int count = r.ReadInt32(), capacity = r.ReadInt32();
                 if (count < 0 || capacity < count || count > r.BaseStream.Length / 60)
                     throw new InvalidDataException("Invalid moving brush polygon count");
                 var materials = new (int texture, short panU, short panV)[count];
+                brushTextureFrames = new TextureFrame[count];
                 for (int i = 0; i < count; i++)
                 {
                     int vertices = Count(r, 12);
-                    Skip(r, 48L + 12L * vertices + 4); // base, normal, texture axes, vertices, flags
+                    var origin = ReadVector(r);
+                    Skip(r, 12); // normal
+                    brushTextureFrames[i] = new TextureFrame(origin, ReadVector(r), ReadVector(r));
+                    Skip(r, 12L * vertices + 4); // vertices and flags
                     Index(r); // owner
                     int texture = Index(r);
                     Index(r); // item name
@@ -259,10 +281,12 @@ namespace Hp2.Geometry
         private static BspVector[] ReadVectors(BinaryReader r)
         {
             var result = new BspVector[Count(r, 12)];
-            for (int i = 0; i < result.Length; i++)
-                result[i] = new BspVector { X = r.ReadSingle(), Y = r.ReadSingle(), Z = r.ReadSingle() };
+            for (int i = 0; i < result.Length; i++) result[i] = ReadVector(r);
             return result;
         }
+
+        private static BspVector ReadVector(BinaryReader r) =>
+            new BspVector { X = r.ReadSingle(), Y = r.ReadSingle(), Z = r.ReadSingle() };
     }
 }
 

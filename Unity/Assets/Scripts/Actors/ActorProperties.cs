@@ -56,6 +56,8 @@ namespace Hp2.Actors
         public string Group, Tag, Event, CutName, FileName, NewMapName, NextLevelName, InitialState, ClassProximityType;
         public string NextPatrolName, BumpLineSet, BumpLinePrefix;
         public string AttachTag;
+        internal int AttachmentBase;
+        internal bool MoverSlave;
         public bool? UseBumpLines, RandomBumpLines;
         internal byte? CharacterSells, VendorDialogSet;
         internal bool? VendorLuring, CardVendorStock;
@@ -295,6 +297,7 @@ namespace Hp2.Actors
                             case "bCouldWatchForHarry": properties.CouldWatchForHarry = value; break;
                             case "bUseZDistanceCheck": properties.LumosUseZ = value; break;
                             case "bStatic": properties.Static = value; break;
+                            case "bSlave": properties.MoverSlave = value; break;
                             case "bAlignBottom": properties.AlignBottom = value; break;
                             case "bAlignBottomAlways": properties.AlignBottomAlways = value; break;
                             case "bCollideWorld": properties.CollideWorld = value; break;
@@ -571,6 +574,7 @@ namespace Hp2.Actors
                         properties.TransformationParticles = package.ObjectName(UnrealPackage.Compact(reader));
                     if (name == "SpawnClass" && (type == 5 || type == 8)) properties.SpawnClass = UnrealPackage.Compact(reader);
                     if (name == "OpeningSound" && type == 5) properties.OpeningSound = UnrealPackage.Compact(reader);
+                    if (name == "Base" && (type == 5 || type == 8)) properties.AttachmentBase = UnrealPackage.Compact(reader);
                     if (name == "Sound" && type == 5) properties.SoundReference = UnrealPackage.Compact(reader);
                     if (name == "AmbientSound" && type == 5) properties.AmbientSound = UnrealPackage.Compact(reader);
                     if (name == "SoundPitch" && type == 4) properties.SoundPitch = reader.ReadSingle();

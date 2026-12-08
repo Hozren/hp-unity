@@ -43,21 +43,28 @@ namespace Hp2.Geometry
             return Build(world, name, false, materials, lighting, separateMirrors);
         }
 
+        internal static Mesh LoadBrush(BspWorld brush, string name, WorldMaterials materials, BspBrushSeams.Projection projection, bool moving) =>
+            Build(brush, name, false, materials, movingBrush: moving, projection: projection);
+
         internal static Mesh LoadMirror(BspWorld world, int surface) =>
             Build(world, "Mirror surface " + surface, false, mirrorSurface: surface);
 
         private static Mesh Build(BspWorld world, string name, bool collision, WorldMaterials materials = null,
-            BspLighting lighting = null, bool separateMirrors = false, int mirrorSurface = -1)
+            BspLighting lighting = null, bool separateMirrors = false, int mirrorSurface = -1,
+            bool movingBrush = false, BspBrushSeams.Projection projection = null)
         {
             if (lighting != null) materials.EnableBspLighting();
             var vertices = new List<Vector3>();
             var normals = new List<Vector3>();
             var uv = new List<Vector2>();
             var lightUv = new List<Vector2>();
+            var seamUv = projection == null ? null : new List<Vector4>();
+            var seamBounds = projection == null ? null : new List<Vector4>();
             var groups = new List<List<int>>();
             var mountable = collision ? new List<bool>() : null;
-            foreach (var node in world.Nodes)
+            for (int nodeIndex = 0; nodeIndex < world.Nodes.Length; nodeIndex++)
             {
+                var node = world.Nodes[nodeIndex];
                 if (node.VertexCount < 3) continue;
                 var surface = world.Surfaces[node.Surface];
                 if (collision ? !surface.IsSolid : !surface.IsVisible) continue;
@@ -65,23 +72,36 @@ namespace Hp2.Geometry
                 var normal = Axis(world.Vectors[surface.Normal]).normalized;
                 // Coplanar BSP nodes can share a surface while facing opposite sides.
                 if (Vector3.Dot(normal, Axis(node.PlaneNormal)) < 0f) normal = -normal;
-                int slot = materials == null ? 0 : materials.Slot(surface);
+                bool hasSeam = projection != null && projection.HasMatch(nodeIndex);
+                int slot = materials == null ? 0 : movingBrush || hasSeam
+                    ? materials.MeshSlot(surface.Texture, surface.Flags, hasSeam) : materials.Slot(surface);
                 if (slot == groups.Count) groups.Add(new List<int>());
                 var triangles = groups[slot];
                 var size = materials == null ? Vector2.one : materials.Size(slot);
+                var frame = materials == null ? default : world.TextureProjection(surface);
+                var origin = Axis(frame.Origin);
+                var textureU = Axis(frame.U);
+                var textureV = Axis(frame.V);
                 int first = vertices.Count;
                 for (int i = 0; i < node.VertexCount; i++)
                 {
                     int point = world.VertexPool[node.FirstVertex + i];
-                    vertices.Add(Axis(world.Points[point]) * 0.0254f);
+                    var position = Axis(world.Points[point]);
+                    vertices.Add(position * 0.0254f);
                     if (!collision) normals.Add(normal);
                     if (materials != null)
                     {
-                        var relative = Axis(world.Points[point]) - Axis(world.Points[surface.BasePoint]);
-                        float u = Vector3.Dot(relative, Axis(world.Vectors[surface.U])) + surface.PanU;
-                        float v = Vector3.Dot(relative, Axis(world.Vectors[surface.V])) + surface.PanV;
+                        var relative = position - origin;
+                        float u = Vector3.Dot(relative, textureU) + surface.PanU;
+                        float v = Vector3.Dot(relative, textureV) + surface.PanV;
                         uv.Add(new Vector2(u / size.x, v / size.y));
                         if (lighting != null) lightUv.Add(lighting.Uv(surface.LightMap, u - surface.PanU, v - surface.PanV));
+                        if (projection != null)
+                        {
+                            Vector4 bounds = default;
+                            seamUv.Add(hasSeam ? projection.Project(nodeIndex, position, new Vector2(u, v), size, out bounds) : default);
+                            seamBounds.Add(bounds);
+                        }
                     }
                 }
                 for (int i = first + 1; i < vertices.Count - 1; i++)
@@ -101,6 +121,11 @@ namespace Hp2.Geometry
             if (!collision) mesh.SetNormals(normals);
             if (materials != null) mesh.SetUVs(0, uv);
             if (lighting != null) mesh.SetUVs(1, lightUv);
+            if (projection != null)
+            {
+                mesh.SetUVs(2, seamUv);
+                mesh.SetUVs(3, seamBounds);
+            }
             mesh.subMeshCount = groups.Count;
             for (int slot = 0; slot < groups.Count; slot++)
                 mesh.SetTriangles(groups[slot], slot, false);

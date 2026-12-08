@@ -13,6 +13,7 @@ namespace Hp2.Geometry
         private readonly BspWorld world;
         private readonly RectInt[] tiles;
         private readonly Texture2D atlas;
+        internal Texture2D Atlas => atlas;
 
         public BspLighting(UnrealPackage package, BspWorld bsp, int disabledLight = 0)
         {
@@ -168,6 +169,20 @@ namespace Hp2.Geometry
             var m = world.LightMaps[index];
             return new Vector2((r.x + .5f + Mathf.Clamp((u - m.PanU) / m.ScaleU, 0, r.width - 1)) / atlas.width,
                                (r.y + .5f + Mathf.Clamp((v - m.PanV) / m.ScaleV, 0, r.height - 1)) / atlas.height);
+        }
+
+        internal bool TryGetProjection(int index, out Vector4 mapping, out Vector4 bounds)
+        {
+            mapping = bounds = default;
+            if ((uint)index >= tiles.Length || tiles[index].width == 0) return false;
+            var tile = tiles[index];
+            var map = world.LightMaps[index];
+            if (map.ScaleU == 0f || map.ScaleV == 0f) return false;
+            float x = (tile.x + .5f) / atlas.width, y = (tile.y + .5f) / atlas.height;
+            float scaleU = 1f / (atlas.width * map.ScaleU), scaleV = 1f / (atlas.height * map.ScaleV);
+            mapping = new Vector4(x - map.PanU * scaleU, y - map.PanV * scaleV, scaleU, scaleV);
+            bounds = new Vector4(x, y, (tile.xMax - .5f) / atlas.width, (tile.yMax - .5f) / atlas.height);
+            return true;
         }
 
         public void Apply(Material[] materials)

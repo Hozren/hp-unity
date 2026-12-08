@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Hp2.Actors;
+using Hp2.Music;
 using Hp2.Packages;
 using UnityEngine;
 
@@ -17,12 +18,17 @@ namespace Hp2.Preview
         private MeshCollider surface;
         private CharacterController player;
         private MapPreview map;
+        private MapMoverAttachments attachments;
         private string finishedEvent;
         private float delay, startAt;
         private float duration, progress;
         internal bool Moving => progress != targetKey;
         private bool opening;
-        private bool timed, once, used, loop, loopCanToggle;
+        private bool timed, once, used, loop, loopCanToggle, bumpToOpen;
+        private int lastPlayerBump = -2;
+        private int bumpOpeningSound, bumpClosingSound, bumpOpenedSound, bumpClosedSound;
+        private MapSoundEffects bumpSounds;
+        private AudioSource bumpSpeaker;
         private HashSet<string> controlSources;
         private float closeAt = float.PositiveInfinity, stay;
 
@@ -32,21 +38,29 @@ namespace Hp2.Preview
             public Quaternion rotation;
             public int target, closingFromKey;
             public float progress, delay, close;
-            public bool used, opening;
+            public bool used, opening, playerTouching;
             public List<string> controlSources;
         }
-        public string CaptureCheckpoint() => JsonUtility.ToJson(new Saved { location=transform.localPosition, rotation=transform.localRotation,
-            target=targetKey, progress=progress, closingFromKey=closingFromKey, delay=Mathf.Max(0, startAt-Time.time),
-            close=float.IsPositiveInfinity(closeAt) ? -1 : Mathf.Max(0,closeAt-Time.time), used=used, opening=opening,
-            controlSources=controlSources == null ? null : new List<string>(controlSources) });
+        private MapMoverAttachments Attachments => attachments ??= transform.parent.GetComponent<MapMoverAttachments>();
+
+        public string CaptureCheckpoint()
+        {
+            var pose = Attachments ? Attachments.NativePose(transform) : new Pose(transform.localPosition, transform.localRotation);
+            return JsonUtility.ToJson(new Saved { location=pose.position, rotation=pose.rotation,
+                target=targetKey, progress=progress, closingFromKey=closingFromKey, delay=Mathf.Max(0, startAt-Time.time),
+                close=float.IsPositiveInfinity(closeAt) ? -1 : Mathf.Max(0,closeAt-Time.time), used=used, opening=opening,
+                playerTouching=Time.frameCount - lastPlayerBump <= 1,
+                controlSources=controlSources == null ? null : new List<string>(controlSources) });
+        }
         public void RestoreCheckpoint(string data)
         {
             var saved=JsonUtility.FromJson<Saved>(data);
-            transform.localPosition=saved.location; transform.localRotation=saved.rotation;
+            SetPose(saved.location, saved.rotation);
             targetKey=saved.target; progress=saved.progress; startAt=Time.time+saved.delay;
             closingFromKey=saved.closingFromKey > 0 ? saved.closingFromKey : Mathf.CeilToInt(saved.progress);
             closeAt=saved.close < 0 ? float.PositiveInfinity : Time.time+saved.close;
             used=saved.used; opening=saved.opening;
+            lastPlayerBump = saved.playerTouching ? Time.frameCount : -2;
             controlSources?.Clear();
             if (saved.controlSources != null) controlSources?.UnionWith(saved.controlSources);
         }
@@ -58,7 +72,15 @@ namespace Hp2.Preview
             mover.transform.SetParent(parent, false);
             mover.EventTag = props.Tag;
             mover.finishedEvent = props.Event;
-            mover.timed = string.Equals(props.InitialState, "TriggerOpenTimed", System.StringComparison.OrdinalIgnoreCase);
+            mover.bumpToOpen = string.Equals(props.InitialState, "BumpOpenTimed", System.StringComparison.OrdinalIgnoreCase);
+            mover.timed = mover.bumpToOpen || string.Equals(props.InitialState, "TriggerOpenTimed", System.StringComparison.OrdinalIgnoreCase);
+            if (mover.bumpToOpen)
+            {
+                mover.bumpOpeningSound = props.OpeningSound;
+                mover.bumpClosingSound = props.Elevator.ClosingSound;
+                mover.bumpOpenedSound = props.Elevator.OpenedSound;
+                mover.bumpClosedSound = props.Elevator.ClosedSound;
+            }
             if (string.Equals(props.InitialState, "TriggerControl", System.StringComparison.OrdinalIgnoreCase))
                 mover.controlSources = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
             mover.loop = map.ClassName(actor) == "LoopMover";
@@ -82,7 +104,10 @@ namespace Hp2.Preview
             mover.transform.localPosition = mover.loop ? mover.basePosition + mover.positions[0] : props.Position;
             mover.transform.localRotation = mover.loop ? Quaternion.Euler(mover.baseRotation + mover.rotations[0]) : props.Rotation;
             if (mover.loop && props.LoopStartsMoving) mover.Trigger();
-            mover.surface = MoverBrush.Create(map, actor, props, mover.transform);
+            var closed = !mover.loop && props.KeyNum == 0
+                ? new Pose(props.Position, props.Rotation)
+                : new Pose(mover.basePosition + mover.positions[0], Quaternion.Euler(mover.baseRotation + mover.rotations[0]));
+            mover.surface = MoverBrush.Create(map, actor, props, mover.transform, closed);
             return mover;
         }
 
@@ -92,8 +117,36 @@ namespace Hp2.Preview
             map = GetComponentInParent<MapPreview>();
         }
 
+        private void SetPose(Vector3 position, Quaternion rotation)
+        {
+            if (Attachments) Attachments.Move(transform, position, rotation);
+            else transform.SetLocalPositionAndRotation(position, rotation);
+        }
+
+        internal void PlayerBumped()
+        {
+            if (!bumpToOpen) return;
+            int lastFrame = lastPlayerBump;
+            lastPlayerBump = Time.frameCount;
+            if (progress == 0f && Time.frameCount - lastFrame > 1) Trigger();
+        }
+
+        private void BumpSound(int reference)
+        {
+            bumpSounds ??= transform.parent.GetComponent<MapSoundEffects>();
+            if (!bumpSounds || reference >= 0) return;
+            if (!bumpSpeaker)
+            {
+                bumpSpeaker = gameObject.AddComponent<AudioSource>();
+                bumpSpeaker.playOnAwake = false;
+                bumpSpeaker.spatialBlend = 1f;
+            }
+            bumpSounds.PlayAt(bumpSpeaker, reference);
+        }
+
         public void Trigger(string touchSource = null)
         {
+            if (Attachments && Attachments.IsPassive(transform)) return;
             if (controlSources != null)
             {
                 if (once && used && progress == lastKey) return;
@@ -117,6 +170,7 @@ namespace Hp2.Preview
 
         public void Release(string touchSource)
         {
+            if (Attachments && Attachments.IsPassive(transform)) return;
             if (controlSources == null || !controlSources.Remove(touchSource) || controlSources.Count != 0) return;
             if (once && used && progress == lastKey) return;
             BeginMove(false, 0f);
@@ -128,21 +182,25 @@ namespace Hp2.Preview
             targetKey = opening ? lastKey : 0;
             if (!opening) closingFromKey = Mathf.CeilToInt(progress);
             startAt = Time.time + wait;
+            if (bumpToOpen) BumpSound(opening ? bumpOpeningSound : bumpClosingSound);
         }
 
         private void Update()
         {
+            if (Attachments && Attachments.IsPassive(transform)) return;
             if (Time.time >= closeAt)
             {
                 opening = false;
                 targetKey = 0;
                 closingFromKey = Mathf.CeilToInt(progress);
                 closeAt = float.PositiveInfinity;
+                if (bumpToOpen) BumpSound(bumpClosingSound);
             }
             if (Time.time < startAt) return;
             float target = targetKey;
             if (progress == target) return;
-            bool carry = PreviewMovement.TryGetPlatformContact(player, surface, out var position);
+            bool carry = Attachments ? Attachments.TryGetCarriedRider(transform, player, surface, out var position)
+                : PreviewMovement.TryGetPlatformContact(player, surface, out position);
             Vector3 riderPoint = carry ? transform.InverseTransformPoint(position) : Vector3.zero;
             progress = loop
                 ? Mathf.MoveTowards(progress, target, Time.deltaTime / Mathf.Max(.005f, duration))
@@ -155,11 +213,11 @@ namespace Hp2.Preview
                 high %= lastKey + 1;
             }
             if (smoothGlide) t = t*t*(3f-2f*t);
-            transform.localPosition = basePosition + Vector3.Lerp(positions[low],positions[high],t);
+            Vector3 positionAtKey = basePosition + Vector3.Lerp(positions[low],positions[high],t);
             Vector3 fromRotation = baseRotation + rotations[low];
             if (keepRotationDirection && low == lastKey && high == 0)
                 fromRotation = ElevatorData.WrapStartRotation(fromRotation, rotations[low], rotations[high]);
-            transform.localRotation = Quaternion.Euler(Vector3.Lerp(fromRotation, baseRotation + rotations[high], t));
+            SetPose(positionAtKey, Quaternion.Euler(Vector3.Lerp(fromRotation, baseRotation + rotations[high], t)));
             if (carry) PreviewMovement.CarryOnPlatform(player, transform.TransformPoint(riderPoint)-player.transform.position);
             if (loop)
             {
@@ -176,6 +234,7 @@ namespace Hp2.Preview
                 if (timed && !once) closeAt = Time.time + stay;
                 if (map && !string.IsNullOrEmpty(finishedEvent)) map.SendTrigger(finishedEvent);
             }
+            if (bumpToOpen && progress == target) BumpSound(opening ? bumpOpenedSound : bumpClosedSound);
             if (progress == target) Debug.Log($"Mover {name} ({EventTag}) reached key {target} at {transform.localPosition}");
         }
 

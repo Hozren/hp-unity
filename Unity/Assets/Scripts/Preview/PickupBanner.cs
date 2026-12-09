@@ -10,7 +10,7 @@ namespace Hp2.Preview
 {
     internal sealed class PickupBanner : MonoBehaviour
     {
-        internal enum Kind { Beans, Bark, Mucus, Bicorn, Boomslang, Potion, Card, Health }
+        internal enum Kind { Beans, Bark, Mucus, Bicorn, Boomslang, Potion, Card, Health, Star }
         internal static PickupBanner Current { get; private set; }
 
         private readonly Dictionary<Kind, Texture2D> icons = new Dictionary<Kind, Texture2D>();
@@ -91,6 +91,10 @@ namespace Hp2.Preview
                     x = 416f * sx;
                     y = 4f * sy;
                     break;
+                case Kind.Star:
+                    x = 490f * sx;
+                    y = 4f * sy;
+                    break;
                 case Kind.Bicorn:
                 case Kind.Boomslang:
                     x = Screen.width - 64f * sx - 4f * sx;
@@ -119,28 +123,29 @@ namespace Hp2.Preview
             DrawStatus(shownIcon, shownKind, shownCount, Mathf.Clamp01((until - Time.time) / .4f));
         }
 
-        private void DrawStatus(Texture2D texture, Kind kind, int count, float alpha)
+        private void DrawStatus(Texture2D texture, Kind kind, int count, float alpha) =>
+            DrawStatus(texture, IconRect(kind), count.ToString(CultureInfo.InvariantCulture), alpha, ref countStyle);
+
+        internal static void DrawStatus(Texture2D texture, Rect icon, string number, float alpha, ref GUIStyle style)
         {
-            var icon = IconRect(kind);
             float x = icon.x, y = icon.y;
             float sy = Screen.height / 480f;
             var old = GUI.color;
             GUI.color = new Color(1f, 1f, 1f, alpha);
             BeanRoomTimer.DrawIcon(icon, texture);
             // StatusItem.DrawCount anchors the number at (50,58) in the 64x64 icon.
-            countStyle ??= new GUIStyle(GUI.skin.label)
+            style ??= new GUIStyle(GUI.skin.label)
             {
                 fontStyle = FontStyle.Bold,
                 alignment = TextAnchor.MiddleCenter
             };
-            countStyle.fontSize = Mathf.RoundToInt(18f * sy);
+            style.fontSize = Mathf.RoundToInt(18f * sy);
             var rect = new Rect(x + 50f * sy - 24f * sy, y + 58f * sy - 14f * sy, 48f * sy, 28f * sy);
-            string number = count.ToString(CultureInfo.InvariantCulture);
-            countStyle.normal.textColor = new Color(0f, 0f, 0f, alpha);
+            style.normal.textColor = new Color(0f, 0f, 0f, alpha);
             GUI.Label(new Rect(rect.x + 2f * sy, rect.y + 2f * sy, rect.width, rect.height),
-                number, countStyle);
-            countStyle.normal.textColor = new Color(206f / 255f, 200f / 255f, 190f / 255f, alpha);
-            GUI.Label(rect, number, countStyle);
+                number, style);
+            style.normal.textColor = new Color(206f / 255f, 200f / 255f, 190f / 255f, alpha);
+            GUI.Label(rect, number, style);
             GUI.color = old;
         }
 

@@ -1,0 +1,20 @@
+wait .4
+tp 16.22720 20.97640 -0.20320
+lookat 14.42720 20.72640 -0.20320
+shot before
+tp 14.42720 20.20640 -0.20320
+wait .065
+shot first-flight
+wait .78
+shot first
+save
+tp 16.38539 27.68200 10.11629
+lookat 14.58539 27.43200 10.11629
+tp 14.58539 26.91200 10.11629
+wait .065
+shot second-flight
+wait .78
+shot second
+wait 4
+shot faded
+stop

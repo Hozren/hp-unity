@@ -12,6 +12,8 @@ namespace Hp2.Spells
         private const byte CameraDestination = 1;
         private const byte HudDestination = 2;
         internal const float HudDepth = 150f * .0254f;
+        internal const float InitialSamplePhase = .25f;
+        private static readonly bool TraceMotion = Environment.GetEnvironmentVariable("HP2_MECH_TRACE_PICKUP") == "1";
 
         [Serializable] private sealed class Snapshot
         {
@@ -20,7 +22,7 @@ namespace Hp2.Spells
             public Quaternion rotation;
             public float elapsed;
             public float hudDrawScale;
-            public bool hasTarget, behindWall;
+            public bool hasTarget, behindWall, presented;
         }
 
         private Transform mapRoot;
@@ -105,15 +107,27 @@ namespace Hp2.Spells
         {
             if (!Busy) return;
             float phase = Mathf.Clamp01((Time.time - started) / duration);
+            if ((phase < 1f || !flight.presented) && (!view || !view.isActiveAndEnabled))
+                view = FindView();
+            if (phase >= 1f && !flight.presented && view)
+            {
+                // Leave time to render the first flight sample after a frame longer than the flight.
+                if (TraceMotion) Debug.Log($"Pickup flight recovered after a long frame {mapRoot.name}/{name}");
+                phase = InitialSamplePhase;
+                started = Time.time - duration * phase;
+            }
             if (phase >= 1f)
             {
+                if (TraceMotion)
+                    Debug.Log(FormattableString.Invariant(
+                        $"Pickup flight {mapRoot.name}/{name} destination={destination} elapsed={Time.time - started:F3} displacement={Vector3.Distance(flight.origin, transform.position):F3}"));
                 hudMotion?.Release();
                 flight = null;
                 complete();
                 return;
             }
-            if (!view || !view.isActiveAndEnabled) view = FindView();
             if (!view) return;
+            if (phase > 0f) flight.presented = true;
             if (destination == HudDestination)
             {
                 if (!flight.hasTarget) SetHudTarget();

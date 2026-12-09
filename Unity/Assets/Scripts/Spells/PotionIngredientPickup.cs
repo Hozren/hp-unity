@@ -19,6 +19,7 @@ namespace Hp2.Spells
         private Func<string, bool> dispatch;
         private MapSoundEffects sounds;
         private PickupFlight flight;
+        private float idleYawRate;
         private PickupBanner.Kind Icon => bicorn ? PickupBanner.Kind.Bicorn : boomslang ? PickupBanner.Kind.Boomslang :
             bark ? PickupBanner.Kind.Bark : PickupBanner.Kind.Mucus;
 
@@ -37,11 +38,13 @@ namespace Hp2.Spells
                 if (!IsIngredient(type)) continue;
                 var spec = settings.Read(actor);
                 var host = root.Find(actor.Name);
-                if (host && spec.PresentIn(stateAtLoad)) Attach(host.gameObject, prefix + actor.Name, type, spec, state, root, dispatch);
+                if (host && spec.PresentIn(stateAtLoad))
+                    Attach(host.gameObject, prefix + actor.Name, type, spec, state, root, dispatch, placed: true);
             }
         }
 
-        internal static void Attach(GameObject host, string key, string type, ActorProperties spec, CampaignState state, Transform root, Func<string, bool> dispatch = null)
+        internal static void Attach(GameObject host, string key, string type, ActorProperties spec, CampaignState state,
+            Transform root, Func<string, bool> dispatch = null, bool placed = false)
         {
             if (state.HasPotionIngredientPickup(key)) { host.SetActive(false); return; }
             if (!spec.PickupOnTouch) return;
@@ -51,6 +54,9 @@ namespace Hp2.Spells
             item.boomslang = type.Equals("Boomslang", StringComparison.OrdinalIgnoreCase);
             item.dispatch = dispatch;
             item.bark = type.StartsWith("WiggentreeBark", StringComparison.OrdinalIgnoreCase);
+            // Spawners switch released ingredients to falling physics.
+            if (placed && item.bark && (spec.PhysicsMode == null || spec.PhysicsMode == 5))
+                item.idleYawRate = spec.YawRate;
             item.properties = spec;
             item.state = state;
             item.player = root.GetComponentInChildren<CharacterController>(true);
@@ -65,6 +71,8 @@ namespace Hp2.Spells
 
         private void Update()
         {
+            if (flight && flight.Busy) return;
+            if (idleYawRate != 0f) transform.Rotate(Vector3.up, idleYawRate * Time.deltaTime, Space.World);
             if (!player || !player.enabled) return;
             var delta = player.transform.TransformPoint(player.center) - transform.position;
             float radius = properties.CollisionRadius + player.radius;

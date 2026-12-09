@@ -19,7 +19,7 @@ namespace Hp2.Spells
         {
             public string name;
             public float remaining, pulse, yaw;
-            public bool waiting;
+            public bool waiting, raisedWhenDisabled;
             public Phase phase;
         }
         [Serializable] private class Snapshot { public State[] pads; }
@@ -29,8 +29,7 @@ namespace Hp2.Spells
             public ActorProperties properties;
             public Vector3 origin;
             public Vector3? destination;
-            public Vector3 startAngles;
-            public float gravity, targetYaw;
+            public float gravity, targetYaw, waitingYaw;
             public State state;
             public Transform view, sheet, particles;
             public AudioSource sound;
@@ -72,14 +71,16 @@ namespace Hp2.Spells
                 int zone = bsp.FindZone(p.Position.z/.0254f,p.Position.x/.0254f,p.Position.y/.0254f);
                 int zoneActor = zone >= 0 && zone < bsp.ZoneActors.Length ? bsp.ZoneActors[zone] : 0;
                 float gravity = (zoneActor > 0 ? settings.Read(map.Exports[zoneActor-1]) : level)?.ZoneGravity.y ?? 0;
-                var pad = new Pad { name=a.Name, origin=p.Position, properties=p, gravity=gravity, startAngles=p.Rotation.eulerAngles,
-                    state=new State { name=a.Name, waiting=p.PadWaitForEvent } };
+                float waitingYaw = p.Rotation.eulerAngles.y;
+                var pad = new Pad { name=a.Name, origin=p.Position, properties=p, gravity=gravity, waitingYaw=waitingYaw,
+                    state=new State { name=a.Name, waiting=p.PadWaitForEvent,
+                        yaw=p.PadWaitForEvent ? waitingYaw : 0f } };
                 if (!string.IsNullOrEmpty(p.Event) && targets.TryGetValue(p.Event, out var target)) pad.destination=target;
                 var direction = pad.destination.HasValue ? pad.destination.Value - pad.origin : p.PadDirection;
                 pad.targetYaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
                 pad.view = new GameObject(a.Name).transform;
                 pad.view.SetParent(root,false);
-                pad.view.localPosition=p.Position;
+                SetPose(pad);
                 pad.sound=pad.view.gameObject.AddComponent<AudioSource>();
                 pad.sound.playOnAwake=false;
                 pad.sound.spatialBlend=1;
@@ -98,9 +99,10 @@ namespace Hp2.Spells
         {
             if (pad.state.waiting || pad.state.phase != Phase.Inactive) return false;
             pad.state.phase=Phase.TurningOn;
-            pad.state.yaw=StepYaw(pad.startAngles.y,pad.targetYaw,pad.properties.YawRate,0f);
+            pad.state.raisedWhenDisabled=false;
             pad.state.remaining=pad.properties.PadEnabledTime;
             Show(pad);
+            SetPose(pad);
             sounds?.PlayAt(pad.sound,"Magic_sfx.SPN_activate");
             Debug.Log($"Spongify enabled {pad.name} for {pad.state.remaining:F2}s at {pad.properties.Position}");
             return true;
@@ -111,7 +113,6 @@ namespace Hp2.Spells
             if (!sounds) sounds=GetComponent<MapSoundEffects>();
             if (!effects) effects=GetComponent<MapParticleEffects>();
             var p=pad.properties;
-            SetPose(pad);
             if (!pad.sheet && mesh!=null)
             {
                 pad.sheet=new GameObject("SpongifySheet").transform;
@@ -137,11 +138,10 @@ namespace Hp2.Spells
 
         private void Hide(Pad pad)
         {
+            pad.state.raisedWhenDisabled |= pad.state.phase == Phase.TurningOn || pad.state.phase == Phase.Enabled;
             pad.state.phase=Phase.Inactive;
-            pad.state.yaw=pad.startAngles.y;
-            pad.properties.Position=pad.origin;
-            pad.properties.Rotation=Quaternion.Euler(pad.startAngles);
-            pad.view.SetPositionAndRotation(pad.origin,pad.properties.Rotation);
+            pad.state.yaw=0f;
+            SetPose(pad);
             if (pad.sheet)
             {
                 pad.sheet.gameObject.SetActive(false);
@@ -196,18 +196,20 @@ namespace Hp2.Spells
                 var before = state.phase;
                 if (before == Phase.TurningOn)
                 {
-                    state.yaw=StepYaw(state.yaw,pad.targetYaw,pad.properties.YawRate,delta);
-                    if (AtYaw(state.yaw,pad.targetYaw)) state.phase=Phase.Enabled;
+                    bool settled=AtYaw(state.yaw,pad.targetYaw);
+                    state.yaw=ActorProperties.StepYaw(state.yaw,pad.targetYaw,pad.properties.YawRate,delta);
+                    if (settled) state.phase=Phase.Enabled;
                 }
                 else if (before == Phase.Enabled)
                 {
-                    state.remaining=Mathf.Max(0f,state.remaining-delta);
-                    if (state.remaining<=0f) state.phase=Phase.TurningOff;
+                    state.remaining-=delta;
+                    if (state.remaining<0f) state.phase=Phase.TurningOff;
                 }
                 else
                 {
-                    state.yaw=StepYaw(state.yaw,0f,pad.properties.YawRate,delta);
-                    if (AtYaw(state.yaw,0f))
+                    bool settled=AtYaw(state.yaw,0f);
+                    state.yaw=ActorProperties.StepYaw(state.yaw,0f,pad.properties.YawRate,delta);
+                    if (settled)
                     {
                         Hide(pad);
                         continue;
@@ -222,15 +224,13 @@ namespace Hp2.Spells
         private static void SetPose(Pad pad)
         {
             Vector3 position = pad.origin;
-            if (pad.state.phase != Phase.TurningOff) position.y += pad.properties.PadRaise;
-            var rotation = Quaternion.Euler(pad.startAngles.x,pad.state.yaw,pad.startAngles.z);
+            if (pad.state.phase == Phase.TurningOn || pad.state.phase == Phase.Enabled || pad.state.raisedWhenDisabled)
+                position.y += pad.properties.PadRaise;
+            var rotation = Quaternion.Euler(0f,pad.state.yaw,0f);
             pad.properties.Position=position;
             pad.properties.Rotation=rotation;
             pad.view.SetPositionAndRotation(position,rotation);
         }
-
-        internal static float StepYaw(float from, float to, float rate, float delta) =>
-            rate == 0f ? to : Mathf.MoveTowardsAngle(from,to,Mathf.Abs(rate)*delta);
 
         private static bool AtYaw(float from, float to) => Mathf.Abs(Mathf.DeltaAngle(from,to)) < .005f;
 
@@ -240,6 +240,15 @@ namespace Hp2.Spells
         private void ApplyPulse(Pad pad)
         {
             if (pad.sheet) pad.sheet.localScale=Vector3.one*(sheetDefaults.DrawScale*(1+pad.state.pulse));
+        }
+
+        internal void ReportForVerification(string prefix)
+        {
+            foreach (var pad in pads)
+                if (pad.name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                    Debug.Log($"MECH SPONGIFY {pad.name} phase={pad.state.phase} waiting={pad.state.waiting}" +
+                              $" yaw={pad.state.yaw:F3} target={pad.targetYaw:F3} remaining={pad.state.remaining:F3}" +
+                              $" y={pad.view.position.y:F3} sheet={pad.sheet != null}");
         }
 
         public string CaptureCheckpoint()=>JsonUtility.ToJson(new Snapshot{pads=pads.ConvertAll(p=>p.state).ToArray()});
@@ -253,11 +262,16 @@ namespace Hp2.Spells
                 if(pad==null) continue;
                 Hide(pad);
                 pad.state=state;
-                if (state.phase==Phase.Inactive && state.remaining>0)
+                if (state.phase==Phase.Inactive)
                 {
-                    state.phase=Phase.Enabled;
-                    state.yaw=pad.targetYaw;
+                    if (state.remaining>0)
+                    {
+                        state.phase=Phase.Enabled;
+                        state.yaw=pad.targetYaw;
+                    }
+                    else state.yaw=state.waiting ? pad.waitingYaw : 0f;
                 }
+                SetPose(pad);
                 if (state.phase!=Phase.Inactive) Show(pad);
             }
         }

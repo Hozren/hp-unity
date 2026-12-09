@@ -1,0 +1,39 @@
+wait 1
+learn 22
+tp -12.7 -1.65 -11.7
+wait .7
+pos
+lookat -12.79 -2.49 -9.72
+shot greenhouse-spider-waiting
+wait 1.3
+health
+tp -5.04 -1.8 -9.73
+wait .8
+pos
+lookat -12.79 -2.49 -9.72
+shot greenhouse-spider-trigger
+tp -11.45 -1.55 -9.72
+wait .65
+pos
+lookat -9.8 -1.45 -9.72
+shot greenhouse-spider-attack
+wait .15
+shot greenhouse-bite-1
+wait .15
+shot greenhouse-bite-2
+wait .15
+shot greenhouse-bite-3
+wait .15
+shot greenhouse-bite-4
+wait .15
+shot greenhouse-bite-5
+wait .15
+shot greenhouse-bite-6
+wait .15
+shot greenhouse-bite-7
+health
+aim SpiderLarge0
+wait .55
+shot greenhouse-spider-stunned
+health
+stop

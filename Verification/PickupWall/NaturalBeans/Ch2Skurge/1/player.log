@@ -1,0 +1,114 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.072 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.373700 ms
+Campaign build 2026-12-09 00:58:33 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6628 mapped surfaces, 1024x512 atlas, 217504 shadow bytes
+MOUNT limit=2.4511
+Peeves rail loaded: 5 hits, projectile speed 10.16
+Opened campaign map Ch2Skurge.unr in GState000
+MECH MAP Ch2Skurge.unr state=GState000
+MECH CMD wait .2 pos=(33.26, 20.80, -0.03)
+Mover LoopMover3 entered Trigger35 (SwingSFX2)
+Played map sound SwingSFX2 (pendulum_hit)
+Mover LoopMover2 entered Trigger36 (SwingSFX3)
+Played map sound SwingSFX3 (pendulum_swing2)
+MECH CMD beans pos=(33.26, 20.65, -0.03)
+MECH BEANS 0
+MECH CMD tp 71.088000 -23.477600 -4.876800 pos=(33.26, 20.65, -0.03)
+MECH CMD lookat 69.088000 -23.977600 -4.876800 pos=(71.09, -23.48, -4.88)
+MECH LOOKAT (69.09, -23.98, -4.88) yaw=-90.0 pitch=-43.5
+MECH CMD shot 0-before pos=(71.09, -23.48, -4.88)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-1ds03z93\0-before.png
+MECH CMD tp 69.088000 -23.797600 -4.876800 pos=(71.09, -23.48, -4.88)
+MECH CMD wait .06 pos=(69.09, -23.80, -4.88)
+Pickup HUD wall handoff BlueJellyBean7
+MECH CMD shot 0-flight pos=(69.09, -23.24, -4.88)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-1ds03z93\0-flight.png
+MECH CMD wait .35 pos=(69.09, -23.24, -4.88)
+Collected Ch2Skurge/BlueJellyBean7, beans=1
+MECH CMD shot 0-after pos=(69.09, -23.24, -4.88)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-1ds03z93\0-after.png
+MECH CMD beans pos=(69.09, -23.24, -4.88)
+MECH BEANS 1
+MECH CMD tp -2.876800 0.093600 -21.132800 pos=(69.09, -23.24, -4.88)
+MECH CMD lookat -4.876800 -0.406400 -21.132800 pos=(-2.88, 0.09, -21.13)
+MECH LOOKAT (-4.88, -0.41, -21.13) yaw=-90.0 pitch=-43.5
+MECH CMD shot 1-before pos=(-2.88, 0.09, -21.13)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-1ds03z93\1-before.png
+MECH CMD tp -4.876800 -0.226400 -21.132800 pos=(-2.88, 0.09, -21.13)
+MECH CMD wait .06 pos=(-4.88, -0.23, -21.13)
+Pickup HUD wall handoff BlueJellyBean2
+MECH CMD shot 1-flight pos=(-4.88, 0.33, -21.13)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-1ds03z93\1-flight.png
+MECH CMD wait .35 pos=(-4.88, 0.33, -21.13)
+Collected Ch2Skurge/BlueJellyBean2, beans=2
+MECH CMD shot 1-after pos=(-4.88, 0.33, -21.13)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-1ds03z93\1-after.png
+MECH CMD beans pos=(-4.88, 0.33, -21.13)
+MECH BEANS 2
+MECH CMD tp 24.758400 -13.724000 -24.790400 pos=(-4.88, 0.33, -21.13)
+MECH CMD lookat 22.758400 -14.224000 -24.790400 pos=(24.76, -13.72, -24.79)
+MECH LOOKAT (22.76, -14.22, -24.79) yaw=-90.0 pitch=-43.5
+MECH CMD shot 2-before pos=(24.76, -13.76, -24.79)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-1ds03z93\2-before.png
+MECH CMD tp 22.758400 -14.044000 -24.790400 pos=(24.76, -13.76, -24.79)
+MECH CMD wait .06 pos=(22.76, -14.04, -24.79)
+MECH CMD shot 2-flight pos=(22.76, -13.48, -24.79)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-1ds03z93\2-flight.png
+MECH CMD wait .35 pos=(22.76, -13.48, -24.79)
+Pickup HUD wall handoff BlueJellyBean8
+Collected Ch2Skurge/BlueJellyBean8, beans=3
+MECH CMD shot 2-after pos=(22.76, -13.48, -24.79)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-1ds03z93\2-after.png
+MECH CMD beans pos=(22.76, -13.48, -24.79)
+MECH BEANS 3
+MECH CMD tp -72.753670 5.783200 -6.550205 pos=(22.76, -13.48, -24.79)
+Pixie AI distance 108.9519 at (33.83, -16.62, -3.59)
+MECH CMD lookat -74.753670 5.283200 -6.550205 pos=(-72.75, 5.78, -6.55)
+MECH LOOKAT (-74.75, 5.28, -6.55) yaw=-90.0 pitch=-43.5
+MECH CMD shot 3-before pos=(-72.75, 6.02, -6.55)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-1ds03z93\3-before.png
+MECH CMD tp -74.753670 5.463200 -6.550205 pos=(-72.75, 6.02, -6.55)
+MECH CMD wait .06 pos=(-74.75, 5.46, -6.55)
+MECH WAIT health=100 pos=(-74.75, 6.02, -6.55)
+MECH CMD shot 3-flight pos=(-74.75, 6.02, -6.55)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-1ds03z93\3-flight.png
+MECH CMD wait .35 pos=(-74.75, 6.02, -6.55)
+Pickup HUD wall handoff BlueJellyBean13
+Collected Ch2Skurge/BlueJellyBean13, beans=4
+MECH CMD shot 3-after pos=(-74.75, 6.02, -6.55)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-1ds03z93\3-after.png
+MECH CMD beans pos=(-74.75, 6.02, -6.55)
+MECH BEANS 4
+MECH CMD stop pos=(-74.75, 6.02, -6.55)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

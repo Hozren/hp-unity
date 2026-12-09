@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Hp2.Packages;
 using Hp2.Models;
+using Hp2.Spells;
 using UnityEngine;
 
 namespace Hp2.Preview
@@ -19,6 +21,7 @@ namespace Hp2.Preview
         private float speed, airSpeed, jumpVelocity, groundJumpSpeed, acceleration, airControl, terminalVelocity, maxStepHeight;
         private bool ordinaryJump, checkingMountContact;
         private RaycastHit mountWall;
+        private readonly HashSet<SpikyPlantBehavior> plantContacts = new HashSet<SpikyPlantBehavior>();
         internal bool MixingPotion { get; set; }
         internal bool PickingIngredient { get; set; }
         internal VendorInteractions Vendors { get; set; }
@@ -132,6 +135,12 @@ namespace Hp2.Preview
         private void OnControllerColliderHit(ControllerColliderHit contact)
         {
             Vendors?.Contact(contact.collider);
+            if (contact.collider.TryGetComponent<PlayerOnlyBlocker>(out _) &&
+                contact.collider.GetComponentInParent<SpikyPlantBehavior>() is { } plant)
+            {
+                if (plant.CanBump) plantContacts.Add(plant);
+                return;
+            }
             if (contact.collider.TryGetComponent<MoverBrush>(out var brush) &&
                 brush.transform.parent.TryGetComponent<ToggleMover>(out var mover))
                 mover.PlayerBumped();
@@ -184,6 +193,15 @@ namespace Hp2.Preview
             var collision = controller.Move((groundVelocity + Vector3.up * (.5f * (startVerticalSpeed + verticalSpeed))) * delta);
             checkingMountContact = false;
             controller.stepOffset = maxStepHeight;
+            // Process plant contacts after the controller move, when the blocker can be disabled safely.
+            foreach (var plant in plantContacts)
+                if (plant && plant.BumpByHarry())
+                {
+                    groundVelocity = Vector3.zero;
+                    verticalSpeed = 0f;
+                    mountWall = default;
+                }
+            plantContacts.Clear();
             if (verticalSpeed > 0f && (collision & CollisionFlags.Above) != 0) verticalSpeed = 0f;
             if (!walking && verticalSpeed <= 0 && (collision & CollisionFlags.Below) != 0)
             {
@@ -238,6 +256,7 @@ namespace Hp2.Preview
 
         private void OnDisable()
         {
+            plantContacts.Clear();
             mount?.Cancel();
             verticalSpeed = 0f;
             groundVelocity = Vector3.zero;

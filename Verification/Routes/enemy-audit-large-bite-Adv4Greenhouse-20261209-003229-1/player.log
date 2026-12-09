@@ -1,0 +1,124 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/EnemyAudit-20261209-003229/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/EnemyAudit-20261209-003229/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Verification/EnemyAudit-20261209-003229/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  2.062 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.629900 ms
+Campaign build 2026-12-09 00:32:35 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 1325 mapped surfaces, 512x512 atlas, 70698 shadow bytes
+MOUNT limit=2.4511
+Forest spiders loaded: placed=3 spawners=0 vuln=22
+Opened campaign map Adv4Greenhouse.unr in GState090
+Diffindo obstacles loaded: 12
+MECH MAP Adv4Greenhouse.unr state=GState090
+MECH CMD wait 1 pos=(-38.99, -8.38, 76.46)
+Scene check Adv4Greenhouse #1 start Adv4Greenhouse.unr.CutScene3 frame=5 time=0.39 state=GState090 playerCaptures=0
+Level-start cutscene Adv4Greenhouse.unr.CutScene3
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 10, cues 
+Gnome collected bean, held=1
+Mover Mover4 (EntryBars) reached key 1 at (-39.22, -8.94, 81.08)
+Mover Mover10 (EntryBars) reached key 1 at (-38.81, -7.32, 80.87)
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 12, cues 
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 15, cues HarryDoneIntro
+Scene check Adv4Greenhouse #1 finish Adv4Greenhouse.unr.CutScene3 frame=253 time=4.60 state=GState090 playerCaptures=0
+MECH CMD learn 22 pos=(-39.01, -8.69, 69.94)
+MECH LEARN 22
+MECH CMD tp -12.7 -1.65 -11.7 pos=(-39.01, -8.69, 69.94)
+MECH CMD wait .7 pos=(-12.70, -1.65, -11.70)
+MECH WAIT health=100 pos=(-12.70, -1.69, -11.70)
+MECH CMD pos pos=(-12.70, -2.10, -11.70)
+MECH POS (-12.700, -2.104, -11.700) ground=True
+MECH CMD lookat -12.79 -2.49 -9.72 pos=(-12.70, -2.10, -11.70)
+MECH LOOKAT (-12.79, -2.49, -9.72) yaw=-2.6 pitch=-42.0
+MECH CMD shot greenhouse-spider-waiting pos=(-12.70, -2.10, -11.70)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-sdbig477\greenhouse-spider-waiting.png
+MECH CMD wait 1.3 pos=(-12.70, -2.10, -11.70)
+MECH WAIT health=100 pos=(-12.70, -2.10, -11.70)
+MECH CMD health pos=(-12.70, -2.10, -11.70)
+MECH HEALTH 100
+MECH CMD tp -5.04 -1.8 -9.73 pos=(-12.70, -2.10, -11.70)
+Forest spider SpiderLarge0 woke (group Spider1, tag Spider1)
+MECH CMD wait .8 pos=(-5.04, -1.80, -9.73)
+MECH CMD pos pos=(-5.04, -2.10, -9.73)
+MECH POS (-5.040, -2.104, -9.730) ground=True
+MECH CMD lookat -12.79 -2.49 -9.72 pos=(-5.04, -2.10, -9.73)
+MECH LOOKAT (-12.79, -2.49, -9.72) yaw=-89.9 pitch=-13.0
+MECH CMD shot greenhouse-spider-trigger pos=(-5.04, -2.10, -9.73)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-sdbig477\greenhouse-spider-trigger.png
+MECH CMD tp -11.45 -1.55 -9.72 pos=(-5.04, -2.10, -9.73)
+MECH CMD wait .65 pos=(-11.45, -1.55, -9.72)
+Forest spider SpiderLarge0 started Attack
+Harry damaged 18 (raw 15), health 82
+Forest spider SpiderLarge0 bit Harry for 15
+Forest spider SpiderLarge0 started lungeAttackend
+MECH CMD pos pos=(-11.45, -2.10, -9.72)
+MECH POS (-11.450, -2.104, -9.720) ground=True
+MECH CMD lookat -12.79 -2.49 -9.72 pos=(-11.45, -2.10, -9.72)
+MECH LOOKAT (-12.79, -2.49, -9.72) yaw=-90.0 pitch=-53.1
+MECH CMD shot greenhouse-spider-attack pos=(-11.45, -2.10, -9.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-sdbig477\greenhouse-spider-attack.png
+MECH CMD wait .15 pos=(-11.45, -2.10, -9.72)
+MECH CMD shot greenhouse-bite-1 pos=(-11.45, -2.10, -9.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-sdbig477\greenhouse-bite-1.png
+MECH CMD wait .15 pos=(-11.45, -2.10, -9.72)
+MECH WAIT health=82 pos=(-11.45, -2.10, -9.72)
+MECH CMD shot greenhouse-bite-2 pos=(-11.45, -2.10, -9.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-sdbig477\greenhouse-bite-2.png
+MECH CMD wait .15 pos=(-11.45, -2.10, -9.72)
+MECH CMD shot greenhouse-bite-3 pos=(-11.45, -2.10, -9.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-sdbig477\greenhouse-bite-3.png
+Forest spider SpiderLarge0 started Attack
+MECH CMD wait .15 pos=(-11.45, -2.10, -9.72)
+MECH CMD shot greenhouse-bite-4 pos=(-11.45, -2.10, -9.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-sdbig477\greenhouse-bite-4.png
+MECH CMD wait .15 pos=(-11.45, -2.10, -9.72)
+Harry damaged 18 (raw 15), health 64
+Forest spider SpiderLarge0 bit Harry for 15
+Forest spider SpiderLarge0 started lungeAttackend
+MECH CMD shot greenhouse-bite-5 pos=(-11.45, -2.10, -9.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-sdbig477\greenhouse-bite-5.png
+MECH CMD wait .15 pos=(-11.45, -2.10, -9.72)
+MECH CMD shot greenhouse-bite-6 pos=(-11.45, -2.10, -9.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-sdbig477\greenhouse-bite-6.png
+MECH CMD wait .15 pos=(-11.45, -2.10, -9.72)
+MECH CMD shot greenhouse-bite-7 pos=(-11.45, -2.10, -9.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-sdbig477\greenhouse-bite-7.png
+MECH CMD health pos=(-11.45, -2.10, -9.72)
+MECH HEALTH 64
+MECH CMD aim SpiderLarge0 pos=(-11.45, -2.10, -9.72)
+Scripted spell 22 aimed at SpiderLarge0
+MECH AIM SpiderLarge0 hit=True
+MECH CMD wait .55 pos=(-11.45, -2.10, -9.72)
+Forest spider SpiderLarge0 Rictusempra hit 1/2
+MECH CMD shot greenhouse-spider-stunned pos=(-11.45, -2.10, -9.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-sdbig477\greenhouse-spider-stunned.png
+MECH CMD health pos=(-11.45, -2.10, -9.72)
+MECH HEALTH 64
+MECH CMD stop pos=(-11.45, -2.10, -9.72)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

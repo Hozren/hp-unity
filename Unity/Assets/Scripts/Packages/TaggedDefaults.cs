@@ -88,12 +88,17 @@ namespace Hp2.Packages
             for (int i = 0; i < categories; i++)
                 if ((uint)UnrealPackage.Compact(r) >= p.Names.Length) return null;
 
+            return ReadTags(p, r, requireEnd: true);
+        }
+
+        private static List<Tag> ReadTags(UnrealPackage p, BinaryReader r, bool requireEnd)
+        {
             var tags = new List<Tag>();
             while (r.BaseStream.Position < r.BaseStream.Length)
             {
                 int name = UnrealPackage.Compact(r);
                 if ((uint)name >= p.Names.Length) return null;
-                if (p.Names[name] == "None") return r.BaseStream.Position == r.BaseStream.Length ? tags : null;
+                if (p.Names[name] == "None") return !requireEnd || r.BaseStream.Position == r.BaseStream.Length ? tags : null;
                 int info = r.ReadByte();
                 var tag = new Tag { Name = p.Names[name], Type = info & 15, Flag = (info & 128) != 0 };
                 if (tag.Type == 0) return null;
@@ -114,11 +119,35 @@ namespace Hp2.Packages
             return null;
         }
 
+        private static Defaults ReadInstance(UnrealPackage p, PackageExport actor)
+        {
+            var result = new Defaults { Data = p.ReadPayload(actor) };
+            using var r = new BinaryReader(new MemoryStream(result.Data, false));
+            try
+            {
+                if ((actor.Flags & 0x02000000) != 0)
+                {
+                    int node = UnrealPackage.Compact(r);
+                    UnrealPackage.Compact(r);
+                    r.ReadUInt64();
+                    r.ReadInt32();
+                    if (node != 0) UnrealPackage.Compact(r);
+                }
+                result.Tags = ReadTags(p, r, requireEnd: false);
+            }
+            catch (IOException) { }
+            catch (InvalidDataException) { }
+            catch (OverflowException) { }
+            return result;
+        }
+
         private static Defaults Read(UnrealPackage p, PackageExport cls)
         {
             var result = new Defaults();
             int self = Array.IndexOf(p.Exports, cls) + 1;
-            if (self == 0 || cls.ClassIndex != 0 || p.Version != 115) return result;
+            if (self == 0) return result;
+            if (cls.ClassIndex != 0) return ReadInstance(p, cls);
+            if (p.Version != 115) return result;
             byte[] bytes = p.ReadPayload(cls);
             int signature = (self & 63) | (self >= 64 ? 64 : 0);
             using (var r = new BinaryReader(new MemoryStream(bytes, false)))
@@ -154,7 +183,7 @@ namespace Hp2.Packages
 
         internal static bool HasLayout(UnrealPackage p, PackageExport cls)
         {
-            return cls != null && Cache.GetValue(cls, key => Read(p, key)).Tags != null;
+            return cls != null && cls.ClassIndex == 0 && Cache.GetValue(cls, key => Read(p, key)).Tags != null;
         }
 
         private static Tag Find(UnrealPackage p, PackageExport cls, string name, int type, int index, out byte[] bytes)
@@ -197,10 +226,11 @@ namespace Hp2.Packages
             return tag != null;
         }
 
-        internal static bool TryVector(UnrealPackage package, PackageExport type, string name, out float x, out float y, out float z)
+        internal static bool TryVector(UnrealPackage package, PackageExport type, string name, out float x, out float y, out float z,
+            int index = 0)
         {
-            var tag = Find(package, type, name, 10, 0, out var bytes);
-            if (tag == null) tag = Find(package, type, name, 11, 0, out bytes);
+            var tag = Find(package, type, name, 10, index, out var bytes);
+            if (tag == null) tag = Find(package, type, name, 11, index, out bytes);
             if (tag == null || tag.Size != 12)
             {
                 x = y = z = 0f;
@@ -222,7 +252,10 @@ namespace Hp2.Packages
             return true;
         }
 
-        internal static bool TryRotatorYaw(UnrealPackage p, PackageExport cls, string name, out int yaw)
+        internal static bool TryRotatorYaw(UnrealPackage p, PackageExport cls, string name, out int yaw) =>
+            TryRotator(p, cls, name, out _, out yaw, out _);
+
+        internal static bool TryRotator(UnrealPackage p, PackageExport cls, string name, out int pitch, out int yaw, out int roll)
         {
             var tag = Find(p, cls, name, 12, 0, out var bytes);
             if (tag == null)
@@ -230,8 +263,11 @@ namespace Hp2.Packages
                 tag = Find(p, cls, name, 10, 0, out bytes);
                 if (tag != null && !String.Equals(tag.Struct, "Rotator", StringComparison.OrdinalIgnoreCase)) tag = null;
             }
-            yaw = tag != null && tag.Size == 12 ? BitConverter.ToInt32(bytes, tag.Start + 4) : 0;
-            return tag != null && tag.Size == 12;
+            bool present = tag != null && tag.Size == 12;
+            pitch = present ? BitConverter.ToInt32(bytes, tag.Start) : 0;
+            yaw = present ? BitConverter.ToInt32(bytes, tag.Start + 4) : 0;
+            roll = present ? BitConverter.ToInt32(bytes, tag.Start + 8) : 0;
+            return present;
         }
 
         internal static bool TryName(UnrealPackage p, PackageExport cls, string property, out string value, int index = 0)

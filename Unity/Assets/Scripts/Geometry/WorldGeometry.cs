@@ -58,7 +58,7 @@ namespace Hp2.Geometry
             var normals = new List<Vector3>();
             var uv = new List<Vector2>();
             var lightUv = new List<Vector2>();
-            var seamUv = projection == null ? null : new List<Vector4>();
+            var seamUv = projection == null ? null : new List<Vector2>();
             var seamBounds = projection == null ? null : new List<Vector4>();
             var groups = new List<List<int>>();
             var mountable = collision ? new List<bool>() : null;
@@ -99,7 +99,7 @@ namespace Hp2.Geometry
                         if (projection != null)
                         {
                             Vector4 bounds = default;
-                            seamUv.Add(hasSeam ? projection.Project(nodeIndex, position, new Vector2(u, v), size, out bounds) : default);
+                            seamUv.Add(hasSeam ? projection.ProjectLighting(nodeIndex, position, out bounds) : default);
                             seamBounds.Add(bounds);
                         }
                     }

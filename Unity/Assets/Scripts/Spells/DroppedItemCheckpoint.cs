@@ -15,6 +15,8 @@ namespace Hp2.Spells
             public string visual, motion, pickup;
             public Vector3 position, velocity, spin;
             public Quaternion rotation;
+            public bool hasDrawScale;
+            public float drawScale;
             [NonSerialized] public Rigidbody body;
             [NonSerialized] public CharacterModel model;
             [NonSerialized] public ChocolateFrogMotion frog;
@@ -31,12 +33,19 @@ namespace Hp2.Spells
         private Rigidbody FindItem(string id) =>
             items.Find(item => item.id == id && item.body && item.body.gameObject.activeSelf)?.body;
 
-        internal Rigidbody SpawnVendorItem(string type, string id, Vector3 position, Quaternion direction) =>
-            FindItem(id) ?? drops.Spawn(type, id, position, direction, false, out _);
-
-        public void Register(string type, string id, Rigidbody body, CharacterModel model, ChocolateFrogMotion frog)
+        internal Rigidbody SpawnVendorItem(string type, string id, Vector3 position, Quaternion direction)
         {
-            items.Add(new Item { type = type, id = id, body = body, model = model, frog = frog });
+            var body = FindItem(id);
+            return body ? body : drops.Spawn(type, id, position, direction, false, out _);
+        }
+
+        public void Register(string type, string id, Rigidbody body, CharacterModel model, ChocolateFrogMotion frog,
+            float? drawScale)
+        {
+            items.Add(new Item {
+                type = type, id = id, body = body, model = model, frog = frog,
+                hasDrawScale = drawScale.HasValue, drawScale = drawScale.GetValueOrDefault()
+            });
         }
 
         public string CaptureCheckpoint()
@@ -47,8 +56,8 @@ namespace Hp2.Spells
                 if (!item.body || !item.body.gameObject.activeSelf) continue;
                 item.position = item.body.position;
                 item.rotation = item.body.rotation;
-                item.velocity = item.body.linearVelocity;
-                item.spin = item.body.angularVelocity;
+                item.velocity = item.body.isKinematic ? Vector3.zero : item.body.linearVelocity;
+                item.spin = item.body.isKinematic ? Vector3.zero : item.body.angularVelocity;
                 item.visual = item.model ? item.model.CaptureVisualState() : null;
                 item.motion = item.frog ? item.frog.CaptureMotion() : null;
                 item.pickup = item.body.GetComponent<PickupFlight>()?.CaptureMotion();
@@ -59,14 +68,23 @@ namespace Hp2.Spells
 
         public void RestoreCheckpoint(string json)
         {
-            foreach (var item in JsonUtility.FromJson<Snapshot>(json).items)
+            var snapshot = JsonUtility.FromJson<Snapshot>(json);
+            if (snapshot?.items == null) return;
+            foreach (var item in snapshot.items)
             {
-                var body = SpawnVendorItem(item.type, item.id, item.position, item.rotation);
+                if (item == null || string.IsNullOrEmpty(item.id) || string.IsNullOrEmpty(item.type)) continue;
+                var body = FindItem(item.id);
+                if (!body)
+                    body = drops.Spawn(item.type, item.id, item.position, item.rotation, false, out _, resolvePlacement: false,
+                        drawScale: item.hasDrawScale ? item.drawScale : (float?)null);
                 if (!body) continue;
                 body.position = item.position;
                 body.rotation = item.rotation;
-                body.linearVelocity = item.velocity;
-                body.angularVelocity = item.spin;
+                if (!body.isKinematic)
+                {
+                    body.linearVelocity = item.velocity;
+                    body.angularVelocity = item.spin;
+                }
                 if (!string.IsNullOrEmpty(item.visual))
                     body.GetComponentInChildren<CharacterModel>(true)?.RestoreCheckpoint(item.visual);
                 if (!string.IsNullOrEmpty(item.motion))

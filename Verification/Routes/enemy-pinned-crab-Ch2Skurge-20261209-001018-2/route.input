@@ -1,0 +1,47 @@
+wait 1
+learn 22
+tp -61.269 6.826 -14.628
+wait .6
+pos
+lookat -63.869 5.776 -14.628
+shot crab-0-before
+wait 2.7
+shot crab-0-attack
+wait 1.4
+health
+tp -63.869 6.826 -12.028
+wait .6
+pos
+lookat -63.869 5.776 -14.628
+shot crab-1-before
+wait 2.7
+shot crab-1-attack
+wait 1.4
+health
+tp -66.469 6.826 -14.628
+wait .6
+pos
+lookat -63.869 5.776 -14.628
+shot crab-2-before
+wait 2.7
+shot crab-2-attack
+wait 1.4
+health
+aim firecrabSmall1
+wait 1.7
+shot crab-after-spell
+learn 20
+tp -43.32 3.05 -46.59
+wait 1.2
+pos
+lookat -30.94 -3.29 -35.95
+shot peeves-ready
+wait 2.6
+shot peeves-throw-one
+wait 2.2
+shot peeves-throw-two
+health
+aim BossRailMove0
+wait .6
+shot peeves-reaction
+stop

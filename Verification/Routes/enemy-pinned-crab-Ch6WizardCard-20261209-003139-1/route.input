@@ -1,0 +1,33 @@
+wait 1
+learn 22
+tp 13.955 21.457 8.124
+wait .6
+pos
+lookat 11.355 20.407 8.124
+shot crab-0-before
+wait 2.7
+shot crab-0-attack
+wait 1.4
+health
+tp 11.355 21.457 10.724
+wait .6
+pos
+lookat 11.355 20.407 8.124
+shot crab-1-before
+wait 2.7
+shot crab-1-attack
+wait 1.4
+health
+tp 8.755 21.457 8.124
+wait .6
+pos
+lookat 11.355 20.407 8.124
+shot crab-2-before
+wait 2.7
+shot crab-2-attack
+wait 1.4
+health
+aim firecrabSmall1
+wait 1.7
+shot crab-after-spell
+stop

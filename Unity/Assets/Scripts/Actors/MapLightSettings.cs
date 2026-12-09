@@ -106,6 +106,19 @@ namespace Hp2.Actors
             var result = Resolve(source, cls.SuperIndex).CloneLighting();
             cache.Classes.Add(cls, result);
             if (cls.Name == "Trigger") result.TriggerClass = true;
+            if (cls.Name.Equals("SpawnThingy", StringComparison.OrdinalIgnoreCase))
+            {
+                if (TaggedDefaults.TryFloat(source, cls, "fVelocityModifier", out var multiplier))
+                    result.SpawnVelocityMultiplier = multiplier;
+                if (TaggedDefaults.TryFloat(source, cls, "fAdditionalZVelocity", out var extra))
+                    result.SpawnExtraHeightVelocity = extra;
+                if (TaggedDefaults.TryBool(source, cls, "bThrowItem", out var throws))
+                    result.SpawnThrowsItem = throws;
+                if (TaggedDefaults.TryBool(source, cls, "bDirectional", out var directional))
+                    result.SpawnDirectional = directional;
+                if (TaggedDefaults.TryBool(source, cls, "bKeepingTryingSpawnZOnly", out var vertical))
+                    result.SpawnVerticalOnly = vertical;
+            }
             if (cls.Name == "Mover") result.MoverClass = true;
             if (cls.Name.Equals("chestbronze", StringComparison.OrdinalIgnoreCase) ||
                 cls.Name.Equals("BronzeCauldron", StringComparison.OrdinalIgnoreCase)) result.Loot = new ContainerLoot();
@@ -160,6 +173,11 @@ namespace Hp2.Actors
                     result.BowtruckleTwigDamage = BitConverter.ToInt32(bowDamage, 4);
                 }
             }
+            if (TaggedDefaults.TryStruct(source, cls, "BarkDist", "BarkDistParams", 0, out var barkDist) && barkDist.Length == 8)
+            {
+                result.BowtruckleBarkMin = BitConverter.ToSingle(barkDist, 0) * .0254f;
+                result.BowtruckleBarkMax = BitConverter.ToSingle(barkDist, 4) * .0254f;
+            }
             if (cls.Name.Equals("Pig", StringComparison.OrdinalIgnoreCase))
             {
                 if (TaggedDefaults.TryFloat(source, cls, "SightRadius", out float pigSight)) result.PigSightRadius = pigSight;
@@ -171,6 +189,35 @@ namespace Hp2.Actors
                 result.GoyleWakeDistance = wakeDistance;
             if (TaggedDefaults.TryBool(source, cls, "bSaveOnce", out bool once)) result.SaveOnce = once;
             if (TaggedDefaults.TryBool(source, cls, "waitForTrigger", out bool spiderWait)) result.SpiderWait = spiderWait;
+            if (cls.Name == "Spider" || cls.Name == "SpiderLarge")
+            {
+                TaggedDefaults.TryByte(source, cls, "ePreAttackAnim", ref result.SpiderPreAttack);
+                if (TaggedDefaults.TryFloat(source, cls, "jumpingDistanceFromHarry", out float preAttackDistance))
+                    result.SpiderPreAttackDistance = preAttackDistance * .0254f;
+                if (TaggedDefaults.TryFloat(source, cls, "jumpDistance", out float wallJumpDistance))
+                    result.SpiderWallJumpDistance = wallJumpDistance * .0254f;
+            }
+            if (cls.Name == "Spider" || cls.Name == "SpiderSmall" || cls.Name == "SpiderLarge")
+            {
+                if (TaggedDefaults.TryBool(source, cls, "canWander", out bool wanders)) result.SpiderWanders = wanders;
+                if (TaggedDefaults.TryFloat(source, cls, "leaveDeadSpider", out float corpseSeconds)) result.SpiderCorpseSeconds = corpseSeconds;
+                if (TaggedDefaults.TryFloat(source, cls, "NormalSpeed", out float normalSpeed)) result.SpiderNormalSpeed = normalSpeed;
+                if (TaggedDefaults.TryFloat(source, cls, "attackSpeed", out float attackSpeed)) result.SpiderAttackSpeed = attackSpeed;
+                if (TaggedDefaults.TryFloat(source, cls, "SightRadius", out float sight)) result.SpiderSightRadius = sight;
+            }
+            if (cls.Name == "SpiderSpawner")
+            {
+                if (TaggedDefaults.TryBool(source, cls, "bSmallSpiders", out bool small)) result.SmallSpiders = small;
+                if (TaggedDefaults.TryInt(source, cls, "numSpiders", out int count)) result.SpawnerSpiderCount = count;
+                for (int i = 0; i < 5; i++)
+                {
+                    if (!TaggedDefaults.TryStruct(source, cls, "theSpiders", "SpiderSpawnerParams", i, out var variant)) continue;
+                    result.SpiderVariants ??= new byte[5][];
+                    result.SpiderVariants[i] = variant;
+                }
+            }
+            if (cls.Name == "SpiderMarker" && TaggedDefaults.TryBool(source, cls, "bCenter", out bool spiderCenter))
+                result.SpiderCenter = spiderCenter;
             if (TaggedDefaults.TryFloat(source, cls, "forwardDistance", out float forwardDistance))
                 result.SpiderForwardDistance = forwardDistance * .0254f;
             if (TaggedDefaults.TryBool(source, cls, "bKillZone", out bool kill)) result.KillZone = kill;
@@ -184,6 +231,15 @@ namespace Hp2.Actors
                 if (TaggedDefaults.TryFloat(source, cls, "cloudDamage", out float cloudDamage)) result.CloudDamage = cloudDamage;
                 if (TaggedDefaults.TryFloat(source, cls, "triggerCloudDistance", out float cloudRange))
                     result.CloudTriggerDistance = cloudRange * .0254f;
+            }
+            if (cls.Name == "SpikyPlant")
+            {
+                if (TaggedDefaults.TryFloat(source, cls, "SightRadius", out float spikeSight)) result.SpiderSightRadius = spikeSight;
+                TaggedDefaults.TryInt(source, cls, "SpikeDamage", out result.SpikeDamage);
+                TaggedDefaults.TryInt(source, cls, "SpikeLift", out result.SpikeLift);
+                TaggedDefaults.TryInt(source, cls, "SpikeSpeed", out result.SpikeSpeed);
+                TaggedDefaults.TryInt(source, cls, "NumberOfSpikes", out result.NumberOfSpikes);
+                TaggedDefaults.TryFloat(source, cls, "durationNoSpikes", out result.DurationNoSpikes);
             }
             if (cls.Name == "HarryToGoyleTrigger")
             {
@@ -223,6 +279,15 @@ namespace Hp2.Actors
                 if (TaggedDefaults.TryName(source, cls, "Event", out string tag)) result.Event = tag;
             }
             if (TaggedDefaults.TryFloat(source, cls, "fTotalFlyTime", out float flyTime)) result.PickupFlyTime = flyTime;
+            for (int slot = 0; slot < ActorProperties.ParticleAttachmentSlots; slot++)
+            {
+                if (TaggedDefaults.TryObject(source, cls, "attachedParticleClass", out int particle, slot, includeClass: true))
+                    result.SetParticleAttachment(slot, particle == 0 ? null : source.ObjectName(particle));
+                if (TaggedDefaults.TryVector(source, cls, "attachedParticleOffset", out float x, out float y, out float z, slot))
+                    result.SetParticleAttachmentOffset(slot, new Vector3(y, z, x) * .0254f);
+            }
+            if (TaggedDefaults.TryFloat(source, cls, "fMinFlyToHudScale", out float minPickupScale)) result.PickupMinDrawScale = minPickupScale;
+            if (TaggedDefaults.TryFloat(source, cls, "fMaxFlyToHudScale", out float maxPickupScale)) result.PickupMaxDrawScale = maxPickupScale;
             TaggedDefaults.TryByte(source, cls, "PickupFlyTo", ref result.PickupFlyTo);
             if (TaggedDefaults.TryInt(source, cls, "nPickupIncrement", out int increment)) result.PickupIncrement = increment;
             if (TaggedDefaults.TryObject(source, cls, "classStatusItem", out int statusItem, includeClass: true))
@@ -273,6 +338,7 @@ namespace Hp2.Actors
             if (TaggedDefaults.TryFloat(source, cls, "fRaiseAmount", out float rise)) result.PadRaise = rise * .0254f;
             if (TaggedDefaults.TryFloat(source, cls, "fTimeToHitTarget", out float flight)) result.PadTime = flight;
             if (TaggedDefaults.TryFloat(source, cls, "PadSpeed", out float padSpeed)) result.PadSpeed = padSpeed * .0254f;
+            // SpongifyPad.stateEnabled compares elapsed time with Default.fTimeEnabled.
             if (TaggedDefaults.TryFloat(source, cls, "fTimeEnabled", out float duration)) result.PadEnabledTime = duration;
             if (TaggedDefaults.TryRotatorYaw(source, cls, "RotationRate", out int yawRate)) result.YawRate = yawRate * (360f / 65536f);
             if (TaggedDefaults.TryVector(source, cls, "PadDir", out var px, out var py, out var pz)) result.PadDirection = new Vector3(py,pz,px);

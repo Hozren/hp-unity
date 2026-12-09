@@ -5,6 +5,7 @@ using Hp2.Actors;
 using Hp2.Cutscenes;
 using Hp2.Geometry;
 using Hp2.Packages;
+using Hp2.Preview;
 using UnityEngine;
 
 namespace Hp2.Models
@@ -20,7 +21,8 @@ namespace Hp2.Models
         };
         private readonly Dictionary<UnrealPackage, WorldMaterials> skins = new Dictionary<UnrealPackage, WorldMaterials>();
         private PlacedModelDefaults.SkinReference[] beanSkins;
-        private CandleFlameSprites attachedFlames;
+        private readonly Dictionary<PlacedModelDefaults.SkinReference, CandleFlameSprites> candleFlames =
+            new Dictionary<PlacedModelDefaults.SkinReference, CandleFlameSprites>();
 
         private Material SkinMaterial(PlacedModelDefaults.SkinReference skin, uint flags)
         {
@@ -59,7 +61,7 @@ namespace Hp2.Models
         private void OnDestroy()
         {
             foreach (var materials in skins.Values) materials.Dispose();
-            attachedFlames?.Dispose();
+            foreach (var flame in candleFlames.Values) flame.Dispose();
         }
 
         public static int Create(UnrealPackage map, Transform parent, CharacterController player = null, string stateAtLoad = null)
@@ -113,9 +115,31 @@ namespace Hp2.Models
                 }
                 var catalogs = origin.Equals("HGame", StringComparison.OrdinalIgnoreCase) ? gameCatalogs :
                     origin.Equals("HProps", StringComparison.OrdinalIgnoreCase) ? propCatalogs : null;
-                if (catalogs == null) continue;
+                bool candleSprite = type.Name is "CandleF" or "CandleF_Sepia" or "candleflame";
+                if (catalogs == null && !candleSprite) continue;
                 var properties = ActorProperties.Read(map, actor);
+                if (Hp2.Spells.MapBeanPickups.IsBean(type.Name) &&
+                    (!float.IsFinite(properties.Position.sqrMagnitude) ||
+                     properties.Position.sqrMagnitude > 25_400f * 25_400f ||
+                     (properties.InCurrentGameState == false && properties.HasDrawScaleOverride && properties.DrawScale < .001f)))
+                {
+                    Debug.LogWarning($"Ignoring invalid pickup position for {actor.Name}: {properties.Position}");
+                    continue;
+                }
                 var settings = defaults.Get(origin, type.Name);
+                float scale = properties.HasDrawScaleOverride ? properties.DrawScale : settings.DrawScale;
+                if (candleSprite)
+                {
+                    if (scale != 0f && !(properties.HasHiddenOverride ? properties.Hidden : settings.Hidden) &&
+                        settings.TrySpriteTexture(properties, out var texture))
+                    {
+                        if (!sceneModels.candleFlames.TryGetValue(texture, out var flame))
+                            sceneModels.candleFlames.Add(texture, flame = new CandleFlameSprites(texture.Package, texture.Index));
+                        flame.Place(parent, actor.Name, properties.Position, properties.Rotation, scale);
+                        count++;
+                    }
+                    continue;
+                }
                 if (settings.PawnStateGate && stateAtLoad != null && !properties.PresentIn(stateAtLoad)) continue;
                 string cutName=catalogs[0].CutName(type.Name, actor.Name, properties.CutName);
                 // The campaign scripts address the playable pawn as Harry on maps with no placed CutName.
@@ -124,19 +148,9 @@ namespace Hp2.Models
                     (string.IsNullOrEmpty(cutName) || cutName.Equals(actor.Name, StringComparison.OrdinalIgnoreCase)))
                     cutName = "Harry";
                 bindings.Declare(cutName);
-                float scale = properties.HasDrawScaleOverride ? properties.DrawScale : settings.DrawScale;
                 bool lessonDisplay = type.Name == "SpellLessonShape" || type.Name == "SpellLessonInterpolationPoint";
                 bool ectoplasm = type.Name == "Ectoplasma" || type.Name == "EctoplasmaBIG" || type.Name == "Ectoblob";
                 if (!ectoplasm && ((!lessonDisplay && (properties.HasHiddenOverride ? properties.Hidden : settings.Hidden)) || scale == 0f)) continue;
-                if (type.Name == "CandleF" && !string.IsNullOrEmpty(properties.AttachTag) &&
-                    !properties.AttachTag.Equals("None", StringComparison.OrdinalIgnoreCase))
-                {
-                    // The class draws Can_F as a sprite. Its serialized fallback Mesh is a skull.
-                    sceneModels.attachedFlames ??= new CandleFlameSprites(engine);
-                    sceneModels.attachedFlames.Place(parent, actor.Name, properties.Position, properties.Rotation, scale);
-                    count++;
-                    continue;
-                }
                 UnrealPackage source = null;
                 PackageExport mesh = null;
                 if (properties.MeshOverride.HasValue)
@@ -232,7 +246,8 @@ namespace Hp2.Models
                         parent.Find("Map geometry")?.GetComponent<Collider>());
                 }
                 if (type.Name.Equals("GNOME", StringComparison.OrdinalIgnoreCase))
-                    Hp2.Spells.GnomeAI.Install(placement, model, player ? player.transform : null, properties.GroundSpeed ?? 150f);
+                    Hp2.Spells.GnomeAI.Install(placement, model, player ? player.transform : null, properties.GroundSpeed ?? 150f,
+                        propertiesByClass.Read(actor).CollisionHeight);
                 count++;
             }
             AmbientCreatureGenerators.Install(map, parent, player, stateAtLoad, propertiesByClass, bumps, SpawnCreature);
@@ -276,6 +291,7 @@ namespace Hp2.Models
                     if (model.HasSequence(animation)) model.PlaySequence(animation, true, tween: .25f);
                     if (follow) follow.RegisterActor(placement, properties);
                     if (model.Renderer) parent.GetComponent<WorldLights>()?.RegisterModel(model, placement, properties);
+                    parent.GetComponent<MapParticleEffects>()?.AttachPawnEffects(placement, properties);
                     if (propertiesByClass.IsSubclassOf(classes, classReference, "HChar"))
                         bumps.Register(model, settings, new ActorProperties { BumpLineSet = variant.BumpSet ?? "", UseBumpLines = true });
                     return model;

@@ -207,11 +207,7 @@ namespace Hp2.Preview
                 if (startsWithTitles && shot && shot.transform.forward.y > -.4f) return null;
                 return shot;
             }
-            Camera view = null;
-            foreach (var camera in current.GetComponentsInChildren<Camera>())
-                if (camera.isActiveAndEnabled && (!view || view.depth < camera.depth))
-                    view = camera;
-            return view;
+            return PickupHudOverlay.FindView(current.transform);
         }
 
         private void OnApplicationQuit() => Hp2.Player.CampaignSaves.FinishEntry(this);
@@ -270,6 +266,13 @@ namespace Hp2.Preview
             }
         }
 
+        internal bool HasConsumedTriggerEvent(string tag)
+        {
+            foreach (var relay in consumed)
+                if (string.Equals(relay.Event, tag, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
+        }
+
         private bool Dispatch(string tag, MapTransitionRelay sender, string touchSource = null)
         {
             if (string.IsNullOrWhiteSpace(tag) || string.Equals(tag, "None", StringComparison.OrdinalIgnoreCase))
@@ -297,6 +300,8 @@ namespace Hp2.Preview
                 if (boulderChase) handled |= boulderChase.Receive(tag);
                 if (counters != null) handled |= counters.Receive(tag, SendTrigger, director.ShowMessage);
                 if (spells) handled |= spells.ReceiveTrigger(tag);
+                if (current && current.TryGetComponent<TriggeredItemSpawns>(out var itemSpawns))
+                    handled |= itemSpawns.Receive(tag);
                 if (lessons) handled |= lessons.ReceiveTrigger(tag);
                 if (particleEffects) handled |= particleEffects.SendTrigger(tag);
                 if (transformation) handled |= transformation.Receive(tag);

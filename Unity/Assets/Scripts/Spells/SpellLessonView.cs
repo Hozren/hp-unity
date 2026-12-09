@@ -97,8 +97,7 @@ namespace Hp2.Spells
         internal void Open()
         {
             Prepare();
-            foreach (var view in root.GetComponentsInChildren<Camera>())
-                if (view.isActiveAndEnabled && (!source || view.depth>source.depth)) source=view;
+            source=PickupHudOverlay.FindView(root);
             if (!source) throw new InvalidDataException("No camera for spell lesson");
             if(!camera)
             {

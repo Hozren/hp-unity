@@ -18,6 +18,8 @@ namespace Hp2.Spells
         private MapSoundEffects sounds;
         private AudioSource audioSource;
         private Func<string, bool> dispatch;
+        private string spawnId;
+        private Action unregister;
         private int lives, serial;
         private bool busy;
         private string[] pending = Array.Empty<string>();
@@ -44,11 +46,12 @@ namespace Hp2.Spells
         public void RestoreCheckpoint(string json)
         {
             var saved = JsonUtility.FromJson<Snapshot>(json);
+            if (saved == null) return;
             StopAllCoroutines();
-            lives = saved.lives;
-            serial = saved.serial;
-            nextItem = saved.nextItem;
+            lives = Mathf.Max(0, saved.lives);
+            serial = Mathf.Max(0, saved.serial);
             pending = saved.pending ?? Array.Empty<string>();
+            nextItem = Mathf.Clamp(saved.nextItem, 0, pending.Length);
             phase = saved.phase;
             busy = phase != Phase.Idle;
             gameObject.SetActive(saved.visible);
@@ -93,24 +96,51 @@ namespace Hp2.Spells
                 // inherit GoodieToSpawn, Limits and Lives as class defaults.
                 if (!settings.IsSubclassOf(map, actor.ClassIndex, "GenericSpawner")) continue;
                 var data = settings.Read(actor);
-                if (!data.PresentIn(stateAtLoad) || data.Spawner == null || string.IsNullOrEmpty(data.Spawner.Classes[0])) continue;
+                if (!data.PresentIn(stateAtLoad) || !HasOutput(data)) continue;
                 var placed = root.Find(actor.Name);
-                if (!placed) continue;
-                var spawner = placed.gameObject.AddComponent<GenericSpellSpawner>();
-                spawner.spec = data.Spawner;
-                spawner.lives = spawner.spec.Lives;
-                spawner.model = placed.GetComponentInChildren<CharacterModel>(true);
-                spawner.drops = drops;
-                spawner.sounds = root.GetComponent<MapSoundEffects>();
-                spawner.audioSource = placed.gameObject.AddComponent<AudioSource>();
-                spawner.audioSource.playOnAwake = false;
-                spawner.audioSource.spatialBlend = 1;
-                spawner.dispatch = dispatch;
-                spawner.model?.SetIdle(spawner.lives > 0 ? spawner.spec.Start : spawner.spec.End);
-                spells.Register(actor, data, spawner.Hit, () => placed.position,
-                    () => placed && placed.gameObject.activeInHierarchy && !spawner.busy && spawner.lives > 0);
+                if (!placed)
+                {
+                    placed = new GameObject(actor.Name).transform;
+                    placed.SetParent(root, false);
+                    placed.SetPositionAndRotation(data.Position, data.Rotation);
+                }
+                var spawner = Attach(placed, drops, data.Spawner, dispatch, actor.Name);
+                spells.Register(actor, data, spawner.Hit, () => placed.position, spawner.CanHit);
             }
         }
+
+        internal static void InstallSpawned(Transform host, SpellInteraction spells, ContainerDrops drops,
+            ActorProperties data, Func<string, bool> dispatch, string id)
+        {
+            if (!HasOutput(data)) return;
+            var spawner = Attach(host, drops, data.Spawner, dispatch, id);
+            spawner.unregister = spells.RegisterSpawned(host.name, data, spawner.Hit, () => host.position, spawner.CanHit);
+        }
+
+        private static bool HasOutput(ActorProperties data) => data.Spawner != null &&
+            !string.IsNullOrEmpty(data.Spawner.Classes[0]) && !data.Spawner.Classes[0].Equals("None", StringComparison.OrdinalIgnoreCase);
+
+        private static GenericSpellSpawner Attach(Transform host, ContainerDrops drops, GenericSpawnerData spec,
+            Func<string, bool> dispatch, string id)
+        {
+            var spawner = host.gameObject.AddComponent<GenericSpellSpawner>();
+            spawner.spec = spec;
+            spawner.lives = spec.Lives;
+            spawner.model = host.GetComponentInChildren<CharacterModel>(true);
+            spawner.drops = drops;
+            spawner.sounds = host.GetComponentInParent<MapSoundEffects>(true);
+            spawner.audioSource = host.gameObject.AddComponent<AudioSource>();
+            spawner.audioSource.playOnAwake = false;
+            spawner.audioSource.spatialBlend = 1;
+            spawner.dispatch = dispatch;
+            spawner.spawnId = id;
+            spawner.model?.SetIdle(spawner.lives > 0 ? spec.Start : spec.End);
+            return spawner;
+        }
+
+        private bool CanHit() => this && isActiveAndEnabled && !busy && lives > 0;
+
+        private void OnDestroy() => unregister?.Invoke();
 
         private bool Hit(double now)
         {
@@ -134,9 +164,12 @@ namespace Hp2.Spells
         private string[] PlanItems()
         {
             var items = new List<string>();
-            if (Array.Exists(spec.Counts, count => count > 0))
+            int classes = Array.FindIndex(spec.Classes, type => string.IsNullOrEmpty(type) ||
+                type.Equals("None", StringComparison.OrdinalIgnoreCase));
+            if (classes < 0) classes = spec.Classes.Length;
+            if (Array.FindIndex(spec.Counts, 0, classes, count => count > 0) >= 0)
             {
-                for (int i = 0; i < spec.Classes.Length; i++)
+                for (int i = 0; i < classes; i++)
                     for (int j = 0; j < spec.Counts[i]; j++) items.Add(spec.Classes[i]);
             }
             else
@@ -144,8 +177,6 @@ namespace Hp2.Spells
                 int minimum = Mathf.Max(0, spec.Minimum);
                 int maximum = Mathf.Max(minimum, spec.Maximum);
                 int count = Random.Range(minimum, maximum + 1);
-                int classes = Array.FindIndex(spec.Classes, type => string.IsNullOrEmpty(type) || type == "None");
-                if (classes < 0) classes = spec.Classes.Length;
                 for (int i = 0; classes > 0 && i < count; i++) items.Add(spec.Classes[Random.Range(0, classes)]);
             }
             return items.ToArray();
@@ -188,15 +219,23 @@ namespace Hp2.Spells
         {
             if (string.IsNullOrEmpty(type) || type == "None") return;
             Vector3 origin = transform.position + transform.rotation * spec.StartPoint;
-            if (model && !string.IsNullOrEmpty(spec.Bone))
+            if (model && model.Bones != null && !string.IsNullOrEmpty(spec.Bone))
                 foreach (var bone in model.Bones)
-                    if (string.Equals(bone.name, spec.Bone, StringComparison.OrdinalIgnoreCase)) { origin = bone.position; break; }
-            var body = drops.Spawn(type, name + "/" + serial++, origin, transform.rotation, false, out _);
+                    if (bone && string.Equals(bone.name, spec.Bone, StringComparison.OrdinalIgnoreCase))
+                    {
+                        origin = bone.position;
+                        break;
+                    }
+            var body = drops.Spawn(type, spawnId + "/" + serial++, origin, transform.rotation, false, out _,
+                sourcePosition: transform.position);
             if (!body) return;
             Vector3 front = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
-            Vector3 horizontal = Quaternion.AngleAxis(Random.Range(-45.57f, 45.57f), Vector3.up) * front;
-            body.linearVelocity = spec.Velocity != Vector3.zero ? spec.Velocity :
-                (horizontal * Random.Range(50f,100f) + Vector3.up * Random.Range(100f,200f)) * .0254f;
+            Vector3 horizontal = front.sqrMagnitude > 0f
+                ? Quaternion.AngleAxis(Random.Range(-45.57f, 45.57f), Vector3.up) * front
+                : Quaternion.AngleAxis(Random.Range(0f, 360f), Vector3.up) * Vector3.forward;
+            if (!body.isKinematic)
+                body.linearVelocity = spec.Velocity != Vector3.zero ? spec.Velocity :
+                    (horizontal * Random.Range(50f,100f) + Vector3.up * Random.Range(100f,200f)) * .0254f;
             sounds?.PlayAt(audioSource, "Magic_sfx.spawn_bean0" + Random.Range(1, 4));
         }
     }

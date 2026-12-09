@@ -1,0 +1,39 @@
+wait .7
+learn 22
+targets firecrabSmall1
+targets firecrabSmall3
+trigger CritterBucketsMove
+wait 4.3
+targets firecrabSmall1
+targets firecrabSmall3
+tp -77.5 -11.75 -.90
+wait .55
+pos
+lookat -76.86 -11.6 -2.32
+shot bucket-before
+wait .7
+targets firecrabSmall1
+targets firecrabSmall3
+shot bucket-one
+wait .4
+targets firecrabSmall1
+targets firecrabSmall3
+shot bucket-two
+wait .4
+targets firecrabSmall1
+targets firecrabSmall3
+shot bucket-three
+wait .4
+targets firecrabSmall1
+targets firecrabSmall3
+shot bucket-four
+wait .4
+targets firecrabSmall1
+targets firecrabSmall3
+shot bucket-five
+wait .4
+targets firecrabSmall1
+targets firecrabSmall3
+shot bucket-six
+health
+stop

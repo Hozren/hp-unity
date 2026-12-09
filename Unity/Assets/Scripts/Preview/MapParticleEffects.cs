@@ -5,65 +5,57 @@ using Hp2.Actors;
 using Hp2.Cutscenes;
 using Hp2.Geometry;
 using Hp2.Packages;
+using Hp2.Player;
 using UnityEngine;
 
 namespace Hp2.Preview
 {
-    public sealed class MapParticleEffects : MonoBehaviour
+    [DefaultExecutionOrder(200)]
+    public sealed class MapParticleEffects : MonoBehaviour, IMapCheckpoint
     {
         private readonly Dictionary<string, List<ActorProperties>> spawns =
             new Dictionary<string, List<ActorProperties>>(StringComparer.OrdinalIgnoreCase);
-        private readonly Dictionary<int, Material> materials = new Dictionary<int, Material>();
-        private readonly Dictionary<string, PackageExport> placed = new Dictionary<string, PackageExport>(StringComparer.OrdinalIgnoreCase);
-        private readonly Dictionary<string, Transform> attached = new Dictionary<string, Transform>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<(UnrealPackage, int, bool), Material> materials =
+            new Dictionary<(UnrealPackage, int, bool), Material>();
+        private readonly Dictionary<(string, int), ProceduralParticleTexture> animatedTextures =
+            new Dictionary<(string, int), ProceduralParticleTexture>();
+        private readonly Dictionary<Material, ProceduralParticleTexture> animatedMaterials =
+            new Dictionary<Material, ProceduralParticleTexture>();
+        private readonly Dictionary<UnrealPackage, SurfaceTextures> decoders = new Dictionary<UnrealPackage, SurfaceTextures>();
+        private readonly Dictionary<string, PackageExport> particleTypes = new Dictionary<string, PackageExport>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, OriginalParticleEmitter> placed = new Dictionary<string, OriginalParticleEmitter>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, OriginalParticleEmitter> aliases = new Dictionary<string, OriginalParticleEmitter>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, List<OriginalParticleEmitter>> toggles =
+            new Dictionary<string, List<OriginalParticleEmitter>>(StringComparer.OrdinalIgnoreCase);
         private UnrealPackage map, particles, engine;
         private PackageExport particleBase;
-        private SurfaceTextures textures;
+        internal IEnumerable<ProceduralParticleTexture> AnimatedTextures => animatedTextures.Values;
+        internal ParticleMotion.World MotionWorld { get; private set; }
+
+        [Serializable] private sealed class Saved
+        {
+            public List<PlacedRow> actors = new List<PlacedRow>();
+        }
+
+        [Serializable] private sealed class PlacedRow
+        {
+            public string name;
+            public OriginalParticleEmitter.PlacedState state;
+        }
 
         public static MapParticleEffects Install(UnrealPackage map, Transform parent, string state)
         {
             var effects = parent.gameObject.AddComponent<MapParticleEffects>();
             effects.map = map;
-            UnrealPackage game = null;
+            var settings = new MapLightSettings(map);
+            effects.MotionWorld = new ParticleMotion.World(map, parent.GetComponent<MapSceneContents>(), settings);
             foreach (var actor in LevelActors.InLevel(map))
             {
                 string typeName = map.ClassName(actor);
-                if (typeName == "HogFrontTorch_WithFlame" || typeName == "ArmTorchWithFire" || typeName == "ArmTorch_Sepia")
-                {
-                    var torch = ActorProperties.Read(map, actor);
-                    if (torch.PresentIn(state))
-                    {
-                        game ??= UnrealPackage.Open(Path.Combine(Path.GetDirectoryName(map.Path), "../System/hgame.u"));
-                        var owner = Array.Find(game.Exports, e => e.ClassIndex == 0 && e.Name == typeName);
-                        if (TaggedDefaults.TryObject(game, owner, "attachedParticleClass", out int fire) &&
-                            TaggedDefaults.TryVector(game, owner, "attachedParticleOffset", out float x, out float y, out float z))
-                        {
-                            var position = torch.Position + torch.Rotation * (new Vector3(y, z, x) * .0254f);
-                            var flame = effects.CreateEmitter(game.ObjectName(fire), parent, position, true);
-                            if (flame) flame.rotation = Quaternion.FromToRotation(Vector3.forward, Vector3.up);
-                        }
-                    }
-                }
-                if (actor.ClassIndex < 0)
-                {
-                    var type = map.Imports[-actor.ClassIndex-1];
-                    if (map.ObjectName(type.OuterIndex) == "HPParticle")
-                    {
-                        effects.OpenParticles();
-                        var cls = Array.Find(effects.particles.Exports, e => e.ClassIndex == 0 && e.Name == type.Name);
-                        var data = ActorProperties.Read(map, actor);
-                        if (type.Name == "FireHP2_bigtorch1" && data.PresentIn(state))
-                        {
-                            var flame = effects.CreateEmitter(type.Name, parent, data.Position, true);
-                            if (flame) flame.localRotation = data.Rotation;
-                        }
-                        string cutName = data.CutName;
-                        if (cls != null && string.IsNullOrEmpty(cutName))
-                            TaggedDefaults.TryString(effects.particles,cls,"CutName",out cutName);
-                        if (data.PresentIn(state) && !string.IsNullOrEmpty(cutName) && !effects.placed.ContainsKey(cutName))
-                            effects.placed.Add(cutName,actor);
-                    }
-                }
+                if (settings.IsSubclassOf(map, actor.ClassIndex, "HPawn"))
+                    effects.InstallPawnEffects(actor.Name, typeName, settings.Read(actor), state);
+                if (settings.IsSubclassOf(map, actor.ClassIndex, "ParticleFX"))
+                    effects.InstallPlaced(actor, typeName, settings.Read(actor), state);
                 if (map.ClassName(actor) != "SpawnThingy") continue;
                 var spec = ActorProperties.Read(map, actor);
                 if (spec.SpawnClass >= 0 || !spec.PresentIn(state)) continue;
@@ -76,15 +68,91 @@ namespace Hp2.Preview
             return effects;
         }
 
+        private void InstallPlaced(PackageExport actor, string typeName, ActorProperties data, string state)
+        {
+            if (!data.PresentIn(state)) return;
+            OpenParticles();
+            var source = particles;
+            if (!particleTypes.TryGetValue(typeName, out var cls))
+            {
+                if (!typeName.Equals("ParticleFX", StringComparison.OrdinalIgnoreCase)) return;
+                source = engine;
+                cls = particleBase;
+            }
+            var node = CreateEmitter(source, cls, actor.Name, transform, data.Position, true, actor: actor);
+            if (!node) return;
+            var emitter = node.GetComponent<OriginalParticleEmitter>();
+            placed.Add(actor.Name, emitter);
+            string cutName = data.CutName;
+            if (string.IsNullOrEmpty(cutName))
+                TaggedDefaults.TryString(source, cls, "CutName", out cutName);
+            if (!string.IsNullOrEmpty(cutName) && !aliases.ContainsKey(cutName))
+                aliases.Add(cutName, emitter);
+            if (emitter.ToggleOnTrigger && !string.IsNullOrEmpty(data.Tag))
+            {
+                if (!toggles.TryGetValue(data.Tag, out var group))
+                    toggles.Add(data.Tag, group = new List<OriginalParticleEmitter>());
+                group.Add(emitter);
+            }
+        }
+
+        private void InstallPawnEffects(string name, string type, ActorProperties data, string state)
+        {
+            if (data.ParticleAttachments == null || !data.PresentIn(state)) return;
+            if (type == "HogFrontTorch_WithFlame" || type == "ArmTorchWithFire" || type == "ArmTorch_Sepia")
+            {
+                foreach (var slot in data.ParticleAttachments)
+                {
+                    if (string.IsNullOrEmpty(slot.Effect)) continue;
+                    // The torch mesh puts the flame at its rotated socket.
+                    var flame = CreateEmitter(slot.Effect, transform, data.Position + data.Rotation * slot.Offset, true);
+                    if (flame) flame.rotation = Quaternion.FromToRotation(Vector3.forward, Vector3.up);
+                }
+                return;
+            }
+
+            var owner = transform.Find(name);
+            if (!owner)
+            {
+                if (!Array.Exists(data.ParticleAttachments, slot => !string.IsNullOrEmpty(slot.Effect))) return;
+                // An invisible pawn can have an emitter without a renderable mesh.
+                owner = new GameObject(name).transform;
+                owner.SetParent(transform, false);
+                owner.SetLocalPositionAndRotation(data.Position, data.Rotation);
+            }
+            // The anchor script kills its attached web effect immediately when severed.
+            AttachPawnEffects(owner, data, type == "AragogWebAnchor");
+        }
+
+        internal void AttachPawnEffects(Transform owner, ActorProperties data, bool clearWhenHidden = false)
+        {
+            if (data.ParticleAttachments == null) return;
+            foreach (var slot in data.ParticleAttachments)
+            {
+                if (string.IsNullOrEmpty(slot.Effect)) continue;
+                var effect = CreateEmitter(slot.Effect, transform, transform.InverseTransformPoint(owner.position) + slot.Offset,
+                    true, inheritRotation: true);
+                if (effect) effect.GetComponent<OriginalParticleEmitter>().FollowPawn(owner, transform.TransformVector(slot.Offset), clearWhenHidden);
+            }
+        }
+
         public bool SendTrigger(string tag)
         {
-            if (!spawns.TryGetValue(tag, out var group)) return false;
-            foreach (var spec in group)
+            bool handled = false;
+            if (spawns.TryGetValue(tag, out var group))
+                foreach (var spec in group)
+                {
+                    string name = map.ObjectName(spec.SpawnClass);
+                    if (SpawnAt(name, spec.Position)) Debug.Log("Spawned map particles " + tag + " (" + name + ")");
+                    handled = true;
+                }
+            if (toggles.TryGetValue(tag, out var emitters))
             {
-                string name = map.ObjectName(spec.SpawnClass);
-                if (SpawnAt(name,spec.Position)) Debug.Log("Spawned map particles " + tag + " (" + name + ")");
+                foreach (var emitter in emitters)
+                    if (emitter) emitter.SetEmission(!emitter.Emitting);
+                handled = true;
             }
-            return true;
+            return handled;
         }
 
         private void OpenParticles()
@@ -93,78 +161,162 @@ namespace Hp2.Preview
             {
                 string root = Directory.GetParent(Path.GetDirectoryName(map.Path)).FullName;
                 particles = UnrealPackage.Open(Path.Combine(root, "System", "HPParticle.u"));
-                textures = new SurfaceTextures(particles);
                 engine = UnrealPackage.Open(Path.Combine(root,"System","Engine.u"));
                 particleBase = Array.Find(engine.Exports,e => e.Name=="ParticleFX" && e.ClassIndex==0);
+                foreach (var type in particles.Exports)
+                    if (type.ClassIndex == 0) particleTypes[type.Name] = type;
             }
         }
 
-        internal bool Attach(string cutName, Transform bone)
+        internal bool Attach(string cutName, Transform bone, Transform owner)
         {
-            if (!placed.TryGetValue(cutName,out var actor)) return false;
-            if (!attached.TryGetValue(cutName,out var emitter) || !emitter)
-            {
-                emitter = CreateEmitter(map.ClassName(actor), bone, Vector3.zero, true);
-                if (!emitter) return false;
-                attached[cutName] = emitter;
-            }
-            emitter.SetParent(bone,false);
-            emitter.localPosition = Vector3.zero;
+            if (!FindPlaced(cutName, out var emitter)) return false;
+            emitter.transform.SetParent(bone, false);
+            emitter.transform.localPosition = Vector3.zero;
+            emitter.SetEmissionOwner(owner);
             return true;
         }
 
         internal bool SpawnAt(string name, Vector3 position) => CreateEmitter(name,transform,position,false);
 
-        internal bool IsEmitting(string cutName) =>
-            attached.TryGetValue(cutName,out var emitter) && emitter &&
-            emitter.TryGetComponent<OriginalParticleEmitter>(out var source) && source.enabled;
+        private bool FindPlaced(string name, out OriginalParticleEmitter emitter) =>
+            (aliases.TryGetValue(name, out emitter) || placed.TryGetValue(name, out emitter)) && emitter;
+
+        internal bool IsEmitting(string cutName) => FindPlaced(cutName, out var emitter) && emitter.Emitting;
 
         internal bool SetEmission(string cutName, bool emit)
         {
-            if (!placed.TryGetValue(cutName, out var actor)) return false;
-            if (!attached.TryGetValue(cutName, out var emitter) || !emitter)
-            {
-                if (!emit) return true;
-                var spec = ActorProperties.Read(map, actor);
-                emitter = CreateEmitter(map.ClassName(actor), transform, spec.Position, true);
-                if (!emitter) return false;
-                emitter.localRotation = spec.Rotation;
-                attached[cutName] = emitter;
-            }
-            emitter.GetComponent<OriginalParticleEmitter>().enabled = emit;
+            if (!FindPlaced(cutName, out var emitter)) return false;
+            emitter.SetEmission(emit);
             return true;
         }
 
-        internal Transform CreateEmitter(string name, Transform parent, Vector3 position, bool placedEmitter)
+        internal Transform CreateEmitter(string name, Transform parent, Vector3 position, bool placedEmitter, bool inheritRotation = false)
         {
             OpenParticles();
-            var cls = Array.Find(particles.Exports, e => e.ClassIndex == 0 && e.Name == name);
+            return particleTypes.TryGetValue(name, out var cls) ?
+                CreateEmitter(particles, cls, name, parent, position, placedEmitter, inheritRotation) : null;
+        }
+
+        private Transform CreateEmitter(UnrealPackage source, PackageExport cls, string name, Transform parent, Vector3 position,
+            bool placedEmitter, bool inheritRotation = false, PackageExport actor = null)
+        {
+            var textureSource = source;
             int texture = 0;
-            for (var type = cls; type != null; type = type.SuperIndex > 0 ? particles.Exports[type.SuperIndex - 1] : null)
-                if (TaggedDefaults.TryObject(particles, type, "Textures", out texture)) break;
-            if (texture == 0) return null;
-            if (!TaggedDefaults.TryInt(particles, cls, "ParticlesMax", out var limit) && !placedEmitter) return null;
-            if (!materials.TryGetValue(texture, out var material))
+            if (actor != null && TaggedDefaults.TryObject(map, actor, "Textures", out texture)) textureSource = map;
+            else
             {
-                var image = textures.Read(texture, false);
-                if (image == null) return null;
-                var tex = new Texture2D(image.Width, image.Height, TextureFormat.RGBA32, false) { name = image.Name };
-                tex.LoadRawTextureData(image.Rgba);
-                tex.Apply(false, true);
+                bool found = false;
+                for (var type = cls; type != null; type = type.SuperIndex > 0 ? source.Exports[type.SuperIndex - 1] : null)
+                    if (TaggedDefaults.TryObject(source, type, "Textures", out texture))
+                    {
+                        found = true;
+                        break;
+                    }
+                if (!found && actor != null && TaggedDefaults.TryObject(engine, particleBase, "Textures", out texture))
+                    textureSource = engine;
+            }
+            if (texture == 0) return null;
+            if (!TaggedDefaults.TryInt(source, cls, "ParticlesMax", out var limit) && !placedEmitter) return null;
+            bool masked = IsMasked(source, cls, actor);
+            var key = (textureSource, texture, masked);
+            if (!materials.TryGetValue(key, out var material))
+            {
+                if (!decoders.TryGetValue(textureSource, out var textures))
+                    decoders.Add(textureSource, textures = new SurfaceTextures(textureSource));
+                var animation = GetFireTexture(textures, texture);
+                Texture2D tex;
+                if (animation != null) tex = animation.Texture;
+                else
+                {
+                    SurfaceImage image;
+                    try { image = textures.Read(texture, false); }
+                    catch (Exception error) when (error is IOException || error is InvalidDataException || error is NotSupportedException)
+                    {
+                        Debug.LogWarning($"Particle texture {name}: {error.Message}");
+                        return null;
+                    }
+                    if (image == null) return null;
+                    tex = new Texture2D(image.Width, image.Height, TextureFormat.RGBA32, false) { name = image.Name };
+                    tex.LoadRawTextureData(image.Rgba);
+                    tex.Apply(false, true);
+                }
                 material = new Material(Resources.Load<Shader>("Hp2Particle")) { mainTexture = tex };
-                materials.Add(texture, material);
+                materials.Add(key, material);
+                if (animation != null)
+                {
+                    animatedMaterials.Add(material, animation);
+                    if (masked)
+                    {
+                        material.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.Zero);
+                        material.SetInt("_DepthWrite", 1);
+                        material.SetFloat("_Cutout", .5f);
+                        material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest;
+                    }
+                }
             }
             var emitter = new GameObject(name);
             emitter.transform.SetParent(parent, false);
             emitter.transform.localPosition = position;
-            emitter.AddComponent<OriginalParticleEmitter>().Configure(particles, cls, limit, material, engine, particleBase);
+            var effect = emitter.AddComponent<OriginalParticleEmitter>();
+            bool procedural = animatedMaterials.TryGetValue(material, out var animated);
+            effect.Configure(source, cls, limit, material, engine, particleBase, inheritRotation, map, actor, procedural);
+            if (procedural) animated.AddEmitter(effect);
             return emitter.transform;
+        }
+
+        private bool IsMasked(UnrealPackage source, PackageExport cls, PackageExport actor)
+        {
+            byte style = 0;
+            if (actor != null && TaggedDefaults.TryByte(map, actor, "Style", ref style)) return style == 2;
+            for (var type = cls; type != null; type = type.SuperIndex > 0 ? source.Exports[type.SuperIndex - 1] : null)
+                if (TaggedDefaults.TryByte(source, type, "Style", ref style)) return style == 2;
+            return false;
+        }
+
+        private ProceduralParticleTexture GetFireTexture(SurfaceTextures textures, int reference)
+        {
+            SurfaceTextures.FireImage fire;
+            try { fire = textures.ReadProceduralFire(reference); }
+            catch (Exception error) when (error is IOException || error is InvalidDataException || error is NotSupportedException)
+            {
+                return null; // Let the bitmap loader handle other FireTexture layouts.
+            }
+            if (fire == null || !ProceduralParticleTexture.Supports(fire)) return null;
+            var key = (fire.PackagePath, fire.Offset);
+            if (!animatedTextures.TryGetValue(key, out var animation))
+                animatedTextures.Add(key, animation = new ProceduralParticleTexture(fire));
+            return animation;
+        }
+
+        private void LateUpdate()
+        {
+            foreach (var animation in animatedTextures.Values) animation.Update(Time.unscaledDeltaTime);
+        }
+
+        public string CaptureCheckpoint()
+        {
+            if (placed.Count == 0) return null;
+            var saved = new Saved();
+            foreach (var row in placed)
+                if (row.Value) saved.actors.Add(new PlacedRow { name = row.Key, state = row.Value.CapturePlaced() });
+            return JsonUtility.ToJson(saved);
+        }
+
+        public void RestoreCheckpoint(string json)
+        {
+            var saved = JsonUtility.FromJson<Saved>(json);
+            if (saved?.actors == null) return;
+            foreach (var row in saved.actors)
+                if (row?.state != null && placed.TryGetValue(row.name, out var emitter) && emitter)
+                    emitter.RestorePlaced(row.state);
         }
         private void OnDestroy()
         {
+            var textures = new HashSet<Texture>();
             foreach (var material in materials.Values)
             {
-                Destroy(material.mainTexture);
+                if (textures.Add(material.mainTexture)) Destroy(material.mainTexture);
                 Destroy(material);
             }
         }

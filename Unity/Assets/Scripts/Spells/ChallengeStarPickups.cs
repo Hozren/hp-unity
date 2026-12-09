@@ -16,24 +16,28 @@ namespace Hp2.Spells
             internal Transform Actor;
             internal Transform Base;
             internal Vector3 BaseOffset;
-            internal Quaternion BaseRotation;
+            internal Quaternion RestRotation;
             internal ActorProperties Data;
-            internal bool Final, Touched;
-            internal float Remaining;
+            internal bool Final, Touched, BehindWall;
+            internal float IdleYaw;
+            internal float Remaining, FlightDrawScale;
             internal Vector3 Destination;
+            internal PickupHudMotion Flight;
         }
 
         private readonly List<Star> stars = new List<Star>();
         [Serializable] private sealed class Rows { public List<Row> stars = new List<Row>(); }
         [Serializable] private sealed class Row
         {
-            public string name; public Vector3 position, destination; public float remaining; public bool touched;
+            public string name; public Vector3 position, destination; public float remaining; public bool touched, behindWall;
+            public float idleYaw, flightDrawScale;
+            public Quaternion rotation;
         }
         public string CaptureCheckpoint()
         {
             var data = new Rows();
             foreach (var s in stars) data.stars.Add(new Row {name=s.Actor.name,position=s.Actor.position,destination=s.Destination,
-                remaining=s.Remaining,touched=s.Touched});
+                remaining=s.Remaining,touched=s.Touched,behindWall=s.BehindWall,idleYaw=s.IdleYaw,flightDrawScale=s.FlightDrawScale,rotation=s.Actor.rotation});
             return JsonUtility.ToJson(data);
         }
         public void RestoreCheckpoint(string json)
@@ -42,9 +46,18 @@ namespace Hp2.Spells
             for(int i=stars.Count-1;i>=0;i--)
             {
                 var star=stars[i];
+                star.Flight?.Release();
                 var row=data.stars.Find(s=>s.name==star.Actor.name);
                 if(row==null){star.Actor.gameObject.SetActive(false); stars.RemoveAt(i); continue;}
                 star.Actor.position=row.position; star.Destination=row.destination; star.Remaining=row.remaining; star.Touched=row.touched;
+                star.BehindWall = row.behindWall;
+                star.IdleYaw = row.idleYaw;
+                if (!row.rotation.Equals(default(Quaternion))) star.Actor.rotation = row.rotation;
+                if (row.remaining > 0f && star.Data.PickupMaxDrawScale > 0f)
+                {
+                    star.FlightDrawScale = row.flightDrawScale > 0f ? row.flightDrawScale : star.Data.PickupMaxDrawScale;
+                    star.Actor.localScale = Vector3.one * star.FlightDrawScale;
+                }
             }
         }
         private CharacterController player;
@@ -76,35 +89,43 @@ namespace Hp2.Spells
                     pickups.director = director;
                     pickups.dispatch = dispatch;
                 }
-                var star = new Star { Actor = actor, Data = data, Final = type == "FinalStar",
+                var star = new Star { Actor = actor, Data = data, Final = type == "FinalStar", RestRotation = actor.rotation,
                     Base = attachments ? attachments.GetParent(e) : null };
                 if (star.Base)
                 {
                     attachments.DisableTransformFollow(e);
                     star.Data = data.CloneLighting();
                     star.BaseOffset = star.Base.InverseTransformPoint(actor.position);
-                    star.BaseRotation = Quaternion.Inverse(star.Base.rotation) * actor.rotation;
+                    star.RestRotation = Quaternion.Inverse(star.Base.rotation) * actor.rotation;
                 }
+                if (data.PickupFlyTo == 2) star.Flight = new PickupHudMotion(actor, root, star.Data);
                 pickups.stars.Add(star);
             }
         }
 
         private void Update()
         {
-            if (!player || !player.enabled) return;
-            var center = player.transform.TransformPoint(player.center);
+            bool canCollect = player && player.enabled;
+            var center = canCollect ? player.transform.TransformPoint(player.center) : default;
+            Camera view = null;
             for (int i = stars.Count - 1; i >= 0; i--)
             {
                 var star = stars[i];
                 if (!star.Actor || !star.Actor.gameObject.activeInHierarchy) continue;
                 if (!star.Touched)
                 {
+                    var restRotation = star.RestRotation;
                     if (star.Base)
                     {
-                        star.Actor.SetPositionAndRotation(star.Base.TransformPoint(star.BaseOffset), star.Base.rotation * star.BaseRotation);
+                        star.Actor.position = star.Base.TransformPoint(star.BaseOffset);
+                        restRotation = star.Base.rotation * restRotation;
                         star.Data.Position = star.Actor.position;
-                        star.Data.Rotation = star.Actor.rotation;
+                        star.Data.Rotation = restRotation;
                     }
+                    // PHYS_Rotating adds yaw in map space while the base carries the star.
+                    star.IdleYaw = (star.IdleYaw + star.Data.YawRate * Time.deltaTime) % 360f;
+                    star.Actor.rotation = Quaternion.AngleAxis(star.IdleYaw, Vector3.up) * restRotation;
+                    if (!canCollect) continue;
                     var sample = star.Base ? center : center - (star.Actor.position - star.Data.Position);
                     if (!TriggerVolume.Overlaps(star.Data, sample, player.radius, player.height * .5f)) continue;
                     star.Touched = true;
@@ -118,22 +139,38 @@ namespace Hp2.Spells
                     }
                     if (star.Data.PickupFlyTo == 2)
                     {
-                        var camera = player.GetComponentInChildren<Camera>();
-                        if (camera)
+                        if (!view) view = PickupHudOverlay.FindView(transform);
+                        if (view)
                         {
                             // StatusGroupStars anchors the HUD icon at (490,4) on a 640-wide canvas.
-                            float topInset = (4f + 16f) / 640f * camera.aspect;
-                            star.Destination = camera.ViewportToWorldPoint(new Vector3(506f / 640f, 1f - topInset, 150f * .0254f));
+                            float topInset = (4f + 16f) / 640f * view.aspect;
+                            star.Destination = view.ViewportToWorldPoint(new Vector3(506f / 640f, 1f - topInset, PickupFlight.HudDepth));
                             star.Remaining = star.Data.PickupFlyTime;
+                            if (star.Remaining > 0f && star.Data.PickupMaxDrawScale > 0f)
+                            {
+                                star.FlightDrawScale = star.Data.PickupMaxDrawScale;
+                                star.Actor.localScale = Vector3.one * star.FlightDrawScale;
+                            }
                         }
                     }
                 }
+                if (!canCollect) continue;
                 if (star.Remaining > 0)
                 {
-                    star.Actor.position = Vector3.Lerp(star.Actor.position, star.Destination, Time.deltaTime / star.Remaining);
                     star.Remaining -= Time.deltaTime;
+                    if (star.Remaining > 0)
+                    {
+                        if (!view) view = PickupHudOverlay.FindView(transform);
+                        star.Flight?.Step(star.Destination, star.Remaining, Time.deltaTime, view, ref star.BehindWall);
+                    }
+                    if (star.Data.PickupMaxDrawScale > 0f && star.Remaining > 0f && Time.deltaTime > 0f)
+                    {
+                        star.FlightDrawScale = PickupFlight.ShrinkHudDrawScale(star.FlightDrawScale, star.Data.PickupMinDrawScale);
+                        star.Actor.localScale = Vector3.one * star.FlightDrawScale;
+                    }
                     if (star.Remaining > 0) continue;
                 }
+                star.Flight?.Release();
                 stars.RemoveAt(i);
                 star.Actor.gameObject.SetActive(false);
                 Send(star.Data.EventToSendOnPickup);
@@ -141,6 +178,11 @@ namespace Hp2.Spells
                 if (star.Final) Send(star.Data.Event);
                 Debug.Log($"Collected {(star.Final ? "final" : "challenge")} star {star.Actor.name}");
             }
+        }
+
+        private void OnDisable()
+        {
+            foreach (var star in stars) star.Flight?.Release();
         }
 
         private void Send(string tag)

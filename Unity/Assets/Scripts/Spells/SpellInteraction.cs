@@ -135,9 +135,11 @@ namespace Hp2.Spells
             SpellObjectLumos.Install(map, root, caster, dispatch, stateAtLoad);
             caster.lumos = root.GetComponent<SpellObjectLumos>();
             caster.spongify = SpongifyPads.Install(map, root, caster, stateAtLoad);
-            caster.imps = ImpEncounters.Install(map,root,caster,caster.actorSettings,dispatch);
+            caster.imps = ImpEncounters.Install(map,root,caster,caster.actorSettings,stateAtLoad,dispatch);
             caster.basilisk = BasiliskEncounter.Install(map,root,caster.actorSettings,dispatch);
             caster.aragog = AragogEncounter.Install(map,root,caster,caster.actorSettings,stateAtLoad,dispatch);
+            if (!caster.aragog)
+                caster.smallSpiders = SmallSpiderEncounter.Install(map, root, caster.actorSettings, stateAtLoad);
             caster.diffindo=DiffindoObstacles.Install(map,root,caster,dispatch,stateAtLoad);
             caster.forestSpiders=ForestSpiders.Install(map,root,caster,caster.actorSettings,stateAtLoad,dispatch);
             return caster;
@@ -210,6 +212,7 @@ namespace Hp2.Spells
             if (aragog) handled |= aragog.Receive(tag);
             if (diffindo) handled |= diffindo.Receive(tag);
             if (forestSpiders) handled |= forestSpiders.Receive(tag);
+            if (smallSpiders) handled |= smallSpiders.Receive(tag);
             foreach (var pixie in pixies) if (pixie) handled |= pixie.Receive(tag);
             return handled;
         }
@@ -222,6 +225,7 @@ namespace Hp2.Spells
         private AragogEncounter aragog;
         private DiffindoObstacles diffindo;
         private ForestSpiders forestSpiders;
+        private SmallSpiderEncounter smallSpiders;
         private DuelEncounter duel;
         private void Start() { duel=GetComponent<DuelEncounter>(); }
 

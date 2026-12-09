@@ -193,9 +193,16 @@ namespace Hp2.Spells
             pose = Pose.Gone;
             if (held) RemoveTwig();
             model.Renderer.enabled = false;
+            var rotation = Quaternion.Euler(Random.Range(0f, 360f), Random.Range(0f, 360f), 0f);
             var bark = drops.Spawn("WiggentreeBark", name + "/bark",
-                transform.position + Vector3.up * (data.CollisionHeight + .762f), transform.rotation, false, out _);
-            if (bark) bark.linearVelocity = Vector3.up * Random.Range(2.54f, 5.08f);
+                transform.position + Vector3.up * (data.CollisionHeight + .762f), rotation, false, out _,
+                sourcePosition: transform.position, drawScale: data.BowtruckleTwigScale > 0f ? data.BowtruckleTwigScale : null);
+            if (bark)
+            {
+                var horizontal = Quaternion.AngleAxis(Random.Range(0f, 360f), Vector3.up) * Vector3.forward;
+                float speed = Random.Range(data.BowtruckleBarkMin, data.BowtruckleBarkMax);
+                bark.linearVelocity = horizontal * speed + Vector3.up * Random.Range(2.54f, 5.08f);
+            }
             return true;
         }
 

@@ -349,6 +349,8 @@ namespace Hp2.Models
         public int PlaybackVersion { get; private set; }
         internal string ActiveOneShot => looping || holdingPose ? null : playing?.Name;
 
+        internal string PlayingSequence => playing?.Name;
+
         internal bool IsPlayingSequence(string name) => playing != null &&
             string.Equals(playing.Name, ResolveSequence(name), StringComparison.OrdinalIgnoreCase);
 

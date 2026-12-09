@@ -1,0 +1,90 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.087 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.443400 ms
+Campaign build 2026-12-09 01:09:06 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6628 mapped surfaces, 1024x512 atlas, 217504 shadow bytes
+MOUNT limit=2.4511
+Peeves rail loaded: 5 hits, projectile speed 10.16
+Scene check Ch2Skurge #1 start Ch2SkurgeEnd.int frame=1 time=0.00 state=GState050 playerCaptures=0
+Loaded campaign slot 6: Ch2Skurge.unr
+MECH MAP Ch2Skurge.unr state=GState050
+Pixie AI distance 35.15997 at (33.84, -16.63, -3.62)
+Scene Ch2SkurgeEnd.int waiting at line 13, cues ThreadPicker,WorseThread,HarryDone,MultiLangFixFlit2
+Pixie AI distance 34.1959 at (32.68, -17.71, -5.84)
+Pixie AI distance 32.04929 at (30.22, -16.37, -6.28)
+Pixie AI distance 31.89803 at (30.56, -17.60, -4.35)
+Challenge Ch2Skurge tally score=670 best=1000 award=0
+Scene Ch2SkurgeEnd.int waiting at line 17, cues ThreadPicker,WorseThread,HarryDone,MultiLangFixFlit2,TallyDone
+BSP lighting: 6035 mapped surfaces, 1024x512 atlas, 245555 shadow bytes
+SmartStart SmartStart8 from Ch2Skurge at (-71.52, 2.64, 18.83)
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+HOUSEPNTS Grifpnt house=0 center=(-25.603, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS SlythPnt house=3 center=(-30.074, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS HuffPnt house=2 center=(-21.133, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS RavePnt house=1 center=(-34.544, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+Diffindo obstacles loaded: 4
+Campaign checkpoint Entryhall_hub.unr GState050
+MECH CMD wait 1.5 pos=(-71.52, 2.64, 18.83)
+MECH WAIT health=100 pos=(-71.52, 2.77, 18.83)
+NPC spawn CreatureGenerator2 CreatureGenerator2_GOldMaleGry1_0 class=GOldMaleGry1 at=(-48.641, -1.115, -8.627)
+NPC spawn CreatureGenerator17 CreatureGenerator17_GOldMaleGry1_0 class=GOldMaleGry1 at=(-52.043, -1.115, 22.404)
+NPC spawn CreatureGenerator28 CreatureGenerator28_GOldMaleGry1_0 class=GOldMaleGry1 at=(-72.427, 2.085, -54.099)
+Scene check Entryhall_hub #1 start LevelStart_EntryHallHub_GState050.int frame=541 time=9.32 state=GState050 playerCaptures=0
+Level-start cutscene LevelStart_EntryHallHub_GState050.int
+Scene check Entryhall_hub #2 start 05030GoToCharms.int frame=541 time=9.32 state=GState050 playerCaptures=0
+Level-start cutscene 05030GoToCharms.int
+Scene LevelStart_EntryHallHub_GState050.int waiting at line 4, cues
+Campaign objective
+Scene 05030GoToCharms.int waiting at line 12, cues
+Music playing happy_hogwarts_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+Scene check Entryhall_hub #1 finish LevelStart_EntryHallHub_GState050.int frame=542 time=9.65 state=GState050 playerCaptures=1
+Mover Mover45 (Close_Ch2Bars) reached key 0 at (-71.53, 2.44, 24.79)
+Mover Mover46 (Close_Ch2Bars) reached key 0 at (-71.53, 4.06, 25.20)
+Mover Mover42 (Close_Ch4Bars) reached key 0 at (-71.53, 2.44, -59.74)
+Mover Mover44 (Close_Ch4Bars) reached key 0 at (-71.53, 4.06, -59.74)
+Scene 05030GoToCharms.int waiting at line 14, cues HarryDone1
+Scene 05030GoToCharms.int waiting at line 15, cues HarryDone1
+Scene 05030GoToCharms.int waiting at line 18, cues HarryDone1
+Campaign objective PC_Hry_GoToCharms2_05
+Scene check Entryhall_hub #2 finish 05030GoToCharms.int frame=1243 time=21.43 state=GState050 playerCaptures=0
+MECH CMD shot replay-arrival pos=(-48.95, -0.56, 12.86)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-replay-zuyo5cug\replay-arrival.png
+MECH CMD pos pos=(-48.95, -0.56, 12.86)
+MECH POS (-48.945, -0.559, 12.860) ground=True
+MECH CMD save pos=(-48.95, -0.56, 12.86)
+Campaign checkpoint Entryhall_hub.unr GState050
+MECH CMD stop pos=(-48.95, -0.56, 12.86)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

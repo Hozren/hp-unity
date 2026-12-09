@@ -73,15 +73,36 @@ namespace Hp2.Music
 
         internal bool PlayAt(AudioSource source, string key, float gain = 1f, float pitch = 1f)
         {
+            var clip = NamedClip(key);
+            if (!clip) return false;
+            source.pitch = pitch;
+            source.PlayOneShot(clip, gain);
+            return true;
+        }
+
+        internal void PlayAt(Vector3 position, string key, float distance)
+        {
+            var clip = NamedClip(key);
+            if (!clip) return;
+            var source = new GameObject(clip.name).AddComponent<AudioSource>();
+            source.transform.SetParent(transform, false);
+            source.transform.position = position;
+            source.playOnAwake = false;
+            source.spatialBlend = 1f;
+            source.maxDistance = distance;
+            source.clip = clip;
+            source.Play();
+            Destroy(source.gameObject, clip.length);
+        }
+
+        private AudioClip NamedClip(string key)
+        {
             if (!namedClips.TryGetValue(key, out var clip))
             {
                 clip = LoadSound(key);
                 namedClips.Add(key, clip);
             }
-            if (!clip) return false;
-            source.pitch = pitch;
-            source.PlayOneShot(clip, gain);
-            return true;
+            return clip;
         }
 
         public static MapSoundEffects Install(UnrealPackage map, Transform parent, string state)

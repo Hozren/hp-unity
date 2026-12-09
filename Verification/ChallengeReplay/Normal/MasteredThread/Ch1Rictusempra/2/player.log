@@ -1,0 +1,108 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.083 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.557100 ms
+Campaign build 2026-12-09 01:09:06 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4962 mapped surfaces, 512x1024 atlas, 183657 shadow bytes
+MOUNT limit=2.4511
+Loaded campaign slot 6: Ch1Rictusempra.unr
+MECH MAP Ch1Rictusempra.unr state=GState030
+MECH CMD wait .25 pos=(-3.15, 43.50, 89.18)
+MECH CMD tp -3.14695 43.50425 89.18153 pos=(-3.15, 42.98, 89.18)
+MECH CMD lookat -0.84695 43.25425 89.18153 pos=(-3.15, 43.50, 89.18)
+MECH LOOKAT (-0.85, 43.25, 89.18) yaw=90.0 pitch=-35.6
+MECH CMD shot final-a pos=(-3.15, 43.44, 89.18)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-replay-6cfpn3jj\final-a.png
+MECH CMD wait .35 pos=(-3.15, 43.44, 89.18)
+MECH CMD shot final-b pos=(-3.15, 41.99, 89.18)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-replay-6cfpn3jj\final-b.png
+MECH CMD tp -0.84695 42.70425 89.18153 pos=(-3.15, 41.99, 89.18)
+Scene check Ch1Rictusempra #1 start Ch1RictuEnd.int frame=44 time=0.71 state=GState030 playerCaptures=0
+Collected final star FinalStar0
+Missing music file sm_cda_dadaBallSmashEdit_01V2
+Scene Ch1RictuEnd.int waiting at line 10, cues ThreadPicker,MasteredThread
+Scene Ch1RictuEnd.int waiting at line 13, cues ThreadPicker,MasteredThread,Lockdone1,HarryDone
+Music playing sm_Challenge_Complete (loop=True, volume=0.00, isPlaying=True)
+Scene Ch1RictuEnd.int waiting at line 15, cues ThreadPicker,MasteredThread,Lockdone1,HarryDone
+Scene Ch1RictuEnd.int waiting at line 16, cues ThreadPicker,MasteredThread,Lockdone1,HarryDone
+Challenge Ch1Rictusempra tally score=4210 best=4210 award=0
+Scene Ch1RictuEnd.int waiting at line 19, cues ThreadPicker,MasteredThread,Lockdone1,HarryDone,TallyDone
+BSP lighting: 6035 mapped surfaces, 1024x512 atlas, 245555 shadow bytes
+SmartStart SmartStart4 from Ch1Rictusempra at (-35.74, -0.61, 11.60)
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+HOUSEPNTS Grifpnt house=0 center=(-25.603, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS SlythPnt house=3 center=(-30.074, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS HuffPnt house=2 center=(-21.133, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS RavePnt house=1 center=(-34.544, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+Diffindo obstacles loaded: 4
+Campaign checkpoint Entryhall_hub.unr GState030
+MECH CMD wait 1.5 pos=(-35.74, -0.61, 11.60)
+MECH WAIT health=100 pos=(-35.74, -0.48, 11.60)
+Scene check Entryhall_hub #1 start LevelStart_EntryHallHub_GState03.int frame=887 time=15.46 state=GState030 playerCaptures=0
+Level-start cutscene LevelStart_EntryHallHub_GState03.int
+Scene check Entryhall_hub #2 start OpenRicta.int frame=887 time=15.46 state=GState030 playerCaptures=0
+Level-start cutscene OpenRicta.int
+Scene LevelStart_EntryHallHub_GState03.int waiting at line 2, cues
+Campaign objective
+Scene OpenRicta.int waiting at line 11, cues
+Music playing happy_hogwarts_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+Scene LevelStart_EntryHallHub_GState03.int waiting at line 4, cues
+Scene LevelStart_EntryHallHub_GState03.int waiting at line 7, cues
+Can't find Teleport location 'BlockActorOnMark1' for BlockActor
+Can't find Teleport location 'BlockActorOnMark2' for BlockActor2
+Scene check Entryhall_hub #1 finish LevelStart_EntryHallHub_GState03.int frame=892 time=15.76 state=GState030 playerCaptures=1
+Mover Mover40 (Close_Ch1Bars) reached key 0 at (-35.76, -0.81, 15.44)
+Mover Mover41 (Close_Ch1Bars) reached key 0 at (-35.76, 0.81, 15.44)
+Mover Mover61 (CloseDungeon) reached key 0 at (-27.64, -7.32, -29.67)
+Mover Mover62 (CloseDungeon) reached key 0 at (-27.64, -6.10, -29.67)
+Mover Mover45 (Close_Ch2Bars) reached key 0 at (-71.53, 2.44, 24.79)
+Mover Mover46 (Close_Ch2Bars) reached key 0 at (-71.53, 4.06, 25.20)
+Mover Mover42 (Close_Ch4Bars) reached key 0 at (-71.53, 2.44, -59.74)
+Mover Mover44 (Close_Ch4Bars) reached key 0 at (-71.53, 4.06, -59.74)
+Mover Mover38 (CloseDungeon) reached key 0 at (-29.26, -8.13, -30.07)
+Mover Mover39 (CloseDungeon) reached key 0 at (-26.01, -8.13, -29.26)
+Scene OpenRicta.int waiting at line 14, cues
+Scene OpenRicta.int waiting at line 16, cues
+Scene OpenRicta.int waiting at line 17, cues
+Scene OpenRicta.int waiting at line 20, cues
+Scene check Entryhall_hub #2 finish OpenRicta.int frame=1352 time=23.48 state=GState030 playerCaptures=0
+MECH CMD shot after-ending pos=(-35.83, -0.56, 9.06)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-replay-6cfpn3jj\after-ending.png
+MECH CMD pos pos=(-35.83, -0.56, 9.06)
+MECH POS (-35.826, -0.559, 9.060) ground=True
+MECH CMD save pos=(-35.83, -0.56, 9.06)
+Campaign checkpoint Entryhall_hub.unr GState030
+MECH CMD stop pos=(-35.83, -0.56, 9.06)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

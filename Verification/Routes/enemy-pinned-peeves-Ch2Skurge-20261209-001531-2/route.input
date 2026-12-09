@@ -1,0 +1,17 @@
+wait 1
+tp -16.22 3.17 -37.35
+wait .5
+pos
+lookat -30.94 3.52 -35.95
+trigger BossPeevesTrigger
+shot peeves-patrol
+wait 3.5
+health
+shot peeves-throw-one
+wait 3.5
+health
+shot peeves-throw-two
+wait 3
+health
+shot peeves-after
+stop

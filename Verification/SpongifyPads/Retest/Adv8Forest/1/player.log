@@ -1,0 +1,79 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.354300 ms
+Campaign build 2026-12-09 00:26:18 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 2827 mapped surfaces, 512x1024 atlas, 154264 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 12, destinations 12
+Small spiders loaded: 0 placed, 5 spawners
+Forest spiders loaded: placed=10 spawners=0 vuln=22
+Opened campaign map Adv8Forest.unr in GState000
+Diffindo obstacles loaded: 29
+MECH MAP Adv8Forest.unr state=GState000
+MECH CMD spongifypads pos=(-133.30, -18.08, -161.06)
+MECH SPONGIFY SpongifyPad1 phase=Inactive waiting=False yaw=0.000 target=-6.793 remaining=0.000 y=-25.032 sheet=False
+MECH SPONGIFY SpongifyPad2 phase=Inactive waiting=False yaw=0.000 target=-64.161 remaining=0.000 y=-29.635 sheet=False
+MECH SPONGIFY SpongifyPad0 phase=Inactive waiting=True yaw=90.000 target=101.258 remaining=0.000 y=-35.110 sheet=False
+MECH SPONGIFY SpongifyPad4 phase=Inactive waiting=False yaw=0.000 target=-123.955 remaining=0.000 y=-36.982 sheet=False
+MECH SPONGIFY SpongifyPad5 phase=Inactive waiting=False yaw=0.000 target=174.949 remaining=0.000 y=-40.208 sheet=False
+MECH SPONGIFY SpongifyPad6 phase=Inactive waiting=False yaw=0.000 target=88.944 remaining=0.000 y=-45.225 sheet=False
+MECH SPONGIFY SpongifyPad9 phase=Inactive waiting=False yaw=0.000 target=53.931 remaining=0.000 y=-20.730 sheet=False
+MECH SPONGIFY SpongifyPad10 phase=Inactive waiting=False yaw=0.000 target=162.421 remaining=0.000 y=-12.903 sheet=False
+MECH SPONGIFY SpongifyPad12 phase=Inactive waiting=False yaw=0.000 target=-2.861 remaining=0.000 y=-42.164 sheet=False
+MECH SPONGIFY SpongifyPad3 phase=Inactive waiting=False yaw=0.000 target=90.020 remaining=0.000 y=-23.012 sheet=False
+MECH SPONGIFY SpongifyPad7 phase=Inactive waiting=False yaw=0.000 target=110.730 remaining=0.000 y=-58.318 sheet=False
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-6.945 remaining=0.000 y=-13.227 sheet=False
+MECH CMD learn 21 pos=(-133.30, -18.08, -161.06)
+MECH LEARN 21
+MECH CMD tp -126.75999999999999 -24.5 -94.2 pos=(-133.30, -18.08, -161.06)
+MECH CMD lookat -126.34198 -25.03170 -91.61531 pos=(-126.76, -24.50, -94.20)
+MECH LOOKAT (-126.34, -25.03, -91.62) yaw=9.2 pitch=-36.4
+MECH CMD aim SpongifyPad1 pos=(-126.86, -23.84, -94.07)
+Scripted spell 21 aimed at SpongifyPad1
+MECH AIM SpongifyPad1 hit=True
+MECH CMD wait .16 pos=(-126.86, -23.84, -94.07)
+Spongify enabled SpongifyPad1 for 30.00s at (-126.34, -24.78, -91.62)
+MECH CMD spongifypads SpongifyPad1 pos=(-126.86, -23.84, -94.07)
+MECH SPONGIFY SpongifyPad1 phase=Enabled waiting=False yaw=-6.793 target=-6.793 remaining=29.950 y=-24.778 sheet=True
+MECH SPONGIFY SpongifyPad10 phase=Inactive waiting=False yaw=0.000 target=162.421 remaining=0.000 y=-12.903 sheet=False
+MECH SPONGIFY SpongifyPad12 phase=Inactive waiting=False yaw=0.000 target=-2.861 remaining=0.000 y=-42.164 sheet=False
+MECH CMD shot activation pos=(-126.86, -23.84, -94.07)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Retest\Adv8Forest\1\activation.png
+MECH CMD wait .78 pos=(-126.86, -23.84, -94.07)
+MECH CMD spongifypads SpongifyPad1 pos=(-126.86, -23.84, -94.07)
+MECH SPONGIFY SpongifyPad1 phase=Enabled waiting=False yaw=-6.793 target=-6.793 remaining=29.117 y=-24.778 sheet=True
+MECH SPONGIFY SpongifyPad10 phase=Inactive waiting=False yaw=0.000 target=162.421 remaining=0.000 y=-12.903 sheet=False
+MECH SPONGIFY SpongifyPad12 phase=Inactive waiting=False yaw=0.000 target=-2.861 remaining=0.000 y=-42.164 sheet=False
+MECH CMD shot active pos=(-126.86, -23.84, -94.07)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Retest\Adv8Forest\1\active.png
+MECH CMD stop pos=(-126.86, -23.84, -94.07)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

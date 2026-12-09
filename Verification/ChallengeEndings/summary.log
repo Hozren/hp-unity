@@ -1,0 +1,11 @@
+Ch1Rictusempra run 1: star FinalStar0 once, tally and immediate level exit, Entryhall_hub GState030, arrival scene finished
+Ch1Rictusempra run 2: star FinalStar0 once, tally and immediate level exit, Entryhall_hub GState030, arrival scene finished
+Ch2Skurge run 1: star FinalStar1 once, tally and immediate level exit, Entryhall_hub GState050, arrival scene finished
+Ch2Skurge run 2: star FinalStar1 once, tally and immediate level exit, Entryhall_hub GState050, arrival scene finished
+Ch3Diffindo run 1: star FinalStar0 once, ending script finished, Grounds_hub GState090, arrival scene finished
+Ch3Diffindo run 2: star FinalStar0 once, ending script finished, Grounds_hub GState090, arrival scene finished
+Ch4Spongify run 1: star FinalStar0 once, ending script finished, Entryhall_hub GState140, arrival scene finished
+Ch4Spongify run 2: star FinalStar0 once, ending script finished, Entryhall_hub GState140, arrival scene finished
+Combined original behavior: Engine.u GameInfo.ProcessServerTravel sets zero delay offline. Ch1RictuEnd and Ch2SkurgeEnd ask to sleep after triggering the exit.
+Ch1Rictusempra: EndMusic refers to a missing track in both data trees; sm_Challenge_Complete played.
+Test version: 2026-12-09 00:58:33 +01:00. QA moved Harry near the final stars before their normal touch.

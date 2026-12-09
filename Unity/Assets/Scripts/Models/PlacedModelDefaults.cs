@@ -34,6 +34,18 @@ namespace Hp2.Models
 
             internal Dictionary<int,SkinReference> ClassSkins;
 
+            internal bool TrySpriteTexture(ActorProperties props, out SkinReference texture)
+            {
+                const int textureSlot = -2;
+                if (props.SkinOverrides != null && props.SkinOverrides.TryGetValue(textureSlot, out int reference))
+                {
+                    texture = new SkinReference(props.SkinPackage, reference);
+                    return reference != 0;
+                }
+                texture = default;
+                return ClassSkins != null && ClassSkins.TryGetValue(textureSlot, out texture);
+            }
+
             internal bool ApplyAnimation(CharacterModel model, ActorProperties props = null) =>
                 model.ApplyPlacedAnimation(props?.AnimSequence ?? AnimSequence, props?.AnimLoop ?? AnimLoop,
                     props?.AnimRate ?? AnimRate, props?.AnimFrame ?? AnimFrame ?? 0f);
@@ -144,7 +156,8 @@ namespace Hp2.Models
                 className.Equals("WizardCardIcon", StringComparison.OrdinalIgnoreCase)) parent.WizardCard = true;
             if (owner.Equals("HGame", StringComparison.OrdinalIgnoreCase) &&
                 (className.Equals("BronzeCauldron", StringComparison.OrdinalIgnoreCase) ||
-                 className.Equals("CauldronMixing", StringComparison.OrdinalIgnoreCase)))
+                 className.Equals("CauldronMixing", StringComparison.OrdinalIgnoreCase) ||
+                 className.Equals("BossRailMove", StringComparison.OrdinalIgnoreCase)))
                 parent.UseAuthoredMeshPivot = true;
             cache.Add(cls, parent);
             return parent;

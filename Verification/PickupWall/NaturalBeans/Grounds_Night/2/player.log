@@ -1,0 +1,107 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.068 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.381600 ms
+Campaign build 2026-12-09 00:58:33 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 2496 mapped surfaces, 1024x512 atlas, 246314 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+Opened campaign map Grounds_Night.unr in GState000
+Diffindo obstacles loaded: 3
+MECH MAP Grounds_Night.unr state=GState000
+MECH CMD wait .2 pos=(60.10, 7.82, -1.65)
+MECH CMD beans pos=(60.10, 7.65, -1.65)
+MECH BEANS 0
+MECH CMD tp -37.736061 0.850205 -61.829404 pos=(60.10, 7.65, -1.65)
+MECH CMD lookat -35.736061 0.350205 -61.829404 pos=(-37.74, 0.85, -61.83)
+MECH LOOKAT (-35.74, 0.35, -61.83) yaw=90.0 pitch=-43.5
+MECH CMD shot 0-before pos=(-37.74, 1.15, -61.83)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-l7py5750\0-before.png
+MECH CMD tp -35.736061 0.530205 -61.829404 pos=(-37.74, 1.15, -61.83)
+MECH CMD wait .06 pos=(-35.74, 0.53, -61.83)
+MECH CMD shot 0-flight pos=(-35.74, 1.15, -61.83)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-l7py5750\0-flight.png
+MECH CMD wait .35 pos=(-35.74, 1.15, -61.83)
+Collected Grounds_Night/Jellybean47, beans=1
+MECH CMD shot 0-after pos=(-35.74, 1.15, -61.83)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-l7py5750\0-after.png
+MECH CMD beans pos=(-35.74, 1.15, -61.83)
+MECH BEANS 1
+MECH CMD tp -44.214583 0.850205 -61.796414 pos=(-35.74, 1.15, -61.83)
+MECH CMD lookat -42.214583 0.350205 -61.796414 pos=(-44.21, 0.85, -61.80)
+MECH LOOKAT (-42.21, 0.35, -61.80) yaw=90.0 pitch=-43.5
+MECH CMD shot 1-before pos=(-44.21, 1.15, -61.80)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-l7py5750\1-before.png
+MECH CMD tp -42.214583 0.530205 -61.796414 pos=(-44.21, 1.15, -61.80)
+MECH CMD wait .06 pos=(-42.21, 0.53, -61.80)
+MECH CMD shot 1-flight pos=(-42.21, 1.15, -61.80)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-l7py5750\1-flight.png
+MECH CMD wait .35 pos=(-42.21, 1.15, -61.80)
+Collected Grounds_Night/Jellybean48, beans=2
+MECH CMD shot 1-after pos=(-42.21, 1.15, -61.80)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-l7py5750\1-after.png
+MECH CMD beans pos=(-42.21, 1.15, -61.80)
+MECH BEANS 2
+MECH CMD tp -47.445412 0.850205 -61.813963 pos=(-42.21, 1.15, -61.80)
+MECH CMD lookat -45.445412 0.350205 -61.813963 pos=(-47.45, 0.85, -61.81)
+MECH LOOKAT (-45.45, 0.35, -61.81) yaw=90.0 pitch=-43.5
+MECH CMD shot 2-before pos=(-47.45, 1.15, -61.81)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-l7py5750\2-before.png
+MECH CMD tp -45.445412 0.530205 -61.813963 pos=(-47.45, 1.15, -61.81)
+MECH CMD wait .06 pos=(-45.45, 0.53, -61.81)
+MECH CMD shot 2-flight pos=(-45.45, 1.15, -61.81)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-l7py5750\2-flight.png
+MECH CMD wait .35 pos=(-45.45, 1.15, -61.81)
+Collected Grounds_Night/Jellybean49, beans=3
+MECH CMD shot 2-after pos=(-45.45, 1.15, -61.81)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-l7py5750\2-after.png
+MECH CMD beans pos=(-45.45, 1.15, -61.81)
+MECH BEANS 3
+MECH CMD tp 98.786115 -4.839391 69.059791 pos=(-45.45, 1.15, -61.81)
+MECH CMD lookat 100.786115 -5.339391 69.059791 pos=(98.79, -4.84, 69.06)
+MECH LOOKAT (100.79, -5.34, 69.06) yaw=90.0 pitch=-43.5
+MECH CMD shot 3-before pos=(98.79, -4.88, 69.06)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-l7py5750\3-before.png
+MECH CMD tp 100.786115 -5.159391 69.059791 pos=(98.79, -4.88, 69.06)
+MECH CMD wait .06 pos=(100.79, -5.16, 69.06)
+MECH WAIT health=100 pos=(100.79, -4.54, 69.06)
+Pickup HUD wall handoff Jellybean51
+MECH CMD shot 3-flight pos=(100.79, -4.54, 69.06)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-l7py5750\3-flight.png
+MECH CMD wait .35 pos=(100.79, -4.54, 69.06)
+Collected Grounds_Night/Jellybean51, beans=4
+MECH CMD shot 3-after pos=(100.79, -4.54, 69.06)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-l7py5750\3-after.png
+MECH CMD beans pos=(100.79, -4.54, 69.06)
+MECH BEANS 4
+MECH CMD stop pos=(100.79, -4.54, 69.06)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

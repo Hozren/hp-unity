@@ -1,0 +1,25 @@
+wait .7
+learn 22
+crabs
+trigger CritterBucketsMove
+wait 4.3
+crabs
+tp -75.7 -11.75 -2.321
+wait .55
+pos
+lookat -76.86 -11.6 -2.32
+shot moving-crab-side-one
+wait 3.1
+crabs
+health
+shot moving-crab-after-volley-one
+tp -77.5 -11.75 -.9
+wait .55
+pos
+lookat -76.86 -11.6 -2.32
+shot moving-crab-side-two
+wait 3.1
+crabs
+health
+shot moving-crab-after-volley-two
+stop

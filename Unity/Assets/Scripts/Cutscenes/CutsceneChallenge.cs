@@ -25,6 +25,14 @@ namespace Hp2.Cutscenes
         private bool challengeActive, warningSent, challengeTallied;
         private float scoreClock;
         private enum TallyPhase { Idle, Count, HoldScore, HoldAwards }
+        [Serializable]
+        private sealed class TallyCheckpoint
+        {
+            public TallyPhase phase;
+            public string cue;
+            public int high, award, step;
+            public float time;
+        }
         private TallyPhase tallyPhase;
         private Instance tallyOwner;
         private string tallyCue;
@@ -33,6 +41,29 @@ namespace Hp2.Cutscenes
         private AudioSource tallyAudio;
         private Texture2D[] scoreIcons;
         private GUIStyle scoreStyle;
+
+        internal bool ChallengeTallyInProgress => tallyPhase != TallyPhase.Idle;
+
+        private TallyCheckpoint CaptureTally(Instance owner)
+        {
+            if (tallyPhase == TallyPhase.Idle || tallyOwner != owner) return null;
+            return new TallyCheckpoint
+            {
+                phase = tallyPhase, cue = tallyCue, high = tallyHigh, award = tallyAward, step = tallyStep, time = tallyTime
+            };
+        }
+
+        private void RestoreTally(Instance owner, TallyCheckpoint saved)
+        {
+            if (saved == null || challengeTallied || tallyPhase != TallyPhase.Idle || saved.phase == TallyPhase.Idle) return;
+            tallyOwner = owner;
+            tallyPhase = saved.phase;
+            tallyCue = saved.cue;
+            tallyHigh = saved.high;
+            tallyAward = saved.award;
+            tallyStep = saved.step;
+            tallyTime = saved.time;
+        }
 
         private void BeginTally(Instance owner, string cue, int best, bool masteredNow)
         {
@@ -52,6 +83,7 @@ namespace Hp2.Cutscenes
             tallyAudio?.Stop();
             state.AwardGryffindorPoints(tallyAward);
             state.RecordChallenge(challengeLevel, challengeScore);
+            Debug.Log($"Challenge {challengeLevel} tally score={challengeScore} best={state.ChallengeBest(challengeLevel)} award={tallyAward}");
             if (!string.IsNullOrEmpty(tallyCue)) tallyOwner.Cues.Add(tallyCue);
             challengeTallied = true;
             tallyPhase = TallyPhase.Idle;

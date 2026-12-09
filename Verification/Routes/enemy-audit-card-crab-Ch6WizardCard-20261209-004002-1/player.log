@@ -1,0 +1,99 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/EnemyAudit-20261209-003229/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/EnemyAudit-20261209-003229/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Verification/EnemyAudit-20261209-003229/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.065 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.285700 ms
+Campaign build 2026-12-09 00:32:35 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 8488 mapped surfaces, 1024x512 atlas, 499874 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 8, destinations 8
+Opened campaign map Ch6WizardCard.unr in GState145
+Diffindo obstacles loaded: 14
+Hedwig Hedwig1 loop: owl_wing_flap
+MECH MAP Ch6WizardCard.unr state=GState145
+MECH CMD wait .8 pos=(65.64, 20.85, -33.28)
+Mover GridMover6 entered Trigger63 (VatC0)
+Mover GridMover5 entered Trigger67 (VatB0)
+Mover GridMover4 entered Trigger71 (VatA0)
+Scene check Ch6WizardCard #1 start Ch6WizardCard.unr.CutScene0 frame=3 time=0.35 state=GState145 playerCaptures=0
+Level-start cutscene Ch6WizardCard.unr.CutScene0
+Scene Ch6WizardCard.unr.CutScene0 waiting at line 12, cues 
+Music playing sm_scl_DayFollow_01_loop.ogg (loop=True, volume=0.00, isPlaying=True)
+Hedwig Hedwig1 follows Carpath: InterpolationPoint10 -> InterpolationPoint11
+Scene Ch6WizardCard.unr.CutScene0 waiting at line 14, cues 
+Scene check Ch6WizardCard #1 finish Ch6WizardCard.unr.CutScene0 frame=156 time=3.17 state=GState145 playerCaptures=0
+MECH CMD learn 22 pos=(65.20, 20.57, -19.65)
+MECH LEARN 22
+MECH CMD tp -92.13 61.32 -105.94 pos=(65.20, 20.57, -19.65)
+MECH CMD wait .65 pos=(-92.13, 61.32, -105.94)
+MECH WAIT health=100 pos=(-92.13, 61.29, -105.94)
+MECH CMD pos pos=(-92.13, 61.29, -105.94)
+MECH POS (-92.130, 61.294, -105.940) ground=True
+MECH CMD lookat -93.67 60.71 -105.94 pos=(-92.13, 61.29, -105.94)
+MECH LOOKAT (-93.67, 60.71, -105.94) yaw=-90.0 pitch=-52.1
+MECH CMD shot crab-card-north pos=(-92.13, 61.29, -105.94)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-tnh1w0sk\crab-card-north.png
+MECH CMD wait 3 pos=(-92.13, 61.29, -105.94)
+MECH WAIT health=100 pos=(-92.13, 61.29, -105.94)
+Fire crab firecrabSmall5 launched fire at (-91.333, 61.294, -106.199)
+Harry damaged 12 (raw 10), health 88
+Fire crab firecrabSmall5 hit Harry (Small, 10)
+MECH CMD health pos=(-92.13, 61.29, -105.94)
+MECH HEALTH 88
+MECH CMD shot crab-card-north-attack pos=(-92.13, 61.29, -105.94)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-tnh1w0sk\crab-card-north-attack.png
+MECH CMD tp -93.67 61.32 -104.35 pos=(-92.13, 61.29, -105.94)
+MECH CMD wait .65 pos=(-93.67, 61.32, -104.35)
+MECH WAIT health=88 pos=(-93.67, 61.29, -104.35)
+MECH CMD pos pos=(-93.67, 61.29, -104.35)
+MECH POS (-93.670, 61.294, -104.350) ground=True
+MECH CMD lookat -93.67 60.70 -105.94 pos=(-93.67, 61.29, -104.35)
+MECH LOOKAT (-93.67, 60.70, -105.94) yaw=180.0 pitch=-51.4
+MECH CMD wait 3 pos=(-93.67, 61.29, -104.35)
+Fire crab firecrabSmall5 launched fire at (-94.236, 61.294, -104.690)
+MECH WAIT health=88 pos=(-93.67, 61.29, -104.35)
+Fire crab firecrabSmall5 launched fire at (-93.065, 61.294, -105.135)
+Fire crab firecrabSmall4 launched fire at (-93.024, 61.294, -104.213)
+Fire crab firecrabSmall5 launched fire at (-92.767, 61.294, -104.611)
+MECH CMD health pos=(-93.67, 61.29, -104.35)
+MECH HEALTH 88
+MECH CMD shot crab-card-east-attack pos=(-93.67, 61.29, -104.35)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-tnh1w0sk\crab-card-east-attack.png
+MECH CMD aim firecrabSmall5 pos=(-93.67, 61.29, -104.35)
+Scripted spell 22 aimed at firecrabSmall5
+MECH AIM firecrabSmall5 hit=True
+MECH CMD wait .9 pos=(-93.67, 61.29, -104.35)
+Spell 22 hit firecrabSmall5 (Crab)
+Fire crab firecrabSmall4 launched fire at (-94.634, 61.294, -104.404)
+MECH WAIT health=88 pos=(-93.67, 61.29, -104.35)
+MECH CMD shot crab-card-after-spell pos=(-93.67, 61.29, -104.35)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-tnh1w0sk\crab-card-after-spell.png
+MECH CMD stop pos=(-93.67, 61.29, -104.35)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

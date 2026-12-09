@@ -20,6 +20,7 @@ namespace Hp2.Preview
         private BspLighting calmLighting;
         private SkyThunderstorm thunderstorm;
         private Material skyBackground;
+        private float skyYaw;
         private readonly Dictionary<string, List<ToggleMover>> movers =
             new Dictionary<string, List<ToggleMover>>(StringComparer.OrdinalIgnoreCase);
 
@@ -248,6 +249,18 @@ namespace Hp2.Preview
         private static Vector3 Axis(BspVector value) => new Vector3(value.Y, value.Z, value.X);
 
         private void OnDestroy() => ReleaseResources();
+
+        private void LateUpdate()
+        {
+            const byte rotatingPhysics = 5;
+            if (!sky || skyZone.PhysicsMode != rotatingPhysics || skyZone.YawRate == 0f) return;
+
+            skyYaw = (skyYaw + skyZone.YawRate * Time.deltaTime) % 360f;
+            // Rotate both samples of the same captured cubemap without recapturing the sky zone.
+            var rotation = Matrix4x4.Rotate(Quaternion.AngleAxis(skyYaw, Vector3.up) * skyZone.Rotation);
+            worldMaterials.SkyPortal.SetMatrix("_SkyRotation", rotation);
+            if (skyBackground) skyBackground.SetMatrix("_SkyRotation", rotation);
+        }
 
         public void CaptureSky()
         {

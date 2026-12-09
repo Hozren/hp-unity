@@ -15,6 +15,17 @@ namespace Hp2.Actors
 
     public sealed class ActorProperties
     {
+        internal static float StepYaw(float from, float to, float rate, float delta)
+        {
+            const float degreesPerUnit = 360f / 65536f;
+            float step = Mathf.Round(Mathf.Abs(rate / degreesPerUnit) * delta) * degreesPerUnit;
+            float distance = Mathf.Repeat(to, 360f) - Mathf.Repeat(from, 360f);
+            // Unreal's fixedTurn wraps at a difference of exactly half a turn.
+            if (Mathf.Abs(distance) >= 180f) distance -= Mathf.Sign(distance) * 360f;
+            if (Mathf.Abs(distance) <= step) return to;
+            return from + Mathf.Sign(distance) * step;
+        }
+
         public LessonSettings Lesson;
         public string AnimSequence, FirstPatrolPoint, PatrolDestination;
         internal float? AnimFrame, AnimRate;
@@ -36,6 +47,10 @@ namespace Hp2.Actors
         internal float? CloudTriggerDistance;
         internal bool ImpWait;
         internal bool SpiderWait;
+        internal bool SpiderWanders, SpiderCenter;
+        internal float SpiderCorpseSeconds;
+        internal byte SpiderPreAttack;
+        internal float? SpiderPreAttackDistance, SpiderWallJumpDistance;
         internal int? PixieHits;
         internal float? PixieStunSeconds;
         internal byte[][] AragogWaves, SpiderVariants;
@@ -45,6 +60,8 @@ namespace Hp2.Actors
         internal float SpiderCheckTime;
         // HGame.SpiderLarge / HGame.SpiderMarker fields used by Adv8Forest.
         internal float SpiderNormalSpeed, SpiderAttackSpeed, SpiderStunSeconds, SpiderSightRadius;
+        internal int SpikeDamage, SpikeLift, SpikeSpeed, NumberOfSpikes;
+        internal float DurationNoSpikes;
         internal float SpiderForwardDistance;
         internal int SpiderHitsToFlip;
         internal bool SpiderJumper;
@@ -74,6 +91,7 @@ namespace Hp2.Actors
         public bool WizardCard, PickupOnTouch, PickupSendsEvent;
         public string PickupSound, PickupSound2, EventToSendOnPickup;
         public float PickupFlyTime;
+        internal float PickupMinDrawScale, PickupMaxDrawScale;
         public byte PickupFlyTo;
         internal int PickupIncrement;
         internal string PickupStatusItem;
@@ -90,6 +108,7 @@ namespace Hp2.Actors
         internal Vector2 TentaculaLimbIdle, TentaculaLimbStun;
         internal float BowtruckleAttackRange, BowtruckleTauntRange, BowtruckleWander, BowtruckleTauntChance;
         internal float BowtruckleThrowTime, BowtruckleThrowDelay, BowtruckleTwigScale;
+        internal float BowtruckleBarkMin, BowtruckleBarkMax;
         internal int BowtruckleContactDamage, BowtruckleTwigDamage;
         internal bool TentaculaMobile;
         public bool OnceOnly, MatchTag, SendEventOnEvent, DoActionWhenTriggered;
@@ -108,6 +127,7 @@ namespace Hp2.Actors
         internal string SnitchCaughtEvent, SnitchEndEvent;
         internal bool? TimerStartsOnLoad;
         internal string ExcludeGameStates;
+        internal bool? InCurrentGameState;
         internal bool PresentIn(string state)
         {
             if (!string.IsNullOrEmpty(ExcludeGameStates) && !string.IsNullOrEmpty(state))
@@ -157,6 +177,8 @@ namespace Hp2.Actors
         internal UnrealPackage SkinPackage;
         internal System.Collections.Generic.Dictionary<int,int> SkinOverrides;
         public int SoundReference, AmbientSound, SpawnClass;
+        internal bool SpawnThrowsItem, SpawnDirectional, SpawnVerticalOnly;
+        internal float SpawnVelocityMultiplier = 1f, SpawnExtraHeightVelocity;
         internal string TransformationParticles;
         internal float TransformationWait;
         internal bool ChangeToHarry;
@@ -200,6 +222,26 @@ namespace Hp2.Actors
         internal GenericSpawnerData Spawner;
         internal CreatureGeneratorData CreatureGenerator;
         internal DiffindoSettings Diffindo;
+        internal const int ParticleAttachmentSlots = 2;
+        internal struct ParticleAttachment
+        {
+            internal string Effect;
+            internal Vector3 Offset;
+        }
+        internal ParticleAttachment[] ParticleAttachments;
+
+        internal void SetParticleAttachment(int slot, string effect)
+        {
+            ParticleAttachments ??= new ParticleAttachment[ParticleAttachmentSlots];
+            ParticleAttachments[slot].Effect = effect;
+        }
+
+        internal void SetParticleAttachmentOffset(int slot, Vector3 offset)
+        {
+            ParticleAttachments ??= new ParticleAttachment[ParticleAttachmentSlots];
+            ParticleAttachments[slot].Offset = offset;
+        }
+
         internal ActorProperties CloneLighting()
         {
             var clone = (ActorProperties)MemberwiseClone();
@@ -207,6 +249,8 @@ namespace Hp2.Actors
             clone.Spawner = Spawner?.Copy();
             clone.CreatureGenerator = CreatureGenerator?.Copy();
             clone.Diffindo = Diffindo?.Copy();
+            if (SpiderVariants != null) clone.SpiderVariants = (byte[][])SpiderVariants.Clone();
+            if (ParticleAttachments != null) clone.ParticleAttachments = (ParticleAttachment[])ParticleAttachments.Clone();
             if (VendorNumbers != null)
                 clone.VendorNumbers = new System.Collections.Generic.Dictionary<string, int>(VendorNumbers,
                     System.StringComparer.OrdinalIgnoreCase);
@@ -246,6 +290,7 @@ namespace Hp2.Actors
         private static void ReadInto(UnrealPackage package, PackageExport actor, ActorProperties properties)
         {
             string typeName = package.ClassName(actor);
+            bool spawnTrigger = string.Equals(typeName, "SpawnThingy", System.StringComparison.OrdinalIgnoreCase);
             if (typeName == "PuzzleTrigger") properties.PicturePuzzle = new PicturePuzzleData();
             if (typeName == "LoopMover" || typeName == "Mover" || typeName == "ElevatorMover" || typeName == "ElevatorTrigger") properties.Elevator = new ElevatorData();
             using (var reader = new BinaryReader(new MemoryStream(package.ReadPayload(actor))))
@@ -276,6 +321,9 @@ namespace Hp2.Actors
                             case "bAnimLoop": properties.AnimLoop = value; break;
                             case "bWaitForTrigger": properties.ImpWait = value; break;
                             case "waitForTrigger": properties.SpiderWait = value; break;
+                            case "canWander": properties.SpiderWanders = value; break;
+                            case "bCenter": properties.SpiderCenter = value; break;
+                            case "bSmallSpiders": properties.SmallSpiders = value; break;
                             case "bJumper": properties.SpiderJumper = value; break;
                             case "bMakeLumosInfinite": properties.InfiniteLumos = value; break;
                             case "bSpellCausesTrigger": properties.SpellCausesTrigger = value; break;
@@ -284,7 +332,11 @@ namespace Hp2.Actors
                             case "bKillZone": properties.KillZone = value; break;
                             case "bPainZone": properties.PainZone = value; break;
                             case "bPickupSendsEvent": properties.PickupSendsEvent = value; break;
+                            case "bThrowItem": if (spawnTrigger) properties.SpawnThrowsItem = value; break;
+                            case "bDirectional": if (spawnTrigger) properties.SpawnDirectional = value; break;
+                            case "bKeepingTryingSpawnZOnly": if (spawnTrigger) properties.SpawnVerticalOnly = value; break;
                             case "bPickupOnTouch": properties.PickupOnTouch = value; break;
+                            case "bInCurrentGameState": properties.InCurrentGameState = value; break;
                             case "bLessFrequentSquealing": properties.PigLessFrequentSquealing = value; break;
                             case "bDoNothingAtStartup": properties.HedwigWaitForScript = value; break;
                             case "bLuringEnabled": properties.VendorLuring = value; break;
@@ -573,6 +625,16 @@ namespace Hp2.Actors
                     if (name == "Particles" && (type == 5 || type == 8))
                         properties.TransformationParticles = package.ObjectName(UnrealPackage.Compact(reader));
                     if (name == "SpawnClass" && (type == 5 || type == 8)) properties.SpawnClass = UnrealPackage.Compact(reader);
+                    if (name == "attachedParticleClass" && (type == 5 || type == 8) && (uint)arrayIndex < ParticleAttachmentSlots)
+                    {
+                        int reference = UnrealPackage.Compact(reader);
+                        properties.SetParticleAttachment(arrayIndex, reference == 0 ? null : package.ObjectName(reference));
+                    }
+                    if (spawnTrigger && type == 4 && size == sizeof(float))
+                    {
+                        if (name == "fVelocityModifier") properties.SpawnVelocityMultiplier = reader.ReadSingle();
+                        if (name == "fAdditionalZVelocity") properties.SpawnExtraHeightVelocity = reader.ReadSingle();
+                    }
                     if (name == "OpeningSound" && type == 5) properties.OpeningSound = UnrealPackage.Compact(reader);
                     if (name == "Base" && (type == 5 || type == 8)) properties.AttachmentBase = UnrealPackage.Compact(reader);
                     if (name == "Sound" && type == 5) properties.SoundReference = UnrealPackage.Compact(reader);
@@ -622,10 +684,25 @@ namespace Hp2.Actors
                     if (name == "AnimFrame" && type == 4) properties.AnimFrame = reader.ReadSingle();
                     if (name == "AnimRate" && type == 4) properties.AnimRate = reader.ReadSingle();
                     if (name == "NormalSpeed" && type == 4) properties.SpiderNormalSpeed = reader.ReadSingle();
+                    if (name == "leaveDeadSpider" && type == 4) properties.SpiderCorpseSeconds = reader.ReadSingle();
+                    if (name == "jumpingDistanceFromHarry" && type == 4 && size == 4) properties.SpiderPreAttackDistance = reader.ReadSingle() * .0254f;
+                    if (name == "jumpDistance" && type == 4 && size == 4) properties.SpiderWallJumpDistance = reader.ReadSingle() * .0254f;
                     if (name == "forwardDistance" && type == 4) properties.SpiderForwardDistance = reader.ReadSingle() * .0254f;
                     if (name == "attackSpeed" && type == 4) properties.SpiderAttackSpeed = reader.ReadSingle();
                     if (name == "SightRadius" && type == 4)
                         properties.SpiderSightRadius = properties.PigSightRadius = reader.ReadSingle();
+                    if (type == 2)
+                    {
+                        switch (name)
+                        {
+                            case "SpikeDamage": properties.SpikeDamage = reader.ReadInt32(); break;
+                            case "SpikeLift": properties.SpikeLift = reader.ReadInt32(); break;
+                            case "SpikeSpeed": properties.SpikeSpeed = reader.ReadInt32(); break;
+                            case "NumberOfSpikes": properties.NumberOfSpikes = reader.ReadInt32(); break;
+                        }
+                    }
+                    if (name == "durationNoSpikes" && type == 4)
+                        properties.DurationNoSpikes = reader.ReadSingle();
                     if (name == "timeStunnedWhenHit" && type == 4) properties.SpiderStunSeconds = reader.ReadSingle();
                     if (name == "numSpellsDefault" && type == 2) properties.SpiderHitsToFlip = reader.ReadInt32();
                     if (name == "WakeUpDistance" && type == 2) properties.GoyleWakeDistance = reader.ReadInt32();
@@ -653,6 +730,8 @@ namespace Hp2.Actors
                     if (name == "iDamage" && type == 2) properties.EctoDamage = reader.ReadInt32();
                     if (name == "PickupFlyTo" && type == 1) properties.PickupFlyTo = reader.ReadByte();
                     if (name == "fTotalFlyTime" && type == 4) properties.PickupFlyTime = reader.ReadSingle();
+                    if (name == "fMinFlyToHudScale" && type == 4) properties.PickupMinDrawScale = reader.ReadSingle();
+                    if (name == "fMaxFlyToHudScale" && type == 4) properties.PickupMaxDrawScale = reader.ReadSingle();
                     if (name == "nPickupIncrement" && type == 2) properties.PickupIncrement = reader.ReadInt32();
                     if (name == "fFrogJumpRadius" && type == 4) properties.FrogJumpRadius = reader.ReadSingle() * .0254f;
                     if (name == "fJumpTime" && type == 4) properties.FrogJumpSeconds = reader.ReadSingle();
@@ -663,6 +742,11 @@ namespace Hp2.Actors
                     if (name == "ThrowTime" && type == 4) properties.BowtruckleThrowTime = reader.ReadSingle();
                     if (name == "ThrowDelay" && type == 4) properties.BowtruckleThrowDelay = reader.ReadSingle();
                     if (name == "TwigScale" && type == 4) properties.BowtruckleTwigScale = reader.ReadSingle();
+                    if (name == "BarkDist" && type == 10 && size == 8)
+                    {
+                        properties.BowtruckleBarkMin = reader.ReadSingle() * .0254f;
+                        properties.BowtruckleBarkMax = reader.ReadSingle() * .0254f;
+                    }
                     if (name == "Damage" && type == 10 && size == 8)
                     {
                         properties.BowtruckleContactDamage = reader.ReadInt32();
@@ -762,6 +846,9 @@ namespace Hp2.Actors
                         else properties.IncomingControl = offset;
                     }
                     if (name == "CentreOffset" && size == 12) properties.GestureCenter = ContainerLoot.Vector(reader.ReadBytes(12));
+                    if (name == "attachedParticleOffset" && size == 12 && (type == 10 || type == 11) &&
+                        (uint)arrayIndex < ParticleAttachmentSlots)
+                        properties.SetParticleAttachmentOffset(arrayIndex, ContainerLoot.Vector(reader.ReadBytes(12)));
                     if (name == "Location" && size == 12)
                     {
                         float x = reader.ReadSingle(), y = reader.ReadSingle(), z = reader.ReadSingle();
@@ -792,6 +879,7 @@ namespace Hp2.Actors
                             case "SoundVolume": properties.SoundVolume = value; break;
                             case "SoundPitch": properties.SoundPitch = value; break;
                             case "eVulnerableToSpell": properties.VulnerableToSpell = value; break;
+                            case "ePreAttackAnim": properties.SpiderPreAttack = value; break;
                             case "Physics": properties.PhysicsMode = value; break;
                             case "LessonShape": if (properties.Lesson != null) properties.Lesson.Shape = value; break;
                             case "DirectionArrow": if (properties.LessonArrows != null && (uint)arrayIndex < 3) properties.LessonArrows[arrayIndex] = value; break;

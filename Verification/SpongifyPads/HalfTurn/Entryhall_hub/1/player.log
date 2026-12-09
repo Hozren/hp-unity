@@ -1,0 +1,67 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.067 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.678500 ms
+Campaign build 2026-12-09 00:26:18 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6035 mapped surfaces, 1024x512 atlas, 245555 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+HOUSEPNTS Grifpnt house=0 center=(-25.603, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS SlythPnt house=3 center=(-30.074, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS HuffPnt house=2 center=(-21.133, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS RavePnt house=1 center=(-34.544, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+Opened campaign map Entryhall_hub.unr in GState000
+Diffindo obstacles loaded: 4
+MECH MAP Entryhall_hub.unr state=GState000
+MECH CMD spongifypads pos=(-17.64, -6.50, -19.01)
+MECH SPONGIFY SpongifyPad0 phase=Inactive waiting=False yaw=0.000 target=-90.090 remaining=0.000 y=-1.626 sheet=False
+MECH SPONGIFY SpongifyPad1 phase=Inactive waiting=False yaw=0.000 target=180.000 remaining=0.000 y=-13.005 sheet=False
+MECH CMD learn 21 pos=(-17.64, -6.50, -19.01)
+MECH LEARN 21
+MECH CMD tp -8.29080 -12.44480 -59.30160 pos=(-17.64, -6.50, -19.01)
+MECH CMD lookat -8.94080 -13.00480 -58.52160 pos=(-8.29, -12.44, -59.30)
+MECH LOOKAT (-8.94, -13.00, -58.52) yaw=-39.8 pitch=-62.6
+MECH CMD aim SpongifyPad1 pos=(-8.29, -11.86, -59.30)
+Scripted spell 21 aimed at SpongifyPad1
+MECH AIM SpongifyPad1 hit=True
+MECH CMD wait .16 pos=(-8.29, -11.86, -59.30)
+Spongify enabled SpongifyPad1 for 30.00s at (-8.94, -12.75, -58.52)
+MECH CMD spongifypads SpongifyPad1 pos=(-8.29, -11.86, -59.30)
+MECH SPONGIFY SpongifyPad1 phase=TurningOn waiting=False yaw=-32.031 target=180.000 remaining=30.000 y=-12.751 sheet=True
+MECH CMD shot activation pos=(-8.29, -11.86, -59.30)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\HalfTurn\Entryhall_hub\1\activation.png
+MECH CMD wait .78 pos=(-8.29, -11.86, -59.30)
+MECH CMD spongifypads SpongifyPad1 pos=(-8.29, -11.86, -59.30)
+MECH SPONGIFY SpongifyPad1 phase=Enabled waiting=False yaw=180.000 target=180.000 remaining=29.734 y=-12.751 sheet=True
+MECH CMD shot active pos=(-8.29, -11.86, -59.30)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\HalfTurn\Entryhall_hub\1\active.png
+MECH CMD stop pos=(-8.29, -11.86, -59.30)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

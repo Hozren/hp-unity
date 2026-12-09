@@ -701,7 +701,9 @@ namespace Hp2.Editor
             {
                 const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
                 var type = typeof(CharacterModel).Assembly.GetType("Hp2.Preview.ToggleMover");
-                var mover = fixture.AddComponent(type);
+                var actor = new GameObject("Controlled mover");
+                actor.transform.SetParent(fixture.transform, false);
+                var mover = actor.AddComponent(type);
                 var sources = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 type.GetField("controlSources", fields).SetValue(mover, sources);
                 type.GetField("lastKey", fields).SetValue(mover, 2);
@@ -874,8 +876,8 @@ namespace Hp2.Editor
                 var spec = new ActorProperties { PickupFlyTo = 2, PickupFlyTime = 2f };
                 int grants = 0;
                 Action complete = () => grants++;
-                var flight = type.GetMethod("Attach", BindingFlags.Static | BindingFlags.NonPublic)
-                    .Invoke(null, new object[] { item, fixture.transform, spec, Enum.Parse(icon, "Card"), complete });
+                var attach = type.GetMethod("Attach", BindingFlags.Static | BindingFlags.NonPublic);
+                var flight = attach.Invoke(null, new object[] { item, fixture.transform, spec, Enum.Parse(icon, "Card"), complete, true });
                 Require((bool)type.GetMethod("Begin", members).Invoke(flight, null), "Could not start the pickup flight");
                 var started = type.GetField("started", members);
                 started.SetValue(flight, Time.time - 1f);
@@ -889,6 +891,43 @@ namespace Hp2.Editor
                 update.Invoke(flight, null);
                 update.Invoke(flight, null);
                 Require(grants == 1, "The restored flight must grant the item exactly once");
+
+                string original = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../hp2_orig"));
+                var chamber = UnrealPackage.Open(Path.Combine(original, "Maps/Adv12Chamber.unr"));
+                var bark = Array.Find(chamber.Exports, export => export.Name == "WiggentreeBark12");
+                var barkSpec = new MapLightSettings(chamber).Read(bark);
+                var props = UnrealPackage.Open(Path.Combine(original, "System/HProps.u"));
+                var mesh = Array.Find(props.Exports, export => export.Name == "skWiggentreeBarkMesh");
+                var drop = new GameObject("Ingredient").transform;
+                drop.SetParent(fixture.transform, false);
+                drop.position = new Vector3(1f, 0f, 3f);
+                drop.rotation = Quaternion.Euler(0f, 45f, 0f);
+                var artwork = new GameObject("Artwork").transform;
+                artwork.SetParent(drop, false);
+                artwork.localScale = Vector3.one * .8f;
+                CharacterModel.Create(props, mesh, artwork);
+                var barkFlight = attach.Invoke(null, new object[] { drop, fixture.transform, barkSpec,
+                    Enum.Parse(icon, "Bark"), complete, true });
+                Require((bool)type.GetMethod("Begin", members).Invoke(barkFlight, null) &&
+                    Mathf.Approximately(artwork.localScale.x, .6f) && drop.localScale == Vector3.one,
+                    "The original bark flight must start at DrawScale .6 on the nested artwork");
+
+                var shrink = type.GetMethod("ShrinkHudDrawScale", BindingFlags.Static | BindingFlags.NonPublic);
+                float Step(float current) => (float)shrink.Invoke(null, new object[] { current, .1f });
+                Require(Mathf.Approximately(Step(.6f), .57f) && Mathf.Approximately(Step(.101f), .1f),
+                    "HUD flight must shrink by the original factor and respect the minimum");
+                type.GetMethod("SetHudDrawScale", members).Invoke(barkFlight, new object[] { .31f });
+                var barkSave = type.GetMethod("CaptureCheckpoint").Invoke(barkFlight, null);
+                var orientation = drop.rotation;
+                artwork.localScale = Vector3.one;
+                drop.rotation = Quaternion.identity;
+                type.GetMethod("RestoreCheckpoint").Invoke(barkFlight, new[] { barkSave });
+                Require(Mathf.Approximately(artwork.localScale.x, .31f) &&
+                    Quaternion.Angle(drop.rotation, orientation) < .01f,
+                    "Restoring the HUD flight must keep the current artwork scale and its takeoff orientation");
+                update.Invoke(barkFlight, null);
+                Require(Quaternion.Angle(drop.rotation, orientation) < .01f && grants == 1,
+                    "The HUD flight must hold the pickup orientation and grant only at completion");
             }
             finally { UnityEngine.Object.DestroyImmediate(fixture); }
         }
@@ -981,12 +1020,13 @@ namespace Hp2.Editor
         {
             var pad = typeof(CharacterModel).Assembly.GetType("Hp2.Spells.SpongifyPads");
             const BindingFlags flags = BindingFlags.Static | BindingFlags.NonPublic;
-            var yaw = pad.GetMethod("StepYaw", flags);
+            var yaw = typeof(ActorProperties).GetMethod("StepYaw", flags);
             var pulse = pad.GetMethod("StepPulse", flags);
             float Step(float from, float to, float rate, float delta) =>
                 (float)yaw.Invoke(null, new object[] { from, to, rate, delta });
-            Require(Mathf.Abs(Mathf.DeltaAngle(Step(350f, 10f, 30f, .5f), 5f)) < .001f &&
-                Step(350f, 10f, 30f, 1f) == 10f && Step(350f, 10f, 0f, 0f) == 10f,
+            Require(Mathf.Abs(Mathf.DeltaAngle(Step(350f, 10f, 30f, .5f), 5f)) < .003f &&
+                Step(350f, 10f, 30f, 1f) == 10f && Step(350f, 10f, 0f, .5f) == 350f &&
+                Step(0f, 180f, 30f, .5f) < 0f && Step(180f, 0f, 30f, .5f) > 180f,
                 "Pad yaw missed the target or used the long angle across the wrap");
             float Fade(float amount, float scale, float delta) =>
                 (float)pulse.Invoke(null, new object[] { amount, scale, delta });

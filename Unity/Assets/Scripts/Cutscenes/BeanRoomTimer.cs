@@ -152,7 +152,11 @@ namespace Hp2.Cutscenes
                 }
             }
             if (trimPadding) TrimTransparentPadding(image);
-            var icon = new Texture2D(image.Width, image.Height, TextureFormat.RGBA32, false) { name = name };
+            var icon = new Texture2D(image.Width, image.Height, TextureFormat.RGBA32, false)
+            {
+                name = name,
+                wrapMode = TextureWrapMode.Clamp
+            };
             icon.SetPixelData(image.Rgba, 0);
             icon.Apply(false, true);
             return icon;

@@ -8,6 +8,10 @@ using UnityEngine;
 
 namespace Hp2.Preview
 {
+    // Movers move themselves and carry the rider from their own Update; run the
+    // player's input simulation after them so every frame applies world motion
+    // first and player motion second, in a fixed order.
+    [DefaultExecutionOrder(100)]
     public sealed class PreviewMovement : MonoBehaviour
     {
         private CharacterController controller;
@@ -61,6 +65,14 @@ namespace Hp2.Preview
             controller.height = 2f * metres * Read(game, harry, "CollisionHeight");
             controller.radius = metres * Read(game, harry, "CollisionRadius");
             controller.stepOffset = maxStepHeight = metres * Read(engine, pawn, "MaxStepHeight");
+            // Unity's 8 cm default skin dwarfs the platform-contact tolerance at
+            // this scale: the controller parks anywhere inside that band (frame
+            // rate jitter while riding movers) and mount sweeps trip on geometry
+            // the real body never touches. minMoveDistance would silently drop
+            // slow movers' per-frame carry steps, sliding them out from under
+            // the rider near the eased ends of each segment.
+            controller.skinWidth = .02f;
+            controller.minMoveDistance = 0f;
             float mountHeight = metres * Read(game, harry, "MaxMountHeight");
             mount = new LedgeMount(controller, mountHeight);
             Debug.Log("MOUNT limit=" + mountHeight);
@@ -115,19 +127,38 @@ namespace Hp2.Preview
                 (rider.TryGetComponent<PreviewMovement>(out var movement) &&
                     (movement.verticalSpeed > 0f || movement.mount?.Active == true)))
                 return false;
-            var ray = new Ray(rider.transform.TransformPoint(rider.center), Vector3.down);
-            if (!surface.Raycast(ray, out var hit, rider.height * .5f + rider.skinWidth + .0254f) || hit.normal.y <= 0f)
-                return false;
-            position = rider.transform.position;
-            return true;
+            // Sample the whole foot area instead of the capsule axis alone: on a
+            // step edge the axis can hang over the void while the feet are still
+            // supported, and a missed contact lets the mover slide out from
+            // under the rider before the next catch slams him back.
+            float spread = rider.radius * .6f;
+            float reach = rider.height * .5f + rider.skinWidth + .05f;
+            Vector3 origin = rider.transform.TransformPoint(rider.center);
+            for (int i = 0; i < contactOffsets.Length; i++)
+            {
+                var ray = new Ray(origin + rider.transform.TransformVector(contactOffsets[i] * spread), Vector3.down);
+                if (surface.Raycast(ray, out var hit, reach) && hit.normal.y > 0f)
+                {
+                    position = rider.transform.position;
+                    return true;
+                }
+            }
+            return false;
         }
+
+        private static readonly Vector3[] contactOffsets =
+            { Vector3.zero, Vector3.right, Vector3.left, Vector3.forward, Vector3.back };
 
         internal static void CarryOnPlatform(CharacterController rider, Vector3 displacement)
         {
             if (rider.TryGetComponent<PreviewMovement>(out var movement) && movement.verticalSpeed <= 0f)
             {
+                // Accumulate within the frame: several movers can carry the same
+                // rider, and a jump must inherit all of their motion, not the
+                // displacement of whichever mover happened to write last.
+                if (movement.lastPlatformContact != Time.frameCount) movement.platformVelocity = Vector3.zero;
                 movement.lastPlatformContact = Time.frameCount;
-                movement.platformVelocity = Time.deltaTime > 0f ? displacement / Time.deltaTime : Vector3.zero;
+                movement.platformVelocity += Time.deltaTime > 0f ? displacement / Time.deltaTime : Vector3.zero;
             }
             rider.Move(displacement);
         }
@@ -174,6 +205,7 @@ namespace Hp2.Preview
                         groundVelocity += new Vector3(platformVelocity.x, 0f, platformVelocity.z);
                         verticalSpeed += platformVelocity.y;
                         lastPlatformContact = -2;
+                        platformVelocity = Vector3.zero;
                     }
                 }
                 else verticalSpeed = -2f;
@@ -241,6 +273,7 @@ namespace Hp2.Preview
             spongifyAirborne = false;
             ordinaryJump = false;
             lastPlatformContact = -2;
+            platformVelocity = Vector3.zero;
             mount?.Cancel();
         }
 
@@ -262,6 +295,7 @@ namespace Hp2.Preview
             groundVelocity = Vector3.zero;
             ordinaryJump = false;
             lastPlatformContact = -2;
+            platformVelocity = Vector3.zero;
             Cursor.lockState = CursorLockMode.None;
             if(!visual) visual=GetComponent<PlayableHarryVisual>();
             if(visual) visual.SetGameplay(false);

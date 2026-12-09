@@ -142,9 +142,9 @@ namespace Hp2.Spells
                         if (!view) view = PickupHudOverlay.FindView(transform);
                         if (view)
                         {
-                            // StatusGroupStars anchors the HUD icon at (490,4) on a 640-wide canvas.
-                            float topInset = (4f + 16f) / 640f * view.aspect;
-                            star.Destination = view.ViewportToWorldPoint(new Vector3(506f / 640f, 1f - topInset, PickupFlight.HudDepth));
+                            Rect icon = PickupBanner.IconRect(PickupBanner.Kind.Star);
+                            star.Destination = view.ScreenToWorldPoint(new Vector3(icon.x + icon.width * .25f,
+                                Screen.height - (icon.y + icon.height * .25f), PickupFlight.HudDepth));
                             star.Remaining = star.Data.PickupFlyTime;
                             if (star.Remaining > 0f && star.Data.PickupMaxDrawScale > 0f)
                             {
@@ -157,11 +157,18 @@ namespace Hp2.Spells
                 if (!canCollect) continue;
                 if (star.Remaining > 0)
                 {
-                    star.Remaining -= Time.deltaTime;
+                    float delta = Time.deltaTime;
+                    if (star.Remaining == star.Data.PickupFlyTime && delta >= star.Remaining)
+                    {
+                        delta = star.Remaining * PickupFlight.InitialSamplePhase;
+                        if (Environment.GetEnvironmentVariable("HP2_MECH_TRACE_PICKUP") == "1")
+                            Debug.Log($"Challenge star flight recovered after a long frame {name}/{star.Actor.name}");
+                    }
+                    star.Remaining -= delta;
                     if (star.Remaining > 0)
                     {
                         if (!view) view = PickupHudOverlay.FindView(transform);
-                        star.Flight?.Step(star.Destination, star.Remaining, Time.deltaTime, view, ref star.BehindWall);
+                        star.Flight?.Step(star.Destination, star.Remaining, delta, view, ref star.BehindWall);
                     }
                     if (star.Data.PickupMaxDrawScale > 0f && star.Remaining > 0f && Time.deltaTime > 0f)
                     {

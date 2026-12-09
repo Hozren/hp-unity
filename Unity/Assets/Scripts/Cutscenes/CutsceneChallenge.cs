@@ -4,6 +4,7 @@ using Hp2.Actors;
 using Hp2.Packages;
 using Hp2.Geometry;
 using Hp2.Music;
+using Hp2.Preview;
 using UnityEngine;
 
 namespace Hp2.Actors
@@ -41,6 +42,9 @@ namespace Hp2.Cutscenes
         private AudioSource tallyAudio;
         private Texture2D[] scoreIcons;
         private GUIStyle scoreStyle;
+        private GUIStyle starCountStyle;
+        private const float StarFadeIn = .5f, StarHold = 3f, StarFadeOut = .2f;
+        private float starCounterSince, starCounterUntil;
 
         internal bool ChallengeTallyInProgress => tallyPhase != TallyPhase.Idle;
 
@@ -126,6 +130,15 @@ namespace Hp2.Cutscenes
 
         private void DrawChallenge()
         {
+            if (Event.current.type == EventType.Repaint && tallyPhase == TallyPhase.Idle && captures == 0 &&
+                !Hp2.Player.CampaignPauseMenu.BlocksGameplayInput && Time.time < starCounterUntil)
+            {
+                if (scoreIcons == null) LoadScoreIcons();
+                float alpha = Mathf.Clamp01(Mathf.Min((Time.time - starCounterSince) / StarFadeIn,
+                    (starCounterUntil - Time.time) / StarFadeOut));
+                PickupBanner.DrawStatus(scoreIcons[4], PickupBanner.IconRect(PickupBanner.Kind.Star),
+                    collectedStars + "/" + challengeStarCount, alpha, ref starCountStyle);
+            }
             if (tallyPhase == TallyPhase.Idle && (!challengeActive || captures != 0)) return;
             if (scoreIcons == null) LoadScoreIcons();
 
@@ -212,13 +225,16 @@ namespace Hp2.Cutscenes
 
         public void PickUpChallengeStar(bool final)
         {
-            if (!challengeActive) return;
-            if (final) challengeActive = false;
-            else
+            if (final)
             {
-                collectedStars++;
-                challengeScore += challenge.StarValue.Value;
+                challengeActive = false;
+                starCounterUntil = 0;
+                return;
             }
+            collectedStars++;
+            if (Time.time >= starCounterUntil) starCounterSince = Time.time;
+            starCounterUntil = Mathf.Max(Time.time, starCounterSince + StarFadeIn) + StarHold + StarFadeOut;
+            if (challengeActive) challengeScore += challenge.StarValue.Value;
         }
 
         private void TickChallenge()
@@ -291,6 +307,7 @@ namespace Hp2.Cutscenes
                     challengeScore = challenge.Start.Value;
                     scoreClock = 0;
                     collectedStars = 0;
+                    starCounterUntil = 0;
                     warningSent = challengeTallied = false;
                     challengeActive = true;
                     Debug.Log($"Challenge {challengeLevel} started at {challengeScore}, star value {challenge.StarValue}, maximum {challenge.Max}");

@@ -157,7 +157,8 @@ namespace Hp2.Models
             if (owner.Equals("HGame", StringComparison.OrdinalIgnoreCase) &&
                 (className.Equals("BronzeCauldron", StringComparison.OrdinalIgnoreCase) ||
                  className.Equals("CauldronMixing", StringComparison.OrdinalIgnoreCase) ||
-                 className.Equals("BossRailMove", StringComparison.OrdinalIgnoreCase)))
+                 className.Equals("BossRailMove", StringComparison.OrdinalIgnoreCase) ||
+                 className.Equals("SpellLessonShape", StringComparison.OrdinalIgnoreCase)))
                 parent.UseAuthoredMeshPivot = true;
             cache.Add(cls, parent);
             return parent;

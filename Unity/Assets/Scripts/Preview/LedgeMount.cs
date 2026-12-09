@@ -41,6 +41,23 @@ namespace Hp2.Preview
                 Vector3.Dot(body.transform.forward, wall.normal) < 0f && WorldGeometry.IsMountable(wall);
         }
 
+        // The probe mask spans every layer, so without filtering it can land on
+        // the rider's own capsule top and "mount" him onto his own head - the
+        // ledge then tracks his body and the scripted ascent falls apart.
+        private bool TryFindTop(Vector3 probe, out RaycastHit top)
+        {
+            var hits = Physics.RaycastAll(probe, Vector3.down, limit, ~0, QueryTriggerInteraction.Ignore);
+            System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+            foreach (var hit in hits)
+            {
+                if (hit.collider == body || hit.collider.transform.IsChildOf(body.transform)) continue;
+                top = hit;
+                return true;
+            }
+            top = default;
+            return false;
+        }
+
         public bool TryBegin(RaycastHit wall, PlayableHarryVisual visual, bool falling)
         {
             if (!visual || !visual.Model || limit <= 0f) return false;
@@ -50,7 +67,7 @@ namespace Hp2.Preview
             Vector3 inward = -Vector3.ProjectOnPlane(wall.normal, Vector3.up).normalized;
             float depth = Vector3.Dot(wall.point - bottom, inward) + body.radius + LandingClearance;
             Vector3 probe = bottom + inward * depth + Vector3.up * limit;
-            if (!Physics.Raycast(probe, Vector3.down, out var top, limit, ~0, QueryTriggerInteraction.Ignore))
+            if (!TryFindTop(probe, out var top))
                 return false;
             float height = top.point.y - bottom.y;
             if (height <= (falling ? 0f : body.stepOffset) ||
@@ -83,12 +100,19 @@ namespace Hp2.Preview
             float tween = clip == "climb96end" ? .2f : 0f;
             // The Move bone supplies the authored displacement. Correct its nominal
             // rise and advance to match the ledge found by the collision probes.
+            // With no resolvable clip there is no authored displacement at all:
+            // track the body directly instead of leaving the model behind and
+            // snapping it at End().
+            float animatedAdvance = 30f;
+            if (!model.PlaySequence(clip, tween: tween, holdAtEnd: true)) animatedHeight = animatedAdvance = 0f;
             animationCorrection = new Vector3(0f, lift.y - animatedHeight * MetresPerUnit,
-                depth - 30f * MetresPerUnit);
+                depth - animatedAdvance * MetresPerUnit);
             startClipDuration = twoClips ? model.SequenceDuration(clip) : 0f;
-            duration = Mathf.Max(.1f, model.SequenceDuration(clip) + tween +
-                (twoClips ? model.SequenceDuration("climb96end") : 0f));
-            model.PlaySequence(clip, tween: tween, holdAtEnd: true);
+            // Never compress the ascent into a toss: hold a physical rise speed
+            // (~1.75 m/s, the pace of the authored climb clips) even when the
+            // clip is missing or shorter than the ledge actually found.
+            duration = Mathf.Max(Mathf.Max(.35f, model.SequenceDuration(clip) + tween +
+                (twoClips ? model.SequenceDuration("climb96end") : 0f)), lift.y / 1.75f);
             model.SetSurfaceContact(false);
             Active = true;
             Debug.Log($"MOUNT begin clip={clip} height={height:F3} start={origin:F3} dest={origin + lift + across:F3}");
@@ -113,6 +137,7 @@ namespace Hp2.Preview
             Vector3 to = support.transform.TransformPoint(destination);
             Vector3 next = Vector3.Lerp(from, to, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.65f, 1f, t)));
             next.y = Mathf.Lerp(from.y, to.y, Mathf.SmoothStep(0, 1, Mathf.Clamp01(t / .65f)));
+            if (Vector3.Dot(next - to, from - to) <= 0f) next = to; // never overshoot past the ledge
             var collision = body.Move(next - body.transform.position);
             feet.localPosition = feetOffset + animationCorrection * t -
                 body.transform.InverseTransformVector(body.transform.position - from);

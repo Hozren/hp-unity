@@ -218,6 +218,11 @@ namespace Hp2.Preview
             if (keepRotationDirection && low == lastKey && high == 0)
                 fromRotation = ElevatorData.WrapStartRotation(fromRotation, rotations[low], rotations[high]);
             SetPose(positionAtKey, Quaternion.Euler(Vector3.Lerp(fromRotation, baseRotation + rotations[high], t)));
+            // The MeshCollider only reaches PhysX on the next fixed step unless
+            // synced here; the rider's Move and contact ray would otherwise run
+            // against last step's pose while the carry target uses this frame's
+            // transform - the beat between the two is the standing jitter.
+            Physics.SyncTransforms();
             if (carry) PreviewMovement.CarryOnPlatform(player, transform.TransformPoint(riderPoint)-player.transform.position);
             if (loop)
             {

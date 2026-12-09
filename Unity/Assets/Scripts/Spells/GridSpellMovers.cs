@@ -11,6 +11,7 @@ namespace Hp2.Spells
     {
         private ActorProperties data;
         private Collider brush;
+        private CharacterController player;
         private Vector3 start, destination;
         private float progress, nextBump, delayUntil, fallSpeed;
         private bool moving, used;
@@ -34,6 +35,7 @@ namespace Hp2.Spells
                 mover.transform.localRotation = data.Rotation;
                 mover.data = data;
                 mover.attachments = root.GetComponent<MapMoverAttachments>();
+                mover.player = root.GetComponentInChildren<CharacterController>(true);
                 mover.brush = MoverBrush.Create(map, actor, data, mover.transform);
                 mover.sounds = root.GetComponent<MapSoundEffects>();
                 mover.sound = mover.gameObject.AddComponent<AudioSource>();
@@ -93,6 +95,26 @@ namespace Hp2.Spells
         {
             if (attachments) attachments.Move(transform, native, NativePose.rotation);
             else transform.localPosition = native;
+        }
+
+        // GridMovers are rideable like every other mover: carry a standing rider
+        // across the pose change and sync the brush into PhysX before his Move.
+        private bool TryBeginCarry(out Vector3 riderPoint)
+        {
+            riderPoint = default;
+            if (!player) return false;
+            var surface = brush as MeshCollider;
+            bool carry = attachments
+                ? attachments.TryGetCarriedRider(transform, player, surface, out var position)
+                : PreviewMovement.TryGetPlatformContact(player, surface, out position);
+            riderPoint = carry ? transform.InverseTransformPoint(position) : Vector3.zero;
+            return carry;
+        }
+
+        private void FinishCarry(bool carry, Vector3 riderPoint)
+        {
+            Physics.SyncTransforms();
+            if (carry) PreviewMovement.CarryOnPlatform(player, transform.TransformPoint(riderPoint) - player.transform.position);
         }
 
         private void Bump(Ray projectile)
@@ -156,7 +178,12 @@ namespace Hp2.Spells
                 drop = Mathf.Min(drop, bounds.min.y - hit.point.y);
                 fallSpeed = 0f;
             }
-            if (Mathf.Abs(drop) > .0001f) Move(ToNative(transform.position + Vector3.down * drop));
+            if (Mathf.Abs(drop) > .0001f)
+            {
+                bool carry = TryBeginCarry(out var riderPoint);
+                Move(ToNative(transform.position + Vector3.down * drop));
+                FinishCarry(carry, riderPoint);
+            }
         }
 
         private void Update()
@@ -185,7 +212,9 @@ namespace Hp2.Spells
                     distance = Mathf.Min(distance, Mathf.Max(0, hit.distance - inset));
                     if (distance < displacement.magnitude) progress = 1f;
                 }
+                bool carry = TryBeginCarry(out var riderPoint);
                 Move(ToNative(transform.position + direction * distance));
+                FinishCarry(carry, riderPoint);
             }
             if (progress < 1f) return;
             moving = false;

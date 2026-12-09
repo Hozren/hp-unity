@@ -293,6 +293,9 @@ namespace Hp2.Preview
                 if (p.Current!=p.Goal) BeginSegment(p);
                 else p.Moving=false;
             }
+            // See ToggleMover: sync the moved MeshColliders into PhysX before the
+            // rider's swept Move runs against them.
+            Physics.SyncTransforms();
             if (carry) PreviewMovement.CarryOnPlatform(player, p.Root.TransformPoint(local)-player.transform.position);
         }
     }

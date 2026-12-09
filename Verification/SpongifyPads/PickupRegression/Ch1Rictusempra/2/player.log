@@ -1,0 +1,65 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.448700 ms
+Campaign build 2026-12-09 00:26:18 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4962 mapped surfaces, 512x1024 atlas, 183657 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Ch1Rictusempra.unr in GState000
+MECH MAP Ch1Rictusempra.unr state=GState000
+MECH CMD wait .8 pos=(-0.72, -17.95, 120.47)
+MECH CMD tp -2.18079 -2.33393 4.06514 pos=(-0.72, -18.36, 120.47)
+MECH CMD lookat -0.08079 -2.68393 4.06514 pos=(-2.18, -2.33, 4.07)
+MECH LOOKAT (-0.08, -2.68, 4.07) yaw=90.0 pitch=-39.8
+MECH CMD shot before pos=(-2.18, -2.37, 4.07)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\SpongifyPads\PickupRegression\Ch1Rictusempra\2\before.png
+MECH CMD fxmotion Goldstar01 ChallengeStar2 pos=(-2.18, -2.37, 4.07)
+MECH FX MOTION Goldstar01 live=19 accel=(0.00000, 0.00000, 0.00000) attraction=(10.00000, 10.00000, 10.00000) damping=0 chaos=0 delay=0
+MECH CMD pawnparticles ChallengeStar2 pos=(-2.18, -2.37, 4.07)
+MECH PAWN PARTICLES ChallengeStar2 Goldstar01 active=True live=20 owner=(-0.081, -2.684, 4.065) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -0.08079 -2.50393 4.06514 pos=(-2.18, -2.37, 4.07)
+MECH CMD wait .06 pos=(-0.08, -2.50, 4.07)
+MECH CMD shot in-flight pos=(-0.08, -2.21, 4.07)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\SpongifyPads\PickupRegression\Ch1Rictusempra\2\in-flight.png
+MECH CMD pawnparticles ChallengeStar2 pos=(-0.08, -2.21, 4.07)
+MECH PAWN PARTICLES ChallengeStar2 Goldstar01 active=True live=23 owner=(0.688, -1.431, 3.032) offset=(0.000, 0.000, 0.000)
+MECH CMD wait .4 pos=(-0.08, -2.21, 4.07)
+Collected challenge star ChallengeStar2
+MECH CMD shot after pos=(-0.08, -2.21, 4.07)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\SpongifyPads\PickupRegression\Ch1Rictusempra\2\after.png
+MECH CMD pawnparticles ChallengeStar2 pos=(-0.08, -2.21, 4.07)
+MECH PAWN PARTICLES ChallengeStar2 Goldstar01 active=False live=25 owner=(1.567, 0.000, 1.851) offset=(-0.110, -0.179, 0.148)
+MECH CMD wait 2.3 pos=(-0.08, -2.21, 4.07)
+MECH WAIT health=100 pos=(-0.08, -2.21, 4.07)
+MECH CMD pawnparticles ChallengeStar2 pos=(-0.08, -2.21, 4.07)
+MECH PAWN PARTICLES ChallengeStar2 Goldstar01 active=False live=0 owner=(1.567, 0.000, 1.851) offset=(-0.110, -0.179, 0.148)
+MECH CMD stop pos=(-0.08, -2.21, 4.07)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

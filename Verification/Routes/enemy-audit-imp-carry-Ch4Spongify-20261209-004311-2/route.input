@@ -1,0 +1,19 @@
+wait .7
+learn 13
+tp .20 1.2 5.48
+wait .55
+pos
+lookat .088 .95 6.021
+trigger Imps1
+shot imp-standby
+wait 1.9
+shot imp-attack
+health
+aim Imp1
+wait .65
+shot imp-knockback
+npc Imp1 .33
+wait .6
+shot imp-carried
+health
+stop

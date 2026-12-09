@@ -24,6 +24,7 @@ public class MechanicsQA : MonoBehaviour
     private static readonly Queue<string> queue = new Queue<string>();
     private static string cmd;
     private static float since, lastHealthLog;
+    private static bool savedChallengeTally;
     private static BindingFlags bf = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
     private static string castPrefix;
     private static List<string> castNames = new List<string>();
@@ -73,6 +74,15 @@ public class MechanicsQA : MonoBehaviour
         {
             Attach();
             if (!m || !h || !body) return;
+            if (!savedChallengeTally && dir && dir.ChallengeTallyInProgress &&
+                Environment.GetEnvironmentVariable("HP2_MECH_SAVE_CHALLENGE_TALLY") == "1")
+            {
+                savedChallengeTally = true;
+                m.SaveBook();
+                Debug.Log("MECH saved challenge tally");
+                Application.Quit(0);
+                return;
+            }
             if (dir && dir.ActiveScripts > 0 && (cmd == null || !(cmd.StartsWith("wait") || cmd.StartsWith("shot"))))
             {
                 h.ApplyInput(Vector2.zero, false, 0, 0, Mathf.Min(Time.deltaTime, .035f));
@@ -152,8 +162,145 @@ public class MechanicsQA : MonoBehaviour
                 Debug.Log("MECH HEALTH " + m.State.Health);
                 cmd = null;
                 return false;
+            case "save":
+                m.SaveBook();
+                cmd = null;
+                return false;
             case "beans":
                 Debug.Log("MECH BEANS " + m.State.BeanCount);
+                cmd = null;
+                return false;
+            case "pawnparticles":
+                foreach (var emitter in m.GetComponentsInChildren<OriginalParticleEmitter>())
+                {
+                    var owner = emitter.Pawn;
+                    if (!owner || (words.Length > 1 && !owner.name.StartsWith(words[1], StringComparison.OrdinalIgnoreCase))) continue;
+                    Debug.Log($"MECH PAWN PARTICLES {owner.name} {emitter.name} active={owner.gameObject.activeInHierarchy}" +
+                              $" live={emitter.LiveCount} owner={owner.position.ToString("F3")}" +
+                              $" offset={(emitter.transform.position - owner.position).ToString("F3")}");
+                }
+                cmd = null;
+                return false;
+            case "spongifypads":
+                h.SpongifyPads?.ReportForVerification(words.Length > 1 ? words[1] : "");
+                cmd = null;
+                return false;
+            case "pickupwall":
+                var scene = m.GetComponentInChildren<MapSceneContents>();
+                var pickup = scene ? scene.transform.Find(words[1]) : null;
+                var camera = h.GetComponentInChildren<Camera>();
+                if (pickup && camera)
+                {
+                    var towardCamera = (camera.transform.position - pickup.position).normalized;
+                    var wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    wall.name = "Pickup wall fixture";
+                    wall.transform.SetParent(scene.transform, false);
+                    wall.transform.SetPositionAndRotation(pickup.position + towardCamera * .8f,
+                        Quaternion.LookRotation(towardCamera));
+                    wall.transform.localScale = new Vector3(4f, 4f, .09f);
+                    wall.AddComponent<MoverBrush>();
+                    Physics.SyncTransforms();
+                    Debug.Log($"MECH PICKUP WALL {pickup.name} center={wall.transform.position:F3}");
+                }
+                cmd = null;
+                return false;
+            case "peeves":
+                m.GetComponentInChildren<MapSceneContents>()?.Peeves?.ReportForVerification();
+                cmd = null;
+                return false;
+            case "mapfx":
+                foreach (var emitter in m.GetComponentsInChildren<OriginalParticleEmitter>())
+                {
+                    if (!emitter.Placed || (words.Length > 1 && !emitter.name.StartsWith(words[1], StringComparison.OrdinalIgnoreCase))) continue;
+                    Debug.Log($"MECH MAP FX {emitter.name} emits={emitter.Emitting} live={emitter.LiveCount}" +
+                              $" euler={emitter.transform.localEulerAngles.ToString("F2")}");
+                }
+                cmd = null;
+                return false;
+            case "fxemit":
+                var effects = m.GetComponentInChildren<MapParticleEffects>();
+                Debug.Log($"MECH FX EMIT {words[1]} {words[2]} handled={effects && effects.SetEmission(words[1], words[2] == "on")}");
+                cmd = null;
+                return false;
+            case "fxappearance":
+                foreach (var emitter in m.GetComponentsInChildren<OriginalParticleEmitter>())
+                {
+                    if (!emitter.Placed || !emitter.name.Equals(words[1], StringComparison.OrdinalIgnoreCase)) continue;
+                    var particles = new ParticleSystem.Particle[emitter.LiveCount];
+                    int count = emitter.ReadParticles(particles);
+                    for (int i = 0; i < count; i++)
+                    {
+                        var particle = particles[i];
+                        var color = particle.startColor;
+                        Debug.Log(FormattableString.Invariant($"MECH FX SAMPLE {emitter.name} seed={particle.randomSeed} age={particle.startLifetime - particle.remainingLifetime:F5} life={particle.startLifetime:F5} rgba={color.r},{color.g},{color.b},{color.a} size={particle.startSize3D.x:F5},{particle.startSize3D.y:F5}"));
+                    }
+                }
+                cmd = null;
+                return false;
+            case "fxliquid":
+                foreach (var emitter in m.GetComponentsInChildren<OriginalParticleEmitter>())
+                {
+                    var liquid = emitter.Liquid;
+                    if (!liquid || (words.Length > 1 && !emitter.name.StartsWith(words[1], StringComparison.OrdinalIgnoreCase))) continue;
+                    Debug.Log(FormattableString.Invariant($"MECH FX LIQUID {emitter.name} emits={emitter.Emitting} live={liquid.Count} hanging={liquid.HangingCount} vertices={liquid.VertexCount} tailRatio={liquid.TailRatio:F3}"));
+                }
+                cmd = null;
+                return false;
+            case "fxtexture":
+                var mapEffects = m.GetComponentInChildren<MapParticleEffects>();
+                if (mapEffects)
+                    foreach (var animation in mapEffects.AnimatedTextures)
+                    {
+                        string owners = string.Join(",", animation.Emitters.Where(e => e).Select(e => $"{e.name}:{e.LiveCount}"));
+                        Debug.Log($"MECH FX TEXTURE {animation.Texture.name} frame={animation.Frame} pixels={animation.Fingerprint:x8} owners={owners}");
+                    }
+                cmd = null;
+                return false;
+            case "fxmotion":
+                foreach (var emitter in m.GetComponentsInChildren<OriginalParticleEmitter>())
+                {
+                    var motion = emitter.Motion;
+                    if (motion == null || (words.Length > 1 && !emitter.name.Equals(words[1], StringComparison.OrdinalIgnoreCase))) continue;
+                    if (words.Length > 2 && (!emitter.Pawn || !emitter.Pawn.name.Equals(words[2], StringComparison.OrdinalIgnoreCase))) continue;
+                    Debug.Log(FormattableString.Invariant($"MECH FX MOTION {emitter.name} live={emitter.LiveCount} accel={motion.Acceleration.ToString("F5")} attraction={motion.Attraction.ToString("F5")} damping={motion.Damping:G} chaos={motion.Chaos:G} delay={motion.ChaosDelay:G}"));
+                }
+                cmd = null;
+                return false;
+            case "fxtrajectory":
+                foreach (var emitter in m.GetComponentsInChildren<OriginalParticleEmitter>())
+                {
+                    if (emitter.Motion == null || !emitter.name.Equals(words[1], StringComparison.OrdinalIgnoreCase)) continue;
+                    if (words.Length > 2 && (!emitter.Pawn || !emitter.Pawn.name.Equals(words[2], StringComparison.OrdinalIgnoreCase))) continue;
+                    var samples = new ParticleSystem.Particle[Mathf.Min(emitter.LiveCount, 14)];
+                    int count = emitter.ReadParticles(samples);
+                    for (int i = 0; i < count; i++)
+                    {
+                        var sample = samples[i];
+                        Debug.Log(FormattableString.Invariant($"MECH FX PATH {emitter.name} seed={sample.randomSeed} age={sample.startLifetime - sample.remainingLifetime:F5} position={sample.position.ToString("F5")} velocity={sample.velocity.ToString("F5")}"));
+                    }
+                }
+                cmd = null;
+                return false;
+            case "fxownerprobe":
+                var probeMap = m.GetComponentInChildren<MapParticleEffects>();
+                var probeEmitter = m.GetComponentsInChildren<OriginalParticleEmitter>()
+                    .FirstOrDefault(e => e.name.Equals(words[1], StringComparison.OrdinalIgnoreCase));
+                if (probeMap && probeEmitter)
+                {
+                    const string probeName = "Particle flight probe";
+                    var owner = probeEmitter.EmissionOwner;
+                    if (!owner || owner.name != probeName)
+                    {
+                        owner = new GameObject(probeName).transform;
+                        owner.SetParent(probeMap.transform, false);
+                        owner.SetPositionAndRotation(probeEmitter.transform.position, probeEmitter.transform.rotation);
+                        owner.gameObject.AddComponent<Rigidbody>().useGravity = false;
+                        probeMap.Attach(words[2], owner, owner);
+                    }
+                    var driver = owner.GetComponent<Rigidbody>();
+                    driver.linearVelocity = new Vector3(float.Parse(words[3]), float.Parse(words[4]), float.Parse(words[5]));
+                    Debug.Log($"MECH FX OWNER {probeEmitter.name} actor={probeEmitter.EmissionOwner?.name} velocity={probeEmitter.EmissionOwnerVelocity:F3}");
+                }
                 cmd = null;
                 return false;
             case "spawners":
@@ -179,6 +326,8 @@ public class MechanicsQA : MonoBehaviour
                 cmd = null;
                 return false;
             case "crabs":
+                foreach (var volley in m.GetComponentsInChildren<Hp2.Spells.FireCrabVolley>())
+                    volley.ReportForVerification();
                 foreach (Transform item in m.transform)
                     if (item.name.StartsWith("firecrab", StringComparison.OrdinalIgnoreCase) ||
                         item.name.StartsWith("orangesnail", StringComparison.OrdinalIgnoreCase))

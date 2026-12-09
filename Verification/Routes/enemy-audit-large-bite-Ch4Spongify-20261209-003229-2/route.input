@@ -1,0 +1,28 @@
+wait .6
+learn 22
+tp -45.50 21.25 -27.65
+wait .45
+tp -49.83 21.25 -27.66
+wait .6
+pos
+lookat -50.30 20.95 -27.66
+shot spider-before
+health
+npc SpiderLarge3 .22
+wait .2
+shot spider-bite-1
+wait .2
+shot spider-bite-2
+wait .2
+shot spider-bite-3
+wait .2
+shot spider-bite-4
+wait .2
+shot spider-bite-5
+wait .4
+health
+shot spider-at-contact
+wait 1
+health
+shot spider-retreat
+stop

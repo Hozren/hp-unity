@@ -1,0 +1,49 @@
+wait 1
+learn 22
+tp -20.158 26.333 -12.598
+wait .6
+pos
+lookat -22.758 25.283 -12.598
+shot crab-0-before
+wait 2.7
+shot crab-0-attack
+wait 1.4
+health
+tp -22.758 26.333 -9.998
+wait .6
+pos
+lookat -22.758 25.283 -12.598
+shot crab-1-before
+wait 2.7
+shot crab-1-attack
+wait 1.4
+health
+tp -25.358 26.333 -12.598
+wait .6
+pos
+lookat -22.758 25.283 -12.598
+shot crab-2-before
+wait 2.7
+shot crab-2-attack
+wait 1.4
+health
+aim firecrabSmall0
+wait 1.7
+shot crab-after-spell
+learn 13
+tp .2 1.25 4.2
+wait .7
+lookat .088 .55 6.02
+trigger Imps1
+wait .65
+shot imp-close
+wait 1.1
+health
+aim Imp1
+wait .9
+shot imp-stunned
+npc Imp1 .65
+wait .4
+shot imp-carried
+health
+stop

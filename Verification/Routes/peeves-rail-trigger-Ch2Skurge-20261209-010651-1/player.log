@@ -1,0 +1,89 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/PeevesRail-20261209-010651/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/PeevesRail-20261209-010651/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Verification/PeevesRail-20261209-010651/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  1.937 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.469500 ms
+Campaign build 2026-12-09 01:06:58 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6628 mapped surfaces, 1024x512 atlas, 217504 shadow bytes
+MOUNT limit=2.4511
+Peeves rail loaded: 5 hits, projectile speed 10.16
+Loaded campaign slot 6: Ch2Skurge.unr
+MECH MAP Ch2Skurge.unr state=GState050
+MECH CMD wait .65 pos=(33.26, 20.80, -0.03)
+Mover LoopMover3 entered Trigger35 (SwingSFX2)
+Played map sound SwingSFX2 (pendulum_hit)
+Mover LoopMover2 entered Trigger36 (SwingSFX3)
+Played map sound SwingSFX3 (pendulum_swing2)
+MECH CMD peeves pos=(33.26, 20.65, -0.03)
+MECH PEEVES phase=Idle hits=0 elapsed=0.000 yaw=294.741 target=0.000 clip=Idle position=(-30.935, -3.292, -35.945)
+MECH PEEVES RAIL target=(0.000, 0.000, 0.000) entrance=(-30.875, 3.480, -41.433)
+MECH CMD tp -32 3.4 -39 pos=(33.26, 20.65, -0.03)
+MECH CMD lookat -31 3.55 -38 pos=(-32.00, 3.40, -39.00)
+MECH LOOKAT (-31.00, 3.55, -38.00) yaw=45.0 pitch=-41.4
+MECH CMD trigger BossPeevesTrigger pos=(-32.00, 3.36, -39.00)
+Peeves encounter started
+MECH TRIGGER BossPeevesTrigger
+MECH CMD peeves pos=(-32.00, 3.36, -39.00)
+MECH PEEVES phase=Patrol hits=0 elapsed=0.017 yaw=302.075 target=-25.230 clip=Flying position=(-30.897, 3.480, -41.340)
+MECH PEEVES RAIL target=(-32.186, 3.480, -36.071) entrance=(-30.875, 3.480, -41.433)
+MECH CMD shot patrol-a pos=(-32.00, 3.36, -39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mnjnvhn0\patrol-a.png
+MECH CMD wait .32 pos=(-32.00, 3.36, -39.00)
+MECH CMD peeves pos=(-32.00, 2.77, -39.00)
+MECH PEEVES phase=Patrol hits=0 elapsed=0.400 yaw=290.027 target=-69.973 clip=Flying position=(-31.418, 3.480, -39.212)
+MECH PEEVES RAIL target=(-32.186, 3.480, -36.071) entrance=(-30.875, 3.480, -41.433)
+MECH CMD lookat -31 3.6 -36.1 pos=(-32.00, 2.77, -39.00)
+MECH LOOKAT (-31.00, 3.60, -36.10) yaw=19.0 pitch=-10.5
+MECH CMD shot patrol-b pos=(-32.00, 2.77, -39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mnjnvhn0\patrol-b.png
+MECH CMD wait 1.4 pos=(-32.00, 2.77, -39.00)
+MECH WAIT health=100 pos=(-32.00, 2.77, -39.00)
+Pixie AI distance 77.21881 at (33.85, -16.65, -3.65)
+MECH CMD peeves pos=(-32.00, 2.77, -39.00)
+MECH PEEVES phase=Throw hits=0 elapsed=0.100 yaw=176.682 target=176.682 clip=throw position=(-32.165, 3.480, -36.157)
+MECH PEEVES RAIL target=(-32.186, 3.480, -36.071) entrance=(-30.875, 3.480, -41.433)
+MECH CMD shot attack-a pos=(-32.00, 2.77, -39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mnjnvhn0\attack-a.png
+MECH CMD wait .8 pos=(-32.00, 2.77, -39.00)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Harry damaged 18 (raw 15), health 82
+Peeves spellEcto hit Harry, effect=Skurge_hitHarry
+MECH CMD peeves pos=(-32.00, 2.77, -39.00)
+MECH PEEVES phase=Throw hits=0 elapsed=0.083 yaw=176.682 target=176.682 clip=throw position=(-32.165, 3.480, -36.157)
+MECH PEEVES RAIL target=(-32.186, 3.480, -36.071) entrance=(-30.875, 3.480, -41.433)
+MECH CMD shot attack-b pos=(-32.00, 2.77, -39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mnjnvhn0\attack-b.png
+MECH CMD health pos=(-32.00, 2.77, -39.00)
+MECH HEALTH 82
+MECH CMD save pos=(-32.00, 2.77, -39.00)
+Campaign checkpoint Ch2Skurge.unr GState050
+MECH CMD stop pos=(-32.00, 2.77, -39.00)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

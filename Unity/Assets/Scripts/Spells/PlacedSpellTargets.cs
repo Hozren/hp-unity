@@ -46,7 +46,7 @@ namespace Hp2.Spells
         private int recoveryStep;
         private Hp2.Preview.MapSavePoints health;
         private float nextContact;
-        private float nextFire;
+        private FireCrabVolley volley;
 
         [Serializable]
         private sealed class Snapshot
@@ -158,9 +158,10 @@ namespace Hp2.Spells
             Func<string, bool> dispatch, string stateAtLoad, CampaignState state, MapMoverAttachments moverAttachments)
         {
             var settings = new MapLightSettings(map);
-            var pickups = MapBeanPickups.Install(map, root, state, settings, stateAtLoad);
+            var pickups = MapBeanPickups.Install(map, root, state, settings, stateAtLoad, dispatch);
             var cards = WizardCardPickups.Install(map, root, state, settings, stateAtLoad, dispatch);
             var drops = new ContainerDrops(map, root, pickups, cards, state, dispatch);
+            TriggeredItemSpawns.Install(map, root, drops, settings, stateAtLoad);
             GenericSpellSpawner.Install(map, root, spells, drops, settings, stateAtLoad, dispatch);
             PeevesEncounter.Install(map, root, spells, settings, stateAtLoad, dispatch);
             EctoplasmTargets.Install(map, root, spells, settings, stateAtLoad, dispatch);
@@ -169,21 +170,23 @@ namespace Hp2.Spells
             TentaculaMotion.Install(map, root, spells, settings, stateAtLoad);
             BowtruckleMotion.Install(map, root, spells, settings, stateAtLoad, drops);
             PixieAI.Install(map, root, spells, settings, stateAtLoad);
+            SpikyPlantBehavior.Install(map, root, spells, settings, stateAtLoad);
             var soundSystem = root.GetComponent<MapSoundEffects>();
             var player = root.GetComponentInChildren<CharacterController>(true);
             var points = new Dictionary<string,ActorProperties>(StringComparer.OrdinalIgnoreCase);
+            UnrealPackage fireCrabClasses = null;
             foreach (var actor in LevelActors.InLevel(map))
                 if (map.ClassName(actor) == "PatrolPoint") points[actor.Name] = ActorProperties.Read(map,actor);
             foreach (var actor in LevelActors.InLevel(map))
             {
                 Reaction type;
-                switch (map.ClassName(actor).ToLowerInvariant())
+                if (settings.IsSubclassOf(map, actor.ClassIndex, "chestbronze")) type = Reaction.Chest;
+                else if (settings.IsSubclassOf(map, actor.ClassIndex, "bronzecauldron")) type = Reaction.Cauldron;
+                else switch (map.ClassName(actor).ToLowerInvariant())
                 {
                     case "horklumps":
                         HorklumpsPoison.Register(actor, root, spells, settings, stateAtLoad);
                         continue;
-                    case "chestbronze": case "chestiron": case "chestwood": case "chestgold": type = Reaction.Chest; break;
-                    case "bronzecauldron": type = Reaction.Cauldron; break;
                     case "padlock": case "halohomora": type = Reaction.Lock; break;
                     case "orangesnail": case "orangesnailsp1": type = Reaction.Snail; break;
                     case "firecrablarge": case "firecrabsmall": case "firecrabsmallnofallcheck": case "firecrabsmallnostrafe": type = Reaction.Crab; break;
@@ -220,6 +223,12 @@ namespace Hp2.Spells
                 obj.player = player ? player.transform : null;
                 obj.health = Hp2.Preview.MapSavePoints.Current;
                 obj.hitsLeft = Math.Max(1, data.HitsToFlip);
+                if (type == Reaction.Crab)
+                {
+                    fireCrabClasses ??= UnrealPackage.Open(System.IO.Path.Combine(
+                        System.IO.Path.GetDirectoryName(map.Path), "../System/hgame.u"));
+                    obj.volley = FireCrabVolley.Install(map, actor, fireCrabClasses, root, obj, model, data, obj.LargeCrab);
+                }
                 if (type == Reaction.Crab || type == Reaction.Snail)
                 {
                     model.SetIdle("Idle");
@@ -263,17 +272,6 @@ namespace Hp2.Spells
             if (player == null) return;
             if (health == null) health = Hp2.Preview.MapSavePoints.Current;
             if (health == null) return;
-            if (reaction == Reaction.Crab)
-            {
-                var delta = Vector3.ProjectOnPlane(player.position - transform.position, Vector3.up);
-                float range = LargeCrab ? 25.4f : 10.16f;
-                if (delta.magnitude <= range && Time.time >= nextFire)
-                {
-                    nextFire = Time.time + 2f;
-                    StartCoroutine(SpitFire());
-                }
-                return;
-            }
             if (reaction != Reaction.Snail) return;
             if (staysFlipped || recoveryStep > 0 || Time.time < nextContact) return;
             var contact = Vector3.ProjectOnPlane(player.position - transform.position, Vector3.up);
@@ -281,35 +279,6 @@ namespace Hp2.Spells
             if (contact.sqrMagnitude > reach * reach) return;
             nextContact = Time.time + 1f;
             health?.Hurt(3);
-        }
-
-        private System.Collections.IEnumerator SpitFire()
-        {
-            Vector3 aim = player.position;
-            Vector3 away = transform.position - aim; away.y = 0f;
-            if (away.sqrMagnitude > .001f) transform.rotation = Quaternion.LookRotation(away.normalized);
-            yield return new WaitForSeconds(.25f);
-            var bolt = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            bolt.name = "Crab fireball";
-            bolt.transform.position = transform.position - transform.forward * .45f + Vector3.up * .35f;
-            bolt.transform.localScale = Vector3.one * .22f;
-            var collider = bolt.GetComponent<Collider>(); if (collider) Destroy(collider);
-            var renderer = bolt.GetComponent<Renderer>();
-            if (renderer) renderer.material.color = new Color(1f, .45f, .05f);
-            float elapsed = 0f;
-            while (elapsed < 1.2f && bolt)
-            {
-                float dt = Time.deltaTime; elapsed += dt;
-                Vector3 target = aim + Vector3.up * .9f;
-                bolt.transform.position = Vector3.MoveTowards(bolt.transform.position, target, 9f * dt);
-                if (Vector3.Distance(bolt.transform.position, target) < .65f)
-                {
-                    health?.Hurt(LargeCrab ? 10 : 5);
-                    break;
-                }
-                yield return null;
-            }
-            if (bolt) Destroy(bolt);
         }
 
         private bool Hit(double now)
@@ -332,6 +301,9 @@ namespace Hp2.Spells
                     if (!model.PlaySequence(chest ? "Open" : "tipover",
                         onFinished: () => FinishOpening(chest), holdAtEnd: true))
                         FinishOpening(chest);
+                    if (data.SpellCausesTrigger && !string.IsNullOrEmpty(data.Event) &&
+                        !data.Event.Equals("None", StringComparison.OrdinalIgnoreCase))
+                        send(data.Event);
                     break;
                 case Reaction.Snail:
                     Sound("Critters_sfx.snail_ouch1_" + (char)('A' + UnityEngine.Random.Range(0, 3)));
@@ -357,10 +329,15 @@ namespace Hp2.Spells
                     if (staysFlipped) break;
                     if ((!LargeCrab || spell != 13) && --hitsLeft > 0)
                     {
-                        if (!LargeCrab) model.PlaySequence("KnockBack", false, 1, 0, () => model.PlaySequence("Look"));
+                        if (!LargeCrab)
+                        {
+                            if (volley) volley.Recoil();
+                            else model.PlaySequence("KnockBack", false, 1, 0, () => model.PlaySequence("Look"));
+                        }
                     }
                     else
                     {
+                        if (volley) volley.Interrupt();
                         data.VulnerableToSpell = 13;
                         recoveryStep = 1;
                         recoveryDue = Time.time + 1f;
@@ -490,8 +467,51 @@ namespace Hp2.Spells
             return true;
         }
 
+        internal bool CanFire => !moving && !staysFlipped && recoveryStep == 0;
+        internal bool HasCrabBase => attached && authoredBase;
+        internal void ResumeCrabPatrol() => walking = false;
+
+        internal void FollowCrabBase()
+        {
+            if (attached && authoredBase)
+                transform.SetPositionAndRotation(authoredBase.TransformPoint(baseOffset), authoredBase.rotation * baseRotation);
+        }
+
+        internal void FaceCrab(Quaternion rotation)
+        {
+            transform.rotation = rotation;
+            if (attached && authoredBase) baseRotation = Quaternion.Inverse(authoredBase.rotation) * rotation;
+        }
+
+        internal void MoveCrabAlongFloor(Vector3 position, Transform floor)
+        {
+            transform.position = position;
+            if (attached && authoredBase)
+            {
+                // The authored carrier may be separate from the bucket's collision surface.
+                baseOffset = authoredBase.InverseTransformPoint(position);
+                return;
+            }
+            support = floor;
+            supportPoint = floor.InverseTransformPoint(position);
+        }
+
+        internal void MoveCrabOnBase(Vector3 direction, float step)
+        {
+            if (TryFindPatrolFloor(direction, step, out var destination, out var floor))
+                MoveCrabAlongFloor(destination, floor.transform);
+        }
+
+        internal string DescribeCrabBaseStep(Vector3 direction, float step)
+        {
+            bool clear = TryFindPatrolFloor(direction, step, out var destination, out var contact);
+            string collider = contact.collider ? contact.collider.transform.parent?.name + "/" + contact.collider.name : "none";
+            return $"clear={clear} direction={direction:F3} destination={destination:F3} contact={collider} normal={contact.normal:F3}";
+        }
+
         private void AdvancePatrol()
         {
+            if (volley && volley.Busy) return;
             if (!director) director = GetComponentInParent<CutsceneDirector>();
             if (Time.time < patrolAt || (director && director.HoldsActor(data.CutName))) return;
             if (!patrolPoints.TryGetValue(patrolTarget,out var point))
@@ -517,14 +537,7 @@ namespace Hp2.Spells
             }
             if (step <= 0) return;
             var direction = gap.normalized;
-            float headroom = Mathf.Min(data.CollisionRadius,data.CollisionHeight)*.9f;
-            Vector3 from = transform.position + Vector3.up*(data.CollisionHeight*.25f);
-            if (Physics.SphereCast(from,headroom,direction,out _,step,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)) return;
-            Vector3 destination = transform.position + direction*step;
-            Vector3 foot = destination - Vector3.up*data.CollisionHeight;
-            if (!Physics.Raycast(foot+Vector3.up*stepHeight,Vector3.down,out var floor,stepHeight*2f,
-                Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore) || floor.normal.y < .7f) return;
-            destination.y = floor.point.y+data.CollisionHeight;
+            if (!TryFindPatrolFloor(direction, step, out var destination, out var floor)) return;
             support = null;
             transform.position = destination;
             transform.rotation = Quaternion.LookRotation(direction);
@@ -544,6 +557,22 @@ namespace Hp2.Spells
             }
         }
 
+        private bool TryFindPatrolFloor(Vector3 direction, float step, out Vector3 destination, out RaycastHit floor)
+        {
+            const float stepHeight = .635f;
+            destination = transform.position + direction * step;
+            floor = default;
+            float radius = Mathf.Min(data.CollisionRadius, data.CollisionHeight) * .9f;
+            Vector3 from = transform.position + Vector3.up * (data.CollisionHeight * .25f);
+            if (Physics.SphereCast(from, radius, direction, out floor, step,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return false;
+            Vector3 foot = destination - Vector3.up * data.CollisionHeight;
+            if (!Physics.Raycast(foot + Vector3.up * stepHeight, Vector3.down, out floor, stepHeight * 2f,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) || floor.normal.y < .7f) return false;
+            destination.y = floor.point.y + data.CollisionHeight;
+            return true;
+        }
+
         private void FixedUpdate()
         {
             if (reaction != Reaction.Crab && reaction != Reaction.Snail) return;
@@ -553,7 +582,7 @@ namespace Hp2.Spells
                 if (director && director.HoldsActor(data.CutName)) return;
                 if (attached)
                 {
-                    transform.SetPositionAndRotation(authoredBase.TransformPoint(baseOffset), authoredBase.rotation * baseRotation);
+                    FollowCrabBase();
                     if ((!baseMover || !baseMover.Moving) && !string.IsNullOrEmpty(patrolTarget) && recovery == null && !staysFlipped)
                         AdvancePatrol();
                     return;

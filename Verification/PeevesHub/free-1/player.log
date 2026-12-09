@@ -1,0 +1,102 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.393 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.420800 ms
+Campaign build 2026-12-09 00:50:50 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4954 mapped surfaces, 1024x512 atlas, 268949 shadow bytes
+MOUNT limit=2.4511
+Can not play a disabled audio source
+Peeves Peeves1 loaded in Annoyance mode
+Spongify pads loaded: 9, destinations 9
+Opened campaign map Grandstaircase_hub.unr in GState000
+Diffindo obstacles loaded: 1
+MECH MAP Grandstaircase_hub.unr state=GState000
+MECH CMD learn 20 pos=(-121.09, 17.88, -9.60)
+MECH LEARN 20
+NPC spawn CreatureGenerator5 CreatureGenerator5_GMaleHuf2_0 class=GMaleHuf2 at=(-146.464, 10.300, -18.598)
+Peeves Peeves1 AnnoyanceTaunt pos=(-9.191, 7.162, -9.990)
+MECH CMD tp -9.190 7.14 -12.25 pos=(-121.09, 17.88, -9.60)
+MECH CMD lookat -9.19 7.25 -9.99 pos=(-9.19, 7.14, -12.25)
+MECH LOOKAT (-9.19, 7.25, -9.99) yaw=0.0 pitch=-29.7
+MECH CMD wait .16 pos=(-9.19, 7.49, -12.25)
+MECH CMD peeves pos=(-9.19, 7.49, -12.25)
+MECH PEEVES phase=AnnoyanceTaunt hits=0 elapsed=0.218 yaw=0.000 target=0.000 clip=taunt_2 position=(-9.191, 7.162, -9.990)
+MECH CMD fxmotion GhostTrail pos=(-9.19, 7.49, -12.25)
+MECH FX MOTION GhostTrail live=15 accel=(0.00000, 0.00000, 0.00000) attraction=(0.00000, 0.00000, 0.00000) damping=0 chaos=1 delay=0.5
+MECH CMD shot taunt pos=(-9.19, 7.49, -12.25)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\PeevesHub\free-1\taunt.png
+MECH CMD wait 1.35 pos=(-9.19, 7.49, -12.25)
+Pig Pig0 played Critters_sfx.Pig_snort03
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+MECH CMD peeves pos=(-9.19, 7.49, -12.25)
+MECH PEEVES phase=AnnoyanceThrow hits=0 elapsed=0.133 yaw=58.596 target=179.982 clip=throw position=(-9.191, 7.162, -9.990)
+MECH CMD shot windup pos=(-9.19, 7.49, -12.25)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\PeevesHub\free-1\windup.png
+MECH CMD wait .66 pos=(-9.19, 7.49, -12.25)
+MECH WAIT health=100 pos=(-9.19, 7.49, -12.25)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+MECH CMD peeves pos=(-9.19, 7.49, -12.25)
+MECH PEEVES phase=AnnoyanceRecover hits=0 elapsed=0.167 yaw=179.982 target=179.982 clip=throw position=(-9.191, 7.162, -9.990)
+MECH PEEVES SHOT remain=7.8333 pos=(-9.19019, 7.40741, -11.66562) dir=(0.00032, 0.14513, -0.98941) trail=4
+Peeves spellEcto hit Harry, effect=Skurge_hitHarry
+MECH CMD fxmotion Ecto_fly pos=(-9.19, 7.49, -12.25)
+MECH FX MOTION Ecto_fly live=4 accel=(0.00000, -1.30048, 0.00000) attraction=(0.00000, 0.00000, 0.00000) damping=0.5 chaos=2 delay=0
+MECH CMD shot first-shot pos=(-9.19, 7.49, -12.25)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\PeevesHub\free-1\first-shot.png
+MECH CMD wait 1.03 pos=(-9.19, 7.49, -12.25)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+Peeves spellEcto hit Harry, effect=Skurge_hitHarry
+MECH CMD peeves pos=(-9.19, 7.49, -12.25)
+MECH PEEVES phase=AnnoyanceRecover hits=0 elapsed=0.283 yaw=179.982 target=179.982 clip=throw position=(-9.191, 7.162, -9.990)
+MECH CMD fxmotion GhostTrail pos=(-9.19, 7.49, -12.25)
+MECH FX MOTION GhostTrail live=89 accel=(0.00000, 0.00000, 0.00000) attraction=(0.00000, 0.00000, 0.00000) damping=0 chaos=1 delay=0.5
+Peeves Peeves1 AnnoyanceLeave pos=(-9.191, 7.162, -9.990)
+MECH CMD shot departing pos=(-9.19, 7.49, -12.25)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\PeevesHub\free-1\departing.png
+MECH CMD wait 5.6 pos=(-9.19, 7.49, -12.25)
+MECH WAIT health=100 pos=(-9.19, 7.49, -12.25)
+MECH WAIT health=100 pos=(-9.19, 7.49, -12.25)
+MECH WAIT health=100 pos=(-9.19, 7.49, -12.25)
+Peeves Peeves1 AnnoyanceFade pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 Defeated pos=(-9.191, 7.162, -9.990)
+MECH CMD peeves pos=(-9.19, 7.49, -12.25)
+MECH PEEVES phase=Defeated hits=0 elapsed=0.000 yaw=42.613 target=42.613 clip=Flying position=(-9.191, 7.162, -9.990)
+MECH CMD fxmotion GhostTrail pos=(-9.19, 7.49, -12.25)
+MECH FX MOTION GhostTrail live=60 accel=(0.00000, 0.00000, 0.00000) attraction=(0.00000, 0.00000, 0.00000) damping=0 chaos=1 delay=0.5
+MECH CMD shot gone pos=(-9.19, 7.49, -12.25)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Builds\Verification\PeevesHub\free-1\gone.png
+MECH CMD stop pos=(-9.19, 7.49, -12.25)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

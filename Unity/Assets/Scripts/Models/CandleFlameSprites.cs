@@ -13,12 +13,12 @@ namespace Hp2.Models
         private readonly Material material;
         private readonly Texture2D texture;
 
-        internal CandleFlameSprites(UnrealPackage engine)
+        internal CandleFlameSprites(UnrealPackage package, int reference)
         {
-            int index = Array.FindIndex(engine.Exports, item => item.Name == "Can_F" && engine.ClassName(item) == "Texture");
             var shader = Resources.Load<Shader>("Hp2WorldSprite");
-            if (index < 0 || !shader) throw new InvalidOperationException("Missing candle flame sprite resources");
-            var sprite = new SurfaceTextures(engine).Read(index + 1, true);
+            if (!shader) throw new InvalidOperationException("Missing candle flame sprite shader");
+            var textures = new SurfaceTextures(package);
+            var sprite = textures.Read(reference, (textures.Flags(reference) & 2u) != 0);
             texture = new Texture2D(sprite.Width, sprite.Height, TextureFormat.RGBA32, true) { name = sprite.Name,
                 wrapMode = TextureWrapMode.Clamp };
             texture.SetPixelData(sprite.Rgba, 0);

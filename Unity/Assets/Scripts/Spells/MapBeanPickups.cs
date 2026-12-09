@@ -12,13 +12,21 @@ namespace Hp2.Spells
 {
     internal sealed class MapBeanPickups : MonoBehaviour, IMapCheckpoint
     {
-        private struct Bean { public string Key, LooseId; public Transform Actor; public float Radius, Height; }
+        private struct Bean
+        {
+            public string Key, LooseId, Event;
+            public Transform Actor;
+            public PickupFlight Flight;
+            public float Radius, Height;
+            public int Value;
+        }
 
         private static readonly HashSet<string> classes = new HashSet<string>(StringComparer.OrdinalIgnoreCase) {
             "Jellybean", "BlueJellyBean", "GreenJellyBean", "GreenPurpleCheckerBean", "RedBlackStripeBean", "SpottedJellyBean"
         };
         internal static MapBeanPickups Current { get; private set; }
         private readonly List<Bean> beans = new List<Bean>();
+        private readonly HashSet<string> creatureClaims = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private Transform root;
         private CampaignState state;
         private CharacterController player;
@@ -27,17 +35,24 @@ namespace Hp2.Spells
         private AudioSource audioSource;
         private float showUntil;
         private string mapName;
+        private Func<string, bool> dispatch;
+        private ContainerDrops drops;
 
         internal static bool IsBean(string type) => classes.Contains(type);
-        internal bool Collected(string item) => state.HasBean(mapName + "/" + item);
+        internal bool Collected(string item)
+        {
+            string key = mapName + "/" + item;
+            return state.HasBean(key) || creatureClaims.Contains(key);
+        }
 
         internal static MapBeanPickups Install(UnrealPackage map, Transform root, CampaignState state,
-            MapLightSettings settings, string stateAtLoad)
+            MapLightSettings settings, string stateAtLoad, Func<string, bool> dispatch)
         {
             var result = root.gameObject.AddComponent<MapBeanPickups>();
             Current = result;
             result.root = root;
             result.state = state;
+            result.dispatch = dispatch;
             result.player = root.GetComponentInChildren<CharacterController>(true);
             result.movement = root.GetComponentInChildren<PreviewMovement>(true);
             result.sounds = root.GetComponent<MapSoundEffects>();
@@ -48,35 +63,52 @@ namespace Hp2.Spells
                 var p = settings.Read(actor);
                 if (!p.PresentIn(stateAtLoad)) continue;
                 var placed = root.Find(actor.Name);
-                if (placed) result.Add(actor.Name, placed, p.CollisionRadius, p.CollisionHeight);
+                if (placed) result.Add(actor.Name, placed, p.CollisionRadius, p.CollisionHeight, data: p);
             }
             return result;
         }
 
-        internal void Add(string id, Transform actor, float radius, float height, bool loose = false)
+        internal void UseDropFactory(ContainerDrops factory) => drops = factory;
+
+        internal void AnimateRewardItem(string type, Vector3 position, PickupBanner.Kind icon, float? flightTime = null) =>
+            drops?.AnimateRewardItem(type, position, icon, flightTime);
+
+        internal void Add(string id, Transform actor, float radius, float height, bool loose = false,
+            ActorProperties data = null)
         {
             if (Collected(id)) { actor.gameObject.SetActive(false); return; }
-            beans.Add(new Bean { Key = mapName + "/" + id, Actor = actor, Radius = radius, Height = height,
-                LooseId = loose ? id : null });
+            var bean = new Bean { Key = mapName + "/" + id, Actor = actor, Radius = radius, Height = height,
+                LooseId = loose ? id : null, Event = data?.EventToSendOnPickup,
+                Value = Mathf.Max(1, data?.PickupIncrement ?? 1) };
+            if (data != null) bean.Flight = PickupFlight.Attach(actor, root, data, PickupBanner.Kind.Beans, () => Collect(bean));
+            beans.Add(bean);
         }
 
-        internal bool TryClaimNearest(Vector3 position, float radius, out Transform actor)
+        internal bool TryFindNearest(Vector3 position, float radius, out Transform actor, float verticalReach = float.PositiveInfinity)
         {
             actor = null;
             float best = radius * radius;
-            int index = -1;
-            for (int i = 0; i < beans.Count; i++)
+            foreach (var bean in beans)
             {
-                var bean = beans[i];
-                if (!bean.Actor || !bean.Actor.gameObject.activeInHierarchy) continue;
-                float distance = (bean.Actor.position - position).sqrMagnitude;
+                if (!bean.Actor || !bean.Actor.gameObject.activeInHierarchy || (bean.Flight && bean.Flight.Busy)) continue;
+                var offset = bean.Actor.position - position;
+                if (Mathf.Abs(offset.y) > verticalReach) continue;
+                float distance = offset.sqrMagnitude;
                 if (distance > best) continue;
                 best = distance;
-                index = i;
                 actor = bean.Actor;
             }
-            if (index < 0) return false;
+            return actor;
+        }
+
+        internal bool TryClaim(Transform actor)
+        {
+            if (!actor || !actor.gameObject.activeInHierarchy) return false;
+            int index = beans.FindIndex(bean => bean.Actor == actor);
+            if (index < 0 || (beans[index].Flight && beans[index].Flight.Busy)) return false;
+            creatureClaims.Add(beans[index].Key);
             beans.RemoveAt(index);
+            actor.gameObject.SetActive(false);
             return true;
         }
 
@@ -85,9 +117,21 @@ namespace Hp2.Spells
             if (root == null) return;
             for (int i = 0; i < count; i++)
             {
-                var spot = position + new Vector3(UnityEngine.Random.Range(-.25f, .25f), .4f + i * .04f,
-                    UnityEngine.Random.Range(-.25f, .25f));
-                CreateLoose("dropped_" + Guid.NewGuid().ToString("N"), spot);
+                string id = "dropped_" + Guid.NewGuid().ToString("N");
+                if (drops == null)
+                {
+                    CreateLoose(id, position);
+                    continue;
+                }
+                var rotation = Quaternion.AngleAxis(UnityEngine.Random.Range(0f, 360f), Vector3.up);
+                var body = drops.Spawn("Jellybean", id, position, rotation, false, out _,
+                    sourcePosition: position);
+                if (body)
+                {
+                    var horizontal = Quaternion.AngleAxis(UnityEngine.Random.Range(0f, 360f), Vector3.up) * Vector3.forward;
+                    body.linearVelocity = (horizontal * UnityEngine.Random.Range(50f, 100f) +
+                        Vector3.up * UnityEngine.Random.Range(100f, 200f)) * .0254f;
+                }
             }
         }
 
@@ -107,11 +151,16 @@ namespace Hp2.Spells
         }
 
         [Serializable] private sealed class LooseBean { public string id; public Vector3 position; }
-        [Serializable] private sealed class Snapshot { public List<LooseBean> loose = new List<LooseBean>(); }
+        [Serializable] private sealed class Snapshot
+        {
+            public List<LooseBean> loose = new List<LooseBean>();
+            public List<string> creatureClaims = new List<string>();
+        }
 
         public string CaptureCheckpoint()
         {
             var saved = new Snapshot();
+            saved.creatureClaims.AddRange(creatureClaims);
             foreach (var bean in beans)
                 if (bean.LooseId != null && bean.Actor && bean.Actor.gameObject.activeSelf)
                     saved.loose.Add(new LooseBean { id = bean.LooseId, position = bean.Actor.position });
@@ -120,13 +169,24 @@ namespace Hp2.Spells
 
         public void RestoreCheckpoint(string json)
         {
+            var saved = JsonUtility.FromJson<Snapshot>(json);
+            if (saved == null) return;
+            creatureClaims.Clear();
+            if (saved.creatureClaims != null) creatureClaims.UnionWith(saved.creatureClaims);
             for (int i = beans.Count - 1; i >= 0; i--)
             {
-                if (beans[i].LooseId == null) continue;
-                if (beans[i].Actor) Destroy(beans[i].Actor.gameObject);
+                var bean = beans[i];
+                if (bean.LooseId != null)
+                {
+                    if (bean.Actor) Destroy(bean.Actor.gameObject);
+                }
+                else if (creatureClaims.Contains(bean.Key))
+                {
+                    if (bean.Actor) bean.Actor.gameObject.SetActive(false);
+                }
+                else continue;
                 beans.RemoveAt(i);
             }
-            var saved = JsonUtility.FromJson<Snapshot>(json);
             if (saved.loose == null) return;
             foreach (var bean in saved.loose)
                 if (!string.IsNullOrEmpty(bean.id)) CreateLoose(bean.id, bean.position);
@@ -140,23 +200,31 @@ namespace Hp2.Spells
             {
                 var bean = beans[i];
                 if (!bean.Actor) { beans.RemoveAt(i); continue; }
-                if (!bean.Actor.gameObject.activeInHierarchy) continue;
+                if (!bean.Actor.gameObject.activeInHierarchy || (bean.Flight && bean.Flight.Busy)) continue;
                 var offset = bean.Actor.position - harry;
                 if (Mathf.Abs(offset.y) > player.height * .5f + bean.Height) continue;
                 float radius = player.radius + bean.Radius;
                 if (offset.x * offset.x + offset.z * offset.z > radius * radius) continue;
-                beans.RemoveAt(i);
-                bean.Actor.gameObject.SetActive(false);
-                if (!state.PickUpBean(bean.Key)) continue;
                 if (!audioSource)
                 {
                     audioSource = player.gameObject.AddComponent<AudioSource>();
                     audioSource.playOnAwake = false;
                 }
                 if (sounds) sounds.PlayAt(audioSource, "Magic_sfx.pickup11");
-                Hp2.Preview.PickupBanner.Current?.Show(Hp2.Preview.PickupBanner.Kind.Beans, state.BeanCount);
-                Debug.Log($"Collected {bean.Key}, beans={state.BeanCount}");
+                if (!bean.Flight || !bean.Flight.Begin()) Collect(bean);
             }
+        }
+
+        private void Collect(Bean bean)
+        {
+            beans.Remove(bean);
+            bean.Actor.gameObject.SetActive(false);
+            if (!state.PickUpBean(bean.Key)) return;
+            state.AddBeans(bean.Value - 1);
+            PickupBanner.Current?.Show(PickupBanner.Kind.Beans, state.BeanCount);
+            if (!string.IsNullOrEmpty(bean.Event) && !bean.Event.Equals("None", StringComparison.OrdinalIgnoreCase))
+                dispatch?.Invoke(bean.Event);
+            Debug.Log($"Collected {bean.Key}, beans={state.BeanCount}");
         }
     }
 }

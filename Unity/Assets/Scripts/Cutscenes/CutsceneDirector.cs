@@ -55,6 +55,14 @@ namespace Hp2.Cutscenes
 
         private enum MotionKind { Path, Walk, Turn, Lead, Fade }
 
+        [Serializable]
+        private sealed class BeanReward
+        {
+            public int remaining, perBean;
+            public string cue;
+            public double due;
+        }
+
         private sealed class Instance
         {
             public Actor Owner;
@@ -64,6 +72,7 @@ namespace Hp2.Cutscenes
                 new List<KeyValuePair<AudioSource, string>>();
             public readonly List<PendingAnimation> PendingAnimations = new List<PendingAnimation>();
             public readonly List<PendingMotion> PendingMotions = new List<PendingMotion>();
+            public readonly List<BeanReward> BeanRewards = new List<BeanReward>();
             public int CheckNumber;
             public bool HoldsPlayer;
         }
@@ -175,9 +184,21 @@ namespace Hp2.Cutscenes
 
         private SnitchLesson snitchLesson;
         private bool leagueMatch;
+        private ActorProperties beanJar;
+        private Transform beanJarPlacement;
+        private Hp2.Spells.MapBeanPickups beanPickups;
         internal bool PlayerCaptured => captures > 0;
         internal bool ScriptOwnsCamera => cameraOwner != null;
         internal bool HoldsActor(string cutName) => !string.IsNullOrEmpty(cutName) && capturedActors.ContainsKey(cutName);
+
+        internal bool HasFinishedScript(string script)
+        {
+            foreach (var group in byTag.Values)
+                foreach (var actor in group)
+                    if (actor.Played && actor.Running == null && string.Equals(actor.Script, script, StringComparison.OrdinalIgnoreCase))
+                        return true;
+            return false;
+        }
         private int captures;
         private float borderFraction;
         private bool logSceneChecks;
@@ -245,6 +266,7 @@ namespace Hp2.Cutscenes
             if (root.TryGetComponent<Hp2.Preview.MapSceneContents>(out var scene))
                 HousePointPlaques.Install(map, scene.Bsp, root, state);
             host.characters = root.GetComponent<CutActorRegistry>();
+            host.beanPickups = root.GetComponent<Hp2.Spells.MapBeanPickups>();
             host.walking = new CutsceneWalking(map, host.marks, host.characters, root);
             host.lead = root.gameObject.AddComponent<CutsceneLeadActor>();
             host.facing = new CutsceneFacing(map, host.marks, host.characters);
@@ -261,6 +283,16 @@ namespace Hp2.Cutscenes
                 }
                 if (type == "BeanRoomTimerManager")
                     host.roomTimer = BeanRoomTimer.Install(map, item, host, state, trigger);
+                if (type == "JarBeans" && host.beanJar == null)
+                {
+                    blockerSettings ??= new MapLightSettings(map);
+                    var jar = blockerSettings.Read(item);
+                    if (jar.PresentIn(state.Current))
+                    {
+                        host.beanJar = jar;
+                        host.beanJarPlacement = root.Find(item.Name);
+                    }
+                }
                 if (type == "QuidditchDirector")
                 {
                     host.leagueMatch = true;
@@ -422,6 +454,8 @@ namespace Hp2.Cutscenes
                 var instance = running[i];
                 AdvancePendingAnimations(instance);
                 AdvancePendingMotions(instance);
+                if (!Hp2.Player.CampaignPauseMenu.BlocksGameplayInput)
+                    AdvanceBeanRewards(instance, now, skippedScenes.Contains(instance));
                 for (int j = instance.PendingCues.Count - 1; j >= 0; j--)
                 {
                     var pending = instance.PendingCues[j];
@@ -433,7 +467,7 @@ namespace Hp2.Cutscenes
                 {
                     int previousLine = traceLines && !track.Thread.Finished ? track.Thread.Line : -1;
                     track.Thread.Advance(now, instance.Cues.Contains, cue => instance.Cues.Add(cue),
-                        command => Execute(instance, track, command));
+                        command => Execute(instance, track, command, now));
                     if (traceLines && !track.Thread.Finished && previousLine != track.Thread.Line)
                         Debug.Log($"Scene {Path.GetFileName(instance.Owner.Script)} waiting at line {track.Thread.Line}, cues {string.Join(",", instance.Cues)}");
                 }
@@ -442,6 +476,7 @@ namespace Hp2.Cutscenes
             {
                 var instance = running[i];
                 if (instance.Tracks.Exists(t => !t.Thread.Finished)) continue;
+                AdvanceBeanRewards(instance, now, true);
                 // RunCredits leaves its camera and player captured while the credits page is open.
                 if (creditLines == null)
                 {
@@ -471,7 +506,41 @@ namespace Hp2.Cutscenes
             }
         }
 
-        private bool Execute(Instance instance, Track track, string command)
+        private void AdvanceBeanRewards(Instance instance, double now, bool finish)
+        {
+            for (int i = instance.BeanRewards.Count - 1; i >= 0; i--)
+            {
+                var reward = instance.BeanRewards[i];
+                if (!finish && now < reward.due) continue;
+                if (reward.remaining > 0)
+                {
+                    if (finish)
+                    {
+                        state.AddBeans(reward.remaining);
+                        reward.remaining = 0;
+                    }
+                    else
+                    {
+                        int amount = Math.Min(Math.Max(1, reward.perBean), reward.remaining);
+                        reward.remaining -= amount;
+                        reward.due = now + (reward.remaining == 0 ? .5 : .1);
+                        state.AddBeans(amount);
+                        if (beanPickups && beanJar != null)
+                        {
+                            Vector3 position = beanJarPlacement ? beanJarPlacement.position : beanJar.Position;
+                            beanPickups.AnimateRewardItem("Jellybean", position + Vector3.up * beanJar.CollisionHeight,
+                                PickupBanner.Kind.Beans);
+                        }
+                        PickupBanner.Current?.Show(PickupBanner.Kind.Beans, state.BeanCount);
+                        continue;
+                    }
+                }
+                if (!string.IsNullOrEmpty(reward.cue)) instance.Cues.Add(reward.cue);
+                instance.BeanRewards.RemoveAt(i);
+            }
+        }
+
+        private bool Execute(Instance instance, Track track, string command, double now)
         {
             if (command.Equals("SaveGame", StringComparison.OrdinalIgnoreCase))
             {
@@ -866,8 +935,17 @@ namespace Hp2.Cutscenes
                 words[1].Equals("AddBeans", StringComparison.OrdinalIgnoreCase) && state != null &&
                 int.TryParse(words[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out int beans) && beans > 0)
             {
-                state.AddBeans(state.TakeDuelPayout(beans));
-                if (!string.IsNullOrEmpty(turnCue)) instance.Cues.Add(turnCue);
+                var amount = state.TakeDuelPayout(beans);
+                if (beanJar == null || skippedScenes.Contains(instance) || amount <= 0)
+                {
+                    state.AddBeans(amount);
+                    if (!string.IsNullOrEmpty(turnCue)) instance.Cues.Add(turnCue);
+                }
+                else
+                {
+                    instance.BeanRewards.Add(new BeanReward { remaining = amount, perBean = Math.Max(1, amount / 30),
+                        cue = turnCue, due = now });
+                }
                 return true;
             }
             if (words.Length == 1 && (command == "--" || marks.TryPosition(command, out _))) return true;
@@ -1274,7 +1352,7 @@ namespace Hp2.Cutscenes
             else
             {
                 var effects = GetComponent<MapParticleEffects>();
-                if (!effects || !effects.Attach(attachment.item,bone)) return false;
+                if (!effects || !effects.Attach(attachment.item, bone, owner.transform.parent)) return false;
                 attachment.particles = true;
                 if (restoring) effects.SetEmission(attachment.item,attachment.emitting);
             }

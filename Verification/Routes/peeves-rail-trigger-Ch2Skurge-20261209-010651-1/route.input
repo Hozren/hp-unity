@@ -1,0 +1,20 @@
+wait .65
+peeves
+tp -32 3.4 -39
+lookat -31 3.55 -38
+trigger BossPeevesTrigger
+peeves
+shot patrol-a
+wait .32
+peeves
+lookat -31 3.6 -36.1
+shot patrol-b
+wait 1.4
+peeves
+shot attack-a
+wait .8
+peeves
+shot attack-b
+health
+save
+stop

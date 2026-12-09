@@ -33,9 +33,9 @@ namespace Hp2.Geometry
         internal sealed class Projection
         {
             private readonly Matrix4x4 brushToMap;
-            private readonly Dictionary<int, Match> matches;
+            private readonly Dictionary<int, Face> matches;
 
-            internal Projection(Matrix4x4 brushToMap, Dictionary<int, Match> matches)
+            internal Projection(Matrix4x4 brushToMap, Dictionary<int, Face> matches)
             {
                 this.brushToMap = brushToMap;
                 this.matches = matches;
@@ -43,17 +43,15 @@ namespace Hp2.Geometry
 
             internal bool HasMatch(int node) => matches.ContainsKey(node);
 
-            internal Vector4 Project(int node, Vector3 point, Vector2 authoredTexel, Vector2 size, out Vector4 bounds)
+            internal Vector2 ProjectLighting(int node, Vector3 point, out Vector4 bounds)
             {
-                var match = matches[node];
-                var wall = match.Wall;
+                var wall = matches[node];
                 var mapPoint = MapPoint(brushToMap, point);
                 var relative = mapPoint - wall.Origin;
                 float u = Vector3.Dot(relative, wall.U), v = Vector3.Dot(relative, wall.V);
-                Vector2 texel = match.AlignTexture ? new Vector2(u + wall.Surface.PanU, v + wall.Surface.PanV) : authoredTexel;
                 var light = wall.LightMapping;
                 bounds = wall.LightBounds;
-                return new Vector4(texel.x / size.x, texel.y / size.y, light.x + u * light.z, light.y + v * light.w);
+                return new Vector2(light.x + u * light.z, light.y + v * light.w);
             }
         }
 
@@ -94,20 +92,19 @@ namespace Hp2.Geometry
                     if (panel.Surface.Texture == wall.Surface.Texture && edge.Length > group.Same.Length) group.Same = edge;
                 }
             }
-            var matches = new Dictionary<int, Match>();
+            var matches = new Dictionary<int, Face>();
             foreach (var group in groups.Values)
             {
-                // BSP can split one FPoly into several draw nodes. Use the same projection on
+                // BSP can split one FPoly into several draw nodes. Use the same light projection on
                 // all slices, including interior ones that lack a direct edge with the wall.
                 bool recessed = group.Best.Wall == null;
-                bool alignTexture = !recessed && group.Same.Length >= .5f * group.Best.Length;
-                var chosen = alignTexture ? group.Same : group.Best;
+                bool preferSameMaterial = !recessed && group.Same.Length >= .5f * group.Best.Length;
+                var chosen = preferSameMaterial ? group.Same : group.Best;
                 if (recessed && !TryRecessedProjection(group, out chosen)) continue;
-                string treatment = recessed ? "recessed_preserve_texture_project_light"
-                    : alignTexture ? "project_uv_light" : "preserve_texture_project_light";
+                string treatment = recessed ? "recessed_preserve_texture_project_light" : "preserve_texture_project_light";
                 foreach (var face in group.Faces)
                 {
-                    matches.Add(face.Index, new Match(chosen.Wall, alignTexture));
+                    matches.Add(face.Index, chosen.Wall);
                     if (trace != null) Log(trace, face, chosen, chosen.PanelNode, treatment);
                 }
             }
@@ -244,18 +241,6 @@ namespace Hp2.Geometry
             internal readonly List<Face> Faces = new List<Face>();
             internal List<Contact> Recessed;
             internal Contact Best, Same;
-        }
-
-        internal readonly struct Match
-        {
-            internal readonly Face Wall;
-            internal readonly bool AlignTexture;
-
-            internal Match(Face wall, bool alignTexture)
-            {
-                Wall = wall;
-                AlignTexture = alignTexture;
-            }
         }
 
         private readonly struct Contact

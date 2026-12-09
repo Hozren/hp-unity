@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Hp2.Actors;
 using Hp2.Cutscenes;
@@ -5,6 +6,7 @@ using Hp2.Models;
 using Hp2.Player;
 using Hp2.Preview;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Hp2.Spells
 {
@@ -18,19 +20,20 @@ namespace Hp2.Spells
         private float speed = 3.81f;
         private float nextWander, nextSteal;
         private Vector3 wander;
-        private Vector3 beanTarget;
-        private bool seekingBean;
+        private Transform beanTarget;
         private int held;
         private bool running, runningWithCargo;
         private GameObject carry;
-        private bool spellRegistered;
+        private Action unregisterSpell;
         private bool knocked;
         private enum KnockStage { Falling, FirstRest, FirstDizzy, SecondRest, SecondDizzy, Rising }
         private KnockStage knockStage;
         private float knockAt;
         private int lives = 2;
+        private float dropHalfHeight;
 
-        internal static void Install(Transform host, CharacterModel skin, Transform harry, float groundSpeed)
+        internal static void Install(Transform host, CharacterModel skin, Transform harry, float groundSpeed,
+            float collisionHeight)
         {
             var gnome = host.gameObject.AddComponent<GnomeAI>();
             gnome.model = skin;
@@ -38,6 +41,7 @@ namespace Hp2.Spells
             gnome.home = host.position;
             gnome.wander = host.position;
             gnome.speed = (groundSpeed > 0 ? groundSpeed : 150f) * .0254f;
+            gnome.dropHalfHeight = collisionHeight;
             skin?.SetIdle(MovementClip(false, false));
         }
 
@@ -48,15 +52,15 @@ namespace Hp2.Spells
             if (state == null) state = MapSavePoints.Current != null ? MapSavePoints.Current.State : null;
             if (pickups == null) pickups = GetComponentInParent<MapBeanPickups>();
 
-            if (!spellRegistered && state != null)
+            if (unregisterSpell == null && state != null)
             {
                 var spells = GetComponentInParent<SpellInteraction>();
                 if (spells != null)
                 {
-                    spells.RegisterSpawned(name, new ActorProperties { CollideActors = true, ProjTarget = true, VulnerableToSpell = 13 },
+                    unregisterSpell = spells.RegisterSpawned(name,
+                        new ActorProperties { CollideActors = true, ProjTarget = true, VulnerableToSpell = 13 },
                         time => { KnockDown(); return true; },
-                        () => transform.position, () => isActiveAndEnabled);
-                    spellRegistered = true;
+                        () => transform.position, () => this && isActiveAndEnabled);
                 }
             }
             if (knocked) { UpdateKnocked(); return; }
@@ -71,23 +75,29 @@ namespace Hp2.Spells
                 return;
             }
 
-            if (!seekingBean && pickups != null && pickups.TryClaimNearest(position, 6.1f, out var found))
+            float verticalReach = Mathf.Max(.4f, dropHalfHeight + .35f);
+            if (beanTarget && (!beanTarget.gameObject.activeInHierarchy ||
+                Mathf.Abs(beanTarget.position.y - position.y) > verticalReach ||
+                (beanTarget.position - position).sqrMagnitude > 6.1f * 6.1f))
+                beanTarget = null;
+            if (!beanTarget && pickups != null)
+                pickups.TryFindNearest(position, 6.1f, out beanTarget, verticalReach: verticalReach);
+            if (beanTarget)
             {
-                seekingBean = true;
-                beanTarget = found.position;
-                found.gameObject.SetActive(false);
-            }
-            if (seekingBean)
-            {
-                Move(beanTarget);
-                if (Vector3.Distance(position, beanTarget) < .8f)
+                Vector3 at = beanTarget.position;
+                Vector3 offset = at - position;
+                if (offset.x * offset.x + offset.z * offset.z < .8f * .8f)
                 {
-                    held++;
-                    Debug.Log($"Gnome collected bean, held={held}");
-                    UpdateCarry();
-                    model?.PlaySequence("Pickup", false, 1, .1f, Idle);
-                    seekingBean = false;
+                    if (pickups.TryClaim(beanTarget))
+                    {
+                        held++;
+                        Debug.Log($"Gnome collected bean, held={held}");
+                        UpdateCarry();
+                        model?.PlaySequence("Pickup", false, 1, .1f, Idle);
+                    }
+                    beanTarget = null;
                 }
+                else Move(at);
                 return;
             }
 
@@ -100,7 +110,10 @@ namespace Hp2.Spells
                     nextSteal = Time.time + 2f;
                     int count = Mathf.Min(Random.Range(1, 6), state.BeanCount);
                     int removed = state.RemoveBeans(count);
-                    pickups?.Drop(player.position + Vector3.up * .6f, removed);
+                    var controller = player.GetComponent<CharacterController>();
+                    var origin = controller ? controller.transform.TransformPoint(controller.center) +
+                        Vector3.up * (controller.height * .5f + .762f) : player.position + Vector3.up * .762f;
+                    pickups?.Drop(origin, removed);
                     model?.PlaySequence("runattack", false, 1, .1f, Idle);
                     Debug.Log($"Gnome stole {removed} beans, left={state.BeanCount}");
                 }
@@ -143,6 +156,7 @@ namespace Hp2.Spells
 
         private void KnockDown()
         {
+            beanTarget = null;
             DropHeld();
             running = false;
             if (lives > 0) lives--;
@@ -196,11 +210,13 @@ namespace Hp2.Spells
         internal void DropHeld()
         {
             if (held <= 0) return;
-            pickups?.Drop(transform.position + Vector3.up * 1.1f, held);
+            pickups?.Drop(transform.position + Vector3.up * (dropHalfHeight + .762f), held);
             held = 0;
             UpdateCarry();
             Debug.Log("Gnome dropped held beans");
         }
+
+        private void OnDestroy() => unregisterSpell?.Invoke();
 
         private void UpdateCarry()
         {
@@ -225,15 +241,15 @@ namespace Hp2.Spells
 
         [System.Serializable] private sealed class Snapshot
         {
-            public Vector3 wander, beanTarget;
+            public Vector3 wander;
             public int lives, held;
-            public bool seekingBean, running, runningWithCargo, knocked;
+            public bool running, runningWithCargo, knocked;
             public KnockStage stage;
             public float knockWait, wanderWait, stealWait;
         }
 
         public string CaptureCheckpoint() => JsonUtility.ToJson(new Snapshot {
-            wander = wander, beanTarget = beanTarget, seekingBean = seekingBean,
+            wander = wander,
             lives = lives, held = held, running = running, runningWithCargo = runningWithCargo,
             knocked = knocked, stage = knockStage, knockWait = Mathf.Max(0f, knockAt - Time.time),
             wanderWait = Mathf.Max(0f, nextWander - Time.time), stealWait = Mathf.Max(0f, nextSteal - Time.time)
@@ -244,8 +260,7 @@ namespace Hp2.Spells
             var saved = JsonUtility.FromJson<Snapshot>(json);
             StopAllCoroutines();
             wander = saved.wander;
-            beanTarget = saved.beanTarget;
-            seekingBean = saved.seekingBean;
+            beanTarget = null;
             lives = saved.lives;
             held = saved.held;
             running = saved.running;

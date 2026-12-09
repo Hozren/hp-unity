@@ -1,0 +1,65 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.079 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.448300 ms
+Campaign build 2026-12-09 01:09:06 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6628 mapped surfaces, 1024x512 atlas, 217504 shadow bytes
+MOUNT limit=2.4511
+Peeves rail loaded: 5 hits, projectile speed 10.16
+Loaded campaign slot 6: Ch2Skurge.unr
+MECH MAP Ch2Skurge.unr state=GState050
+MECH CMD peeves pos=(-32.00, 2.77, -39.00)
+MECH PEEVES phase=Throw hits=0 elapsed=0.067 yaw=155.651 target=155.651 clip=throw position=(-33.292, -3.292, -36.145)
+MECH PEEVES RAIL target=(-33.329, -3.292, -36.063) entrance=(-30.875, 3.480, -41.433)
+MECH CMD lookat -31 3.55 -38 pos=(-32.00, 2.77, -39.00)
+MECH LOOKAT (-31.00, 3.55, -38.00) yaw=45.0 pitch=-23.7
+MECH CMD shot reload-a pos=(-32.00, 2.77, -39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0l2axg0r\reload-a.png
+MECH CMD wait .5 pos=(-32.00, 2.77, -39.00)
+MECH CMD peeves pos=(-32.00, 2.77, -39.00)
+MECH PEEVES phase=Patrol hits=0 elapsed=0.568 yaw=270.451 target=-89.549 clip=Flying position=(-28.694, 3.480, -39.026)
+MECH PEEVES RAIL target=(-26.059, 3.480, -36.116) entrance=(-30.875, 3.480, -41.433)
+MECH CMD lookat -31 3.6 -36.1 pos=(-32.00, 2.77, -39.00)
+MECH LOOKAT (-31.00, 3.60, -36.10) yaw=19.0 pitch=-10.5
+MECH CMD shot reload-b pos=(-32.00, 2.77, -39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0l2axg0r\reload-b.png
+MECH CMD wait 1.3 pos=(-32.00, 2.77, -39.00)
+MECH CMD peeves pos=(-32.00, 2.77, -39.00)
+MECH PEEVES phase=Prepare hits=0 elapsed=0.617 yaw=244.274 target=-115.726 clip=prefly position=(-26.092, 3.480, -36.154)
+MECH PEEVES RAIL target=(-26.059, 3.480, -36.116) entrance=(-30.875, 3.480, -41.433)
+MECH CMD shot reload-c pos=(-32.00, 2.77, -39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0l2axg0r\reload-c.png
+MECH CMD health pos=(-32.00, 2.77, -39.00)
+MECH HEALTH 82
+MECH CMD stop pos=(-32.00, 2.77, -39.00)
+Pixie AI distance 77.22038 at (33.84, -16.63, -3.62)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

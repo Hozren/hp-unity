@@ -40,7 +40,7 @@ Shader "HP2/MeshLighting"
                 float3 normal : NORMAL;
                 float2 textureUv : TEXCOORD0;
                 #if defined(HP2_BRUSH_SEAM)
-                float4 seamUv : TEXCOORD2;
+                float2 seamUv : TEXCOORD2;
                 float4 seamBounds : TEXCOORD3;
                 #endif
             };
@@ -51,7 +51,7 @@ Shader "HP2/MeshLighting"
                 float2 uv : TEXCOORD0;
                 float3 light : COLOR0;
                 #if defined(HP2_BRUSH_SEAM)
-                float4 seamUv : TEXCOORD1;
+                float2 seamUv : TEXCOORD1;
                 float4 seamBounds : TEXCOORD2;
                 float3 world : TEXCOORD3;
                 #endif
@@ -110,10 +110,9 @@ Shader "HP2/MeshLighting"
                 #if defined(HP2_BRUSH_SEAM)
                 if (_BrushSeamWeight > 0)
                 {
-                    float2 lightUv = clamp(i.seamUv.zw, i.seamBounds.xy, i.seamBounds.zw);
+                    float2 lightUv = clamp(i.seamUv, i.seamBounds.xy, i.seamBounds.zw);
                     float attenuation = saturate((_Hp2WandLight.w - distance(i.world, _Hp2WandLight.xyz)) * _Hp2WandColor.w);
-                    float3 bakedColor = tex2D(_MainTex, i.seamUv.xy).rgb *
-                        (2 * tex2D(_BspLight, lightUv).rgb + attenuation * _Hp2WandColor.rgb);
+                    float3 bakedColor = texel.rgb * (2 * tex2D(_BspLight, lightUv).rgb + attenuation * _Hp2WandColor.rgb);
                     dynamicColor = lerp(dynamicColor, bakedColor, _BrushSeamWeight);
                 }
                 #endif

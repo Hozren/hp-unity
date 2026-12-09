@@ -16,7 +16,7 @@ namespace Hp2.Geometry
     {
         internal readonly struct FireSpark
         {
-            internal readonly byte Type, Heat, X, Y;
+            internal readonly byte Type, Heat, X, Y, A, B, C, D;
 
             internal FireSpark(BinaryReader reader)
             {
@@ -24,8 +24,21 @@ namespace Hp2.Geometry
                 Heat = reader.ReadByte();
                 X = reader.ReadByte();
                 Y = reader.ReadByte();
-                reader.ReadUInt32(); // Extra parameters depend on the spark type.
+                A = reader.ReadByte();
+                B = reader.ReadByte();
+                C = reader.ReadByte();
+                D = reader.ReadByte();
             }
+        }
+
+        internal sealed class FireImage
+        {
+            internal string Name, PackagePath;
+            internal int Offset, Width, Height, PrimeCount, SparksLimit = 1024, RenderHeat = 220;
+            internal float MinFrameRate, MaxFrameRate;
+            internal bool Rising, AlphaBlend;
+            internal byte[] Palette;
+            internal FireSpark[] Sparks;
         }
 
         private readonly UnrealPackage map;
@@ -66,14 +79,18 @@ namespace Hp2.Geometry
             return Read(map, reference, masked, 0);
         }
 
-        internal (int Width, int Height, byte[] Palette, FireSpark[] Sparks) ReadFire(int reference)
+        internal FireImage ReadFire(int reference) =>
+            ReadProceduralFire(reference) ?? throw new InvalidDataException(map.ObjectName(reference) + " is not a fire texture");
+
+        internal FireImage ReadProceduralFire(int reference)
         {
             var package = map;
             var export = Resolve(ref package, reference);
-            if (package.ClassName(export) != "FireTexture") throw new InvalidDataException(export.Name);
+            if (package.ClassName(export) != "FireTexture") return null;
+            var fire = new FireImage { Name = export.Name, PackagePath = package.Path, Offset = export.SerialOffset };
             using var reader = new BinaryReader(new MemoryStream(package.ReadPayload(export)));
             if (package.Version == 115) UnrealPackage.Compact(reader);
-            Header(package, reader, out int palette, out int format, out int source);
+            var flags = Header(package, reader, out int palette, out int format, out int source, out _, fire);
             if (format != 0 || palette <= 0 || source != 0 || reader.ReadByte() != 1)
                 throw new InvalidDataException(export.Name + " fire texture header");
             if (package.Version >= 63) reader.ReadInt32();
@@ -81,7 +98,12 @@ namespace Hp2.Geometry
             int width = reader.ReadInt32(), height = reader.ReadInt32();
             if (width <= 0 || height <= 0 || width > 256 || height > 256)
                 throw new InvalidDataException(export.Name + " fire texture size");
-            return (width, height, ReadPalette(package, palette), ReadFireSparks(reader, export.Name));
+            fire.Width = width;
+            fire.Height = height;
+            fire.AlphaBlend = (flags & 0x20000000u) != 0;
+            fire.Palette = ReadPalette(package, palette);
+            fire.Sparks = ReadFireSparks(reader, export.Name);
+            return fire;
         }
 
         private static FireSpark[] ReadFireSparks(BinaryReader reader, string name)
@@ -196,7 +218,7 @@ namespace Hp2.Geometry
             => Header(p, r, out palette, out format, out sourceTexture, out _);
 
         private static uint Header(UnrealPackage p, BinaryReader r, out int palette, out int format,
-            out int sourceTexture, out int compressedFormat)
+            out int sourceTexture, out int compressedFormat, FireImage fire = null)
         {
             uint flags = 0;
             sourceTexture = 0;
@@ -224,6 +246,7 @@ namespace Hp2.Geometry
                 }
                 if (type == 3)
                 {
+                    if (fire != null && name == "bRising") fire.Rising = (info & 128) != 0;
                     if ((info & 128) != 0) switch (name)
                     {
                         case "bMasked": flags |= 2u; break;
@@ -249,6 +272,14 @@ namespace Hp2.Geometry
                 if (name == "SourceTexture") sourceTexture = UnrealPackage.Compact(r);
                 if (name == "Format") format = r.ReadByte();
                 if (name == "CompFormat") compressedFormat = r.ReadByte();
+                if (fire != null) switch (name)
+                {
+                    case "RenderHeat" when size == 1: fire.RenderHeat = r.ReadByte(); break;
+                    case "PrimeCount" when size == 1: fire.PrimeCount = r.ReadByte(); break;
+                    case "SparksLimit" when size == 4: fire.SparksLimit = r.ReadInt32(); break;
+                    case "MinFrameRate" when size == 4: fire.MinFrameRate = r.ReadSingle(); break;
+                    case "MaxFrameRate" when size == 4: fire.MaxFrameRate = r.ReadSingle(); break;
+                }
                 r.BaseStream.Position = end;
             }
         }

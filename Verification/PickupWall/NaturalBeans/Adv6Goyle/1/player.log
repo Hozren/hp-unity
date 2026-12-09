@@ -1,0 +1,114 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.074 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.406500 ms
+Campaign build 2026-12-09 00:58:33 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6588 mapped surfaces, 1024x1024 atlas, 770498 shadow bytes
+MOUNT limit=2.4511
+Small spiders loaded: 18 placed, 0 spawners
+Opened campaign map Adv6Goyle.unr in GState000
+Diffindo obstacles loaded: 22
+MECH MAP Adv6Goyle.unr state=GState000
+MECH CMD wait .2 pos=(-50.02, -8.36, -22.70)
+MECH CMD beans pos=(-50.02, -8.61, -22.70)
+MECH BEANS 0
+MECH CMD tp -58.678808 15.559541 49.589469 pos=(-50.02, -8.61, -22.70)
+MECH CMD lookat -60.678808 15.059541 49.589469 pos=(-58.68, 15.56, 49.59)
+MECH LOOKAT (-60.68, 15.06, 49.59) yaw=-90.0 pitch=-43.5
+MECH CMD shot 0-before pos=(-58.68, 15.78, 49.59)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-ai26n4ds\0-before.png
+MECH CMD tp -60.678808 15.239541 49.589469 pos=(-58.68, 15.78, 49.59)
+MECH CMD wait .06 pos=(-60.68, 15.24, 49.59)
+MECH CMD shot 0-flight pos=(-60.68, 15.78, 49.59)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-ai26n4ds\0-flight.png
+MECH CMD wait .35 pos=(-60.68, 15.78, 49.59)
+Collected Adv6Goyle/BlueJellyBean2, beans=1
+MECH CMD shot 0-after pos=(-60.68, 15.78, 49.59)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-ai26n4ds\0-after.png
+MECH CMD beans pos=(-60.68, 15.78, 49.59)
+MECH BEANS 1
+MECH CMD tp -20.672729 4.256334 11.477647 pos=(-60.68, 15.78, 49.59)
+MECH CMD lookat -22.672729 3.756334 11.477647 pos=(-20.67, 4.26, 11.48)
+MECH LOOKAT (-22.67, 3.76, 11.48) yaw=-90.0 pitch=-43.5
+MECH CMD shot 1-before pos=(-20.67, 4.40, 11.48)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-ai26n4ds\1-before.png
+MECH CMD tp -22.672729 3.936334 11.477647 pos=(-20.67, 4.40, 11.48)
+MECH CMD wait .06 pos=(-22.67, 3.94, 11.48)
+Pickup HUD wall handoff BlueJellyBean0
+MECH CMD shot 1-flight pos=(-22.67, 4.40, 11.48)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-ai26n4ds\1-flight.png
+MECH CMD wait .35 pos=(-22.67, 4.40, 11.48)
+Collected Adv6Goyle/BlueJellyBean0, beans=2
+MECH CMD shot 1-after pos=(-22.67, 4.40, 11.48)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-ai26n4ds\1-after.png
+MECH CMD beans pos=(-22.67, 4.40, 11.48)
+MECH BEANS 2
+MECH CMD tp -32.918027 4.007736 32.175323 pos=(-22.67, 4.40, 11.48)
+MECH CMD lookat -34.918027 3.507736 32.175323 pos=(-32.92, 4.01, 32.18)
+MECH LOOKAT (-34.92, 3.51, 32.18) yaw=-90.0 pitch=-43.5
+MECH CMD shot 2-before pos=(-32.92, 3.97, 32.18)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-ai26n4ds\2-before.png
+MECH CMD tp -34.918027 3.687736 32.175323 pos=(-32.92, 3.97, 32.18)
+MECH CMD wait .06 pos=(-34.92, 3.69, 32.18)
+MECH CMD shot 2-flight pos=(-34.92, 4.40, 32.18)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-ai26n4ds\2-flight.png
+MECH CMD wait .35 pos=(-34.92, 4.40, 32.18)
+Pickup HUD wall handoff BlueJellyBean1
+Collected Adv6Goyle/BlueJellyBean1, beans=3
+MECH CMD shot 2-after pos=(-34.92, 4.40, 32.18)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-ai26n4ds\2-after.png
+MECH CMD beans pos=(-34.92, 4.40, 32.18)
+MECH BEANS 3
+MECH CMD tp -63.025197 19.510117 5.620198 pos=(-34.92, 4.40, 32.18)
+MECH CMD lookat -65.025197 19.010117 5.620198 pos=(-63.03, 19.51, 5.62)
+MECH LOOKAT (-65.03, 19.01, 5.62) yaw=-90.0 pitch=-43.5
+Pixie AI distance 52.69359 at (-21.04, 29.27, -24.67)
+Pixie AI distance 59.81132 at (-83.61, 20.55, -50.53)
+Pixie AI distance 56.5741 at (-119.38, 22.70, 9.37)
+Pixie AI distance 70.44075 at (-57.31, 33.64, -63.14)
+Pixie AI distance 61.36393 at (-6.66, 28.10, -17.05)
+MECH CMD shot 3-before pos=(-63.03, 19.47, 5.62)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-ai26n4ds\3-before.png
+MECH CMD tp -65.025197 19.190117 5.620198 pos=(-63.03, 19.47, 5.62)
+MECH CMD wait .06 pos=(-65.03, 19.19, 5.62)
+MECH WAIT health=100 pos=(-65.03, 19.84, 5.62)
+Pickup HUD wall handoff BlueJellyBean3
+MECH CMD shot 3-flight pos=(-65.03, 19.84, 5.62)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-ai26n4ds\3-flight.png
+MECH CMD wait .35 pos=(-65.03, 19.84, 5.62)
+Collected Adv6Goyle/BlueJellyBean3, beans=4
+MECH CMD shot 3-after pos=(-65.03, 19.84, 5.62)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-wall-ai26n4ds\3-after.png
+MECH CMD beans pos=(-65.03, 19.84, 5.62)
+MECH BEANS 4
+MECH CMD stop pos=(-65.03, 19.84, 5.62)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

@@ -12,10 +12,12 @@ namespace Hp2.Cutscenes
         {
             public bool played, inside, bump, holdsPlayer, holdsCamera, receivesSnitchCue;
             public CutsceneCamera.Pose cameraPose;
+            public TallyCheckpoint challengeTally;
             public List<SavedThread> threads=new List<SavedThread>();
             public List<string> cues=new List<string>();
             public List<PendingAnimation> animations=new List<PendingAnimation>();
             public List<PendingMotion> motions=new List<PendingMotion>();
+            public List<BeanReward> beanRewards=new List<BeanReward>();
         }
         [Serializable] private sealed class SavedScene
         {
@@ -54,6 +56,7 @@ namespace Hp2.Cutscenes
                 saved.actors.Add(row);
                 var instance=actor.Running;
                 if (instance==null) continue;
+                row.challengeTally = CaptureTally(instance);
                 row.holdsPlayer=instance.HoldsPlayer;
                 row.holdsCamera=cameraOwner==instance;
                 row.receivesSnitchCue = snitchLesson && snitchLesson.UsesCueSink(instance.Cues);
@@ -66,6 +69,9 @@ namespace Hp2.Cutscenes
                         ready=pending.ready || (pending.Model && !pending.IsPlaying)
                     });
                 row.motions.AddRange(instance.PendingMotions);
+                foreach (var reward in instance.BeanRewards)
+                    row.beanRewards.Add(new BeanReward { remaining = reward.remaining, perBean = reward.perBean,
+                        cue = reward.cue, due = Math.Max(0, reward.due - Time.timeAsDouble - clockOffset) });
                 foreach (var track in instance.Tracks)
                 {
                     var thread=new SavedThread{line=track.Thread.Finished?-1:track.Thread.Line,wait=track.Thread.Remaining(Time.timeAsDouble)};
@@ -89,9 +95,10 @@ namespace Hp2.Cutscenes
                 var row=saved.actors[i++];
                 actor.Inside=row.inside;
                 actor.Properties.CutBumpStarts=row.bump;
-                if (row.threads.Count>0 && Activate(actor))
+                if (row.threads.Count>0 && Activate(actor) && actor.Running != null)
                 {
                     var instance=actor.Running;
+                    RestoreTally(instance, row.challengeTally);
                     if (row.receivesSnitchCue && snitchLesson) snitchLesson.RestoreCueSink(instance.Cues);
                     foreach (var cue in row.cues) instance.Cues.Add(cue);
                     for (int j=0;j<row.threads.Count && j<instance.Tracks.Count;j++)
@@ -118,6 +125,15 @@ namespace Hp2.Cutscenes
                             instance.PendingMotions.Add(pending);
                             if ((uint)pending.track < instance.Tracks.Count)
                                 instance.Tracks[pending.track].WaitingOnAnimation = true;
+                        }
+                    if (row.beanRewards != null)
+                        foreach (var reward in row.beanRewards)
+                        {
+                            if (reward == null) continue;
+                            reward.remaining = Math.Max(0, reward.remaining);
+                            reward.perBean = Math.Max(1, reward.perBean);
+                            reward.due = Time.timeAsDouble + clockOffset + Math.Max(0, reward.due);
+                            instance.BeanRewards.Add(reward);
                         }
                     if (row.holdsCamera && cameraRig.RestorePose(row.cameraPose, cameraMap, characters,
                         Time.timeAsDouble + clockOffset, (track, cue) => ReconnectCameraMotion(instance, track, cue)))

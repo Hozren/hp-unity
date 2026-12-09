@@ -1,0 +1,331 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.073 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.382200 ms
+Campaign build 2026-12-09 00:41:22 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6628 mapped surfaces, 1024x512 atlas, 217504 shadow bytes
+MOUNT limit=2.4511
+Peeves rail loaded: 5 hits, projectile speed 10.16
+Opened campaign map Ch2Skurge.unr in GState050
+MECH MAP Ch2Skurge.unr state=GState050
+MECH CMD wait .8 pos=(33.26, 20.80, -0.03)
+Mover LoopMover3 entered Trigger35 (SwingSFX2)
+Played map sound SwingSFX2 (pendulum_hit)
+Mover LoopMover2 entered Trigger36 (SwingSFX3)
+Played map sound SwingSFX3 (pendulum_swing2)
+Scene check Ch2Skurge #1 start Ch2SkurgeIntro.int frame=3 time=0.35 state=GState050 playerCaptures=0
+Level-start cutscene Ch2SkurgeIntro.int
+Scene Ch2SkurgeIntro.int waiting at line 9, cues FirstTimeThread
+Scene Ch2SkurgeIntro.int waiting at line 12, cues FirstTimeThread,HarryDone1
+Scene Ch2SkurgeIntro.int waiting at line 13, cues FirstTimeThread,HarryDone1
+Mover Mover8 (EntryBars) reached key 1 at (40.44, 20.32, 0.00)
+Mover Mover25 (EntryBars) reached key 1 at (40.44, 21.54, 0.00)
+Pixie AI distance 38.08031 at (33.85, -17.17, -4.34)
+Pixie AI distance 38.43617 at (31.80, -17.31, -6.27)
+Scene Ch2SkurgeIntro.int waiting at line 15, cues FirstTimeThread,HarryDone1
+Pixie AI distance 37.63046 at (29.92, -16.50, -5.86)
+Pixie AI distance 38.55154 at (31.31, -17.75, -3.62)
+Scene Ch2SkurgeIntro.int waiting at line 16, cues FirstTimeThread,HarryDone1
+Scene Ch2SkurgeIntro.int waiting at line 17, cues FirstTimeThread,HarryDone1,FlitDoneTalk
+Pixie AI distance 37.18657 at (33.64, -16.44, -2.44)
+Pixie AI distance 38.27784 at (33.09, -17.45, -3.79)
+Harry damaged 3 (raw 3), health 97
+Pixie AI distance 38.14231 at (30.54, -17.03, -5.96)
+Harry damaged 3 (raw 3), health 94
+Harry damaged 3 (raw 3), health 91
+Scene Ch2SkurgeIntro.int waiting at line 23, cues FirstTimeThread,HarryDone1,FlitDoneTalk,BaseCamDone1
+Pixie AI distance 37.88769 at (30.22, -16.72, -6.20)
+Harry damaged 3 (raw 3), health 88
+Harry damaged 3 (raw 3), health 85
+Pixie AI distance 38.50086 at (32.72, -17.65, -4.16)
+Pixie AI distance 37.13592 at (33.85, -16.37, -2.54)
+Pixie AI distance 38.42395 at (31.75, -17.66, -3.29)
+Scene Ch2SkurgeIntro.int waiting at line 27, cues FirstTimeThread,HarryDone1,FlitDoneTalk,BaseCamDone1
+Scene Ch2SkurgeIntro.int waiting at line 28, cues FirstTimeThread,HarryDone1,FlitDoneTalk,BaseCamDone1
+Scene Ch2SkurgeIntro.int waiting at line 29, cues FirstTimeThread,HarryDone1,FlitDoneTalk,BaseCamDone1,FlitDoneTalk2
+Pixie AI distance 37.8204 at (29.91, -16.74, -5.54)
+Pixie AI distance 38.16834 at (31.34, -17.01, -6.39)
+Pixie AI distance 38.39632 at (33.70, -17.44, -4.74)
+Pixie AI distance 37.15885 at (33.06, -16.42, -2.72)
+Challenge Ch2Skurge started at 2000, star value 200, maximum 3755
+Scene check Ch2Skurge #1 finish Ch2SkurgeIntro.int frame=1855 time=31.52 state=GState050 playerCaptures=0
+MECH CMD learn 20 pos=(32.01, 20.57, -0.14)
+MECH LEARN 20
+MECH CMD peeves pos=(32.01, 20.57, -0.14)
+MECH PEEVES phase=Idle hits=0 elapsed=0.000 yaw=294.741 target=0.000 clip=Idle position=(-30.935, -3.292, -35.945)
+MECH CMD tp -40.690 3.72 -37.36 pos=(32.01, 20.57, -0.14)
+Scene check Ch2Skurge #2 start Ch2Skurge.unr.CutScene11 frame=1858 time=31.57 state=GState050 playerCaptures=0
+Scene Ch2Skurge.unr.CutScene11 waiting at line 5, cues 
+Scene Ch2Skurge.unr.CutScene11 waiting at line 8, cues 
+Pixie AI distance 81.70519 at (30.48, -17.75, -2.88)
+Scene Ch2Skurge.unr.CutScene11 waiting at line 17, cues PeevesDone
+Music playing Peeves_chase_v2 _mx (loop=True, volume=0.00, isPlaying=True)
+Scene Ch2Skurge.unr.CutScene11 waiting at line 20, cues PeevesDone
+Pixie AI distance 80.17434 at (30.32, -16.46, -5.12)
+Scene Ch2Skurge.unr.CutScene11 waiting at line 25, cues PeevesDone,HarryDone1
+Pixie AI distance 79.06484 at (32.85, -17.38, -6.44)
+Scene Ch2Skurge.unr.CutScene11 waiting at line 27, cues PeevesDone,HarryDone1,HarryDone2
+Pixie AI distance 77.56035 at (33.79, -17.10, -5.20)
+Pixie AI distance 76.57958 at (31.57, -16.66, -2.99)
+Pixie AI distance 75.6435 at (29.91, -17.70, -2.61)
+Pixie AI distance 75.7319 at (31.54, -16.36, -4.58)
+Peeves encounter started
+Scene check Ch2Skurge #2 finish Ch2Skurge.unr.CutScene11 frame=2695 time=45.60 state=GState050 playerCaptures=0
+MECH CMD wait .4 pos=(-32.91, 2.69, -39.45)
+MECH WAIT health=85 pos=(-32.91, 2.69, -39.45)
+MECH CMD shot intro pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\intro.png
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Patrol hits=0 elapsed=0.433 yaw=261.512 target=-98.488 clip=Flying position=(-30.203, 3.480, -39.049)
+MECH CMD lookat -30.88 3.52 -40.2 pos=(-32.91, 2.77, -39.45)
+MECH LOOKAT (-30.88, 3.52, -40.20) yaw=110.2 pitch=-16.7
+MECH CMD wait .15 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Patrol hits=0 elapsed=0.633 yaw=243.495 target=-116.505 clip=Flying position=(-29.894, 3.480, -37.949)
+MECH CMD shot patrol-a pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\patrol-a.png
+MECH CMD wait .12 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Patrol hits=0 elapsed=0.817 yaw=232.899 target=-127.101 clip=Flying position=(-29.615, 3.480, -36.962)
+MECH CMD shot patrol-b pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\patrol-b.png
+MECH CMD wait 1.45 pos=(-32.91, 2.77, -39.45)
+Pixie AI distance 77.1665 at (33.75, -17.59, -6.33)
+MECH WAIT health=85 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Throw hits=0 elapsed=0.550 yaw=226.795 target=-133.205 clip=throw position=(-29.385, 3.480, -36.142)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+MECH CMD shot attack pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\attack.png
+MECH CMD wait .4 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Throw hits=0 elapsed=0.133 yaw=226.795 target=-133.205 clip=throw position=(-29.385, 3.480, -36.142)
+MECH PEEVES SHOT remain=7.5667 pos=(-32.59277, 3.38016, -39.15535) dir=(-0.72759, -0.06023, -0.68337) trail=45
+Harry damaged 18 (raw 15), health 67
+Peeves spellEcto hit Harry, effect=Skurge_hitHarry
+MECH CMD health pos=(-32.91, 2.77, -39.45)
+MECH HEALTH 67
+MECH CMD aim BossRailMove0 pos=(-32.91, 2.77, -39.45)
+Scripted spell 20 aimed at BossRailMove0
+MECH AIM BossRailMove0 hit=True
+MECH CMD wait .25 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Throw hits=0 elapsed=0.450 yaw=226.795 target=-133.205 clip=throw position=(-29.385, 3.480, -36.142)
+Pixie AI distance 76.48709 at (32.86, -16.78, -5.66)
+MECH CMD shot strike-1-a pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\strike-1-a.png
+MECH CMD wait .32 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Hit hits=1 elapsed=0.283 yaw=226.795 target=-133.205 clip=prefly position=(-29.771, 5.910, -36.505)
+MECH CMD shot strike-1-b pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\strike-1-b.png
+MECH CMD wait 1.13 pos=(-32.91, 2.77, -39.45)
+MECH WAIT health=67 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Patrol hits=1 elapsed=1.467 yaw=224.380 target=-135.620 clip=Flying position=(-28.863, 3.523, -35.318)
+MECH CMD aim BossRailMove0 pos=(-32.91, 2.77, -39.45)
+Scripted spell 20 aimed at BossRailMove0
+MECH AIM BossRailMove0 hit=True
+MECH CMD wait .25 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Patrol hits=1 elapsed=1.767 yaw=209.539 target=-150.461 clip=Flying position=(-30.681, 3.523, -35.520)
+MECH CMD shot strike-2-a pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\strike-2-a.png
+MECH CMD wait .32 pos=(-32.91, 2.77, -39.45)
+Pixie AI distance 75.42281 at (30.33, -16.97, -3.40)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Hit hits=2 elapsed=0.283 yaw=202.773 target=-157.228 clip=prefly position=(-31.492, 5.953, -36.076)
+MECH CMD shot strike-2-b pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\strike-2-b.png
+MECH CMD wait 1.13 pos=(-32.91, 2.77, -39.45)
+MECH WAIT health=67 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Patrol hits=2 elapsed=1.467 yaw=207.300 target=-152.700 clip=Flying position=(-30.407, 3.565, -34.603)
+MECH CMD aim BossRailMove0 pos=(-32.91, 2.77, -39.45)
+Scripted spell 20 aimed at BossRailMove0
+MECH AIM BossRailMove0 hit=True
+MECH CMD wait .25 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Patrol hits=2 elapsed=1.783 yaw=227.667 target=-132.333 clip=Flying position=(-28.559, 3.565, -35.490)
+MECH CMD shot strike-3-a pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\strike-3-a.png
+MECH CMD wait .32 pos=(-32.91, 2.77, -39.45)
+Pixie AI distance 76.04813 at (30.36, -17.52, -2.46)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Hit hits=3 elapsed=0.017 yaw=238.712 target=-121.288 clip=prefly position=(-26.267, 3.755, -35.416)
+MECH CMD shot strike-3-b pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\strike-3-b.png
+MECH CMD wait 1.13 pos=(-32.91, 2.77, -39.45)
+MECH WAIT health=67 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Hit hits=3 elapsed=1.199 yaw=238.712 target=-121.288 clip=prefly position=(-27.063, 1.593, -35.900)
+MECH CMD aim BossRailMove0 pos=(-32.91, 2.77, -39.45)
+Scripted spell 20 aimed at BossRailMove0
+MECH AIM BossRailMove0 hit=True
+MECH CMD wait .25 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Patrol hits=3 elapsed=1.515 yaw=235.854 target=-124.146 clip=Flying position=(-27.057, 3.591, -35.484)
+MECH CMD shot strike-4-a pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\strike-4-a.png
+MECH CMD wait .32 pos=(-32.91, 2.77, -39.45)
+Pixie AI distance 77.18496 at (32.94, -16.40, -4.04)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Hit hits=4 elapsed=0.167 yaw=228.740 target=-131.260 clip=prefly position=(-28.092, 5.321, -35.227)
+MECH CMD shot strike-4-b pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\strike-4-b.png
+MECH CMD wait 1.13 pos=(-32.91, 2.77, -39.45)
+MECH WAIT health=67 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Hit hits=4 elapsed=1.349 yaw=228.740 target=-131.260 clip=prefly position=(-27.625, 3.051, -34.817)
+MECH CMD aim BossRailMove0 pos=(-32.91, 2.77, -39.45)
+Scripted spell 20 aimed at BossRailMove0
+MECH AIM BossRailMove0 hit=True
+MECH CMD wait .25 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Patrol hits=4 elapsed=1.665 yaw=221.170 target=-138.830 clip=Flying position=(-29.395, 3.618, -35.434)
+MECH CMD shot strike-5-a pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\strike-5-a.png
+MECH CMD wait .32 pos=(-32.91, 2.77, -39.45)
+Scene check Ch2Skurge #3 start Ch2Skurge.unr.CutScene17 frame=3337 time=56.32 state=GState050 playerCaptures=0
+Peeves defeated: PeevesBarsET2
+Scene Ch2Skurge.unr.CutScene17 waiting at line 1, cues 
+Scene Ch2Skurge.unr.CutScene17 waiting at line 9, cues 
+Pixie AI distance 77.33729 at (33.78, -17.73, -6.08)
+Pixie AI distance 75.05985 at (31.48, -16.54, -6.06)
+Scene Ch2Skurge.unr.CutScene17 waiting at line 14, cues 
+Pixie AI distance 74.87913 at (29.90, -17.25, -3.94)
+Scene Ch2Skurge.unr.CutScene17 waiting at line 20, cues 
+Scene check Ch2Skurge #3 finish Ch2Skurge.unr.CutScene17 frame=3634 time=61.26 state=GState050 playerCaptures=0
+MECH CMD peeves pos=(-32.91, 2.69, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD shot strike-5-b pos=(-32.91, 2.69, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\strike-5-b.png
+MECH CMD wait 1.13 pos=(-32.91, 2.69, -39.45)
+MECH WAIT health=67 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD lookat -30.88 3.52 -40.2 pos=(-32.91, 2.77, -39.45)
+MECH LOOKAT (-30.88, 3.52, -40.20) yaw=110.2 pitch=-16.7
+MECH CMD aim BossRailMove0 pos=(-32.91, 2.77, -39.45)
+MECH AIM BossRailMove0 hit=False
+MECH CMD wait .42 pos=(-32.91, 2.77, -39.45)
+Pixie AI distance 77.03503 at (31.63, -17.23, -2.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD shot followup-1 pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\followup-1.png
+MECH CMD wait 1.18 pos=(-32.91, 2.77, -39.45)
+MECH WAIT health=67 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD aim BossRailMove0 pos=(-32.91, 2.77, -39.45)
+MECH AIM BossRailMove0 hit=False
+MECH CMD wait .42 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+Pixie AI distance 78.20371 at (33.79, -16.54, -3.47)
+MECH CMD shot followup-2 pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\followup-2.png
+MECH CMD wait 1.18 pos=(-32.91, 2.77, -39.45)
+MECH WAIT health=67 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD aim BossRailMove0 pos=(-32.91, 2.77, -39.45)
+MECH AIM BossRailMove0 hit=False
+MECH CMD wait .42 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD shot followup-3 pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\followup-3.png
+MECH CMD wait 1.18 pos=(-32.91, 2.77, -39.45)
+Pixie AI distance 76.66617 at (32.82, -17.74, -5.74)
+MECH WAIT health=67 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD aim BossRailMove0 pos=(-32.91, 2.77, -39.45)
+MECH AIM BossRailMove0 hit=False
+MECH CMD wait .42 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD shot followup-4 pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\followup-4.png
+MECH CMD wait 1.18 pos=(-32.91, 2.77, -39.45)
+Pixie AI distance 73.91808 at (30.33, -16.40, -6.34)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD aim BossRailMove0 pos=(-32.91, 2.77, -39.45)
+MECH AIM BossRailMove0 hit=False
+MECH CMD wait .42 pos=(-32.91, 2.77, -39.45)
+MECH WAIT health=67 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD shot followup-5 pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\followup-5.png
+MECH CMD wait 1.18 pos=(-32.91, 2.77, -39.45)
+Pixie AI distance 75.12175 at (30.42, -17.51, -4.51)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD aim BossRailMove0 pos=(-32.91, 2.77, -39.45)
+MECH AIM BossRailMove0 hit=False
+MECH CMD wait .42 pos=(-32.91, 2.77, -39.45)
+MECH WAIT health=67 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD shot followup-6 pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\followup-6.png
+MECH CMD wait 1.18 pos=(-32.91, 2.77, -39.45)
+Pixie AI distance 78.0321 at (32.99, -16.93, -2.60)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD aim BossRailMove0 pos=(-32.91, 2.77, -39.45)
+MECH AIM BossRailMove0 hit=False
+MECH CMD wait .42 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD shot followup-7 pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\followup-7.png
+MECH CMD wait 1.18 pos=(-32.91, 2.77, -39.45)
+MECH WAIT health=67 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD wait 2 pos=(-32.91, 2.77, -39.45)
+Pixie AI distance 78.42496 at (33.73, -16.80, -3.04)
+MECH WAIT health=67 pos=(-32.91, 2.77, -39.45)
+MECH CMD peeves pos=(-32.91, 2.77, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.765 yaw=263.531 target=-143.085 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH CMD shot result pos=(-32.91, 2.77, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7xv0vc1\result.png
+MECH CMD health pos=(-32.91, 2.77, -39.45)
+MECH HEALTH 67
+MECH CMD stop pos=(-32.91, 2.77, -39.45)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

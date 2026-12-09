@@ -1,0 +1,182 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.069 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.431700 ms
+Campaign build 2026-12-09 00:26:18 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4954 mapped surfaces, 1024x512 atlas, 268949 shadow bytes
+MOUNT limit=2.4511
+Can not play a disabled audio source
+Spongify pads loaded: 9, destinations 9
+Opened campaign map Grandstaircase_hub.unr in GState000
+Diffindo obstacles loaded: 1
+MECH MAP Grandstaircase_hub.unr state=GState000
+MECH CMD spongifypads pos=(-121.09, 17.88, -9.60)
+MECH SPONGIFY SpongifyPad1 phase=Inactive waiting=False yaw=0.000 target=90.035 remaining=0.000 y=32.613 sheet=False
+MECH SPONGIFY SpongifyPad2 phase=Inactive waiting=False yaw=0.000 target=30.158 remaining=0.000 y=9.957 sheet=False
+MECH SPONGIFY SpongifyPad3 phase=Inactive waiting=False yaw=0.000 target=-74.690 remaining=0.000 y=9.957 sheet=False
+MECH SPONGIFY SpongifyPad4 phase=Inactive waiting=False yaw=0.000 target=179.909 remaining=0.000 y=9.957 sheet=False
+MECH SPONGIFY SpongifyPad5 phase=Inactive waiting=False yaw=0.000 target=-179.559 remaining=0.000 y=29.464 sheet=False
+MECH SPONGIFY SpongifyPad6 phase=Inactive waiting=True yaw=0.000 target=-179.994 remaining=0.000 y=42.062 sheet=False
+MECH SPONGIFY SpongifyPad0 phase=Inactive waiting=False yaw=0.000 target=0.588 remaining=0.000 y=29.261 sheet=False
+MECH SPONGIFY SpongifyPad7 phase=Inactive waiting=False yaw=0.000 target=180.000 remaining=0.000 y=22.758 sheet=False
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-58.327 remaining=0.000 y=9.957 sheet=False
+NPC spawn CreatureGenerator5 CreatureGenerator5_GMaleHuf2_0 class=GMaleHuf2 at=(-146.464, 10.300, -18.598)
+MECH CMD learn 21 pos=(-121.09, 17.88, -9.60)
+MECH LEARN 21
+MECH CMD tp -137.50257 10.51680 -20.67776 pos=(-121.09, 17.88, -9.60)
+MECH CMD lookat -138.15257 9.95680 -19.89776 pos=(-137.50, 10.52, -20.68)
+MECH LOOKAT (-138.15, 9.96, -19.90) yaw=-39.8 pitch=-62.6
+MECH CMD aim SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+Scripted spell 21 aimed at SpongifyPad8
+MECH AIM SpongifyPad8 hit=True
+MECH CMD wait .16 pos=(-137.50, 10.90, -20.68)
+Spongify enabled SpongifyPad8 for 30.00s at (-138.15, 10.01, -19.90)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=TurningOn waiting=False yaw=-41.133 target=-58.327 remaining=30.000 y=10.008 sheet=True
+MECH CMD shot activation pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\activation.png
+MECH CMD wait .78 pos=(-137.50, 10.90, -20.68)
+Pig Pig0 played Critters_sfx.Pig_snort08
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Enabled waiting=False yaw=-58.327 target=-58.327 remaining=29.251 y=10.008 sheet=True
+MECH CMD shot active pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\active.png
+MECH CMD wait 11 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Enabled waiting=False yaw=-58.327 target=-58.327 remaining=18.196 y=10.008 sheet=True
+MECH CMD shot after-eleven-seconds pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\after-eleven-seconds.png
+MECH CMD wait 17.7 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Enabled waiting=False yaw=-58.327 target=-58.327 remaining=0.433 y=10.008 sheet=True
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Enabled waiting=False yaw=-58.327 target=-58.327 remaining=0.316 y=10.008 sheet=True
+MECH CMD shot decay-00 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-00.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Enabled waiting=False yaw=-58.327 target=-58.327 remaining=0.183 y=10.008 sheet=True
+MECH CMD shot decay-01 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-01.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Enabled waiting=False yaw=-58.327 target=-58.327 remaining=0.049 y=10.008 sheet=True
+MECH CMD shot decay-02 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-02.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=TurningOff waiting=False yaw=-35.448 target=-58.327 remaining=-0.001 y=9.957 sheet=True
+MECH CMD shot decay-03 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-03.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=TurningOff waiting=False yaw=0.000 target=-58.327 remaining=-0.001 y=9.957 sheet=True
+MECH CMD shot decay-04 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-04.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-58.327 remaining=0.000 y=9.957 sheet=False
+MECH CMD shot decay-05 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-05.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-58.327 remaining=0.000 y=9.957 sheet=False
+MECH CMD shot decay-06 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-06.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-58.327 remaining=0.000 y=9.957 sheet=False
+MECH CMD shot decay-07 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-07.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-58.327 remaining=0.000 y=9.957 sheet=False
+MECH CMD shot decay-08 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-08.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-58.327 remaining=0.000 y=9.957 sheet=False
+MECH CMD shot decay-09 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-09.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-58.327 remaining=0.000 y=9.957 sheet=False
+MECH CMD shot decay-10 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-10.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-58.327 remaining=0.000 y=9.957 sheet=False
+MECH CMD shot decay-11 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-11.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-58.327 remaining=0.000 y=9.957 sheet=False
+MECH CMD shot decay-12 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-12.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-58.327 remaining=0.000 y=9.957 sheet=False
+MECH CMD shot decay-13 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-13.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH WAIT health=100 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-58.327 remaining=0.000 y=9.957 sheet=False
+MECH CMD shot decay-14 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-14.png
+MECH CMD wait .075 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-58.327 remaining=0.000 y=9.957 sheet=False
+MECH CMD shot decay-15 pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\decay-15.png
+MECH CMD wait .7 pos=(-137.50, 10.90, -20.68)
+MECH CMD spongifypads SpongifyPad8 pos=(-137.50, 10.90, -20.68)
+MECH SPONGIFY SpongifyPad8 phase=Inactive waiting=False yaw=0.000 target=-58.327 remaining=0.000 y=9.957 sheet=False
+MECH CMD shot expired pos=(-137.50, 10.90, -20.68)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\SpongifyPads\Maps\Grandstaircase_hub\1\expired.png
+MECH CMD stop pos=(-137.50, 10.90, -20.68)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

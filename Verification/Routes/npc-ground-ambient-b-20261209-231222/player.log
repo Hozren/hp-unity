@@ -1,0 +1,929 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.068 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.452800 ms
+Campaign build 2026-12-09 23:12:31 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 3125 mapped surfaces, 1024x512 atlas, 702544 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+Opened campaign map Grounds_hub.unr in GState040
+Diffindo obstacles loaded: 7
+MECH MAP Grounds_hub.unr state=GState040
+MECH CMD wait 2 pos=(-58.70, 1.78, 1.96)
+NPC spawn CreatureGenerator3 CreatureGenerator3_GOldMaleSly1_0 class=GOldMaleSly1 at=(-66.458, 4.470, -1.599)
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-66.455, 4.470, -1.487) sole=3.340 support=none fall=0.025
+Pig Pig3 played Critters_sfx.Pig_snort09
+Scene check Grounds_hub #1 start LevelStart_GroundsHub_GState040.int frame=14 time=0.21 state=GState040 playerCaptures=0
+Level-start cutscene LevelStart_GroundsHub_GState040.int
+NPCGROUND OliverWood0 teleport root=(-32.554, 1.207, -91.271) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 teleport root=(83.279, -4.318, 52.770) sole=-5.855 support=none fall=0.000
+NPCGROUND GFemHuf0 teleport root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+Scene LevelStart_GroundsHub_GState040.int waiting at line 14, cues 
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-66.407, 4.242, 0.567) sole=3.111 support=none fall=2.119
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 waypoint root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(83.279, -4.318, 52.770) sole=-5.855 support=none fall=0.000
+NPCGROUND Hagrid0 waypoint root=(83.279, -4.318, 52.770) sole=-5.855 support=none fall=0.000
+Pig Pig2 played Critters_sfx.Pig_snort01
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-66.374, 2.507, 2.014) sole=1.377 support=Map geometry@1.219 fall=6.206
+NPCGROUND Hagrid0 step root=(83.647, -4.612, 52.772) sole=-6.149 support=Map geometry@-6.502 fall=2.402
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 teleport root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 teleport root=(-28.797, 1.130, 20.030) sole=0.000 support=Map geometry@0.000 fall=0.000
+Scene LevelStart_GroundsHub_GState040.int waiting at line 22, cues 
+NPCGROUND GMaleSly0 step root=(-28.797, 1.130, 20.030) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GMaleSly0 waypoint root=(-28.797, 1.130, 20.030) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 waypoint root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-65.266, 2.350, 1.349) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND Hagrid0 step root=(84.026, -4.966, 52.775) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.787, 1.130, 20.538) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-64.079, 2.350, 0.611) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND Hagrid0 step root=(84.382, -4.966, 52.778) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+Mover Mover30 (CloseHerbology) reached key 0 at (0.00, 0.81, -28.85)
+Mover Mover32 (CloseHerbology) reached key 0 at (0.00, 1.63, -29.26)
+Mover Mover23 (CloseHerbology) reached key 0 at (-1.63, 0.00, -30.07)
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.777, 1.130, 21.046) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-62.814, 2.350, -0.175) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND Hagrid0 step root=(84.761, -4.966, 52.781) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.767, 1.130, 21.554) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-61.548, 2.350, -0.962) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND Hagrid0 step root=(85.140, -4.966, 52.784) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+Scene check Grounds_hub #1 finish LevelStart_GroundsHub_GState040.int frame=95 time=1.71 state=GState040 playerCaptures=0
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.757, 1.130, 22.096) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-60.361, 2.350, -1.699) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND Hagrid0 step root=(85.496, -4.966, 52.786) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+Hedwig Hedwig0 follows HedwigSpline: InterpolationPoint0 -> InterpolationPoint1
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.747, 1.130, 22.603) sole=0.000 support=Map geometry@0.000 fall=0.000
+MECH WAIT health=100 pos=(-58.70, 2.37, 1.96)
+MECH CMD tp 38.072 7.36 -0.019 pos=(-58.70, 2.37, 1.96)
+MECH CMD wait 0.25 pos=(38.07, 7.36, -0.02)
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-58.999, 2.350, -1.989) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND Hagrid0 step root=(85.875, -4.966, 52.789) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.737, 1.130, 23.111) sole=0.000 support=Map geometry@0.000 fall=0.000
+MECH CMD lookat 34.0 7.0 -0.019 pos=(38.07, 7.65, -0.02)
+MECH LOOKAT (34.00, 7.00, -0.02) yaw=-90.0 pitch=-26.7
+MECH CMD pos pos=(38.07, 7.65, -0.02)
+MECH POS (38.072, 7.649, -0.019) ground=True
+MECH CMD npc CreatureGenerator15_ 33 pos=(38.07, 7.65, -0.02)
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-57.614, 2.350, -1.807) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND Hagrid0 step root=(86.231, -4.966, 52.792) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.726, 1.130, 23.619) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-56.137, 2.350, -1.612) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND Hagrid0 step root=(86.610, -4.966, 52.795) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.716, 1.130, 24.127) sole=0.000 support=Map geometry@0.000 fall=0.000
+Pig Pig1 played Critters_sfx.Pig_snort02
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-54.751, 2.350, -1.430) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND Hagrid0 step root=(86.966, -4.966, 52.797) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.706, 1.130, 24.635) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-53.366, 2.350, -1.248) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND Hagrid0 step root=(87.321, -4.966, 52.800) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.696, 1.130, 25.177) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(87.677, -4.966, 52.803) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.686, 1.130, 25.685) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(88.033, -4.966, 52.805) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.676, 1.130, 26.193) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(88.412, -4.966, 52.808) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 waypoint-unresolved root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 waypoint root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.665, 1.130, 26.735) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(88.767, -4.966, 52.811) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.654, 1.130, 27.276) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 waypoint-unresolved root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 waypoint root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(89.147, -4.966, 52.814) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.644, 1.130, 27.784) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(89.526, -4.966, 52.817) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.633, 1.130, 28.326) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(89.905, -4.966, 52.819) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.623, 1.130, 28.834) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GMaleSly0 waypoint root=(-28.618, 1.130, 29.122) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(90.261, -4.966, 52.822) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.622, 1.130, 28.919) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 waypoint root=(90.327, -4.966, 52.823) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(90.582, -4.966, 52.996) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.632, 1.130, 28.411) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(90.895, -4.966, 53.209) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.642, 1.130, 27.870) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(91.190, -4.966, 53.408) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.653, 1.130, 27.362) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(91.503, -4.966, 53.622) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.663, 1.130, 26.820) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(91.817, -4.966, 53.835) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.674, 1.130, 26.278) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(92.111, -4.966, 54.034) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.684, 1.130, 25.770) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(92.406, -4.966, 54.234) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.694, 1.130, 25.262) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(92.700, -4.966, 54.434) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.704, 1.130, 24.754) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(93.014, -4.966, 54.647) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.715, 1.130, 24.213) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(93.308, -4.966, 54.847) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.725, 1.130, 23.705) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(93.602, -4.966, 55.047) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.735, 1.130, 23.197) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(93.916, -4.966, 55.260) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.746, 1.130, 22.655) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(94.210, -4.966, 55.459) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.756, 1.130, 22.147) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(94.504, -4.966, 55.659) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.766, 1.130, 21.639) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(94.798, -4.966, 55.859) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.776, 1.130, 21.131) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(95.112, -4.966, 56.072) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.786, 1.130, 20.589) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(95.426, -4.966, 56.285) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.797, 1.130, 20.048) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 waypoint root=(-28.797, 1.130, 20.030) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.788, 1.130, 20.504) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(95.720, -4.966, 56.485) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.777, 1.130, 21.046) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(96.034, -4.966, 56.698) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.767, 1.130, 21.554) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(96.328, -4.966, 56.898) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.757, 1.130, 22.096) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(96.642, -4.966, 57.111) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.747, 1.130, 22.603) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(96.936, -4.966, 57.311) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.737, 1.130, 23.111) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(97.230, -4.966, 57.511) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.726, 1.130, 23.619) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(97.524, -4.966, 57.710) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.716, 1.130, 24.161) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(97.838, -4.966, 57.923) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.706, 1.130, 24.669) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(98.132, -4.966, 58.123) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.696, 1.130, 25.177) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(98.427, -4.966, 58.323) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.686, 1.130, 25.685) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(98.721, -4.966, 58.523) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 waypoint root=(98.857, -4.966, 58.615) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(98.970, -4.966, 58.796) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.675, 1.130, 26.227) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(99.171, -4.966, 59.117) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.664, 1.130, 26.768) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(99.360, -4.966, 59.419) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.654, 1.130, 27.276) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(99.549, -4.966, 59.720) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.644, 1.130, 27.784) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(99.750, -4.966, 60.041) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.633, 1.130, 28.326) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 waypoint-unresolved root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 waypoint root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(99.939, -4.966, 60.343) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.623, 1.130, 28.834) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 waypoint root=(-28.618, 1.130, 29.122) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 waypoint-unresolved root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf1 waypoint root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.622, 1.130, 28.919) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(100.128, -4.966, 60.644) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.632, 1.130, 28.378) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(100.329, -4.966, 60.965) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.643, 1.130, 27.836) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(100.531, -4.966, 61.287) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.654, 1.130, 27.294) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(100.732, -4.966, 61.608) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.665, 1.130, 26.752) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(100.933, -4.966, 61.930) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.675, 1.130, 26.210) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(101.135, -4.966, 62.251) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.685, 1.130, 25.703) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(101.323, -4.966, 62.553) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.695, 1.130, 25.195) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(101.512, -4.966, 62.854) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.706, 1.130, 24.653) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(101.714, -4.966, 63.175) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.717, 1.130, 24.111) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(101.915, -4.966, 63.497) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.727, 1.130, 23.603) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(102.104, -4.966, 63.798) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.737, 1.130, 23.095) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(102.293, -4.966, 64.100) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.748, 1.130, 22.553) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(102.494, -4.966, 64.421) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.758, 1.130, 22.046) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(102.683, -4.966, 64.722) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.768, 1.130, 21.538) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(102.872, -4.966, 65.024) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.778, 1.130, 20.996) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(103.073, -4.966, 65.345) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.788, 1.130, 20.488) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(103.262, -4.966, 65.647) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 waypoint root=(-28.797, 1.130, 20.030) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.797, 1.130, 20.064) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(103.451, -4.966, 65.948) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.787, 1.130, 20.572) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(103.639, -4.966, 66.249) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.777, 1.130, 21.080) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(103.828, -4.966, 66.551) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.767, 1.130, 21.588) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(104.017, -4.966, 66.852) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.756, 1.130, 22.129) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(104.218, -4.966, 67.173) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.746, 1.130, 22.637) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(104.407, -4.966, 67.475) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.736, 1.130, 23.145) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(104.596, -4.966, 67.776) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.725, 1.130, 23.687) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(104.797, -4.966, 68.098) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+Hedwig Hedwig0 reached InterpolationPoint1 at (-41.86, 21.80, -46.63)
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.715, 1.130, 24.195) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(104.986, -4.966, 68.399) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.705, 1.130, 24.703) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(105.175, -4.966, 68.700) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.694, 1.130, 25.245) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(105.376, -4.966, 69.022) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.684, 1.130, 25.753) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND Hagrid0 step root=(105.565, -4.966, 69.323) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND Hagrid0 waypoint root=(105.569, -4.966, 69.330) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(105.290, -4.966, 69.550) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.674, 1.130, 26.294) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(105.011, -4.966, 69.771) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.664, 1.130, 26.802) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(104.732, -4.966, 69.991) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.654, 1.130, 27.310) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(104.434, -4.966, 70.226) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.643, 1.130, 27.852) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(104.137, -4.966, 70.461) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.632, 1.130, 28.394) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPC spawn CreatureGenerator15 CreatureGenerator15_GOldMaleRav1_0 class=GOldMaleRav1 at=(60.271, 7.048, -0.324)
+MECH NPC target CreatureGenerator15_GOldMaleRav1_0 at=(60.271, 7.633, -0.324)
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(60.178, 7.633, -0.323) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND Hagrid0 step root=(103.839, -4.966, 70.696) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.621, 1.130, 28.936) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 waypoint root=(-28.618, 1.130, 29.122) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(58.780, 7.633, -0.304) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.624, 1.130, 28.818) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(103.560, -4.966, 70.917) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(57.291, 7.633, -0.283) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.634, 1.130, 28.310) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(103.281, -4.966, 71.137) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(55.894, 7.633, -0.264) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.644, 1.130, 27.802) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(103.002, -4.966, 71.358) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(54.497, 7.633, -0.245) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.655, 1.130, 27.260) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(102.704, -4.966, 71.593) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(53.100, 7.633, -0.226) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.665, 1.130, 26.718) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(102.407, -4.966, 71.828) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(51.610, 7.633, -0.205) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.675, 1.130, 26.210) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(102.127, -4.966, 72.048) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(50.213, 7.633, -0.186) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.685, 1.130, 25.702) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(101.848, -4.966, 72.269) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPC bump CreatureGenerator15_GOldMaleRav1_0 set=Omr_Hub4Bump line=PC_OMR_BUMPLINES_294
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.696, 1.130, 25.161) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(101.551, -4.966, 72.504) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.706, 1.130, 24.653) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(101.272, -4.966, 72.724) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.717, 1.130, 24.111) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(100.974, -4.966, 72.959) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.727, 1.130, 23.569) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(100.676, -4.966, 73.195) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.738, 1.130, 23.027) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(100.379, -4.966, 73.430) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(49.003, 7.633, -0.169) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.748, 1.130, 22.519) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(100.100, -4.966, 73.650) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(47.606, 7.633, -0.150) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(46.209, 7.633, -0.131) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.759, 1.130, 21.978) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(99.802, -4.966, 73.885) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(44.812, 7.633, -0.112) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.769, 1.130, 21.470) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(99.523, -4.966, 74.106) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(43.322, 7.633, -0.091) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.780, 1.130, 20.928) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(99.225, -4.966, 74.341) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(41.925, 7.633, -0.072) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.790, 1.130, 20.420) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(98.946, -4.966, 74.561) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 waypoint root=(-28.797, 1.130, 20.030) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(40.435, 7.633, -0.052) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.795, 1.130, 20.165) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(98.648, -4.966, 74.796) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(39.038, 7.633, -0.033) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.785, 1.130, 20.673) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(98.369, -4.966, 75.017) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPC spawn CreatureGenerator26 CreatureGenerator26_GOldMaleGry2_0 class=GOldMaleGry2 at=(75.815, -5.992, 78.277)
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.615, 7.633, -0.113) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.774, 1.130, 21.215) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(98.072, -4.966, 75.252) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPC bump CreatureGenerator15_GOldMaleRav1_0 set=Omr_Hub4Bump line=PC_OMR_BUMPLINES_299
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.764, 1.130, 21.723) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(97.793, -4.966, 75.472) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.753, 1.130, 22.265) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(97.495, -4.966, 75.707) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.743, 1.130, 22.773) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(97.216, -4.966, 75.928) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.733, 1.130, 23.314) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(96.918, -4.966, 76.163) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPC spawn CreatureGenerator15 CreatureGenerator15_GMaleHuf2_1 class=GMaleHuf2 at=(60.271, 7.048, -0.324)
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(60.178, 7.633, -0.323) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.722, 1.130, 23.822) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(96.639, -4.966, 76.383) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(58.688, 7.633, -0.302) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.712, 1.130, 24.330) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(96.360, -4.966, 76.604) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(57.291, 7.633, -0.283) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.702, 1.130, 24.838) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(96.081, -4.966, 76.824) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(55.894, 7.633, -0.264) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.692, 1.130, 25.380) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(95.783, -4.966, 77.059) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(54.497, 7.633, -0.245) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.681, 1.130, 25.922) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(95.486, -4.966, 77.294) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(53.007, 7.633, -0.224) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.670, 1.130, 26.464) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(95.188, -4.966, 77.529) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(51.610, 7.633, -0.205) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.660, 1.130, 26.972) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(94.909, -4.966, 77.750) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(50.213, 7.633, -0.186) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.650, 1.130, 27.513) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(94.611, -4.966, 77.985) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(48.723, 7.633, -0.166) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.639, 1.130, 28.021) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(94.332, -4.966, 78.205) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(47.326, 7.633, -0.146) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.629, 1.130, 28.563) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(94.035, -4.966, 78.441) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(45.836, 7.633, -0.126) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.619, 1.130, 29.071) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(93.756, -4.966, 78.661) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 waypoint root=(-28.618, 1.130, 29.122) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(44.439, 7.633, -0.107) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.627, 1.130, 28.648) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(93.458, -4.966, 78.896) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(42.949, 7.633, -0.086) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.638, 1.130, 28.107) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(93.160, -4.966, 79.131) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(41.552, 7.633, -0.067) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.648, 1.130, 27.565) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(92.863, -4.966, 79.366) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(40.062, 7.633, -0.047) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.659, 1.130, 27.023) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(92.565, -4.966, 79.601) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPC bump CreatureGenerator15_GMaleHuf2_1 set=Gmh_Hub4Bump line=PC_GMH_BUMPLINES_950
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.669, 1.130, 26.515) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(92.286, -4.966, 79.822) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.680, 1.130, 25.973) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(91.988, -4.966, 80.057) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.690, 1.130, 25.465) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(91.709, -4.966, 80.277) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.701, 1.130, 24.924) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(91.411, -4.966, 80.513) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.711, 1.130, 24.382) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(91.114, -4.966, 80.748) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.722, 1.130, 23.840) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(90.816, -4.966, 80.983) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.733, 1.130, 23.298) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(90.518, -4.966, 81.218) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.743, 1.130, 22.790) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(90.239, -4.966, 81.438) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+MECH NPC finish CreatureGenerator15_GOldMaleRav1_0 player=(38.180, 7.649, -0.093) grounded=True
+MECH CMD shot grounds-ambient-lane pos=(38.18, 7.65, -0.09)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j8uiipae\grounds-ambient-lane.png
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+MECH CMD pos pos=(38.18, 7.65, -0.09)
+MECH POS (38.180, 7.649, -0.093) ground=True
+MECH CMD wait 2 pos=(38.18, 7.65, -0.09)
+MECH WAIT health=100 pos=(38.18, 7.65, -0.09)
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.754, 1.130, 22.249) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(89.942, -4.966, 81.673) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.764, 1.130, 21.707) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(89.644, -4.966, 81.909) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.774, 1.130, 21.199) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(89.365, -4.966, 82.129) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+Gnome collected bean, held=1
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.784, 1.130, 20.691) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(89.086, -4.966, 82.349) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.794, 1.130, 20.183) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(88.807, -4.966, 82.570) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GMaleSly0 waypoint root=(-28.797, 1.130, 20.030) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.790, 1.130, 20.402) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(88.509, -4.966, 82.805) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.780, 1.130, 20.910) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(88.230, -4.966, 83.025) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(38.852, 7.633, -0.030) sole=6.502 support=Map geometry@6.502 fall=0.000
+NPCGROUND CreatureGenerator15_GOldMaleRav1_0 step root=(37.342, 7.226, -0.170) sole=6.096 support=Map geometry@6.096 fall=0.000
+Gnome collected bean, held=2
+NPCGROUND CreatureGenerator3_GOldMaleSly1_0 step root=(-52.350, 1.943, -1.114) sole=0.813 support=Map geometry@0.813 fall=0.000
+NPCGROUND CreatureGenerator26_GOldMaleGry2_0 step root=(75.815, -5.992, 78.277) sole=-7.122 support=none fall=0.000
+NPCGROUND GMaleSly0 step root=(-28.770, 1.130, 21.418) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND Hagrid0 step root=(87.951, -4.966, 83.246) sole=-6.502 support=Map geometry@-6.502 fall=0.000
+NPCGROUND GFemHuf1 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND GFemHuf0 step root=(-56.818, 0.511, -30.237) sole=-0.620 support=none fall=0.000
+NPCGROUND CreatureGenerator15_GMaleHuf2_1 step root=(37.524, 7.633, -0.132) sole=6.502 support=Map geometry@6.502 fall=0.000
+MECH WAIT health=100 pos=(37.96, 7.65, -0.85)
+MECH CMD stop pos=(37.96, 7.65, -0.85)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

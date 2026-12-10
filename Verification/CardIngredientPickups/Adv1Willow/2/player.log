@@ -1,0 +1,55 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.074 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+UnloadTime: 0.544000 ms
+Campaign build 2026-12-09 01:15:10 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 2112 mapped surfaces, 512x1024 atlas, 271800 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Adv1Willow.unr in GState000
+MECH MAP Adv1Willow.unr state=GState000
+MECH CMD wait .50 pos=(6.65, -11.54, 23.93)
+MECH CMD tp -73.575532 -5.402962 19.534682 pos=(6.65, -11.86, 23.93)
+MECH CMD lookat -71.575532 -5.902962 19.534682 pos=(-73.58, -5.40, 19.53)
+MECH LOOKAT (-71.58, -5.90, 19.53) yaw=90.0 pitch=-43.5
+MECH CMD shot 0-before pos=(-73.58, -5.40, 19.53)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-cards-hdv_uwlf\0-before.png
+MECH CMD tp -71.575532 -5.722962 19.534682 pos=(-73.58, -5.40, 19.53)
+MECH CMD wait .06 pos=(-71.58, -5.72, 19.53)
+MECH CMD shot 0-flight pos=(-71.58, -5.36, 19.53)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-cards-hdv_uwlf\0-flight.png
+MECH CMD wait .45 pos=(-71.58, -5.36, 19.53)
+Collected wizard card WCStarkey1 #7
+MECH CMD shot 0-after pos=(-71.58, -5.36, 19.53)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-cards-hdv_uwlf\0-after.png
+MECH CMD stop pos=(-71.58, -5.36, 19.53)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

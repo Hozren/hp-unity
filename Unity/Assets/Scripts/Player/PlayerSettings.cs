@@ -5,81 +5,154 @@ using UnityEngine;
 
 namespace Hp2.Player
 {
-    // Runtime mirror of the small set of User.ini options that change gameplay.
-    // The original reads these from Documents\Harry Potter II\User.ini and falls
-    // back to System\DefUser.ini (the shipped defaults).
     internal static class PlayerSettings
     {
+        private const string WindowsClient = "WinDrv.WindowsClient";
+        private const string OpenAL = "ALAudio.ALAudioSubsystem";
+        private const string LegacyAudio = "Audio.GenericAudioSubsystem";
+        private const string Pawn = "Engine.PlayerPawn";
+        private const string Hud = "Engine.HUD";
+        private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
+        private static GameIni game, user;
+        private static string audioSection;
+
         internal static bool Loaded { get; private set; }
         internal static bool Crosshair { get; private set; }
         internal static bool AutoAim { get; private set; } = true;
         internal static bool MoveWhileCasting { get; private set; }
         internal static float FieldOfView { get; private set; } = 90f;
+        internal static float SoundGain { get; private set; } = 1f;
+        internal static float MusicGain { get; private set; } = 1f;
+        internal static float MouseGain { get; private set; } = 1f;
+        internal static bool InvertMouse { get; private set; }
+        internal static string SaveError { get; private set; }
 
         internal static void Load(string gameData)
         {
             if (Loaded) return;
-            string config = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-                "Harry Potter II", "User.ini");
-            string defaults = Path.Combine(gameData ?? string.Empty, "System", "DefUser.ini");
-            if (!File.Exists(config)) config = defaults;
-            try
-            {
-                if (File.Exists(defaults))
-                    foreach (string line in File.ReadLines(defaults))
-                        if (line.TrimStart().StartsWith("DesiredFOV=", StringComparison.OrdinalIgnoreCase) &&
-                            float.TryParse(line.Substring(line.IndexOf('=') + 1), NumberStyles.Float,
-                                CultureInfo.InvariantCulture, out float fov) && fov > 1f && fov < 179f)
-                            FieldOfView = fov;
-                if (File.Exists(config))
-                    foreach (var raw in File.ReadLines(config))
-                    {
-                        string line = raw.Trim();
-                        int split = line.IndexOf('=');
-                        if (split <= 0) continue;
-                        string key = line.Substring(0, split).Trim();
-                        string value = line.Substring(split + 1).Trim();
-                        if (key.Equals("Crosshair", StringComparison.OrdinalIgnoreCase)) Crosshair = Bool(value, false);
-                        else if (key.Equals("MyAutoAim", StringComparison.OrdinalIgnoreCase)) AutoAim = Bool(value, true);
-                        else if (key.Equals("bMoveWhileCasting", StringComparison.OrdinalIgnoreCase)) MoveWhileCasting = Bool(value, false);
-                    }
-            }
-            catch (Exception error) { UnityEngine.Debug.LogWarning("User.ini: " + error.Message); }
-            Crosshair = PlayerPrefs.GetInt("HP2.Crosshair", Crosshair ? 1 : 0) != 0;
-            AutoAim = PlayerPrefs.GetInt("HP2.AutoAim", AutoAim ? 1 : 0) != 0;
-            FieldOfView = PlayerPrefs.GetFloat("HP2.FieldOfView", FieldOfView);
+            string config = CampaignPlayer.Option("--config-dir") ?? Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Harry Potter II");
+            config = Path.GetFullPath(config);
+            string system = Path.Combine(gameData ?? "", "System");
+            game = new GameIni(Path.Combine(config, "Game.ini"), Path.Combine(system, "Default.ini"));
+            user = new GameIni(Path.Combine(config, "User.ini"), Path.Combine(system, "DefUser.ini"));
+
+            audioSection = string.Equals(game.Get("Engine.Engine", "AudioDevice"), LegacyAudio,
+                StringComparison.OrdinalIgnoreCase) ? LegacyAudio : OpenAL;
+            SoundGain = LoadVolume("SoundVolume");
+            MusicGain = LoadVolume("MusicVolume");
+            MouseGain = Mathf.Clamp(Number(user, Pawn, "MouseSensitivity", 5f) / 5f, .2f, 2f);
+            InvertMouse = Flag(user, Pawn, "bInvertMouse", false);
+            Crosshair = Flag(user, Hud, "Crosshair", false);
+            AutoAim = Flag(user, Pawn, "MyAutoAim", true);
+            MoveWhileCasting = Flag(user, "HGame.Harry", "bMoveWhileCasting", false);
+            float angle = Number(user, Pawn, "DesiredFOV", 90f);
+            if (angle > 1f && angle < 179f) FieldOfView = angle;
             Loaded = true;
-            UnityEngine.Debug.Log($"User settings: Crosshair={(Crosshair ? 1 : 0)} MyAutoAim={(AutoAim ? 1 : 0)} " +
-                $"bMoveWhileCasting={(MoveWhileCasting ? "True" : "False")}");
+            Debug.Log($"User settings: Crosshair={(Crosshair ? 1 : 0)} MyAutoAim={(AutoAim ? 1 : 0)} " +
+                $"bMoveWhileCasting={MoveWhileCasting}");
+            Debug.Log(FormattableString.Invariant(
+                $"INI settings: sound={SoundGain:0.##} music={MusicGain:0.##} sensitivity={MouseGain:0.##} invert={InvertMouse} fov={FieldOfView:0.##}"));
+        }
+
+        internal static FullScreenMode FullscreenMode => Flag(game, WindowsClient, "BorderlessFullscreen", true)
+            ? FullScreenMode.FullScreenWindow : FullScreenMode.ExclusiveFullScreen;
+
+        private static string Viewport(FullScreenMode mode) =>
+            mode == FullScreenMode.Windowed ? "WindowedViewport" : "FullscreenViewport";
+
+        internal static FullScreenMode LoadDisplayMode() =>
+            Flag(game, WindowsClient, "StartupFullscreen", Screen.fullScreenMode != FullScreenMode.Windowed)
+                ? FullscreenMode : FullScreenMode.Windowed;
+
+        internal static Vector2Int LoadDisplaySize(FullScreenMode mode, Vector2Int fallback)
+        {
+            string viewport = Viewport(mode);
+            return new Vector2Int(Dimension(viewport + "X", fallback.x), Dimension(viewport + "Y", fallback.y));
+        }
+
+        internal static bool SaveDisplay(Vector2Int size, FullScreenMode mode)
+        {
+            string viewport = Viewport(mode);
+            var width = (viewport + "X", size.x.ToString(Invariant));
+            var height = (viewport + "Y", size.y.ToString(Invariant));
+            if (mode == FullScreenMode.Windowed)
+                return Save(game, WindowsClient, ("StartupFullscreen", "False"), width, height);
+            return Save(game, WindowsClient, ("StartupFullscreen", "True"), width, height,
+                ("BorderlessFullscreen", (mode != FullScreenMode.ExclusiveFullScreen).ToString()));
         }
 
         internal static void SetCrosshair(bool value)
         {
-            Crosshair = value;
-            PlayerPrefs.SetInt("HP2.Crosshair", value ? 1 : 0);
-            PlayerPrefs.Save();
+            if (Save(user, Hud, ("Crosshair", value ? "1" : "0"))) Crosshair = value;
         }
 
         internal static void SetAutoAim(bool value)
         {
-            AutoAim = value;
-            PlayerPrefs.SetInt("HP2.AutoAim", value ? 1 : 0);
-            PlayerPrefs.Save();
+            if (Save(user, Pawn, ("MyAutoAim", value ? "1" : "0"))) AutoAim = value;
         }
 
         internal static void SetFieldOfView(float value)
         {
-            FieldOfView = value;
-            PlayerPrefs.SetFloat("HP2.FieldOfView", value);
-            PlayerPrefs.Save();
+            if (Save(user, Pawn, ("DesiredFOV", Format(value)), ("DefaultFOV", Format(value)))) FieldOfView = value;
         }
 
-        private static bool Bool(string value, bool fallback)
+        internal static void SetMouseGain(float gain)
         {
-            if (bool.TryParse(value, out bool parsed)) return parsed;
-            if (int.TryParse(value, out int number)) return number != 0;
-            return fallback;
+            if (Save(user, Pawn, ("MouseSensitivity", Format(gain * 5f)))) MouseGain = gain;
+        }
+
+        internal static void SetInvertMouse(bool invert)
+        {
+            if (Save(user, Pawn, ("bInvertMouse", invert.ToString()))) InvertMouse = invert;
+        }
+
+        internal static void SetSoundGain(float gain)
+        {
+            if (SaveVolume("SoundVolume", gain)) SoundGain = LoadVolume("SoundVolume");
+        }
+
+        internal static void SetMusicGain(float gain)
+        {
+            if (SaveVolume("MusicVolume", gain)) MusicGain = LoadVolume("MusicVolume");
+        }
+
+        private static float AudioScale => audioSection == LegacyAudio ? 255f : 1f;
+        private static float LoadVolume(string key) => Mathf.Clamp01(Number(game, audioSection, key, AudioScale) / AudioScale);
+        private static bool SaveVolume(string key, float gain) => Save(game, audioSection,
+            (key, audioSection == LegacyAudio ? Mathf.RoundToInt(gain * AudioScale).ToString(Invariant) : Format(gain)));
+
+        private static string Format(float value) => value.ToString("0.####", Invariant);
+
+        private static int Dimension(string key, int fallback) =>
+            int.TryParse(game.Get(WindowsClient, key), NumberStyles.Integer, Invariant, out int value) && value > 0
+                ? value : fallback;
+
+        private static float Number(GameIni ini, string section, string key, float fallback) =>
+            float.TryParse(ini.Get(section, key), NumberStyles.Float, Invariant, out float value) &&
+            !float.IsNaN(value) && !float.IsInfinity(value) ? value : fallback;
+
+        private static bool Flag(GameIni ini, string section, string key, bool fallback)
+        {
+            string value = ini.Get(section, key);
+            if (bool.TryParse(value, out bool flag)) return flag;
+            return int.TryParse(value, NumberStyles.Integer, Invariant, out int number) ? number != 0 : fallback;
+        }
+
+        private static bool Save(GameIni ini, string section, params (string key, string value)[] updates)
+        {
+            try
+            {
+                ini.Set(section, updates);
+                SaveError = null;
+                return true;
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+            {
+                SaveError = "Не удалось сохранить настройки";
+                Debug.LogWarning(error);
+                return false;
+            }
         }
     }
 }

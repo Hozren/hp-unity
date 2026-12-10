@@ -60,6 +60,7 @@ namespace Hp2.Preview
 
         private void Update()
         {
+            if (Hp2.Player.CampaignPauseMenu.DebugOpen) return;
             if (picking || waking || !player || !player.enabled || !body || !body.enabled) return;
             if (!TriggerVolume.Overlaps(data, body.transform.TransformPoint(body.center), body.radius + body.skinWidth, body.height * .5f)) return;
             var visual = player.GetComponent<PlayableHarryVisual>();

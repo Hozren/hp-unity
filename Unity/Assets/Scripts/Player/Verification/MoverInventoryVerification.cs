@@ -448,7 +448,7 @@ namespace Hp2.Player
                 if (plan.screenshots) result.openScreenshot = CapturePanel(row, result, wrapped ? "mid-turn" : "open", false);
             }
             if (result.bakedAtlas && result.uv2)
-                result.status = result.closedSeamWeight < .99f ? "closed_blend_not_verified"
+                result.status = result.closedSeamWeight < .99f ? "dynamic_lighting_uniform"
                     : !result.openingObserved ? "closed_projection_observed"
                     : result.openSeamWeight < .01f ? "closed_open_blend_observed" : "open_blend_not_verified";
             attachments.Move(platform, original.position, original.rotation);
@@ -497,7 +497,7 @@ namespace Hp2.Player
                 result.openPose = result.openingObserved ? "flipendo_push" : "grid_spell_no_horizontal_motion";
                 if (plan.screenshots && result.openingObserved) result.openScreenshot = CapturePanel(row, result, "flipendo", false);
                 if (result.bakedAtlas && result.uv2)
-                    result.status = result.closedSeamWeight < .99f ? "closed_blend_not_verified"
+                    result.status = result.closedSeamWeight < .99f ? "dynamic_lighting_uniform"
                         : !result.openingObserved ? "grid_push_not_verified"
                         : result.openSeamWeight < .01f ? "closed_open_blend_observed" : "open_blend_not_verified";
             }

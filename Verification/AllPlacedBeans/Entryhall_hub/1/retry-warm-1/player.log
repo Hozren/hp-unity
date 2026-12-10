@@ -1,0 +1,81 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-013915/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-013915/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-013915/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.072 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+UnloadTime: 0.314700 ms
+Campaign build 2026-12-09 01:39:15 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6035 mapped surfaces, 1024x512 atlas, 245555 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+HOUSEPNTS Grifpnt house=0 center=(-25.603, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS SlythPnt house=3 center=(-30.074, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS HuffPnt house=2 center=(-21.133, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS RavePnt house=1 center=(-34.544, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+Loaded campaign slot 6: Entryhall_hub.unr
+Diffindo obstacles loaded: 4
+MECH MAP Entryhall_hub.unr state=GState000
+MECH CMD wait .65 pos=(-50.83, 5.78, -21.95)
+MECH CMD beans pos=(-50.83, 5.71, -21.95)
+MECH BEANS 0
+MECH CMD lookat -52.83200 5.28320 -21.94560 pos=(-50.83, 5.71, -21.95)
+MECH LOOKAT (-52.83, 5.28, -21.95) yaw=-90.0 pitch=-42.4
+MECH CMD shot first-before pos=(-50.83, 5.71, -21.95)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-placed-beans-mubqo4ag\first-before.png
+MECH CMD tp -52.832000 5.463200 -21.945600 pos=(-50.83, 5.71, -21.95)
+MECH CMD wait .135 pos=(-52.83, 5.46, -21.95)
+Pickup HUD wall handoff Jellybean0
+MECH CMD shot first-flight pos=(-52.83, 6.02, -21.95)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-placed-beans-mubqo4ag\first-flight.png
+MECH CMD tp -58.521600 15.216800 -30.073600 pos=(-52.83, 6.02, -21.95)
+MECH CMD wait .135 pos=(-58.52, 15.22, -30.07)
+Pickup flight Entryhall_hub/Jellybean0 destination=2 elapsed=0.250 displacement=4.253
+Collected Entryhall_hub/Jellybean0, beans=1
+Pickup HUD wall handoff Jellybean35
+MECH CMD tp -8.882449 0.195199 -58.537425 pos=(-58.52, 15.78, -30.07)
+MECH CMD wait .135 pos=(-8.88, 0.20, -58.54)
+Pickup flight Entryhall_hub/Jellybean35 destination=2 elapsed=0.250 displacement=4.252
+Collected Entryhall_hub/Jellybean35, beans=2
+MECH CMD wait .6 pos=(-8.88, -0.32, -58.54)
+Pickup HUD wall handoff Jellybean70
+Pickup flight Entryhall_hub/Jellybean70 destination=2 elapsed=0.250 displacement=4.253
+Collected Entryhall_hub/Jellybean70, beans=3
+Pickup HUD wall handoff Jellybean71
+Pickup flight Entryhall_hub/Jellybean71 destination=2 elapsed=0.250 displacement=4.898
+Collected Entryhall_hub/Jellybean71, beans=4
+Pickup HUD wall handoff Jellybean72
+Pickup flight Entryhall_hub/Jellybean72 destination=2 elapsed=0.250 displacement=4.857
+Collected Entryhall_hub/Jellybean72, beans=5
+Pickup HUD wall handoff Jellybean73
+MECH CMD beans pos=(-8.88, -5.36, -58.54)
+MECH BEANS 5
+MECH CMD stop pos=(-8.88, -5.36, -58.54)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

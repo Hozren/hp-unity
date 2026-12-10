@@ -75,6 +75,23 @@ namespace Hp2.Spells
         private bool aiming;
         public bool ReplayInput { get; set; }
         private Target locked;
+        private GnomeAI carriedGnome;
+        internal GnomeHabitat Gnomes { get; private set; }
+        internal bool CarryingGnome => carriedGnome;
+
+        internal bool TryCarryGnome(GnomeAI gnome)
+        {
+            if ((carriedGnome && carriedGnome != gnome) || (imps && imps.IsCarrying)) return false;
+            carriedGnome = gnome;
+            return true;
+        }
+
+        internal bool ReleaseGnome(GnomeAI gnome)
+        {
+            if (carriedGnome != gnome) return false;
+            carriedGnome = null;
+            return true;
+        }
         private SpellVisuals visuals;
         private SpellObjectLumos lumos;
         private SpellCursorFx cursor;
@@ -135,6 +152,7 @@ namespace Hp2.Spells
             SpellObjectLumos.Install(map, root, caster, dispatch, stateAtLoad);
             caster.lumos = root.GetComponent<SpellObjectLumos>();
             caster.spongify = SpongifyPads.Install(map, root, caster, stateAtLoad);
+            caster.Gnomes = new GnomeHabitat(map, root, caster.actorSettings, stateAtLoad, dispatch);
             caster.imps = ImpEncounters.Install(map,root,caster,caster.actorSettings,stateAtLoad,dispatch);
             caster.basilisk = BasiliskEncounter.Install(map,root,caster.actorSettings,dispatch);
             caster.aragog = AragogEncounter.Install(map,root,caster,caster.actorSettings,stateAtLoad,dispatch);
@@ -270,7 +288,8 @@ namespace Hp2.Spells
                 locked = null;
                 return;
             }
-            if (imps && imps.CarryInput(press)) { aiming=false; locked=null; return; }
+            if ((carriedGnome && carriedGnome.CarryInput(press)) || (imps && imps.CarryInput(press)))
+            { aiming=false; locked=null; return; }
             if (playable && playable.UsingSword) { ApplySwordInput(press, release); return; }
             if (press) aiming = true;
             if (!aiming) return;
@@ -280,6 +299,16 @@ namespace Hp2.Spells
                 Launch(new Ray(tip, (locked.Position + locked.CursorOffset - tip).normalized), locked, Time.timeAsDouble);
             locked = null;
             aiming = false;
+        }
+
+        internal void CancelPlayerAim()
+        {
+            aiming = false;
+            locked = null;
+            if (movement) movement.Casting = false;
+            if (cursor != null) cursor.Set(false, false, transform.position);
+            CancelSwordCharge();
+            if (duel) duel.CancelPlayerCharge();
         }
 
         private void OnGUI()
@@ -459,7 +488,7 @@ namespace Hp2.Spells
             {
                 var p = target.Data;
                 if (!target.Available || !p.ProjTarget || !p.CollideActors ||
-                    !state.KnowsSpell(p.VulnerableToSpell)) continue;
+                    !state.CanPlayerCast(p.VulnerableToSpell, state.KnowsSpell(p.VulnerableToSpell))) continue;
                 if (target.Brush)
                 {
                     if (target.Brush == wall && wallDistance <= distance) { closest = target; distance = wallDistance; }
@@ -483,7 +512,7 @@ namespace Hp2.Spells
                 {
                     var p = target.Data;
                     if (target.Brush || !target.Available || !p.ProjTarget || !p.CollideActors ||
-                        !state.KnowsSpell(p.VulnerableToSpell)) continue;
+                        !state.CanPlayerCast(p.VulnerableToSpell, state.KnowsSpell(p.VulnerableToSpell))) continue;
                     var pose = target.Pose;
                     if (p.HitJustFromFront && Vector3.Dot(ray.direction, pose.rotation * Vector3.forward) >= 0f) continue;
                     var toTarget = pose.position - ray.origin;

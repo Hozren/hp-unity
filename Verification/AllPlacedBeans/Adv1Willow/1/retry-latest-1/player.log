@@ -1,0 +1,140 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-013915/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-013915/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-013915/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.072 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+UnloadTime: 0.517400 ms
+Campaign build 2026-12-09 01:39:15 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 2112 mapped surfaces, 512x1024 atlas, 271800 shadow bytes
+MOUNT limit=2.4511
+Loaded campaign slot 6: Adv1Willow.unr
+MECH MAP Adv1Willow.unr state=GState000
+MECH CMD wait .65 pos=(-47.58, -8.03, 30.48)
+MECH CMD beans pos=(-47.52, -7.84, 30.54)
+MECH BEANS 0
+MECH CMD lookat -49.58080 -8.53440 30.48000 pos=(-47.52, -7.84, 30.54)
+MECH LOOKAT (-49.58, -8.53, 30.48) yaw=-91.8 pitch=-45.3
+MECH CMD shot first-before pos=(-47.52, -7.84, 30.54)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-placed-beans-ipwhdz1c\first-before.png
+MECH CMD tp -49.580800 -8.354400 30.480000 pos=(-47.52, -7.84, 30.54)
+MECH CMD wait .135 pos=(-49.58, -8.35, 30.48)
+Pickup HUD wall handoff GreenPurpleCheckerBean0
+MECH CMD shot first-flight pos=(-49.58, -7.79, 30.48)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-placed-beans-ipwhdz1c\first-flight.png
+MECH CMD tp -47.548800 -8.354400 28.448000 pos=(-49.58, -7.79, 30.48)
+MECH CMD wait .135 pos=(-47.55, -8.35, 28.45)
+Pickup HUD wall handoff RedBlackStripeBean0
+Pickup flight Adv1Willow/GreenPurpleCheckerBean0 destination=2 elapsed=0.250 displacement=4.229
+Collected Adv1Willow/GreenPurpleCheckerBean0, beans=1
+MECH CMD tp -40.640000 -8.354400 25.603200 pos=(-47.55, -7.79, 28.45)
+MECH CMD wait .135 pos=(-40.64, -8.35, 25.60)
+Pickup HUD wall handoff SpottedJellyBean0
+Pickup flight Adv1Willow/RedBlackStripeBean0 destination=2 elapsed=0.250 displacement=4.229
+Collected Adv1Willow/RedBlackStripeBean0, beans=2
+MECH CMD tp -37.412498 -8.354400 25.583057 pos=(-40.64, -7.79, 25.60)
+MECH CMD wait .135 pos=(-37.41, -8.35, 25.58)
+Pickup HUD wall handoff BlueJellyBean1
+Pickup flight Adv1Willow/SpottedJellyBean0 destination=2 elapsed=0.250 displacement=4.229
+Collected Adv1Willow/SpottedJellyBean0, beans=3
+MECH CMD tp -30.480000 -8.354400 28.448000 pos=(-37.41, -7.79, 25.58)
+MECH CMD wait .135 pos=(-30.48, -8.35, 28.45)
+Pickup HUD wall handoff GreenJellyBean1
+Pickup flight Adv1Willow/BlueJellyBean1 destination=2 elapsed=0.250 displacement=4.229
+Collected Adv1Willow/BlueJellyBean1, beans=4
+MECH CMD tp -28.447643 -8.354400 30.443373 pos=(-30.48, -7.79, 28.45)
+MECH CMD wait .135 pos=(-28.45, -8.35, 30.44)
+Pickup HUD wall handoff GreenPurpleCheckerBean1
+Pickup flight Adv1Willow/GreenJellyBean1 destination=2 elapsed=0.250 displacement=4.229
+Collected Adv1Willow/GreenJellyBean1, beans=5
+MECH CMD tp 47.394580 -12.070213 24.419973 pos=(-28.45, -7.79, 30.44)
+MECH CMD wait .135 pos=(47.39, -12.07, 24.42)
+Pickup flight Adv1Willow/GreenPurpleCheckerBean1 destination=2 elapsed=0.250 displacement=4.235
+Collected Adv1Willow/GreenPurpleCheckerBean1, beans=6
+MECH WAIT health=100 pos=(47.39, -12.52, 24.42)
+MECH CMD tp 45.196447 -12.070213 25.645644 pos=(47.39, -12.58, 24.42)
+MECH CMD wait .135 pos=(45.20, -12.07, 25.65)
+Pickup flight Adv1Willow/SpottedJellyBean6 destination=2 elapsed=0.250 displacement=4.244
+Collected Adv1Willow/SpottedJellyBean6, beans=7
+MECH CMD tp 49.181634 -12.070213 13.862208 pos=(45.20, -12.95, 25.65)
+MECH CMD wait .135 pos=(49.18, -12.07, 13.86)
+Pickup flight Adv1Willow/SpottedJellyBean7 destination=2 elapsed=0.250 displacement=4.192
+Collected Adv1Willow/SpottedJellyBean7, beans=8
+MECH CMD tp 49.987200 -12.418400 278.384000 pos=(49.18, -13.31, 13.86)
+MECH CMD wait .135 pos=(49.99, -12.42, 278.38)
+Pickup HUD wall handoff BlueJellyBean0
+Pickup flight Adv1Willow/SpottedJellyBean3 destination=2 elapsed=0.250 displacement=4.202
+Collected Adv1Willow/SpottedJellyBean3, beans=9
+Mover Mover35 (Block03) reached key 1 at (-23.98, -6.10, 39.01)
+MECH CMD tp 37.592000 -12.070217 242.024396 pos=(49.93, -11.86, 278.38)
+MECH CMD wait .135 pos=(37.59, -12.07, 242.02)
+Pickup flight Adv1Willow/BlueJellyBean0 destination=2 elapsed=0.250 displacement=4.216
+Collected Adv1Willow/BlueJellyBean0, beans=10
+Pickup HUD wall handoff BlueJellyBean2
+MECH CMD tp 40.843200 -12.070217 242.633996 pos=(37.59, -11.86, 242.02)
+MECH CMD wait .135 pos=(40.84, -12.07, 242.63)
+Pickup flight Adv1Willow/BlueJellyBean2 destination=2 elapsed=0.250 displacement=4.775
+Collected Adv1Willow/BlueJellyBean2, beans=11
+Pickup HUD wall handoff GreenJellyBean0
+MECH CMD tp 42.265600 -12.070217 246.291596 pos=(40.84, -11.86, 242.63)
+MECH CMD wait .135 pos=(42.27, -12.07, 246.29)
+Pickup flight Adv1Willow/GreenJellyBean0 destination=2 elapsed=0.250 displacement=4.262
+Collected Adv1Willow/GreenJellyBean0, beans=12
+MECH CMD tp 41.046400 -12.070217 249.999996 pos=(42.27, -11.86, 246.29)
+MECH CMD wait .135 pos=(41.05, -12.07, 250.00)
+Pickup HUD wall handoff SpottedJellyBean1
+Pickup flight Adv1Willow/GreenPurpleCheckerBean2 destination=2 elapsed=0.250 displacement=4.192
+Collected Adv1Willow/GreenPurpleCheckerBean2, beans=13
+MECH CMD tp 32.715200 -12.070217 246.494796 pos=(41.05, -11.86, 250.00)
+MECH CMD wait .135 pos=(32.72, -12.07, 246.49)
+Pickup flight Adv1Willow/SpottedJellyBean1 destination=2 elapsed=0.250 displacement=4.206
+Collected Adv1Willow/SpottedJellyBean1, beans=14
+Pickup HUD wall handoff RedBlackStripeBean1
+MECH CMD tp 34.016454 -12.070217 242.993168 pos=(32.72, -11.86, 246.49)
+MECH CMD wait .135 pos=(34.02, -12.07, 242.99)
+Pickup HUD wall handoff GreenPurpleCheckerBean3
+Pickup flight Adv1Willow/RedBlackStripeBean1 destination=2 elapsed=0.250 displacement=4.194
+Collected Adv1Willow/RedBlackStripeBean1, beans=15
+MECH CMD tp 30.680670 -12.070217 285.131570 pos=(34.02, -11.86, 242.99)
+MECH CMD wait .135 pos=(30.68, -12.07, 285.13)
+Pickup flight Adv1Willow/GreenPurpleCheckerBean3 destination=2 elapsed=0.250 displacement=4.207
+Collected Adv1Willow/GreenPurpleCheckerBean3, beans=16
+MECH CMD tp 28.482553 -12.070217 286.316638 pos=(30.68, -11.86, 285.13)
+MECH CMD wait .135 pos=(28.48, -12.07, 286.32)
+Pickup flight Adv1Willow/SpottedJellyBean2 destination=2 elapsed=0.250 displacement=4.218
+Collected Adv1Willow/SpottedJellyBean2, beans=17
+MECH WAIT health=100 pos=(28.48, -11.86, 286.32)
+MECH CMD wait .6 pos=(28.48, -11.86, 286.32)
+Pickup flight Adv1Willow/SpottedJellyBean4 destination=2 elapsed=0.250 displacement=4.225
+Collected Adv1Willow/SpottedJellyBean4, beans=18
+MECH CMD beans pos=(28.48, -11.86, 286.32)
+MECH BEANS 18
+MECH CMD stop pos=(28.48, -11.86, 286.32)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

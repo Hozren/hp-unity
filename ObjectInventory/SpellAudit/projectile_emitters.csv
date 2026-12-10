@@ -1,0 +1,69 @@
+﻿spell_class,effect_slot,emitter_class,emitter_export,port_route,texture,port_direct_texture,rate_base_rand,port_rate_min_max,lifetime_base_rand_s,port_lifetime_min_max_s,speed_base_rand_uu_s,port_speed_min_max_uu_s,size_width_base_rand_uu,port_size_min_max_uu,size_length_base_rand_uu,source_width_base_rand_uu,source_height_base_rand_uu,source_depth_base_rand_uu,alpha_start_base_rand,alpha_end_base_rand,size_end_scale_base_rand,spin_rate_base_rand,system_relative,velocity_relative,particles_max,port_max_particles,particles_alive,original_emitter_physics,damping,attraction,chaos,color_start_bytes_base_and_random,color_end_bytes_base_and_random
+baseSpell,wall_impact,DustCloud02_small,404,separate_actor_or_unresolved,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellFireSmall,flight,Crabfire,753,separate_actor_or_unresolved,Les_fire_01,,70 30,,1 1,,20 10,,8 4,,8 4,0 15,0 15,0 15,1 0,,0.1 0,-6 12,,,,,,,5,,2,FF80000080808000,FFC87D0000000000
+spellFireSmall,actor_impact,SmokeExplo_01,17,separate_actor_or_unresolved,Smoke4,,800 0,,1 1,,125 50,,15 0,,15 0,1 0,1 0,1 0,0.35 0,,10 0,-1 1,,,80,,,,3,-0.10000000149011612 -0.10000000149011612 -0.10000000149011612,,8080800080808000,0B09390000000000
+spellFireSmall,wall_impact,DustCloud02_small,404,separate_actor_or_unresolved,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellDuelExpelliarmus,actor_impact,Lumos_hit,298,replaced_at_player_shield,CandleF,,500 0,,1 1,,30 0,,1 2,,1 2,20 0,20 0,20 0,1 0,,0 10,-2 4,,,80,,,,,,1,FFFF010000000000,B997FF0000000000
+spellDuelExpelliarmus,wall_impact,DustCloud02_small,404,not_read_by_SpellVisuals,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellAcidSpit,flight,SnakeVenomFX,433,separate_actor_or_unresolved,Dot_1,,45 0,,0.17 0,,0 0,,16 8,,16 8,10 0,10 0,,1 0,,1 0,,,,,,,,,,,8660DF005846BF00,D620DF00E6489B00
+spellAcidSpit,actor_impact,Flip_hit,206,separate_actor_or_unresolved,flare4,,500 0,,1 0.5,,600 0,,30 10,,30 10,1 0,1 0,,1 0,,0 0,-3 6,True,,50,,,,7,,,FA8C140085858500,C81C1C0000000000
+spellAcidSpit,wall_impact,DustCloud02_small,404,separate_actor_or_unresolved,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellSwordFire,flight,SwordFireball,499,SpellVisuals,ember00,ember00,15 0,10 10,0.5 0.2,0.5 0.7,0 0,0 0,16 8,16 24,16 8,5 3,5 3,5 3,1 0,,2 2,-3 6,True,,,128,,,,,1,FF794000FE9B0700,F9FF0000FFBB2F00
+spellSwordFire,actor_impact,Flip_hit,206,SpellVisuals,flare4,flare4,500 0,500 500,1 0.5,1 1.5,600 0,600 600,30 10,30 40,30 10,1 0,1 0,,1 0,,0 0,-3 6,True,,50,50,,,7,,,FA8C140085858500,C81C1C0000000000
+spellSwordFire,wall_impact,DustCloud02_small,404,not_read_by_SpellVisuals,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellFireLarge,flight,Crabfire,753,separate_actor_or_unresolved,Les_fire_01,,70 30,,1 1,,20 10,,8 4,,8 4,0 15,0 15,0 15,1 0,,0.1 0,-6 12,,,,,,,5,,2,FF80000080808000,FFC87D0000000000
+spellFireLarge,actor_impact,SmokeExplo_01,17,separate_actor_or_unresolved,Smoke4,,800 0,,1 1,,125 50,,15 0,,15 0,1 0,1 0,1 0,0.35 0,,10 0,-1 1,,,80,,,,3,-0.10000000149011612 -0.10000000149011612 -0.10000000149011612,,8080800080808000,0B09390000000000
+spellFireLarge,wall_impact,DustCloud02_small,404,separate_actor_or_unresolved,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellFireLarge,head_effect,Crabfireball,627,separate_actor_or_unresolved,PotFire07,,15 5,,2 1,,10 25,,8 24,,8 24,15 5,15 5,15 5,1 0,,0 2,-4 8,True,,,,,,,10 10 10,,FF80400000000000,FF00000000000000
+spellDuelRictusempra,flight,duelRictusempra_fly,566,SpellVisuals,flare4,flare4,30 0,30 30,1 0,1 1,40 0,40 40,10 0,10 10,10 0,0 0,0 0,,1 0,,0 0,1 8,,,,128,,5,2,,,CF2E320000000000,FF6F370000000000
+spellDuelRictusempra,actor_impact,duelRictusempra_hit,543,SpellVisuals,Les_Sparkle_04,Les_Sparkle_04,50000 0,50000 50000,1 0,1 1,500 0,500 500,15 0,15 15,15 0,0 0,0 0,,1 0,,0 0,1 0,True,,100,100,,5,8,,,C637420000000000,F756000000000000
+spellDuelRictusempra,wall_impact,DustCloud02_small,404,not_read_by_SpellVisuals,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+AragogSpellAttack,flight,AragogAttackFx,882,separate_actor_or_unresolved,noisy5_pfx,,20 5,,0.5 0.1,,5 5,,15 10,,15 10,15 5,15 5,15 5,1 0,,3 0,-4 4,True,,,,,,,20 20 20,,FFFFFF0000000000,0080000000000000
+AragogSpellAttack,actor_impact,SmokeExplo_01,17,separate_actor_or_unresolved,Smoke4,,800 0,,1 1,,125 50,,15 0,,15 0,1 0,1 0,1 0,0.35 0,,10 0,-1 1,,,80,,,,3,-0.10000000149011612 -0.10000000149011612 -0.10000000149011612,,8080800080808000,0B09390000000000
+AragogSpellAttack,wall_impact,DustCloud02_small,404,separate_actor_or_unresolved,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellEcto,flight,Ecto_fly,166,separate_actor_or_unresolved,blob32,,25 0,,2 2,,15 15,,6 15,,6 15,1 2,1 2,0 2,1 0,,-1 2,-2 4,,,,,,,0.5,,2,68A74E0000000000,42A7250000000000
+spellEcto,wall_impact,DustCloud02_small,404,separate_actor_or_unresolved,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellEcto,harry_impact,Skurge_hitHarry,414,separate_actor_or_unresolved,blob32,,500 0,,3 3,,50 80,,12 6,,12 6,5 0,5 0,5 0,1 0,,-1 2,,,,20,,,,1,,1,5EE1610000000000,63AC440000000000
+spellDuelMimblewimble,flight,duelMimblewimble_fly,598,SpellVisuals,flare4,flare4,30 0,30 30,1 0,1 1,30 15,30 45,10 0,10 10,10 0,0 0,0 0,,1 0,,-1 0,5 10,,,,128,,,2,,3,2243FF0000000000,7106A40000000000
+spellDuelMimblewimble,actor_impact,duelMimblewimble_hit,596,SpellVisuals,Les_Sparkle_04,Les_Sparkle_04,50000 0,50000 50000,1 0,1 1,500 0,500 500,15 0,15 15,15 0,0 0,0 0,,1 0,,0 0,1 0,True,,100,100,,5,8,,,2243FF0000000000,7106A40000000000
+spellDuelMimblewimble,wall_impact,DustCloud02_small,404,not_read_by_SpellVisuals,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellAlohomora,flight,Aloh_Fly,891,SpellVisuals,Key3,Key3,25 10,25 35,1 0,1 1,20 0,20 20,8 0,4 4,8 0,5 2,5 2,,1 0,,1 0,-1 2,,,,128,,5,,,5,FD98000000000000,FFCA280000000000
+spellAlohomora,actor_impact,Aloh_hit,886,SpellVisuals,Les_Sparkle_04,Les_Sparkle_04,30 0,30 30,2 3,2 5,5 0,5 5,8 12,8 20,8 12,1 0,64 0,1 0,1 0,,0 2,-1 2,,,60,60,,5,,,,FD98000000000000,FFCA280000000000
+spellAlohomora,wall_impact,DustCloud02_small,404,not_read_by_SpellVisuals,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellDiffindo,flight,Diffindo_Fly,619,SpellVisuals,Les_Sparkle_03,Les_Sparkle_03,14 0,14 14,1.5 0,1.5 1.5,40 0,40 40,16 0,16 16,16 0,0 0,0 0,,1 0,,1 0,1 8,,,,128,,5,,,,79FF0B0000000000,0000000000000000
+spellDiffindo,actor_impact,Diffindo_hit,617,SpellVisuals,noisy2_pfx,noisy2_pfx,1000 0,1000 1000,1 1,1 2,100 30,100 130,5 8,5 13,5 8,10 5,10 5,5 0,1 0,,1 0,,True,,100,100,,,1,,,79FF0B0000000000,0000000000000000
+spellDiffindo,wall_impact,DustCloud02_small,404,not_read_by_SpellVisuals,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellFlipendo,flight,Flip_fly,204,SpellVisuals,flare4,flare4,100 0,100 100,1 0,1 1,75 0,75 75,4 9,4 13,4 9,1 0,1 0,,1 0,,7 0,-3 6,,,,128,,,1,10 10 10,,FE8E3D0000000000,C9552E0000000000
+spellFlipendo,actor_impact,Flip_hit,206,SpellVisuals,flare4,flare4,500 0,500 500,1 0.5,1 1.5,600 0,600 600,30 10,30 40,30 10,1 0,1 0,,1 0,,0 0,-3 6,True,,50,50,,,7,,,FA8C140085858500,C81C1C0000000000
+spellFlipendo,wall_impact,DustCloud02_small,404,not_read_by_SpellVisuals,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellLumos,flight,Lumos_fly,296,SpellVisuals,flare4,flare4,15 0,10 10,1 1,1 2,0 0,0 0,24 0,24 24,24 0,2 0,2 0,,1 0,,0 0,,True,,,128,,,,,,FFED0F0000000000,FFBF3C0000000000
+spellLumos,actor_impact,Lumos_hit,298,SpellVisuals,CandleF,CandleF,500 0,500 500,1 1,1 2,30 0,30 30,1 2,1 3,1 2,20 0,20 0,20 0,1 0,,0 10,-2 4,,,80,80,,,,,1,FFFF010000000000,B997FF0000000000
+spellLumos,wall_impact,DustCloud02_small,404,not_read_by_SpellVisuals,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellRictusempra,flight,Rictusempra_fly,364,SpellVisuals,flare4,flare4,30 0,30 30,2 0,2 2,40 0,40 40,16 0,16 16,16 0,0 0,0 0,,1 0,,0 0,1 8,,,,128,,5,2,,,CF2E320000000000,FF6F370000000000
+spellRictusempra,actor_impact,Rictusempra_hit,366,SpellVisuals,Les_Sparkle_04,Les_Sparkle_04,50000 0,50000 50000,1 0,1 1,500 0,500 500,32 0,32 32,32 0,0 0,0 0,,1 0,,0 0,1 2,True,,100,100,,5,8,,,C637420000000000,F756000000000000
+spellRictusempra,wall_impact,DustCloud02_small,404,not_read_by_SpellVisuals,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellSkurge,flight,Skurge_fly,408,SpellVisuals,flare4,flare4,80 10,80 90,3 0,3 3,30 15,30 45,25 0,25 25,25 0,2 0,2 0,,1 0,,-1 0,5 10,,,,128,,,,,3,2243FF0000000000,7106A40000000000
+spellSkurge,actor_impact,SkurgeSpell_hit,418,SpellVisuals,flare4,flare4,500 0,500 500,1.2 0,1.2 1.2,200 0,200 200,20 10,20 30,20 10,1 0,1 0,,1 0,,0 0,-2 3,True,,50,50,,,7,,,2243FF0000000000,7106A40000000000
+spellSkurge,wall_impact,DustCloud02_small,404,not_read_by_SpellVisuals,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellSpongify,flight,Spongify_Fly,483,SpellVisuals,flare4,flare4,15 0,10 10,2 0,2 2,5 10,5 15,4 8,4 12,4 8,5 0,5 0,5 0,1 0,,1 0,,True,,,128,,,10,,10,8F3FC00000000000,2B3E8A0000000000
+spellSpongify,actor_impact,Spongify_Hit,485,SpellVisuals,Dot_2,Dot_2,5000 0,5000 5000,1 1,1 2,30 30,30 60,2 0,2 2,2 0,10 0,10 0,,1 0,,1 0,,True,,50,50,,,1.5,,,FF00000000000000,FF00000000000000
+spellSpongify,wall_impact,DustCloud02_small,404,not_read_by_SpellVisuals,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellSnakeHeadFire,flight,TorchFire04,516,separate_actor_or_unresolved,PotFire08,,100 5,,0.9 0.5,,25 0,,30 0,,30 0,16 0,16 0,12 0,1 0,,1.1 0.6,8 16,,,,,,,,,,FF80400000000000,FF00000000000000
+spellSnakeHeadFire,actor_impact,Flip_hit,206,separate_actor_or_unresolved,flare4,,500 0,,1 0.5,,600 0,,30 10,,30 10,1 0,1 0,,1 0,,0 0,-3 6,True,,50,,,,7,,,FA8C140085858500,C81C1C0000000000
+spellSnakeHeadFire,wall_impact,DustCloud02_small,404,separate_actor_or_unresolved,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+AragogSpellWeb,flight,Ecto_fly,166,separate_actor_or_unresolved,blob32,,25 0,,2 2,,15 15,,6 15,,6 15,1 2,1 2,0 2,1 0,,-1 2,-2 4,,,,,,,0.5,,2,68A74E0000000000,42A7250000000000
+AragogSpellWeb,wall_impact,DustCloud02_small,404,separate_actor_or_unresolved,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellWeb,flight,Crabfire,753,separate_actor_or_unresolved,Les_fire_01,,70 30,,1 1,,20 10,,8 4,,8 4,0 15,0 15,0 15,1 0,,0.1 0,-6 12,,,,,,,5,,2,FF80000080808000,FFC87D0000000000
+spellWeb,actor_impact,SmokeExplo_01,17,separate_actor_or_unresolved,Smoke4,,800 0,,1 1,,125 50,,15 0,,15 0,1 0,1 0,1 0,0.35 0,,10 0,-1 1,,,80,,,,3,-0.10000000149011612 -0.10000000149011612 -0.10000000149011612,,8080800080808000,0B09390000000000
+spellWeb,wall_impact,DustCloud02_small,404,separate_actor_or_unresolved,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellWeb,head_effect,Crabfireball,627,separate_actor_or_unresolved,PotFire07,,15 5,,2 1,,10 25,,8 24,,8 24,15 5,15 5,15 5,1 0,,0 2,-4 8,True,,,,,,,10 10 10,,FF80400000000000,FF00000000000000
+spellFire,flight,Crabfire,753,separate_actor_or_unresolved,Les_fire_01,,70 30,,1 1,,20 10,,8 4,,8 4,0 15,0 15,0 15,1 0,,0.1 0,-6 12,,,,,,,5,,2,FF80000080808000,FFC87D0000000000
+spellFire,actor_impact,SmokeExplo_01,17,separate_actor_or_unresolved,Smoke4,,800 0,,1 1,,125 50,,15 0,,15 0,1 0,1 0,1 0,0.35 0,,10 0,-1 1,,,80,,,,3,-0.10000000149011612 -0.10000000149011612 -0.10000000149011612,,8080800080808000,0B09390000000000
+spellFire,wall_impact,DustCloud02_small,404,separate_actor_or_unresolved,Smoke4,,500 0,,2 1,,20 0,,8 6,,8 6,32 0,32 0,,1 0,,2 1,-1 2,,,50,,,,0.5,,1,9C8B7C00B08A5700,8D797200A88B5100
+spellDuelExpelliarmus,shield,Exep_Shield,152,SpellVisuals,FF_Wind,FF_Wind,1000 0,1000 1000,0.25 0.5,0.25 0.75,0 0,0 0,6 12,6 18,6 12,40 40,40 40,,1 0,,1 0,-4 8,,,200,200,,,,,5,FCA52E0000000000,FF9C150000000000
+spellSwordFire,charge,SwordBlade2FX,495,SpellVisuals,flare4,flare4,30 10,30 40,0.3 0,0.3 0.3,30 15,30 45,25 0,25 25,25 0,6 0,6 0,,1 0,,-1 0,5 10,,,,128,,,,,3,FE1B0100FEBA0500,F7FF4D00FE9F1200
+spellLumos,active_light,LumosLightFX,302,SpellObjectLumos,flare4,,15 0,,1 0,,0 0,,36 0,,36 0,0 0,0 0,,1 0,,1 0,0.5 0,True,,,,,,,,,FFE73E0000000000,FFB1640000000000
+spellLumos,secret_area,Lumos_react,300,missing_lumos_volume,flare4,,15 0,,2 2,,-10 20,,3 6,,3 6,128 0,128 0,128 0,1 0,,1 0,,,,,,,,,,0.5,ECDC1100D3CA0C00,FEFE0100F3BD0100
+spellLumos,secret_edges,Diffindo_ropeFx,613,missing_lumos_volume,flare4,,50 10,,1.5 0.75,,-15 30,,6 4,,6 4,64 0,5 0,,1 0,,0 2,-2 4,,,,,,,,,,FFF36800FF000000,FFFF0000FF913500
+spellDuelRictusempra,wand_charge,duelRictusempra_fly,566,SpellVisuals,flare4,flare4,30 0,30 30,1 0,1 1,40 0,40 40,10 0,10 10,10 0,0 0,0 0,,1 0,,0 0,1 8,,,,128,,5,2,,,CF2E320000000000,FF6F370000000000
+spellDuelMimblewimble,wand_charge,duelMimblewimble_fly,598,SpellVisuals,flare4,flare4,30 0,30 30,1 0,1 1,30 15,30 45,10 0,10 10,10 0,0 0,0 0,,1 0,,-1 0,5 10,,,,128,,,2,,3,2243FF0000000000,7106A40000000000

@@ -4,6 +4,9 @@ using Hp2.Models;
 using Hp2.Packages;
 using System.Numerics;
 
+if (args.Length == 3 && args[0] == "--npc-ground")
+    return NpcGroundAudit.Run(args[1], args[2]);
+
 if (args.Length != 2)
 {
     Console.Error.WriteLine("Usage: MoverAudit <GameData/Maps> <output directory>");

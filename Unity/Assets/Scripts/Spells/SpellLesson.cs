@@ -150,7 +150,7 @@ namespace Hp2.Spells
 
         private void Update()
         {
-            if (active == null) return;
+            if (active == null || Hp2.Player.CampaignPauseMenu.BlocksDebugInput) return;
             if (phase == Phase.Trace)
             {
                 Trace(Time.deltaTime);

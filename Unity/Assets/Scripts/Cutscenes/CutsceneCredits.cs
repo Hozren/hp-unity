@@ -30,7 +30,7 @@ namespace Hp2.Cutscenes
 
         private void DrawCredits()
         {
-            if (Event.current.type == EventType.KeyDown &&
+            if (!Hp2.Player.CampaignPauseMenu.BlocksDebugInput && Event.current.type == EventType.KeyDown &&
                 (Event.current.keyCode == KeyCode.Escape || Event.current.keyCode == KeyCode.Space))
             {
                 var player = FindFirstObjectByType<Hp2.Player.CampaignPlayer>();

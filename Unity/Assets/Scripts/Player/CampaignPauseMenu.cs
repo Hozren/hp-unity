@@ -13,7 +13,9 @@ namespace Hp2.Player
     internal sealed class CampaignPauseMenu : MonoBehaviour
     {
         private static CampaignPauseMenu current;
-        internal static bool BlocksGameplayInput => current && (current.open || current.toggledFrame == Time.frameCount);
+        internal static bool DebugOpen => current && current.debugOpen;
+        internal static bool BlocksDebugInput => current && (current.debugOpen || current.debugClosedFrame == Time.frameCount);
+        internal static bool BlocksGameplayInput => current && (current.open || current.debugOpen || current.toggledFrame == Time.frameCount);
 
         private CampaignPlayer owner;
         private bool open;
@@ -32,6 +34,8 @@ namespace Hp2.Player
         private bool cursorLoaded;
         private GUIStyle countStyle, headingStyle, footerStyle;
         private WizardCardFolio cardFolio;
+        private bool debugOpen;
+        private int debugClosedFrame = -1;
         private bool SettingsOpen => page == 3 || page == 9;
         private DialogueTable objectiveTexts;
         private string hoverText, footerMessage;
@@ -102,6 +106,7 @@ namespace Hp2.Player
         private void Update()
         {
             if (!Input.GetKeyDown(KeyCode.Escape) || owner == null || owner.Active == null) return;
+            if (debugOpen) return;
             if (!open) Open();
             else if (SettingsOpen) owner.FrontEnd.HandlePauseEscape();
             else if (page != 0) page = 0;
@@ -114,6 +119,12 @@ namespace Hp2.Player
             LoadCursor();
             open = true;
             page = 0;
+            PauseGameplay();
+            Cursor.visible = !wandCursor || !Application.isFocused;
+        }
+
+        private void PauseGameplay()
+        {
             toggledFrame = Time.frameCount;
             previousTimeScale = Time.timeScale;
             previousAudioPause = AudioListener.pause;
@@ -122,7 +133,22 @@ namespace Hp2.Player
             Time.timeScale = 0f;
             AudioListener.pause = true;
             Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = !wandCursor || !Application.isFocused;
+        }
+
+        internal void OpenDebug()
+        {
+            Close();
+            debugOpen = true;
+            PauseGameplay();
+            Cursor.visible = true;
+        }
+
+        internal void CloseDebug()
+        {
+            if (!debugOpen) return;
+            debugOpen = false;
+            debugClosedFrame = Time.frameCount;
+            RestoreGameplay();
         }
 
         internal void Close()
@@ -131,6 +157,11 @@ namespace Hp2.Player
             owner.FrontEnd.ClosePauseSettings();
             open = false;
             page = 0;
+            RestoreGameplay();
+        }
+
+        private void RestoreGameplay()
+        {
             toggledFrame = Time.frameCount;
             Time.timeScale = previousTimeScale;
             AudioListener.pause = previousAudioPause;

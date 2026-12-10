@@ -23,6 +23,7 @@ namespace Hp2.Spells
 
         private void Update()
         {
+            if (Hp2.Player.CampaignPauseMenu.DebugOpen) return;
             if (!player || !player.enabled) return;
             Vector3 delta = player.transform.TransformPoint(player.center) - transform.position;
             float radius = spec.CollisionRadius + player.radius;

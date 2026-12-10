@@ -55,12 +55,13 @@ namespace Hp2.Geometry
         public int[] VertexPool;
         public BspNode[] Nodes;
         public BspSurface[] Surfaces;
-        private TextureFrame[] brushTextureFrames;
 
+        // The engine renders UModel from FBspSurf, and the lightmap UV basis lives on the same
+        // record. FPoly is the editor's CSG source list and can hold a stale or re-authored
+        // projection; using it rotated/mirrored brush textures by up to 90 degrees versus the
+        // original (Verification/TextureAudit surfaces with uv_source "FPoly differs").
         internal TextureFrame TextureProjection(BspSurface surface) =>
-            brushTextureFrames != null && (uint)surface.BrushPoly < brushTextureFrames.Length
-                ? brushTextureFrames[surface.BrushPoly]
-                : new TextureFrame(Points[surface.BasePoint], Vectors[surface.U], Vectors[surface.V]);
+            new TextureFrame(Points[surface.BasePoint], Vectors[surface.U], Vectors[surface.V]);
 
         private static int Index(BinaryReader r) { return UnrealPackage.Compact(r); }
 
@@ -175,53 +176,9 @@ namespace Hp2.Geometry
                     Index(r); // shared side
                 }
                 if (readLighting) world.ReadLighting(r);
-                else if (Array.Exists(world.Surfaces, surface => surface.BrushPoly >= 0))
-                {
-                    r.ReadInt32(); // shared sides
-                    int zones = r.ReadInt32();
-                    if (zones < 0 || zones > 64) throw new InvalidDataException("Invalid brush zone count");
-                    for (int i = 0; i < zones; i++) { Index(r); Skip(r, 16); }
-                    int polys = Index(r);
-                    if (polys > 0) world.ReadBrushMaterials(p, p.Exports[polys - 1]);
-                }
+                // Brush models end with zone data and the FPoly CSG list. Neither is rendered
+                // (see TextureProjection), so the trailing payload is not consumed.
                 return world;
-            }
-        }
-
-        private void ReadBrushMaterials(UnrealPackage package, PackageExport polys)
-        {
-            // The source FPoly stores the complete authored texture projection. The collision
-            // BSP can retain an older projection after an artist edits the polygon.
-            using (var r = NativeData(package, polys))
-            {
-                int count = r.ReadInt32(), capacity = r.ReadInt32();
-                if (count < 0 || capacity < count || count > r.BaseStream.Length / 60)
-                    throw new InvalidDataException("Invalid moving brush polygon count");
-                var materials = new (int texture, short panU, short panV)[count];
-                brushTextureFrames = new TextureFrame[count];
-                for (int i = 0; i < count; i++)
-                {
-                    int vertices = Count(r, 12);
-                    var origin = ReadVector(r);
-                    Skip(r, 12); // normal
-                    brushTextureFrames[i] = new TextureFrame(origin, ReadVector(r), ReadVector(r));
-                    Skip(r, 12L * vertices + 4); // vertices and flags
-                    Index(r); // owner
-                    int texture = Index(r);
-                    Index(r); // item name
-                    Index(r); // link
-                    Index(r); // editor brush polygon
-                    materials[i] = (texture, r.ReadInt16(), r.ReadInt16());
-                }
-                for (int i = 0; i < Surfaces.Length; i++)
-                {
-                    int poly = Surfaces[i].BrushPoly;
-                    if ((uint)poly >= count) continue;
-                    var material = materials[poly];
-                    Surfaces[i].Texture = material.texture;
-                    Surfaces[i].PanU = material.panU;
-                    Surfaces[i].PanV = material.panV;
-                }
             }
         }
 

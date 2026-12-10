@@ -1,0 +1,140 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.071 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.580500 ms
+Campaign build 2026-12-09 23:19:34 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 6035 mapped surfaces, 1024x512 atlas, 245555 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+HOUSEPNTS Grifpnt house=0 center=(-25.603, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS SlythPnt house=3 center=(-30.074, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS HuffPnt house=2 center=(-21.133, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS RavePnt house=1 center=(-34.544, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+Opened campaign map Entryhall_hub.unr in GState095
+Diffindo obstacles loaded: 4
+MECH MAP Entryhall_hub.unr state=GState095
+MECH CMD wait 1 pos=(-17.64, -6.50, -19.01)
+Scene check Entryhall_hub #1 start LevelStart_EntryHallHub_GState095.int frame=13 time=0.52 state=GState095 playerCaptures=0
+Level-start cutscene LevelStart_EntryHallHub_GState095.int
+Scene check Entryhall_hub #2 start HPCSetUp_3.int frame=13 time=0.52 state=GState095 playerCaptures=0
+Level-start cutscene HPCSetUp_3.int
+Scene check Entryhall_hub #3 start ThirdGoToHPCe.int frame=13 time=0.52 state=GState095 playerCaptures=0
+Level-start cutscene ThirdGoToHPCe.int
+Scene LevelStart_EntryHallHub_GState095.int waiting at line 3, cues 
+Scene ThirdGoToHPCe.int waiting at line 1, cues 
+Campaign objective 
+NPCGROUND Hermione0 teleport root=(-31.958, -7.099, -17.862) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+Scene ThirdGoToHPCe.int waiting at line 8, cues 
+Scene check Entryhall_hub #2 finish HPCSetUp_3.int frame=13 time=0.52 state=GState095 playerCaptures=1
+Music playing happy_hogwarts_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+NPCGROUND Hermione0 step root=(-31.666, -7.099, -17.864) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+NPCGROUND Hermione0 step root=(-29.718, -7.099, -17.874) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+Scene ThirdGoToHPCe.int waiting at line 2, cues 
+NPCGROUND Hermione0 step root=(-28.160, -7.099, -17.883) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+NPCGROUND Hermione0 step root=(-26.602, -7.099, -17.892) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+Mover Mover42 (Close_Ch4Bars) reached key 0 at (-71.53, 2.44, -59.74)
+Mover Mover44 (Close_Ch4Bars) reached key 0 at (-71.53, 4.06, -59.74)
+Scene check Entryhall_hub #1 finish LevelStart_EntryHallHub_GState095.int frame=56 time=1.52 state=GState095 playerCaptures=1
+NPCGROUND Hermione0 step root=(-25.045, -7.099, -17.900) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+NPCGROUND Hermione0 step root=(-23.487, -7.099, -17.909) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+NPCGROUND Hermione0 waypoint root=(-22.359, -7.099, -17.915) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+Scene ThirdGoToHPCe.int waiting at line 11, cues HarryDoneFirstPart
+Scene ThirdGoToHPCe.int waiting at line 13, cues HarryDoneFirstPart
+Scene ThirdGoToHPCe.int waiting at line 19, cues HarryDoneFirstPart,HermioneRunOff
+Scene ThirdGoToHPCe.int waiting at line 2, cues HarryDoneFirstPart,HermioneRunOff
+NPCGROUND Hermione0 step root=(-22.456, -7.099, -17.920) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+NPCGROUND Hermione0 step root=(-23.914, -7.099, -17.996) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+NPCGROUND Hermione0 step root=(-25.373, -7.099, -18.073) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+NPCGROUND Hermione0 step root=(-26.929, -7.099, -18.154) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+NPCGROUND Hermione0 step root=(-28.484, -7.099, -18.236) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+NPCGROUND Hermione0 step root=(-30.040, -7.099, -18.318) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+NPCGROUND Hermione0 step root=(-31.596, -7.099, -18.399) sole=-8.128 support=Map geometry@-8.128 fall=0.000
+NPCGROUND Hermione0 step root=(-33.151, -6.693, -18.481) sole=-7.722 support=Map geometry@-7.722 fall=0.000
+NPCGROUND Hermione0 step root=(-34.610, -5.880, -18.557) sole=-6.909 support=Map geometry@-6.909 fall=0.000
+NPCGROUND Hermione0 step root=(-36.069, -5.067, -18.633) sole=-6.096 support=Map geometry@-6.096 fall=0.000
+NPCGROUND Hermione0 step root=(-37.527, -4.255, -18.710) sole=-5.283 support=Map geometry@-5.283 fall=0.000
+NPCGROUND Hermione0 step root=(-38.986, -3.848, -18.786) sole=-4.877 support=Map geometry@-4.877 fall=0.000
+NPCGROUND Hermione0 step root=(-40.542, -3.035, -18.868) sole=-4.064 support=Map geometry@-4.064 fall=0.000
+NPCGROUND Hermione0 step root=(-42.098, -2.223, -18.949) sole=-3.251 support=Map geometry@-3.251 fall=0.000
+Scene ThirdGoToHPCe.int waiting at line 20, cues HarryDoneFirstPart,HermioneRunOff
+NPCGROUND Hermione0 step root=(-43.653, -1.410, -19.031) sole=-2.438 support=Map geometry@-2.438 fall=0.000
+Scene ThirdGoToHPCe.int waiting at line 21, cues HarryDoneFirstPart,HermioneRunOff
+NPCGROUND Hermione0 step root=(-45.209, -0.597, -19.112) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 step root=(-46.668, -0.597, -19.189) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 step root=(-48.223, -0.597, -19.270) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 waypoint root=(-48.918, -0.597, -19.307) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 step root=(-48.877, -0.597, -20.168) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 step root=(-48.804, -0.597, -21.725) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 step root=(-48.730, -0.597, -23.281) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 step root=(-48.657, -0.597, -24.837) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 step root=(-48.584, -0.597, -26.393) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+Scene ThirdGoToHPCe.int waiting at line 23, cues HarryDoneFirstPart,HermioneRunOff
+NPCGROUND Hermione0 step root=(-48.511, -0.597, -27.949) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 step root=(-48.442, -0.597, -29.408) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 step root=(-48.373, -0.597, -30.867) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 step root=(-48.304, -0.597, -32.326) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 step root=(-48.235, -0.597, -33.785) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 step root=(-48.162, -0.597, -35.341) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+Campaign objective PC_Hry_GoToHPc1_01
+Scene ThirdGoToHPCe.int waiting at line 28, cues HarryDoneFirstPart,HermioneRunOff
+NPCGROUND Hermione0 step root=(-48.089, -0.597, -36.897) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 waypoint root=(-48.072, -0.597, -37.263) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND Hermione0 teleport root=(9.743, -7.506, -25.806) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+Scene check Entryhall_hub #3 finish ThirdGoToHPCe.int frame=1294 time=22.24 state=GState095 playerCaptures=0
+MECH CMD shot intro-start pos=(-20.71, -7.06, -17.89)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-_2eju36q\intro-start.png
+MECH CMD wait 1.5 pos=(-20.71, -7.06, -17.89)
+MECH WAIT health=100 pos=(-20.71, -6.98, -17.89)
+MECH CMD shot first-steps pos=(-20.71, -6.98, -17.89)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-_2eju36q\first-steps.png
+MECH CMD wait 1.5 pos=(-20.71, -6.98, -17.89)
+MECH WAIT health=100 pos=(-20.71, -6.98, -17.89)
+MECH CMD shot arrival pos=(-20.71, -6.98, -17.89)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-_2eju36q\arrival.png
+MECH CMD wait 3 pos=(-20.71, -6.98, -17.89)
+MECH WAIT health=100 pos=(-20.71, -6.98, -17.89)
+MECH WAIT health=100 pos=(-20.71, -6.98, -17.89)
+MECH CMD shot dialogue pos=(-20.71, -6.98, -17.89)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-_2eju36q\dialogue.png
+MECH CMD wait 19 pos=(-20.71, -6.98, -17.89)
+MECH WAIT health=100 pos=(-20.71, -6.98, -17.89)
+MECH WAIT health=100 pos=(-20.71, -6.98, -17.89)
+MECH WAIT health=100 pos=(-20.71, -6.98, -17.89)
+MECH WAIT health=100 pos=(-20.71, -6.98, -17.89)
+MECH WAIT health=100 pos=(-20.71, -6.98, -17.89)
+MECH WAIT health=100 pos=(-20.71, -6.98, -17.89)
+MECH WAIT health=100 pos=(-20.71, -6.98, -17.89)
+MECH WAIT health=100 pos=(-20.71, -6.98, -17.89)
+MECH WAIT health=100 pos=(-20.71, -6.98, -17.89)
+MECH CMD stop pos=(-20.71, -6.98, -17.89)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

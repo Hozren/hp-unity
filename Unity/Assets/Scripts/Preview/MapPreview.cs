@@ -50,12 +50,14 @@ namespace Hp2.Preview
         public string MapPath { get; private set; }
         public string StateAtLoad { get; private set; }
         public string PreviousLevelAtLoad { get; private set; }
+        internal string SelectedStartAtLoad { get; private set; }
+        internal T DebugSceneComponent<T>() where T : Component => current ? current.GetComponent<T>() : null;
         private string levelTravelName;
         public event Action<MapPreview> MapEntered;
 
         public static MapPreview Open(UnrealPackage package, bool playCampaign = false, string initialState = "GState000",
             byte[] learnedSpells = null, string objective = null, string[] beans = null, string previousLevel = null, int[] cards = null,
-            Action<CampaignState> restoreState = null)
+            Action<CampaignState> restoreState = null, string selectedStart = null)
         {
             var preview = new GameObject("HP2 Map Preview").AddComponent<MapPreview>();
             try
@@ -73,7 +75,7 @@ namespace Hp2.Preview
                 }
                 restoreState?.Invoke(preview.State);
                 preview.playCampaign = playCampaign;
-                preview.Load(package, previousLevel);
+                preview.Load(package, previousLevel, selectedStart: selectedStart);
                 return preview;
             }
             catch
@@ -83,7 +85,7 @@ namespace Hp2.Preview
             }
         }
 
-        private void Load(UnrealPackage package, string previousLevel, bool respawning = false)
+        private void Load(UnrealPackage package, string previousLevel, bool respawning = false, string selectedStart = null)
         {
             var next = new GameObject(Path.GetFileNameWithoutExtension(package.Path));
             next.SetActive(false);
@@ -92,7 +94,7 @@ namespace Hp2.Preview
             try
             {
                 string stateAtLoad = State.Current;
-                scene.Build(package, stateAtLoad, previousLevel);
+                scene.Build(package, stateAtLoad, previousLevel, selectedStart);
                 if (playCampaign) MapSavePoints.Install(package, this, scene, scene.Bsp, stateAtLoad);
                 var nextCounters = new MapEventCounters(package, stateAtLoad);
                 var nextDispatchers = MapDispatchers.Install(package,next.transform,stateAtLoad,SendTrigger);
@@ -167,12 +169,14 @@ namespace Hp2.Preview
                      mapName.Equals("FlyingFordCutScene", StringComparison.OrdinalIgnoreCase));
                 StateAtLoad = stateAtLoad;
                 PreviousLevelAtLoad = previousLevel;
+                SelectedStartAtLoad = selectedStart;
                 var info = Array.Find(package.Exports, e => package.ClassName(e) == "LevelInfo");
                 string entry = info == null ? null : ActorProperties.Read(package, info).LevelEnterText;
                 if (string.IsNullOrEmpty(entry)) entry = Path.GetFileName(package.Path);
                 int extension = entry.IndexOf('.');
                 levelTravelName = extension < 0 ? entry : entry.Substring(0, extension);
                 next.SetActive(true);
+                TrackArrivalExit();
                 scene.CaptureSky();
                 if (playCampaign) director.ScheduleLevelStart(Time.timeAsDouble);
                 Physics.SyncTransforms();
@@ -195,7 +199,10 @@ namespace Hp2.Preview
         internal Hp2.Player.MapBookSnapshot CaptureWorld() =>
             Hp2.Player.MapBookSnapshot.Take(this, current.transform, current.Player);
 
-        internal void SaveBook() => Hp2.Player.CampaignSaves.Book(this, CaptureWorld());
+        internal void SaveBook() => SaveAtBook(0);
+
+        internal void SaveAtBook(int minimumSavedHealth) =>
+            Hp2.Player.CampaignSaves.Book(this, CaptureWorld(), minimumSavedHealth);
 
         internal Camera CheckpointCamera(bool entering)
         {
@@ -213,11 +220,13 @@ namespace Hp2.Preview
         private void OnApplicationQuit() => Hp2.Player.CampaignSaves.FinishEntry(this);
 
         internal void ReloadBook(UnrealPackage map, string previous, CampaignState state, string currentState,
-            Hp2.Player.MapBookSnapshot world)
+            Hp2.Player.MapBookSnapshot world, string selectedStart = null)
         {
             pending = null;
+            var oldState = State;
             State = state;
-            Load(map, previous, true);
+            try { Load(map, previous, true, selectedStart); }
+            catch { State = oldState; throw; }
             RestoreBook(currentState, world);
         }
 
@@ -225,7 +234,11 @@ namespace Hp2.Preview
         {
             if (!string.IsNullOrEmpty(currentState) && currentState != State.Current)
                 State.TryExecute("Harry ChangeGameState " + currentState);
-            if (world != null) world.Apply(this, current.transform, current.Player);
+            if (world != null)
+            {
+                world.Apply(this, current.transform, current.Player);
+                TrackArrivalExit();
+            }
         }
 
         [Serializable] private sealed class TouchState
@@ -364,7 +377,7 @@ namespace Hp2.Preview
 
         private void LateUpdate()
         {
-            if (!current) return;
+            if (!current || Hp2.Player.CampaignPauseMenu.DebugOpen) return;
             if (pending == null) CheckTouch();
             if (pending == null) return;
             var exit = pending;
@@ -391,6 +404,21 @@ namespace Hp2.Preview
                     Path.GetFileNameWithoutExtension(name), StringComparison.OrdinalIgnoreCase)) return candidate;
             }
             throw new FileNotFoundException("Map not found", name);
+        }
+
+        private void TrackArrivalExit()
+        {
+            if (string.IsNullOrEmpty(PreviousLevelAtLoad)) return;
+            string origin = Path.GetFileNameWithoutExtension(PreviousLevelAtLoad);
+            foreach (var exit in transitions)
+            {
+                if (exit.DirectTouch && string.Equals(Path.GetFileNameWithoutExtension(exit.Destination), origin,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    // An arrival inside the return portal is ongoing contact. Leaving it rearms the exit.
+                    Entered(exit, exit.TouchVolume);
+                }
+            }
         }
 
         private void CheckTouch()

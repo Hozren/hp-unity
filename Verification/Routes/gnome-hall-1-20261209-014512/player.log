@@ -1,0 +1,84 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/GnomeAudit-20261209-013907/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/GnomeAudit-20261209-013907/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Verification/GnomeAudit-20261209-013907/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.065 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.427200 ms
+Campaign build 2026-12-09 01:39:15 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4954 mapped surfaces, 1024x512 atlas, 268949 shadow bytes
+MOUNT limit=2.4511
+Can not play a disabled audio source
+Peeves Peeves1 loaded in Annoyance mode
+Spongify pads loaded: 9, destinations 9
+Loaded campaign slot 6: Grandstaircase_hub.unr
+Diffindo obstacles loaded: 1
+MECH MAP Grandstaircase_hub.unr state=GState100
+MECH CMD wait .5 pos=(-143.28, 24.60, -53.36)
+Peeves Peeves1 AnnoyanceTaunt pos=(-9.191, 7.162, -9.990)
+MECH CMD pos pos=(-143.28, 24.27, -53.36)
+MECH POS (-143.280, 24.271, -53.360) ground=False
+MECH CMD gnomes pos=(-143.28, 24.27, -53.36)
+MECH GNOME GNOME1 pos=(-151.020, 29.769, -50.226) motion=Grounded knocked=False stage=Falling velocity=(0.000, 0.000, 0.000) active=True
+MECH CMD beans pos=(-143.28, 24.27, -53.36)
+MECH BEANS 12
+MECH CMD lookat -150.25 29.77 -51.1 pos=(-143.28, 24.27, -53.36)
+MECH LOOKAT (-150.25, 29.77, -51.10) yaw=-72.0 pitch=29.2
+MECH CMD shot hall-before pos=(-143.28, 24.22, -53.36)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-7gvxiskv\hall-before.png
+MECH CMD wait 2.5 pos=(-143.28, 24.22, -53.36)
+Pig Pig0 played Critters_sfx.Pig_snort02
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+MECH WAIT health=100 pos=(-143.28, 23.91, -53.36)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+Peeves spellEcto hit Pawn body, effect=DustCloud02_small
+MECH CMD gnomes pos=(-143.28, 23.91, -53.36)
+MECH GNOME GNOME1 pos=(-150.497, 29.769, -49.798) motion=Grounded knocked=False stage=Falling velocity=(0.000, 0.000, 0.000) active=True
+MECH CMD beans pos=(-143.28, 23.91, -53.36)
+MECH BEANS 12
+MECH CMD pos pos=(-143.28, 23.91, -53.36)
+MECH POS (-143.280, 23.905, -53.360) ground=True
+MECH CMD wait 2.5 pos=(-143.28, 23.91, -53.36)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 AnnoyanceLeave pos=(-9.191, 7.162, -9.990)
+Peeves spellEcto hit Pawn body, effect=DustCloud02_small
+MECH WAIT health=100 pos=(-143.28, 23.91, -53.36)
+MECH CMD gnomes pos=(-143.28, 23.91, -53.36)
+MECH GNOME GNOME1 pos=(-148.780, 29.769, -49.761) motion=Grounded knocked=False stage=Falling velocity=(0.000, 0.000, 0.000) active=True
+MECH CMD beans pos=(-143.28, 23.91, -53.36)
+MECH BEANS 12
+MECH CMD pos pos=(-143.28, 23.91, -53.36)
+MECH POS (-143.280, 23.905, -53.360) ground=True
+MECH CMD shot hall-after pos=(-143.28, 23.91, -53.36)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-7gvxiskv\hall-after.png
+MECH CMD stop pos=(-143.28, 23.91, -53.36)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

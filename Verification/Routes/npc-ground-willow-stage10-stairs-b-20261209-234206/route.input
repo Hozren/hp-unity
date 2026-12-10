@@ -1,0 +1,29 @@
+wait .5
+tp -4.2 -11.86 10
+wait .4
+learn 13
+trigger SaveRon
+lookat -3.854 -7.313 4.599
+aimhold
+wait .5
+aimrelease
+wait 1.5
+shot after-rescue
+tp -8.1 -11.86 39
+wait .4
+learn 4
+lookat -8.154 -9.9 44.703
+aimhold
+wait .4
+aimrelease
+wait 1.5
+shot raised-stairs
+tp -16.64 -10.26 39
+lookat -24.86 -7.8 38.99
+wait 5
+shot ron-before-corner
+move 0 1 1.2
+wait .4
+shot ron-after-corner
+wait 14
+stop

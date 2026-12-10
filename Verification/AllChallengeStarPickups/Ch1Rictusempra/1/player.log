@@ -1,0 +1,231 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.071 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+UnloadTime: 0.348100 ms
+Campaign build 2026-12-09 01:15:10 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4962 mapped surfaces, 512x1024 atlas, 183657 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Ch1Rictusempra.unr in GState000
+MECH MAP Ch1Rictusempra.unr state=GState000
+MECH CMD wait .5 pos=(-0.72, -17.95, 120.47)
+MECH CMD health pos=(-0.72, -18.36, 120.47)
+MECH HEALTH 100
+MECH CMD tp 1.77358 -2.43393 21.96911 pos=(-0.72, -18.36, 120.47)
+MECH CMD lookat -0.02642 -2.68393 21.96911 pos=(1.77, -2.43, 21.97)
+MECH LOOKAT (-0.03, -2.68, 21.97) yaw=-90.0 pitch=-42.5
+MECH CMD shot ChallengeStar0-before pos=(1.97, -2.26, 21.97)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar0-before.png
+MECH CMD pawnparticles ChallengeStar0 pos=(1.97, -2.26, 21.97)
+MECH PAWN PARTICLES ChallengeStar0 Goldstar01 active=True live=13 owner=(-0.026, -2.684, 21.969) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -0.02642 -3.20393 21.96911 pos=(1.97, -2.26, 21.97)
+MECH CMD wait .065 pos=(-0.03, -3.20, 21.97)
+MECH CMD shot ChallengeStar0-flight pos=(-0.03, -3.42, 21.97)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar0-flight.png
+MECH CMD pawnparticles ChallengeStar0 pos=(-0.03, -3.42, 21.97)
+MECH PAWN PARTICLES ChallengeStar0 Goldstar01 active=True live=16 owner=(-0.875, -1.732, 23.075) offset=(0.000, 0.000, 0.000)
+MECH CMD wait .52 pos=(-0.03, -3.42, 21.97)
+Pickup HUD wall handoff ChallengeStar0
+Collected challenge star ChallengeStar0
+MECH CMD pawnparticles ChallengeStar0 pos=(-0.03, -7.07, 21.97)
+MECH PAWN PARTICLES ChallengeStar0 Goldstar01 active=False live=19 owner=(-1.725, -0.779, 24.184) offset=(0.000, 0.000, 0.000)
+MECH CMD tp 1.71921 -2.43393 4.06514 pos=(-0.03, -7.07, 21.97)
+MECH CMD lookat -0.08079 -2.68393 4.06514 pos=(1.72, -2.43, 4.07)
+MECH LOOKAT (-0.08, -2.68, 4.07) yaw=-90.0 pitch=-42.5
+MECH CMD shot ChallengeStar2-before pos=(1.89, -2.19, 4.07)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar2-before.png
+MECH CMD pawnparticles ChallengeStar2 pos=(1.89, -2.19, 4.07)
+MECH PAWN PARTICLES ChallengeStar2 Goldstar01 active=True live=30 owner=(-0.081, -2.684, 4.065) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -0.08079 -3.20393 4.06514 pos=(1.89, -2.19, 4.07)
+MECH CMD wait .065 pos=(-0.08, -3.20, 4.07)
+MECH CMD shot ChallengeStar2-flight pos=(-0.08, -3.42, 4.07)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar2-flight.png
+MECH CMD pawnparticles ChallengeStar2 pos=(-0.08, -3.42, 4.07)
+MECH PAWN PARTICLES ChallengeStar2 Goldstar01 active=True live=33 owner=(-0.929, -1.732, 5.171) offset=(0.000, 0.000, 0.000)
+MECH CMD wait .52 pos=(-0.08, -3.42, 4.07)
+Pickup HUD wall handoff ChallengeStar2
+Collected challenge star ChallengeStar2
+MECH WAIT health=100 pos=(-0.08, -6.74, 4.07)
+MECH CMD pawnparticles ChallengeStar2 pos=(-0.08, -7.07, 4.07)
+MECH PAWN PARTICLES ChallengeStar2 Goldstar01 active=False live=31 owner=(-1.779, -0.779, 6.280) offset=(0.000, 0.000, 0.000)
+MECH CMD tp 0.89226 -18.23719 69.51264 pos=(-0.08, -7.07, 4.07)
+MECH CMD lookat -0.90774 -18.48719 69.51264 pos=(0.89, -18.24, 69.51)
+MECH LOOKAT (-0.91, -18.49, 69.51) yaw=-90.0 pitch=-42.5
+MECH CMD shot ChallengeStar4-before pos=(0.89, -17.95, 69.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar4-before.png
+MECH CMD pawnparticles ChallengeStar4 pos=(0.89, -17.95, 69.65)
+MECH PAWN PARTICLES ChallengeStar4 Goldstar01 active=True live=39 owner=(-0.908, -18.487, 69.513) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -0.90774 -19.00719 69.51264 pos=(0.89, -17.95, 69.65)
+MECH CMD wait .065 pos=(-0.91, -19.01, 69.51)
+MECH CMD shot ChallengeStar4-flight pos=(-0.91, -18.36, 69.51)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar4-flight.png
+MECH CMD pawnparticles ChallengeStar4 pos=(-0.91, -18.36, 69.51)
+MECH PAWN PARTICLES ChallengeStar4 Goldstar01 active=True live=39 owner=(-1.756, -17.536, 70.619) offset=(0.000, 0.000, 0.000)
+MECH CMD wait .52 pos=(-0.91, -18.36, 69.51)
+Collected challenge star ChallengeStar4
+MECH CMD pawnparticles ChallengeStar4 pos=(-0.91, -18.36, 69.51)
+MECH PAWN PARTICLES ChallengeStar4 Goldstar01 active=False live=28 owner=(-2.606, -16.582, 71.727) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -30.77853 0.20948 9.70445 pos=(-0.91, -18.36, 69.51)
+MECH CMD lookat -32.57853 -0.04052 9.70445 pos=(-30.78, 0.21, 9.70)
+MECH LOOKAT (-32.58, -0.04, 9.70) yaw=-90.0 pitch=-42.5
+MECH CMD shot ChallengeStar3-before pos=(-30.78, 0.17, 9.70)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar3-before.png
+MECH CMD pawnparticles ChallengeStar3 pos=(-30.78, 0.17, 9.70)
+MECH PAWN PARTICLES ChallengeStar3 Goldstar01 active=True live=38 owner=(-32.579, -0.041, 9.704) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -32.57853 -0.56052 9.70445 pos=(-30.78, 0.17, 9.70)
+MECH CMD wait .065 pos=(-32.58, -0.56, 9.70)
+MECH CMD shot ChallengeStar3-flight pos=(-32.58, -0.07, 9.70)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar3-flight.png
+MECH CMD pawnparticles ChallengeStar3 pos=(-32.58, -0.07, 9.70)
+MECH PAWN PARTICLES ChallengeStar3 Goldstar01 active=True live=38 owner=(-33.427, 0.911, 10.811) offset=(0.000, 0.000, 0.000)
+MECH CMD wait .52 pos=(-32.58, -0.07, 9.70)
+Collected challenge star ChallengeStar3
+MECH CMD pawnparticles ChallengeStar3 pos=(-32.58, -0.07, 9.70)
+MECH PAWN PARTICLES ChallengeStar3 Goldstar01 active=False live=30 owner=(-34.277, 1.865, 11.919) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -59.27194 5.69464 51.88202 pos=(-32.58, -0.07, 9.70)
+MECH CMD lookat -61.07194 5.44464 51.88202 pos=(-59.27, 5.69, 51.88)
+MECH LOOKAT (-61.07, 5.44, 51.88) yaw=-90.0 pitch=-42.5
+MECH CMD shot ChallengeStar6-before pos=(-59.27, 5.66, 51.88)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar6-before.png
+MECH CMD pawnparticles ChallengeStar6 pos=(-59.27, 5.66, 51.88)
+MECH PAWN PARTICLES ChallengeStar6 Goldstar01 active=True live=41 owner=(-61.072, 5.445, 51.882) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -61.07194 4.92464 51.88202 pos=(-59.27, 5.66, 51.88)
+MECH CMD wait .065 pos=(-61.07, 4.92, 51.88)
+MECH CMD shot ChallengeStar6-flight pos=(-61.07, 4.80, 51.88)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar6-flight.png
+MECH CMD pawnparticles ChallengeStar6 pos=(-61.07, 4.80, 51.88)
+MECH PAWN PARTICLES ChallengeStar6 Goldstar01 active=True live=39 owner=(-61.920, 6.396, 52.988) offset=(0.000, 0.000, 0.000)
+MECH CMD wait .52 pos=(-61.07, 4.80, 51.88)
+Pickup HUD wall handoff ChallengeStar6
+Collected challenge star ChallengeStar6
+MECH WAIT health=100 pos=(-61.07, 4.80, 51.88)
+MECH CMD pawnparticles ChallengeStar6 pos=(-61.07, 4.80, 51.88)
+MECH PAWN PARTICLES ChallengeStar6 Goldstar01 active=False live=28 owner=(-62.770, 7.350, 54.097) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -70.46371 -2.15769 -0.82055 pos=(-61.07, 4.80, 51.88)
+MECH CMD lookat -72.26371 -2.40769 -0.82055 pos=(-70.46, -2.16, -0.82)
+MECH LOOKAT (-72.26, -2.41, -0.82) yaw=-90.0 pitch=-42.5
+MECH CMD shot ChallengeStar8-before pos=(-70.46, -2.20, -0.82)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar8-before.png
+MECH CMD pawnparticles ChallengeStar8 pos=(-70.46, -2.20, -0.82)
+MECH PAWN PARTICLES ChallengeStar8 Goldstar01 active=True live=39 owner=(-72.264, -2.408, -0.821) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -72.26371 -2.92769 -0.82055 pos=(-70.46, -2.20, -0.82)
+MECH CMD wait .065 pos=(-72.26, -2.93, -0.82)
+MECH CMD shot ChallengeStar8-flight pos=(-72.26, -2.21, -0.82)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar8-flight.png
+MECH CMD pawnparticles ChallengeStar8 pos=(-72.26, -2.21, -0.82)
+MECH PAWN PARTICLES ChallengeStar8 Goldstar01 active=True live=39 owner=(-73.112, -1.456, 0.286) offset=(0.000, 0.000, 0.000)
+MECH CMD wait .52 pos=(-72.26, -2.21, -0.82)
+Pickup HUD wall handoff ChallengeStar8
+Collected challenge star ChallengeStar8
+MECH CMD pawnparticles ChallengeStar8 pos=(-72.26, -2.21, -0.82)
+MECH PAWN PARTICLES ChallengeStar8 Goldstar01 active=False live=29 owner=(-73.962, -0.503, 1.394) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -10.96125 -4.49472 -32.49090 pos=(-72.26, -2.21, -0.82)
+MECH CMD lookat -12.76125 -4.74472 -32.49090 pos=(-10.96, -4.49, -32.49)
+MECH LOOKAT (-12.76, -4.74, -32.49) yaw=-90.0 pitch=-42.5
+MECH CMD shot ChallengeStar5-before pos=(-10.96, -4.53, -32.49)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar5-before.png
+MECH CMD pawnparticles ChallengeStar5 pos=(-10.96, -4.53, -32.49)
+MECH PAWN PARTICLES ChallengeStar5 Goldstar01 active=True live=38 owner=(-12.761, -4.745, -32.491) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -12.76125 -5.26472 -32.49090 pos=(-10.96, -4.53, -32.49)
+MECH CMD wait .065 pos=(-12.76, -5.26, -32.49)
+MECH CMD shot ChallengeStar5-flight pos=(-12.76, -4.95, -32.49)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar5-flight.png
+MECH CMD pawnparticles ChallengeStar5 pos=(-12.76, -4.95, -32.49)
+MECH PAWN PARTICLES ChallengeStar5 Goldstar01 active=True live=39 owner=(-13.609, -3.793, -31.385) offset=(0.000, 0.000, 0.000)
+MECH CMD wait .52 pos=(-12.76, -4.95, -32.49)
+Pickup HUD wall handoff ChallengeStar5
+Collected challenge star ChallengeStar5
+MECH CMD pawnparticles ChallengeStar5 pos=(-12.76, -4.95, -32.49)
+MECH PAWN PARTICLES ChallengeStar5 Goldstar01 active=False live=28 owner=(-14.459, -2.840, -30.276) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -6.17116 4.86426 49.71445 pos=(-12.76, -4.95, -32.49)
+MECH CMD lookat -7.97116 4.61426 49.71445 pos=(-6.17, 4.86, 49.71)
+MECH LOOKAT (-7.97, 4.61, 49.71) yaw=-90.0 pitch=-42.5
+MECH CMD shot ChallengeStar11-before pos=(-6.17, 4.83, 49.71)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar11-before.png
+MECH CMD pawnparticles ChallengeStar11 pos=(-6.17, 4.83, 49.71)
+MECH PAWN PARTICLES ChallengeStar11 Goldstar01 active=True live=40 owner=(-7.971, 4.614, 49.714) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -7.97116 4.09426 49.71445 pos=(-6.17, 4.83, 49.71)
+MECH CMD wait .065 pos=(-7.97, 4.09, 49.71)
+MECH WAIT health=100 pos=(-7.97, 4.40, 49.71)
+MECH CMD shot ChallengeStar11-flight pos=(-7.97, 4.40, 49.71)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar11-flight.png
+MECH CMD pawnparticles ChallengeStar11 pos=(-7.97, 4.40, 49.71)
+MECH PAWN PARTICLES ChallengeStar11 Goldstar01 active=True live=41 owner=(-9.361, 5.071, 50.821) offset=(0.000, 0.000, 0.000)
+MECH CMD wait .52 pos=(-7.97, 4.40, 49.71)
+Collected challenge star ChallengeStar11
+MECH CMD pawnparticles ChallengeStar11 pos=(-7.97, 4.40, 49.71)
+MECH PAWN PARTICLES ChallengeStar11 Goldstar01 active=False live=30 owner=(-10.753, 5.528, 51.929) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -17.80221 1.77902 -20.30291 pos=(-7.97, 4.40, 49.71)
+MECH CMD lookat -19.60221 1.52902 -20.30291 pos=(-17.80, 1.78, -20.30)
+MECH LOOKAT (-19.60, 1.53, -20.30) yaw=-90.0 pitch=-42.5
+MECH CMD shot ChallengeStar7-before pos=(-17.80, 1.74, -20.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar7-before.png
+MECH CMD pawnparticles ChallengeStar7 pos=(-17.80, 1.74, -20.30)
+MECH PAWN PARTICLES ChallengeStar7 Goldstar01 active=True live=39 owner=(-19.602, 1.529, -20.303) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -19.60221 1.00902 -20.30291 pos=(-17.80, 1.74, -20.30)
+MECH CMD wait .065 pos=(-19.60, 1.01, -20.30)
+MECH CMD shot ChallengeStar7-flight pos=(-19.60, 1.55, -20.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar7-flight.png
+MECH CMD pawnparticles ChallengeStar7 pos=(-19.60, 1.55, -20.30)
+MECH PAWN PARTICLES ChallengeStar7 Goldstar01 active=True live=39 owner=(-20.564, 2.377, -19.197) offset=(0.000, 0.000, 0.000)
+MECH CMD wait .52 pos=(-19.60, 1.55, -20.30)
+Pickup HUD wall handoff ChallengeStar7
+Collected challenge star ChallengeStar7
+MECH CMD pawnparticles ChallengeStar7 pos=(-19.60, 1.55, -20.30)
+MECH PAWN PARTICLES ChallengeStar7 Goldstar01 active=False live=30 owner=(-21.527, 3.227, -18.088) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -16.16765 5.09270 89.02632 pos=(-19.60, 1.55, -20.30)
+MECH CMD lookat -17.96765 4.84270 89.02632 pos=(-16.17, 5.09, 89.03)
+MECH LOOKAT (-17.97, 4.84, 89.03) yaw=-90.0 pitch=-42.5
+MECH CMD shot ChallengeStar1-before pos=(-16.17, 5.05, 89.03)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar1-before.png
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+MECH CMD pawnparticles ChallengeStar1 pos=(-16.17, 5.05, 89.03)
+MECH PAWN PARTICLES ChallengeStar11 Goldstar01 active=False live=13 owner=(-10.753, 5.528, 51.929) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar1 Goldstar01 active=True live=41 owner=(-17.968, 4.843, 89.026) offset=(0.000, 0.000, 0.000)
+MECH CMD tp -17.96765 4.32270 89.02632 pos=(-16.17, 5.05, 89.03)
+MECH CMD wait .065 pos=(-17.97, 4.32, 89.03)
+MECH CMD shot ChallengeStar1-flight pos=(-17.97, 4.32, 89.03)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-star-7oqqcrwd\ChallengeStar1-flight.png
+MECH CMD pawnparticles ChallengeStar1 pos=(-17.97, 4.32, 89.03)
+MECH PAWN PARTICLES ChallengeStar11 Goldstar01 active=False live=8 owner=(-10.753, 5.528, 51.929) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar1 Goldstar01 active=True live=39 owner=(-19.150, 5.429, 90.094) offset=(0.000, 0.000, 0.000)
+MECH CMD wait .52 pos=(-17.97, 4.32, 89.03)
+Pickup HUD wall handoff ChallengeStar1
+Collected challenge star ChallengeStar1
+MECH WAIT health=100 pos=(-17.97, 4.32, 89.03)
+MECH CMD pawnparticles ChallengeStar1 pos=(-17.97, 4.32, 89.03)
+MECH PAWN PARTICLES ChallengeStar11 Goldstar01 active=False live=0 owner=(-10.753, 5.528, 51.929) offset=(0.000, 0.000, 0.000)
+MECH PAWN PARTICLES ChallengeStar1 Goldstar01 active=False live=29 owner=(-20.420, 6.058, 91.241) offset=(0.000, 0.000, 0.000)
+MECH CMD health pos=(-17.97, 4.32, 89.03)
+MECH HEALTH 100
+MECH CMD stop pos=(-17.97, 4.32, 89.03)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

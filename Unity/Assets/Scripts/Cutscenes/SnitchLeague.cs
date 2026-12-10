@@ -181,9 +181,9 @@ namespace Hp2.Cutscenes
             return true;
         }
 
-        private bool HurtInFlight(int amount)
+        private bool HurtInFlight(int amount, bool debugDeath = false)
         {
-            if (league == null || invincible || amount <= 0) return false;
+            if (league == null || amount <= 0 || (!debugDeath && (invincible || league.DebugInvulnerable))) return false;
             flyingHealth = Mathf.Max(0, flyingHealth - amount);
             if (flyingHealth > 0) return false;
             phase = Phase.Caught;

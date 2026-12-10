@@ -1,0 +1,25 @@
+wait 1
+tp 45.5 -11.86 -22.8
+wait .3
+lookat 45.521 -9.9 -27.994
+shot gargoyle4-from-courtyard
+tp -8.1 -11.86 39
+wait .3
+lookat -8.154 -9.9 44.703
+shot gargoyle3-from-route
+tp -39 -11.86 64
+wait .3
+lookat -45.473 -9.9 64.294
+shot gargoyle2-from-route
+tp -39 -11.86 33.5
+wait .3
+lookat -39.014 -11.0 39.014
+shot case-before
+learn 13
+aimhold
+wait .3
+aimrelease
+wait 1.5
+shot case-after
+wait .3
+stop

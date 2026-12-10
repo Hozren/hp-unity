@@ -56,6 +56,7 @@ namespace Hp2.Spells
 
         private void Update()
         {
+            if (Hp2.Player.CampaignPauseMenu.DebugOpen) return;
             if (!player || !player.enabled || (flight && flight.Busy)) return;
             Vector3 offset = player.transform.TransformPoint(player.center) - transform.position;
             float radius = player.radius + data.CollisionRadius;

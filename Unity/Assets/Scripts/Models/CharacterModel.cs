@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Hp2.Geometry;
 using Hp2.Packages;
+using Hp2.Preview;
 using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -82,6 +83,7 @@ namespace Hp2.Models
             public bool active, visible, grounded, loop, held, holdAtEnd;
             public string sequence, idle;
             public float elapsed, speed, idleSpeed;
+            public float npcFallSpeed;
             public float tweenSeconds, tweenElapsed;
             public Vector3[] tweenPositions;
             public Quaternion[] tweenRotations;
@@ -95,7 +97,7 @@ namespace Hp2.Models
             var boneAnimation = GetComponent<CutsceneBoneAnimation>();
             var row = new SavedModel {position=actor.localPosition,rotation=actor.localRotation,
                 active=actor.gameObject.activeSelf,visible=Renderer.enabled,grounded=sampleFloor,sequence=playing?.Name,
-                idle=scriptedIdle,elapsed=elapsed,speed=speed,loop=looping,held=holdingPose,
+                idle=scriptedIdle,elapsed=elapsed,speed=speed,loop=looping,held=holdingPose,npcFallSpeed=npcFallSpeed,
                 holdAtEnd=holdAtEnd,idleSpeed=scriptedIdleSpeed,boneChannels=boneAnimation?.CaptureSavedChannels()};
             if (playing != null && !holdingPose && tweenElapsed < tweenSeconds)
             {
@@ -115,6 +117,8 @@ namespace Hp2.Models
             actor.gameObject.SetActive(row.active);
             Renderer.enabled=row.visible;
             sampleFloor=row.grounded;
+            ClearNpcSupport();
+            npcFallSpeed = UsesGroundMotion && sampleFloor ? Mathf.Max(0f, row.npcFallSpeed) : 0f;
             float fallbackSpeed = string.Equals(row.idle, scriptedIdle, StringComparison.OrdinalIgnoreCase)
                 ? scriptedIdleSpeed : 1f;
             scriptedIdle=row.idle;
@@ -161,6 +165,350 @@ namespace Hp2.Models
         private bool actorShadowLogged;
         private static readonly RaycastHit[] shadowHits = new RaycastHit[32];
         internal float StandingHeight => standingHeight;
+        // Engine.u defaults for Pawn.MaxStepHeight and ZoneInfo.ZoneGravity.
+        private const float NpcStepHeight = 25f * .0254f;
+        private const float NpcGravity = 512f * .0254f;
+        private const float NpcSkin = .0254f;
+        private static readonly RaycastHit[] npcHits = new RaycastHit[32];
+        private float npcRadius;
+        private Collider npcSupport;
+        private Vector3 npcSupportPoint, npcStandingPosition;
+        private bool needsNpcSupport, initialNpcPlacement;
+        private float retryNpcSupportAt;
+        private float npcFallSpeed;
+        private float nextNpcGroundTrace;
+        private static readonly string npcGroundTrace = Environment.GetEnvironmentVariable("HP2_NPC_GROUND_TRACE");
+        private static readonly string npcHeadingTrace = Environment.GetEnvironmentVariable("HP2_NPC_HEADING_TRACE");
+        private int npcHeadingFrame = -1;
+        private Vector3 npcHeading;
+        private float nextNpcHeadingTrace;
+
+        internal bool UsesGroundMotion => npcRadius > 0f;
+        internal bool NpcFalling => npcFallSpeed > 0f;
+
+        internal void ConfigureGroundMotion(float radius, bool falling = false)
+        {
+            if (!bottomAligned || placementHalfHeight <= 0f || radius <= 0f) return;
+            npcRadius = Mathf.Clamp(radius, NpcSkin, Mathf.Max(NpcSkin, placementHalfHeight));
+            floorPlacement = true;
+            sampleFloor = true;
+            ClearNpcSupport();
+            initialNpcPlacement = !falling;
+            if (falling) npcFallSpeed = NpcSkin;
+        }
+
+        internal void ConfigureSpawnedGroundMotion(float radius)
+        {
+            ConfigureGroundMotion(radius);
+            if (!UsesGroundMotion) return;
+            RefreshNpcSupport();
+            if (!npcSupport) BeginNpcPlacementFall(transform.parent.position);
+        }
+
+        private void BeginNpcPlacementFall(Vector3 position)
+        {
+            // Patrol and cutscene points can sit above a short drop. Require a nearby landing
+            // so a staging point away from walkable geometry keeps its authored height.
+            Vector3 sole = position - Vector3.up * standingHeight;
+            if (TryNpcFloor(sole, NpcSkin, standingHeight * 2f + NpcStepHeight, out _))
+                npcFallSpeed = NpcSkin;
+        }
+
+        private void ClearNpcSupport()
+        {
+            npcSupport = null;
+            needsNpcSupport = UsesGroundMotion;
+            initialNpcPlacement = false;
+            npcFallSpeed = 0f;
+        }
+
+        private static bool TryNpcFloor(Vector3 sole, float rise, float drop, out RaycastHit support, bool fromAbove = false)
+        {
+            var ray = new Ray(sole + Vector3.up * rise, Vector3.down);
+            int count = Physics.RaycastNonAlloc(ray, npcHits, rise + drop,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            var hits = count < npcHits.Length ? npcHits :
+                Physics.RaycastAll(ray, rise + drop, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            float closest = float.PositiveInfinity;
+            support = default;
+            for (int i = 0; i < (hits == npcHits ? count : hits.Length); i++)
+            {
+                var hit = hits[i];
+                if (hit.normal.y < .7f || !WorldGeometry.IsWorldCollision(hit.collider)) continue;
+                float distance = fromAbove ? hit.distance : Mathf.Abs(hit.point.y - sole.y);
+                if (distance >= closest) continue;
+                closest = distance;
+                support = hit;
+            }
+            return support.collider;
+        }
+
+        private void PutOnNpcFloor(Vector3 position, RaycastHit support)
+        {
+            position.y = support.point.y + standingHeight;
+            transform.parent.position = position;
+            npcStandingPosition = position;
+            npcSupport = support.collider;
+            npcSupportPoint = npcSupport.transform.InverseTransformPoint(support.point);
+            needsNpcSupport = false;
+            npcFallSpeed = 0f;
+        }
+
+        private void RefreshNpcSupport()
+        {
+            if (NpcFalling) return;
+            var actor = transform.parent;
+            if (npcSupport && npcSupport.enabled && npcSupport.gameObject.activeInHierarchy &&
+                actor.position == npcStandingPosition)
+            {
+                if (npcSupport.TryGetComponent<MoverBrush>(out _))
+                {
+                    npcStandingPosition = npcSupport.transform.TransformPoint(npcSupportPoint) + Vector3.up * standingHeight;
+                    actor.position = npcStandingPosition;
+                }
+                return;
+            }
+            if (!needsNpcSupport && !npcSupport && actor.position == npcStandingPosition &&
+                Time.time < retryNpcSupportAt) return;
+            npcSupport = null;
+            npcStandingPosition = actor.position;
+            needsNpcSupport = false;
+            retryNpcSupportAt = Time.time + .25f;
+            bool found = initialNpcPlacement ? TryNpcMarkFloor(actor.position, out var support) :
+                TryNpcStep(actor.position - Vector3.up * standingHeight, out support);
+            initialNpcPlacement = false;
+            if (found)
+                PutOnNpcFloor(actor.position, support);
+        }
+
+        internal void SetNpcGroundMark(Vector3 position, bool teleport, bool preserveHeight = false)
+        {
+            transform.parent.position = position;
+            SetSurfaceContact(teleport && !preserveHeight);
+            ClearNpcSupport();
+            if (teleport && sampleFloor)
+            {
+                if (TryNpcMarkFloor(position, out var support)) PutOnNpcFloor(position, support);
+                else BeginNpcPlacementFall(position);
+            }
+            ReportNpcGround(preserveHeight ? "authored-mark" : teleport ? "teleport" : "fly");
+        }
+
+        private bool TryNpcMarkFloor(Vector3 target, out RaycastHit support)
+        {
+            // Navigation points and cutscene marks can have a different cylinder height from the pawn.
+            Vector3 sole = target - Vector3.up * standingHeight;
+            return TryNpcStep(sole, out support) || TryNpcFloor(sole, 2 * NpcStepHeight, 2 * NpcStepHeight, out support);
+        }
+
+        internal bool FinishNpcGroundMove(Vector3 target)
+        {
+            if (!TryNpcMarkFloor(target, out var support)) return false;
+            PutOnNpcFloor(target, support);
+            return true;
+        }
+
+        internal void AdvanceNpcOnGround(Vector3 destination, float distance, bool faceTravel = true)
+        {
+            RefreshNpcSupport();
+            var actor = transform.parent;
+            Vector3 start = actor.position;
+            Vector3 target = destination;
+            destination.y = actor.position.y;
+            bool ledge = false;
+            RaycastHit wall = default;
+            while (distance > .0001f)
+            {
+                Vector3 current = actor.position;
+                Vector3 next = Vector3.MoveTowards(current, destination, Mathf.Min(distance, npcRadius * .5f));
+                if (next == current) break;
+                distance -= (next - current).magnitude;
+                Vector3 sole = next - Vector3.up * standingHeight;
+                RaycastHit support = default;
+                bool hasSupport = !NpcFalling && TryNpcWalkingFloor(sole, out support);
+                if (hasSupport) next.y = support.point.y + standingHeight;
+                else if (!NpcFalling)
+                {
+                    // A downhill route can start a fall before it is close to its next mark.
+                    float markMargin = 2f * NpcStepHeight;
+                    float drop = Mathf.Clamp(current.y - target.y + markMargin, markMargin, 12f);
+                    bool hasLanding = TryNpcFloor(sole, NpcSkin, drop, out _) ||
+                        (target.y < current.y - NpcStepHeight && (destination - current).sqrMagnitude < 36f &&
+                         TryNpcMarkFloor(target, out _));
+                    if (!hasLanding) { ledge = true; break; }
+                }
+                if (TryNpcWall(current, next, hasSupport, out wall) &&
+                    (!hasSupport || !TryNpcSlide(current, next, wall.normal, out next, out support))) break;
+                if (hasSupport) PutOnNpcFloor(next, support);
+                else
+                {
+                    npcSupport = null;
+                    npcFallSpeed = Mathf.Max(npcFallSpeed, NpcSkin);
+                    actor.position = next;
+                }
+                destination.y = next.y;
+            }
+            // Face the travel that survived collision, including wall slides. Mover carry was applied above.
+            Vector3 heading = actor.position - start;
+            heading.y = 0f;
+            if (heading.sqrMagnitude > 1e-8f)
+            {
+                if (faceTravel) actor.rotation = Quaternion.LookRotation(heading);
+                if (npcHeadingTrace != null)
+                {
+                    npcHeading = heading.normalized;
+                    npcHeadingFrame = Time.frameCount;
+                }
+            }
+            if (npcGroundTrace != null && Time.time >= nextNpcGroundTrace &&
+                ReportNpcGround(ledge ? "ledge" : wall.collider ?
+                    $"wall[{wall.collider.name} {wall.normal:F2} {wall.distance:F3}]" : "step"))
+                nextNpcGroundTrace = Time.time + .25f;
+        }
+
+        private static bool TryNpcStep(Vector3 sole, out RaycastHit support) =>
+            TryNpcFloor(sole, NpcSkin, NpcSkin, out support) ||
+            TryNpcFloor(sole, NpcStepHeight, NpcStepHeight, out support);
+
+        private static bool TryNpcWalkingFloor(Vector3 sole, out RaycastHit support) =>
+            TryNpcFloor(sole, NpcStepHeight, NpcStepHeight, out support, fromAbove: true);
+
+        internal bool ReportNpcGround(string phase)
+        {
+            var actor = transform.parent;
+            if (npcGroundTrace != "*" && !actor.name.Equals(npcGroundTrace, StringComparison.OrdinalIgnoreCase))
+                return false;
+            float sole = actor.position.y - standingHeight;
+            string support = TryNpcFloor(actor.position - Vector3.up * standingHeight, NpcStepHeight, NpcStepHeight, out var hit)
+                ? $"{hit.collider.name}@{hit.point.y:F3}" : "none";
+            Debug.Log($"NPCGROUND {actor.name} {phase} root={actor.position:F3} sole={sole:F3} support={support} fall={npcFallSpeed:F3}");
+            return true;
+        }
+
+        private void AdvanceNpcFall()
+        {
+            float dt = Time.deltaTime;
+            if (dt <= 0f) return;
+            var actor = transform.parent;
+            Vector3 position = actor.position;
+            float distance = (npcFallSpeed + NpcGravity * dt * .5f) * dt;
+            npcFallSpeed += NpcGravity * dt;
+            if (TryNpcFloor(position - Vector3.up * standingHeight, NpcSkin, distance, out var support))
+            {
+                PutOnNpcFloor(position, support);
+                if (npcGroundTrace != null) ReportNpcGround("land");
+            }
+            else
+                actor.position = position - Vector3.up * distance;
+        }
+
+        private bool TryNpcSlide(Vector3 current, Vector3 next, Vector3 normal, out Vector3 slide,
+            out RaycastHit support)
+        {
+            Vector3 horizontal = Vector3.ProjectOnPlane(next - current, Vector3.up);
+            Vector3 wall = Vector3.ProjectOnPlane(normal, Vector3.up);
+            slide = current + Vector3.ProjectOnPlane(horizontal, wall);
+            support = default;
+            if ((slide - current).sqrMagnitude < .00000001f ||
+                !TryNpcWalkingFloor(slide - Vector3.up * standingHeight, out support)) return false;
+            slide.y = support.point.y + standingHeight;
+            return !TryNpcWall(current, slide, true, out _);
+        }
+
+        private bool TryNpcWall(Vector3 current, Vector3 next, bool stepped, out RaycastHit wall)
+        {
+            var direction = next - current;
+            direction.y = 0f;
+            float distance = direction.magnitude;
+            wall = default;
+            if (distance <= .0001f) return false;
+            direction /= distance;
+            // Raise the sweep for a step up so the riser does not count as a wall.
+            float sweepY = Mathf.Max(current.y, next.y);
+            if (stepped)
+            {
+                Vector3 leadingSole = next + direction * npcRadius;
+                leadingSole.y = current.y - standingHeight;
+                if (TryNpcFloor(leadingSole, NpcStepHeight, NpcSkin, out var ahead, fromAbove: true))
+                    sweepY = Mathf.Max(sweepY, ahead.point.y + standingHeight);
+            }
+            float extent = Mathf.Max(0f, placementHalfHeight - npcRadius);
+            var up = Vector3.up * extent;
+            float radius = Mathf.Max(NpcSkin, npcRadius - NpcSkin);
+            float rise = sweepY - current.y;
+            if (rise > NpcSkin && TryNpcBarrier(current + up, Vector3.zero, radius, Vector3.up, rise, out wall))
+                return true;
+            current.y = sweepY;
+            return TryNpcBarrier(current, up, radius, direction, distance, out wall);
+        }
+
+        private static bool ConfirmNpcWall(Vector3 origin, Vector3 direction, float distance, out RaycastHit wall)
+        {
+            var ray = new Ray(origin, direction);
+            int count = Physics.RaycastNonAlloc(ray, npcHits, distance, Physics.DefaultRaycastLayers,
+                QueryTriggerInteraction.Ignore);
+            var hits = count < npcHits.Length ? npcHits :
+                Physics.RaycastAll(ray, distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            wall = default;
+            float nearest = float.PositiveInfinity;
+            for (int i = 0; i < (hits == npcHits ? count : hits.Length); i++)
+            {
+                var hit = hits[i];
+                if (!IsNpcBarrier(hit, direction) || hit.distance >= nearest) continue;
+                nearest = hit.distance;
+                wall = hit;
+            }
+            return wall.collider;
+        }
+
+        private static bool IsNpcBarrier(RaycastHit hit, Vector3 direction) =>
+            hit.normal.y < .7f && Vector3.Dot(direction, hit.normal) < -.01f &&
+            WorldGeometry.IsWorldCollision(hit.collider);
+
+        private static bool TryNpcBarrier(Vector3 current, Vector3 up, float radius, Vector3 direction,
+            float distance, out RaycastHit obstacle)
+        {
+            obstacle = default;
+            bool sphere = up == Vector3.zero;
+            int count = sphere
+                ? Physics.SphereCastNonAlloc(current, radius, direction, npcHits, distance,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                : Physics.CapsuleCastNonAlloc(current - up, current + up, radius, direction, npcHits,
+                    distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            var hits = npcHits;
+            if (count == npcHits.Length)
+            {
+                hits = sphere
+                    ? Physics.SphereCastAll(current, radius, direction, distance,
+                        Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                    : Physics.CapsuleCastAll(current - up, current + up, radius, direction, distance,
+                        Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+                count = hits.Length;
+            }
+            float nearest = float.PositiveInfinity;
+            bool overlapsAtStart = false;
+            for (int i = 0; i < count; i++)
+            {
+                var hit = hits[i];
+                if (hit.distance >= nearest || !IsNpcBarrier(hit, direction)) continue;
+                if (hit.distance <= 0f)
+                {
+                    overlapsAtStart = true;
+                    continue;
+                }
+                nearest = hit.distance;
+                obstacle = hit;
+            }
+            // A sweep can report an initial overlap with a fabricated normal. Only use it
+            // when a ray through the body confirms a face that opposes the intended motion.
+            float reach = radius + distance;
+            if (overlapsAtStart && (ConfirmNpcWall(current, direction, reach, out var overlap) ||
+                (!sphere && (ConfirmNpcWall(current + up, direction, reach, out overlap) ||
+                    ConfirmNpcWall(current - up, direction, reach, out overlap)))))
+                obstacle = overlap;
+            return obstacle.collider;
+        }
+
         internal Vector3 WalkingDestination(Vector3 mark)
         {
             if (!floorPlacement) return mark;
@@ -237,6 +585,7 @@ namespace Hp2.Models
         {
             if (!floorPlacement || grounded == sampleFloor) return;
             sampleFloor = grounded;
+            ClearNpcSupport();
             lastPlacement = Vector3.positiveInfinity;
             if (!grounded) transform.localPosition = placementOffset;
         }
@@ -256,6 +605,11 @@ namespace Hp2.Models
         }
         internal void SnapSoleToFloor(float minGap, float maxGap)
         {
+            // The probe below locates the sole as Location - CollisionHeight, which only
+            // matches the mesh when bAlignBottom alignment is active. Statically placed
+            // props and hoverers render at the authored map pivot (Verification/StairObjectsAudit);
+            // snapping them would drag them to the floor on cutscene Teleport.
+            if (!bottomAligned) return;
             var actor = transform.parent;
             if (!actor) return;
             float scale = Mathf.Max(.0001f, Mathf.Abs(actor.lossyScale.y));
@@ -676,12 +1030,27 @@ namespace Hp2.Models
 
         private void LateUpdate()
         {
+            if (npcHeadingFrame == Time.frameCount && Time.time >= nextNpcHeadingTrace &&
+                (npcHeadingTrace == "*" || transform.parent.name.Equals(npcHeadingTrace, StringComparison.OrdinalIgnoreCase)))
+            {
+                var forward = Vector3.ProjectOnPlane(transform.parent.forward, Vector3.up).normalized;
+                Debug.Log($"NPCHEADING {transform.parent.name} dot={Vector3.Dot(npcHeading, forward):F3} frame={Time.frameCount}");
+                nextNpcHeadingTrace = Time.time + .25f;
+            }
             if (settleFloor && Time.frameCount > 1)
             {
                 if (settleFrames-- > 0) SnapSoleToFloor(settleMinGap, settleMaxGap);
                 else settleFloor = false;
             }
-            if (sampleFloor) FollowSupportingFloor();
+            if (sampleFloor)
+            {
+                if (UsesGroundMotion)
+                {
+                    if (NpcFalling) AdvanceNpcFall();
+                    else RefreshNpcSupport();
+                }
+                else FollowSupportingFloor();
+            }
             UpdateActorShadow();
             ProbePawnPlacement();
             if (playing == null || holdingPose) return;

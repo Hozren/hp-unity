@@ -1,0 +1,12 @@
+wait .35
+waitdone 20
+scene 12060Adv7BridgeFallCut.int
+wait .45
+shot bridge-before
+trigger Bridge_DownDis
+wait .45
+shot bridge-moving
+wait .6
+shot bridge-after
+waitdone 42
+stop

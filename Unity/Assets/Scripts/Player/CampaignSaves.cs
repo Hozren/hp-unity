@@ -17,7 +17,7 @@ namespace Hp2.Player
             public string mapPath;
             public string state;
             public string savedUtc, previewJpeg;
-            public string previousLevel, currentState;
+            public string previousLevel, currentState, selectedStart;
             public MapBookSnapshot world;
             public byte[] spells;
             public string objective;
@@ -114,6 +114,8 @@ namespace Hp2.Player
         private sealed class Session
         {
             internal string Path;
+            internal bool DebugCopy;
+            internal Checkpoint Entry;
             internal Checkpoint Last;
             internal Checkpoint PendingEntry;
         }
@@ -124,7 +126,7 @@ namespace Hp2.Player
         internal static void Entered(MapPreview map)
         {
             var session = Sessions.GetOrCreateValue(map);
-            session.Last = Capture(map, null);
+            session.Last = session.Entry = Capture(map, null);
             if (session.Path == null) return;
             session.PendingEntry = session.Last;
             map.StartCoroutine(WriteEntry(map, session, session.Last));
@@ -160,11 +162,12 @@ namespace Hp2.Player
             Entered(map);
         }
 
-        internal static void Book(MapPreview map, MapBookSnapshot world)
+        internal static void Book(MapPreview map, MapBookSnapshot world, int minimumSavedHealth)
         {
             var session = Sessions.GetOrCreateValue(map);
             session.PendingEntry = null;
             session.Last = Capture(map, world);
+            session.Last.health = Math.Max(session.Last.health, minimumSavedHealth);
             if (session.Path != null) Write(session.Last, session.Path, map.CheckpointCamera(false));
         }
 
@@ -173,25 +176,65 @@ namespace Hp2.Player
             string path = SlotPath(slot);
             var saved = Read(path);
             var map = MapPreview.Open(UnrealPackage.Open(saved.mapPath), true, saved.state, saved.spells, saved.objective,
-                saved.pickedBeans, saved.previousLevel, saved.wizardCards, state => RestoreStats(state, saved));
+                saved.pickedBeans, saved.previousLevel, saved.wizardCards, state => RestoreStats(state, saved),
+                saved.selectedStart);
             map.RestoreBook(saved.currentState, saved.world);
             var session = Sessions.GetOrCreateValue(map);
             session.Last = saved;
+            session.Entry = saved;
             session.Path = path;
             return map;
         }
 
-        internal static bool Respawn(MapPreview map)
+        internal static bool Respawn(MapPreview map, int minimumHealth = 0)
         {
             if (!Sessions.TryGetValue(map, out var session) || session.Last == null) return false;
             FinishEntry(map);
-            var saved = session.Last;
+            Restore(map, session.Last, restoreWorld: true);
+            map.State.Health = Math.Max(map.State.Health, minimumHealth);
+            return true;
+        }
+
+        internal static bool DebugRestart(MapPreview map)
+        {
+            if (!Sessions.TryGetValue(map, out var session) || session.Entry == null) return false;
+            Restore(map, session.Entry, restoreWorld: false);
+            Entered(map);
+            return true;
+        }
+
+        internal static bool HasDebugCheckpoint(MapPreview map) =>
+            Sessions.TryGetValue(map, out var session) && session.Last != null;
+
+        internal static bool HasOriginalSlot(MapPreview map) =>
+            Sessions.TryGetValue(map, out var session) && session.Path != null && !session.DebugCopy;
+
+        internal static bool HasDebugCopy(MapPreview map) =>
+            Sessions.TryGetValue(map, out var session) && session.DebugCopy;
+
+        internal static void UseDebugCopy(MapPreview map)
+        {
+            if (!HasOriginalSlot(map)) return;
+            var session = Sessions.GetOrCreateValue(map);
+            string slot = Path.GetFileNameWithoutExtension(session.Path);
+            string copy = Path.Combine(Path.GetDirectoryName(session.Path), "Debug", slot + "-" + Guid.NewGuid().ToString("N") + ".json");
+            if (!Write(session.Last, copy, null))
+                throw new IOException("Не удалось создать отладочную копию сохранения.");
+            session.Path = copy;
+            session.DebugCopy = true;
+            session.PendingEntry = null;
+            Debug.Log("Campaign debug save " + session.Path);
+        }
+
+        private static void Restore(MapPreview map, Checkpoint saved, bool restoreWorld)
+        {
             var root = Directory.GetParent(Path.GetDirectoryName(saved.mapPath)).FullName;
             var state = new Hp2.Cutscenes.CampaignState(Path.Combine(root, "System", "FrontEnd.ini"), saved.state);
             state.RestoreInventory(saved.spells, saved.objective, saved.pickedBeans, saved.wizardCards);
             RestoreStats(state, saved);
-            map.ReloadBook(UnrealPackage.Open(saved.mapPath), saved.previousLevel, state, saved.currentState, saved.world);
-            return true;
+            state.CarryDebugOverridesFrom(map.State);
+            map.ReloadBook(UnrealPackage.Open(saved.mapPath), saved.previousLevel, state,
+                restoreWorld ? saved.currentState : null, restoreWorld ? saved.world : null, saved.selectedStart);
         }
 
         private static void RestoreStats(Hp2.Cutscenes.CampaignState state, Checkpoint c)
@@ -215,9 +258,9 @@ namespace Hp2.Player
                 boomslangSkins = map.State.BoomslangSkins, bicornHorns = map.State.BicornHorns, ingredientPickups = map.State.IngredientPickups, healthPickups = map.State.HealthPickups, wiggenBark = map.State.WiggenBark, flobberMucus = map.State.FlobberMucus,
                 wiggenwellPotions = map.State.WiggenwellPotions, challenges = map.State.ChallengeRecords,
                 wizardCards = map.State.CaptureWizardCardOrder(), housePoints = map.State.HousePoints,
-                previousLevel = map.PreviousLevelAtLoad, vendors = map.State.CaptureVendors() };
+                previousLevel = map.PreviousLevelAtLoad, selectedStart = map.SelectedStartAtLoad, vendors = map.State.CaptureVendors() };
 
-        private static void Write(Checkpoint checkpoint, string path, Camera camera)
+        private static bool Write(Checkpoint checkpoint, string path, Camera camera)
         {
             if (camera)
             {
@@ -233,6 +276,7 @@ namespace Hp2.Player
                 if (File.Exists(path)) File.Replace(temp, path, null);
                 else File.Move(temp, path);
                 Debug.Log("Campaign checkpoint " + Path.GetFileName(checkpoint.mapPath) + " " + checkpoint.currentState);
+                return true;
             }
             catch (IOException error) { Debug.LogWarning("Ошибка сохранения кампании: " + error.Message); }
             catch (UnauthorizedAccessException error) { Debug.LogWarning("Ошибка сохранения кампании: " + error.Message); }
@@ -242,6 +286,7 @@ namespace Hp2.Player
                 catch (IOException error) { Debug.LogWarning(error.Message); }
                 catch (UnauthorizedAccessException error) { Debug.LogWarning(error.Message); }
             }
+            return false;
         }
     }
 }

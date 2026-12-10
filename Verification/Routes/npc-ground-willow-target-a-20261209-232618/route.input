@@ -1,0 +1,14 @@
+wait .5
+tp -4.2 -11.86 10
+wait .4
+learn 13
+trigger SaveRon
+lookat -3.854 -7.313 4.599
+aimhold
+wait .5
+shot aim-at-willow
+aimrelease
+wait 1.5
+shot ron-rescue
+wait 40
+stop

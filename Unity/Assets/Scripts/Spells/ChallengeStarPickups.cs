@@ -105,6 +105,7 @@ namespace Hp2.Spells
 
         private void Update()
         {
+            if (Hp2.Player.CampaignPauseMenu.DebugOpen) return;
             bool canCollect = player && player.enabled;
             var center = canCollect ? player.transform.TransformPoint(player.center) : default;
             Camera view = null;
@@ -128,31 +129,7 @@ namespace Hp2.Spells
                     if (!canCollect) continue;
                     var sample = star.Base ? center : center - (star.Actor.position - star.Data.Position);
                     if (!TriggerVolume.Overlaps(star.Data, sample, player.radius, player.height * .5f)) continue;
-                    star.Touched = true;
-                    string sound = star.Data.PickupSound;
-                    if (!string.IsNullOrEmpty(star.Data.PickupSound2) && (string.IsNullOrEmpty(sound) || UnityEngine.Random.value < .5f))
-                        sound = star.Data.PickupSound2;
-                    if (sounds && !string.IsNullOrEmpty(sound))
-                    {
-                        if (!source) source = player.gameObject.AddComponent<AudioSource>();
-                        sounds.PlayAt(source, sound);
-                    }
-                    if (star.Data.PickupFlyTo == 2)
-                    {
-                        if (!view) view = PickupHudOverlay.FindView(transform);
-                        if (view)
-                        {
-                            Rect icon = PickupBanner.IconRect(PickupBanner.Kind.Star);
-                            star.Destination = view.ScreenToWorldPoint(new Vector3(icon.x + icon.width * .25f,
-                                Screen.height - (icon.y + icon.height * .25f), PickupFlight.HudDepth));
-                            star.Remaining = star.Data.PickupFlyTime;
-                            if (star.Remaining > 0f && star.Data.PickupMaxDrawScale > 0f)
-                            {
-                                star.FlightDrawScale = star.Data.PickupMaxDrawScale;
-                                star.Actor.localScale = Vector3.one * star.FlightDrawScale;
-                            }
-                        }
-                    }
+                    BeginPickup(star, ref view);
                 }
                 if (!canCollect) continue;
                 if (star.Remaining > 0)
@@ -184,6 +161,52 @@ namespace Hp2.Spells
                 if (director) director.PickUpChallengeStar(star.Final);
                 if (star.Final) Send(star.Data.Event);
                 Debug.Log($"Collected {(star.Final ? "final" : "challenge")} star {star.Actor.name}");
+            }
+        }
+
+        internal IEnumerable<(string Name, bool Final)> DebugAvailableStars()
+        {
+            foreach (var star in stars)
+                if (star.Actor && star.Actor.gameObject.activeInHierarchy && !star.Touched)
+                    yield return (star.Actor.name, star.Final);
+        }
+
+        internal bool DebugPickUp(string name)
+        {
+            var star = stars.Find(item => item.Actor && item.Actor.gameObject.activeInHierarchy &&
+                !item.Touched && item.Actor.name == name);
+            if (star == null || !player || !player.enabled) return false;
+            Camera view = null;
+            BeginPickup(star, ref view);
+            return true;
+        }
+
+        private void BeginPickup(Star star, ref Camera view)
+        {
+            star.Touched = true;
+            string sound = star.Data.PickupSound;
+            if (!string.IsNullOrEmpty(star.Data.PickupSound2) && (string.IsNullOrEmpty(sound) || UnityEngine.Random.value < .5f))
+                sound = star.Data.PickupSound2;
+            if (sounds && !string.IsNullOrEmpty(sound))
+            {
+                if (!source) source = player.gameObject.AddComponent<AudioSource>();
+                sounds.PlayAt(source, sound);
+            }
+            if (star.Data.PickupFlyTo == 2)
+            {
+                if (!view) view = PickupHudOverlay.FindView(transform);
+                if (view)
+                {
+                    Rect icon = PickupBanner.IconRect(PickupBanner.Kind.Star);
+                    star.Destination = view.ScreenToWorldPoint(new Vector3(icon.x + icon.width * .25f,
+                        Screen.height - (icon.y + icon.height * .25f), PickupFlight.HudDepth));
+                    star.Remaining = star.Data.PickupFlyTime;
+                    if (star.Remaining > 0f && star.Data.PickupMaxDrawScale > 0f)
+                    {
+                        star.FlightDrawScale = star.Data.PickupMaxDrawScale;
+                        star.Actor.localScale = Vector3.one * star.FlightDrawScale;
+                    }
+                }
             }
         }
 

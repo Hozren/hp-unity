@@ -163,10 +163,17 @@ namespace Hp2.Models
             var actor = model.transform.parent;
             Vector3 destination = creature.Next.Position;
             Vector3 current = actor.position;
-            actor.rotation = Face(current, destination, actor.rotation);
-            actor.position = Vector3.MoveTowards(current, destination, creature.Speed * Time.deltaTime);
+            if (model.UsesGroundMotion)
+                model.AdvanceNpcOnGround(destination, creature.Speed * Time.deltaTime);
+            else
+            {
+                actor.rotation = Face(current, destination, actor.rotation);
+                actor.position = Vector3.MoveTowards(current, destination, creature.Speed * Time.deltaTime);
+            }
             if (!model.IsLoopingSequence(creature.Animation)) model.PlaySequence(creature.Animation, true, tween: .25f);
-            if (actor.position != destination) return;
+            Vector3 gap = destination - actor.position;
+            if (model.UsesGroundMotion) gap.y = 0f;
+            if (gap.sqrMagnitude > .0001f || model.NpcFalling) return;
             float pause = creature.Next.PatrolPause;
             creature.PauseUntil = Time.time + pause;
             var next = Point(creature.Next.NextPatrolName);

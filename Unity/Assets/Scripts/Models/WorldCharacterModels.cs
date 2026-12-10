@@ -196,10 +196,29 @@ namespace Hp2.Models
                 if (follow) follow.RegisterActor(placement, propertiesByClass.Read(actor));
                 sceneModels.DressModel(model, settings, properties,
                     type.Name.Equals("Jellybean", StringComparison.OrdinalIgnoreCase) ? actor.Name : null);
-                bool align = settings.ResolveAlignment(properties, out float halfHeight, out var prePivot) || settings.Pawn;
+                // Bottom-align only where the original engine does (the bAlignBottom rule).
+                // Statically placed props and hoverers (ghosts, ectoplasm) keep the map pivot,
+                // which is where the map data puts their mesh sole: on the floor or at authored
+                // hover height. Forcing alignment for every Pawn lifted lamps off the stairs and
+                // sank the hoverers (Verification/StairObjectsAudit).
+                bool align = settings.ResolveAlignment(properties, out float halfHeight, out var prePivot);
                 // Cauldron collision cylinders define interaction reach. The meshes use the map pivot.
                 bool walkingPawn = !settings.UseAuthoredMeshPivot && settings.IsWalkingPawn(properties);
                 model.SetPlacement(align && !settings.UseAuthoredMeshPivot, halfHeight, prePivot, walkingPawn);
+                bool ordinaryCharacter = propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Characters");
+                bool characterControlsPosition =
+                    propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Duellist") ||
+                    propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Ectoplasma") ||
+                    propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "orangesnail") ||
+                    type.Name.Equals("SleepingGoyle", StringComparison.OrdinalIgnoreCase);
+                bool scriptedVehicleOrProp = type.Name.ToLowerInvariant() is
+                    "fordflying" or "gryf_sword" or "perch" or "fawkesperch";
+                byte physics = properties.PhysicsMode ?? settings.PhysicsMode;
+                if (ordinaryCharacter && !characterControlsPosition && !scriptedVehicleOrProp &&
+                    (properties.CollideWorld ?? settings.CollideWorld) &&
+                    !(properties.Static ?? settings.Static) && physics is 1 or 2)
+                    model.ConfigureGroundMotion(properties.HasCollisionRadiusOverride ? properties.CollisionRadius : settings.CollisionRadius,
+                        falling: physics == 2);
                 // Only skeletal pawns get the original ActorShadow; pickups and props do not.
                 model.EnableActorShadow = settings.Pawn && model.Bones != null && model.Bones.Length >= 10;
                 // The placed Harry can have PHYS_None; give him the live player's cylinder height so
@@ -210,7 +229,7 @@ namespace Hp2.Models
                 {
                     if (type.Name.Equals("harry", StringComparison.OrdinalIgnoreCase))
                         model.SettleToFloor(.02f, 1.6f, 12);
-                    else if (walkingPawn)
+                    else if (align && walkingPawn && !model.UsesGroundMotion)
                         model.SettleToFloor(.4f, 2.3f, 8);
                 }
                 if (!settings.ApplyAnimation(model, properties) && settings.Pawn)
@@ -228,11 +247,7 @@ namespace Hp2.Models
                 bool watchesHarry = properties.CouldWatchForHarry ?? settings.CouldWatchForHarry;
                 bool ordinaryNpc = (properties.BumpCollides ?? settings.BumpCollides) &&
                     (properties.BumpBlocksPlayer ?? settings.BumpBlocksPlayer) &&
-                    propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Characters") &&
-                    !propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Duellist") &&
-                    !propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Ectoplasma") &&
-                    !propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "orangesnail") &&
-                    !type.Name.Equals("SleepingGoyle", StringComparison.OrdinalIgnoreCase);
+                    ordinaryCharacter && !characterControlsPosition;
                 if (hasBumpLines || watchesHarry || ordinaryNpc)
                     bumps.Register(model, settings, properties, cutName, ordinaryNpc);
                 if (Hp2.Spells.ChocolateFrogMotion.IsFrog(type.Name))
@@ -246,8 +261,7 @@ namespace Hp2.Models
                         parent.Find("Map geometry")?.GetComponent<Collider>());
                 }
                 if (type.Name.Equals("GNOME", StringComparison.OrdinalIgnoreCase))
-                    Hp2.Spells.GnomeAI.Install(placement, model, player ? player.transform : null, properties.GroundSpeed ?? 150f,
-                        propertiesByClass.Read(actor).CollisionHeight);
+                    Hp2.Spells.GnomeAI.Install(placement, model, player ? player.transform : null, propertiesByClass.Read(actor));
                 count++;
             }
             AmbientCreatureGenerators.Install(map, parent, player, stateAtLoad, propertiesByClass, bumps, SpawnCreature);
@@ -281,8 +295,11 @@ namespace Hp2.Models
                     placement.localScale = Vector3.one * settings.DrawScale;
                     var model = CharacterModel.Create(packages[index], mesh, placement);
                     sceneModels.DressModel(model, settings, properties, null);
-                    settings.ResolveAlignment(properties, out float halfHeight, out var prePivot);
-                    model.SetPlacement(settings.Pawn, halfHeight, prePivot, settings.IsWalkingPawn(properties));
+                    bool align = settings.ResolveAlignment(properties, out float halfHeight, out var prePivot) ||
+                        settings.IsWalkingPawn(properties);
+                    model.SetPlacement(align, halfHeight, prePivot, settings.IsWalkingPawn(properties));
+                    if (settings.IsWalkingPawn(properties) && settings.CollideWorld)
+                        model.ConfigureSpawnedGroundMotion(settings.CollisionRadius);
                     model.EnableActorShadow = settings.Pawn && model.Bones != null && model.Bones.Length >= 10;
                     if (!model.SetIdle("Idle")) model.SetIdle("Idle1");
                     bool run = string.Equals(variant.Animation, "run", StringComparison.OrdinalIgnoreCase);

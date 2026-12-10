@@ -1,0 +1,353 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.388300 ms
+Campaign build 2026-12-09 23:26:26 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 2112 mapped surfaces, 512x1024 atlas, 271800 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Adv1Willow.unr in GState000
+Willow input replay Arrival at (6.65, -11.54, 23.93)
+Willow trunk sweep Arrival: Model622@(-5.23, -6.10, 0.99), furthest bone  moved 0.0000 m since previous sample
+Willow input replay Arrival at (6.65, -11.54, 23.93), control=True, waypoint=0, courtyard=0
+Scene check Adv1Willow #1 start 00020FlyingFordEnd.int frame=13 time=0.20 state=GState000 playerCaptures=0
+Level-start cutscene 00020FlyingFordEnd.int
+Played map sound CarIncomingSound (Anglia_incoming)
+Scene 00020FlyingFordEnd.int waiting at line 6, cues 
+Scene 00020FlyingFordEnd.int waiting at line 5, cues 
+Scene 00020FlyingFordEnd.int waiting at line 3, cues 
+Music playing sm_bur_playfulFail_01.ogg (loop=True, volume=0.52, isPlaying=True)
+Scene 00020FlyingFordEnd.int waiting at line 8, cues 
+Scene 00020FlyingFordEnd.int waiting at line 10, cues 
+Played map sound CarCrashSound (Anglia_crash_short)
+Scene 00020FlyingFordEnd.int waiting at line 13, cues 
+Scene 00020FlyingFordEnd.int waiting at line 14, cues 
+Scene 00020FlyingFordEnd.int waiting at line 16, cues 
+Willow trunk sweep Arrival: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.2205 m since previous sample
+Willow input replay Arrival at (6.65, -11.54, 23.93), control=False, waypoint=0, courtyard=0
+Scene 00020FlyingFordEnd.int waiting at line 20, cues CutEnd
+Scene check Adv1Willow #2 start 00030WhompCrash.int frame=614 time=10.40 state=GState000 playerCaptures=0
+Scene check Adv1Willow #1 finish 00020FlyingFordEnd.int frame=614 time=10.40 state=GState000 playerCaptures=0
+Scene 00030WhompCrash.int waiting at line 11, cues 
+Scene 00030WhompCrash.int waiting at line 13, cues 
+Played map sound Thunder (thunder2)
+Scene 00030WhompCrash.int waiting at line 16, cues 
+Scene 00030WhompCrash.int waiting at line 20, cues 
+Scene 00030WhompCrash.int waiting at line 21, cues yikesMusic
+Scene 00030WhompCrash.int waiting at line 3, cues yikesMusic
+Music playing sm_wwa_willow1hit_02.ogg (loop=True, volume=0.52, isPlaying=True)
+Willow trunk sweep Arrival: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.4348 m since previous sample
+Willow input replay Arrival at (6.65, -11.94, 23.93), control=False, waypoint=0, courtyard=0
+Scene 00030WhompCrash.int waiting at line 23, cues yikesMusic,HarryDone1,HarryDone0
+Scene 00030WhompCrash.int waiting at line 27, cues yikesMusic,HarryDone1,HarryDone0
+Scene 00030WhompCrash.int waiting at line 29, cues yikesMusic,HarryDone1,HarryDone0
+Music playing sm_wwa_willowLevel1p_01_part2 (loop=True, volume=0.00, isPlaying=True)
+Scene 00030WhompCrash.int waiting at line 31, cues yikesMusic,HarryDone1,HarryDone0
+Scene 00030WhompCrash.int waiting at line 32, cues yikesMusic,HarryDone1,HarryDone0
+Scene 00030WhompCrash.int waiting at line 34, cues yikesMusic,HarryDone1,HarryDone0,RonDone1
+Scene 00030WhompCrash.int waiting at line 38, cues yikesMusic,HarryDone1,HarryDone0,RonDone1
+Willow trunk sweep Arrival: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.6080 m since previous sample
+Willow input replay Arrival at (6.65, -11.94, 23.93), control=False, waypoint=0, courtyard=0
+Scene 00030WhompCrash.int waiting at line 44, cues yikesMusic,HarryDone1,HarryDone0,RonDone1,HarryDone2
+Played map sound Thunder (thunder2)
+Campaign objective PC_Hry_ObTxt_04
+Scene 00030WhompCrash.int waiting at line 53, cues yikesMusic,HarryDone1,HarryDone0,RonDone1,HarryDone2,Harrydun
+Willow input replay ApproachRon at (9.78, -11.93, 22.33)
+Scene check Adv1Willow #2 finish 00030WhompCrash.int frame=2075 time=34.85 state=GState010 playerCaptures=0
+Willow courtyard checkpoint 0 at (16.72, -10.23, 22.97)
+Willow courtyard checkpoint 1 at (24.80, -11.54, 14.23)
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.3476 m since previous sample
+Willow input replay ApproachRon at (25.78, -11.86, 12.35), control=True, waypoint=0, courtyard=2
+Willow courtyard checkpoint 2 at (28.83, -11.86, 6.33)
+Harry damaged 15 (raw 13), health 85
+Willow root 1 hit via GenericColObj7: damage=15, velocity=(0.000, 5.080, 5.080)
+Harry damaged 15 (raw 13), health 70
+Willow root 1 hit via GenericColObj7: damage=15, velocity=(0.000, 5.080, 5.080)
+Willow courtyard checkpoint 3 at (31.96, -11.86, -5.66)
+Scene check Adv1Willow #3 start Adv1Willow.unr.CutScene9 frame=2734 time=45.84 state=GState010 playerCaptures=0
+Scene Adv1Willow.unr.CutScene9 waiting at line 9, cues 
+Scene Adv1Willow.unr.CutScene9 waiting at line 12, cues 
+Scene Adv1Willow.unr.CutScene9 waiting at line 13, cues NarDone1
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.2335 m since previous sample
+Willow input replay ApproachRon at (42.20, -14.36, -8.09), control=False, waypoint=0, courtyard=4
+Scene check Adv1Willow #3 finish Adv1Willow.unr.CutScene9 frame=3096 time=51.87 state=GState010 playerCaptures=0
+Mover Mover9 (Block01) reached key 1 at (35.56, -10.36, -7.92)
+Mover Mover15 (Block01) reached key 1 at (35.36, -12.19, -8.33)
+Willow courtyard checkpoint 4 at (37.80, -12.12, -8.10)
+CURSOR free at (40.55, -13.70, -8.10) -> (1.00, 0.00, 0.00)
+CURSORFX seek at (48.77, -13.72, -8.10) rate=20
+CURSOR locked ChestWood4 at (42.48, -12.08, -8.10) -> (0.86, -0.50, 0.00)
+CURSORFX lock at (47.66, -15.06, -8.10) rate=60
+CURSORFX hidden
+Spell 1 hit ChestWood4 (Chest)
+Willow courtyard checkpoint 5 at (45.29, -15.11, -8.10)
+Willow courtyard checkpoint 6 at (45.49, -15.11, -14.70)
+MOUNT begin clip=climb32 height=0.689 start=(45.496, -14.253, -17.421) dest=(45.496, -13.513, -18.313)
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.5382 m since previous sample
+Willow input replay ApproachRon at (45.50, -13.51, -18.31), control=True, waypoint=0, courtyard=7
+MOUNT begin clip=climb64 height=1.546 start=(45.497, -13.484, -19.046) dest=(45.497, -11.887, -19.939)
+CURSOR free at (45.50, -8.18, -17.36) -> (0.00, -0.70, -0.71)
+CURSORFX seek at (45.50, -13.00, -22.27) rate=20
+CURSOR locked gargoyle4 at (45.50, -10.15, -16.70) -> (0.00, -0.10, -1.00)
+CURSORFX lock at (45.50, -11.21, -26.72) rate=60
+CURSORFX hidden
+Willow courtyard checkpoint 7 at (45.50, -11.86, -19.94)
+Mover Mover38 (FirstLumosGargoyleWall) reached key 1 at (39.42, -16.66, -22.76)
+Willow courtyard checkpoint 8 at (45.50, -11.86, -23.70)
+Willow courtyard checkpoint 9 at (36.88, -11.86, -24.01)
+Willow courtyard checkpoint 10 at (36.59, -11.86, -34.63)
+Scene check Adv1Willow #4 start Adv1Willow.unr.CutScene17 frame=3974 time=66.60 state=GState010 playerCaptures=0
+Scene Adv1Willow.unr.CutScene17 waiting at line 9, cues 
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.4716 m since previous sample
+Willow input replay ApproachRon at (36.71, -11.86, -39.52), control=False, waypoint=0, courtyard=11
+Mover Mover18 (Block02) reached key 1 at (36.78, -12.19, -34.54)
+Mover Mover25 (Block02) reached key 1 at (36.37, -10.57, -34.54)
+Scene Adv1Willow.unr.CutScene17 waiting at line 15, cues 
+Scene Adv1Willow.unr.CutScene17 waiting at line 18, cues 
+Scene Adv1Willow.unr.CutScene17 waiting at line 19, cues 
+Scene check Adv1Willow #4 finish Adv1Willow.unr.CutScene17 frame=4678 time=78.34 state=GState010 playerCaptures=0
+Willow courtyard checkpoint 11 at (36.09, -11.86, -39.94)
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.1485 m since previous sample
+Willow input replay ApproachRon at (35.28, -11.86, -40.54), control=True, waypoint=0, courtyard=12
+Willow courtyard checkpoint 12 at (30.43, -11.86, -44.99)
+Willow courtyard checkpoint 13 at (26.10, -11.86, -45.20)
+Willow courtyard checkpoint 14 at (22.43, -11.86, -41.08)
+Willow courtyard checkpoint 15 at (21.83, -11.86, -35.14)
+Willow courtyard checkpoint 16 at (20.31, -11.86, -31.08)
+CURSOR free at (17.11, -10.45, -27.39) -> (-0.67, 0.00, 0.75)
+CURSORFX seek at (14.44, -10.46, -24.40) rate=20
+Mover Mover39 (LuggageAreaBacktrackBlocker) reached key 1 at (19.20, -10.57, -28.35)
+Mover Mover40 (LuggageAreaBacktrackBlocker) reached key 1 at (19.20, -12.19, -28.35)
+CURSOR locked spellTrigger4 at (17.21, -8.55, -25.50) -> (-0.77, -0.59, 0.25)
+CURSORFX lock at (13.22, -12.15, -24.82) rate=60
+CURSORFX hidden
+Willow courtyard checkpoint 17 at (14.71, -11.86, -24.70)
+Mover Mover41 (FlipendoLuggage) reached key 1 at (4.88, -12.19, -24.79)
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.1893 m since previous sample
+Willow input replay ApproachRon at (9.52, -11.86, -24.75), control=True, waypoint=0, courtyard=18
+MOUNT begin clip=climb32 height=0.689 start=(6.963, -11.001, -24.780) dest=(6.071, -10.262, -24.780)
+Willow courtyard checkpoint 18 at (5.31, -10.23, -24.79)
+MOUNT begin clip=climb64 height=1.572 start=(3.712, -9.446, -24.795) dest=(2.819, -7.823, -24.795)
+Scene check Adv1Willow #5 start Adv1Willow.unr.CutScene8 frame=5501 time=92.07 state=GState010 playerCaptures=0
+Scene Adv1Willow.unr.CutScene8 waiting at line 4, cues 
+Willow courtyard checkpoint 19 at (-5.55, -9.23, -24.80)
+Played map sound Thunder4 (thunder3)
+Scene check Adv1Willow #5 finish Adv1Willow.unr.CutScene8 frame=5621 time=94.07 state=GState010 playerCaptures=0
+Harry damaged 15 (raw 13), health 55
+Willow root 2 hit via GenericColObj17: damage=15, velocity=(3.394, 5.080, -3.780)
+Harry damaged 15 (raw 13), health 40
+Willow root 2 hit via GenericColObj17: damage=15, velocity=(3.394, 5.080, -3.780)
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone05 moved 3.6853 m since previous sample
+Willow input replay ApproachRon at (-15.24, -11.86, -12.94), control=True, waypoint=0, courtyard=20
+Harry damaged 15 (raw 13), health 25
+Willow root 2 hit via GenericColObj17: damage=15, velocity=(-3.394, 5.080, 3.780)
+Willow courtyard checkpoint 20 at (-23.81, -11.66, -1.45)
+Willow courtyard checkpoint 21 at (-26.74, -10.91, -0.96)
+Willow courtyard checkpoint 22 at (-27.12, -11.86, 1.24)
+Willow courtyard checkpoint 23 at (-24.06, -11.86, 4.16)
+Harry damaged 15 (raw 13), health 10
+Willow root 3 hit via GenericColObj20: damage=15, velocity=(-3.811, 5.080, -3.359)
+Harry damaged 15 (raw 13), health 0
+BSP lighting: 2112 mapped surfaces, 512x1024 atlas, 271800 shadow bytes
+MOUNT limit=2.4511
+Willow root 3 hit via GenericColObj20: damage=15, velocity=(-3.811, 5.080, -3.359)
+Willow input replay ApproachRon at (6.65, -11.54, 23.93)
+Scene check Adv1Willow #1 start 00020FlyingFordEnd.int frame=6411 time=107.55 state=GState000 playerCaptures=0
+Level-start cutscene 00020FlyingFordEnd.int
+Played map sound CarIncomingSound (Anglia_incoming)
+Scene 00020FlyingFordEnd.int waiting at line 6, cues 
+Scene 00020FlyingFordEnd.int waiting at line 5, cues 
+Scene 00020FlyingFordEnd.int waiting at line 3, cues 
+Music playing sm_bur_playfulFail_01.ogg (loop=True, volume=0.52, isPlaying=True)
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone  moved 0.0000 m since previous sample
+Willow input replay ApproachRon at (7.37, -11.86, 23.86), control=False, waypoint=0, courtyard=0
+Scene 00020FlyingFordEnd.int waiting at line 8, cues 
+Scene 00020FlyingFordEnd.int waiting at line 10, cues 
+Played map sound CarCrashSound (Anglia_crash_short)
+Scene 00020FlyingFordEnd.int waiting at line 13, cues 
+Scene 00020FlyingFordEnd.int waiting at line 14, cues 
+Scene 00020FlyingFordEnd.int waiting at line 16, cues 
+Scene 00020FlyingFordEnd.int waiting at line 20, cues CutEnd
+Scene check Adv1Willow #2 start 00030WhompCrash.int frame=7022 time=117.79 state=GState000 playerCaptures=0
+Scene check Adv1Willow #1 finish 00020FlyingFordEnd.int frame=7022 time=117.79 state=GState000 playerCaptures=0
+Scene 00030WhompCrash.int waiting at line 11, cues 
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.3470 m since previous sample
+Willow input replay ApproachRon at (8.64, -11.86, 23.75), control=False, waypoint=0, courtyard=0
+Scene 00030WhompCrash.int waiting at line 13, cues 
+Played map sound Thunder (thunder2)
+Scene 00030WhompCrash.int waiting at line 16, cues 
+Scene 00030WhompCrash.int waiting at line 20, cues 
+Scene 00030WhompCrash.int waiting at line 21, cues yikesMusic
+Scene 00030WhompCrash.int waiting at line 3, cues yikesMusic
+Music playing sm_wwa_willow1hit_02.ogg (loop=True, volume=0.52, isPlaying=True)
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.2345 m since previous sample
+Willow input replay ApproachRon at (8.64, -11.86, 23.75), control=False, waypoint=0, courtyard=0
+Scene 00030WhompCrash.int waiting at line 23, cues yikesMusic,HarryDone1,HarryDone0
+Scene 00030WhompCrash.int waiting at line 27, cues yikesMusic,HarryDone1,HarryDone0
+Scene 00030WhompCrash.int waiting at line 29, cues yikesMusic,HarryDone1,HarryDone0
+Music playing sm_wwa_willowLevel1p_01_part2 (loop=True, volume=0.00, isPlaying=True)
+Scene 00030WhompCrash.int waiting at line 31, cues yikesMusic,HarryDone1,HarryDone0
+Scene 00030WhompCrash.int waiting at line 32, cues yikesMusic,HarryDone1,HarryDone0
+Scene 00030WhompCrash.int waiting at line 34, cues yikesMusic,HarryDone1,HarryDone0,RonDone1
+Scene 00030WhompCrash.int waiting at line 38, cues yikesMusic,HarryDone1,HarryDone0,RonDone1
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.5390 m since previous sample
+Willow input replay ApproachRon at (8.64, -11.86, 23.75), control=False, waypoint=0, courtyard=0
+Scene 00030WhompCrash.int waiting at line 44, cues yikesMusic,HarryDone1,HarryDone0,RonDone1,HarryDone2
+Played map sound Thunder (thunder2)
+Campaign objective PC_Hry_ObTxt_04
+Scene 00030WhompCrash.int waiting at line 53, cues yikesMusic,HarryDone1,HarryDone0,RonDone1,HarryDone2,Harrydun
+Scene check Adv1Willow #2 finish 00030WhompCrash.int frame=8500 time=142.51 state=GState010 playerCaptures=0
+Willow courtyard checkpoint 0 at (16.70, -10.23, 22.97)
+Willow courtyard checkpoint 1 at (24.79, -11.54, 14.24)
+Willow courtyard checkpoint 2 at (28.87, -11.86, 6.25)
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone14 moved 18.5692 m since previous sample
+Willow input replay ApproachRon at (29.67, -11.86, 3.16), control=True, waypoint=0, courtyard=3
+Harry damaged 15 (raw 13), health 85
+Willow root 1 hit via GenericColObj7: damage=15, velocity=(0.000, 5.080, 5.080)
+Harry damaged 15 (raw 13), health 70
+Willow root 1 hit via GenericColObj7: damage=15, velocity=(0.000, 5.080, 5.080)
+Willow courtyard checkpoint 3 at (31.97, -11.86, -5.68)
+Scene check Adv1Willow #3 start Adv1Willow.unr.CutScene9 frame=9174 time=153.74 state=GState010 playerCaptures=0
+Scene Adv1Willow.unr.CutScene9 waiting at line 9, cues 
+Scene Adv1Willow.unr.CutScene9 waiting at line 12, cues 
+Scene Adv1Willow.unr.CutScene9 waiting at line 13, cues NarDone1
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone14 moved 18.5692 m since previous sample
+Willow input replay ApproachRon at (43.89, -15.13, -8.08), control=False, waypoint=0, courtyard=4
+Scene check Adv1Willow #3 finish Adv1Willow.unr.CutScene9 frame=9534 time=159.74 state=GState010 playerCaptures=0
+Mover Mover9 (Block01) reached key 1 at (35.56, -10.36, -7.92)
+Mover Mover15 (Block01) reached key 1 at (35.36, -12.19, -8.33)
+Willow courtyard checkpoint 4 at (37.79, -12.67, -8.10)
+CURSOR free at (40.57, -13.71, -7.73) -> (0.99, 0.00, -0.11)
+CURSORFX seek at (48.77, -13.71, -8.67) rate=20
+CURSOR locked ChestWood4 at (41.54, -12.44, -8.15) -> (0.92, -0.39, 0.01)
+CURSORFX lock at (47.68, -15.06, -8.05) rate=60
+CURSORFX hidden
+Spell 1 hit ChestWood4 (Chest)
+Willow courtyard checkpoint 5 at (44.53, -15.11, -8.10)
+Willow courtyard checkpoint 6 at (45.45, -15.11, -14.64)
+MOUNT begin clip=climb32 height=0.758 start=(45.478, -14.322, -17.421) dest=(45.478, -13.513, -18.313)
+MOUNT begin clip=climb64 height=1.546 start=(45.487, -13.484, -19.046) dest=(45.487, -11.887, -19.939)
+CURSOR free at (45.49, -8.58, -17.03) -> (0.00, -0.58, -0.81)
+CURSORFX seek at (45.49, -13.00, -23.26) rate=20
+CURSOR locked gargoyle4 at (45.48, -10.08, -16.71) -> (0.00, -0.12, -0.99)
+CURSORFX lock at (45.50, -11.25, -26.72) rate=60
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.1913 m since previous sample
+Willow input replay ApproachRon at (45.49, -11.86, -19.94), control=True, waypoint=0, courtyard=7
+CURSORFX hidden
+Willow courtyard checkpoint 7 at (45.49, -11.86, -19.94)
+Mover Mover38 (FirstLumosGargoyleWall) reached key 1 at (39.42, -16.66, -22.76)
+Willow courtyard checkpoint 8 at (45.50, -11.86, -23.70)
+Willow courtyard checkpoint 9 at (36.88, -11.86, -24.01)
+Willow courtyard checkpoint 10 at (36.59, -11.86, -34.63)
+Scene check Adv1Willow #4 start Adv1Willow.unr.CutScene17 frame=10373 time=173.78 state=GState010 playerCaptures=0
+Scene Adv1Willow.unr.CutScene17 waiting at line 9, cues 
+Mover Mover18 (Block02) reached key 1 at (36.78, -12.19, -34.54)
+Mover Mover25 (Block02) reached key 1 at (36.37, -10.57, -34.54)
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.4331 m since previous sample
+Willow input replay ApproachRon at (36.72, -11.87, -39.80), control=False, waypoint=0, courtyard=11
+Scene Adv1Willow.unr.CutScene17 waiting at line 15, cues 
+Scene Adv1Willow.unr.CutScene17 waiting at line 18, cues 
+Scene Adv1Willow.unr.CutScene17 waiting at line 19, cues 
+Scene check Adv1Willow #4 finish Adv1Willow.unr.CutScene17 frame=11077 time=185.51 state=GState010 playerCaptures=0
+Willow courtyard checkpoint 11 at (36.09, -11.86, -39.94)
+Willow courtyard checkpoint 12 at (30.43, -11.86, -44.99)
+Willow courtyard checkpoint 13 at (26.10, -11.86, -45.20)
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.6086 m since previous sample
+Willow input replay ApproachRon at (25.14, -11.86, -44.48), control=True, waypoint=0, courtyard=14
+Willow courtyard checkpoint 14 at (22.43, -11.86, -41.08)
+Willow courtyard checkpoint 15 at (21.83, -11.86, -35.14)
+Willow courtyard checkpoint 16 at (20.31, -11.86, -31.08)
+CURSOR free at (17.14, -10.46, -27.35) -> (-0.68, 0.00, 0.74)
+CURSORFX seek at (14.43, -10.46, -24.41) rate=20
+Mover Mover39 (LuggageAreaBacktrackBlocker) reached key 1 at (19.20, -10.57, -28.35)
+Mover Mover40 (LuggageAreaBacktrackBlocker) reached key 1 at (19.20, -12.19, -28.35)
+CURSOR locked spellTrigger4 at (17.24, -8.60, -25.54) -> (-0.78, -0.57, 0.26)
+CURSORFX lock at (13.22, -12.15, -24.82) rate=60
+CURSORFX hidden
+Willow courtyard checkpoint 17 at (14.71, -11.86, -24.70)
+Mover Mover41 (FlipendoLuggage) reached key 1 at (4.88, -12.19, -24.79)
+MOUNT begin clip=climb32 height=0.689 start=(6.963, -11.001, -24.780) dest=(6.071, -10.262, -24.780)
+Willow courtyard checkpoint 18 at (5.31, -10.23, -24.79)
+MOUNT begin clip=climb64 height=1.572 start=(3.712, -9.446, -24.795) dest=(2.819, -7.823, -24.795)
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.3501 m since previous sample
+Willow input replay ApproachRon at (3.71, -8.36, -24.79), control=True, waypoint=0, courtyard=19
+Scene check Adv1Willow #5 start Adv1Willow.unr.CutScene8 frame=11902 time=199.26 state=GState010 playerCaptures=0
+Scene Adv1Willow.unr.CutScene8 waiting at line 4, cues 
+Willow courtyard checkpoint 19 at (-5.55, -9.23, -24.80)
+Played map sound Thunder4 (thunder3)
+Scene check Adv1Willow #5 finish Adv1Willow.unr.CutScene8 frame=12022 time=201.26 state=GState010 playerCaptures=0
+Harry damaged 15 (raw 13), health 55
+Willow root 2 hit via GenericColObj17: damage=15, velocity=(-3.394, 5.080, 3.780)
+Willow courtyard checkpoint 20 at (-23.83, -11.66, -1.45)
+Willow courtyard checkpoint 21 at (-26.74, -10.97, -0.95)
+Willow courtyard checkpoint 22 at (-27.14, -11.86, 1.19)
+Willow trunk sweep ApproachRon: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.2294 m since previous sample
+Willow input replay ApproachRon at (-24.79, -11.86, 3.47), control=True, waypoint=0, courtyard=23
+Willow courtyard checkpoint 23 at (-24.02, -11.86, 4.19)
+Harry damaged 15 (raw 13), health 40
+Willow root 3 hit via GenericColObj20: damage=15, velocity=(-3.811, 5.080, -3.359)
+Harry damaged 15 (raw 13), health 25
+Willow root 3 hit via GenericColObj20: damage=15, velocity=(3.811, 5.080, 3.359)
+Scene check Adv1Willow #6 start 00049PreWhompFree.int frame=12704 time=212.63 state=GState010 playerCaptures=0
+Scene 00049PreWhompFree.int waiting at line 7, cues 
+Willow input replay WaitForLesson at (-12.30, -11.65, 16.46)
+Scene 00049PreWhompFree.int waiting at line 10, cues 
+Scene 00049PreWhompFree.int waiting at line 11, cues HarryDone1
+Scene 00049PreWhompFree.int waiting at line 13, cues HarryDone1
+Scene 00049PreWhompFree.int waiting at line 15, cues HarryDone1,CameraDone1
+Scene 00049PreWhompFree.int waiting at line 18, cues HarryDone1,CameraDone1,RonDone1
+Willow trunk sweep WaitForLesson: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 0.5355 m since previous sample
+Willow input replay WaitForLesson at (-8.79, -11.87, 18.74), control=False, waypoint=0, courtyard=24
+Scene 00049PreWhompFree.int waiting at line 20, cues HarryDone1,CameraDone1,RonDone1
+Scene 00049PreWhompFree.int waiting at line 22, cues HarryDone1,CameraDone1,RonDone1,RonDone2
+Scene check Adv1Willow #6 finish 00049PreWhompFree.int frame=13250 time=221.73 state=GState010 playerCaptures=0
+Willow input replay ApproachTarget at (-8.79, -11.94, 18.74)
+Willow input replay Aim at (-4.35, -11.86, 10.29)
+CURSOR free at (-5.22, -10.46, 13.34) -> (0.28, 0.00, -0.96)
+CURSORFX seek at (-3.55, -10.46, 7.59) rate=20
+CURSOR locked spellTrigger2 at (-4.38, -11.19, 11.69) -> (0.12, 0.38, -0.92)
+CURSORFX lock at (-3.85, -7.31, 4.60) rate=60
+Willow input replay Hit at (-4.15, -11.86, 9.91)
+CURSORFX hidden
+Scene check Adv1Willow #7 start 00050WhompFree.int frame=13428 time=224.73 state=GState010 playerCaptures=0
+Played map sound RootCreakSound (Root_up_creak1)
+Scene 00050WhompFree.int waiting at line 9, cues RonReleased
+Willow input replay Rescue at (-4.15, -11.86, 9.91)
+Campaign objective 
+Scene 00050WhompFree.int waiting at line 15, cues RonReleased
+Scene 00050WhompFree.int waiting at line 19, cues RonReleased
+Scene 00050WhompFree.int waiting at line 22, cues RonReleased,RonDoneBuns
+Willow trunk sweep Rescue: Model622@(-5.23, -6.10, 0.99), furthest bone Bone22 moved 8.3429 m since previous sample
+Willow input replay Rescue at (-8.78, -11.87, 18.74), control=False, waypoint=0, courtyard=24
+Played map sound WillowReleaseAngliaSound (WWillow_releases_Anglia)
+Scene 00050WhompFree.int waiting at line 24, cues RonReleased,RonDoneBuns
+Played map sound CarLeavingSound (Anglia_gets_away)
+Scene 00050WhompFree.int waiting at line 28, cues RonReleased,RonDoneBuns
+Scene 00050WhompFree.int waiting at line 32, cues RonReleased,RonDoneBuns
+NPCGROUND ron0 fly root=(-8.894, -11.732, 11.256) sole=-12.812 support=Map geometry@-13.005 fall=0.000
+Scene 00050WhompFree.int waiting at line 36, cues RonReleased,RonDoneBuns,RonDoneBlabbing

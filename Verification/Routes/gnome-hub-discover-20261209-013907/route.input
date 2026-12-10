@@ -1,0 +1,33 @@
+wait .25
+pos
+gnomes
+learn 13
+lookat -150.26 29.97 -52.08
+shot room
+wait .3
+gnomes
+gnomeview GNOME1
+aimhold
+wait .1
+gnomeview GNOME1
+aimrelease
+wait .35
+gnomes
+shot flipped
+wait .5
+gnomes
+pos
+npc GNOME1 .65
+wait .2
+gnomes
+pos
+shot carry
+lookat -150.26387 29.972 -52.077782
+aimhold
+wait .25
+aimrelease
+wait .7
+gnomes
+shot burrow
+beans
+stop

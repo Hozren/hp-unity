@@ -1,0 +1,951 @@
+{
+  "mapPath": "D:\\repos\\hp_claude\\hp2_campaign\\GameData\\Maps\\Adv11aCorridor.unr",
+  "state": "GState000",
+  "savedUtc": "2026-12-09T00:48:57.0564086+00:00",
+  "previewJpeg": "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",
+  "previousLevel": "",
+  "currentState": "GState000",
+  "world": {
+    "entries": [
+      {
+        "path": "map",
+        "data": "{\"triggers\":[{\"name\":\"Trigger8\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger9\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger10\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger12\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger13\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger14\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger15\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger16\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger0\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger3\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger4\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger5\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger6\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger7\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger17\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger18\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger19\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger20\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger21\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger22\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger11\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger23\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0},{\"name\":\"Trigger24\",\"movers\":[],\"active\":true,\"used\":false,\"inside\":false,\"delay\":-1.0,\"repeat\":-1.0}],\"counters\":\"{\\\"values\\\":[]}\",\"blockers\":\"{\\\"rows\\\":[{\\\"name\\\":\\\"BlockPlayer1\\\",\\\"enabled\\\":true,\\\"position\\\":{\\\"x\\\":-87.60370635986328,\\\"y\\\":-30.274446487426759,\\\"z\\\":32.611122131347659}},{\\\"name\\\":\\\"BlockPlayer2\\\",\\\"enabled\\\":true,\\\"position\\\":{\\\"x\\\":-74.7333984375,\\\"y\\\":-30.274446487426759,\\\"z\\\":17.475828170776368}},{\\\"name\\\":\\\"BlockPlayer3\\\",\\\"enabled\\\":true,\\\"position\\\":{\\\"x\\\":-74.77818298339844,\\\"y\\\":-30.274446487426759,\\\"z\\\":19.880395889282228}},{\\\"name\\\":\\\"BlockPlayer4\\\",\\\"enabled\\\":true,\\\"position\\\":{\\\"x\\\":-94.54135131835938,\\\"y\\\":-30.274446487426759,\\\"z\\\":21.017242431640626}},{\\\"name\\\":\\\"BlockPlayer5\\\",\\\"enabled\\\":true,\\\"position\\\":{\\\"x\\\":-73.67609405517578,\\\"y\\\":-30.274446487426759,\\\"z\\\":32.53902816772461}},{\\\"name\\\":\\\"BlockPlayer6\\\",\\\"enabled\\\":true,\\\"position\\\":{\\\"x\\\":-93.27227020263672,\\\"y\\\":-35.40524673461914,\\\"z\\\":25.942903518676759}}]}\"}"
+      },
+      {
+        "path": ":Hp2.Preview.MapSavePoints#0",
+        "data": "{\"books\":[{\"name\":\"SavePoint0\",\"used\":false,\"inside\":false,\"wait\":0.0},{\"name\":\"SavePoint1\",\"used\":false,\"inside\":false,\"wait\":0.0},{\"name\":\"SavePoint2\",\"used\":false,\"inside\":false,\"wait\":0.0}],\"health\":41,\"bookClock\":0.9590190274253989}"
+      },
+      {
+        "path": ":Hp2.Preview.MapDispatchers#0",
+        "data": "{\"index\":[-1,-1,-1,-1,-1],\"delay\":[0.0,0.0,0.0,0.0,0.0]}"
+      },
+      {
+        "path": ":Hp2.Preview.MapParticleEffects#0",
+        "data": "{\"actors\":[{\"name\":\"TorchFire18\",\"state\":{\"position\":{\"x\":-62.53289031982422,\"y\":-43.10935592651367,\"z\":0.0015812987694516779},\"angles\":{\"x\":-90.263671875,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7087318897247315,\"y\":0.0,\"z\":0.0,\"w\":0.7054778933525086},\"emitting\":true,\"remaining\":-1,\"credit\":0.19069647789001466}},{\"name\":\"TorchFire0\",\"state\":{\"position\":{\"x\":-54.51401901245117,\"y\":-42.95695495605469,\"z\":0.16802385449409486},\"angles\":{\"x\":-90.263671875,\"y\":180.52734375,\"z\":0.0},\"rotation\":{\"x\":0.0032614876981824638,\"y\":0.7054704427719116,\"z\":0.7087244391441345,\"w\":-0.0032465134281665088},\"emitting\":true,\"remaining\":-1,\"credit\":0.04970359802246094}},{\"name\":\"TorchFire1\",\"state\":{\"position\":{\"x\":-58.468231201171878,\"y\":-43.21095657348633,\"z\":15.431602478027344},\"angles\":{\"x\":-90.263671875,\"y\":90.52734375,\"z\":0.0},\"rotation\":{\"x\":-0.4988376200199127,\"y\":0.5011386275291443,\"z\":0.5034500956535339,\"w\":0.49654731154441836},\"emitting\":true,\"remaining\":-1,\"credit\":0.9385534524917603}},{\"name\":\"TorchFire2\",\"state\":{\"position\":{\"x\":-58.5240478515625,\"y\":-42.8045539855957,\"z\":-5.616723537445068},\"angles\":{\"x\":-90.263671875,\"y\":-89.82421875,\"z\":0.0},\"rotation\":{\"x\":-0.50191730260849,\"y\":-0.49808236956596377,\"z\":-0.5003798007965088,\"w\":0.49961283802986147},\"emitting\":true,\"remaining\":-1,\"credit\":0.35984525084495547}},{\"name\":\"TorchFire3\",\"state\":{\"position\":{\"x\":-54.39575958251953,\"y\":7.30265474319458,\"z\":0.03813129663467407},\"angles\":{\"x\":-90.263671875,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7087318897247315,\"y\":0.0,\"z\":0.0,\"w\":0.7054778933525086},\"emitting\":true,\"remaining\":-1,\"credit\":0.7516599297523499}},{\"name\":\"TorchFire4\",\"state\":{\"position\":{\"x\":-35.65129470825195,\"y\":7.305176258087158,\"z\":-7.993322849273682},\"angles\":{\"x\":-90.263671875,\"y\":-44.208984375,\"z\":0.0},\"rotation\":{\"x\":-0.6566395163536072,\"y\":-0.26546919345855715,\"z\":-0.266693651676178,\"w\":0.6536247134208679},\"emitting\":true,\"remaining\":-1,\"credit\":0.26826560497283938}},{\"name\":\"TorchFire5\",\"state\":{\"position\":{\"x\":-35.63324737548828,\"y\":7.305176258087158,\"z\":8.003725051879883},\"angles\":{\"x\":-90.263671875,\"y\":45.966796875,\"z\":0.0},\"rotation\":{\"x\":-0.6524713635444641,\"y\":0.2754640281200409,\"z\":0.2767345607280731,\"w\":0.6494757533073425},\"emitting\":true,\"remaining\":-1,\"credit\":0.2505459785461426}},{\"name\":\"TorchFire6\",\"state\":{\"position\":{\"x\":-19.663211822509767,\"y\":7.305176258087158,\"z\":-8.046405792236329},\"angles\":{\"x\":-90.263671875,\"y\":224.12109375,\"z\":0.0},\"rotation\":{\"x\":0.26618990302085879,\"y\":0.6538281440734863,\"z\":0.656843900680542,\"w\":-0.26496773958206179},\"emitting\":true,\"remaining\":-1,\"credit\":0.3295966684818268}},{\"name\":\"TorchFire7\",\"state\":{\"position\":{\"x\":-19.590625762939454,\"y\":7.305176258087158,\"z\":7.993086338043213},\"angles\":{\"x\":-90.263671875,\"y\":136.318359375,\"z\":0.0},\"rotation\":{\"x\":-0.263668954372406,\"y\":0.6548394560813904,\"z\":0.6578598618507385,\"w\":0.2624583840370178},\"emitting\":true,\"remaining\":-1,\"credit\":0.6452097296714783}},{\"name\":\"TorchFire8\",\"state\":{\"position\":{\"x\":-92.62236022949219,\"y\":-54.015777587890628,\"z\":-25.111045837402345},\"angles\":{\"x\":-90.263671875,\"y\":-88.59375,\"z\":0.0},\"rotation\":{\"x\":-0.507261335849762,\"y\":-0.49268901348114016,\"z\":-0.49496152997016909,\"w\":0.5049323439598084},\"emitting\":true,\"remaining\":-1,\"credit\":0.5891023278236389}},{\"name\":\"TorchFire9\",\"state\":{\"position\":{\"x\":-92.62347412109375,\"y\":-54.015777587890628,\"z\":-20.401098251342775},\"angles\":{\"x\":-90.263671875,\"y\":90.703125,\"z\":0.0},\"rotation\":{\"x\":-0.4980647563934326,\"y\":0.5018997192382813,\"z\":0.5042147040367127,\"w\":0.49577796459198},\"emitting\":true,\"remaining\":-1,\"credit\":0.38240283727645876}},{\"name\":\"TorchFire10\",\"state\":{\"position\":{\"x\":-90.98705291748047,\"y\":-21.565258026123048,\"z\":23.65566062927246},\"angles\":{\"x\":-90.263671875,\"y\":-88.59375,\"z\":0.0},\"rotation\":{\"x\":-0.507261335849762,\"y\":-0.49268901348114016,\"z\":-0.49496152997016909,\"w\":0.5049323439598084},\"emitting\":true,\"remaining\":-1,\"credit\":0.8269204497337341}},{\"name\":\"TorchFire11\",\"state\":{\"position\":{\"x\":-91.00689697265625,\"y\":-21.565258026123048,\"z\":28.367795944213868},\"angles\":{\"x\":-90.263671875,\"y\":-268.41796875,\"z\":0.0},\"rotation\":{\"x\":0.494182825088501,\"y\":-0.5056875348091126,\"z\":-0.5080199837684631,\"w\":-0.49191388487815859},\"emitting\":true,\"remaining\":-1,\"credit\":0.9845079779624939}},{\"name\":\"TorchFire12\",\"state\":{\"position\":{\"x\":-86.1092758178711,\"y\":-48.8143310546875,\"z\":-6.96198034286499},\"angles\":{\"x\":-91.142578125,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7141219973564148,\"y\":0.0,\"z\":0.0,\"w\":0.7000212669372559},\"emitting\":true,\"remaining\":-1,\"credit\":0.7255837917327881}},{\"name\":\"TorchFire13\",\"state\":{\"position\":{\"x\":-5.681382179260254,\"y\":6.9937825202941898,\"z\":9.57186508178711},\"angles\":{\"x\":-89.736328125,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7054778933525086,\"y\":0.0,\"z\":0.0,\"w\":0.7087319493293762},\"emitting\":true,\"remaining\":-1,\"credit\":0.6207780838012695}},{\"name\":\"TorchFire14\",\"state\":{\"position\":{\"x\":5.666865825653076,\"y\":6.9937825202941898,\"z\":9.452051162719727},\"angles\":{\"x\":-89.736328125,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7054778933525086,\"y\":0.0,\"z\":0.0,\"w\":0.7087319493293762},\"emitting\":true,\"remaining\":-1,\"credit\":0.4460952877998352}},{\"name\":\"TorchFire15\",\"state\":{\"position\":{\"x\":5.690310478210449,\"y\":6.9937825202941898,\"z\":-9.526369094848633},\"angles\":{\"x\":-89.736328125,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7054778933525086,\"y\":0.0,\"z\":0.0,\"w\":0.7087319493293762},\"emitting\":true,\"remaining\":-1,\"credit\":0.6769341230392456}},{\"name\":\"TorchFire16\",\"state\":{\"position\":{\"x\":-5.669571399688721,\"y\":6.9937825202941898,\"z\":-9.493256568908692},\"angles\":{\"x\":-89.736328125,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7054778933525086,\"y\":0.0,\"z\":0.0,\"w\":0.7087319493293762},\"emitting\":true,\"remaining\":-1,\"credit\":0.8039538264274597}},{\"name\":\"TorchFire17\",\"state\":{\"position\":{\"x\":-30.11660385131836,\"y\":-20.69983673095703,\"z\":12.177817344665528},\"angles\":{\"x\":-89.82421875,\"y\":-11.953125,\"z\":0.0},\"rotation\":{\"x\":-0.702183723449707,\"y\":-0.0737379714846611,\"z\":-0.07351208478212357,\"w\":0.7043413519859314},\"emitting\":true,\"remaining\":-1,\"credit\":0.5305684804916382}},{\"name\":\"TorchFire19\",\"state\":{\"position\":{\"x\":-30.04551124572754,\"y\":-20.706823348999025,\"z\":-12.081376075744629},\"angles\":{\"x\":-89.82421875,\"y\":16.875,\"z\":0.0},\"rotation\":{\"x\":-0.6983796954154968,\"y\":0.10391315072774887,\"z\":0.1035948321223259,\"w\":0.7005255818367004},\"emitting\":true,\"remaining\":-1,\"credit\":0.05267477035522461}},{\"name\":\"TorchFire20\",\"state\":{\"position\":{\"x\":-44.677940368652347,\"y\":6.415238857269287,\"z\":9.83472728729248},\"angles\":{\"x\":-90.263671875,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7087318897247315,\"y\":0.0,\"z\":0.0,\"w\":0.7054778933525086},\"emitting\":true,\"remaining\":-1,\"credit\":0.9955222606658936}},{\"name\":\"TorchFire21\",\"state\":{\"position\":{\"x\":-18.841712951660158,\"y\":6.415238857269287,\"z\":14.742959976196289},\"angles\":{\"x\":-90.263671875,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7087318897247315,\"y\":0.0,\"z\":0.0,\"w\":0.7054778933525086},\"emitting\":true,\"remaining\":-1,\"credit\":0.8137899041175842}},{\"name\":\"TorchFire22\",\"state\":{\"position\":{\"x\":-63.302974700927737,\"y\":-43.701786041259769,\"z\":11.42625617980957},\"angles\":{\"x\":-90.87890625,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7125093340873718,\"y\":0.0,\"z\":0.0,\"w\":0.7016626000404358},\"emitting\":true,\"remaining\":-1,\"credit\":0.22845959663391114}},{\"name\":\"TorchFire23\",\"state\":{\"position\":{\"x\":-44.04543685913086,\"y\":-43.70582962036133,\"z\":11.84805679321289},\"angles\":{\"x\":-92.373046875,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.72159743309021,\"y\":0.0,\"z\":0.0,\"w\":0.6923128962516785},\"emitting\":true,\"remaining\":-1,\"credit\":0.5845584273338318}},{\"name\":\"TorchFire28\",\"state\":{\"position\":{\"x\":-79.72352600097656,\"y\":-28.68775177001953,\"z\":9.038171768188477},\"angles\":{\"x\":-88.330078125,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.6967275142669678,\"y\":0.0,\"z\":0.0,\"w\":0.7173358798027039},\"emitting\":true,\"remaining\":-1,\"credit\":0.29090189933776858}},{\"name\":\"TorchFire29\",\"state\":{\"position\":{\"x\":-79.71836853027344,\"y\":-28.68775177001953,\"z\":43.00364303588867},\"angles\":{\"x\":-88.330078125,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.6967275142669678,\"y\":0.0,\"z\":0.0,\"w\":0.7173358798027039},\"emitting\":true,\"remaining\":-1,\"credit\":0.5076563358306885}},{\"name\":\"TorchFire24\",\"state\":{\"position\":{\"x\":-124.88629150390625,\"y\":-48.811641693115237,\"z\":-27.749515533447267},\"angles\":{\"x\":-86.66015625,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.6862003207206726,\"y\":0.0,\"z\":0.0,\"w\":0.7274126410484314},\"emitting\":true,\"remaining\":-1,\"credit\":0.07381391525268555}},{\"name\":\"TorchFire25\",\"state\":{\"position\":{\"x\":-124.97025299072266,\"y\":-48.82295608520508,\"z\":-17.885162353515626},\"angles\":{\"x\":-86.66015625,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.6862003207206726,\"y\":0.0,\"z\":0.0,\"w\":0.7274126410484314},\"emitting\":true,\"remaining\":-1,\"credit\":0.22583317756652833}},{\"name\":\"TorchFire26\",\"state\":{\"position\":{\"x\":-99.41036224365235,\"y\":-48.80720138549805,\"z\":-27.627197265625},\"angles\":{\"x\":-86.66015625,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.6862003207206726,\"y\":0.0,\"z\":0.0,\"w\":0.7274126410484314},\"emitting\":true,\"remaining\":-1,\"credit\":0.374795526266098}},{\"name\":\"TorchFire27\",\"state\":{\"position\":{\"x\":-99.464599609375,\"y\":-48.809818267822269,\"z\":-17.855058670043947},\"angles\":{\"x\":-86.66015625,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.6862003207206726,\"y\":0.0,\"z\":0.0,\"w\":0.7274126410484314},\"emitting\":true,\"remaining\":-1,\"credit\":0.4323927164077759}},{\"name\":\"TorchFire30\",\"state\":{\"position\":{\"x\":-138.18548583984376,\"y\":-48.741432189941409,\"z\":-6.7646589279174809},\"angles\":{\"x\":-90.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7071068286895752,\"y\":0.0,\"z\":0.0,\"w\":0.7071068286895752},\"emitting\":true,\"remaining\":-1,\"credit\":0.21631133556365968}},{\"name\":\"TorchFire31\",\"state\":{\"position\":{\"x\":-138.2090301513672,\"y\":-48.70180130004883,\"z\":-12.634425163269043},\"angles\":{\"x\":-90.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7071068286895752,\"y\":0.0,\"z\":0.0,\"w\":0.7071068286895752},\"emitting\":true,\"remaining\":-1,\"credit\":0.15012812614440919}},{\"name\":\"TorchFire32\",\"state\":{\"position\":{\"x\":-83.11128997802735,\"y\":-48.8143310546875,\"z\":-9.733174324035645},\"angles\":{\"x\":-91.142578125,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7141219973564148,\"y\":0.0,\"z\":0.0,\"w\":0.7000212669372559},\"emitting\":true,\"remaining\":-1,\"credit\":0.5042019486427307}},{\"name\":\"TorchFire33\",\"state\":{\"position\":{\"x\":-86.14865112304688,\"y\":-45.754005432128909,\"z\":-38.834659576416019},\"angles\":{\"x\":-89.12109375,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7016626000404358,\"y\":0.0,\"z\":0.0,\"w\":0.7125093936920166},\"emitting\":true,\"remaining\":-1,\"credit\":0.20896482467651368}},{\"name\":\"TorchFire34\",\"state\":{\"position\":{\"x\":-141.22898864746095,\"y\":-45.7626953125,\"z\":-35.77541732788086},\"angles\":{\"x\":-89.912109375,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7065642476081848,\"y\":0.0,\"z\":0.0,\"w\":0.7076489329338074},\"emitting\":true,\"remaining\":-1,\"credit\":0.06455671787261963}},{\"name\":\"TorchFire35\",\"state\":{\"position\":{\"x\":-138.20664978027345,\"y\":-45.7626953125,\"z\":-38.767051696777347},\"angles\":{\"x\":-89.912109375,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7065642476081848,\"y\":0.0,\"z\":0.0,\"w\":0.7076489329338074},\"emitting\":true,\"remaining\":-1,\"credit\":0.05094325542449951}},{\"name\":\"TorchFire36\",\"state\":{\"position\":{\"x\":-138.1778106689453,\"y\":-45.7626953125,\"z\":-32.805137634277347},\"angles\":{\"x\":-89.912109375,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7065642476081848,\"y\":0.0,\"z\":0.0,\"w\":0.7076489329338074},\"emitting\":true,\"remaining\":-1,\"credit\":0.008134722709655762}},{\"name\":\"TorchFire37\",\"state\":{\"position\":{\"x\":-51.761474609375,\"y\":-44.012386322021487,\"z\":-9.71634292602539},\"angles\":{\"x\":-91.40625,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7157308459281921,\"y\":0.0,\"z\":0.0,\"w\":0.6983762383460999},\"emitting\":true,\"remaining\":-1,\"credit\":0.26669788360595705}},{\"name\":\"TorchFire38\",\"state\":{\"position\":{\"x\":-45.837703704833987,\"y\":-44.012386322021487,\"z\":-9.720210075378418},\"angles\":{\"x\":-91.40625,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7157308459281921,\"y\":0.0,\"z\":0.0,\"w\":0.6983762383460999},\"emitting\":true,\"remaining\":-1,\"credit\":0.012649297714233399}},{\"name\":\"TorchFire39\",\"state\":{\"position\":{\"x\":-138.1835174560547,\"y\":-34.980777740478519,\"z\":-20.374080657958986},\"angles\":{\"x\":-95.185546875,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":-0.7383702397346497,\"y\":0.0,\"z\":0.0,\"w\":0.6743955612182617},\"emitting\":true,\"remaining\":-1,\"credit\":0.389931321144104}},{\"name\":\"Fire0\",\"state\":{\"position\":{\"x\":4.064000129699707,\"y\":2.4384000301361086,\"z\":2.0320000648498537},\"angles\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"emitting\":false,\"remaining\":-1,\"credit\":0.0}}]}"
+      },
+      {
+        "path": ":Hp2.Preview.MapElevators#0",
+        "data": "{\"platforms\":[],\"inside\":[false,false],\"used\":[false,false]}"
+      },
+      {
+        "path": ":Hp2.Spells.SpellInteraction#0",
+        "data": "{\"targets\":[{\"name\":\"spellTrigger4\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"spellTrigger5\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"spellTrigger6\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"spellTrigger0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"MucusSpawn0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"BarkSpawn0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"EctoplasmaBIG1\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"EctoplasmaBIG2\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"EctoplasmaBIG3\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"EctoplasmaBIG4\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"EctoplasmaBIG5\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"EctoplasmaBIG6\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"EctoplasmaBIG7\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"EctoplasmaBIG8\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"EctoplasmaBIG9\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"EctoplasmaBIG11\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"CornishPixie0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"CornishPixie1\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"CornishPixie9\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"CornishPixie10\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"firecrabLarge5\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"bronzecauldron0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"bronzecauldron1\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"ChestGold0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"bronzecauldron2\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"bronzecauldron3\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"bronzecauldron4\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"bronzecauldron5\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"firecrabSmall0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"firecrabSmall1\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"ChestGold2\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"ChestGold1\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"ChestGold3\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"ChestIron0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"ChestIron1\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"firecrabSmall3\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"bronzecauldron6\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"gargoyle0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"gargoyle2\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"gargoyle3\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpongifyPad0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpongifyPad3\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpongifyPad4\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpongifyPad5\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpongifyPad6\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpongifyPad7\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpongifyPad1\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpongifyPad2\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpongifyPad8\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"Imp0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"Imp1\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"Imp3\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"DiffindoRope0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"DiffindoWeb0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"DiffindoWeb1\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"DiffindoWeb2\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"DiffindoWeb3\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"DiffindoWeb4\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpiderLarge0\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpiderLarge1\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpiderLarge2\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpiderLarge3\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0},{\"name\":\"SpiderLarge4\",\"active\":true,\"spent\":false,\"projectileTarget\":true,\"cooldown\":0.0}]}"
+      },
+      {
+        "path": ":Hp2.Spells.MapBeanPickups#0",
+        "data": "{\"loose\":[],\"creatureClaims\":[]}"
+      },
+      {
+        "path": ":Hp2.Spells.DroppedItemCheckpoint#0",
+        "data": "{\"items\":[{\"type\":\"ChocolateFrog\",\"id\":\"ChestGold0/0\",\"visual\":\"{\\\"position\\\":{\\\"x\\\":0.0,\\\"y\\\":0.0,\\\"z\\\":0.0},\\\"rotation\\\":{\\\"x\\\":0.0,\\\"y\\\":0.0,\\\"z\\\":0.0,\\\"w\\\":1.0},\\\"active\\\":true,\\\"visible\\\":true,\\\"grounded\\\":false,\\\"loop\\\":false,\\\"held\\\":false,\\\"holdAtEnd\\\":true,\\\"sequence\\\":\\\"croak\\\",\\\"idle\\\":\\\"\\\",\\\"elapsed\\\":0.41667085886001589,\\\"speed\\\":1.0,\\\"idleSpeed\\\":1.0,\\\"tweenSeconds\\\":0.0,\\\"tweenElapsed\\\":0.0,\\\"tweenPositions\\\":[],\\\"tweenRotations\\\":[],\\\"boneChannels\\\":[]}\",\"motion\":\"{\\\"phase\\\":0,\\\"remaining\\\":0.199995756149292,\\\"hopElapsed\\\":0.0,\\\"hopDuration\\\":0.0,\\\"evadeWait\\\":0.041666507720947269,\\\"escapes\\\":0,\\\"hasHome\\\":true,\\\"planned\\\":false,\\\"hopping\\\":false,\\\"home\\\":{\\\"x\\\":-53.75828552246094,\\\"y\\\":3.5585620403289797,\\\"z\\\":-0.009686690755188465},\\\"from\\\":{\\\"x\\\":0.0,\\\"y\\\":0.0,\\\"z\\\":0.0},\\\"to\\\":{\\\"x\\\":0.0,\\\"y\\\":0.0,\\\"z\\\":0.0}}\",\"pickup\":\"\",\"gnome\":\"\",\"position\":{\"x\":-51.29738998413086,\"y\":5.073797225952148,\"z\":-0.013461393304169178},\"velocity\":{\"x\":3.454529047012329,\"y\":-0.6742467284202576,\"z\":-0.005298791453242302},\"spin\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.7076488733291626,\"z\":0.0,\"w\":0.7065642476081848},\"hasDrawScale\":false,\"drawScale\":0.0}]}"
+      },
+      {
+        "path": ":Hp2.Spells.SpellObjectLumos#0",
+        "data": "{\"lit\":false,\"infinite\":false,\"elapsed\":0.0,\"sensors\":[0,0,0]}"
+      },
+      {
+        "path": ":Hp2.Spells.SpongifyPads#0",
+        "data": "{\"pads\":[{\"name\":\"SpongifyPad0\",\"remaining\":0.0,\"pulse\":0.0,\"yaw\":0.0,\"waiting\":false,\"raisedWhenDisabled\":false,\"phase\":0},{\"name\":\"SpongifyPad3\",\"remaining\":0.0,\"pulse\":0.0,\"yaw\":0.0,\"waiting\":false,\"raisedWhenDisabled\":false,\"phase\":0},{\"name\":\"SpongifyPad4\",\"remaining\":0.0,\"pulse\":0.0,\"yaw\":0.0,\"waiting\":false,\"raisedWhenDisabled\":false,\"phase\":0},{\"name\":\"SpongifyPad5\",\"remaining\":0.0,\"pulse\":0.0,\"yaw\":0.0,\"waiting\":false,\"raisedWhenDisabled\":false,\"phase\":0},{\"name\":\"SpongifyPad6\",\"remaining\":0.0,\"pulse\":0.0,\"yaw\":0.0,\"waiting\":false,\"raisedWhenDisabled\":false,\"phase\":0},{\"name\":\"SpongifyPad7\",\"remaining\":0.0,\"pulse\":0.0,\"yaw\":0.0,\"waiting\":false,\"raisedWhenDisabled\":false,\"phase\":0},{\"name\":\"SpongifyPad1\",\"remaining\":0.0,\"pulse\":0.0,\"yaw\":0.0,\"waiting\":false,\"raisedWhenDisabled\":false,\"phase\":0},{\"name\":\"SpongifyPad2\",\"remaining\":0.0,\"pulse\":0.0,\"yaw\":0.0,\"waiting\":false,\"raisedWhenDisabled\":false,\"phase\":0},{\"name\":\"SpongifyPad8\",\"remaining\":0.0,\"pulse\":0.0,\"yaw\":0.0,\"waiting\":false,\"raisedWhenDisabled\":false,\"phase\":0}]}"
+      },
+      {
+        "path": ":Hp2.Spells.ImpEncounters#0",
+        "data": "{\"imps\":[{\"name\":\"Imp0\",\"patrolPoint\":\"PatrolPoint5\",\"mode\":0,\"position\":{\"x\":-125.33028411865235,\"y\":-35.278175354003909,\"z\":-22.806583404541017},\"velocity\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"home\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"time\":0.0,\"stun\":0.0,\"hits\":0,\"struggle\":false,\"running\":false,\"homeSet\":false,\"breath\":0.0},{\"name\":\"Imp1\",\"patrolPoint\":\"PatrolPoint7\",\"mode\":0,\"position\":{\"x\":-139.32582092285157,\"y\":-38.63105010986328,\"z\":-22.743316650390626},\"velocity\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"home\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"time\":0.0,\"stun\":0.0,\"hits\":0,\"struggle\":false,\"running\":false,\"homeSet\":false,\"breath\":0.0},{\"name\":\"Imp3\",\"patrolPoint\":\"PatrolPoint7\",\"mode\":0,\"position\":{\"x\":-136.989013671875,\"y\":-38.63105010986328,\"z\":-22.590917587280275},\"velocity\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"home\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"time\":0.0,\"stun\":0.0,\"hits\":0,\"struggle\":false,\"running\":false,\"homeSet\":false,\"breath\":0.0}],\"hasCarryAnimationState\":true,\"carryAnimation\":{\"root\":\"\",\"sequence\":\"\",\"rate\":0.0,\"tween\":0.0,\"time\":0.0,\"loop\":false,\"positions\":[],\"rotations\":[]}}"
+      },
+      {
+        "path": ":Hp2.Spells.DiffindoObstacles#0",
+        "data": "{\"objects\":[{\"name\":\"DiffindoRope0\",\"cutting\":false,\"removed\":false,\"left\":0.0,\"elapsed\":0.0,\"interval\":0.12999999523162843,\"from\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"to\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}},{\"name\":\"DiffindoWeb0\",\"cutting\":false,\"removed\":false,\"left\":0.0,\"elapsed\":0.0,\"interval\":0.30000001192092898,\"from\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"to\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}},{\"name\":\"DiffindoWeb1\",\"cutting\":false,\"removed\":false,\"left\":0.0,\"elapsed\":0.0,\"interval\":0.30000001192092898,\"from\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"to\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}},{\"name\":\"DiffindoWeb2\",\"cutting\":false,\"removed\":false,\"left\":0.0,\"elapsed\":0.0,\"interval\":0.30000001192092898,\"from\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"to\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}},{\"name\":\"DiffindoWeb3\",\"cutting\":false,\"removed\":false,\"left\":0.0,\"elapsed\":0.0,\"interval\":0.30000001192092898,\"from\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"to\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}},{\"name\":\"DiffindoWeb4\",\"cutting\":false,\"removed\":false,\"left\":0.0,\"elapsed\":0.0,\"interval\":0.30000001192092898,\"from\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"to\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}]}"
+      },
+      {
+        "path": ":Hp2.Spells.ForestSpiders#0",
+        "data": "{\"placed\":[{\"name\":\"SpiderLarge0\",\"position\":{\"x\":-58.51247787475586,\"y\":-46.32591247558594,\"z\":12.937667846679688},\"rotation\":{\"x\":0.0,\"y\":0.9999988675117493,\"z\":0.0,\"w\":0.0015339409001171589},\"mode\":0,\"hits\":0,\"active\":false,\"hideAt\":0.0,\"forwardRemaining\":3.251199960708618,\"phaseTime\":0.0,\"fallSpeed\":0.0,\"wallDistance\":0.0,\"wallNormal\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"prepared\":false,\"retreatDirection\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"retreatSpeed\":0.0},{\"name\":\"SpiderLarge1\",\"position\":{\"x\":-61.26920700073242,\"y\":-46.32591247558594,\"z\":10.689934730529786},\"rotation\":{\"x\":0.0,\"y\":0.9999988675117493,\"z\":0.0,\"w\":0.0015339409001171589},\"mode\":0,\"hits\":0,\"active\":false,\"hideAt\":0.0,\"forwardRemaining\":3.251199960708618,\"phaseTime\":0.0,\"fallSpeed\":0.0,\"wallDistance\":0.0,\"wallNormal\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"prepared\":false,\"retreatDirection\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"retreatSpeed\":0.0},{\"name\":\"SpiderLarge2\",\"position\":{\"x\":-56.4032096862793,\"y\":-46.32591247558594,\"z\":9.460227012634278},\"rotation\":{\"x\":0.0,\"y\":0.9999988675117493,\"z\":0.0,\"w\":0.0015339409001171589},\"mode\":0,\"hits\":0,\"active\":false,\"hideAt\":0.0,\"forwardRemaining\":3.251199960708618,\"phaseTime\":0.0,\"fallSpeed\":0.0,\"wallDistance\":0.0,\"wallNormal\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"prepared\":false,\"retreatDirection\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"retreatSpeed\":0.0},{\"name\":\"SpiderLarge3\",\"position\":{\"x\":-49.95161056518555,\"y\":-46.32591247558594,\"z\":9.714226722717286},\"rotation\":{\"x\":0.0,\"y\":-0.6939714550971985,\"z\":0.0,\"w\":0.7200025320053101},\"mode\":0,\"hits\":0,\"active\":false,\"hideAt\":0.0,\"forwardRemaining\":3.251199960708618,\"phaseTime\":0.0,\"fallSpeed\":0.0,\"wallDistance\":0.0,\"wallNormal\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"prepared\":false,\"retreatDirection\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"retreatSpeed\":0.0},{\"name\":\"SpiderLarge4\",\"position\":{\"x\":-51.93281173706055,\"y\":-46.32591247558594,\"z\":12.96542739868164},\"rotation\":{\"x\":0.0,\"y\":-0.6939714550971985,\"z\":0.0,\"w\":0.7200025320053101},\"mode\":0,\"hits\":0,\"active\":false,\"hideAt\":0.0,\"forwardRemaining\":3.251199960708618,\"phaseTime\":0.0,\"fallSpeed\":0.0,\"wallDistance\":0.0,\"wallNormal\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"prepared\":false,\"retreatDirection\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"retreatSpeed\":0.0}],\"fired\":[]}"
+      },
+      {
+        "path": ":Hp2.Cutscenes.CutsceneDirector#0",
+        "data": "{\"actors\":[{\"played\":false,\"inside\":false,\"bump\":true,\"holdsPlayer\":false,\"holdsCamera\":false,\"receivesSnitchCue\":false,\"cameraPose\":{\"position\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"target\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"fov\":0.0,\"crane\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"look\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"orbit\":{\"actor\":\"\",\"stepping\":false,\"distance\":0.0,\"yaw\":0.0,\"pitch\":0.0,\"yawStep\":0.0,\"pitchStep\":0.0,\"movement\":0.0,\"rotation\":0.0},\"zoom\":{\"active\":false,\"ease\":false,\"from\":0.0,\"to\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"cues\":[]},\"home\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"homeTightness\":0.0,\"shake\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"magnitude\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0}},\"glow\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"color\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"from\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"to\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"active\":false,\"flashing\":false,\"seconds\":0.0,\"elapsed\":0.0}},\"challengeTally\":{\"phase\":0,\"cue\":\"\",\"high\":0,\"award\":0,\"step\":0,\"time\":0.0},\"threads\":[],\"cues\":[],\"animations\":[],\"motions\":[],\"beanRewards\":[]},{\"played\":false,\"inside\":false,\"bump\":true,\"holdsPlayer\":false,\"holdsCamera\":false,\"receivesSnitchCue\":false,\"cameraPose\":{\"position\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"target\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"fov\":0.0,\"crane\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"look\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"orbit\":{\"actor\":\"\",\"stepping\":false,\"distance\":0.0,\"yaw\":0.0,\"pitch\":0.0,\"yawStep\":0.0,\"pitchStep\":0.0,\"movement\":0.0,\"rotation\":0.0},\"zoom\":{\"active\":false,\"ease\":false,\"from\":0.0,\"to\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"cues\":[]},\"home\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"homeTightness\":0.0,\"shake\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"magnitude\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0}},\"glow\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"color\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"from\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"to\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"active\":false,\"flashing\":false,\"seconds\":0.0,\"elapsed\":0.0}},\"challengeTally\":{\"phase\":0,\"cue\":\"\",\"high\":0,\"award\":0,\"step\":0,\"time\":0.0},\"threads\":[],\"cues\":[],\"animations\":[],\"motions\":[],\"beanRewards\":[]},{\"played\":false,\"inside\":false,\"bump\":true,\"holdsPlayer\":false,\"holdsCamera\":false,\"receivesSnitchCue\":false,\"cameraPose\":{\"position\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"target\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"fov\":0.0,\"crane\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"look\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"orbit\":{\"actor\":\"\",\"stepping\":false,\"distance\":0.0,\"yaw\":0.0,\"pitch\":0.0,\"yawStep\":0.0,\"pitchStep\":0.0,\"movement\":0.0,\"rotation\":0.0},\"zoom\":{\"active\":false,\"ease\":false,\"from\":0.0,\"to\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"cues\":[]},\"home\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"homeTightness\":0.0,\"shake\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"magnitude\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0}},\"glow\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"color\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"from\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"to\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"active\":false,\"flashing\":false,\"seconds\":0.0,\"elapsed\":0.0}},\"challengeTally\":{\"phase\":0,\"cue\":\"\",\"high\":0,\"award\":0,\"step\":0,\"time\":0.0},\"threads\":[],\"cues\":[],\"animations\":[],\"motions\":[],\"beanRewards\":[]},{\"played\":false,\"inside\":false,\"bump\":true,\"holdsPlayer\":false,\"holdsCamera\":false,\"receivesSnitchCue\":false,\"cameraPose\":{\"position\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"target\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"fov\":0.0,\"crane\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"look\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"orbit\":{\"actor\":\"\",\"stepping\":false,\"distance\":0.0,\"yaw\":0.0,\"pitch\":0.0,\"yawStep\":0.0,\"pitchStep\":0.0,\"movement\":0.0,\"rotation\":0.0},\"zoom\":{\"active\":false,\"ease\":false,\"from\":0.0,\"to\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"cues\":[]},\"home\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"homeTightness\":0.0,\"shake\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"magnitude\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0}},\"glow\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"color\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"from\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"to\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"active\":false,\"flashing\":false,\"seconds\":0.0,\"elapsed\":0.0}},\"challengeTally\":{\"phase\":0,\"cue\":\"\",\"high\":0,\"award\":0,\"step\":0,\"time\":0.0},\"threads\":[],\"cues\":[],\"animations\":[],\"motions\":[],\"beanRewards\":[]},{\"played\":false,\"inside\":false,\"bump\":false,\"holdsPlayer\":false,\"holdsCamera\":false,\"receivesSnitchCue\":false,\"cameraPose\":{\"position\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"target\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"fov\":0.0,\"crane\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"look\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"orbit\":{\"actor\":\"\",\"stepping\":false,\"distance\":0.0,\"yaw\":0.0,\"pitch\":0.0,\"yawStep\":0.0,\"pitchStep\":0.0,\"movement\":0.0,\"rotation\":0.0},\"zoom\":{\"active\":false,\"ease\":false,\"from\":0.0,\"to\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"cues\":[]},\"home\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"homeTightness\":0.0,\"shake\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"magnitude\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0}},\"glow\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"color\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"from\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"to\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"active\":false,\"flashing\":false,\"seconds\":0.0,\"elapsed\":0.0}},\"challengeTally\":{\"phase\":0,\"cue\":\"\",\"high\":0,\"award\":0,\"step\":0,\"time\":0.0},\"threads\":[],\"cues\":[],\"animations\":[],\"motions\":[],\"beanRewards\":[]},{\"played\":false,\"inside\":false,\"bump\":false,\"holdsPlayer\":false,\"holdsCamera\":false,\"receivesSnitchCue\":false,\"cameraPose\":{\"position\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"target\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"fov\":0.0,\"crane\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"look\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"orbit\":{\"actor\":\"\",\"stepping\":false,\"distance\":0.0,\"yaw\":0.0,\"pitch\":0.0,\"yawStep\":0.0,\"pitchStep\":0.0,\"movement\":0.0,\"rotation\":0.0},\"zoom\":{\"active\":false,\"ease\":false,\"from\":0.0,\"to\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"cues\":[]},\"home\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"homeTightness\":0.0,\"shake\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"magnitude\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0}},\"glow\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"color\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"from\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"to\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"active\":false,\"flashing\":false,\"seconds\":0.0,\"elapsed\":0.0}},\"challengeTally\":{\"phase\":0,\"cue\":\"\",\"high\":0,\"award\":0,\"step\":0,\"time\":0.0},\"threads\":[],\"cues\":[],\"animations\":[],\"motions\":[],\"beanRewards\":[]},{\"played\":false,\"inside\":false,\"bump\":false,\"holdsPlayer\":false,\"holdsCamera\":false,\"receivesSnitchCue\":false,\"cameraPose\":{\"position\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"target\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"fov\":0.0,\"crane\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"look\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"orbit\":{\"actor\":\"\",\"stepping\":false,\"distance\":0.0,\"yaw\":0.0,\"pitch\":0.0,\"yawStep\":0.0,\"pitchStep\":0.0,\"movement\":0.0,\"rotation\":0.0},\"zoom\":{\"active\":false,\"ease\":false,\"from\":0.0,\"to\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"cues\":[]},\"home\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"homeTightness\":0.0,\"shake\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"magnitude\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0}},\"glow\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"color\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"from\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"to\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"active\":false,\"flashing\":false,\"seconds\":0.0,\"elapsed\":0.0}},\"challengeTally\":{\"phase\":0,\"cue\":\"\",\"high\":0,\"award\":0,\"step\":0,\"time\":0.0},\"threads\":[],\"cues\":[],\"animations\":[],\"motions\":[],\"beanRewards\":[]},{\"played\":false,\"inside\":false,\"bump\":false,\"holdsPlayer\":false,\"holdsCamera\":false,\"receivesSnitchCue\":false,\"cameraPose\":{\"position\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"target\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"fov\":0.0,\"crane\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"look\":{\"Start\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"End\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"Offset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"ActorName\":\"\",\"MarkName\":\"\",\"Cue\":\"\",\"PathArgs\":[],\"PathIndex\":0,\"Track\":0,\"Relative\":false,\"StayLocked\":false,\"MarkRelativeOffset\":false,\"Present\":false,\"HasCompletion\":false,\"Seconds\":0.0,\"Elapsed\":0.0,\"Curve\":0},\"orbit\":{\"actor\":\"\",\"stepping\":false,\"distance\":0.0,\"yaw\":0.0,\"pitch\":0.0,\"yawStep\":0.0,\"pitchStep\":0.0,\"movement\":0.0,\"rotation\":0.0},\"zoom\":{\"active\":false,\"ease\":false,\"from\":0.0,\"to\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"cues\":[]},\"home\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"homeTightness\":0.0,\"shake\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"magnitude\":0.0,\"seconds\":0.0,\"elapsed\":0.0,\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0}},\"glow\":{\"signal\":{\"present\":false,\"track\":0,\"cue\":\"\",\"remaining\":0.0},\"color\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"from\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"to\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"active\":false,\"flashing\":false,\"seconds\":0.0,\"elapsed\":0.0}},\"challengeTally\":{\"phase\":0,\"cue\":\"\",\"high\":0,\"award\":0,\"step\":0,\"time\":0.0},\"threads\":[],\"cues\":[],\"animations\":[],\"motions\":[],\"beanRewards\":[]}],\"attachments\":[],\"actorPaths\":{\"motions\":[],\"lastId\":0},\"walking\":{\"motions\":[],\"lastId\":0},\"facing\":{\"turns\":[],\"rates\":[],\"lastId\":0},\"patrols\":{\"patrols\":[],\"lastId\":0},\"fade\":{\"color\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"from\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"to\":{\"r\":0.0,\"g\":0.0,\"b\":0.0,\"a\":0.0},\"seconds\":0.0,\"elapsed\":3.036747455596924,\"lastId\":0,\"waits\":[]},\"usedViews\":[],\"score\":0,\"stars\":0,\"active\":false,\"warned\":false,\"tallied\":false,\"clock\":0.0}"
+      },
+      {
+        "path": "/Mover28#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-27.63520050048828,\"y\":-35.76319885253906,\"z\":-4.064000129699707},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover29#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-27.63520050048828,\"y\":-35.76319885253906,\"z\":4.064000129699707},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover30#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-23.571199417114259,\"y\":-35.76319885253906,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover31#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-33.324798583984378,\"y\":-35.76319885253906,\"z\":-3.251199960708618},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover32#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-27.63520050048828,\"y\":-35.76319885253906,\"z\":-8.940799713134766},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover33#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-27.63520050048828,\"y\":-35.76319885253906,\"z\":8.940799713134766},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover34#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-18.694398880004884,\"y\":-35.76319885253906,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover35#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-48.36159896850586,\"y\":5.283199787139893,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover36#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-92.6592025756836,\"y\":-28.854398727416993,\"z\":26.009599685668947},\"rotation\":{\"x\":1.0,\"y\":0.0,\"z\":0.0,\"w\":-4.371138828673793e-8},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover37#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-97.53599548339844,\"y\":-52.832000732421878,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover40#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-126.79679870605469,\"y\":-49.5807991027832,\"z\":-45.51679992675781},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover41#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-112.16639709472656,\"y\":-45.51679992675781,\"z\":-39.420799255371097},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover45#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-112.16639709472656,\"y\":-27.22879981994629,\"z\":-22.758399963378908},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover48#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-108.10240173339844,\"y\":-45.51679992675781,\"z\":-50.39360046386719},\"rotation\":{\"x\":0.0,\"y\":0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover49#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-116.23040008544922,\"y\":-45.51679992675781,\"z\":-50.39360046386719},\"rotation\":{\"x\":0.0,\"y\":0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover50#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-121.1072006225586,\"y\":-45.51679992675781,\"z\":-50.39360046386719},\"rotation\":{\"x\":0.0,\"y\":0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover51#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-103.22560119628906,\"y\":-45.51679992675781,\"z\":-50.39360046386719},\"rotation\":{\"x\":0.0,\"y\":0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover52#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-112.16639709472656,\"y\":-42.26559829711914,\"z\":-50.39360046386719},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/LoopMover0#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-48.76799774169922,\"y\":-29.260799407958986,\"z\":7.315199851989746},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/LoopMover1#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-48.76799774169922,\"y\":-29.260799407958986,\"z\":13.004799842834473},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/LoopMover2#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-48.76799774169922,\"y\":-29.260799407958986,\"z\":18.694398880004884},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover38#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-1.625599980354309,\"y\":11.379199981689454,\"z\":-8.940799713134766},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover39#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-1.625599980354309,\"y\":11.379199981689454,\"z\":8.940799713134766},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover44#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-1.625599980354309,\"y\":11.379199981689454,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover53#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-1.625599980354309,\"y\":11.379199981689454,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover54#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":1.625599980354309,\"y\":11.379199981689454,\"z\":-8.940799713134766},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover55#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":1.625599980354309,\"y\":11.379199981689454,\"z\":8.940799713134766},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover56#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":1.625599980354309,\"y\":11.379199981689454,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover57#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":1.625599980354309,\"y\":11.379199981689454,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover2#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-14.223999977111817,\"y\":-0.8127999901771545,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover6#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-79.6543960571289,\"y\":-17.88159942626953,\"z\":36.372798919677737},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover25#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-52.832000732421878,\"y\":-28.447999954223634,\"z\":2.8447999954223635},\"rotation\":{\"x\":0.0,\"y\":-0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover7#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-44.70399856567383,\"y\":-29.260799407958986,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":-0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover8#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-59.33440017700195,\"y\":-29.260799407958986,\"z\":26.009599685668947},\"rotation\":{\"x\":0.0,\"y\":-0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover9#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-112.16639709472656,\"y\":-39.014400482177737,\"z\":-5.283199787139893},\"rotation\":{\"x\":0.0,\"y\":-1.0,\"z\":0.0,\"w\":-4.371138828673793e-8},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover10#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-100.78720092773438,\"y\":-35.76319885253906,\"z\":-22.758399963378908},\"rotation\":{\"x\":1.0,\"y\":0.0,\"z\":0.0,\"w\":-4.371138828673793e-8},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover11#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-100.78720092773438,\"y\":-44.70399856567383,\"z\":-22.758399963378908},\"rotation\":{\"x\":1.0,\"y\":0.0,\"z\":0.0,\"w\":-4.371138828673793e-8},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover12#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-94.28479766845703,\"y\":-59.33440017700195,\"z\":-27.63520050048828},\"rotation\":{\"x\":1.0,\"y\":0.0,\"z\":0.0,\"w\":-4.371138828673793e-8},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover13#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-80.46720123291016,\"y\":-29.260799407958986,\"z\":26.416000366210939},\"rotation\":{\"x\":1.0,\"y\":0.0,\"z\":0.0,\"w\":-4.371138828673793e-8},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover14#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-48.76799774169922,\"y\":-35.76319885253906,\"z\":4.064000129699707},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover15#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-76.19999694824219,\"y\":-26.873199462890626,\"z\":26.416000366210939},\"rotation\":{\"x\":-4.371138828673793e-8,\"y\":-4.371138828673793e-8,\"z\":-1.0,\"w\":1.910685465164705e-15},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover16#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-73.3552017211914,\"y\":-26.822399139404298,\"z\":26.009599685668947},\"rotation\":{\"x\":-4.371138828673793e-8,\"y\":-4.371138828673793e-8,\"z\":-1.0,\"w\":1.910685465164705e-15},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover17#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-70.5103988647461,\"y\":-26.822399139404298,\"z\":26.822399139404298},\"rotation\":{\"x\":-4.371138828673793e-8,\"y\":-4.371138828673793e-8,\"z\":-1.0,\"w\":1.910685465164705e-15},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover1#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-76.4031982421875,\"y\":-26.873199462890626,\"z\":28.447999954223634},\"rotation\":{\"x\":-4.371138828673793e-8,\"y\":-4.371138828673793e-8,\"z\":-1.0,\"w\":1.910685465164705e-15},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover18#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-76.4031982421875,\"y\":-26.873199462890626,\"z\":23.571199417114259},\"rotation\":{\"x\":-4.371138828673793e-8,\"y\":-4.371138828673793e-8,\"z\":-1.0,\"w\":1.910685465164705e-15},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover20#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-50.39360046386719,\"y\":-39.014400482177737,\"z\":4.470399856567383},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover21#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-96.72319793701172,\"y\":-28.447999954223634,\"z\":19.507200241088868},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/LoopMover4#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-28.854398727416993,\"y\":5.283199787139893,\"z\":-2.0320000648498537},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover26#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-74.77759552001953,\"y\":-20.31999969482422,\"z\":35.76319885253906},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Mover27#0:Hp2.Preview.ToggleMover#0",
+        "data": "{\"location\":{\"x\":-83.71839904785156,\"y\":-20.31999969482422,\"z\":35.76319885253906},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"target\":0,\"closingFromKey\":0,\"progress\":0.0,\"delay\":0.0,\"close\":-1.0,\"used\":false,\"opening\":false,\"playerTouching\":false,\"controlSources\":[]}"
+      },
+      {
+        "path": "/Player#0:Hp2.Models.PlayableHarryVisual#0",
+        "data": "wand"
+      },
+      {
+        "path": "/Player#0/Preview camera#0:Hp2.Preview.StandardFollowCamera#0",
+        "data": "{\"orbit\":270.0,\"yaw\":270.0,\"pitch\":0.0,\"desired\":0.0,\"distance\":3.251005172729492,\"dueling\":false}"
+      },
+      {
+        "path": "/Harry0#0/skharryMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":15.219261169433594,\"y\":6.710839748382568,\"z\":0.20960912108421327},\"rotation\":{\"x\":0.0,\"y\":-0.7065642476081848,\"z\":0.0,\"w\":0.7076489329338074},\"active\":true,\"visible\":false,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"Idle\",\"elapsed\":3.0567476749420168,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/EctoplasmaBIG1#0:Hp2.Spells.EctoplasmTargets#0",
+        "data": "{\"showing\":true,\"changing\":false,\"size\":1.0,\"elapsed\":0.0,\"delay\":0.46666669845581057}"
+      },
+      {
+        "path": "/EctoplasmaBIG1#0/skEctoplasmaBIGMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-39.50105667114258,\"y\":4.643322944641113,\"z\":5.271988868713379},\"rotation\":{\"x\":-0.5879378318786621,\"y\":-0.3928475081920624,\"z\":-0.3928475081920624,\"w\":0.5879378318786621},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"\",\"elapsed\":7.415182590484619,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/EctoplasmaBIG2#0:Hp2.Spells.EctoplasmTargets#0",
+        "data": "{\"showing\":true,\"changing\":false,\"size\":1.0,\"elapsed\":0.0,\"delay\":0.46666669845581057}"
+      },
+      {
+        "path": "/EctoplasmaBIG2#0/skEctoplasmaBIGMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-22.152952194213868,\"y\":4.440123081207275,\"z\":11.806628227233887},\"rotation\":{\"x\":-0.6937307119369507,\"y\":0.13688568770885468,\"z\":0.13688568770885468,\"w\":0.6937307119369507},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"\",\"elapsed\":11.46318531036377,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/EctoplasmaBIG3#0:Hp2.Spells.EctoplasmTargets#0",
+        "data": "{\"showing\":true,\"changing\":false,\"size\":1.0,\"elapsed\":0.0,\"delay\":0.46666669845581057}"
+      },
+      {
+        "path": "/EctoplasmaBIG3#0/skEctoplasmaBIGMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-22.97162437438965,\"y\":4.440123081207275,\"z\":-12.119072914123536},\"rotation\":{\"x\":0.13688568770885468,\"y\":-0.6937307119369507,\"z\":-0.6937307119369507,\"w\":-0.13688568770885468},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"\",\"elapsed\":8.839692115783692,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/EctoplasmaBIG4#0:Hp2.Spells.EctoplasmTargets#0",
+        "data": "{\"showing\":true,\"changing\":false,\"size\":1.0,\"elapsed\":0.0,\"delay\":0.46666669845581057}"
+      },
+      {
+        "path": "/EctoplasmaBIG4#0/skEctoplasmaBIGMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-32.86384201049805,\"y\":4.440123081207275,\"z\":-11.88466739654541},\"rotation\":{\"x\":-0.139013409614563,\"y\":-0.6933075189590454,\"z\":-0.6933075189590454,\"w\":0.139013409614563},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"\",\"elapsed\":0.4270508289337158,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/EctoplasmaBIG5#0:Hp2.Spells.EctoplasmTargets#0",
+        "data": "{\"showing\":true,\"changing\":false,\"size\":1.0,\"elapsed\":0.0,\"delay\":0.46666669845581057}"
+      },
+      {
+        "path": "/EctoplasmaBIG5#0/skEctoplasmaBIGMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-40.30957794189453,\"y\":4.643322944641113,\"z\":5.560790538787842},\"rotation\":{\"x\":-0.3923964500427246,\"y\":0.5882389545440674,\"z\":0.5882389545440674,\"w\":0.3923964500427246},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"\",\"elapsed\":7.7464447021484379,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/gargoyle0#0/skgargoyleMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-27.639354705810548,\"y\":5.0196638107299809,\"z\":-22.367448806762697},\"rotation\":{\"x\":0.0,\"y\":-0.7098132967948914,\"z\":0.0,\"w\":0.7043898701667786},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Red\",\"idle\":\"\",\"elapsed\":0.056747376918792728,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/EctoplasmaBIG6#0:Hp2.Spells.EctoplasmTargets#0",
+        "data": "{\"showing\":true,\"changing\":false,\"size\":1.0,\"elapsed\":0.0,\"delay\":0.46666669845581057}"
+      },
+      {
+        "path": "/EctoplasmaBIG6#0/skEctoplasmaBIGMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-21.992229461669923,\"y\":4.338522911071777,\"z\":12.636941909790039},\"rotation\":{\"x\":-0.13848158717155457,\"y\":-0.6934139132499695,\"z\":-0.6934139132499695,\"w\":0.13848158717155457},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"\",\"elapsed\":3.814629554748535,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/EctoplasmaBIG7#0:Hp2.Spells.EctoplasmTargets#0",
+        "data": "{\"showing\":true,\"changing\":false,\"size\":1.0,\"elapsed\":0.0,\"delay\":0.46666669845581057}"
+      },
+      {
+        "path": "/EctoplasmaBIG7#0/skEctoplasmaBIGMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-33.19525909423828,\"y\":4.452374458312988,\"z\":-12.694443702697754},\"rotation\":{\"x\":-0.6932007074356079,\"y\":0.13954509794712068,\"z\":0.13954509794712068,\"w\":0.6932007074356079},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"\",\"elapsed\":11.178929328918457,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/EctoplasmaBIG8#0:Hp2.Spells.EctoplasmTargets#0",
+        "data": "{\"showing\":true,\"changing\":false,\"size\":1.0,\"elapsed\":0.0,\"delay\":0.46666669845581057}"
+      },
+      {
+        "path": "/EctoplasmaBIG8#0/skEctoplasmaBIGMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-22.609655380249025,\"y\":4.452374458312988,\"z\":-12.905805587768555},\"rotation\":{\"x\":-0.6936255693435669,\"y\":-0.137417733669281,\"z\":-0.137417733669281,\"w\":0.6936255693435669},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"\",\"elapsed\":11.72656536102295,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/gargoyle2#0/skgargoyleMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-80.87993621826172,\"y\":-45.75973129272461,\"z\":-35.76835632324219},\"rotation\":{\"x\":0.0,\"y\":-0.9999988675117493,\"z\":0.0,\"w\":-0.0015339091187343002},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Red\",\"idle\":\"\",\"elapsed\":0.056747376918792728,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/DiffindoRope0#0/skDiffindoRope64Mesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-112.16978454589844,\"y\":-39.048587799072269,\"z\":-41.04391098022461},\"rotation\":{\"x\":-0.5,\"y\":0.5,\"z\":0.5,\"w\":0.5},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/gargoyle3#0/skgargoyleMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-143.4656524658203,\"y\":-49.05880355834961,\"z\":-9.756197929382325},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Red\",\"idle\":\"\",\"elapsed\":0.056747376918792728,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/ProfLockhart0#0/skProfLockhartMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":1.5598329305648804,\"y\":1.1963468790054322,\"z\":3.2859458923339845},\"rotation\":{\"x\":0.0,\"y\":-0.86358642578125,\"z\":0.0,\"w\":-0.5042008757591248},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"Idle\",\"elapsed\":0.35674750804901125,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/Ron0#0/skronMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-0.5015552043914795,\"y\":1.3286374807357789,\"z\":-0.865946352481842},\"rotation\":{\"x\":0.0,\"y\":0.618852972984314,\"z\":0.0,\"w\":0.7855068445205689},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"Idle\",\"elapsed\":1.0234148502349854,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/firecrabLarge5#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-27.73842430114746,\"y\":3.15212082862854,\"z\":-17.02911376953125},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":0.7108929753303528,\"z\":0.0,\"w\":0.7033002376556397},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":2,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":22,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/firecrabLarge5#0:Hp2.Spells.FireCrabVolley#0",
+        "data": "{\"phase\":0,\"remaining\":-1.056747555732727,\"shots\":0,\"left\":false,\"fire\":[]}"
+      },
+      {
+        "path": "/firecrabLarge5#0/skfirecrabMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-27.73842430114746,\"y\":3.15212082862854,\"z\":-17.02911376953125},\"rotation\":{\"x\":0.0,\"y\":0.7108929753303528,\"z\":0.0,\"w\":0.7033002376556397},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"Idle\",\"elapsed\":0.02341441810131073,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/bronzecauldron0#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-27.60760498046875,\"y\":-39.004432678222659,\"z\":-7.288359642028809},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":13,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/bronzecauldron0#0/skbronzecauldronMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-27.60760498046875,\"y\":-39.004432678222659,\"z\":-7.288359642028809},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/bronzecauldron1#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-27.617368698120118,\"y\":-39.004432678222659,\"z\":7.324594020843506},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":-0.9999999403953552,\"z\":0.0,\"w\":-0.0003835399984382093},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":13,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/bronzecauldron1#0/skbronzecauldronMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-27.617368698120118,\"y\":-39.004432678222659,\"z\":7.324594020843506},\"rotation\":{\"x\":0.0,\"y\":-0.9999999403953552,\"z\":0.0,\"w\":-0.0003835399984382093},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/ChestGold0#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-53.75828552246094,\"y\":2.5425620079040529,\"z\":-0.009686690755188465},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":0.7076488733291626,\"z\":0.0,\"w\":0.7065642476081848},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":true,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":1,\"contents\":[],\"vulnerability\":1,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/ChestGold0#0/skbronzechestMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-53.75828552246094,\"y\":2.5425620079040529,\"z\":-0.009686690755188465},\"rotation\":{\"x\":0.0,\"y\":0.7076488733291626,\"z\":0.0,\"w\":0.7065642476081848},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"End\",\"idle\":\"End\",\"elapsed\":0.06666746735572815,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/bronzecauldron2#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-119.007568359375,\"y\":-38.982704162597659,\"z\":0.0038174085784703495},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":0.7087318897247315,\"z\":0.0,\"w\":0.7054778933525086},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":13,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/bronzecauldron2#0/skbronzecauldronMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-119.007568359375,\"y\":-38.982704162597659,\"z\":0.0038174085784703495},\"rotation\":{\"x\":0.0,\"y\":0.7087318897247315,\"z\":0.0,\"w\":0.7054778933525086},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/bronzecauldron3#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-105.27327728271485,\"y\":-48.760658264160159,\"z\":6.507088661193848},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":0.7065642476081848,\"z\":0.0,\"w\":-0.7076489329338074},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":13,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/bronzecauldron3#0/skbronzecauldronMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-105.27327728271485,\"y\":-48.760658264160159,\"z\":6.507088661193848},\"rotation\":{\"x\":0.0,\"y\":0.7065642476081848,\"z\":0.0,\"w\":-0.7076489329338074},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/bronzecauldron4#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-119.5025863647461,\"y\":-48.73856735229492,\"z\":-50.3872184753418},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":0.7060213088989258,\"z\":0.0,\"w\":0.7081906795501709},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":13,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/bronzecauldron4#0/skbronzecauldronMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-119.5025863647461,\"y\":-48.73856735229492,\"z\":-50.3872184753418},\"rotation\":{\"x\":0.0,\"y\":0.7060213088989258,\"z\":0.0,\"w\":0.7081906795501709},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/bronzecauldron5#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-104.87226104736328,\"y\":-48.73856735229492,\"z\":-50.381202697753909},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":0.7071068286895752,\"z\":0.0,\"w\":-0.7071068286895752},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":13,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/bronzecauldron5#0/skbronzecauldronMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-104.87226104736328,\"y\":-48.73856735229492,\"z\":-50.381202697753909},\"rotation\":{\"x\":0.0,\"y\":0.7071068286895752,\"z\":0.0,\"w\":-0.7071068286895752},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/BlueJellyBean2#0/skBlueJellyBeanMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-116.20117950439453,\"y\":-38.757808685302737,\"z\":-27.574810028076173},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/GreenJellyBean1#0/skGreenJellyBeanMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-112.16028594970703,\"y\":-38.75780487060547,\"z\":-27.585693359375},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/GreenPurpleCheckerBean1#0/skGreenPurpleCheckerBeanMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-108.0708999633789,\"y\":-38.75749588012695,\"z\":-27.658187866210939},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/RedBlackStripeBean1#0/skRedBlackStripeBeanMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-108.12694549560547,\"y\":-38.75782012939453,\"z\":-17.88531494140625},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/SpottedJellyBean1#0/skSpottedJellyBeanMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-112.1412353515625,\"y\":-38.75804901123047,\"z\":-17.81956672668457},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/BlueJellyBean3#0/skBlueJellyBeanMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-116.22249603271485,\"y\":-38.75797653198242,\"z\":-17.83612060546875},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/firecrabSmall0#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-22.664873123168947,\"y\":2.5908000469207765,\"z\":16.064746856689454},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":-0.654248833656311,\"z\":0.0,\"w\":0.7562794089317322},\"patrol\":\"PatrolPoint1\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":true,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":22,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/firecrabSmall0#0:Hp2.Spells.FireCrabVolley#0",
+        "data": "{\"phase\":0,\"remaining\":0.9666567444801331,\"shots\":0,\"left\":false,\"fire\":[]}"
+      },
+      {
+        "path": "/firecrabSmall0#0/skfirecrabMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-22.664873123168947,\"y\":2.5908000469207765,\"z\":16.064746856689454},\"rotation\":{\"x\":0.0,\"y\":-0.654248833656311,\"z\":0.0,\"w\":0.7562794089317322},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Walk\",\"idle\":\"Walk\",\"elapsed\":0.2567480206489563,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/firecrabSmall1#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-39.37520217895508,\"y\":2.5908000469207765,\"z\":11.391430854797364},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":0.9746524691581726,\"z\":0.0,\"w\":-0.22372446954250337},\"patrol\":\"PatrolPoint3\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":true,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":22,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/firecrabSmall1#0:Hp2.Spells.FireCrabVolley#0",
+        "data": "{\"phase\":0,\"remaining\":0.9666567444801331,\"shots\":0,\"left\":false,\"fire\":[]}"
+      },
+      {
+        "path": "/firecrabSmall1#0/skfirecrabMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-39.37520217895508,\"y\":2.5908000469207765,\"z\":11.391430854797364},\"rotation\":{\"x\":0.0,\"y\":0.9746524691581726,\"z\":0.0,\"w\":-0.22372446954250337},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Walk\",\"idle\":\"Walk\",\"elapsed\":0.2567480206489563,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/SpiderLarge0#0/skSpiderLargeMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-58.51247787475586,\"y\":-46.32591247558594,\"z\":12.937667846679688},\"rotation\":{\"x\":0.0,\"y\":0.9999988675117493,\"z\":0.0,\"w\":0.0015339409001171589},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"Idle\",\"elapsed\":0.9900814294815064,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/DiffindoWeb0#0/skDiffindoWeb1Mesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-58.52682113647461,\"y\":-39.84648895263672,\"z\":0.050220418721437457},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.7065642476081848,\"w\":0.7076489329338074},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/EctoplasmaBIG9#0:Hp2.Spells.EctoplasmTargets#0",
+        "data": "{\"showing\":true,\"changing\":false,\"size\":1.0,\"elapsed\":0.0,\"delay\":0.46666669845581057}"
+      },
+      {
+        "path": "/EctoplasmaBIG9#0/skEctoplasmaBIGMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-96.51573944091797,\"y\":-31.52817726135254,\"z\":18.097984313964845},\"rotation\":{\"x\":-0.5011503100395203,\"y\":-0.5003821849822998,\"z\":-0.49884942173957827,\"w\":0.49961522221565249},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"\",\"elapsed\":5.364320278167725,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/EctoplasmaBIG11#0:Hp2.Spells.EctoplasmTargets#0",
+        "data": "{\"showing\":true,\"changing\":false,\"size\":1.75,\"elapsed\":0.0,\"delay\":0.46666669845581057}"
+      },
+      {
+        "path": "/EctoplasmaBIG11#0/skEctoplasmaBIGMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-48.841346740722659,\"y\":-42.22012710571289,\"z\":4.1143035888671879},\"rotation\":{\"x\":0.506480872631073,\"y\":-0.49884411692619326,\"z\":-0.49421054124832156,\"w\":0.5003876090049744},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"\",\"elapsed\":8.9853515625,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/SpiderLarge1#0/skSpiderLargeMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-61.26920700073242,\"y\":-46.32591247558594,\"z\":10.689934730529786},\"rotation\":{\"x\":0.0,\"y\":0.9999988675117493,\"z\":0.0,\"w\":0.0015339409001171589},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"Idle\",\"elapsed\":0.9900814294815064,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/SpiderLarge2#0/skSpiderLargeMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-56.4032096862793,\"y\":-46.32591247558594,\"z\":9.460227012634278},\"rotation\":{\"x\":0.0,\"y\":0.9999988675117493,\"z\":0.0,\"w\":0.0015339409001171589},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"Idle\",\"elapsed\":0.9900814294815064,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh5#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-62.88103103637695,\"y\":-43.61948013305664,\"z\":-0.017871776595711709},\"rotation\":{\"x\":0.0,\"y\":-0.7108929753303528,\"z\":0.0,\"w\":0.7033002376556397},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh0#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-54.16571044921875,\"y\":-43.467079162597659,\"z\":0.18432673811912538},\"rotation\":{\"x\":0.0,\"y\":0.7065642476081848,\"z\":0.0,\"w\":0.7076489329338074},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh1#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-58.484458923339847,\"y\":-43.7210807800293,\"z\":15.779900550842286},\"rotation\":{\"x\":0.0,\"y\":-0.0007669903570786119,\"z\":0.0,\"w\":0.9999997019767761},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh2#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-58.50569152832031,\"y\":-43.31467819213867,\"z\":-5.964925289154053},\"rotation\":{\"x\":0.0,\"y\":-0.9999926686286926,\"z\":0.0,\"w\":-0.003834877861663699},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh3#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-54.7439079284668,\"y\":6.79252815246582,\"z\":0.018678219988942148},\"rotation\":{\"x\":0.0,\"y\":-0.7108929753303528,\"z\":0.0,\"w\":0.7033002376556397},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh4#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-35.88726806640625,\"y\":6.795049667358398,\"z\":-8.250017166137696},\"rotation\":{\"x\":0.0,\"y\":-0.9232914447784424,\"z\":0.0,\"w\":0.38410019874572756},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh6#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-35.88922119140625,\"y\":6.795049667358398,\"z\":8.24049186706543},\"rotation\":{\"x\":0.0,\"y\":-0.3798471987247467,\"z\":0.0,\"w\":0.9250492453575134},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh7#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-19.399742126464845,\"y\":6.795049667358398,\"z\":-8.274796485900879},\"rotation\":{\"x\":0.0,\"y\":0.9188113808631897,\"z\":0.0,\"w\":0.3946969211101532},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh8#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-19.352296829223634,\"y\":6.795049667358398,\"z\":8.247602462768555},\"rotation\":{\"x\":0.0,\"y\":0.38834506273269656,\"z\":0.0,\"w\":0.921514093875885},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/ChocolateFrog0#0:Hp2.Spells.ChocolateFrogMotion#0",
+        "data": "{\"phase\":1,\"remaining\":0.20549225807189942,\"hopElapsed\":0.0,\"hopDuration\":0.0,\"evadeWait\":0.09166669845581055,\"escapes\":0,\"hasHome\":true,\"planned\":false,\"hopping\":false,\"home\":{\"x\":-43.106441497802737,\"y\":-38.50407028198242,\"z\":26.022167205810548},\"from\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"to\":{\"x\":0.0,\"y\":0.0,\"z\":0.0}}"
+      },
+      {
+        "path": "/ChocolateFrog0#0/skChocolateFrogMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-43.106441497802737,\"y\":-38.50407028198242,\"z\":26.022167205810548},\"rotation\":{\"x\":0.0,\"y\":-0.7043898701667786,\"z\":0.0,\"w\":0.7098132967948914},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Breath\",\"idle\":\"\",\"elapsed\":0.21003815531730653,\"speed\":0.6000000238418579,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/ChocolateFrog1#0:Hp2.Spells.ChocolateFrogMotion#0",
+        "data": "{\"phase\":3,\"remaining\":0.13332867622375489,\"hopElapsed\":0.6666712760925293,\"hopDuration\":0.800000011920929,\"evadeWait\":0.0,\"escapes\":0,\"hasHome\":true,\"planned\":false,\"hopping\":true,\"home\":{\"x\":-118.98746490478516,\"y\":-48.257232666015628,\"z\":6.505446434020996},\"from\":{\"x\":-118.98746490478516,\"y\":-48.257232666015628,\"z\":6.505446434020996},\"to\":{\"x\":-117.73217010498047,\"y\":-48.25722885131836,\"z\":6.312719821929932}}"
+      },
+      {
+        "path": "/ChocolateFrog1#0/skChocolateFrogMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-117.967529296875,\"y\":-47.77900314331055,\"z\":6.348855018615723},\"rotation\":{\"x\":0.0,\"y\":0.7588651776313782,\"z\":0.0,\"w\":0.6512477397918701},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":true,\"holdAtEnd\":true,\"sequence\":\"hop2\",\"idle\":\"\",\"elapsed\":0.10000000149011612,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/ChestGold2#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-97.53562927246094,\"y\":-38.50397872924805,\"z\":26.003826141357423},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":-0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":1,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/ChestGold2#0/skbronzechestMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-97.53562927246094,\"y\":-38.50397872924805,\"z\":26.003826141357423},\"rotation\":{\"x\":0.0,\"y\":-0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Start\",\"idle\":\"Start\",\"elapsed\":0.02341407537460327,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/DiffindoWeb1#0/skDiffindoWeb1Mesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-108.3471450805664,\"y\":-35.405025482177737,\"z\":22.210960388183595},\"rotation\":{\"x\":0.0,\"y\":-0.37913763523101809,\"z\":0.0,\"w\":0.9253403544425964},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/DiffindoWeb2#0/skDiffindoWeb2Mesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-105.38005065917969,\"y\":-33.3132209777832,\"z\":18.046907424926759},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.354880690574646,\"w\":0.9349116086959839},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/DiffindoWeb3#0/skDiffindoWeb3Mesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-112.20100402832031,\"y\":-35.699249267578128,\"z\":14.20784854888916},\"rotation\":{\"x\":0.0,\"y\":-0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh9#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-92.61140441894531,\"y\":-54.52590560913086,\"z\":-25.45954132080078},\"rotation\":{\"x\":0.0,\"y\":-0.9999762177467346,\"z\":0.0,\"w\":0.006902834866195917},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh10#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-92.63871765136719,\"y\":-54.52590560913086,\"z\":-20.05276107788086},\"rotation\":{\"x\":0.0,\"y\":0.0007669903570786119,\"z\":0.0,\"w\":0.9999997019767761},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/ChestGold1#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-91.05619812011719,\"y\":-58.0108528137207,\"z\":-22.76885414123535},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":-0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":1,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/ChestGold1#0/skbronzechestMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-91.05619812011719,\"y\":-58.0108528137207,\"z\":-22.76885414123535},\"rotation\":{\"x\":0.0,\"y\":-0.7071068286895752,\"z\":0.0,\"w\":0.7071068286895752},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Start\",\"idle\":\"Start\",\"elapsed\":0.02341407537460327,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh11#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-90.97610473632813,\"y\":-22.075380325317384,\"z\":23.307167053222658},\"rotation\":{\"x\":0.0,\"y\":-0.9999762177467346,\"z\":0.0,\"w\":0.006902834866195917},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh12#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-91.01679229736328,\"y\":-22.075380325317384,\"z\":28.7163143157959},\"rotation\":{\"x\":0.0,\"y\":-0.008436731062829495,\"z\":0.0,\"w\":-0.9999644160270691},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead0#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-86.19647216796875,\"y\":-48.40375518798828,\"z\":-6.081048011779785},\"rotation\":{\"x\":0.0,\"y\":0.9995973706245422,\"z\":0.0,\"w\":0.028374873101711274},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead1#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-5.699997425079346,\"y\":7.366886615753174,\"z\":10.249467849731446},\"rotation\":{\"x\":0.0,\"y\":0.9999997019767761,\"z\":0.0,\"w\":0.0007669487968087196},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead2#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":5.66074275970459,\"y\":7.366886615753174,\"z\":10.311588287353516},\"rotation\":{\"x\":0.0,\"y\":0.9999997019767761,\"z\":0.0,\"w\":0.0007669487968087196},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead3#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":5.688966751098633,\"y\":7.366886615753174,\"z\":-10.259878158569336},\"rotation\":{\"x\":0.0,\"y\":-0.0023010631557554008,\"z\":0.0,\"w\":-0.9999973773956299},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead4#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-5.673238754272461,\"y\":7.366886615753174,\"z\":-10.210721015930176},\"rotation\":{\"x\":0.0,\"y\":-0.0023010631557554008,\"z\":0.0,\"w\":-0.9999973773956299},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh13#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-30.12913703918457,\"y\":-21.13279914855957,\"z\":12.482505798339844},\"rotation\":{\"x\":0.0,\"y\":-0.104121632874012,\"z\":0.0,\"w\":0.9945645928382874},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh14#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-30.163602828979493,\"y\":-21.13279914855957,\"z\":-12.438352584838868},\"rotation\":{\"x\":0.0,\"y\":0.9890636801719666,\"z\":0.0,\"w\":-0.14748910069465638},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh15#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-44.985328674316409,\"y\":5.959630966186523,\"z\":9.960203170776368},\"rotation\":{\"x\":0.0,\"y\":-0.5523775219917297,\"z\":0.0,\"w\":0.8335940837860107},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh16#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-18.576446533203126,\"y\":5.959630966186523,\"z\":14.555375099182129},\"rotation\":{\"x\":0.0,\"y\":0.8828235268592835,\"z\":0.0,\"w\":0.46970483660697939},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead5#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-63.88409423828125,\"y\":-43.363319396972659,\"z\":11.360624313354493},\"rotation\":{\"x\":0.0,\"y\":0.7022088766098023,\"z\":0.0,\"w\":0.7119709849357605},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead6#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-43.52387619018555,\"y\":-43.3806266784668,\"z\":11.783536911010743},\"rotation\":{\"x\":0.0,\"y\":-0.6950750946998596,\"z\":0.0,\"w\":0.7189371585845947},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh17#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-79.72676086425781,\"y\":-29.159198760986329,\"z\":8.662912368774414},\"rotation\":{\"x\":0.0,\"y\":0.9999997019767761,\"z\":0.0,\"w\":-0.0007670362247154117},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh18#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-79.69251251220703,\"y\":-29.159198760986329,\"z\":43.35457992553711},\"rotation\":{\"x\":0.0,\"y\":0.0030678780749440195,\"z\":0.0,\"w\":-0.9999952912330627},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead7#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-125.55553436279297,\"y\":-48.44511795043945,\"z\":-27.70720100402832},\"rotation\":{\"x\":0.0,\"y\":0.7076488733291626,\"z\":0.0,\"w\":0.7065642476081848},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead8#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-125.55670928955078,\"y\":-48.453033447265628,\"z\":-17.875137329101564},\"rotation\":{\"x\":0.0,\"y\":0.7076488733291626,\"z\":0.0,\"w\":0.7065642476081848},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead9#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-98.88995361328125,\"y\":-48.453033447265628,\"z\":-17.850616455078126},\"rotation\":{\"x\":0.0,\"y\":0.7065642476081848,\"z\":0.0,\"w\":-0.7076489329338074},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead10#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-98.89303588867188,\"y\":-48.453033447265628,\"z\":-27.603269577026368},\"rotation\":{\"x\":0.0,\"y\":0.7065642476081848,\"z\":0.0,\"w\":-0.7076489329338074},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead11#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-138.22129821777345,\"y\":-48.40740203857422,\"z\":-6.152775764465332},\"rotation\":{\"x\":0.0,\"y\":0.9999464154243469,\"z\":0.0,\"w\":-0.010354138910770417},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead12#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-138.2549591064453,\"y\":-48.40740203857422,\"z\":-13.371443748474121},\"rotation\":{\"x\":0.0,\"y\":-0.00038346450310200453,\"z\":0.0,\"w\":-0.9999999403953552},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead13#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-82.53509521484375,\"y\":-48.40375518798828,\"z\":-9.750285148620606},\"rotation\":{\"x\":0.0,\"y\":0.7049340605735779,\"z\":0.0,\"w\":-0.7092728614807129},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead14#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-86.18733215332031,\"y\":-45.405303955078128,\"z\":-39.49061965942383},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead15#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-138.24636840820313,\"y\":-45.405303955078128,\"z\":-39.49452209472656},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead16#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-141.8966522216797,\"y\":-45.405303955078128,\"z\":-35.769020080566409},\"rotation\":{\"x\":0.0,\"y\":0.7114322185516357,\"z\":0.0,\"w\":0.7027547955513},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead17#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-138.1713104248047,\"y\":-45.405303955078128,\"z\":-32.083377838134769},\"rotation\":{\"x\":0.0,\"y\":0.9999706149101257,\"z\":0.0,\"w\":-0.007669774815440178},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead18#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-45.19660186767578,\"y\":-43.642738342285159,\"z\":-9.790358543395996},\"rotation\":{\"x\":0.0,\"y\":-0.7054778933525086,\"z\":0.0,\"w\":0.7087319493293762},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CorSnakehead19#0/skCorSnakeheadMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-52.48617935180664,\"y\":-43.642738342285159,\"z\":-9.774093627929688},\"rotation\":{\"x\":0.0,\"y\":0.7060213088989258,\"z\":0.0,\"w\":0.7081906795501709},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/wallsconceCh19#0/skwallsconceChMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-138.17599487304688,\"y\":-35.4935417175293,\"z\":-20.028282165527345},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/BlueJellyBean4#0/skBlueJellyBeanMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-81.28853607177735,\"y\":-33.06808090209961,\"z\":30.916257858276368},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/GreenJellyBean2#0/skGreenJellyBeanMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-81.29073333740235,\"y\":-33.06853485107422,\"z\":32.470096588134769},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/GreenPurpleCheckerBean2#0/skGreenPurpleCheckerBeanMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-81.28419494628906,\"y\":-33.06854248046875,\"z\":34.102691650390628},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/RedBlackStripeBean2#0/skRedBlackStripeBeanMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-78.03762817382813,\"y\":-33.06804656982422,\"z\":34.126773834228519},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/ChestGold3#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-92.03216552734375,\"y\":-24.584815979003908,\"z\":26.060867309570314},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":0.7081906199455261,\"z\":0.0,\"w\":0.7060213088989258},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":1,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/ChestGold3#0/skbronzechestMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-92.03216552734375,\"y\":-24.584815979003908,\"z\":26.060867309570314},\"rotation\":{\"x\":0.0,\"y\":0.7081906199455261,\"z\":0.0,\"w\":0.7060213088989258},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Start\",\"idle\":\"Start\",\"elapsed\":0.02341407537460327,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/SavePoint0#0/SavePointFloatBookMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-50.713134765625,\"y\":-37.53170394897461,\"z\":0.21391113102436067},\"rotation\":{\"x\":0.0,\"y\":0.9999952912330627,\"z\":0.0,\"w\":-0.0030678899493068458},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/SavePoint1#0/SavePointFloatBookMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-48.748016357421878,\"y\":-37.53127670288086,\"z\":26.054454803466798},\"rotation\":{\"x\":0.0,\"y\":-0.9999997019767761,\"z\":0.0,\"w\":0.0007669487968087196},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/SavePoint2#0/SavePointFloatBookMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-112.21061706542969,\"y\":-37.53129959106445,\"z\":8.118941307067871},\"rotation\":{\"x\":0.0,\"y\":-0.7103533148765564,\"z\":0.0,\"w\":-0.7038452625274658},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/Imp0#0/skimpMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-125.33028411865235,\"y\":-35.278175354003909,\"z\":-22.806583404541017},\"rotation\":{\"x\":0.0,\"y\":0.7092728614807129,\"z\":0.0,\"w\":-0.7049341201782227},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"Idle\",\"elapsed\":0.9234144687652588,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/Imp1#0/skimpMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-139.32582092285157,\"y\":-38.63105010986328,\"z\":-22.743316650390626},\"rotation\":{\"x\":0.0,\"y\":0.7076488733291626,\"z\":0.0,\"w\":0.7065642476081848},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"Idle\",\"elapsed\":0.9234144687652588,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/DiffindoWeb4#0/skDiffindoWeb3Mesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-79.59122467041016,\"y\":-22.529800415039064,\"z\":16.179826736450197},\"rotation\":{\"x\":0.0,\"y\":-0.7076488733291626,\"z\":0.0,\"w\":0.7065642476081848},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/ChestIron0#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-29.933629989624025,\"y\":-25.399999618530275,\"z\":11.989693641662598},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":-0.994199275970459,\"z\":0.0,\"w\":-0.10755369812250138},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":1,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/ChestIron0#0/skironchestMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-29.933629989624025,\"y\":-25.399999618530275,\"z\":11.989693641662598},\"rotation\":{\"x\":0.0,\"y\":-0.994199275970459,\"z\":0.0,\"w\":-0.10755369812250138},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Start\",\"idle\":\"Start\",\"elapsed\":0.02341407537460327,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/ChestIron1#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-29.84246253967285,\"y\":-25.50160026550293,\"z\":-11.176549911499024},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":-0.11708039045333862,\"z\":0.0,\"w\":-0.9931224584579468},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":1,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/ChestIron1#0/skironchestMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-29.84246253967285,\"y\":-25.50160026550293,\"z\":-11.176549911499024},\"rotation\":{\"x\":0.0,\"y\":-0.11708039045333862,\"z\":0.0,\"w\":-0.9931224584579468},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Start\",\"idle\":\"Start\",\"elapsed\":0.02341407537460327,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CornishPixie0#0:Hp2.Spells.PixieAI#0",
+        "data": "{\"mode\":0,\"nextAttack\":0.0,\"nextStage\":0.0,\"fallUntil\":0.0,\"dropSpeed\":0.0,\"hits\":2}"
+      },
+      {
+        "path": "/CornishPixie0#0/skcornishpixieMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-106.07039642333985,\"y\":-46.79949951171875,\"z\":-14.8843994140625},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Fly\",\"idle\":\"Fly\",\"elapsed\":0.5567477941513062,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CornishPixie1#0:Hp2.Spells.PixieAI#0",
+        "data": "{\"mode\":0,\"nextAttack\":0.0,\"nextStage\":0.0,\"fallUntil\":0.0,\"dropSpeed\":0.0,\"hits\":2}"
+      },
+      {
+        "path": "/CornishPixie1#0/skcornishpixieMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-116.72278594970703,\"y\":-46.79949951171875,\"z\":-26.912982940673829},\"rotation\":{\"x\":0.0,\"y\":-0.1071724072098732,\"z\":0.0,\"w\":-0.9942404627799988},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Fly\",\"idle\":\"Fly\",\"elapsed\":0.5567477941513062,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CornishPixie9#0:Hp2.Spells.PixieAI#0",
+        "data": "{\"mode\":1,\"nextAttack\":0.0,\"nextStage\":0.0,\"fallUntil\":0.0,\"dropSpeed\":0.0,\"hits\":2}"
+      },
+      {
+        "path": "/CornishPixie9#0/skcornishpixieMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-107.27235412597656,\"y\":-48.52095413208008,\"z\":-15.06727123260498},\"rotation\":{\"x\":0.04420788958668709,\"y\":-0.9505334496498108,\"z\":0.2669636011123657,\"w\":0.15251979231834413},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Fly\",\"idle\":\"Fly\",\"elapsed\":0.5567477941513062,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/CornishPixie10#0:Hp2.Spells.PixieAI#0",
+        "data": "{\"mode\":1,\"nextAttack\":0.0,\"nextStage\":0.0,\"fallUntil\":0.0,\"dropSpeed\":0.0,\"hits\":2}"
+      },
+      {
+        "path": "/CornishPixie10#0/skcornishpixieMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-118.29594421386719,\"y\":-48.52095413208008,\"z\":-15.118069648742676},\"rotation\":{\"x\":0.04420657828450203,\"y\":-0.9505344033241272,\"z\":0.26696255803108218,\"w\":0.15251602232456208},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Fly\",\"idle\":\"Fly\",\"elapsed\":0.5567477941513062,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/SpiderLarge3#0/skSpiderLargeMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-49.95161056518555,\"y\":-46.32591247558594,\"z\":9.714226722717286},\"rotation\":{\"x\":0.0,\"y\":-0.6939714550971985,\"z\":0.0,\"w\":0.7200025320053101},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"Idle\",\"elapsed\":0.9900814294815064,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/SpiderLarge4#0/skSpiderLargeMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-51.93281173706055,\"y\":-46.32591247558594,\"z\":12.96542739868164},\"rotation\":{\"x\":0.0,\"y\":-0.6939714550971985,\"z\":0.0,\"w\":0.7200025320053101},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"Idle\",\"elapsed\":0.9900814294815064,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/firecrabSmall3#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-111.95977783203125,\"y\":-57.922157287597659,\"z\":-30.003015518188478},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":0.01763986423611641,\"z\":0.0,\"w\":0.9998444318771362},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":22,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/firecrabSmall3#0:Hp2.Spells.FireCrabVolley#0",
+        "data": "{\"phase\":0,\"remaining\":0.9666567444801331,\"shots\":0,\"left\":false,\"fire\":[]}"
+      },
+      {
+        "path": "/firecrabSmall3#0/skfirecrabMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-111.95977783203125,\"y\":-57.922157287597659,\"z\":-30.003015518188478},\"rotation\":{\"x\":0.0,\"y\":0.01763986423611641,\"z\":0.0,\"w\":0.9998444318771362},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"Idle\",\"elapsed\":0.02341441810131073,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/Imp3#0/skimpMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-136.989013671875,\"y\":-38.63105010986328,\"z\":-22.590917587280275},\"rotation\":{\"x\":0.0,\"y\":0.7076488733291626,\"z\":0.0,\"w\":0.7065642476081848},\"active\":true,\"visible\":true,\"grounded\":true,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"Idle\",\"idle\":\"Idle\",\"elapsed\":0.9234144687652588,\"speed\":1.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/ImpHome0#0/skImpHomeMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-141.08729553222657,\"y\":-37.6745491027832,\"z\":-22.880373001098634},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/MucusSpawn0#0:Hp2.Spells.GenericSpellSpawner#0",
+        "data": "{\"lives\":1,\"serial\":0,\"nextItem\":0,\"phase\":0,\"pending\":[],\"remaining\":0.0,\"visible\":true}"
+      },
+      {
+        "path": "/MucusSpawn0#0/skJarFlobberwormMucusMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-56.18479919433594,\"y\":-46.6343994140625,\"z\":-4.927599906921387},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/BarkSpawn0#0:Hp2.Spells.GenericSpellSpawner#0",
+        "data": "{\"lives\":1,\"serial\":0,\"nextItem\":0,\"phase\":0,\"pending\":[],\"remaining\":0.0,\"visible\":true}"
+      },
+      {
+        "path": "/BarkSpawn0#0/skJarWiggentreeBarkMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-61.06159973144531,\"y\":-46.6343994140625,\"z\":-4.673599720001221},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      },
+      {
+        "path": "/bronzecauldron6#0:Hp2.Spells.PlacedSpellTargets#0",
+        "data": "{\"position\":{\"x\":-104.95555114746094,\"y\":-39.00362014770508,\"z\":-0.015421899035573006},\"push\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"supportPoint\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseOffset\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"baseRotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"hasAttachmentState\":true,\"attached\":false,\"rotation\":{\"x\":0.0,\"y\":-0.7205345630645752,\"z\":0.0,\"w\":0.6934190392494202},\"patrol\":\"\",\"supportPath\":\"\",\"active\":true,\"opened\":false,\"moving\":false,\"flipped\":false,\"walking\":false,\"openingContainer\":false,\"dispensing\":false,\"hasContents\":false,\"hits\":1,\"recoveryStep\":0,\"nextDrop\":0,\"contents\":[],\"vulnerability\":13,\"patrolWait\":0.0,\"recoveryWait\":0.0,\"pushHeight\":0.0}"
+      },
+      {
+        "path": "/bronzecauldron6#0/skbronzecauldronMesh#0:Hp2.Models.CharacterModel#0",
+        "data": "{\"position\":{\"x\":-104.95555114746094,\"y\":-39.00362014770508,\"z\":-0.015421899035573006},\"rotation\":{\"x\":0.0,\"y\":-0.7205345630645752,\"z\":0.0,\"w\":0.6934190392494202},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}"
+      }
+    ],
+    "position": {
+      "x": -57.0,
+      "y": -31.606943130493164,
+      "z": 0.20000000298023224
+    },
+    "rotation": {
+      "x": 0.0,
+      "y": 0.7071068286895752,
+      "z": 0.0,
+      "w": -0.7071068286895752
+    }
+  },
+  "spells": [
+    1,
+    4,
+    13
+  ],
+  "objective": "",
+  "health": 35,
+  "quidditchMatchIndex": 0,
+  "quidditchResults": [
+    {
+      "gryffindor": 0,
+      "opponent": 0,
+      "won": false
+    },
+    {
+      "gryffindor": 0,
+      "opponent": 0,
+      "won": false
+    },
+    {
+      "gryffindor": 0,
+      "opponent": 0,
+      "won": false
+    },
+    {
+      "gryffindor": 0,
+      "opponent": 0,
+      "won": false
+    },
+    {
+      "gryffindor": 0,
+      "opponent": 0,
+      "won": false
+    },
+    {
+      "gryffindor": 0,
+      "opponent": 0,
+      "won": false
+    }
+  ],
+  "playerMesh": "skharryMesh",
+  "pickedBeans": [],
+  "vendors": {
+    "spentBeans": 0,
+    "duelRank": 1,
+    "duelOpponent": 0,
+    "duelStake": 0,
+    "instructions": false,
+    "nimbusPurchased": false,
+    "armorPurchased": false,
+    "nimbus": false,
+    "armor": false,
+    "duelPayoutPending": false,
+    "stock": [],
+    "cards": [],
+    "drops": []
+  },
+  "wizardCards": [],
+  "ingredientPickups": [],
+  "healthPickups": [],
+  "boomslangSkins": 0,
+  "bicornHorns": 0,
+  "wiggenBark": 0,
+  "flobberMucus": 0,
+  "wiggenwellPotions": 0,
+  "housePoints": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "challenges": []
+}

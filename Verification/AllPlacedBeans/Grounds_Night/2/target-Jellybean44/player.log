@@ -1,0 +1,60 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-013915/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-013915/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-013915/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.065 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+UnloadTime: 0.327300 ms
+Campaign build 2026-12-09 01:39:15 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 2496 mapped surfaces, 1024x512 atlas, 246314 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+Loaded campaign slot 6: Grounds_Night.unr
+Diffindo obstacles loaded: 3
+MECH MAP Grounds_Night.unr state=GState000
+MECH CMD wait .70 pos=(-40.94, 2.35, -61.80)
+MECH CMD tp -41.13778 0.85021 -61.79697 pos=(-40.94, 1.18, -61.80)
+MECH CMD lookat -38.93778 0.35021 -61.79697 pos=(-41.14, 0.85, -61.80)
+MECH LOOKAT (-38.94, 0.35, -61.80) yaw=90.0 pitch=-40.8
+MECH CMD shot first-before pos=(-41.14, 1.15, -61.80)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-placed-beans-7e_9blv0\first-before.png
+MECH CMD tp -38.93778 0.53021 -61.79697 pos=(-41.14, 1.15, -61.80)
+MECH CMD wait .06 pos=(-38.94, 0.53, -61.80)
+MECH CMD shot first-flight pos=(-38.94, 1.15, -61.80)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-placed-beans-7e_9blv0\first-flight.png
+MECH CMD wait .65 pos=(-38.94, 1.15, -61.80)
+Pickup flight Grounds_Night/Jellybean48 destination=2 elapsed=0.250 displacement=5.553
+Collected Grounds_Night/Jellybean48, beans=1
+Pickup flight Grounds_Night/Jellybean44 destination=2 elapsed=0.250 displacement=3.657
+Collected Grounds_Night/Jellybean44, beans=2
+MECH CMD beans pos=(-38.94, 1.15, -61.80)
+MECH BEANS 2
+MECH CMD stop pos=(-38.94, 1.15, -61.80)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

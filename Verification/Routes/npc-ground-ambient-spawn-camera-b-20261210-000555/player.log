@@ -1,0 +1,99 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/NpcGroundPinned-000555/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/NpcGroundPinned-000555/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/NpcGroundPinned-000555/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.091 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.538300 ms
+Campaign build 2026-12-10 00:05:55 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 3125 mapped surfaces, 1024x512 atlas, 702544 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+Opened campaign map Grounds_hub.unr in GState100
+Diffindo obstacles loaded: 7
+MECH MAP Grounds_hub.unr state=GState100
+MECH CMD wait .20 pos=(-58.70, 1.78, 1.96)
+NPC spawn CreatureGenerator11 CreatureGenerator11_GFemRav1_0 class=GFemRav1 at=(-67.878, 4.204, -0.361)
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-67.837, 4.201, -0.361) sole=3.070 support=none fall=0.285
+Scene check Grounds_hub #1 start LevelStart_GroundsHub_GState100.int frame=14 time=0.21 state=GState100 playerCaptures=0
+Level-start cutscene LevelStart_GroundsHub_GState100.int
+NPCGROUND GMaleRav0 teleport root=(-6.823, 1.130, 33.893) sole=0.000 support=Map geometry@0.000 fall=0.000
+Scene LevelStart_GroundsHub_GState100.int waiting at line 5, cues 
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-67.047, 3.848, -0.345) sole=2.717 support=none fall=3.043
+NPCGROUND GMaleRav0 step root=(-6.823, 1.130, 33.893) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND GMaleRav0 waypoint root=(-6.823, 1.130, 33.893) sole=0.000 support=Map geometry@0.000 fall=0.000
+Pig Pig1 played Critters_sfx.Pig_snort03
+Pig Pig2 played Critters_sfx.Pig_snort09
+Pig Pig3 played Critters_sfx.Pig_snort02
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-66.533, 2.350, -0.335) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND GMaleRav0 step root=(-6.829, 1.130, 33.378) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-66.024, 2.350, -0.326) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND GMaleRav0 step root=(-6.835, 1.130, 32.870) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-65.483, 2.350, -0.315) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND GMaleRav0 step root=(-6.842, 1.130, 32.328) sole=0.000 support=Map geometry@0.000 fall=0.000
+Scene check Grounds_hub #1 finish LevelStart_GroundsHub_GState100.int frame=64 time=1.21 state=GState100 playerCaptures=0
+MECH CMD lookat -66.8 2.9 -.35 pos=(-58.70, 2.31, 1.96)
+MECH LOOKAT (-66.80, 2.90, -0.35) yaw=-105.9 pitch=-5.4
+MECH CMD wait .42 pos=(-58.70, 2.31, 1.96)
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-64.941, 2.350, -0.305) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND GMaleRav0 step root=(-6.848, 1.130, 31.786) sole=0.000 support=Map geometry@0.000 fall=0.000
+MECH CMD shot arrival pos=(-58.70, 2.31, 1.96)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qjznmy1s\arrival.png
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-64.433, 2.350, -0.295) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND GMaleRav0 step root=(-6.854, 1.130, 31.278) sole=0.000 support=Map geometry@0.000 fall=0.000
+MECH CMD lookat -64 2.2 -.29 pos=(-58.70, 2.31, 1.96)
+MECH LOOKAT (-64.00, 2.20, -0.29) yaw=-113.0 pitch=-14.6
+MECH CMD wait .64 pos=(-58.70, 2.31, 1.96)
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-63.891, 2.350, -0.285) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND GMaleRav0 step root=(-6.861, 1.130, 30.736) sole=0.000 support=Map geometry@0.000 fall=0.000
+Hedwig Hedwig0 follows HedwigSpline: InterpolationPoint0 -> InterpolationPoint1
+MECH WAIT health=100 pos=(-58.70, 2.31, 1.96)
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-63.350, 2.350, -0.274) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND GMaleRav0 step root=(-6.867, 1.130, 30.194) sole=0.000 support=Map geometry@0.000 fall=0.000
+MECH CMD shot on-path pos=(-58.70, 2.31, 1.96)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qjznmy1s\on-path.png
+MECH CMD lookat -61.3 2.2 -1.2 pos=(-58.70, 2.31, 1.96)
+MECH LOOKAT (-61.30, 2.20, -1.20) yaw=-140.5 pitch=-20.2
+MECH CMD wait .88 pos=(-58.70, 2.31, 1.96)
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-62.841, 2.350, -0.264) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND GMaleRav0 step root=(-6.873, 1.130, 29.686) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-62.370, 2.350, -0.412) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND GMaleRav0 step root=(-6.880, 1.130, 29.145) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-61.950, 2.350, -0.697) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND GMaleRav0 step root=(-6.886, 1.130, 28.637) sole=0.000 support=Map geometry@0.000 fall=0.000
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-61.530, 2.350, -0.983) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND GMaleRav0 step root=(-6.892, 1.130, 28.129) sole=0.000 support=Map geometry@0.000 fall=0.000
+MECH CMD shot near-steps pos=(-58.70, 2.31, 1.96)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qjznmy1s\near-steps.png
+MECH CMD wait .3 pos=(-58.70, 2.31, 1.96)
+NPCGROUND CreatureGenerator11_GFemRav1_0 step root=(-61.109, 2.350, -1.268) sole=1.219 support=Map geometry@1.219 fall=0.000
+NPCGROUND GMaleRav0 step root=(-6.898, 1.130, 27.621) sole=0.000 support=Map geometry@0.000 fall=0.000
+MECH CMD stop pos=(-58.70, 2.31, 1.96)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

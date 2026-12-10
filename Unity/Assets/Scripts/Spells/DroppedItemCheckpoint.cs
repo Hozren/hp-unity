@@ -12,7 +12,7 @@ namespace Hp2.Spells
         private sealed class Item
         {
             public string type, id;
-            public string visual, motion, pickup;
+            public string visual, motion, pickup, gnome;
             public Vector3 position, velocity, spin;
             public Quaternion rotation;
             public bool hasDrawScale;
@@ -61,6 +61,7 @@ namespace Hp2.Spells
                 item.visual = item.model ? item.model.CaptureVisualState() : null;
                 item.motion = item.frog ? item.frog.CaptureMotion() : null;
                 item.pickup = item.body.GetComponent<PickupFlight>()?.CaptureMotion();
+                item.gnome = item.body.GetComponent<GnomeAI>()?.CaptureCheckpoint();
                 snapshot.items.Add(item);
             }
             return JsonUtility.ToJson(snapshot);
@@ -91,6 +92,8 @@ namespace Hp2.Spells
                     body.GetComponent<ChocolateFrogMotion>()?.RestoreCheckpoint(item.motion);
                 if (!string.IsNullOrEmpty(item.pickup))
                     body.GetComponent<PickupFlight>()?.RestoreCheckpoint(item.pickup);
+                if (!string.IsNullOrEmpty(item.gnome))
+                    body.GetComponent<GnomeAI>()?.RestoreCheckpoint(item.gnome);
             }
         }
     }

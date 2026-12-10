@@ -123,6 +123,7 @@ namespace Hp2.Preview
 
         private void LateUpdate()
         {
+            if (CampaignPauseMenu.DebugOpen) return;
             UpdateBookMotion();
             if (!player || !player.enabled || !movement.enabled) return;
             var center=player.transform.TransformPoint(player.center);
@@ -130,8 +131,8 @@ namespace Hp2.Preview
             var foot=Zone(center-Vector3.up*half,out int index);
             var middle=Zone(center,out int middleIndex);
             if (index!=lastZone) { nextPain=Time.time+.01f; lastZone=index; }
-            if (middle!=null && middle.KillZone) { Die(middleIndex); return; }
-            if (Pain(foot) && Time.time>=nextPain)
+            if (!owner.State.DebugInvulnerable && middle!=null && middle.KillZone) { Die(middleIndex); return; }
+            if (!owner.State.DebugInvulnerable && Pain(foot) && Time.time>=nextPain)
             {
                 int amount=foot.ZoneDamage;
                 string type=foot.ZoneDamageType;
@@ -153,7 +154,7 @@ namespace Hp2.Preview
                 book.Ready=Time.time+book.Cooldown;
                 if (book.Used && book.Model) book.Model.gameObject.SetActive(false);
                 else if (book.Skin && book.Cooldown > 0) book.Skin.SetOpacity(0f);
-                owner.SaveBook();
+                owner.SaveAtBook(minAfterDeath);
                 Debug.Log("SavePoint "+book.Name+" saved at "+player.transform.position.ToString("F3"));
             }
         }
@@ -184,7 +185,7 @@ namespace Hp2.Preview
         private void Die(int zone)
         {
             Debug.Log("Harry died in "+zoneNames[zone]+"; restoring campaign checkpoint");
-            CampaignSaves.Respawn(owner);
+            CampaignSaves.Respawn(owner, minAfterDeath);
         }
         internal bool TryDrinkPotion()
         {
@@ -197,28 +198,34 @@ namespace Hp2.Preview
 
         internal int Hurt(int rawDamage)
         {
-            if (owner.State.Health <= 0) return 0;
+            if (CampaignPauseMenu.DebugOpen || owner.State.DebugInvulnerable || owner.State.Health <= 0) return 0;
             if (damageMultiplier <= 0f) damageMultiplier = 1f;
             int damage = (int)Mathf.Max(rawDamage * damageMultiplier, minimumDamage);
             owner.State.Health = Mathf.Max(0, owner.State.Health - damage);
             Debug.Log($"Harry damaged {damage} (raw {rawDamage}), health {owner.State.Health}");
             if (owner.State.Health == 0)
             {
-                if (!autoQuaff || !TryDrinkPotion()) CampaignSaves.Respawn(owner);
+                if (!autoQuaff || !TryDrinkPotion()) CampaignSaves.Respawn(owner, minAfterDeath);
             }
             return damage;
         }
+
+        internal void DebugDie()
+        {
+            Debug.Log("Harry died by debug command; restoring campaign checkpoint");
+            CampaignSaves.Respawn(owner, minAfterDeath);
+        }
         public string CaptureCheckpoint()
         {
-            var saved=new Saved {health=Mathf.Max(minAfterDeath,owner.State.Health),
-                bookClock=(Time.timeAsDouble-bookClockOrigin)%BookPeriod};
+            var saved=new Saved {bookClock=(Time.timeAsDouble-bookClockOrigin)%BookPeriod};
             foreach (var b in books) saved.books.Add(new BookState{name=b.Name,inside=b.Inside,used=b.Used,wait=Mathf.Max(0,b.Ready-Time.time)});
             return JsonUtility.ToJson(saved);
         }
         public void RestoreCheckpoint(string data)
         {
             var saved=JsonUtility.FromJson<Saved>(data);
-            owner.State.Health=saved.health;
+            // Older checkpoints stored the book's health floor inside the world snapshot.
+            if (saved.health > 0) owner.State.Health=saved.health;
             bookClockOrigin=Time.timeAsDouble-saved.bookClock;
             foreach (var row in saved.books)
             {

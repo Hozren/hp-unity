@@ -93,9 +93,7 @@ namespace Hp2.Preview
         private void Update()
         {
             if (controller == null || ReplayInput || Hp2.Player.CampaignPauseMenu.BlocksGameplayInput) return;
-            if (Input.GetMouseButtonDown(0)) Cursor.lockState = CursorLockMode.Locked;
-            if (Input.GetKeyDown(KeyCode.Escape)) Cursor.lockState = CursorLockMode.None;
-            bool look = Cursor.lockState == CursorLockMode.Locked;
+            bool look = UpdateMouseCapture();
             bool drink = !MixingPotion && !PickingIngredient && !NpcAlarm && controller.isGrounded && (!follow || !follow.Dueling)
                 && (Input.GetKeyDown(KeyCode.Q) || Input.GetKeyDown(KeyCode.Space))
                 && GetComponentInParent<MapSavePoints>()?.TryDrinkPotion() == true;
@@ -173,6 +171,23 @@ namespace Hp2.Preview
                 return;
             }
             if (contact.collider.TryGetComponent<MoverBrush>(out var brush) &&
+        internal static bool UpdateMouseCapture()
+        {
+            if (!Application.isFocused)
+            {
+                if (Cursor.lockState == CursorLockMode.Locked) Cursor.lockState = CursorLockMode.None;
+                return false;
+            }
+#if UNITY_EDITOR || UNITY_WEBGL
+            // Browsers require a gesture for pointer lock. In the Editor, allow Escape to release the Game view.
+            if (Input.GetKeyDown(KeyCode.Escape)) Cursor.lockState = CursorLockMode.None;
+            else if (Input.GetMouseButtonDown(0)) Cursor.lockState = CursorLockMode.Locked;
+#else
+            if (Cursor.lockState != CursorLockMode.Locked) Cursor.lockState = CursorLockMode.Locked;
+#endif
+            return Cursor.lockState == CursorLockMode.Locked;
+        }
+
                 brush.transform.parent.TryGetComponent<ToggleMover>(out var mover))
                 mover.PlayerBumped();
             if (!checkingMountContact || !mount.TryGetWall(contact, groundVelocity, out var wall))

@@ -32,10 +32,12 @@ namespace Hp2.Player.Editor
         {
             var compression = PlayerSettings.WebGL.compressionFormat;
             bool fallback = PlayerSettings.WebGL.decompressionFallback;
+            bool stripEngineCode = PlayerSettings.stripEngineCode;
             try
             {
                 PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
                 PlayerSettings.WebGL.decompressionFallback = true;
+                PlayerSettings.stripEngineCode = false;
                 string output = Build(BuildTarget.WebGL, "WebGL", "");
                 string index = Path.Combine(output, "index.html");
                 string html = File.ReadAllText(index);
@@ -47,6 +49,7 @@ namespace Hp2.Player.Editor
             {
                 PlayerSettings.WebGL.compressionFormat = compression;
                 PlayerSettings.WebGL.decompressionFallback = fallback;
+                PlayerSettings.stripEngineCode = stripEngineCode;
             }
         }
 

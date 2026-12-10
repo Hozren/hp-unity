@@ -25,16 +25,19 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         include:
           - name: Windows x64
             target: StandaloneWindows64
             method: Windows
             output: Builds/StandaloneWindows64
+            package: p7zip-full
           - name: WebGL
             target: WebGL
             method: Web
             output: Builds/WebGL/Campaign
+            package: ffmpeg
     steps:
       - uses: actions/checkout@v5
         env:
@@ -88,14 +91,23 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install packaging dependency
+        if: '!inputs.local_runner'
+        env:
+          PACKAGING_PACKAGE: ${{ matrix.package }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y "$PACKAGING_PACKAGE"
+
       - name: Package Windows player with LZMA2
         if: matrix.target == 'StandaloneWindows64'
         shell: pwsh
         run: |
+          if (!$IsWindows) { chmod -R u+rwX Builds/StandaloneWindows64 }
           python tools/package_campaign.py windows Builds/StandaloneWindows64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $archiver = '7z'
           if ($IsWindows) { $archiver = Join-Path $env:ProgramFiles '7-Zip/7z.exe' }
-          else { chmod -R u+rwX Builds/StandaloneWindows64 }
           $archive = Join-Path $env:GITHUB_WORKSPACE 'Builds/Campaign-Windows-x64.7z'
           Push-Location Builds/StandaloneWindows64
           try {

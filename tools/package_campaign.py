@@ -1,6 +1,7 @@
 import argparse
 import shutil
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -46,7 +47,7 @@ def write_archive(destination, paths):
     with ZipFile(destination, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
         for path in paths:
             if path.parts[0] == "Music":
-                # The player enumerates these paths, then streams the original Ogg over HTTP.
+                # The player uses these names to find the corresponding MP3 files over HTTP.
                 archive.writestr(path.as_posix(), b"")
             else:
                 archive.write(DATA / path, path.as_posix())
@@ -55,7 +56,19 @@ def write_archive(destination, paths):
 def package_web(paths, output):
     destination = output / "StreamingAssets" / "CampaignData"
     destination.mkdir(parents=True, exist_ok=True)
-    copy_data((path for path in paths if path.parts[0] == "Music"), destination)
+    music = destination / "Music"
+    music.mkdir(exist_ok=True)
+
+    def encode_track(path):
+        subprocess.run([
+            "ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(DATA / path),
+            "-map_metadata", "-1", "-c:a", "libmp3lame", "-q:a", "5",
+            str(music / path.with_suffix(".mp3").name),
+        ], check=True)
+
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        for _ in workers.map(encode_track, (path for path in paths if path.parts[0] == "Music")):
+            pass
     archives = []
     batch, size = [], 0
 

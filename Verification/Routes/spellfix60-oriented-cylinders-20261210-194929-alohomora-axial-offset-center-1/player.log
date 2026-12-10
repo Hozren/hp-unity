@@ -1,0 +1,76 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave60-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave60-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave60-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.068 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.335200 ms
+Campaign build 2026-12-10 19:49:28 +01:00
+User settings: Crosshair=0 MyAutoAim=0 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90 dollyZoom=False
+BSP lighting: 1145 mapped surfaces, 512x512 atlas, 52233 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 6, destinations 6
+Opened campaign map BeanRewardRoom.unr in GState000
+Diffindo obstacles loaded: 3
+MECH MAP BeanRewardRoom.unr state=GState000
+MECH CMD wait .75 pos=(34.71, -19.10, -0.88)
+Bean room countdown started for 10 seconds
+MECH CMD learn 1 pos=(34.71, -18.42, -0.88)
+MECH LEARN 1
+MECH CMD tp 13.03367 -18.44040 -25.34258 pos=(34.71, -18.42, -0.88)
+MECH CMD wait .55 pos=(13.03, -18.44, -25.34)
+MECH CMD pos pos=(13.03, -18.44, -25.34)
+MECH POS (13.034, -18.440, -25.343) ground=True
+MECH CMD targets GenericSpawner0 pos=(13.03, -18.44, -25.34)
+MECH TARGET GenericSpawner0 (19.54, -15.70, -24.92)
+MECH CMD lookat 19.53648 -15.69720 -24.92226 pos=(13.03, -18.44, -25.34)
+MECH LOOKAT (19.54, -15.70, -24.92) yaw=86.3 pitch=11.7
+MECH CMD wait .25 pos=(13.03, -18.44, -25.34)
+MECH CMD lookat 19.53648 -15.69720 -24.92226 pos=(13.03, -18.44, -25.34)
+MECH LOOKAT (19.54, -15.70, -24.92) yaw=86.3 pitch=11.7
+MECH CMD wait .35 pos=(13.03, -18.44, -25.34)
+MECH WAIT health=100 pos=(13.03, -18.44, -25.34)
+MECH CMD wandstate pos=(13.03, -18.44, -25.34)
+MECH WAND phase=Idle lock=- launches=0
+MECH CURSOR mode=idle live=0 origin=(34.707, -19.103, -0.879) start=000000 end=000000 aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP absent
+MECH CMD aimhold pos=(13.03, -18.44, -25.34)
+CURSORFX lock at (18.53, -15.91, -24.99) rate=60
+CURSOR locked GenericSpawner0 at (10.53, -17.56, -25.50) -> (0.98, 0.20, 0.06)
+MECH CMD wait .35 pos=(13.03, -18.44, -25.34)
+MECH CMD wandstate pos=(13.03, -18.44, -25.34)
+MECH WAND phase=Aiming lock=GenericSpawner0 launches=0
+MECH CURSOR mode=lock live=24 origin=(19.536, -15.697, -24.922) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=33 origin=(12.375, -17.400, -26.158)
+MECH CMD shot oriented-aim pos=(13.03, -18.44, -25.34)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-at6r68cc\oriented-aim.png
+MECH CMD stop pos=(13.03, -18.44, -25.34)
+CURSORFX hidden
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

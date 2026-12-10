@@ -3,6 +3,7 @@ using System.Collections;
 using Hp2.Actors;
 using Hp2.Cutscenes;
 using Hp2.Models;
+using Hp2.Music;
 using Hp2.Player;
 using Hp2.Preview;
 using UnityEngine;
@@ -16,6 +17,11 @@ namespace Hp2.Spells
         private Transform player;
         private CampaignState state;
         private MapBeanPickups pickups;
+        private MapSoundEffects sounds;
+        private CutsceneDirector director;
+        private float voiceUntil;
+        private Vector3 retreatTarget;
+        private bool retreating;
         private Vector3 home;
         private float speed = 3.81f;
         private float nextWander, nextSteal;
@@ -66,6 +72,8 @@ namespace Hp2.Spells
             if (player == null) return;
             if (state == null) state = MapSavePoints.Current != null ? MapSavePoints.Current.State : null;
             if (pickups == null) pickups = GetComponentInParent<MapBeanPickups>();
+            if (!sounds) sounds = GetComponentInParent<MapSoundEffects>();
+            if (!director) director = GetComponentInParent<CutsceneDirector>();
 
             if (!spells)
             {
@@ -89,11 +97,22 @@ namespace Hp2.Spells
                 else if (TryFloor(home, out supported)) transform.position = supported;
                 else { motion = Motion.Settle; return; }
             }
+            if (Time.time < canDespawnUntil && TryTouchBurrow(transform.position, transform.position, Radius, dropHalfHeight)) return;
             if (knocked)
             {
                 UpdateKnocked();
-                if (knocked && knockStage != KnockStage.Falling && knockStage != KnockStage.Rising)
-                    TryPickup();
+                if (knocked && knockStage != KnockStage.Falling) TryPickup();
+                return;
+            }
+            if (retreating)
+            {
+                Vector3 before = transform.position;
+                Move(retreatTarget, "runscared");
+                if (transform.position == before || (transform.position - retreatTarget).sqrMagnitude < .0144f)
+                {
+                    retreating = false;
+                    Idle();
+                }
                 return;
             }
             if (state == null) return;
@@ -164,7 +183,7 @@ namespace Hp2.Spells
             Move(wander);
         }
 
-        private void Move(Vector3 target)
+        private void Move(Vector3 target, string movementClip = null)
         {
             Vector3 delta = target - transform.position;
             delta.y = 0f;
@@ -185,7 +204,7 @@ namespace Hp2.Spells
             {
                 running = true;
                 runningWithCargo = carrying;
-                model?.PlaySequence(MovementClip(true, carrying), true);
+                model?.PlaySequence(movementClip ?? MovementClip(true, carrying), true);
             }
         }
 
@@ -215,23 +234,35 @@ namespace Hp2.Spells
 
         private bool KnockDown(double time)
         {
+            var away = (transform.position - PlayerCenter).normalized;
+            velocity = away * (data.FlipPushXY * Unit);
+            velocity.y = data.FlipPushZ * Unit;
+            if (motion == Motion.Flipendo) return true;
+
             beanTarget = null;
             DropHeld();
-            running = false;
+            running = retreating = false;
             if (lives > 0) lives--;
             knocked = true;
             knockStage = KnockStage.Falling;
             motion = Motion.Flipendo;
-            var away = (transform.position - PlayerCenter).normalized;
-            velocity = away * (data.FlipPushXY * Unit);
-            velocity.y = data.FlipPushZ * Unit;
             canDespawnUntil = Time.time + 2f;
             var face = Vector3.ProjectOnPlane(-away, Vector3.up);
             if (face.sqrMagnitude > .001f) transform.rotation = Quaternion.LookRotation(face);
             model?.SetSurfaceContact(false);
+            Vocalize($"gnome_ouch{Random.Range(1, 9):00}");
             model?.PlaySequence("KnockBack", tween: .1f, holdAtEnd: true);
             Debug.Log($"Gnome Flipendo knockdown {name}, lives={lives}");
             return true;
+        }
+
+        private void Vocalize(string cue)
+        {
+            float hearing = (data.SpiderSightRadius > 0f ? data.SpiderSightRadius : 400f) * Unit;
+            if (!sounds || Time.time < voiceUntil || (director && director.ActiveScripts > 0) ||
+                (PlayerCenter - transform.position).sqrMagnitude > hearing * hearing) return;
+            float duration = sounds.PlaySpatial(transform.position, "Critters_sfx." + cue, hearing);
+            voiceUntil = Time.time + duration;
         }
 
         private void TryPickup()
@@ -262,6 +293,25 @@ namespace Hp2.Spells
         {
             if (visual && visual.Model && visual.Model.PlayBoneSequence(CarryBone, clip, loop, rate, tween, null))
                 carrySequence = clip;
+        }
+
+        internal bool DropFromHarryDamage()
+        {
+            if (motion != Motion.Held && motion != Motion.Release) return false;
+            ReleaseCarry();
+            // Harry detaches the actor and lets it fall with 125 UU/s upward velocity.
+            motion = Motion.Flipendo;
+            canDespawnUntil = 0f;
+            velocity = Vector3.up * (125f * Unit);
+            model?.SetSurfaceContact(false);
+            return true;
+        }
+
+        internal void CancelPickupForProjectileImpact()
+        {
+            if (motion != Motion.Pickup) return;
+            ReleaseCarry();
+            motion = Motion.Grounded;
         }
 
         private void ReleaseCarry()
@@ -305,6 +355,8 @@ namespace Hp2.Spells
                 velocity = habitat.ThrowVelocity(transform.position, PlayerCenter, facing);
                 motion = Motion.Thrown;
                 lives = 2;
+                Vocalize($"gnome_gets_thrown{Random.Range(1, 11):00}");
+                voiceUntil = Time.time;
                 ReleaseCarry();
                 model?.PlaySequence("KnockBack", playbackRate: 1.5f, holdAtEnd: true);
                 Debug.Log($"Harry threw gnome {name} from {transform.position:F3} velocity={velocity:F3}");
@@ -316,8 +368,9 @@ namespace Hp2.Spells
         private void AdvanceFlight(float dt)
         {
             var from = transform.position;
-            var delta = velocity * dt + GnomeHabitat.Gravity * (.5f * dt * dt);
-            velocity += GnomeHabitat.Gravity * dt;
+            Vector3 gravity = habitat.ZoneGravityAt(from);
+            var delta = velocity * dt + gravity * (.5f * dt * dt);
+            velocity += gravity * dt;
             float distance = delta.magnitude;
             if (distance <= 0f) return;
             var direction = delta / distance;
@@ -327,18 +380,8 @@ namespace Hp2.Spells
             float travel = hit ? Mathf.Max(0f, contact.distance - .006f) : distance;
             var destination = from + direction * travel;
             // The shorter thrown cylinder can touch the burrow volume before the wall or floor.
-            if (motion == Motion.Thrown || (motion == Motion.Flipendo && Time.time <= canDespawnUntil))
-            {
-                var hole = habitat.FindHole(from, destination, radius, height, out var touch);
-                if (hole != null)
-                {
-                    transform.position = touch;
-                    motion = Motion.Gone;
-                    gameObject.SetActive(false);
-                    habitat.Reward(hole, touch, PlayerCenter, pickups);
-                    return;
-                }
-            }
+            if ((motion == Motion.Thrown || (motion == Motion.Flipendo && Time.time < canDespawnUntil)) &&
+                TryTouchBurrow(from, destination, radius, height)) return;
             if (hit && direction.y < 0f && contact.normal.y >= .65f)
             {
                 transform.position = destination;
@@ -357,6 +400,19 @@ namespace Hp2.Spells
             }
         }
 
+        private bool TryTouchBurrow(Vector3 from, Vector3 destination, float radius, float height)
+        {
+            var hole = habitat.FindHole(from, destination, radius, height, out var touch);
+            if (hole == null) return false;
+            transform.position = touch;
+            motion = Motion.Gone;
+            habitat.SignalBurrow(hole);
+            Vocalize($"GNO_crash{Random.Range(1, 6)}");
+            habitat.Reward(touch, PlayerCenter, velocity, pickups);
+            gameObject.SetActive(false);
+            return true;
+        }
+
         private void Land()
         {
             bool settle = motion == Motion.Settle;
@@ -365,7 +421,7 @@ namespace Hp2.Spells
             model?.SetSurfaceContact(true);
             if (settle) return;
             knocked = true;
-            BeginKnockStage(KnockStage.FirstRest, "downbreath", 3f, true);
+            BeginRecovery();
             Debug.Log("Gnome downbreath " + name);
         }
 
@@ -392,14 +448,22 @@ namespace Hp2.Spells
                     break;
                 case KnockStage.SecondDizzy:
                     if (lives > 0) BeginKnockStage(KnockStage.Rising, "GetUp");
-                    else BeginKnockStage(KnockStage.FirstRest, "downbreath", 3f, true);
+                    else BeginRecovery();
                     break;
                 case KnockStage.Rising:
                     knocked = false;
-                    model?.PlaySequence(MovementClip(false, held > 0), true);
+                    retreating = true;
+                    running = false;
+                    retreatTarget = transform.position + Vector3.ProjectOnPlane(Random.onUnitSphere, Vector3.up) * (100f * Unit);
                     Debug.Log("Gnome got up " + name);
                     break;
             }
+        }
+
+        private void BeginRecovery()
+        {
+            Vocalize($"gnome_die{Random.Range(1, 7):00}");
+            BeginKnockStage(KnockStage.FirstRest, "downbreath", 3f, true);
         }
 
         private void BeginKnockStage(KnockStage stage, string sequence, float rest = 0f, bool loop = false)
@@ -447,9 +511,10 @@ namespace Hp2.Spells
 
         [System.Serializable] private sealed class Snapshot
         {
-            public Vector3 wander;
+            public Vector3 wander, retreatTarget;
             public int lives, held;
-            public bool running, runningWithCargo, knocked;
+            public bool running, runningWithCargo, knocked, retreating;
+            public float voiceWait;
             public KnockStage stage;
             public float knockWait, wanderWait, stealWait, motionWait, despawnWait;
             public Motion motion;
@@ -458,7 +523,7 @@ namespace Hp2.Spells
         }
 
         public string CaptureCheckpoint() => JsonUtility.ToJson(new Snapshot {
-            wander = wander,
+            wander = wander, retreatTarget = retreatTarget, retreating = retreating, voiceWait = Mathf.Max(0f, voiceUntil - Time.time),
             lives = lives, held = held, running = running, runningWithCargo = runningWithCargo,
             knocked = knocked, stage = knockStage, knockWait = Mathf.Max(0f, knockAt - Time.time),
             wanderWait = Mathf.Max(0f, nextWander - Time.time), stealWait = Mathf.Max(0f, nextSteal - Time.time),
@@ -475,6 +540,9 @@ namespace Hp2.Spells
             ReleaseCarry();
             StopAllCoroutines();
             wander = saved.wander;
+            retreatTarget = saved.retreatTarget;
+            retreating = saved.retreating;
+            voiceUntil = Time.time + saved.voiceWait;
             beanTarget = null;
             lives = saved.lives;
             held = saved.held;

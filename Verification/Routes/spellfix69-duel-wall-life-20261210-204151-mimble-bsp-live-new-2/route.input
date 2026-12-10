@@ -1,0 +1,30 @@
+wait .8
+tp -19.0 -8.55 45.16
+wait .3
+pos
+trigger DuelTrigger
+wait .12
+duelselect 2
+aimhold
+wait .37
+duelstate
+shot charged
+aimrelease
+wait .65
+duelstate
+shot outbound
+wait .70
+shot wall-window-1
+wait .40
+shot wall-window-2
+wait .41
+shot wall-window-3
+wait .50
+shot wall-window-4
+wait .45
+shot wall-window-5
+fxmotion DustCloud02_small
+duelstate
+save
+wait .2
+stop

@@ -1,0 +1,104 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave124-duel-voice-old/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave124-duel-voice-old/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave124-duel-voice-old/Campaign_Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.086 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.264400 ms
+Campaign build 2026-12-10 23:06:35 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 245 mapped surfaces, 256x256 atlas, 34688 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Duel10.unr in GState000
+MECH MAP Duel10.unr state=GState000
+MECH CMD wait .8 pos=(-21.05, -8.37, 45.13)
+MECH CMD trigger DuelTrigger pos=(-21.05, -8.67, 45.13)
+Duel camera started, horizontal FOV 50, distance 5.08
+VOICE69 comment frame=337 time=0.802632 moment=Intro cue=PC_WCS_DuelIntro_02 duration=5.875000 until=6.877632
+Duel started: intellect=1, charge=1, speeds=12.7/10.16, saved health=100, Harry=(-21.05, -8.67, 45.13), opponent=(-21.21, -8.53, 57.94)
+MECH TRIGGER DuelTrigger
+MECH CMD lookat -21.049 -8.5344 26.0 pos=(-21.05, -8.67, 45.13)
+MECH LOOKAT (-21.05, -8.53, 26.00) yaw=180.0 pitch=-3.0
+MECH CMD wait .06 pos=(-21.05, -8.67, 45.13)
+MECH CMD duelselect 1 pos=(-21.05, -8.67, 45.13)
+MECH CMD aimhold pos=(-21.05, -8.67, 45.13)
+MECH CMD wait .12 pos=(-21.05, -8.67, 45.13)
+MECH CMD aimrelease pos=(-21.05, -8.67, 45.13)
+VOICE69 offence frame=421 time=1.025496 spell=0 blocked=True comment=PC_WCS_DuelIntro_02 until=6.877632
+Duel shot Harry 25 charge=0.13
+MECH CMD wait 1.08 pos=(-21.05, -8.67, 45.13)
+VOICE69 effect frame=743 cue=Dueling_EXP_swoosh played=True
+VOICE69 effect frame=788 cue=Dueling_EXP_smack played=True
+Duel spell reflected by opponent: spell=25, charge=0.618, speed=15.875, direction=(0.001, -0.004, -1.000), lifetime=8.000
+MECH WAIT health=100 pos=(-21.05, -8.67, 45.13)
+MECH CMD lookat -21.2068 -8.5344 57.9426 pos=(-21.05, -8.67, 45.13)
+MECH LOOKAT (-21.21, -8.53, 57.94) yaw=-0.7 pitch=-4.5
+MECH CMD duelselect 3 pos=(-21.05, -8.67, 45.13)
+MECH CMD aimhold pos=(-21.05, -8.67, 45.13)
+MECH CMD voice69wait incoming pos=(-21.05, -8.67, 45.13)
+MECH CMD aimrelease pos=(-21.05, -8.67, 45.13)
+VOICE69 effect frame=962 cue=Dueling_EXP_swoosh played=True
+MECH CMD wait 1.16 pos=(-21.05, -8.67, 45.13)
+VOICE69 effect frame=1085 cue=Dueling_EXP_smack played=True
+VOICE69 talk frame=1085 time=2.718323 cue=PC_Hry_SpellCast_09c old=- protected=False played=True playing=PC_Hry_SpellCast_09c stun=0.000000 comment=PC_WCS_DuelIntro_02
+Duel spell reflected by Harry: spell=25, charge=1.056, speed=18.256, direction=(-0.013, 0.011, 1.000), lifetime=8.000
+VOICE69 effect frame=1340 cue=Dueling_EXP_smack played=True
+Duel spell reflected by opponent: spell=25, charge=1.451, speed=20.042, direction=(0.012, -0.010, -1.000), lifetime=8.000
+MECH CMD move -1 0 .82 pos=(-21.05, -8.67, 45.13)
+MECH MOVE start pos=(-21.049, -8.667, 45.134) axes=(-1.00, 0.00)
+Duel rival Cast begin phase=0.0000 elapsed=0.0000s
+MECH MOVE end pos=(-23.983, -8.667, 45.134)
+MECH CMD voice69wait clear pos=(-23.98, -8.67, 45.13)
+Duel rival Cast release phase=0.6076 elapsed=0.9654s
+Duel rival cast sound spell=25 cue=Magic_sfx.cast_Rictusempra played=True frame=2018 attached=True origin=(-23.815, -8.534, 57.943) spatial=1.00 pitch=1.00 radiusUU=1600
+Duel shot opponent 25 charge=1.00
+Duel rival Cast finish phase=0.9697 elapsed=1.3668s
+Duel impact 25: Harry=75, opponent=100, damage=25
+Duel rival Cast begin phase=0.0000 elapsed=0.0000s
+Duel rival Cast release phase=0.6077 elapsed=0.9659s
+Duel rival cast sound spell=26 cue=Magic_sfx.cast_Mimblewimble played=True frame=2682 attached=True origin=(-23.815, -8.534, 55.793) spatial=1.00 pitch=1.00 radiusUU=1600
+Duel shot opponent 26 charge=1.00
+Duel rival Cast finish phase=0.9697 elapsed=1.3642s
+Duel rival Cast begin phase=0.0000 elapsed=0.0000s
+MECH CMD lookat -21.2068 -8.5344 57.9426 pos=(-23.98, -8.67, 45.13)
+MECH LOOKAT (-21.21, -8.53, 57.94) yaw=12.2 pitch=-4.4
+MECH CMD duelselect 2 pos=(-23.98, -8.67, 45.13)
+MECH CMD aimhold pos=(-23.98, -8.67, 45.13)
+MECH CMD wait .03 pos=(-23.98, -8.67, 45.13)
+MECH WAIT health=75 pos=(-23.98, -8.67, 45.13)
+MECH CMD aimrelease pos=(-23.98, -8.67, 45.13)
+VOICE69 offence frame=2967 time=8.272221 spell=1 blocked=False comment=- until=6.877632
+VOICE69 talk frame=2967 time=8.272221 cue=PC_Hry_SpellCast_08c old=- protected=True played=True playing=PC_Hry_SpellCast_08c stun=0.000000 comment=-
+VOICE69 effect frame=2967 cue=cast_Mimblewimble played=True
+Duel shot Harry 26 charge=0.04
+MECH CMD wait .12 pos=(-23.98, -8.67, 45.13)
+Duel Mimblewimble outcome target=Harry charge=1.000 cue=Dueling_MIM_self_damage
+Duel impact 26: Harry=70, opponent=100, damage=5
+VOICE69 comment frame=2982 time=8.325177 moment=OpponentHitHarry cue=PC_WCS_DuelOpp_05 duration=4.219000 until=12.744180
+MECH CMD duelstate pos=(-23.98, -8.67, 45.13)
+MECH DUEL spell=2 charge=0.000 defending=False shield=False stunned=True flash=0.000 trackedShields=0 rivalAction=Cast rivalFlash=False casting=False charging=False castHeld=False launches=2 stunRemaining=3.925 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-23.815, -8.534, 55.793) harry=(-23.983, -8.667, 45.134)
+MECH CMD stop pos=(-23.98, -8.67, 45.13)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

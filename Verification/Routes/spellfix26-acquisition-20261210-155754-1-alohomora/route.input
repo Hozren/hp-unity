@@ -1,0 +1,21 @@
+wait .7
+learn 1
+tp -18.0746 -50.8197 -49.3421
+wait .5
+pos
+targets ChestIron3
+lookat -10.5269 -51.3392 -50.2322
+wait .35
+aimhold
+wait .42
+wandstate
+shot off-ray-fresh
+lookat -10.6345 -51.3392 -50.8931
+wait .42
+wandstate
+shot direct-first-lock
+lookat -10.5269 -51.3392 -50.2322
+wait .42
+wandstate
+shot same-off-ray-retained
+stop

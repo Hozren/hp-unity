@@ -1,0 +1,91 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.064 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.352500 ms
+Campaign build 2026-12-10 15:09:11 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90
+BSP lighting: 4750 mapped surfaces, 1024x512 atlas, 196775 shadow bytes
+SmartStart SmartStart1 from Grandstaircase_hub at (0.15, -5.28, -55.36)
+MOUNT limit=2.4511
+Spongify pads loaded: 28, destinations 28
+Imps loaded: 4
+Forest spiders loaded: placed=5 spawners=0 vuln=22
+Loaded campaign slot 6: Ch4Spongify.unr
+Diffindo obstacles loaded: 3
+MECH MAP Ch4Spongify.unr state=GState140
+MECH CMD wait .7 pos=(0.02, -5.36, -48.40)
+MECH CMD learn 13 pos=(0.02, -5.42, -48.40)
+MECH LEARN 13
+MECH CMD tp .20 1.2 5.48 pos=(0.02, -5.42, -48.40)
+MECH CMD wait .55 pos=(0.20, 1.20, 5.48)
+MECH CMD lookat .088 .95 6.021 pos=(0.20, 1.09, 5.48)
+MECH LOOKAT (0.09, 0.95, 6.02) yaw=-11.7 pitch=-70.2
+MECH CMD trigger Imps1 pos=(0.20, 1.09, 5.48)
+Imp Imp1 woke (Imps1)
+MECH TRIGGER Imps1
+MECH CMD shot imp-before-repeat pos=(0.20, 1.09, 5.48)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-i2dafnxm\imp-before-repeat.png
+MECH CMD wait 1.9 pos=(0.20, 1.09, 5.48)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Hedwig Hedwig0 follows Hedwig: InterpolationPoint0 -> InterpolationPoint1
+MECH WAIT health=100 pos=(0.20, 1.09, 5.48)
+Harry damaged 48 (raw 40), health 52
+Imp Imp1 bit Harry for 40
+MECH CMD tp .20 1.25 2.80 pos=(0.20, 1.09, 5.48)
+MECH CMD cut Imp1 pos=(0.20, 1.25, 2.80)
+Imp Imp1 reaction Critters_sfx.imp_ouch_02 voice=-27346 gain=0.666 pitch=1.040
+Imp Imp1 reaction Critters_sfx.imp_die_01 voice=-27350 gain=0.993 pitch=1.122
+Flipendo stunned Imp1
+MECH CUT Imp1 count=1
+MECH CMD wait .05 pos=(0.20, 1.25, 2.80)
+MECH CMD cut Imp1 pos=(0.20, 1.09, 2.80)
+Imp Imp1 reaction Critters_sfx.imp_ouch_04 voice=-27354 gain=0.873 pitch=0.927
+Imp Imp1 reaction Critters_sfx.imp_die_04 voice=-27358 gain=0.978 pitch=0.867
+Flipendo stunned Imp1
+MECH CUT Imp1 count=1
+MECH CMD wait .12 pos=(0.20, 1.09, 2.80)
+MECH CMD shot imp-repeat-knockback pos=(0.20, 1.09, 2.80)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-i2dafnxm\imp-repeat-knockback.png
+MECH CMD wait .75 pos=(0.20, 1.09, 2.80)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+MECH WAIT health=52 pos=(0.20, 1.09, 2.80)
+MECH CMD shot imp-restunned pos=(0.20, 1.09, 2.80)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-i2dafnxm\imp-restunned.png
+MECH CMD save pos=(0.20, 1.09, 2.80)
+Campaign checkpoint Ch4Spongify.unr GState140
+MECH CMD stop pos=(0.20, 1.09, 2.80)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

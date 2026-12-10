@@ -1,0 +1,126 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave79-spongify-new-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave79-spongify-new-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave79-spongify-new-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.073 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.428400 ms
+Campaign build 2026-12-10 21:23:08 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.25 music=0.53 sensitivity=1 invert=False fov=90 dollyZoom=False
+BSP lighting: 2827 mapped surfaces, 512x1024 atlas, 154264 shadow bytes
+SmartStart SmartStart3 from Grounds_Night at (-160.98, -18.94, -174.88)
+MOUNT limit=2.4511
+Spongify pads loaded: 12, destinations 12
+Imps loaded: 3
+Small spiders loaded: 0 placed, 5 spawners
+Forest spiders loaded: placed=10 spawners=0 vuln=22
+Loaded campaign slot 6: Adv8Forest.unr
+Diffindo obstacles loaded: 29
+MECH MAP Adv8Forest.unr state=GState150
+MECH CMD wait .7 pos=(-125.05, -21.61, -141.00)
+MECH CMD learn 21 pos=(-125.05, -21.67, -141.00)
+MECH LEARN 21
+MECH CMD tp -153.366 -32.1253 24.8413 pos=(-125.05, -21.67, -141.00)
+MECH CMD wait .5 pos=(-153.37, -32.13, 24.84)
+MECH CMD pos pos=(-153.37, -32.24, 24.84)
+MECH POS (-153.366, -32.238, 24.841) ground=True
+MECH CMD targets SpongifyPad0 pos=(-153.37, -32.24, 24.84)
+MECH TARGET SpongifyPad0 (-159.77, -35.11, 24.84)
+MECH CMD trigger StalagA pos=(-153.37, -32.24, 24.84)
+Spawned map particles StalagA (DustCloud05_lrg)
+Spawned map particles StalagA (DustCloud05_lrg)
+Played map sound StalagA (BasiliskDead-SpellAtmos002o)
+MECH TRIGGER StalagA
+MOVER VOICE Mover19 cue=Adv8Forest.rock_slide_start loop=False authored=1.50000 listener=0.25000 voice=0.37500
+MOVER AUDIO Mover19 (StalagA) stage=opening cue=Adv8Forest.rock_slide_start played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=1.3034
+MOVER VOICE Mover19 cue=Adv8Forest.rock_slide_loop loop=True authored=1.50000 listener=0.25000 voice=0.37500
+MOVER AUDIO Mover19 (StalagA) stage=ambient-start cue=Adv8Forest.rock_slide_loop played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=1.3034
+MECH CMD wait .45 pos=(-153.37, -32.24, 24.84)
+MECH CMD lookat -159.766 -35.1096 24.8413 pos=(-153.37, -32.24, 24.84)
+MECH LOOKAT (-159.77, -35.11, 24.84) yaw=-90.0 pitch=-33.7
+MOVER AUDIO Mover19 (StalagA) stage=ambient-stop cue=Adv8Forest.rock_slide_loop played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=1.7867
+MOVER VOICE Mover19 cue=Adv1Willow.Big_whomp4 loop=False authored=1.50000 listener=0.25000 voice=0.37500
+MOVER AUDIO Mover19 (StalagA) stage=opened cue=Adv1Willow.Big_whomp4 played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=1.7867
+Mover Mover19 (StalagA) reached key 1 at (-159.11, -35.26, 22.96)
+MECH CMD wait .32 pos=(-153.37, -32.24, 24.84)
+MECH WAIT health=100 pos=(-153.37, -32.24, 24.84)
+MECH CMD aimhold pos=(-153.37, -32.24, 24.84)
+CURSORFX lock at (-159.44, -34.90, 24.84) rate=60
+CURSOR locked SpongifyPad0 at (-151.21, -29.40, 24.84) -> (-0.83, -0.55, 0.00)
+MECH CMD wait .32 pos=(-153.37, -32.24, 24.84)
+MECH CMD wandstate pos=(-153.37, -32.24, 24.84)
+MECH WAND phase=Aiming lock=SpongifyPad0 launches=0
+MECH CURSOR mode=lock live=22 origin=(-159.766, -35.110, 24.841) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=30 origin=(-152.626, -31.057, 25.397)
+MECH CMD shot pad-before-cast pos=(-153.37, -32.24, 24.84)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-3z_j5xnc\pad-before-cast.png
+MECH CMD aimrelease pos=(-153.37, -32.24, 24.84)
+MECH CMD wait 1.12 pos=(-153.37, -32.24, 24.84)
+CURSORFX hidden
+ACTOR TALK source=-20024 cue=AllDialog.PC_Hry_SpellCast_07b played replacing=False spatial=True
+WAND AUDIO type=21 effect=Magic_sfx.cast_Spongify played=True talk=PC_Hry_SpellCast_07b spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-151.21, -29.40, 24.84) -> (-0.83, -0.55, 0.00)
+SPONGIFY 311 listener probe distance=36.0000 bspBlocked=True
+SPONGIFY 311 reject Magic_sfx.SPN_activate pad=SpongifyPad0 listener=(-159.7661, -35.1096, 60.8413) distance=36.0000
+Spongify enabled SpongifyPad0 for 30.00s at (-159.77, -34.86, 24.84)
+MECH CMD wandstate pos=(-153.37, -32.24, 24.84)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-159.766, -35.110, 24.841) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.033 motion=Idle
+MECH WAND TIP emits=False live=49 origin=(-152.787, -31.482, 24.451)
+MECH CMD spongifypads SpongifyPad0 pos=(-153.37, -32.24, 24.84)
+MECH SPONGIFY SpongifyPad0 phase=Enabled waiting=False yaw=101.258 target=101.258 remaining=29.800 y=-34.856 sheet=True previousYaw=101.258339 sheetY=-34.8556252 raisedY=-34.8556252
+MECH CMD shot pad-raised pos=(-153.37, -32.24, 24.84)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-3z_j5xnc\pad-raised.png
+MECH CMD tp -159.76605 -33.95963 24.84128 pos=(-153.37, -32.24, 24.84)
+MECH CMD wait .45 pos=(-159.77, -33.96, 24.84)
+Spongify landing cue=FootSteps.HAR_landing_stone texture=None gain=0.010 played=True position=(-159.766, -34.067, 24.841)
+ACTOR TALK source=-20024 cue=Har_Emotes.landing2 played replacing=True spatial=True
+SPONGIFY 281 mix cue=Har_Emotes.landing2 gain=0.5000 output=0.2500 mode=True
+SPONGIFY 281 voice shared=True cue=Har_Emotes.landing2 played=True radiusUU=1600
+SPONGIFY 281 queue grounded=True eligible=True goyle=False default=- ecto=0
+SPONGIFY 311 listener probe distance=36.0000 bspBlocked=True
+SPONGIFY 311 reject Magic_sfx.SPN_bounce_on pad=SpongifyPad0 listener=(-159.7661, -34.8556, 60.8413) distance=36.0000
+Spongify bounce SpongifyPad0 toward Skylight in 2.00s, velocity=(1.711, 17.982, -0.341), gravity=-13.005
+MECH WAIT health=100 pos=(-159.45, -30.99, 24.78)
+MECH CMD shot pad-automatic-bounce pos=(-159.05, -27.70, 24.70)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-3z_j5xnc\pad-automatic-bounce.png
+MECH CMD wait 1.4 pos=(-159.05, -27.70, 24.70)
+MECH CMD pos pos=(-156.63, -22.96, 24.22)
+MECH POS (-156.630, -22.955, 24.217) ground=False
+MECH CMD shot pad-flight pos=(-156.63, -22.96, 24.22)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-3z_j5xnc\pad-flight.png
+MECH CMD wait 1.6 pos=(-156.63, -22.96, 24.22)
+Spongify landing cue=FootSteps.HAR_landing_rug texture=FF_Forestgrass gain=1.840 played=True position=(-156.174, -24.923, 24.126)
+ACTOR TALK source=-20024 cue=Har_Emotes.landing1 played replacing=False spatial=True
+SPONGIFY 281 mix cue=Har_Emotes.landing1 gain=0.5000 output=0.2500 mode=True
+SPONGIFY 281 voice shared=True cue=Har_Emotes.landing1 played=True radiusUU=1600
+MECH WAIT health=100 pos=(-156.14, -24.92, 24.12)
+MECH CMD stop pos=(-156.13, -24.92, 24.12)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

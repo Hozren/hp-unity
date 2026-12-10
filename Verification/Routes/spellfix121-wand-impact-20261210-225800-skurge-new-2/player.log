@@ -1,0 +1,94 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave121-impact-new/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave121-impact-new/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave121-impact-new/Campaign_Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.183800 ms
+Campaign build 2026-12-10 22:58:00 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 4248 mapped surfaces, 1024x512 atlas, 323881 shadow bytes
+SmartStart SmartStart2 from Entryhall_hub at (-26.18, -1.29, 0.82)
+MOUNT limit=2.4511
+Small spiders loaded: 0 placed, 7 spawners
+Forest spiders loaded: placed=2 spawners=0 vuln=22
+Loaded campaign slot 6: Adv7SlythComRoom.unr
+Diffindo obstacles loaded: 9
+MECH MAP Adv7SlythComRoom.unr state=GState130
+MECH CMD wait .75 pos=(-96.50, 8.87, 0.82)
+MECH CMD capturestep .016667 195 pos=(-96.50, 8.61, 0.82)
+MECH CMD tp -95.31771 8.78840 6.53868 pos=(-96.50, 8.61, 0.82)
+ECTO CONTACT count=1
+MECH CMD wait .28 pos=(-95.32, 8.79, 6.54)
+MECH CMD lookat -103.4 10.22 15.65 pos=(-95.32, 8.81, 6.54)
+MECH LOOKAT (-103.40, 10.22, 15.65) yaw=-41.6 pitch=0.1
+MECH CMD move 0 1 .26 pos=(-95.32, 8.81, 6.54)
+MECH MOVE start pos=(-95.318, 8.808, 6.539) axes=(0.00, 1.00)
+Harry damaged 12 (raw 10), health 88
+ECTO FLASH contacts=1 scale=-0.600 source=blob
+ACTOR TALK source=-34518 cue=Har_Emotes.PC_AsG_Adv7aSlyth_25c played replacing=False spatial=False
+ECTO HURT EMOTE contacts=1 cue=Har_Emotes.PC_AsG_Adv7aSlyth_25c
+MECH MOVE end pos=(-95.522, 8.808, 6.769)
+MECH CMD tp -95.31771 8.78840 6.53868 pos=(-95.52, 8.81, 6.77)
+MECH CMD wait .14 pos=(-95.32, 8.79, 6.54)
+MECH CMD lookat -98.93480 10.04357 2.79308 pos=(-95.34, 8.81, 6.56)
+MECH LOOKAT (-98.93, 10.04, 2.79) yaw=-136.3 pitch=-1.8
+MECH CMD wait .20 pos=(-95.34, 8.81, 6.56)
+MECH CMD lookat -98.93480 10.04357 2.79308 pos=(-95.34, 8.81, 6.56)
+MECH LOOKAT (-98.93, 10.04, 2.79) yaw=-136.3 pitch=-1.8
+MECH CMD wait .12 pos=(-95.34, 8.81, 6.56)
+Harry damaged 12 (raw 10), health 76
+MECH CMD aimhold pos=(-95.34, 8.81, 6.56)
+CURSORFX lock at (-98.54, 10.06, 3.21) rate=60
+CURSOR locked EctoplasmaBIG0 at (-93.09, 10.31, 8.91) -> (-0.69, -0.03, -0.72)
+MECH CMD wait .23 pos=(-95.34, 8.81, 6.56)
+MECH WAIT health=76 pos=(-95.34, 8.81, 6.56)
+MECH CMD wandstate pos=(-95.34, 8.81, 6.56)
+MECH WAND phase=Aiming lock=EctoplasmaBIG0 launches=0
+MECH CURSOR mode=lock live=14 origin=(-98.935, 10.044, 2.793) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=21 origin=(-95.232, 10.500, 6.845)
+MECH CMD shot charged-lock pos=(-95.34, 8.81, 6.56)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-z70wcie_\charged-lock.png
+MECH CMD aimrelease pos=(-95.34, 8.81, 6.56)
+MECH CMD wait 1.20 pos=(-95.34, 8.81, 6.56)
+Harry damaged 12 (raw 10), health 64
+CURSORFX hidden
+ACTOR TALK source=-34518 cue=AllDialog.PC_AsG_Emote_10 played replacing=False spatial=True
+WAND AUDIO type=20 effect=Magic_sfx.cast_Skurge played=True talk=PC_AsG_Emote_10 spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-93.09, 10.31, 8.91) -> (-0.69, -0.03, -0.72)
+Harry damaged 12 (raw 10), health 52
+Skurge cleared EctoplasmaBIG0, event=EctoMachine2
+WAND17 impact frame=989 type=20 actor=EctoplasmaBIG0 contact=Pawn outcome=Actor point=(-98.63108, 10.29622, 3.26137) source=(-98.63108, 10.29622, 3.26137) listenerDistance=7.91123
+WAND17 voice frame=989 cue=Magic_sfx.spell_hit source=-34604 origin=(-98.63108, 10.29622, 3.26137) reference=12.7000 radius=50.8000 volume=1.0000 gain=1.0000 listener=0.9000 pitch=1.0000 spatial=1.0000 rolloff=Logarithmic loop=False playing=True samples=17892 hz=22050 channels=1
+Harry damaged 12 (raw 10), health 40
+MECH CMD wandstate pos=(-95.34, 8.81, 6.56)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=26 origin=(-98.935, 10.044, 2.793) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=37 origin=(-94.616, 9.877, 6.767)
+MECH CMD stop pos=(-95.34, 8.81, 6.56)
+ECTO CONTACT count=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

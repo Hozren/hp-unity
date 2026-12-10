@@ -14,6 +14,8 @@ namespace Hp2.Spells
         private Func<bool> active;
         private Func<int> selected;
         private Func<float> health;
+        private static readonly GUIContent[] Keys = { new GUIContent("1"), new GUIContent("2"), new GUIContent("3") };
+        private static Font keyFont;
         private GUIStyle keyStyle;
 
         internal static void Install(GameObject host, string mapPath, Func<bool> active, Func<int> selected, Func<float> health)
@@ -43,19 +45,45 @@ namespace Hp2.Spells
             float scale = Screen.height / 480f;
             if (keyStyle == null)
             {
-                keyStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter };
-                keyStyle.normal.textColor = new Color32(206,200,190,255);
+                if (!keyFont)
+                {
+                    keyFont = Font.CreateDynamicFontFromOSFont(
+                        new[] { "Times New Roman", "Liberation Serif", "DejaVu Serif", "Arial" }, 14);
+                    if (!keyFont) keyFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                }
+                keyStyle = new GUIStyle { font = keyFont, alignment = TextAnchor.UpperLeft };
+                keyStyle.normal.textColor = new Color32(206, 200, 190, 255);
             }
-            keyStyle.fontSize = Mathf.Max(1, Mathf.RoundToInt(13f * scale));
-            float y = 175f;
-            for (int i = 0; i < 3; i++)
+
+            int viewportWidth = Screen.width;
+            keyStyle.fontSize = viewportWidth <= 512 ? 10 : viewportWidth <= 640 ? 12 : 14;
+            // UnrealScript stores each arithmetic result as a single before the next operator.
+            float widthScale = (float)(viewportWidth / 640f);
+            float viewportAspect = (float)(viewportWidth / (float)Screen.height);
+            float aspectScale = (float)((4f / 3f) / viewportAspect);
+            float heightScale = Mathf.Min(1f, aspectScale);
+            float iconScale = (float)(widthScale * heightScale);
+            int iconX = (int)(float)((int)(float)(2f * widthScale) * aspectScale);
+            int iconY = (int)(float)((float)(175f * widthScale) * heightScale);
+
+            for (int i = 0; i < Keys.Length; i++)
             {
                 var icon = spells[i,i == selected() ? 1 : 0];
                 if (!icon || !spells[i,0]) continue;
-                GUI.DrawTextureWithTexCoords(new Rect(2f*scale, y*scale, icon.width*scale, icon.height*scale),
+                GUI.DrawTextureWithTexCoords(new Rect(iconX, iconY, icon.width * iconScale, icon.height * iconScale),
                     icon, new Rect(0,1,1,-1));
-                GUI.Label(new Rect(2f*scale, (y+40f)*scale, 40f*scale, 20f*scale), (i+1).ToString(), keyStyle);
-                y += spells[i,0].height + 4f;
+
+                GUIContent key = Keys[i];
+                Vector2 textSize = keyStyle.CalcSize(key);
+                // SpellSelector offsets both axes by half the measured key width.
+                float halfWidth = (float)(textSize.x / 2f);
+                float offsetX = (float)((float)(20f * widthScale) - halfWidth);
+                int textX = iconX + (int)(float)(offsetX * heightScale);
+                float offsetY = (float)((float)(50f * widthScale) - halfWidth);
+                int textY = iconY + (int)(float)(offsetY * heightScale);
+                GUI.Label(new Rect(textX, textY, textSize.x, textSize.y), key, keyStyle);
+                float rowHeight = (float)((spells[i,0].height + 4) * widthScale);
+                iconY += (int)(float)(rowHeight * heightScale);
             }
             if (!portrait || !meter) return;
             float top = Screen.height-110f*scale;

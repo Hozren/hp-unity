@@ -1,0 +1,26 @@
+wait .75
+targets ChestIron4
+tp -44.3139 23.8584 -65.4468
+wait .6
+pos
+lookat -47.1424 23.8712 -68.2752
+wait .35
+shot chest-before
+healthwatch
+localwand down
+wait .05
+wand325 before
+shot aiming-before-hit
+healthloss 5
+wand325 release
+shot knocking-before-release
+localwand up
+wait .14
+wand325 after-release
+shot knocking-after-release
+wait 1.35
+wand325 recovered
+shot recovered
+save
+wait .20
+stop

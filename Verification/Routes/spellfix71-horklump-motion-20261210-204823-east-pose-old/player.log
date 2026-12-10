@@ -1,0 +1,152 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave71-head-old-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave71-head-old-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave71-head-old-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.320200 ms
+Campaign build 2026-12-10 20:48:04 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 1325 mapped surfaces, 512x512 atlas, 70698 shadow bytes
+MOUNT limit=2.4511
+Forest spiders loaded: placed=3 spawners=0 vuln=22
+Opened campaign map Adv4Greenhouse.unr in GState090
+Diffindo obstacles loaded: 12
+MECH MAP Adv4Greenhouse.unr state=GState090
+MECH CMD wait 1.2 pos=(-38.99, -8.38, 76.46)
+Scene check Adv4Greenhouse #1 start Adv4Greenhouse.unr.CutScene3 frame=13 time=0.21 state=GState090 playerCaptures=0
+Level-start cutscene Adv4Greenhouse.unr.CutScene3
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 10, cues 
+MOVER VOICE Mover4 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover4 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=0.3071
+MOVER VOICE Mover10 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover10 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=0.3071
+Gnome collected bean, held=1
+Mover Mover4 (EntryBars) reached key 1 at (-39.22, -8.94, 81.08)
+Mover Mover10 (EntryBars) reached key 1 at (-38.81, -7.32, 80.87)
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 12, cues 
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 15, cues HarryDoneIntro
+Scene check Adv4Greenhouse #1 finish Adv4Greenhouse.unr.CutScene3 frame=260 time=4.42 state=GState090 playerCaptures=0
+MECH CMD learn 19 pos=(-39.01, -8.69, 69.93)
+MECH LEARN 19
+MECH CMD tp 23.9611 -2.1212 17.0116 pos=(-39.01, -8.69, 69.93)
+MECH CMD wait .6 pos=(23.96, -2.12, 17.01)
+MECH WAIT health=100 pos=(23.96, -2.12, 17.01)
+MECH CMD pos pos=(23.96, -2.16, 17.01)
+MECH POS (23.961, -2.164, 17.012) ground=True
+MECH CMD targets Horklumps7 pos=(23.96, -2.16, 17.01)
+MECH TARGET Horklumps7 (23.96, -2.84, 13.01)
+MECH CMD lookat 23.9611 -2.8448 13.0116 pos=(23.96, -2.16, 17.01)
+MECH LOOKAT (23.96, -2.84, 13.01) yaw=180.0 pitch=-27.4
+MECH CMD wait .25 pos=(23.96, -2.16, 17.01)
+MECH CMD lookat 23.9611 -2.8448 13.0116 pos=(23.96, -2.16, 17.01)
+MECH LOOKAT (23.96, -2.84, 13.01) yaw=180.0 pitch=-27.4
+MECH CMD wait .35 pos=(23.96, -2.16, 17.01)
+MECH CMD horkobserve Horklumps7 whole pos=(23.96, -2.16, 17.01)
+MECH HORK OBSERVE Horklumps7 whole active=False parent=- head=- player=(23.961, -2.164, 17.012) state={"decision":0.016715526580810548,"cloud":1.333223819732666,"wilt":0.0,"throwWait":0.0,"stem":"","head":"","headVelocity":{"x":0.0,"y":0.0,"z":0.0},"headFalling":false,"stemWilting":false,"headMotion":0,"beforePickup":0,"carry":{"root":"","sequence":"","rate":0.0,"tween":0.0,"time":0.0,"loop":false,"positions":[],"rotations":[]},"activeClouds":[{"effect":"Hork01","position":{"x":23.961122512817384,"y":-3.09879994392395,"z":13.011605262756348},"life":0.8498743176460266,"timer":0.6501266360282898,"interval":2.0,"ready":true}]}
+MECH CMD shot 01-whole pos=(23.96, -2.16, 17.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-e9fs9_m9\01-whole.png
+MECH CMD aimhold pos=(23.96, -2.16, 17.01)
+CURSORFX lock at (23.96, -2.62, 13.45) rate=60
+CURSOR locked Horklumps7 at (23.96, 0.73, 19.90) -> (0.00, -0.46, -0.89)
+MECH CMD wait .32 pos=(23.96, -2.16, 17.01)
+MECH CMD wandstate pos=(23.96, -2.16, 17.01)
+MECH WAND phase=Aiming lock=Horklumps7 launches=0
+MECH CURSOR mode=lock live=22 origin=(23.961, -2.845, 13.012) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=31 origin=(23.397, -0.987, 17.751)
+MECH CMD aimrelease pos=(23.96, -2.16, 17.01)
+MECH CMD wait .86 pos=(23.96, -2.16, 17.01)
+CURSORFX hidden
+ACTOR TALK source=-15308 cue=AllDialog.PC_Hry_SpellCast_05b played replacing=False spatial=True
+WAND AUDIO type=19 effect=Magic_sfx.cast_Diffindo played=True talk=PC_Hry_SpellCast_05b spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (23.96, 0.73, 19.90) -> (0.00, -0.46, -0.89)
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+MECH WAIT health=100 pos=(23.96, -2.16, 17.01)
+HORK cut actor=Horklumps7 time=6.7564 head=(23.961, -1.956, 13.012)
+MECH CMD horkpose Horklumps7 cut pos=(23.96, -2.16, 17.01)
+MECH HORK POSE Horklumps7 cut time=7.1231 pos=(24.4822, -2.7525, 12.4554) source=(0.0000, 0.0000, 1.0000) forward=(0.0000, 0.0000, 1.0000) turn=0.0000
+HORK rest actor=Horklumps7 time=7.1231 position=(24.493, -2.787, 12.444)
+MECH CMD horkobserve Horklumps7 cut pos=(23.96, -2.16, 17.01)
+MECH HORK OBSERVE Horklumps7 cut active=True parent=Horklumps7 head=(24.493, -2.787, 12.444) player=(23.961, -2.164, 17.012) state={"decision":0.0334010124206543,"cloud":0.0,"wilt":1.6166353225708008,"throwWait":0.0,"stem":"{\"position\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"\",\"idle\":\"\",\"elapsed\":0.0,\"speed\":0.0,\"idleSpeed\":1.0,\"npcFallSpeed\":0.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}","head":"{\"position\":{\"x\":0.4093669056892395,\"y\":0.04437850043177605,\"z\":-0.43697211146354678},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"idlehead\",\"idle\":\"idlehead\",\"elapsed\":0.01664021611213684,\"speed\":1.0,\"idleSpeed\":1.0,\"npcFallSpeed\":0.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}","headVelocity":{"x":0.0,"y":0.0,"z":0.0},"headFalling":false,"stemWilting":false,"headMotion":0,"beforePickup":0,"carry":{"root":"","sequence":"","rate":0.0,"tween":0.0,"time":0.0,"loop":false,"positions":[],"rotations":[]},"activeClouds":[]}
+MECH CMD shot 02-cut pos=(23.96, -2.16, 17.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-e9fs9_m9\02-cut.png
+MECH CMD wait 1.62 pos=(23.96, -2.16, 17.01)
+MECH WAIT health=100 pos=(23.96, -2.16, 17.01)
+HORK wilt actor=Horklumps7 time=8.7565
+MECH CMD horkpose Horklumps7 settled pos=(23.96, -2.16, 17.01)
+MECH HORK POSE Horklumps7 settled time=8.8231 pos=(24.4933, -2.7871, 12.4435) source=(0.0000, 0.0000, 1.0000) forward=(0.0000, 0.0000, 1.0000) turn=0.0000
+MECH CMD horkobserve Horklumps7 wilted pos=(23.96, -2.16, 17.01)
+MECH HORK OBSERVE Horklumps7 wilted active=True parent=Horklumps7 head=(24.493, -2.787, 12.444) player=(23.961, -2.164, 17.012) state={"decision":0.0,"cloud":0.0,"wilt":0.0,"throwWait":0.0,"stem":"{\"position\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":true,\"sequence\":\"Die\",\"idle\":\"\",\"elapsed\":0.08332140743732453,\"speed\":1.0,\"idleSpeed\":1.0,\"npcFallSpeed\":0.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}","head":"{\"position\":{\"x\":0.4093669056892395,\"y\":0.04437850043177605,\"z\":-0.43697211146354678},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"idlehead\",\"idle\":\"idlehead\",\"elapsed\":0.016703736037015916,\"speed\":1.0,\"idleSpeed\":1.0,\"npcFallSpeed\":0.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}","headVelocity":{"x":0.0,"y":0.0,"z":0.0},"headFalling":false,"stemWilting":true,"headMotion":0,"beforePickup":0,"carry":{"root":"","sequence":"","rate":0.0,"tween":0.0,"time":0.0,"loop":false,"positions":[],"rotations":[]},"activeClouds":[]}
+MECH CMD shot 03-wilted pos=(23.96, -2.16, 17.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-e9fs9_m9\03-wilted.png
+MECH CMD horkapproach Horklumps7 0 pos=(23.96, -2.16, 17.01)
+MECH LOOKAT (23.96, -0.77, 7.01) yaw=180.0 pitch=0.0
+MECH HORK STAGE Horklumps7 player=(24.493, -2.094, 13.805) head=(24.493, -2.787, 12.444) gap=1.361 reach=0.711
+MECH CMD wait .2 pos=(24.49, -2.13, 13.80)
+Harry damaged 1 (raw 1), health 99
+MECH CMD pos pos=(24.49, -2.16, 13.80)
+MECH POS (24.493, -2.164, 13.805) ground=True
+MECH CMD horkobserve Horklumps7 ready pos=(24.49, -2.16, 13.80)
+MECH HORK OBSERVE Horklumps7 ready active=True parent=Horklumps7 head=(24.493, -2.787, 12.444) player=(24.493, -2.164, 13.805) state={"decision":0.0,"cloud":0.0,"wilt":0.0,"throwWait":0.0,"stem":"{\"position\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":false,\"holdAtEnd\":true,\"sequence\":\"Die\",\"idle\":\"\",\"elapsed\":0.3833055794239044,\"speed\":1.0,\"idleSpeed\":1.0,\"npcFallSpeed\":0.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}","head":"{\"position\":{\"x\":0.4093669056892395,\"y\":0.04437850043177605,\"z\":-0.43697211146354678},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"idlehead\",\"idle\":\"idlehead\",\"elapsed\":0.016687922179698945,\"speed\":1.0,\"idleSpeed\":1.0,\"npcFallSpeed\":0.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}","headVelocity":{"x":0.0,"y":0.0,"z":0.0},"headFalling":false,"stemWilting":true,"headMotion":0,"beforePickup":0,"carry":{"root":"","sequence":"","rate":0.0,"tween":0.0,"time":0.0,"loop":false,"positions":[],"rotations":[]},"activeClouds":[]}
+MECH CMD move 0 1 .37 pos=(24.49, -2.16, 13.80)
+MECH MOVE start pos=(24.493, -2.164, 13.805) axes=(0.00, 1.00)
+HORK pickup actor=Horklumps7 time=9.3565
+MECH MOVE end pos=(24.493, -2.164, 12.174)
+Harry damaged 1 (raw 1), health 98
+MECH CMD wait .55 pos=(24.49, -2.16, 12.17)
+HORK attach actor=Horklumps7 time=9.5565
+MECH CMD horkobserve Horklumps7 held pos=(24.49, -2.16, 11.67)
+MECH HORK OBSERVE Horklumps7 held active=True parent=Horklumps7 head=(23.789, -1.829, 11.763) player=(24.493, -2.164, 11.671) state={"decision":0.0,"cloud":0.0,"wilt":0.0,"throwWait":0.0,"stem":"{\"position\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":true,\"holdAtEnd\":true,\"sequence\":\"Die\",\"idle\":\"\",\"elapsed\":0.9666666388511658,\"speed\":1.0,\"idleSpeed\":1.0,\"npcFallSpeed\":0.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}","head":"{\"position\":{\"x\":-0.13205161690711976,\"y\":0.7811605930328369,\"z\":-0.9601930379867554},\"rotation\":{\"x\":-0.8475138545036316,\"y\":0.008461927063763142,\"z\":-0.5008676052093506,\"w\":0.17544326186180116},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"idlehead\",\"idle\":\"idlehead\",\"elapsed\":0.00010615959763526917,\"speed\":1.0,\"idleSpeed\":1.0,\"npcFallSpeed\":0.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}","headVelocity":{"x":0.0,"y":0.0,"z":0.0},"headFalling":false,"stemWilting":true,"headMotion":2,"beforePickup":0,"carry":{"root":"bip01 Spine1","sequence":"throwhold","rate":1.0,"tween":0.10000000149011612,"time":0.5667136907577515,"loop":true,"positions":[],"rotations":[]},"activeClouds":[]}
+MECH CMD shot 04-held pos=(24.49, -2.16, 11.67)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-e9fs9_m9\04-held.png
+MECH CMD horklook 180 -20 pos=(24.49, -2.16, 11.67)
+MECH LOOKAT (24.49, -4.19, 2.27) yaw=180.0 pitch=-20.0
+MECH CMD wait .24 pos=(24.49, -2.16, 11.67)
+MECH CMD horklook 180 -20 pos=(24.49, -2.16, 11.67)
+MECH LOOKAT (24.49, -4.19, 2.27) yaw=180.0 pitch=-20.0
+MECH CMD health pos=(24.49, -2.16, 11.67)
+MECH HEALTH 98
+MECH CMD aimhold pos=(24.49, -2.16, 11.67)
+HORK throw-start actor=Horklumps7 time=10.4732
+MECH CMD wait 1.65 pos=(24.49, -2.16, 11.67)
+MECH WAIT health=98 pos=(24.49, -2.16, 11.67)
+HORK launch actor=Horklumps7 time=10.7065 from=(25.142, -1.857, 11.552) velocity=(0.000, 1.684, -10.019)
+HORK land actor=Horklumps7 time=11.2401 position=(25.142, -2.788, 6.247)
+Harry damaged 1 (raw 1), health 97
+MECH CMD horkobserve Horklumps7 landed pos=(24.49, -2.16, 11.67)
+MECH HORK OBSERVE Horklumps7 landed active=False parent=Horklumps7 head=(25.142, -2.788, 6.247) player=(24.493, -2.164, 11.671) state={"decision":0.0,"cloud":0.0,"wilt":0.0,"throwWait":0.0,"stem":"{\"position\":{\"x\":0.0,\"y\":0.0,\"z\":0.0},\"rotation\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":1.0},\"active\":true,\"visible\":true,\"grounded\":false,\"loop\":false,\"held\":true,\"holdAtEnd\":true,\"sequence\":\"Die\",\"idle\":\"\",\"elapsed\":0.9666666388511658,\"speed\":1.0,\"idleSpeed\":1.0,\"npcFallSpeed\":0.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}","head":"{\"position\":{\"x\":0.9080241322517395,\"y\":0.04368727281689644,\"z\":-5.203522682189941},\"rotation\":{\"x\":0.2855634391307831,\"y\":0.7979198694229126,\"z\":-0.5010797381401062,\"w\":-0.17520439624786378},\"active\":false,\"visible\":true,\"grounded\":false,\"loop\":true,\"held\":false,\"holdAtEnd\":false,\"sequence\":\"idlehead\",\"idle\":\"idlehead\",\"elapsed\":0.01677021011710167,\"speed\":1.0,\"idleSpeed\":1.0,\"npcFallSpeed\":0.0,\"tweenSeconds\":0.0,\"tweenElapsed\":0.0,\"tweenPositions\":[],\"tweenRotations\":[],\"boneChannels\":[]}","headVelocity":{"x":-0.000003264732868046849,"y":-5.253999710083008,"z":-10.019392967224121},"headFalling":false,"stemWilting":true,"headMotion":5,"beforePickup":0,"carry":{"root":"","sequence":"","rate":0.0,"tween":0.0,"time":0.0,"loop":false,"positions":[],"rotations":[]},"activeClouds":[{"effect":"Hork04","position":{"x":25.14155387878418,"y":-2.788006544113159,"z":6.247025966644287},"life":0.583283543586731,"timer":0.0,"interval":0.0,"ready":false}]}
+MECH CMD shot 05-landed pos=(24.49, -2.16, 11.67)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-e9fs9_m9\05-landed.png
+MECH CMD health pos=(24.49, -2.16, 11.67)
+MECH HEALTH 97
+MECH CMD wait .3 pos=(24.49, -2.16, 11.67)
+Harry damaged 1 (raw 1), health 96
+MECH WAIT health=96 pos=(24.49, -2.16, 11.67)
+MECH CMD stop pos=(24.49, -2.16, 11.67)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

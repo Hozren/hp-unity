@@ -1,0 +1,90 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.064 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.407200 ms
+Campaign build 2026-12-10 15:21:55 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 6588 mapped surfaces, 1024x1024 atlas, 770498 shadow bytes
+MOUNT limit=2.4511
+Small spiders loaded: 18 placed, 0 spawners
+Loaded campaign slot 6: Adv6Goyle.unr
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail1 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Diffindo obstacles loaded: 22
+MECH MAP Adv6Goyle.unr state=GState110
+MECH CMD wait 1.05 pos=(-16.86, 25.15, 24.71)
+Snail orangesnail0 trail started
+Snail orangesnail1 trail started
+Snail orangesnail4 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail2 trail started
+Snail orangesnail3 trail started
+Snail orangesnail4 trail started
+MECH CMD pos pos=(-16.86, 21.25, 24.71)
+MECH POS (-16.862, 21.249, 24.707) ground=False
+MECH CMD lookat -16.862 23.304 29.057 pos=(-16.86, 21.25, 24.71)
+MECH LOOKAT (-16.86, 23.30, 29.06) yaw=0.0 pitch=8.6
+MECH CMD aim Tentacula1 pos=(-16.86, 21.07, 24.71)
+Scripted spell 19 aimed at Tentacula1
+MECH AIM Tentacula1 hit=True
+MECH CMD wait .95 pos=(-16.86, 21.07, 24.71)
+MECH WAIT health=100 pos=(-16.86, 15.31, 24.71)
+MECH CMD save pos=(-16.86, 15.31, 24.71)
+Campaign checkpoint Adv6Goyle.unr GState110
+MECH CMD wait 11.05 pos=(-16.86, 15.31, 24.71)
+MECH WAIT health=100 pos=(-16.86, 15.31, 24.71)
+MECH WAIT health=100 pos=(-16.86, 15.31, 24.71)
+Fire crab firecrabLarge5 launched fire at (-17.109, 15.311, 25.062) origin=(-22.586, 6.367, 22.840) flight=1.061
+MECH WAIT health=100 pos=(-16.86, 15.31, 24.71)
+Harry damaged 12 (raw 10), health 88
+Fire crab firecrabLarge5 hit Harry (Small, 10)
+Fire crab firecrabLarge5 launched fire at (-16.799, 15.311, 24.750) origin=(-22.586, 6.367, 22.840) flight=1.061
+Harry damaged 12 (raw 10), health 76
+Fire crab firecrabLarge5 hit Harry (Small, 10)
+MECH WAIT health=76 pos=(-16.86, 15.31, 24.71)
+Fire crab firecrabLarge5 launched fire at (-16.844, 15.311, 24.660) origin=(-22.586, 6.367, 22.840) flight=1.061
+Fire crab firecrabLarge5 fire impact=Pawn at (-17.451, 15.058, 24.467)
+Fire crab firecrabLarge5 launched fire at (-17.047, 15.311, 24.791) origin=(-22.586, 6.367, 22.840) flight=1.061
+MECH WAIT health=76 pos=(-16.86, 15.31, 24.71)
+Harry damaged 12 (raw 10), health 64
+Fire crab firecrabLarge5 hit Harry (Small, 10)
+MECH CMD pos pos=(-16.86, 15.31, 24.71)
+MECH POS (-16.862, 15.311, 24.707) ground=True
+MECH CMD targets Tentacula1 pos=(-16.86, 15.31, 24.71)
+MECH TARGET Tentacula1 limb 0 (-17.14, 23.58, 29.06)
+MECH TARGET Tentacula1 limb 4 (-15.86, 22.74, 28.66)
+MECH TARGET Tentacula1 (-16.86, 23.30, 29.06)
+MECH CMD shot Adv6Goyle-recovery-probe pos=(-16.86, 15.31, 24.71)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-xo9iblfs\Adv6Goyle-recovery-probe.png
+MECH CMD stop pos=(-16.86, 15.31, 24.71)
+Snail orangesnail0 trail disabled; cause=disabled cleared=39
+Snail orangesnail1 trail disabled; cause=disabled cleared=40
+Snail orangesnail4 trail disabled; cause=disabled cleared=40
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

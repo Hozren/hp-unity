@@ -51,6 +51,18 @@ namespace Hp2.Actors
             return relays;
         }
 
+        internal static List<ActorProperties> ReadSpellBookBypasses(UnrealPackage package, string stateAtLoad)
+        {
+            var triggers = new List<ActorProperties>();
+            foreach (var actor in LevelActors.InLevel(package))
+            {
+                if (package.ClassName(actor) != "TriggerTurnOnAllSpells") continue;
+                var volume = ActorProperties.Read(package, actor);
+                if (volume.PresentIn(stateAtLoad)) triggers.Add(volume);
+            }
+            return triggers;
+        }
+
         public static List<MapTransition> Read(UnrealPackage package, string stateAtLoad = null)
         {
             var exits = new List<MapTransition>();

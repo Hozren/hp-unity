@@ -1,0 +1,488 @@
+DefUser.ini 9F8A90E75C8A41ECF7CCEC35D4424B34521EA1CDA72CEBE4B7516EEFBB0A8E92
+Default.ini 8192B52E97CA5B19131F662C12C3D19EF0879055D22981F1D94FAD5848D0374A
+Engine.u 3B64D78986481B68771D661EB4A7713543CB487E575A066E535CAD7BBDB20191
+hgame.u 415D678E2AE7AF8E763AAB3253E45381313A8F94382353B1517146346881F594
+WinDrv.dll F143155468608B39418725997E2DBF7E771161A7DCB28BE6D5E62AD5FD1E66DB
+Engine.dll E7BD8F53AA1BCE2386BA8943FDFC4D4C54C0A27948F49BC0DE53DEE22CC82391
+15: Aliases[1]=(Command="Button bAltFire | AltFire",Alias=AltFire)
+16: Aliases[2]=(Command="Axis aBaseY  Speed=+300.0",Alias=MoveForward)
+17: Aliases[3]=(Command="Axis aBaseY  Speed=-300.0",Alias=MoveBackward)
+39: Aliases[25]=(Command="Axis aForward  Speed=+300.0",Alias=MoveForward)
+40: Aliases[26]=(Command="Axis aForward  Speed=-150.0",Alias=MoveBackward)
+55: LeftMouse=AltFire | Button bBroomAction | Button bVendorReply
+61: Alt=AltFire
+258: XBRightT=Button bAltFire | AltFire | Button bBroomAction
+271: XBLeftStickY=Axis aBaseY  SpeedBase=50.0 RemoveDeltaTime | Button bSpellLessonUp Direction=1 		PressDelta=0.5 | Button bSpellLessonDown 	Direction=-1 PressDelta=0.5 | Axis aBroomPitch SpeedBase=-30.0
+321: bEnableKBMove=False
+367: bMoveWhileCasting=False
+hgame.u 16880064 16881690
+function bool MoveWhileCasting()
+
+{
+
+  if ( bAltFire == 0 )
+
+  {
+
+    return True;
+
+  } else {
+
+    return bMoveWhileCasting;
+
+  }
+
+}
+
+
+
+event PlayerInput (float DeltaTime)
+
+{
+
+  if ( bE3DemoLockout )
+
+  {
+
+    if ( myHUD.MainMenu != None )
+
+    {
+
+      myHUD.MainMenu.MenuTick(DeltaTime);
+
+    }
+
+    bEdgeForward = False;
+
+    bEdgeBack = False;
+
+    bEdgeLeft = False;
+
+    bEdgeRight = False;
+
+    bWasForward = False;
+
+    bWasBack = False;
+
+    bWasLeft = False;
+
+    bWasRight = False;
+
+    aStrafe = 0.0;
+
+    aTurn = 0.0;
+
+    aForward = 0.0;
+
+    aLookUp = 0.0;
+
+    return;
+
+  }
+
+  if ( bInDuelingMode )
+
+  {
+
+	bStrafe = 1;
+
+  }
+
+  Super.PlayerInput(DeltaTime);
+
+  if ( HPHud(myHUD).bCutSceneMode )
+
+  {
+
+	if (bSkipCutScene == 1)
+
+	{
+
+		HPConsole(Player.Console).StartFastForward();
+
+	}
+
+  }
+
+  else if ( bInDuelingMode )
+
+  {
+
+	if ( !(baseWand(Weapon).ChargingLevel() > 0 ) )
+
+	{
+
+		HandleDuelPlayerInput();
+
+	}
+
+  }
+
+  else
+
+  {
+
+	if ( bAltFire > 0 )
+
+	{
+
+	  if ( GetCurrentKeyState(IK_LeftMouse) || GetCurrentKeyState(IK_RightMouse) || GetCurrentKeyState(IK_MiddleMouse) )
+
+	  {
+
+	      bMoveWhileCasting = True;
+
+		  //log("Move while casting!");
+
+	  }
+
+	  else
+
+	  {
+
+		  bMoveWhileCasting = False;
+
+		  //log("No move while casting!");
+
+	  }
+
+	}
+
+	/*
+
+	if ( bOpenMap == 1 &&  !bMapQuickLook )
+
+    {
+
+	  bMapQuickLook = True;
+
+    }
+
+    else if ( bOpenMap == 0 && bMapQuickLook )
+
+    {
+
+      cm("FEBook ToggleMap");
+
+      HPConsole(Player.Console).menuBook.ToggleMap();
+
+      bMapQuickLook = False;
+
+    }
+
+	*/
+
+    if ( (bDrinkWiggenwell == 1 && IsInState('PlayerWalking') && Physics == PHYS_Walki
+Engine.u 3417791 3418545
+
+
+		bKeyboardLook = false;
+
+	}
+
+
+
+	// Remap other y-axis movement.
+
+	if (bEnableKBMove && bFreeLook != 0 )
+
+	{
+
+		bKeyboardLook = true;
+
+		aLookUp += 0.5 * aBaseY * FOVScale;
+
+	}
+
+	else
+
+	{
+
+		aForward += aBaseY; //If using the aForward Key, aBaseY will be zero.  If using the aBaseY key, aForward will be zero.
+
+	}
+
+
+
+	//aBaseY   has forward movement from the key that moves you forward AND aims up
+
+	//aForward has forward movement from the key that moves you forward and DOES NOT aim up
+
+
+
+	if( bEnableKBMove && PlayerIsAiming() )
+
+	{
+
+		aLookUp += aBaseY * 0.3;
+
+
+
+		// See if we are aiming with the keyboard
+
+		if( bKeyAltFire!=0  ||  !MoveWhileCasting() )
+
+		{
+
+			SmoothMouseY += 0.5 * aBaseY * FOVScale;
+
+			bKeyboardLook = true;
+
+			aForward
+hgame.u 16977722 16978160
+ouseYToDestPitch (float fTimeDelta, optional bool bApplyToBossOffset)
+
+{
+
+	fMouseDeltaY = PlayerHarry.SmoothMouseY * fTimeDelta;
+
+	if ( PlayerHarry.bInvertMouse )
+
+	{
+
+		fMouseDeltaY =  -fMouseDeltaY;
+
+	}
+
+	if ( fMouseDeltaY > MAX_MOUSE_DELTA_Y )
+
+	{
+
+		fMouseDeltaY = MAX_MOUSE_DELTA_Y;
+
+	}
+
+	else if ( fMouseDeltaY < MIN_MOUSE_DELTA_Y )
+
+    {
+
+		fMouseDeltaY = MIN_MOUSE_DELTA_Y;
+
+    }
+
+
+
+    /*
+
+    if (  !bApplyToBossOffset )
+
+
+WinDrv.dll UpdateInput
+[('XINPUT1_3.dll', [(3, 65096), (2, 65104)])]
+00065E1 xorps xmm7, xmm7
+00065E4 movss xmm13, dword ptr [rip + 0xce23]
+00065ED movss xmm14, dword ptr [rip + 0xce1e]
+00065F6 movss xmm11, dword ptr [rip + 0xce39]
+00065FF movss xmm10, dword ptr [rip + 0xcdf8]
+0006608 movss xmm15, dword ptr [rip + 0xcdf3]
+0006611 cmp ebx, 1
+0006614 jge 0x180006c61
+000661A xorps xmm0, xmm0
+000661D movups xmmword ptr [rsp + 0x38], xmm0
+0006622 lea rdx, [rsp + 0x38]
+0006627 mov ecx, ebx
+0006629 call qword ptr [rip + 0x9821]
+000662F test eax, eax
+0006631 jne 0x180006c48
+0006637 movsxd r15, ebx
+0006963 movsx eax, word ptr [r15 + r13 + 0x570]
+000696C xorps xmm8, xmm8
+0006970 cvtsi2ss xmm8, eax
+0006975 movsx eax, word ptr [r15 + r13 + 0x572]
+000697E xorps xmm9, xmm9
+0006982 cvtsi2ss xmm9, eax
+0006987 movaps xmm1, xmm9
+000698B mulss xmm1, xmm9
+0006990 movaps xmm0, xmm8
+0006994 mulss xmm0, xmm8
+0006999 addss xmm1, xmm0
+000699D cvtps2pd xmm0, xmm1
+00069A0 call qword ptr [rip + 0x86da]
+00069A6 xorps xmm6, xmm6
+00069A9 cvtsd2ss xmm6, xmm0
+00069AD movss dword ptr [rsp + 0x20], xmm6
+00069B3 movss xmm0, dword ptr [rip + 0xca81]
+00069BB comiss xmm0, xmm6
+00069BE jbe 0x1800069cd
+00069C0 addss xmm6, xmm13
+00069C5 movss dword ptr [rsp + 0x20], xmm6
+00069CB jmp 0x1800069e9
+00069CD comiss xmm6, xmm13
+00069D1 jbe 0x1800069e0
+00069D3 subss xmm6, xmm13
+00069D8 movss dword ptr [rsp + 0x20], xmm6
+00069DE jmp 0x1800069e9
+00069E0 movaps xmm6, xmm7
+00069E3 movss dword ptr [rsp + 0x20], xmm7
+00069E9 divss xmm6, dword ptr [rip + 0xca2b]
+00069F1 movss dword ptr [rsp + 0x20], xmm6
+00069F7 comiss xmm7, xmm6
+00069FA jbe 0x180006a05
+00069FC movaps xmm6, xmm7
+00069FF movss dword ptr [rsp + 0x20], xmm7
+0006A05 divss xmm6, dword ptr [rip + 0xca13]
+0006A0D movaps xmm2, xmm6
+0006A10 mulss xmm2, xmm8
+0006A15 mulss xmm6, xmm9
+0006A1A ucomiss xmm2, xmm7
+0006A1D jp 0x180006a21
+0006A1F je 0x180006a3a
+0006A21 mov rcx, qword ptr [rsi + 0xc0]
+0006A28 mov rax, qword ptr [rcx]
+0006A2B movaps xmm3, xmm12
+0006A2F mov edx, 0xd5
+0006A34 call qword ptr [rax + 0x108]
+0006A3A ucomiss xmm6, xmm7
+0006A3D jp 0x180006a41
+0006A3F je 0x180006a5d
+0006A41 mov rcx, qword ptr [rsi + 0xc0]
+0006A48 mov rax, qword ptr [rcx]
+0006A4B movaps xmm3, xmm12
+0006A4F movaps xmm2, xmm6
+0006A52 mov edx, 0xd3
+0006A57 call qword ptr [rax + 0x108]
+0006A5D movsx eax, word ptr [r15 + r13 + 0x574]
+0006BC6 movzx eax, byte ptr [r15 + r13 + 0x56f]
+0006BCF movd xmm3, eax
+0006BD3 cvtdq2ps xmm3, xmm3
+0006BD6 movss dword ptr [rsp + 0x2c], xmm3
+0006BDC comiss xmm11, xmm3
+0006BE0 jbe 0x180006bef
+0006BE2 addss xmm3, xmm10
+0006BE7 movss dword ptr [rsp + 0x2c], xmm3
+0006BED jmp 0x180006c0b
+0006BEF comiss xmm3, xmm10
+0006BF3 jbe 0x180006c02
+0006BF5 addss xmm3, xmm11
+0006BFA movss dword ptr [rsp + 0x2c], xmm3
+0006C00 jmp 0x180006c0b
+0006C02 movaps xmm3, xmm7
+0006C05 movss dword ptr [rsp + 0x2c], xmm7
+0006C0B divss xmm3, xmm15
+0006C10 movss dword ptr [rsp + 0x2c], xmm3
+0006C16 ucomiss xmm3, xmm7
+0006C19 jp 0x180006c26
+0006C1B jne 0x180006c26
+0006C1D cmp byte ptr [rsp + 0x248], al
+0006C24 je 0x180006c39
+0006C26 mov edx, 0xca
+0006C2B mov r8d, 4
+0006C31 mov rcx, rsi
+0006C34 call 0x180005fd0
+0006C39 mov ebx, dword ptr [rsp + 0x30]
+0006C3D inc ebx
+0006C3F mov dword ptr [rsp + 0x30], ebx
+0006C43 jmp 0x180006611
+Engine.dll UInput::Exec
+00A338F mov dword ptr [rsp + 0x28], 0x3e800000
+00A3397 mov dword ptr [rsp + 0x30], 0
+00A35F0 mov eax, dword ptr [rsp + 0x34]
+00A35F4 movss xmm1, dword ptr [rsp + 0x28]
+00A35FA test eax, eax
+00A35FC js 0x1800a3603
+00A35FE comiss xmm6, xmm1
+00A3601 jae 0x1800a361a
+00A3603 movss xmm2, dword ptr [rip + 0x12d1e5]
+00A360B test eax, eax
+00A360D jg 0x1800a3628
+00A360F movaps xmm0, xmm1
+00A3612 xorps xmm0, xmm2
+00A3615 comiss xmm0, xmm6
+00A3618 jb 0x1800a3626
+00A361A mov byte ptr [r15], dil
+00A361D movss dword ptr [rcx], xmm6
+00A3621 jmp 0x1800a3d0e
+00A3626 test eax, eax
+00A3628 js 0x1800a3635
+00A362A movss xmm0, dword ptr [rcx]
+00A362E comiss xmm0, xmm1
+00A3631 jae 0x1800a363f
+00A3633 test eax, eax
+00A3635 jg 0x1800a3643
+00A3637 xorps xmm1, xmm2
+00A363A comiss xmm1, dword ptr [rcx]
+00A363D jb 0x1800a3643
+00A363F mov byte ptr [r15], 0
+00A3643 movss dword ptr [rcx], xmm6
+00A3647 jmp 0x1800a3d0e
+00A3C21 mov ebx, r13d
+00A3C24 mov dword ptr [rsp + 0x50], ebx
+00A3C28 movsxd rsi, ebx
+00A3C2B cmp rsi, 0x28
+00A3C2F jae 0x1800a3c8d
+00A3C31 shl rsi, 5
+00A3C35 lea rcx, [r14 + 8]
+00A3C39 add rcx, rsi
+00A3C3C lea rdx, [rsp + 0x2f8]
+00A3C44 call qword ptr [rip + 0xf67fe]
+00A3C4A test eax, eax
+00A3C4C je 0x1800a3c89
+00A3C4E mov edi, 1
+00A3C53 mov dword ptr [rip + 0x2cba87], edi
+00A3C59 mov rax, qword ptr [r14 - 0x78]
+00A3C5D mov rbx, qword ptr [rax + 0x148]
+00A3C64 lea rcx, [r14 + 0x10]
+00A3C68 add rcx, rsi
+00A3C6B call qword ptr [rip + 0xf6847]
+00A3C71 mov r8, r12
+00A3C74 mov rdx, rax
+00A3C77 lea rcx, [r14 - 0x78]
+00A3C7B call rbx
+00A3C7D mov dword ptr [rip + 0x2cba5c], r13d
+00A3C84 jmp 0x1800a3d0e
+00A3C89 inc ebx
+00A3C8B jmp 0x1800a3c24
+00A3C8D mov ecx, dword ptr [rip + 0x2cba4d]
+00A3C93 cmp dword ptr [r14 + 0x1d08], 4
+00A3C9B jne 0x1800a3d12
+00A3C9D mov r9, qword ptr [r14 + 0x1cf0]
+00A3CA4 test r9, r9
+00A3CA7 je 0x1800a3d12
+00A3CA9 cmp dword ptr [rip + 0x2cba2c], 0
+00A3CB0 jne 0x1800a3d12
+00A3CB2 movss xmm1, dword ptr [r14 + 0x1d0c]
+00A3CBB comiss xmm1, dword ptr [rip + 0x12c51a]
+00A3CC2 ja 0x1800a3cd1
+00A3CC4 movss xmm0, dword ptr [rip + 0x12c8ac]
+00A3CCC comiss xmm0, xmm1
+00A3CCF jbe 0x1800a3d12
+00A3CD1 mov edi, 1
+00A3CD6 mov dword ptr [rip + 0x2cba00], edi
+00A3CDC mov rax, qword ptr [r9 + 0x80]
+00A3CE3 mov r10, qword ptr [rax]
+00A3CE6 mov r8, r12
+00A3CE9 test ecx, ecx
+00A3CEB lea rcx, [r9 + 0x80]
+00A3CF2 lea rdx, [rsp + 0x90]
+00A3CFA je 0x1800a3d04
+00A3CFC mov rdx, qword ptr [rsp + 0x2e8]
+00A3D04 call r10
+00A3D07 mov dword ptr [rip + 0x2cb9ce], r13d
+Engine.dll UInput::ReadInput
+00A40EC xor ebx, ebx
+00A40EE mov dword ptr [rsp + 0x30], ebx
+00A40F2 cmp ebx, 0xff
+00A40F8 jge 0x1800a4130
+00A40FA movsxd rax, ebx
+00A40FD cmp byte ptr [rax + rdi + 0x1d88], 0
+00A4105 je 0x1800a412c
+00A4107 mov rax, qword ptr [rdi]
+00A410A movss dword ptr [rsp + 0x20], xmm6
+00A4110 mov r9d, 2
+00A4116 mov r8d, ebx
+00A4119 mov rdx, qword ptr [rip + 0xf6028]
+00A4120 mov rdx, qword ptr [rdx]
+00A4123 mov rcx, rdi
+00A4126 call qword ptr [rax + 0x100]
+00A412C inc ebx
+00A412E jmp 0x1800a40ee
+00A4130 ucomiss xmm6, dword ptr [rip + 0x12c451]
+00A4137 jp 0x1800a4140
+00A4139 jne 0x1800a4140
+00A413B xorps xmm2, xmm2
+00A413E jmp 0x1800a414c
+00A4140 movss xmm2, dword ptr [rip + 0x12c2f8]
+00A4148 divss xmm2, xmm6
+00A414C xorps xmm1, xmm1
+Windows ABI probe: size 16, offsets 7/8/10, XInputGetState(0)=0
+All 256 trigger bytes satisfy the shared Button/AltFire state boundary.

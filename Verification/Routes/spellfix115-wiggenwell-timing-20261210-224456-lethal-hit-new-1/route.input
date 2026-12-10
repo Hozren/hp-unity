@@ -1,0 +1,28 @@
+wait 1.55
+pos
+lookat 26.0 -6.22 10.45
+wait .25
+aimhold
+wait .30
+wandstate
+potionstate before
+shot wand-locked
+capturestep .016667 12
+aimrelease
+wandstate
+tp 26.0314 -5.3556 9.4482
+wait .10
+potionstate start
+wandstate
+shot bottle-start
+potionprojectile 10
+potionstate hit
+wait .58
+potionstate mid
+shot bottle-gulp
+wait .75
+potionstate after
+shot bottle-end
+aimrelease
+wandstate
+stop

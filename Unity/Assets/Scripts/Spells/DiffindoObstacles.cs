@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Hp2.Actors;
+using Hp2.Models;
 using Hp2.Music;
 using Hp2.Packages;
 using Hp2.Player;
@@ -31,17 +32,17 @@ namespace Hp2.Spells
             public Collider block;
             public ActorProperties data;
             public State state;
-            public AudioSource audio;
+            public Bounds cutBounds;
             public int startFrame=-1;
         }
 
         private readonly List<Obstacle> objects=new List<Obstacle>();
         private MapParticleEffects particles;
         private MapSoundEffects sounds;
-        private Func<string,bool> dispatch;
+        private Func<string,bool> dispatchWithoutInstigator;
 
         internal static DiffindoObstacles Install(UnrealPackage map,Transform root,SpellInteraction spells,
-            Func<string,bool> dispatch,string group)
+            Func<string,bool> dispatchWithoutInstigator,string group)
         {
             DiffindoObstacles node=null;
             var settings=new MapLightSettings(map);
@@ -57,17 +58,20 @@ namespace Hp2.Spells
                     node=root.gameObject.AddComponent<DiffindoObstacles>();
                     node.particles=root.GetComponent<MapParticleEffects>();
                     node.sounds=root.GetComponent<MapSoundEffects>();
-                    node.dispatch=dispatch;
+                    node.dispatchWithoutInstigator=dispatchWithoutInstigator;
                 }
                 // HDiffindo.PreBeginPlay calls SetCollision(true,true,true) for every subclass.
                 data.CollideActors=data.BlocksPlayers=true;
                 var blocker=MapBlockers.Create(root,actor.Name+" collision",data,false);
                 blocker.transform.SetParent(placement,true);
+                var mesh = placement.GetComponentInChildren<CharacterModel>(true);
                 var item=new Obstacle {model=placement,block=blocker,data=data,
+                    cutBounds=mesh ? mesh.WorldPrimitiveBounds() : blocker.bounds,
                     state=new State {name=actor.Name,interval=data.Diffindo.cutInterval}};
                 node.objects.Add(item);
                 item.vines = map.ClassName(actor).Equals("DiffindoVines", StringComparison.OrdinalIgnoreCase);
-                spells.RegisterBrush(actor,data,blocker,_=>node.Begin(item));
+                spells.RegisterBrush(actor, data, blocker, _ => node.Begin(item),
+                    acceptsHit: () => !item.state.cutting && !item.state.removed);
             }
             return node;
         }
@@ -87,12 +91,46 @@ namespace Hp2.Spells
             return handled;
         }
 
-        internal void BumpVines(Vector3 position, float radius, float halfHeight)
+        internal bool SweepVines(Vector3 from, Vector3 to, float radius, float halfHeight, out Vector3 destination)
         {
+            destination = to;
+            Obstacle first = null;
+            float travel = 1f;
+            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(from, to) / (8f * .0254f)));
             foreach (var obj in objects)
-                if (obj.vines && !obj.state.removed && !obj.state.cutting &&
-                    TriggerVolume.Overlaps(obj.data, position, radius, halfHeight))
-                    Begin(obj);
+            {
+                if (!obj.vines || obj.state.removed || !obj.block.enabled) continue;
+                if (TriggerVolume.Overlaps(obj.data, from, radius, halfHeight))
+                {
+                    first = obj;
+                    travel = 0f;
+                    break;
+                }
+                float clear = 0f;
+                for (int i = 1; i <= steps && clear < travel; i++)
+                {
+                    float next = Mathf.Min((float)i / steps, travel);
+                    if (TriggerVolume.Overlaps(obj.data, Vector3.Lerp(from, to, next), radius, halfHeight))
+                    {
+                        for (int sample = 0; sample < 10; sample++)
+                        {
+                            float mid = (clear + next) * .5f;
+                            if (TriggerVolume.Overlaps(obj.data, Vector3.Lerp(from, to, mid), radius, halfHeight))
+                                next = mid;
+                            else
+                                clear = mid;
+                        }
+                        first = obj;
+                        travel = clear;
+                        break;
+                    }
+                    clear = next;
+                }
+            }
+            if (first == null) return false;
+            Begin(first);
+            destination = Vector3.Lerp(from, to, travel);
+            return true;
         }
 
         private void Begin(Obstacle obj)
@@ -105,7 +143,7 @@ namespace Hp2.Spells
             state.elapsed=0;
             PickEndpoints(obj);
             ApplyFx(obj);
-            Play(obj,obj.data.Diffindo.hitSound);
+            Play(obj, obj.data.Diffindo.hitSound, 2000f, 1f);
             Debug.Log($"Diffindo hit {state.name}: cut {state.left:F2}s");
         }
 
@@ -126,24 +164,15 @@ namespace Hp2.Spells
                 obj.cut = particles.CreateEmitter(spec.movingFx, transform, position, true);
         }
 
-        private void Play(Obstacle obj,string sound)
+        private void Play(Obstacle obj, string sound, float radius, float gain)
         {
-            if(string.IsNullOrEmpty(sound)||!sounds)return;
-            if(!obj.audio)
-            {
-                var speaker=new GameObject(obj.state.name+" audio");
-                speaker.transform.SetParent(transform,false);
-                speaker.transform.position=obj.model.position;
-                obj.audio=speaker.AddComponent<AudioSource>();
-                obj.audio.spatialBlend=1;
-                obj.audio.playOnAwake=false;
-            }
-            sounds.PlayAt(obj.audio,sound);
+            if (sounds && !string.IsNullOrEmpty(sound))
+                sounds.PlaySpatial(obj.model.position, sound, radius * .0254f, gain);
         }
 
         private static void PickEndpoints(Obstacle obj)
         {
-            var bounds=obj.block.bounds;
+            var bounds=obj.cutBounds;
             Vector3 Point()=>new Vector3(Random.Range(bounds.min.x,bounds.max.x),Random.Range(bounds.min.y,bounds.max.y),Random.Range(bounds.min.z,bounds.max.z));
             var from=Point();
             var to=Point();
@@ -175,8 +204,9 @@ namespace Hp2.Spells
                 state.cutting=false;
                 foreach(string effect in obj.data.Diffindo.burst)
                     if(!string.IsNullOrEmpty(effect)&&effect!="None") particles.SpawnAt(effect,obj.model.position);
-                Play(obj,obj.data.Diffindo.cutSound);
-                if(!string.IsNullOrEmpty(obj.data.Event)&&obj.data.Event!="None") dispatch(obj.data.Event);
+                Play(obj, obj.data.Diffindo.cutSound, 1600f, 2f);
+                // HDiffindo sends both actor arguments as None when the cut finishes.
+                if(!string.IsNullOrEmpty(obj.data.Event)&&obj.data.Event!="None") dispatchWithoutInstigator(obj.data.Event);
                 Hide(obj);
                 Debug.Log($"Diffindo removed {state.name}: event={obj.data.Event}");
             }

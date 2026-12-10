@@ -1,0 +1,29 @@
+wait .7
+learn 13
+tp -62.5421 -15.1765 -1.7598
+wait .45
+pos
+targets spellTrigger2
+lookat -66.6061 -12.627 -1.4598
+wait .35
+aimhold
+wait .42
+wandstate
+shot off-ray-fresh
+lookat -66.6061 -12.627 -1.7598
+wait .42
+wandstate
+shot direct-first-lock
+lookat -66.6061 -12.627 -1.4598
+wait .42
+wandstate
+shot same-off-ray-retained
+tp -69.8573 -15.1765 -7.391
+wait .4
+lookat -66.6061 -12.627 -1.7598
+wait .4
+wandstate
+shot from-back-unlocked
+aimrelease
+wait .8
+stop

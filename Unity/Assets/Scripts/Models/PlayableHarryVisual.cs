@@ -21,15 +21,30 @@ namespace Hp2.Models
         private bool usingSword;
         public bool UsingSword => usingSword;
         public Vector3 SwordTip(float length) => wandSocket.position - wandSocket.up * length;
+        internal Vector3 SwordForward => wandSocket.forward;
         private bool gameplay, weaponVisible = true;
+        private static readonly string[] GoyleHurtEmotes =
+        {
+            "Adv7aSlyth_26", "Adv7aSlyth_26a", "Adv7aSlyth_26b", "Emote_13", "Emote_13a", "Emote_13b",
+            "Adv7aSlyth_25", "Adv7aSlyth_25a", "Adv7aSlyth_25b", "Adv7aSlyth_25c", "Emote_14", "Emote_14a", "Emote_14b",
+            "Emote_15", "Emote_15a", "Emote_15b", "Adv7aSlyth_27", "Adv7aSlyth_27a", "Adv7aSlyth_27b",
+            "Adv7aSlyth_28", "Adv7aSlyth_28a", "Adv7aSlyth_28b", "Emote_16", "Emote_16a", "Emote_16b", "Emote_17"
+        };
         private Motion? current;
-        private float drinkingUntil;
+        private int ectoplasmJumpPlayback = -1;
+        private const string PotionAnimationBone = "bip01 Spine1";
+        private const string PotionAnimation = "DrinkPotion";
+        private CharacterModel potionBottle;
         private float timeInAir;
         private bool groundedLast, landing, airborne;
 
         public CharacterModel Model => model;
         internal bool GoyleAppearance { get; private set; }
+        internal bool DrinkingPotion => model && model.GetComponent<Hp2.Models.CutsceneBoneAnimation>() is { } channels &&
+            channels.HasOwnedChannel(PotionAnimationBone, PotionAnimation);
         public string ActiveMotion => current.HasValue ? names[(int)current.Value] : null;
+        internal bool GroundedWandIdle => gameplay && !usingSword && !dueling && groundedLast &&
+            current == Motion.Idle && model && model.isActiveAndEnabled && model.IsLoopingSequence(names[(int)Motion.Idle]);
 
         public void Initialize(UnrealPackage game, UnrealPackage meshPackage, PackageExport mesh, Transform actor,
             float cylinderHeight, CharacterModel cutsceneHarry)
@@ -90,6 +105,18 @@ namespace Hp2.Models
             return sequences;
         }
 
+        internal static string PickHurtEmote(bool goyle)
+        {
+            if (goyle) return "Har_Emotes.PC_AsG_" + GoyleHurtEmotes[UnityEngine.Random.Range(0, GoyleHurtEmotes.Length)];
+            int slot = UnityEngine.Random.Range(0, 15);
+            return slot < 13 ? "Har_Emotes.ouch" + (slot + 1) : "Har_Emotes.oof" + (slot - 12);
+        }
+
+        internal bool InEctoplasm => inEctoplasm;
+        // Contact can end before stateEctoJump's one-shot finishes.
+        internal bool EctoplasmJumpActive => model && model.PlaybackVersion == ectoplasmJumpPlayback &&
+            model.ActiveOneShot != null;
+
         internal void SetEctoplasm(bool active)
         {
             inEctoplasm = active;
@@ -117,6 +144,7 @@ namespace Hp2.Models
             SetWeaponVisible(weaponVisible);
             if(model) model.Renderer.enabled=gameplay;
             if(authored) authored.Renderer.enabled=!gameplay;
+            if (potionBottle) potionBottle.Renderer.enabled = gameplay;
         }
 
         internal static Transform FindWeaponSocket(CharacterModel character)
@@ -165,6 +193,26 @@ namespace Hp2.Models
             tip = wandSocket ? wandSocket.position - wandSocket.up * (.0254f * 20f) : Vector3.zero;
             return gameplay && weaponVisible && wandSocket;
         }
+
+        internal bool TryWandLaunchSocket(out Vector3 origin, out Vector3 spawn)
+        {
+            origin = wandSocket ? wandSocket.position : Vector3.zero;
+            spawn = wandSocket ? origin + wandSocket.up * (.0254f * 20f) : origin;
+            return gameplay && weaponVisible && wandSocket;
+        }
+
+        internal bool TryLumosWandTip(out Vector3 tip) => TryCutsceneWandTip(out tip) && !usingSword;
+
+        internal Transform CutsceneCasterTransform => gameplay || !authored ? transform : authored.transform.parent;
+
+        internal bool TryCutsceneWandTip(out Vector3 tip)
+        {
+            var socket = gameplay ? wandSocket : FindWeaponSocket(authored);
+            if (!socket) socket = wandSocket;
+            tip = socket ? socket.position - socket.up * (.0254f * 20f) : Vector3.zero;
+            return socket;
+        }
+
         public void ResumeAfterMount()
         {
             current = null;
@@ -179,14 +227,16 @@ namespace Hp2.Models
         {
             if(!model) return;
             model.SetSurfaceContact(grounded && !jumped);
-            if (Time.time < drinkingUntil) return;
+            if (EctoplasmJumpActive) return;
             if (ectoplasmJump)
             {
-                Select(Motion.Jump, false, 1f, .1f);
+                if (model.PlaySequence(names[(int)Motion.Jump], false, 1f, .1f))
+                {
+                    current = Motion.Jump;
+                    ectoplasmJumpPlayback = model.PlaybackVersion;
+                }
                 return;
             }
-            if (grounded && inEctoplasm && current == Motion.Jump && model.ActiveOneShot != null &&
-                model.IsPlayingSequence(names[(int)Motion.Jump])) return;
             if(jumped)
             {
                 airborne=true; landing=false;
@@ -216,11 +266,38 @@ namespace Hp2.Models
             groundedLast=grounded;
         }
 
-        internal void DrinkPotion()
+        internal Hp2.Models.CutsceneBoneAnimation.SavedChannel CapturePotionAnimation() =>
+            model ? model.GetComponent<Hp2.Models.CutsceneBoneAnimation>()?.CaptureOwnedChannel(
+                PotionAnimationBone, PotionAnimation) : null;
+
+        internal bool DrinkPotion(Action complete, Hp2.Models.CutsceneBoneAnimation.SavedChannel saved = null)
         {
-            if (!model || !model.PlaySequence("DrinkPotion", false, 1, .1f)) return;
-            current = null;
-            drinkingUntil = Time.time + model.SequenceDuration("DrinkPotion");
+            if (!model || !(saved == null
+                ? model.PlayBoneSequence(PotionAnimationBone, PotionAnimation, false, 1f, .4f, complete)
+                : model.RestoreOwnedBoneSequence(saved, complete))) return false;
+            if (!DrinkingPotion) return true;
+            if (!potionBottle)
+            {
+                var forearm = Array.Find(model.Bones, bone =>
+                    bone.name.Equals("bip01 L Forearm", StringComparison.OrdinalIgnoreCase));
+                var bottle = Array.Find(meshSource.Exports, item =>
+                    item.Name.Equals("skharry_bottleMesh", StringComparison.OrdinalIgnoreCase) &&
+                    meshSource.ClassName(item) == "SkeletalMesh");
+                if (forearm && bottle != null) potionBottle = CharacterModel.Create(meshSource, bottle, forearm);
+            }
+            if (potionBottle)
+            {
+                potionBottle.Renderer.enabled = gameplay;
+                potionBottle.gameObject.SetActive(true);
+            }
+            return true;
+        }
+
+        internal void EndPotionAnimation()
+        {
+            if (model) model.GetComponent<Hp2.Models.CutsceneBoneAnimation>()?.StopOwnedChannel(
+                PotionAnimationBone, PotionAnimation);
+            if (potionBottle) potionBottle.gameObject.SetActive(false);
         }
 
         internal void Spongify()
@@ -230,7 +307,7 @@ namespace Hp2.Models
             airborne = true;
             landing = false;
             model.SetSurfaceContact(false);
-            model.PlaySequence("spongify", true, 1, .1f);
+            model.PlaySequence("spongify", true, 1, .4f);
         }
 
         private void Select(Motion motion,bool loop,float rate,float tween)

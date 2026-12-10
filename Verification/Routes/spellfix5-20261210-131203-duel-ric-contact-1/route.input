@@ -1,0 +1,20 @@
+wait .8
+trigger DuelTrigger
+wait .2
+duelselect 1
+aimhold
+wait .50
+aimrelease
+duelstate
+wait .28
+duelstate
+shot ric-flight
+wait .25
+duelstate
+shot ric-contact
+wait .20
+duelstate
+shot ric-reaction-two
+wait .50
+duelstate
+stop

@@ -1,0 +1,68 @@
+wait .72
+trigger DuelTrigger
+tp -21.0974 -7.0358 39.0127
+lookat -21.2068 -8.5344 57.9426
+wait .20
+duelstate
+shot before
+shot mim-down
+duelkeys 2
+wait .36
+duelstate
+shot mim-stable
+duelkeys 0
+wait .13
+aimhold
+wait .32
+duelstate
+shot charged-before-key
+shot ric-down
+duelkeys 1
+wait .29
+duelstate
+shot charged-with-key
+shot charge-release-boundary
+aimrelease
+wait .32
+duelstate
+shot released-with-key
+duelkeys 0
+wait .12
+shot priority-down
+duelkeys 6
+wait .30
+duelstate
+shot priority-stable
+duelkeys 0
+wait .11
+shot cycle-down
+duelkeys 9
+wait .31
+duelstate
+shot cycle-held
+shot cycle-up
+duelkeys 1
+wait .30
+duelstate
+shot cycle-released
+duelkeys 0
+wait .10
+shot exp-down
+duelkeys 4
+wait .25
+duelstate
+shot exp-stable
+duelkeys 0
+wait .12
+shot right-down
+duelkeys 16
+wait .24
+duelstate
+shot right-held
+shot right-up
+duelkeys 0
+wait .19
+duelstate
+shot right-released
+wait .12
+stop

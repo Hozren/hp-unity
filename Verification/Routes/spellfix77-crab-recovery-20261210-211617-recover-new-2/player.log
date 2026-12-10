@@ -1,0 +1,128 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave77-firecrab-new-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave77-firecrab-new-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave77-firecrab-new-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.069 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.320200 ms
+Campaign build 2026-12-10 21:16:16 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 4962 mapped surfaces, 512x1024 atlas, 183657 shadow bytes
+MOUNT limit=2.4511
+Loaded campaign slot 6: Ch1Rictusempra.unr
+Snail orangesnail1 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+Snail orangesnail5 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+Snail orangesnail7 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+Snail orangesnail8 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+Snail orangesnail6 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+Snail orangesnail10 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+Snail orangesnail11 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+MECH MAP Ch1Rictusempra.unr state=GState020
+MECH CMD wait .50 pos=(-62.08, -15.17, -1.76)
+MECH CMD learn 22 pos=(-62.08, -15.17, -1.76)
+MECH LEARN 22
+MECH CMD tp 17.700 -9.85 0 pos=(-62.08, -15.17, -1.76)
+Snail orangesnail2 ectoplasm contacts=0 mode=Ram speed=60.00 UU/s
+MECH CMD wait .56 pos=(17.70, -9.85, 0.00)
+MECH CMD pos pos=(17.70, -10.29, 0.00)
+MECH POS (17.700, -10.292, 0.000) ground=True
+MECH CMD targets firecrabSmall9 pos=(17.70, -10.29, 0.00)
+MECH TARGET firecrabSmall9 (14.96, -10.78, 0.00)
+MECH CMD crabwatch firecrabSmall9 pos=(17.70, -10.29, 0.00)
+MECH CRAB WATCH firecrabSmall9 time=1.17003 stage=0 vulnerable=22 flipped=False airborne=False capture=0 phase=Patrol remaining=1.23333 held=0.00000 timerHeld=False clip=Idle lookDuration=3.00000 walking=True radius=20.32000
+MECH CMD lookat 14.9615 -10.695 0 pos=(17.70, -10.29, 0.00)
+MECH LOOKAT (14.96, -10.70, 0.00) yaw=-90.0 pitch=-33.3
+MECH CMD wait .20 pos=(17.70, -10.29, 0.00)
+MECH CMD shot stock-upper-deck pos=(17.70, -10.29, 0.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-m77619vt\stock-upper-deck.png
+MECH CMD aimhold pos=(17.70, -10.29, 0.00)
+CURSORFX lock at (15.59, -10.28, 0.00) rate=60
+CURSOR locked firecrabSmall9 at (18.66, -8.27, 0.00) -> (-0.84, -0.55, 0.00)
+MECH CMD wait .34 pos=(17.70, -10.29, 0.00)
+MECH CMD wandstate pos=(17.70, -10.29, 0.00)
+MECH WAND phase=Aiming lock=firecrabSmall9 launches=0
+MECH CURSOR mode=lock live=23 origin=(14.961, -10.780, 0.000) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=32 origin=(18.432, -9.182, 0.674)
+MECH CMD aimrelease pos=(17.70, -10.29, 0.00)
+MECH CMD wait .87 pos=(17.70, -10.29, 0.00)
+MECH WAIT health=100 pos=(17.70, -10.29, 0.00)
+CURSORFX hidden
+ACTOR TALK source=-23916 cue=AllDialog.PC_Hry_SpellCast_06a played replacing=False spatial=True
+WAND AUDIO type=22 effect=Magic_sfx.cast_Rictusempra played=True talk=PC_Hry_SpellCast_06a spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (18.66, -8.27, 0.00) -> (-0.84, -0.55, 0.00)
+Spell 22 hit firecrabSmall9 (Crab)
+MECH CRAB WATCH firecrabSmall9 time=2.28672 stage=1 vulnerable=13 flipped=False airborne=False capture=0 phase=Patrol remaining=0.00000 held=0.13328 timerHeld=True clip=flip2back lookDuration=3.00000 walking=False radius=20.32000
+MECH CMD shot before-recovery pos=(17.70, -10.29, 0.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-m77619vt\before-recovery.png
+MECH CMD wait 24.0 pos=(17.70, -10.29, 0.00)
+MECH CRAB WATCH firecrabSmall9 time=3.28673 stage=2 vulnerable=13 flipped=False airborne=False capture=0 phase=Patrol remaining=0.00000 held=0.13328 timerHeld=True clip=flip2back lookDuration=3.00000 walking=False radius=20.32000
+MECH WAIT health=100 pos=(17.70, -10.29, 0.00)
+MECH CRAB WATCH firecrabSmall9 time=4.28675 stage=3 vulnerable=13 flipped=False airborne=False capture=0 phase=Patrol remaining=0.00000 held=0.13328 timerHeld=True clip=onback lookDuration=3.00000 walking=False radius=20.32000
+MECH WAIT health=100 pos=(17.70, -10.29, 0.00)
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+MECH WAIT health=100 pos=(17.70, -10.29, 0.00)
+MECH WAIT health=100 pos=(17.70, -10.29, 0.00)
+Snail orangesnail2 ectoplasm contacts=0 mode=Ram speed=60.00 UU/s
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+MECH WAIT health=100 pos=(17.70, -10.29, 0.00)
+MECH WAIT health=100 pos=(17.70, -10.29, 0.00)
+Snail orangesnail2 ectoplasm contacts=0 mode=Ram speed=60.00 UU/s
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+MECH WAIT health=100 pos=(17.70, -10.29, 0.00)
+MECH WAIT health=100 pos=(17.70, -10.29, 0.00)
+Snail orangesnail2 ectoplasm contacts=0 mode=Ram speed=60.00 UU/s
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+MECH CRAB WATCH firecrabSmall9 time=19.28715 stage=4 vulnerable=13 flipped=False airborne=False capture=0 phase=Patrol remaining=0.00000 held=0.13328 timerHeld=True clip=recover lookDuration=3.00000 walking=False radius=20.32000
+MECH WAIT health=100 pos=(17.70, -10.29, 0.00)
+MECH CRAB WATCH firecrabSmall9 time=20.28718 stage=5 vulnerable=22 flipped=False airborne=False capture=0 phase=Patrol remaining=0.00000 held=0.13328 timerHeld=True clip=recover lookDuration=3.00000 walking=False radius=20.32000
+MECH CRAB SECOND LANDING firecrabSmall9 time=21.37054 airborne=False played=True
+MECH CRAB WATCH firecrabSmall9 time=21.38721 stage=6 vulnerable=22 flipped=False airborne=False capture=0 phase=Patrol remaining=0.00000 held=0.13328 timerHeld=True clip=recover lookDuration=3.00000 walking=False radius=20.32000
+MECH CRAB WATCH firecrabSmall9 time=21.88722 stage=7 vulnerable=22 flipped=False airborne=False capture=0 phase=Patrol remaining=0.00000 held=0.13328 timerHeld=True clip=Look lookDuration=3.00000 walking=False radius=20.32000
+MECH WAIT health=100 pos=(17.70, -10.29, 0.00)
+Snail orangesnail2 ectoplasm contacts=0 mode=Ram speed=60.00 UU/s
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+MECH WAIT health=100 pos=(17.70, -10.29, 0.00)
+MECH CRAB WATCH firecrabSmall9 time=24.88730 stage=0 vulnerable=22 flipped=False airborne=False capture=0 phase=Patrol remaining=1.13328 held=0.13328 timerHeld=False clip=Idle lookDuration=3.00000 walking=True radius=20.32000
+MECH WAIT health=100 pos=(17.70, -10.29, 0.00)
+MECH CRAB WATCH firecrabSmall9 time=26.02066 stage=0 vulnerable=22 flipped=False airborne=False capture=0 phase=SmallTurnRoar remaining=0.00000 held=0.13328 timerHeld=False clip=Idle lookDuration=3.00000 walking=False radius=20.32000
+Snail orangesnail2 ectoplasm contacts=0 mode=Ram speed=60.00 UU/s
+MECH CRAB WATCH firecrabSmall9 time=26.37067 stage=0 vulnerable=22 flipped=False airborne=False capture=0 phase=Roar remaining=3.06667 held=0.13328 timerHeld=False clip=roar lookDuration=3.00000 walking=False radius=20.32000
+MECH CMD stop pos=(17.70, -10.29, 0.00)
+Snail orangesnail1 trail disabled; cause=disabled cleared=21
+Snail orangesnail2 trail disabled; cause=disabled cleared=27
+Snail orangesnail0 trail disabled; cause=disabled cleared=20
+Snail orangesnail5 trail disabled; cause=disabled cleared=21
+Snail orangesnail7 trail disabled; cause=disabled cleared=21
+Snail orangesnail8 trail disabled; cause=disabled cleared=22
+Snail orangesnail6 trail disabled; cause=disabled cleared=21
+Snail orangesnail10 trail disabled; cause=disabled cleared=21
+Snail orangesnail11 trail disabled; cause=disabled cleared=23
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

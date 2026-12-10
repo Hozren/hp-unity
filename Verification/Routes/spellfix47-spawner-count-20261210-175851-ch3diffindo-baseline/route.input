@@ -1,0 +1,24 @@
+wait .75
+targets PlantPotSpawn0
+tp -35.6339 -3.1712 57.8276
+wait .75
+pos
+lookat -38.6339 -1.3701 57.8276
+wait .3
+lookat -38.6339 -1.3701 57.8276
+wait .25
+shot before-spawner
+aimhold
+wait .35
+wandstate
+shot lock-spawner
+aimrelease
+wait 1.4
+wandstate
+shot release-spawner
+wait 5.3
+targets PlantPotSpawn0
+shot after-spawner
+save
+wait .2
+stop

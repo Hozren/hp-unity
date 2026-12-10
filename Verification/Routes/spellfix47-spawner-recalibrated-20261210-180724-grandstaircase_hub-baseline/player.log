@@ -1,0 +1,127 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave46-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave46-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave46-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.071 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.395900 ms
+Campaign build 2026-12-10 17:50:45 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 4954 mapped surfaces, 1024x512 atlas, 268949 shadow bytes
+SmartStart SmartStart0 from Entryhall_hub at (-122.33, 17.48, -12.19)
+MOUNT limit=2.4511
+Can not play a disabled audio source
+Peeves Peeves1 loaded in Annoyance mode
+Spongify pads loaded: 9, destinations 9
+Loaded campaign slot 6: Grandstaircase_hub.unr
+Diffindo obstacles loaded: 1
+MECH MAP Grandstaircase_hub.unr state=GState100
+MECH CMD wait .75 pos=(-122.33, 17.48, -12.19)
+Peeves Peeves1 AnnoyanceTaunt pos=(-9.191, 7.162, -9.990)
+Pig Pig0 played Critters_sfx.Pig_snort07
+Scene check Grandstaircase_hub #1 start levelStart_GrandStairHub_GState100.int frame=12 time=0.20 state=GState100 playerCaptures=0
+Level-start cutscene levelStart_GrandStairHub_GState100.int
+Scene check Grandstaircase_hub #2 start SetNickUpForBeingPetrified.int frame=12 time=0.20 state=GState100 playerCaptures=0
+Level-start cutscene SetNickUpForBeingPetrified.int
+Scene levelStart_GrandStairHub_GState100.int waiting at line 5, cues 
+Scene check Grandstaircase_hub #2 finish SetNickUpForBeingPetrified.int frame=12 time=0.20 state=GState100 playerCaptures=0
+Music playing hogwarts_neutral_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+Scene check Grandstaircase_hub #1 finish levelStart_GrandStairHub_GState100.int frame=61 time=1.20 state=GState100 playerCaptures=0
+MECH CMD targets CigarBoxSpawn0 pos=(-122.33, 17.34, -12.19)
+MECH TARGET CigarBoxSpawn0 (-160.12, 56.59, -117.82)
+MECH CMD tp -158.0003 54.4684 -115.6953 pos=(-122.33, 17.34, -12.19)
+MECH CMD wait .75 pos=(-158.00, 54.47, -115.70)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+MECH WAIT health=76 pos=(-158.00, 54.33, -115.70)
+MECH CMD pos pos=(-158.00, 54.33, -115.70)
+MECH POS (-158.000, 54.325, -115.695) ground=True
+MECH CMD lookat -160.1216 56.5861 -117.8166 pos=(-158.00, 54.33, -115.70)
+MECH LOOKAT (-160.12, 56.59, -117.82) yaw=-135.0 pitch=16.1
+MECH CMD wait .3 pos=(-158.00, 54.33, -115.70)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+MECH CMD lookat -160.1216 56.5861 -117.8166 pos=(-158.00, 54.33, -115.70)
+MECH LOOKAT (-160.12, 56.59, -117.82) yaw=-135.0 pitch=16.1
+MECH CMD wait .25 pos=(-158.00, 54.33, -115.70)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+MECH CMD shot before-spawner pos=(-158.00, 54.33, -115.70)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kec40rgi\before-spawner.png
+MECH CMD aimhold pos=(-158.00, 54.33, -115.70)
+CURSORFX lock at (-159.68, 56.41, -117.37) rate=60
+CURSOR locked CigarBoxSpawn0 at (-156.44, 55.09, -114.13) -> (-0.68, 0.28, -0.68)
+MECH CMD wait .35 pos=(-158.00, 54.33, -115.70)
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+MECH CMD wandstate pos=(-158.00, 54.33, -115.70)
+MECH WAND phase=Aiming lock=CigarBoxSpawn0 launches=0
+MECH CURSOR mode=lock live=23 origin=(-160.122, 56.586, -117.817) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=33 origin=(-158.037, 55.347, -114.653)
+MECH CMD shot lock-spawner pos=(-158.00, 54.33, -115.70)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kec40rgi\lock-spawner.png
+MECH CMD aimrelease pos=(-158.00, 54.33, -115.70)
+MECH CMD wait 1.4 pos=(-158.00, 54.33, -115.70)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+CURSORFX hidden
+ACTOR TALK source=-52738 cue=AllDialog.PC_Hry_SpellCast_01a played replacing=False spatial=True
+WAND AUDIO type=1 effect=Magic_sfx.cast_Alohomora played=True talk=PC_Hry_SpellCast_01a spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-156.44, 55.09, -114.13) -> (-0.68, 0.28, -0.68)
+Peeves Peeves1 AnnoyanceLeave pos=(-9.191, 7.162, -9.990)
+GenericSpawner sound CigarBoxSpawn0 opening General.spawner_cigar_box frame=202 detached=False origin=(-160.122, 56.586, -117.817) range=40.640
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+MECH WAIT health=76 pos=(-158.00, 54.33, -115.70)
+MECH CMD wandstate pos=(-158.00, 54.33, -115.70)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-160.122, 56.586, -117.817) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=52 origin=(-157.315, 55.081, -115.563)
+MECH CMD shot release-spawner pos=(-158.00, 54.33, -115.70)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kec40rgi\release-spawner.png
+MECH CMD wait 5.3 pos=(-158.00, 54.33, -115.70)
+Dropped item CigarBoxSpawn0/0 (Jellybean) requested=(-160.122, 57.094, -117.817) placed=(-160.122, 57.094, -117.817)
+GenericSpawner FX CigarBoxSpawn0 CigarBoxSpawn0/0 Spawn_flash_2 origin=(-160.122, 57.094, -117.817) time=5.705 frame=330 forward=(0.000, 0.000, 1.000)
+Dropped item CigarBoxSpawn0/1 (Jellybean) requested=(-160.122, 57.094, -117.817) placed=(-160.122, 57.094, -117.817)
+GenericSpawner FX CigarBoxSpawn0 CigarBoxSpawn0/1 Spawn_flash_3 origin=(-160.122, 57.094, -117.817) time=5.805 frame=334 forward=(0.000, 0.000, 1.000)
+Dropped item CigarBoxSpawn0/2 (Jellybean) requested=(-160.122, 57.094, -117.817) placed=(-160.122, 57.094, -117.817)
+GenericSpawner FX CigarBoxSpawn0 CigarBoxSpawn0/2 Spawn_flash_2 origin=(-160.122, 57.094, -117.817) time=5.921 frame=341 forward=(0.000, 0.000, 1.000)
+MECH WAIT health=76 pos=(-158.00, 54.33, -115.70)
+MECH WAIT health=76 pos=(-158.00, 54.33, -115.70)
+Peeves Peeves1 AnnoyanceFade pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 Defeated pos=(-9.191, 7.162, -9.990)
+MECH CMD targets CigarBoxSpawn0 pos=(-158.00, 54.33, -115.70)
+MECH TARGET CigarBoxSpawn0 (-160.12, 56.59, -117.82)
+MECH CMD shot after-spawner pos=(-158.00, 54.33, -115.70)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kec40rgi\after-spawner.png
+MECH CMD save pos=(-158.00, 54.33, -115.70)
+Campaign checkpoint Grandstaircase_hub.unr GState100
+MECH CMD wait .2 pos=(-158.00, 54.33, -115.70)
+MECH WAIT health=76 pos=(-158.00, 54.33, -115.70)
+MECH CMD stop pos=(-158.00, 54.33, -115.70)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

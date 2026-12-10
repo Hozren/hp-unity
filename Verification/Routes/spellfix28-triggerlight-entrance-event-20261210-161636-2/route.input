@@ -1,0 +1,18 @@
+wait .65
+pos
+lookat -15.407 -6.424 -16.171
+wait .15
+shot entrance-off
+trigger Entrance
+wait .38
+shot entrance-ramp-on
+wait .85
+shot entrance-full
+trigger Entrance
+wait .38
+shot entrance-ramp-off
+wait .85
+shot entrance-reset
+save
+wait .25
+stop

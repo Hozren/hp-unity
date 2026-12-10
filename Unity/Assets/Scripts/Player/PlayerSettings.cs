@@ -19,7 +19,13 @@ namespace Hp2.Player
         internal static bool Loaded { get; private set; }
         internal static bool Crosshair { get; private set; }
         internal static bool AutoAim { get; private set; } = true;
+        internal static bool AutoCenterCamera { get; private set; }
+        internal static bool DollyZoomCamera { get; private set; }
         internal static bool MoveWhileCasting { get; private set; }
+        internal static bool KeyboardLook { get; private set; }
+        internal static bool UseXInput { get; private set; } = true;
+        internal static int Difficulty { get; private set; }
+        internal static bool NoFractalAnim => Loaded && Flag(game, WindowsClient, "NoFractalAnim", false);
         internal static float FieldOfView { get; private set; } = 90f;
         internal static float SoundGain { get; private set; } = 1f;
         internal static float MusicGain { get; private set; } = 1f;
@@ -43,15 +49,27 @@ namespace Hp2.Player
             InvertMouse = Flag(user, Pawn, "bInvertMouse", false);
             Crosshair = Flag(user, Hud, "Crosshair", false);
             AutoAim = Flag(user, Pawn, "MyAutoAim", true);
+            AutoCenterCamera = Flag(user, "HGame.Harry", "bAutoCenterCamera", false);
+            DollyZoomCamera = Flag(user, "HGame.Harry", "bDollyZoomCamera", false);
             MoveWhileCasting = Flag(user, "HGame.Harry", "bMoveWhileCasting", false);
+            KeyboardLook = Flag(user, Pawn, "bEnableKBMove", false);
+            UseXInput = Flag(game, WindowsClient, "UseXInput", true);
+            Difficulty = user.Get(Pawn, "Difficulty")?.ToLowerInvariant() switch
+            {
+                "difficultyhard" or "hard" => 2,
+                "difficultymedium" or "medium" or "normal" => 1,
+                _ => 0
+            };
             float angle = Number(user, Pawn, "DesiredFOV", 90f);
             if (angle > 1f && angle < 179f) FieldOfView = angle;
             Loaded = true;
             Debug.Log($"User settings: Crosshair={(Crosshair ? 1 : 0)} MyAutoAim={(AutoAim ? 1 : 0)} " +
-                $"bMoveWhileCasting={MoveWhileCasting}");
+                $"bMoveWhileCasting={MoveWhileCasting} bEnableKBMove={KeyboardLook}");
             Debug.Log(FormattableString.Invariant(
-                $"INI settings: sound={SoundGain:0.##} music={MusicGain:0.##} sensitivity={MouseGain:0.##} invert={InvertMouse} fov={FieldOfView:0.##}"));
+                $"INI settings: sound={SoundGain:0.##} music={MusicGain:0.##} sensitivity={MouseGain:0.##} invert={InvertMouse} fov={FieldOfView:0.##} dollyZoom={DollyZoomCamera}"));
         }
+
+        internal static string InputBinding(string name) => user.Get("Engine.Input", name, "");
 
         internal static string ConfigDirectory()
         {
@@ -98,6 +116,23 @@ namespace Hp2.Player
         internal static void SetAutoAim(bool value)
         {
             if (Save(user, Pawn, ("MyAutoAim", value ? "1" : "0"))) AutoAim = value;
+        }
+
+        internal static void SetKeyboardLook(bool value)
+        {
+            if (Save(user, Pawn, ("bEnableKBMove", value.ToString()))) KeyboardLook = value;
+        }
+
+        internal static bool SetAutoCenterCamera(bool value)
+        {
+            if (!Save(user, "HGame.Harry", ("bAutoCenterCamera", value.ToString()))) return false;
+            AutoCenterCamera = value;
+            return true;
+        }
+
+        internal static void SetDollyZoomCamera(bool value)
+        {
+            if (Save(user, "HGame.Harry", ("bDollyZoomCamera", value.ToString()))) DollyZoomCamera = value;
         }
 
         internal static void SetFieldOfView(float value)

@@ -1,0 +1,118 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave75-difficulty-new-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave75-difficulty-new-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave75-difficulty-new-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.072 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.332100 ms
+Campaign build 2026-12-10 21:04:18 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90 dollyZoom=False
+BSP lighting: 4954 mapped surfaces, 1024x512 atlas, 268949 shadow bytes
+MOUNT limit=2.4511
+Can not play a disabled audio source
+Peeves Peeves1 loaded in Annoyance mode
+Spongify pads loaded: 9, destinations 9
+Loaded campaign slot 6: Grandstaircase_hub.unr
+Diffindo obstacles loaded: 1
+MECH MAP Grandstaircase_hub.unr state=GState100
+MECH CMD wait .30 pos=(-152.20, 30.47, -49.10)
+Peeves Peeves1 AnnoyanceTaunt pos=(-9.191, 7.162, -9.990)
+MECH CMD pos pos=(-152.20, 30.35, -49.10)
+MECH POS (-152.200, 30.348, -49.100) ground=True
+MECH CMD gnomes pos=(-152.20, 30.35, -49.10)
+MECH GNOME GNOME1 pos=(-149.898, 29.769, -49.009) motion=Grounded knocked=False stage=Falling velocity=(0.000, 0.000, 0.000) active=True
+MECH CMD gnomeview GNOME1 pos=(-152.20, 30.35, -49.10)
+MECH LOOKAT (-149.96, 29.77, -49.04) yaw=88.4 pitch=-41.3
+MECH CMD shot before pos=(-152.20, 30.35, -49.10)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-xnv1wy37\before.png
+MECH CMD aimhold pos=(-152.20, 30.35, -49.10)
+CURSORFX lock at (-150.58, 30.32, -49.05) rate=60
+CURSOR locked GNOME1 at (-153.12, 32.56, -49.13) -> (0.75, -0.66, 0.02)
+MECH CMD gnomeview GNOME1 pos=(-152.20, 30.35, -49.10)
+MECH LOOKAT (-150.13, 29.77, -49.11) yaw=90.4 pitch=-43.7
+MECH CMD aimrelease pos=(-152.20, 30.35, -49.10)
+MECH CMD wait .28 pos=(-152.20, 30.35, -49.10)
+CURSORFX hidden
+ACTOR TALK source=-52686 cue=AllDialog.PC_Hry_SpellCast_02c played replacing=False spatial=True
+WAND AUDIO type=13 effect=Magic_sfx.cast_Flipendo played=True talk=PC_Hry_SpellCast_02c spoke=True gain=0.75 radiusUU=1600
+Gnome Flipendo knockdown GNOME1, lives=1
+CURSOR free at (-153.17, 32.67, -49.09) -> (0.72, -0.69, 0.00)
+MECH CMD gnomes pos=(-152.20, 30.35, -49.10)
+MECH GNOME GNOME1 pos=(-150.354, 30.421, -49.596) motion=Flipendo knocked=True stage=Falling velocity=(4.517, 4.833, -1.215) active=True
+MECH CMD shot push pos=(-152.20, 30.35, -49.10)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-xnv1wy37\push.png
+MECH CMD wait .52 pos=(-152.20, 30.35, -49.10)
+Pig Pig0 played Critters_sfx.Pig_snort07
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+MECH CMD gnomes pos=(-152.20, 30.35, -49.10)
+MECH GNOME GNOME1 pos=(-148.398, 31.025, -49.669) motion=Flipendo knocked=True stage=Falling velocity=(1.651, -2.753, 1.651) active=True
+MECH CMD shot down pos=(-152.20, 30.35, -49.10)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-xnv1wy37\down.png
+MECH CMD npc GNOME1 1.0 pos=(-152.20, 30.35, -49.10)
+MECH NPC target GNOME1 at=(-148.343, 30.926, -49.613)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+Gnome downbreath GNOME1
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+Harry picked up gnome GNOME1
+MECH NPC finish GNOME1 player=(-147.837, 30.348, -48.987) grounded=True
+MECH CMD wait .3 pos=(-147.84, 30.35, -48.99)
+MECH WAIT health=100 pos=(-147.82, 30.35, -48.97)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+MECH CMD pos pos=(-147.79, 30.35, -48.94)
+MECH POS (-147.787, 30.348, -48.937) ground=True
+MECH CMD gnomes pos=(-147.79, 30.35, -48.94)
+MECH GNOME GNOME1 pos=(-147.074, 30.696, -49.018) motion=Held knocked=True stage=FirstRest velocity=(0.000, 0.000, 0.000) active=True
+MECH CMD gnomeview GNOME1 pos=(-147.79, 30.35, -48.94)
+MECH LOOKAT (-147.07, 30.69, -49.02) yaw=96.5 pitch=-55.7
+MECH CMD shot carry pos=(-147.79, 30.35, -48.94)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-xnv1wy37\carry.png
+MECH CMD lookat -150.26387 29.972 -52.077782 pos=(-147.79, 30.35, -48.94)
+MECH LOOKAT (-150.26, 29.97, -52.08) yaw=-141.7 pitch=-23.9
+MECH CMD aimhold pos=(-147.79, 30.35, -48.94)
+MECH CMD wait .32 pos=(-147.79, 30.35, -48.94)
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+Harry threw gnome GNOME1 from (-147.355, 30.656, -49.426) velocity=(-5.817, 1.884, -5.304)
+MECH CMD aimrelease pos=(-147.79, 30.35, -48.94)
+MECH CMD shot throw pos=(-147.79, 30.35, -48.94)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-xnv1wy37\throw.png
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+MECH CMD wait .7 pos=(-147.79, 30.35, -48.94)
+Peeves Peeves1 AnnoyanceLeave pos=(-9.191, 7.162, -9.990)
+Gnome downbreath GNOME1
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+MECH CMD gnomes pos=(-147.79, 30.35, -48.94)
+MECH GNOME GNOME1 pos=(-148.426, 29.515, -50.396) motion=Grounded knocked=True stage=FirstRest velocity=(0.000, 0.000, 0.000) active=True
+MECH CMD shot reward pos=(-147.79, 30.35, -48.94)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-xnv1wy37\reward.png
+MECH CMD beans pos=(-147.79, 30.35, -48.94)
+MECH BEANS 0
+MECH CMD stop pos=(-147.79, 30.35, -48.94)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

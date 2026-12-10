@@ -1,0 +1,25 @@
+wait .80
+pos
+targets gargoyle4
+lookat 45.522 -10.007 -27.994
+wait .32
+lumosprobe unlit
+aimhold
+wait .42
+wandstate
+shot wand-locked
+aimrelease
+wait .64
+wandstate
+lumosprobe cast-active
+tp 23.0175 -11.9100 -5.4901
+lookat 26.6096 -10.5410 -9.0822
+wait .10
+lookat 26.6096 -10.5410 -9.0822
+wait .40
+pos
+lumosprobe hearing-station
+shot willow-hearing-station
+wait 2.10
+lumosprobe end
+stop

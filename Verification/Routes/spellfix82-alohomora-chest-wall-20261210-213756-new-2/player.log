@@ -1,0 +1,105 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave82-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave82-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave82-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.074 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.334500 ms
+Campaign build 2026-12-10 21:35:19 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 3059 mapped surfaces, 512x512 atlas, 112116 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 4, destinations 4
+Loaded campaign slot 6: Ch7Gryffindor.unr
+Diffindo obstacles loaded: 13
+MECH MAP Ch7Gryffindor.unr state=GState180
+MECH CMD wait .85 pos=(-1.78, 40.09, 5.08)
+Pickup HUD wall handoff Jellybean18
+Collected Ch7Gryffindor/Jellybean17, beans=1
+Collected Ch7Gryffindor/Jellybean18, beans=2
+MECH CMD learn 1 pos=(-1.78, 40.09, 5.08)
+MECH LEARN 1
+MECH CMD tp -2.129380 57.970100 19.059883 pos=(-1.78, 40.09, 5.08)
+MECH CMD wait .70 pos=(-2.13, 57.97, 19.06)
+MECH CMD lookat -1.172672 58.255970 21.369583 pos=(-2.13, 57.97, 19.06)
+MECH LOOKAT (-1.17, 58.26, 21.37) yaw=22.5 pitch=-24.0
+MECH CMD wait .23 pos=(-2.13, 57.97, 19.06)
+MECH CMD lookat -1.172672 58.255970 21.369583 pos=(-2.13, 57.97, 19.06)
+MECH LOOKAT (-1.17, 58.26, 21.37) yaw=22.5 pitch=-24.0
+MECH CMD wait .4 pos=(-2.13, 57.97, 19.06)
+MECH WAIT health=100 pos=(-2.13, 57.97, 19.06)
+MECH CMD pos pos=(-2.13, 57.97, 19.06)
+MECH POS (-2.129, 57.970, 19.060) ground=True
+MECH CMD targets chestbronze0 pos=(-2.13, 57.97, 19.06)
+MECH TARGET chestbronze0 (-1.17, 57.60, 21.37)
+MECH CMD shot chest-closed pos=(-2.13, 57.97, 19.06)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-7qdwil90\chest-closed.png
+MECH CMD aimhold pos=(-2.13, 57.97, 19.06)
+CURSORFX lock at (-1.20, 58.29, 21.30) rate=60
+CURSOR locked chestbronze0 at (-3.27, 60.69, 16.32) -> (0.35, -0.41, 0.84)
+MECH CMD wait .32 pos=(-2.13, 57.97, 19.06)
+MECH CMD wandstate pos=(-2.13, 57.97, 19.06)
+MECH WAND phase=Aiming lock=chestbronze0 launches=0
+MECH CURSOR mode=lock live=22 origin=(-1.173, 57.596, 21.370) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=31 origin=(-1.890, 59.164, 18.160)
+MECH CMD shot chest-locked pos=(-2.13, 57.97, 19.06)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-7qdwil90\chest-locked.png
+MECH CMD aimrelease pos=(-2.13, 57.97, 19.06)
+MECH CMD wait 6.4 pos=(-2.13, 57.97, 19.06)
+CURSORFX hidden
+ACTOR TALK source=-13790 cue=AllDialog.PC_Hry_SpellCast_01b played replacing=False spatial=True
+WAND AUDIO type=1 effect=Magic_sfx.cast_Alohomora played=True talk=PC_Hry_SpellCast_01b spoke=True gain=0.75 radiusUU=1600
+Spell 1 hit chestbronze0 (Chest)
+CURSOR free at (-3.27, 60.69, 16.32) -> (0.35, -0.41, 0.84)
+MECH WAIT health=100 pos=(-2.13, 57.97, 19.06)
+Dropped item chestbronze0/0 (BlueJellyBean) requested=(-1.173, 58.612, 21.370) placed=(-1.173, 58.612, 21.370)
+Dropped item chestbronze0/1 (GreenJellyBean) requested=(-1.110, 58.612, 20.936) placed=(-1.110, 58.612, 20.936)
+MECH WAIT health=100 pos=(-2.13, 57.97, 19.06)
+Dropped item chestbronze0/2 (BlueJellyBean) requested=(-1.733, 58.612, 21.337) placed=(-1.733, 58.612, 21.337)
+Collected Ch7Gryffindor/chestbronze0/0, beans=3
+Dropped item chestbronze0/3 (RedBlackStripeBean) requested=(-0.712, 58.612, 21.456) placed=(-0.866, 58.612, 21.456)
+Collected Ch7Gryffindor/chestbronze0/1, beans=4
+Dropped item chestbronze0/4 (SpottedJellyBean) requested=(-1.673, 58.612, 20.827) placed=(-1.673, 58.612, 20.827)
+Collected Ch7Gryffindor/chestbronze0/2, beans=5
+Dropped item chestbronze0/5 (GreenJellyBean) requested=(-0.602, 58.612, 20.945) placed=(-0.866, 58.612, 20.945)
+Dropped item chestbronze0/6 (GreenJellyBean) requested=(-2.093, 58.612, 21.196) placed=(-2.093, 58.612, 21.196)
+MECH WAIT health=100 pos=(-2.13, 57.97, 19.06)
+Collected Ch7Gryffindor/chestbronze0/4, beans=6
+Dropped item chestbronze0/7 (GreenJellyBean) requested=(-0.116, 58.612, 21.031) placed=(-0.866, 58.612, 21.031)
+Collected Ch7Gryffindor/chestbronze0/6, beans=7
+MECH CMD wandstate pos=(-2.13, 57.97, 19.06)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=0 origin=(-1.173, 57.596, 21.370) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP absent
+MECH CMD shot chest-ejected pos=(-2.13, 57.97, 19.06)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-7qdwil90\chest-ejected.png
+MECH CMD wait .3 pos=(-2.13, 57.97, 19.06)
+MECH CMD stop pos=(-2.13, 57.97, 19.06)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

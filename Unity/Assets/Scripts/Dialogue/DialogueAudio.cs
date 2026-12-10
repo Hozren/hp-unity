@@ -8,6 +8,7 @@ namespace Hp2.Dialogue
     {
         public readonly short[] Samples;
         public readonly int SampleRate, Channels;
+        internal byte[] MouthAmplitude { get; private set; }
 
         private DialogueAudio(short[] samples, int rate, int channels)
         {
@@ -16,7 +17,9 @@ namespace Hp2.Dialogue
             Channels = channels;
         }
 
-        public static DialogueAudio Read(UnrealPackage package, PackageExport sound)
+        public static DialogueAudio Read(UnrealPackage package, PackageExport sound) => Read(package, sound, false);
+
+        internal static DialogueAudio Read(UnrealPackage package, PackageExport sound, bool readMouthAmplitude)
         {
             if (!package.ClassName(sound).Equals("Sound", StringComparison.OrdinalIgnoreCase))
                 throw new InvalidDataException("Expected Sound export");
@@ -30,10 +33,34 @@ namespace Hp2.Dialogue
                 int bytes = UnrealPackage.Compact(r);
                 if (bytes < 0 || end != r.BaseStream.Position + bytes || end > r.BaseStream.Length)
                     throw new InvalidDataException("Invalid sound data range");
-                if (format == 0 || format == 2) return ReadWave(r, end);
-                if (format != 1 || channels != 1 || rate <= 0) throw new NotSupportedException("Unknown dialog audio encoding");
-                return new DialogueAudio(ReadXa(r, bytes), rate, 1);
+                DialogueAudio audio;
+                if (format == 0 || format == 2) audio = ReadWave(r, end);
+                else
+                {
+                    if (format != 1 || channels != 1 || rate <= 0)
+                        throw new NotSupportedException("Unknown dialog audio encoding");
+                    audio = new DialogueAudio(ReadXa(r, bytes), rate, 1);
+                }
+                if (readMouthAmplitude) audio.MouthAmplitude = ReadMouthAmplitude(r, end, sound.SerialOffset);
+                return audio;
             }
+        }
+
+        private static byte[] ReadMouthAmplitude(BinaryReader reader, long audioEnd, int serialOffset)
+        {
+            var stream = reader.BaseStream;
+            if (stream.Length - audioEnd < 5) return null;
+            stream.Position = audioEnd;
+            long lastSample = (long)reader.ReadInt32() - serialOffset;
+            int count;
+            try { count = UnrealPackage.Compact(reader); }
+            catch (Exception error) when (error is EndOfStreamException ||
+                error is InvalidDataException || error is OverflowException)
+            {
+                return null;
+            }
+            if (count <= 0 || count != lastSample + 1 - stream.Position || lastSample >= stream.Length) return null;
+            return reader.ReadBytes(count);
         }
 
         private static readonly int[] CoefficientA = { 0, 240, 460, 392 };

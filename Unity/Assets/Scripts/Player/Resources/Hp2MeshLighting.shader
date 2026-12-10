@@ -31,7 +31,7 @@ Shader "HP2/MeshLighting"
 
             sampler2D _MainTex;
             float _Masked, _SurfaceUnlit, _UnlitIntensity, _ActorOpacity;
-            float4 _ZoneAmbient, _Specular, _Hp2WandLight, _Hp2WandColor;
+            float4 _ZoneAmbient, _Specular, _Hp2WandLight, _Hp2WandColor, _Hp2WandSubject;
             float4 _SourcePosition[3], _SourceColor[3], _SourceDirection[3];
 
             struct MeshInput
@@ -97,8 +97,26 @@ Shader "HP2/MeshLighting"
                     float falloff = saturate((_SourcePosition[i].w - dist) * _SourceColor[i].w);
                     lighting = max(lighting + _SourceColor[i].rgb * falloff * amount, 0);
                 }
-                float attenuation = saturate((_Hp2WandLight.w - distance(p, _Hp2WandLight.xyz)) * _Hp2WandColor.w);
-                o.light = saturate(lighting + attenuation * _Hp2WandColor.rgb);
+                float3 actorOrigin = _Hp2WandSubject.w > 0 ? _Hp2WandSubject.xyz : unity_ObjectToWorld._m03_m13_m23;
+                float3 actorOffset = actorOrigin - _Hp2WandLight.xyz;
+                // Registered skeletal meshes already passed the actor light collector.
+                bool weightedMesh = _Hp2WandSubject.w > 1;
+                if (_Hp2WandLight.w > 0 && _Hp2WandSubject.w >= 0 && _SurfaceUnlit <= 0 &&
+                    (weightedMesh || dot(actorOffset, actorOffset) <= _Hp2WandLight.w * _Hp2WandLight.w * (1.0 - 5.0 / 256.0)))
+                {
+                    float3 ray = _Hp2WandLight.xyz - p;
+                    float dist = length(ray);
+                    float3 dir = ray / max(.00001, dist);
+                    float cosine = dot(n, dir);
+                    if (abs(scale - .7) < .00001) cosine = (cosine+1)*(cosine+1) - 1.5;
+                    float amount = max(2 * scale * cosine, 0);
+                    float reflected = max(dot(reflect(-dir, n), view), 0);
+                    amount += specular * max(reflected * reflected - cutoff, 0);
+                    float attenuation = saturate((_Hp2WandLight.w - dist) * _Hp2WandColor.w);
+                    float meshWeight = weightedMesh ? _Hp2WandSubject.w - 1 : 1;
+                    lighting += meshWeight * amount * attenuation * _Hp2WandColor.rgb;
+                }
+                o.light = saturate(lighting);
                 return o;
             }
 
@@ -111,7 +129,8 @@ Shader "HP2/MeshLighting"
                 if (_BrushSeamWeight > 0)
                 {
                     float2 lightUv = clamp(i.seamUv, i.seamBounds.xy, i.seamBounds.zw);
-                    float attenuation = saturate((_Hp2WandLight.w - distance(i.world, _Hp2WandLight.xyz)) * _Hp2WandColor.w);
+                    float attenuation = _Hp2WandSubject.w >= 0 && _SurfaceUnlit <= 0
+                        ? saturate((_Hp2WandLight.w - distance(i.world, _Hp2WandLight.xyz)) * _Hp2WandColor.w) : 0;
                     float3 bakedColor = texel.rgb * (2 * tex2D(_BspLight, lightUv).rgb + attenuation * _Hp2WandColor.rgb);
                     dynamicColor = lerp(dynamicColor, bakedColor, _BrushSeamWeight);
                 }

@@ -1,0 +1,24 @@
+wait .35
+pos
+lookat -22.3147 -.3023 -21.1853
+aimhold
+wait .42
+wandstate
+aimrelease
+wait 1.02
+wandstate
+shot before-herd
+herdfrog ChocolateFrog4 -22.00 -21.40
+pos
+shot after-herd
+lookat -22.3147 -.3023 -21.1853
+aimhold
+wait .42
+wandstate
+shot after-aim
+save
+aimrelease
+wait 7.5
+wandstate
+shot after-cast
+stop

@@ -29,8 +29,19 @@ namespace Hp2.Preview
         private int bumpOpeningSound, bumpClosingSound, bumpOpenedSound, bumpClosedSound;
         private MapSoundEffects bumpSounds;
         private AudioSource bumpSpeaker;
+        private EventAudio eventAudio;
+        private static readonly bool VerifySounds =
+            System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "--verify-scenes") >= 0;
         private HashSet<string> controlSources;
         private float closeAt = float.PositiveInfinity, stay;
+
+        private sealed class EventAudio
+        {
+            internal string Open, Close, Opened, Closed, Ambient, Fail;
+            internal float Gain, Pitch, Radius;
+            internal AudioSource Cues, Movement;
+            internal bool Pending, OpeningMoved;
+        }
 
         [System.Serializable] private sealed class Saved
         {
@@ -38,7 +49,7 @@ namespace Hp2.Preview
             public Quaternion rotation;
             public int target, closingFromKey;
             public float progress, delay, close;
-            public bool used, opening, playerTouching;
+            public bool used, opening, playerTouching, eventSoundPending;
             public List<string> controlSources;
         }
         private MapMoverAttachments Attachments => attachments ??= transform.parent.GetComponent<MapMoverAttachments>();
@@ -50,6 +61,7 @@ namespace Hp2.Preview
                 target=targetKey, progress=progress, closingFromKey=closingFromKey, delay=Mathf.Max(0, startAt-Time.time),
                 close=float.IsPositiveInfinity(closeAt) ? -1 : Mathf.Max(0,closeAt-Time.time), used=used, opening=opening,
                 playerTouching=Time.frameCount - lastPlayerBump <= 1,
+                eventSoundPending=eventAudio?.Pending == true,
                 controlSources=controlSources == null ? null : new List<string>(controlSources) });
         }
         public void RestoreCheckpoint(string data)
@@ -63,6 +75,14 @@ namespace Hp2.Preview
             lastPlayerBump = saved.playerTouching ? Time.frameCount : -2;
             controlSources?.Clear();
             if (saved.controlSources != null) controlSources?.UnionWith(saved.controlSources);
+            if (eventAudio == null) return;
+            StopEventMovementSound();
+            eventAudio.Pending = saved.eventSoundPending || (Moving && saved.delay > 0f);
+            if (Moving && !eventAudio.Pending && (!Attachments || !Attachments.IsPassive(transform)))
+            {
+                eventAudio.OpeningMoved = opening && OpeningChangesPose();
+                StartEventMovementSound();
+            }
         }
 
 
@@ -84,6 +104,7 @@ namespace Hp2.Preview
             if (string.Equals(props.InitialState, "TriggerControl", System.StringComparison.OrdinalIgnoreCase))
                 mover.controlSources = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
             mover.loop = map.ClassName(actor) == "LoopMover";
+            if (!mover.loop && !mover.bumpToOpen) mover.ConfigureEventAudio(map, props);
             mover.loopCanToggle = props.LoopCanToggle;
             mover.once = props.OnceOnly;
             mover.stay = props.StayOpenTime;
@@ -144,6 +165,83 @@ namespace Hp2.Preview
             bumpSounds.PlayAt(bumpSpeaker, reference);
         }
 
+        private void ConfigureEventAudio(UnrealPackage package, ActorProperties props)
+        {
+            string Key(int reference) => MapSoundEffects.ImportedSoundKey(package, reference);
+            var mover = props.Elevator;
+            var audio = new EventAudio
+            {
+                Open = Key(props.OpeningSound),
+                Close = Key(mover.ClosingSound),
+                Opened = Key(mover.OpenedSound),
+                Closed = Key(mover.ClosedSound),
+                Ambient = Key(mover.AmbientMove),
+                Fail = Key(mover.FailSound),
+                Gain = mover.MoverVolume / 128f,
+                Pitch = mover.MoverPitch / 64f,
+                Radius = mover.MoverRadius * .0254f,
+            };
+            if (audio.Open != null || audio.Close != null || audio.Opened != null ||
+                audio.Closed != null || audio.Ambient != null || audio.Fail != null)
+                eventAudio = audio;
+        }
+
+        private bool OpeningChangesPose()
+        {
+            // InterpolateEnd chains the remaining keys. The final interpolation owns OldPos/OldRot.
+            int previous = lastKey - 1;
+            var start = progress <= previous
+                ? new Pose(basePosition + positions[previous], Quaternion.Euler(baseRotation + rotations[previous]))
+                : Attachments ? Attachments.NativePose(transform) : new Pose(transform.localPosition, transform.localRotation);
+            return start.position != basePosition + positions[lastKey] ||
+                start.rotation != Quaternion.Euler(baseRotation + rotations[lastKey]);
+        }
+
+        private void StartEventMovementSound()
+        {
+            if (eventAudio.Ambient == null) return;
+            var sounds = transform.parent.GetComponent<MapSoundEffects>();
+            if (!sounds) return;
+            eventAudio.Movement ??= MapSoundEffects.CreateActorSoundSource(gameObject);
+            bool played = sounds.PlayMoverSound(eventAudio.Movement, eventAudio.Ambient, eventAudio.Gain,
+                eventAudio.Pitch, eventAudio.Radius, loop: true);
+            TraceEventSound("ambient-start", eventAudio.Ambient, played);
+        }
+
+        private void StopEventMovementSound()
+        {
+            if (!eventAudio.Movement || !eventAudio.Movement.clip) return;
+            eventAudio.Movement.Stop();
+            eventAudio.Movement.clip = null;
+            TraceEventSound("ambient-stop", eventAudio.Ambient, true);
+        }
+
+        private void EventCue(string stage, string key)
+        {
+            if (key == null) return;
+            var sounds = transform.parent.GetComponent<MapSoundEffects>();
+            if (!sounds) return;
+            eventAudio.Cues ??= MapSoundEffects.CreateActorSoundSource(gameObject);
+            bool played = sounds.PlayMoverSound(eventAudio.Cues, key, eventAudio.Gain, eventAudio.Pitch,
+                eventAudio.Radius, loop: false);
+            TraceEventSound(stage, key, played);
+        }
+
+        private void TraceEventSound(string stage, string key, bool played)
+        {
+            if (VerifySounds)
+                Debug.Log(System.FormattableString.Invariant(
+                    $"MOVER AUDIO {name} ({EventTag}) stage={stage} cue={key} played={played} gain={eventAudio.Gain:F4} pitch={eventAudio.Pitch:F4} radius={eventAudio.Radius:F4} time={Time.time:F4}"));
+        }
+
+        private void FinishEventSounds()
+        {
+            StopEventMovementSound();
+            if (!opening) EventCue("closed", eventAudio.Closed);
+            else if (eventAudio.OpeningMoved) EventCue("opened", eventAudio.Opened);
+            else EventCue("fail", eventAudio.Fail);
+        }
+
         public void Trigger(string touchSource = null)
         {
             if (Attachments && Attachments.IsPassive(transform)) return;
@@ -163,7 +261,8 @@ namespace Hp2.Preview
                 if (opening && progress == targetKey) targetKey++;
                 return;
             }
-            if ((once && used) || (timed && opening)) return;
+            // TriggerOpenTimed disables its trigger until closing interpolation completes.
+            if ((once && used) || (timed && (opening || (!bumpToOpen && Moving)))) return;
             used = true;
             BeginMove(!opening, delay);
         }
@@ -183,6 +282,7 @@ namespace Hp2.Preview
             if (!opening) closingFromKey = Mathf.CeilToInt(progress);
             startAt = Time.time + wait;
             if (bumpToOpen) BumpSound(opening ? bumpOpeningSound : bumpClosingSound);
+            if (eventAudio != null) eventAudio.Pending = true;
         }
 
         private void Update()
@@ -195,9 +295,18 @@ namespace Hp2.Preview
                 closingFromKey = Mathf.CeilToInt(progress);
                 closeAt = float.PositiveInfinity;
                 if (bumpToOpen) BumpSound(bumpClosingSound);
+                if (eventAudio != null) eventAudio.Pending = true;
             }
             if (Time.time < startAt) return;
             float target = targetKey;
+            if (eventAudio?.Pending == true)
+            {
+                eventAudio.Pending = false;
+                eventAudio.OpeningMoved = opening && OpeningChangesPose();
+                EventCue(opening ? "opening" : "closing", opening ? eventAudio.Open : eventAudio.Close);
+                StartEventMovementSound();
+                if (progress == target) FinishEventSounds();
+            }
             if (progress == target) return;
             bool carry = Attachments ? Attachments.TryGetCarriedRider(transform, player, surface, out var position)
                 : PreviewMovement.TryGetPlatformContact(player, surface, out position);
@@ -234,6 +343,7 @@ namespace Hp2.Preview
                 }
                 return;
             }
+            if (eventAudio != null && progress == target) FinishEventSounds();
             if (progress == lastKey)
             {
                 if (timed && !once) closeAt = Time.time + stay;

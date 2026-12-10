@@ -1,0 +1,227 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave10-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave10-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave10-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.073 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.336100 ms
+Campaign build 2026-12-10 14:08:45 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90
+BSP lighting: 3125 mapped surfaces, 1024x512 atlas, 702544 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+Opened campaign map Grounds_hub.unr in GState080
+Diffindo obstacles loaded: 7
+MECH MAP Grounds_hub.unr state=GState080
+MECH CMD wait 0.5 pos=(-58.70, 1.78, 1.96)
+NPC spawn CreatureGenerator5 CreatureGenerator5_GOldMaleSly2_0 class=GOldMaleSly2 at=(-66.458, 4.470, -1.599)
+Scene check Grounds_hub #1 start LevelStart_GroundsHub_GState080.int frame=3 time=0.35 state=GState080 playerCaptures=0
+Level-start cutscene LevelStart_GroundsHub_GState080.int
+Scene check Grounds_hub #2 start 08020GoToHerb2.int frame=3 time=0.35 state=GState080 playerCaptures=0
+Level-start cutscene 08020GoToHerb2.int
+Scene check Grounds_hub #2 finish 08020GoToHerb2.int frame=3 time=0.35 state=GState080 playerCaptures=0
+Scene check Grounds_hub #1 finish LevelStart_GroundsHub_GState080.int frame=3 time=0.35 state=GState080 playerCaptures=0
+Pig Pig2 played Critters_sfx.Pig_snort06
+MECH CMD tp 3.58 3.10 -80.87 pos=(-58.70, 2.31, 1.96)
+MECH CMD trigger SpellLessonTrigger pos=(3.58, 3.10, -80.87)
+Started spell lesson SpellLessonTrigger with 33 spline points
+MECH TRIGGER SpellLessonTrigger
+MECH CMD wait 3.4 pos=(3.58, 3.10, -80.87)
+Pig Pig3 played Critters_sfx.Pig_snort06
+Pig Pig1 played Critters_sfx.Pig_snort08
+Hedwig Hedwig0 follows HedwigSpline: InterpolationPoint0 -> InterpolationPoint1
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson dialogue PC_Spr_HerbDiffTeach_03 speaker ProfSprout0 t=3.537 wait=4.059
+MECH CMD shot professor-line pos=(3.58, 3.10, -80.87)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-lesson-sn9j_urw\professor-line.png
+MECH CMD wait 16.6 pos=(3.58, 3.10, -80.87)
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson dialogue PC_Spr_HerbDiffTeach_13 speaker ProfSprout0 t=7.604 wait=4.018
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson dialogue PC_Spr_HerbDiffTeach_11 speaker ProfSprout0 t=11.637 wait=5.632
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson dialogue PC_Spr_HerbDiffTeach_12 speaker ProfSprout0 t=17.270 wait=7.376
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Hedwig Hedwig0 reached InterpolationPoint1 at (-41.86, 21.80, -46.63)
+MECH CMD shot lesson-20s pos=(3.58, 3.10, -80.87)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-lesson-sn9j_urw\lesson-20s.png
+MECH CMD wait 6.0 pos=(3.58, 3.10, -80.87)
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+NPC spawn CreatureGenerator5 CreatureGenerator5_GOldMaleHuf1_1 class=GOldMaleHuf1 at=(-66.458, 4.470, -1.599)
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson dialogue PC_Spr_HerbDiffTeach_20 speaker ProfSprout0 t=24.654 wait=2.073
+Spell lesson SpellLessonTrigger round 1 requires 9 arrows
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+MECH CMD shot lesson-26s pos=(3.58, 3.10, -80.87)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-lesson-sn9j_urw\lesson-26s.png
+MECH CMD wait 6.0 pos=(3.58, 3.10, -80.87)
+Spell lesson lap 1/1 duration=7.245 t=26.737
+Music playing sm_bur_playful_01_loopedit (loop=True, volume=0.00, isPlaying=True)
+Spell lesson arrow SpellLessonInterpolationPoint8 miss round=1 lap=1 elapsed=0.783
+Gnome collected bean, held=1
+Spell lesson arrow SpellLessonInterpolationPoint3 miss round=1 lap=1 elapsed=1.233
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint10 miss round=1 lap=1 elapsed=1.600
+Gnome collected bean, held=2
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint17 miss round=1 lap=1 elapsed=3.267
+Spell lesson arrow SpellLessonInterpolationPoint18 miss round=1 lap=1 elapsed=3.600
+Gnome collected bean, held=3
+Spell lesson arrow SpellLessonInterpolationPoint5 miss round=1 lap=1 elapsed=3.950
+Gnome collected bean, held=4
+Gnome collected bean, held=5
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint25 miss round=1 lap=1 elapsed=5.383
+Spell lesson arrow SpellLessonInterpolationPoint26 miss round=1 lap=1 elapsed=5.750
+Gnome collected bean, held=6
+MECH CMD shot lesson-32s pos=(3.58, 3.10, -80.87)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-lesson-sn9j_urw\lesson-32s.png
+MECH CMD wait 79 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint27 miss round=1 lap=1 elapsed=6.100
+Gnome collected bean, held=7
+Gnome collected bean, held=8
+Spell lesson dialogue PC_Spr_HerbDiffTeach_29 speaker ProfSprout0 t=33.988 wait=2.047
+Spell lesson lap 1/2 duration=7.245 t=33.988
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint8 miss round=1 lap=2 elapsed=0.783
+Spell lesson arrow SpellLessonInterpolationPoint3 miss round=1 lap=2 elapsed=1.233
+Spell lesson arrow SpellLessonInterpolationPoint10 miss round=1 lap=2 elapsed=1.600
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson dialogue PC_Spr_HerbDiffTeach_04 speaker ProfSprout0 t=36.921 wait=2.007
+Spell lesson arrow SpellLessonInterpolationPoint17 miss round=1 lap=2 elapsed=3.267
+Spell lesson arrow SpellLessonInterpolationPoint18 miss round=1 lap=2 elapsed=3.600
+Spell lesson arrow SpellLessonInterpolationPoint5 miss round=1 lap=2 elapsed=3.950
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint25 miss round=1 lap=2 elapsed=5.383
+Spell lesson arrow SpellLessonInterpolationPoint26 miss round=1 lap=2 elapsed=5.750
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint27 miss round=1 lap=2 elapsed=6.100
+Spell lesson dialogue PC_Spr_HerbDiffTeach_29 speaker ProfSprout0 t=41.238 wait=2.047
+Spell lesson lap 1/3 duration=7.245 t=41.238
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint8 miss round=1 lap=3 elapsed=0.783
+Spell lesson arrow SpellLessonInterpolationPoint3 miss round=1 lap=3 elapsed=1.233
+NPC spawn CreatureGenerator5 CreatureGenerator5_GOldMaleSly2_2 class=GOldMaleSly2 at=(-66.458, 4.470, -1.599)
+Spell lesson arrow SpellLessonInterpolationPoint10 miss round=1 lap=3 elapsed=1.600
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint17 miss round=1 lap=3 elapsed=3.267
+Spell lesson arrow SpellLessonInterpolationPoint18 miss round=1 lap=3 elapsed=3.600
+Spell lesson arrow SpellLessonInterpolationPoint5 miss round=1 lap=3 elapsed=3.950
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint25 miss round=1 lap=3 elapsed=5.383
+Spell lesson arrow SpellLessonInterpolationPoint26 miss round=1 lap=3 elapsed=5.750
+Spell lesson arrow SpellLessonInterpolationPoint27 miss round=1 lap=3 elapsed=6.100
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson dialogue PC_Spr_HerbDiffTeach_29 speaker ProfSprout0 t=48.488 wait=2.047
+Spell lesson lap 1/4 duration=7.245 t=48.488
+Spell lesson arrow SpellLessonInterpolationPoint8 miss round=1 lap=4 elapsed=0.783
+Spell lesson arrow SpellLessonInterpolationPoint3 miss round=1 lap=4 elapsed=1.233
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint10 miss round=1 lap=4 elapsed=1.600
+Spell lesson dialogue PC_Spr_HerbDiffTeach_04 speaker ProfSprout0 t=51.421 wait=2.007
+Spell lesson arrow SpellLessonInterpolationPoint17 miss round=1 lap=4 elapsed=3.267
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint18 miss round=1 lap=4 elapsed=3.600
+Spell lesson arrow SpellLessonInterpolationPoint5 miss round=1 lap=4 elapsed=3.950
+Spell lesson arrow SpellLessonInterpolationPoint25 miss round=1 lap=4 elapsed=5.383
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint26 miss round=1 lap=4 elapsed=5.750
+Spell lesson arrow SpellLessonInterpolationPoint27 miss round=1 lap=4 elapsed=6.100
+Spell lesson dialogue PC_Spr_HerbDiffTeach_30 speaker ProfSprout0 t=55.738 wait=1.400
+Spell lesson lap 1/5 duration=7.245 t=55.738
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint8 miss round=1 lap=5 elapsed=0.783
+Spell lesson arrow SpellLessonInterpolationPoint3 miss round=1 lap=5 elapsed=1.233
+Spell lesson arrow SpellLessonInterpolationPoint10 miss round=1 lap=5 elapsed=1.600
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint17 miss round=1 lap=5 elapsed=3.267
+Spell lesson arrow SpellLessonInterpolationPoint18 miss round=1 lap=5 elapsed=3.600
+Spell lesson arrow SpellLessonInterpolationPoint5 miss round=1 lap=5 elapsed=3.950
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson arrow SpellLessonInterpolationPoint25 miss round=1 lap=5 elapsed=5.383
+Spell lesson arrow SpellLessonInterpolationPoint26 miss round=1 lap=5 elapsed=5.750
+Spell lesson arrow SpellLessonInterpolationPoint27 miss round=1 lap=5 elapsed=6.100
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson dialogue PC_Spr_HerbDiffTeach_28 speaker ProfSprout0 t=62.988 wait=3.697
+Spell lesson SpellLessonTrigger round 1: 0/9
+Music playing sm_bur_PlayfulFail_01 (loop=True, volume=0.00, isPlaying=True)
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+MECH WAIT health=100 pos=(3.58, 3.10, -80.87)
+Spell lesson result fade t=66.688
+Spell lesson SpellLessonTrigger learned 19, emitting 08060HerbDiffEnd
+Scene check Grounds_hub #3 start 08060HerbDiffEnd.int frame=3996 time=67.19 state=GState080 playerCaptures=0
+MECH CMD wait 0.3 pos=(3.58, 3.10, -80.87)
+Scene 08060HerbDiffEnd.int waiting at line 5, cues 
+Scene 08060HerbDiffEnd.int waiting at line 6, cues 
+Scene 08060HerbDiffEnd.int waiting at line 7, cues 
+Scene 08060HerbDiffEnd.int waiting at line 8, cues 
+Scene 08060HerbDiffEnd.int waiting at line 9, cues 
+Scene check Grounds_hub #3 finish 08060HerbDiffEnd.int frame=4586 time=77.04 state=GState090 playerCaptures=0
+BSP lighting: 5439 mapped surfaces, 1024x1024 atlas, 651818 shadow bytes
+SmartStart SmartStart0 from Grounds_hub at (55.16, -8.53, -12.80)
+MOUNT limit=2.4511
+Ignoring invalid pickup position for BlueJellyBean0: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for GreenJellyBean0: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for GreenPurpleCheckerBean0: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for BlueJellyBean1: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for BlueJellyBean2: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for GreenJellyBean1: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for GreenPurpleCheckerBean1: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for RedBlackStripeBean1: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for SpottedJellyBean1: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for BlueJellyBean3: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for GreenJellyBean2: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for RedBlackStripeBean2: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for SpottedJellyBean2: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for GreenJellyBean3: (0.00, 0.00, 0.05)
+Ignoring invalid pickup position for GreenPurpleCheckerBean3: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for RedBlackStripeBean3: (0.05, 0.00, 0.00)
+Ignoring invalid pickup position for SpottedJellyBean3: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for BlueJellyBean5: (-4.58, 0.00, -25.65)
+Ignoring invalid pickup position for BlueJellyBean6: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for GreenJellyBean6: (-2.98, 0.00, -30.84)
+Ignoring invalid pickup position for SpottedJellyBean5: (-15353720000000000000000.00, 0.00, 0.00)
+Small spiders loaded: 28 placed, 0 spawners
+Diffindo obstacles loaded: 43
+MECH CMD shot learned pos=(55.16, -8.53, -12.80)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-lesson-sn9j_urw\learned.png
+MECH CMD wait 0.3 pos=(55.16, -8.53, -12.80)
+MECH WAIT health=100 pos=(55.16, -8.54, -12.80)
+Scene check Ch3Diffindo #1 start Ch3DiffindoIntro.int frame=4588 time=77.39 state=GState090 playerCaptures=0
+Level-start cutscene Ch3DiffindoIntro.int
+Scene Ch3DiffindoIntro.int waiting at line 7, cues FirstTimeThread
+Scene Ch3DiffindoIntro.int waiting at line 11, cues FirstTimeThread,HarryDone1
+Mover Mover3 (EntryBars) reached key 1 at (57.30, -7.32, -14.22)
+Mover Mover11 (EntryBars) reached key 1 at (57.30, -8.94, -14.22)
+Scene Ch3DiffindoIntro.int waiting at line 13, cues FirstTimeThread,HarryDone1
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

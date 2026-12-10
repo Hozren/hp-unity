@@ -1,0 +1,22 @@
+wait .8
+tp -19.0 -8.55 45.16
+wait .3
+pos
+trigger DuelTrigger
+wait .12
+duelselect 1
+aimhold
+wait .37
+duelstate
+aimrelease
+wait .65
+duelstate
+wait .70
+wait .40
+wait .41
+wait .50
+wait .45
+fxmotion DustCloud02_small
+duelstate
+wait .2
+stop

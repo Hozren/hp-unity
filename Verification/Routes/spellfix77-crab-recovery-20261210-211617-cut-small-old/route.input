@@ -1,0 +1,21 @@
+wait .50
+learn 22
+tp 17.700 -9.85 0
+wait .56
+pos
+targets firecrabSmall9
+crabwatch firecrabSmall9
+lookat 14.9615 -10.695 0
+wait .20
+shot stock-upper-deck
+aimhold
+wait .34
+wandstate
+aimrelease
+wait .87
+wait 2.0
+shot overturned-before-cut
+trigger 4CrabSecret
+wait 6.00
+shot overturned-after-cut
+stop

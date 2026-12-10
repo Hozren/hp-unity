@@ -1,0 +1,33 @@
+wait .60
+lookat -116.02 -1.91 24.90
+wait .20
+aimhold
+wait .23
+wandstate
+potionstate before
+capturestep .004 12
+drink
+potionstate start
+shot bottle-start
+wandstate
+aimrelease
+aimhold
+wandstate
+aimrelease
+wait .57
+potionstate mid
+shot bottle-gulp
+drink
+potionstate duplicate
+wait .82
+potionstate after
+shot bottle-end
+aimhold
+wait .23
+wandstate
+drink
+wandstate
+aimrelease
+wait 1.10
+wandstate
+stop

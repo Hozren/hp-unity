@@ -1,0 +1,20 @@
+wait .7
+learn 21
+tp -153.366 -32.1253 24.8413
+wait .5
+pos
+targets SpongifyPad0
+trigger StalagA
+wait .45
+lookat -159.766 -35.1096 24.8413
+wait .32
+aimhold
+wait .32
+wandstate
+shot voice-before
+aimrelease
+wait 1.12
+aimrelease
+wandstate
+shot voice-after
+stop

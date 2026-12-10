@@ -1,0 +1,19 @@
+wait .75
+targets ChestGold7
+tp -14.1682 -21.6584 8.1155
+wait .65
+pos
+lookat -18.1682 -21.6456 8.1155
+wait .35
+shot chest-with-closed-lid
+aimhold
+wait .4
+wandstate
+shot ordinary-locked
+aimrelease
+wait 1.45
+wandstate
+shot after-release
+save
+wait .15
+stop

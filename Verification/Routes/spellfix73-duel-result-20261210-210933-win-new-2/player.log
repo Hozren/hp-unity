@@ -1,0 +1,150 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave73-duel-result-new-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave73-duel-result-new-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave73-duel-result-new-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.075 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.429400 ms
+Campaign build 2026-12-10 21:01:37 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 252 mapped surfaces, 256x256 atlas, 35540 shadow bytes
+MOUNT limit=2.4511
+Loaded campaign slot 6: Duel08.unr
+MECH MAP Duel08.unr state=GState000
+MECH CMD wait .8 pos=(-21.56, -8.55, 46.35)
+MECH CMD trigger DuelTrigger pos=(-21.56, -8.67, 46.35)
+Duel camera started, horizontal FOV 50, distance 5.08
+Duel started: intellect=0.8, charge=1, speeds=12.7/10.16, saved health=100, Harry=(-21.56, -8.67, 46.35), opponent=(-21.21, -8.44, 58.01)
+MECH TRIGGER DuelTrigger
+MECH CMD wait .12 pos=(-21.56, -8.67, 46.35)
+MECH CMD duelresultsetup win pos=(-21.56, -8.67, 46.35)
+DUELRESULT setup outcome=win health=53 rival=1
+MECH CMD duelselect 1 pos=(-21.56, -8.67, 46.35)
+MECH CMD aimhold pos=(-21.56, -8.67, 46.35)
+MECH CMD duelresultgate win pos=(-21.56, -8.67, 46.35)
+Duel rival Cast begin phase=0.0000 elapsed=0.0000s
+Duel rival Cast release phase=0.6061 elapsed=0.9500s
+Duel rival cast sound spell=25 cue=Magic_sfx.cast_Rictusempra played=True frame=223 attached=True origin=(-21.207, -8.442, 58.010) spatial=1.00 pitch=1.00 radiusUU=1600
+Duel shot opponent 25 charge=1.00
+DUELFLIGHT launch id=1 spell=25 owner=rival frame=223 position=-21.1676/-8.4260/56.7505 speed=12.7000 left=8.0000 active=True
+DUELRESULT gate stage=win incoming=1 frame=224 feet=(-21.195, -9.704, 57.160)
+MECH CMD aimrelease pos=(-21.20, -9.70, 57.16)
+Duel shot Harry 25 charge=1.00
+DUELFLIGHT launch id=2 spell=25 owner=Harry frame=225 position=-20.6362/-8.7451/57.6678 speed=12.7000 left=8.0000 active=True
+DUELFLIGHT participant id=2 spell=25 owner=Harry frame=225 position=-20.6362/-8.7451/57.6678 speed=12.7000 left=8.0000 active=True
+Duel impact 25: Harry=53, opponent=0, damage=16
+DUELRESULT terminal tag=HarryWonDuel receiver=- frame=225 active=True camera=True health=53 rival=0 saved=100 pending=1 rank=1
+DUELFLIGHT pending id=1 spell=25 owner=rival frame=225 position=-21.1613/-8.4260/56.2913 speed=12.7000 left=7.9651 active=True
+DUELRESULT receiver tag=HarryWonDuel receiver=120000Duel01HarryWins.int frame=225 active=True camera=True health=53 rival=0 saved=100 pending=1 rank=1
+Scene check Duel08 #1 start 120000Duel01HarryWins.int frame=225 time=3.81 state=GState000 playerCaptures=0
+Duel finished: HarryWonDuel, campaign health restored to 100
+DUELRESULT reset tag=HarryWonDuel receiver=- frame=225 active=False camera=False health=100 rival=0 saved=100 pending=1 rank=1
+Played map sound CrowdLose (Dueling_aww2)
+Scene 120000Duel01HarryWins.int waiting at line 8, cues 
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=225 position=-21.1586/-8.4260/56.0963 speed=12.7000 left=7.9499 active=False
+MECH CMD wait 2.5 pos=(-21.20, -9.70, 57.16)
+MECH WAIT health=100 pos=(-21.20, -9.70, 57.16)
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=226 position=-21.1413/-8.4260/54.8458 speed=12.7000 left=7.8596 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=227 position=-21.1365/-8.4260/54.5005 speed=12.7000 left=7.8331 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=228 position=-21.1336/-8.4260/54.2876 speed=12.7000 left=7.8166 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=229 position=-21.1306/-8.4260/54.0725 speed=12.7000 left=7.8000 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=230 position=-21.1277/-8.4260/53.8575 speed=12.7000 left=7.7833 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=231 position=-21.1247/-8.4260/53.6425 speed=12.7000 left=7.7667 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=232 position=-21.1217/-8.4260/53.4276 speed=12.7000 left=7.7500 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=233 position=-21.1188/-8.4260/53.2121 speed=12.7000 left=7.7333 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=234 position=-21.1158/-8.4260/52.9971 speed=12.7000 left=7.7167 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=235 position=-21.1128/-8.4260/52.7816 speed=12.7000 left=7.7000 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=236 position=-21.1098/-8.4260/52.5664 speed=12.7000 left=7.6833 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=237 position=-21.1069/-8.4260/52.3517 speed=12.7000 left=7.6667 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=238 position=-21.1039/-8.4260/52.1366 speed=12.7000 left=7.6500 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=239 position=-21.1009/-8.4260/51.9174 speed=12.7000 left=7.6330 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=240 position=-21.0979/-8.4260/51.7029 speed=12.7000 left=7.6164 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=241 position=-21.0950/-8.4260/51.4880 speed=12.7000 left=7.5998 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=242 position=-21.0920/-8.4260/51.2749 speed=12.7000 left=7.5833 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=243 position=-21.0890/-8.4260/51.0595 speed=12.7000 left=7.5666 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=244 position=-21.0861/-8.4260/50.8450 speed=12.7000 left=7.5500 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=245 position=-21.0831/-8.4260/50.6294 speed=12.7000 left=7.5333 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=246 position=-21.0801/-8.4260/50.4116 speed=12.7000 left=7.5164 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=247 position=-21.0772/-8.4260/50.1990 speed=12.7000 left=7.4999 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=248 position=-21.0742/-8.4260/49.9817 speed=12.7000 left=7.4831 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=249 position=-21.0712/-8.4260/49.7658 speed=12.7000 left=7.4664 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=250 position=-21.0682/-8.4260/49.5533 speed=12.7000 left=7.4499 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=251 position=-21.0652/-8.4260/49.3362 speed=12.7000 left=7.4331 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=252 position=-21.0623/-8.4260/49.1236 speed=12.7000 left=7.4166 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=253 position=-21.0593/-8.4260/48.9086 speed=12.7000 left=7.4000 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=254 position=-21.0563/-8.4260/48.6901 speed=12.7000 left=7.3831 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=255 position=-21.0534/-8.4260/48.4753 speed=12.7000 left=7.3664 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=256 position=-21.0504/-8.4260/48.2629 speed=12.7000 left=7.3500 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=257 position=-21.0474/-8.4260/48.0469 speed=12.7000 left=7.3333 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=258 position=-21.0445/-8.4260/47.8330 speed=12.7000 left=7.3167 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=259 position=-21.0415/-8.4260/47.6173 speed=12.7000 left=7.3000 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=260 position=-21.0385/-8.4260/47.4026 speed=12.7000 left=7.2833 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=261 position=-21.0355/-8.4260/47.1852 speed=12.7000 left=7.2665 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=262 position=-21.0326/-8.4260/46.9693 speed=12.7000 left=7.2498 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=263 position=-21.0296/-8.4260/46.7556 speed=12.7000 left=7.2332 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=264 position=-21.0266/-8.4260/46.5412 speed=12.7000 left=7.2166 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=265 position=-21.0237/-8.4260/46.3261 speed=12.7000 left=7.2000 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=266 position=-21.0207/-8.4260/46.1115 speed=12.7000 left=7.1833 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=267 position=-21.0177/-8.4260/45.8957 speed=12.7000 left=7.1666 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=268 position=-21.0148/-8.4260/45.6810 speed=12.7000 left=7.1500 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=269 position=-21.0118/-8.4260/45.4656 speed=12.7000 left=7.1333 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=270 position=-21.0088/-8.4260/45.2504 speed=12.7000 left=7.1166 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=271 position=-21.0059/-8.4260/45.0356 speed=12.7000 left=7.1000 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=272 position=-21.0029/-8.4260/44.8201 speed=12.7000 left=7.0833 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=273 position=-20.9999/-8.4260/44.6050 speed=12.7000 left=7.0667 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=274 position=-20.9969/-8.4260/44.3901 speed=12.7000 left=7.0500 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=275 position=-20.9940/-8.4260/44.1749 speed=12.7000 left=7.0333 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=276 position=-20.9910/-8.4260/43.9571 speed=12.7000 left=7.0165 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=277 position=-20.9880/-8.4260/43.7441 speed=12.7000 left=7.0000 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=278 position=-20.9851/-8.4260/43.5294 speed=12.7000 left=6.9833 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=279 position=-20.9821/-8.4260/43.3141 speed=12.7000 left=6.9667 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=280 position=-20.9791/-8.4260/43.0990 speed=12.7000 left=6.9500 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=281 position=-20.9761/-8.4260/42.8826 speed=12.7000 left=6.9332 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=282 position=-20.9731/-8.4260/42.6654 speed=12.7000 left=6.9164 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=283 position=-20.9702/-8.4260/42.4530 speed=12.7000 left=6.9000 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=284 position=-20.9672/-8.4260/42.2377 speed=12.7000 left=6.8833 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=285 position=-20.9643/-8.4260/42.0230 speed=12.7000 left=6.8667 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=286 position=-20.9613/-8.4260/41.8078 speed=12.7000 left=6.8500 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=287 position=-20.9583/-8.4260/41.5923 speed=12.7000 left=6.8333 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=288 position=-20.9553/-8.4260/41.3759 speed=12.7000 left=6.8165 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=289 position=-20.9524/-8.4260/41.1618 speed=12.7000 left=6.8000 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=290 position=-20.9494/-8.4260/40.9464 speed=12.7000 left=6.7833 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=291 position=-20.9464/-8.4260/40.7310 speed=12.7000 left=6.7666 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=292 position=-20.9435/-8.4260/40.5156 speed=12.7000 left=6.7499 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=293 position=-20.9405/-8.4260/40.3003 speed=12.7000 left=6.7332 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=294 position=-20.9375/-8.4260/40.0847 speed=12.7000 left=6.7165 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=295 position=-20.9346/-8.4260/39.8709 speed=12.7000 left=6.7000 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=296 position=-20.9316/-8.4260/39.6551 speed=12.7000 left=6.6832 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=297 position=-20.9286/-8.4260/39.4397 speed=12.7000 left=6.6666 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=298 position=-20.9256/-8.4260/39.2244 speed=12.7000 left=6.6499 active=False
+DUELFLIGHT advance id=1 spell=25 owner=rival frame=299 position=-20.9227/-8.4260/39.0144 speed=12.7000 left=6.6332 active=False
+DUELFLIGHT world id=1 spell=25 owner=rival frame=299 position=-20.9227/-8.4260/39.0144 speed=12.7000 left=6.6332 active=False
+MECH WAIT health=100 pos=(-21.23, -8.65, 53.11)
+MECH CMD duelresultstop pos=(-21.24, -8.65, 52.06)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

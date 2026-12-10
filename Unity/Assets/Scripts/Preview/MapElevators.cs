@@ -34,6 +34,9 @@ namespace Hp2.Preview
         private readonly List<Platform> platforms = new List<Platform>();
         private CharacterController player;
         private MapSoundEffects sounds;
+        private UnrealPackage package;
+        private static readonly bool VerifySounds =
+            Array.IndexOf(Environment.GetCommandLineArgs(), "--verify-scenes") >= 0;
         private MapMoverTouches moverTouches;
         private MapMoverAttachments attachments;
         private MapMoverAttachments Attachments => attachments ??= GetComponent<MapMoverAttachments>();
@@ -76,8 +79,9 @@ namespace Hp2.Preview
                 SetPose(p, row.position, row.rotation); p.From=row.from; p.FromRotation=row.fromRotation;
                 p.ToRotation=row.toRotation; p.Current=row.current; p.Next=row.next; p.Goal=row.goal; p.UnitTime=row.unit;
                 p.Duration=row.duration; p.Time=row.time; p.Moving=row.moving; p.Pending=row.pending;
-                if(p.Moving && p.Data.Elevator.AmbientMove!=0 && sounds)
-                { p.Ambient=Speaker(p.Root);sounds.PlayLoop(p.Ambient,p.Data.Elevator.AmbientMove); }
+                if (p.Ambient) p.Ambient.Stop();
+                if (p.Moving && (!Attachments || !Attachments.IsPassive(p.Root)))
+                    Sound(p, p.Data.Elevator.AmbientMove, "ambient-resume", loop: true);
             }
         }
 
@@ -107,6 +111,7 @@ namespace Hp2.Preview
                     result = root.gameObject.AddComponent<MapElevators>();
                     result.player = root.GetComponentInChildren<CharacterController>(true);
                     result.sounds = root.GetComponent<MapSoundEffects>();
+                    result.package = map;
                     result.send = send;
                     engine = UnrealPackage.Open(Path.Combine(Path.GetDirectoryName(map.Path),"../System/Engine.u"));
                     PackageExport Find(string name) => Array.Find(engine.Exports,c=>c.ClassIndex==0 && c.Name==name);
@@ -201,27 +206,25 @@ namespace Hp2.Preview
             if (keys.KeepDirection==true && p.Next==0 && p.Current==p.Data.NumKeys-1)
                 p.FromRotation=ElevatorData.WrapStartRotation(p.FromRotation,keys.Rotations[p.Current],keys.Rotations[0]);
             p.Moving=true;
-            Sound(p,step>0 ? p.Data.OpeningSound : keys.ClosingSound);
-            if (sounds && keys.AmbientMove!=0)
-            {
-                if (!p.Ambient) p.Ambient=Speaker(p.Root);
-                sounds.PlayLoop(p.Ambient,keys.AmbientMove);
-            }
+            Sound(p, step > 0 ? p.Data.OpeningSound : keys.ClosingSound, step > 0 ? "opening" : "closing");
+            Sound(p, keys.AmbientMove, "ambient-start", loop: true);
         }
 
-        private static AudioSource Speaker(Transform root)
+        private void Sound(Platform p, int reference, string stage, bool loop = false)
         {
-            var source=root.gameObject.AddComponent<AudioSource>();
-            source.playOnAwake=false;
-            source.spatialBlend=1;
-            return source;
-        }
-
-        private void Sound(Platform p,int reference)
-        {
-            if (!sounds || reference==0) return;
-            if (!p.Sound) p.Sound=Speaker(p.Root);
-            sounds.PlayAt(p.Sound,reference);
+            if (!sounds || reference == 0) return;
+            string key = MapSoundEffects.ImportedSoundKey(package, reference);
+            if (key == null) return;
+            var keys = p.Data.Elevator;
+            float gain = keys.MoverVolume / 128f;
+            float pitch = keys.MoverPitch / 64f;
+            float radius = keys.MoverRadius * .0254f;
+            ref AudioSource speaker = ref (loop ? ref p.Ambient : ref p.Sound);
+            speaker ??= MapSoundEffects.CreateActorSoundSource(p.Root.gameObject);
+            bool played = sounds.PlayMoverSound(speaker, key, gain, pitch, radius, loop);
+            if (VerifySounds)
+                Debug.Log(FormattableString.Invariant(
+                    $"ELEVATOR AUDIO {p.Root.name} ({p.Data.Tag}) stage={stage} cue={key} played={played} requested={gain:F5} sourceGain={speaker.volume:F5} pitch={speaker.pitch:F5} radius={speaker.maxDistance:F4} reference={speaker.minDistance:F4} loop={loop} current={p.Current} next={p.Next}"));
         }
 
         private void Update()
@@ -288,7 +291,7 @@ namespace Hp2.Preview
                 bool descending=p.Next<p.Current;
                 p.Current=p.Next;
                 if (p.Ambient) p.Ambient.Stop();
-                Sound(p,descending ? keys.OpenedSound : keys.ClosedSound);
+                Sound(p, descending ? keys.OpenedSound : keys.ClosedSound, descending ? "opened" : "closed");
                 if (descending && !string.IsNullOrEmpty(p.Data.Event) && p.Data.Event!="None") send(p.Data.Event);
                 if (p.Current!=p.Goal) BeginSegment(p);
                 else p.Moving=false;

@@ -1,0 +1,83 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave119-taunt-old/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave119-taunt-old/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave119-taunt-old/Campaign_Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.071 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.193100 ms
+Campaign build 2026-12-10 22:53:03 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 264 mapped surfaces, 256x256 atlas, 35756 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Duel02.unr in GState000
+MECH MAP Duel02.unr state=GState000
+MECH CMD wait .8 pos=(-21.05, -8.37, 45.16)
+MECH CMD trigger DuelTrigger pos=(-21.05, -8.67, 45.16)
+Duel camera started, horizontal FOV 50, distance 5.08
+Duel started: intellect=0.2, charge=1, speeds=12.7/10.16, saved health=100, Harry=(-21.05, -8.67, 45.16), opponent=(-21.21, -8.53, 57.94)
+MECH TRIGGER DuelTrigger
+MECH CMD lookat -21.2068 -8.5344 57.9426 pos=(-21.05, -8.67, 45.16)
+MECH LOOKAT (-21.21, -8.53, 57.94) yaw=-0.7 pitch=-4.5
+MECH CMD tauntwait 14 pos=(-21.05, -8.67, 45.16)
+Duel rival Cast begin phase=0.0000 elapsed=0.0000s
+Duel rival Cast release phase=0.6072 elapsed=0.9659s
+Duel rival cast sound spell=26 cue=Magic_sfx.cast_Mimblewimble played=True frame=1803 attached=True origin=(-21.207, -8.534, 57.943) spatial=1.00 pitch=1.00 radiusUU=1600
+Duel shot opponent 26 charge=1.00
+Duel rival Cast finish phase=0.9697 elapsed=1.3656s
+Duel rival Cast begin phase=0.0000 elapsed=0.0000s
+Duel Mimblewimble outcome target=Harry charge=1.000 cue=Dueling_MIM_self_damage
+TAUNT315 hit-mimble frame=2316 stamp=4.83337 action=Cast clip=cast normalized=0.00000 remaining=2.40000 required=1.80000 offset=0.15735 extent=0.38100 sight=True moving=False rivalSpell=1 charge=0.69532
+Duel impact 26: Harry=95, opponent=100, damage=5
+Duel rival Cast release phase=0.6063 elapsed=0.9650s
+Duel rival cast sound spell=26 cue=Magic_sfx.cast_Mimblewimble played=True frame=2699 attached=True origin=(-21.207, -8.534, 56.286) spatial=1.00 pitch=1.00 radiusUU=1600
+Duel shot opponent 26 charge=1.00
+Duel rival Cast finish phase=0.9697 elapsed=1.3660s
+Duel Mimblewimble outcome target=Harry charge=1.000 cue=Dueling_MIM_self_lucky
+TAUNT315 hit-mimble frame=3135 stamp=6.56649 action=Patrol clip=duel_charge normalized=0.11470 remaining=2.40000 required=1.80000 offset=0.15735 extent=0.38100 sight=True moving=True rivalSpell=0 charge=0.53180
+Duel impact 26: Harry=95, opponent=100, damage=0
+TAUNT315 begin frame=3271 stamp=6.85919 action=Taunt clip=taunt_2 normalized=0.00000 remaining=2.10731 required=1.80000 offset=0.15735 extent=0.38100 sight=True moving=False rivalSpell=0 charge=0.82450
+MECH TAUNT315 active
+MECH CMD duelstate pos=(-21.05, -8.67, 45.16)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=True flash=0.000 trackedShields=0 rivalAction=Taunt rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=2.103 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.893) harry=(-21.049, -8.667, 45.162)
+MECH CMD tauntshot taunt-begin pos=(-21.05, -8.67, 45.16)
+Captured map frame C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qavnqn9e\taunt-begin.png
+MECH CMD wait .65 pos=(-21.05, -8.67, 45.16)
+MECH WAIT health=95 pos=(-21.05, -8.67, 45.16)
+MECH CMD duelstate pos=(-21.05, -8.67, 45.16)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=True flash=0.000 trackedShields=0 rivalAction=Taunt rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=1.406 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.893) harry=(-21.049, -8.667, 45.162)
+MECH CMD tauntshot taunt-middle pos=(-21.05, -8.67, 45.16)
+Captured map frame C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qavnqn9e\taunt-middle.png
+MECH CMD wait 1.02 pos=(-21.05, -8.67, 45.16)
+TAUNT315 finish frame=3945 stamp=8.35816 action=Taunt clip=taunt_2 normalized=0.97826 remaining=0.60833 required=1.80000 offset=0.15735 extent=0.38100 sight=True moving=False rivalSpell=0 charge=1.00000
+TAUNT315 resume frame=3945 stamp=8.35816 action=Patrol clip=duel_charge normalized=0.00000 remaining=0.60833 required=1.80000 offset=0.15735 extent=0.38100 sight=True moving=False rivalSpell=0 charge=0.00000
+MECH CMD duelstate pos=(-21.05, -8.67, 45.16)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=True flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.342 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.893) harry=(-21.049, -8.667, 45.162)
+MECH CMD tauntshot taunt-patrol pos=(-21.05, -8.67, 45.16)
+Captured map frame C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qavnqn9e\taunt-patrol.png
+MECH CMD stop pos=(-21.05, -8.67, 45.16)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

@@ -1,0 +1,116 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave71-head-new-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave71-head-new-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave71-head-new-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.077 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.223200 ms
+Campaign build 2026-12-10 20:48:23 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 6588 mapped surfaces, 1024x1024 atlas, 770498 shadow bytes
+MOUNT limit=2.4511
+Small spiders loaded: 18 placed, 0 spawners
+Opened campaign map Adv6Goyle.unr in GState110
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail1 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Diffindo obstacles loaded: 22
+MECH MAP Adv6Goyle.unr state=GState110
+MECH CMD wait 1.2 pos=(-50.02, -8.36, -22.70)
+Snail orangesnail0 trail started
+Snail orangesnail1 trail started
+Snail orangesnail4 trail started
+Snail orangesnail4 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail2 trail started
+Snail orangesnail3 trail started
+MECH CMD learn 19 pos=(-50.02, -8.67, -22.70)
+MECH LEARN 19
+MECH CMD tp -24.7618 15.3540 15.9799 pos=(-50.02, -8.67, -22.70)
+MECH CMD wait .60 pos=(-24.76, 15.35, 15.98)
+MECH CMD pos pos=(-24.76, 15.31, 15.98)
+MECH POS (-24.762, 15.311, 15.980) ground=True
+MECH CMD targets Horklumps51 pos=(-24.76, 15.31, 15.98)
+MECH TARGET Horklumps51 (-24.76, 14.63, 11.98)
+MECH CMD lookat -24.7618 14.6304 11.9799 pos=(-24.76, 15.31, 15.98)
+MECH LOOKAT (-24.76, 14.63, 11.98) yaw=180.0 pitch=-27.4
+MECH CMD wait .25 pos=(-24.76, 15.31, 15.98)
+MECH WAIT health=100 pos=(-24.76, 15.31, 15.98)
+MECH CMD lookat -24.7618 14.6304 11.9799 pos=(-24.76, 15.31, 15.98)
+MECH LOOKAT (-24.76, 14.63, 11.98) yaw=180.0 pitch=-27.4
+MECH CMD wait .35 pos=(-24.76, 15.31, 15.98)
+MECH CMD shot 01-original pos=(-24.76, 15.31, 15.98)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0b40bnc7\01-original.png
+MECH CMD aimhold pos=(-24.76, 15.31, 15.98)
+CURSORFX lock at (-24.76, 14.86, 12.41) rate=60
+CURSOR locked Horklumps51 at (-24.76, 18.21, 18.87) -> (0.00, -0.46, -0.89)
+MECH CMD wait .32 pos=(-24.76, 15.31, 15.98)
+MECH CMD wandstate pos=(-24.76, 15.31, 15.98)
+MECH WAND phase=Aiming lock=Horklumps51 launches=0
+MECH CURSOR mode=lock live=22 origin=(-24.762, 14.630, 11.980) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=31 origin=(-25.323, 16.489, 16.720)
+MECH CMD aimrelease pos=(-24.76, 15.31, 15.98)
+MECH CMD wait .61 pos=(-24.76, 15.31, 15.98)
+CURSORFX hidden
+ACTOR TALK source=-38518 cue=AllDialog.PC_Hry_SpellCast_05c played replacing=False spatial=True
+WAND AUDIO type=19 effect=Magic_sfx.cast_Diffindo played=True talk=PC_Hry_SpellCast_05c spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-24.76, 18.21, 18.87) -> (0.00, -0.46, -0.89)
+HORK fallover actor=Horklumps51 time=3.5201 seed=(0.0000, 0.0000, 0.0000) jitter=(8.1903, 14.9908, -2.3621) forward=(0.7484, 0.4652, 0.4728) drift=(-0.0737, 0.0000, 0.0438)
+HORK cut actor=Horklumps51 time=3.5201 head=(-24.762, 15.519, 11.980)
+MECH CMD horkpose Horklumps51 fall-one pos=(-24.76, 15.31, 15.98)
+MECH HORK POSE Horklumps51 fall-one time=3.6367 pos=(-25.2038, 15.4544, 12.2425) source=(0.0000, 0.0000, 1.0000) forward=(0.7484, 0.4652, 0.4728) turn=63.5118
+MECH CMD shot 02-fall-one pos=(-24.76, 15.31, 15.98)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0b40bnc7\02-fall-one.png
+MECH CMD wait .25 pos=(-24.76, 15.31, 15.98)
+HORK wall-turn actor=Horklumps51 time=3.7367 position=(-25.6458, 15.2593, 12.5051) normal=(1.0000, 0.0000, 0.0000)
+HORK rest actor=Horklumps51 time=3.9034 position=(-25.646, 14.653, 12.505)
+MECH CMD horkpose Horklumps51 fall-two pos=(-24.76, 15.31, 15.98)
+MECH HORK POSE Horklumps51 fall-two time=3.9367 pos=(-25.6458, 14.6527, 12.5051) source=(0.0000, 0.0000, 1.0000) forward=(0.7484, 0.4652, 0.4728) turn=63.5118
+MECH CMD shot 03-fall-two pos=(-24.76, 15.31, 15.98)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0b40bnc7\03-fall-two.png
+MECH CMD wait .45 pos=(-24.76, 15.31, 15.98)
+MECH WAIT health=100 pos=(-24.76, 15.31, 15.98)
+HORK fallover actor=Horklumps51 time=4.2367 seed=(332.2786, 57.7203, 0.0000) jitter=(-6.2073, 7.8827, 7.1960) forward=(0.3151, 0.8575, -0.4067) drift=(-0.0737, 0.0000, 0.0438)
+MECH CMD horkpose Horklumps51 turn pos=(-24.76, 15.31, 15.98)
+MECH HORK POSE Horklumps51 turn time=4.4367 pos=(-25.6458, 14.6527, 12.5051) source=(0.0000, 0.0000, 1.0000) forward=(0.3151, 0.8575, -0.4067) turn=147.2842
+MECH CMD shot 04-turn pos=(-24.76, 15.31, 15.98)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0b40bnc7\04-turn.png
+MECH CMD wait 1.30 pos=(-24.76, 15.31, 15.98)
+HORK wilt actor=Horklumps51 time=5.5201
+MECH CMD horkpose Horklumps51 settled pos=(-24.76, 15.31, 15.98)
+MECH HORK POSE Horklumps51 settled time=5.7868 pos=(-25.6458, 14.6527, 12.5051) source=(0.0000, 0.0000, 1.0000) forward=(0.3151, 0.8575, -0.4067) turn=147.2842
+MECH CMD shot 05-settled pos=(-24.76, 15.31, 15.98)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0b40bnc7\05-settled.png
+MECH CMD wait .3 pos=(-24.76, 15.31, 15.98)
+MECH WAIT health=100 pos=(-24.76, 15.31, 15.98)
+MECH CMD stop pos=(-24.76, 15.31, 15.98)
+Snail orangesnail0 trail disabled; cause=disabled cleared=26
+Snail orangesnail1 trail disabled; cause=disabled cleared=30
+Snail orangesnail2 trail disabled; cause=disabled cleared=1
+Snail orangesnail3 trail disabled; cause=disabled cleared=1
+Snail orangesnail4 trail disabled; cause=disabled cleared=29
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

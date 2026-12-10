@@ -1,0 +1,439 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave123-frog-contact-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave123-frog-contact-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave123-frog-contact-qa/Campaign_Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.743 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.429700 ms
+Campaign build 2026-12-10 23:05:23 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 6628 mapped surfaces, 1024x512 atlas, 217504 shadow bytes
+MOUNT limit=2.4511
+Peeves rail loaded: 5 hits, projectile speed 10.16
+Loaded campaign slot 6: Ch2Skurge.unr
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+MECH MAP Ch2Skurge.unr state=GState050
+MECH CMD wait .35 pos=(-26.38, -0.95, -21.19)
+Snail orangesnail0 trail started
+Snail orangesnail2 trail started
+Mover LoopMover3 entered Trigger35 (SwingSFX2)
+Played map sound SwingSFX2 (pendulum_hit)
+Mover LoopMover2 entered Trigger36 (SwingSFX3)
+Played map sound SwingSFX3 (pendulum_swing2)
+Pickup HUD wall handoff GreenPurpleCheckerBean3
+Snail orangesnail1 trail started
+Snail orangesnail3 trail started
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Collected Ch2Skurge/GreenPurpleCheckerBean3, beans=1
+MECH CMD pos pos=(-26.38, -0.95, -21.19)
+MECH POS (-26.379, -0.953, -21.185) ground=True
+MECH CMD lookat -22.3147 -.3023 -21.1853 pos=(-26.38, -0.95, -21.19)
+MECH LOOKAT (-22.31, -0.30, -21.19) yaw=90.0 pitch=-10.4
+MECH CMD aimhold pos=(-26.38, -0.95, -21.19)
+CURSORFX seek at (-22.77, -0.22, -21.19) rate=20
+CURSOR free at (-29.58, 1.03, -21.19) -> (0.98, -0.18, 0.00)
+MECH CMD wait .42 pos=(-26.38, -0.95, -21.19)
+MECH CMD wandstate pos=(-26.38, -0.95, -21.19)
+MECH WAND phase=Aiming lock=- launches=0
+MECH CURSOR mode=seek live=8 origin=(-22.769, -0.219, -21.185) start=FFEB04 end=FFEB04 aimLoop=True lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=37 origin=(-26.994, -0.019, -22.064)
+MECH CMD aimrelease pos=(-26.38, -0.95, -21.19)
+CURSORFX hidden
+MECH CMD wait 1.02 pos=(-26.38, -0.95, -21.19)
+Frog hop begin ChocolateFrog1 placed=True start=(-69.669, 5.423, -14.630) target=(-69.012, 5.423, -15.717) velocity=(0.822, 5.202, -1.358) gravity=-13.005 duration=0.800
+Frog hop begin ChocolateFrog2 placed=True start=(16.256, -5.956, -11.381) target=(15.138, -5.956, -10.778) velocity=(-1.398, 5.202, 0.753) gravity=-13.005 duration=0.800
+MECH CMD wandstate pos=(-26.38, -0.95, -21.19)
+MECH WAND phase=Idle lock=- launches=0
+MECH CURSOR mode=idle live=9 origin=(-22.769, -0.219, -21.185) start=FFEB04 end=FFEB04 aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=38 origin=(-26.984, -0.016, -22.069)
+MECH CMD shot before-herd pos=(-26.38, -0.95, -21.19)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-6zze_90_\before-herd.png
+MECH CMD herdfrog ChocolateFrog4 -22.00 -21.40 pos=(-26.38, -0.95, -21.19)
+MECH HERD start frog=ChocolateFrog4 at=(-31.881, -1.486, -14.598) goal=(-22.000, 0.000, -21.400)
+Frog hop breath ChocolateFrog1 placed=True point=(-69.502, 6.213, -14.907) elapsed=0.204
+Frog hop breath ChocolateFrog2 placed=True point=(15.971, -5.166, -11.227) elapsed=0.204
+Frog hop begin ChocolateFrog4 placed=True start=(-31.881, -1.486, -14.598) target=(-32.131, -1.486, -15.843) velocity=(-0.313, 5.202, -1.556) gravity=-13.005 duration=0.800
+MECH HERD flight 1 frog=(-31.881, -1.486, -14.598) Harry=(-27.227, -0.945, -19.510) duration=0.800
+Frog hop breath ChocolateFrog4 placed=True point=(-31.944, -0.701, -14.912) elapsed=0.202
+Frog hop landed ChocolateFrog1 placed=True point=(-69.007, 5.395, -15.724) elapsed=0.807 normalY=1.000
+Frog hop landed ChocolateFrog2 placed=True point=(15.131, -5.984, -10.774) elapsed=0.807 normalY=1.000
+Frog hop landed ChocolateFrog4 placed=True point=(-32.133, -1.516, -15.852) elapsed=0.807 normalY=1.000
+MECH HERD landed 0 frog=(-32.133, -1.516, -15.852) moved=(-0.252, -0.030, -1.254) Harry=(-27.373, -0.945, -19.223)
+Frog hop begin ChocolateFrog0 placed=True start=(-52.019, 7.049, 11.371) target=(-51.012, 7.049, 10.598) velocity=(1.260, 5.202, -0.966) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog0 placed=True point=(-51.761, 7.841, 11.173) elapsed=0.205
+Frog hop landed ChocolateFrog0 placed=True point=(-51.005, 7.023, 10.593) elapsed=0.807 normalY=1.000
+Frog hop begin ChocolateFrog3 placed=True start=(48.768, -23.838, 16.256) target=(48.224, -23.838, 15.109) velocity=(-0.680, 5.202, -1.434) gravity=-13.005 duration=0.800
+Frog hop wall ChocolateFrog3 point=(48.641, -23.092, 15.988) normal=(0.707, -0.707, 0.000)
+Frog hop breath ChocolateFrog3 placed=True point=(48.653, -23.080, 15.970) elapsed=0.200
+Frog hop begin ChocolateFrog2 placed=True start=(15.131, -5.984, -10.774) target=(16.119, -5.956, -12.643) velocity=(1.236, 5.237, -2.336) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog2 placed=True point=(15.383, -5.185, -11.253) elapsed=0.205
+Frog hop landed ChocolateFrog3 placed=True point=(49.091, -23.864, 15.366) elapsed=0.624 normalY=1.000
+Frog hop begin ChocolateFrog4 placed=True start=(-32.133, -1.516, -15.852) target=(-29.905, -1.516, -17.072) velocity=(5.570, 2.601, -3.049) gravity=-13.005 duration=0.400
+MECH HERD flight 1 frog=(-32.133, -1.516, -15.852) Harry=(-31.831, -0.945, -13.537) duration=0.400
+Frog hop wall ChocolateFrog2 point=(15.606, -4.932, -11.673) normal=(0.000, 0.000, 1.000)
+Frog hop breath ChocolateFrog4 placed=True point=(-31.009, -1.256, -16.468) elapsed=0.202
+Frog hop landed ChocolateFrog4 placed=True point=(-29.883, -1.526, -17.084) elapsed=0.405 normalY=1.000
+MECH HERD landed 1 frog=(-29.883, -1.526, -17.084) moved=(2.249, -0.010, -1.231) Harry=(-31.954, -0.945, -13.762)
+Frog hop landed ChocolateFrog2 placed=True point=(16.122, -5.993, -11.673) elapsed=0.808 normalY=1.000
+Frog hop begin ChocolateFrog1 placed=True start=(-69.007, 5.395, -15.724) target=(-69.166, 5.423, -13.464) velocity=(-0.199, 5.237, 2.825) gravity=-13.005 duration=0.800
+Frog hop begin ChocolateFrog4 placed=True start=(-29.883, -1.526, -17.084) target=(-27.655, -1.526, -18.303) velocity=(5.570, 2.601, -3.049) gravity=-13.005 duration=0.400
+MECH HERD flight 2 frog=(-29.883, -1.526, -17.084) Harry=(-29.574, -0.945, -14.709) duration=0.400
+Frog hop breath ChocolateFrog1 placed=True point=(-69.048, 6.194, -15.146) elapsed=0.205
+Frog hop breath ChocolateFrog4 placed=True point=(-28.738, -1.267, -17.711) elapsed=0.206
+Frog hop landed ChocolateFrog4 placed=True point=(-27.639, -1.534, -18.312) elapsed=0.405 normalY=1.000
+MECH HERD landed 2 frog=(-27.639, -1.534, -18.312) moved=(2.244, -0.008, -1.229) Harry=(-29.697, -0.945, -14.934)
+Frog hop begin ChocolateFrog0 placed=True start=(-51.005, 7.023, 10.593) target=(-50.842, 7.049, 11.848) velocity=(0.204, 5.234, 1.568) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog0 placed=True point=(-50.963, 7.825, 10.916) elapsed=0.206
+Frog hop landed ChocolateFrog1 placed=True point=(-69.167, 5.394, -13.448) elapsed=0.808 normalY=1.000
+Frog hop wall ChocolateFrog0 point=(-50.902, 8.006, 11.387) normal=(-0.299, -0.281, -0.912)
+Frog hop landed ChocolateFrog0 placed=True point=(-50.938, 7.020, 11.544) elapsed=0.791 normalY=1.000
+Frog hop begin ChocolateFrog3 placed=True start=(49.091, -23.864, 15.366) target=(49.049, -23.838, 17.494) velocity=(-0.052, 5.235, 2.661) gravity=-13.005 duration=0.800
+Frog hop begin ChocolateFrog4 placed=True start=(-27.639, -1.534, -18.312) target=(-25.411, -1.534, -19.532) velocity=(5.570, 2.601, -3.050) gravity=-13.005 duration=0.400
+MECH HERD flight 3 frog=(-27.639, -1.534, -18.312) Harry=(-27.348, -0.945, -15.959) duration=0.400
+Frog hop breath ChocolateFrog3 placed=True point=(49.080, -23.071, 15.905) elapsed=0.202
+Frog hop breath ChocolateFrog4 placed=True point=(-26.516, -1.274, -18.927) elapsed=0.202
+Frog hop landed ChocolateFrog4 placed=True point=(-25.388, -1.545, -19.545) elapsed=0.405 normalY=1.000
+MECH HERD landed 3 frog=(-25.388, -1.545, -19.545) moved=(2.251, -0.011, -1.233) Harry=(-27.471, -0.945, -16.184)
+Frog hop wall ChocolateFrog3 point=(49.052, -23.606, 17.367) normal=(0.000, 0.000, -1.000)
+Frog hop landed ChocolateFrog3 placed=True point=(49.049, -23.864, 17.367) elapsed=0.810 normalY=1.000
+Frog hop begin ChocolateFrog2 placed=True start=(16.122, -5.993, -11.673) target=(16.680, -5.956, -10.183) velocity=(0.698, 5.248, 1.862) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog2 placed=True point=(16.264, -5.194, -11.293) elapsed=0.204
+Frog hop begin ChocolateFrog4 placed=True start=(-25.388, -1.545, -19.545) target=(-24.831, -1.545, -19.850) velocity=(1.392, 2.601, -0.762) gravity=-13.005 duration=0.400
+MECH HERD flight 4 frog=(-25.388, -1.545, -19.545) Harry=(-25.099, -0.945, -17.196) duration=0.400
+Frog hop breath ChocolateFrog4 placed=True point=(-25.102, -1.285, -19.701) elapsed=0.205
+Frog hop landed ChocolateFrog4 placed=True point=(-24.826, -1.555, -19.853) elapsed=0.405 normalY=1.000
+MECH HERD landed 4 frog=(-24.826, -1.555, -19.853) moved=(0.562, -0.010, -0.308) Harry=(-25.223, -0.945, -17.422)
+Frog hop landed ChocolateFrog2 placed=True point=(16.685, -5.994, -10.170) elapsed=0.810 normalY=1.000
+Frog hop begin ChocolateFrog4 placed=True start=(-24.826, -1.555, -19.853) target=(-24.269, -1.555, -20.158) velocity=(1.392, 2.601, -0.762) gravity=-13.005 duration=0.400
+MECH HERD flight 5 frog=(-24.826, -1.555, -19.853) Harry=(-24.541, -0.945, -17.530) duration=0.400
+Frog hop breath ChocolateFrog4 placed=True point=(-24.547, -1.295, -20.006) elapsed=0.200
+Frog hop begin ChocolateFrog0 placed=True start=(-50.938, 7.020, 11.544) target=(-50.750, 7.049, 11.336) velocity=(0.235, 5.238, -0.260) gravity=-13.005 duration=0.800
+Frog hop wall ChocolateFrog0 point=(-50.902, 7.658, 11.505) normal=(-1.000, 0.000, 0.000)
+Frog hop landed ChocolateFrog4 placed=True point=(-24.266, -1.561, -20.160) elapsed=0.405 normalY=1.000
+MECH HERD landed 5 frog=(-24.266, -1.561, -20.160) moved=(0.560, -0.006, -0.307) Harry=(-24.665, -0.945, -17.757)
+Frog hop breath ChocolateFrog0 placed=True point=(-50.902, 7.798, 11.493) elapsed=0.201
+Frog hop begin ChocolateFrog3 placed=True start=(49.049, -23.864, 17.367) target=(49.939, -23.838, 16.748) velocity=(1.113, 5.235, -0.774) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog3 placed=True point=(49.275, -23.069, 17.210) elapsed=0.203
+Frog hop landed ChocolateFrog0 placed=True point=(-50.902, 7.009, 11.336) elapsed=0.806 normalY=1.000
+Frog hop begin ChocolateFrog4 placed=True start=(-24.266, -1.561, -20.160) target=(-23.709, -1.561, -20.465) velocity=(1.392, 2.601, -0.762) gravity=-13.005 duration=0.400
+MECH HERD flight 6 frog=(-24.266, -1.561, -20.160) Harry=(-23.975, -0.945, -17.832) duration=0.400
+Frog hop breath ChocolateFrog4 placed=True point=(-23.987, -1.301, -20.312) elapsed=0.200
+Frog hop begin ChocolateFrog1 placed=True start=(-69.167, 5.394, -13.448) target=(-69.316, 5.423, -15.850) velocity=(-0.186, 5.239, -3.003) gravity=-13.005 duration=0.800
+Frog hop landed ChocolateFrog3 placed=True point=(49.947, -23.875, 16.742) elapsed=0.807 normalY=1.000
+Frog hop landed ChocolateFrog4 placed=True point=(-23.707, -1.564, -20.466) elapsed=0.405 normalY=1.000
+MECH HERD landed 6 frog=(-23.707, -1.564, -20.466) moved=(0.559, -0.003, -0.306) Harry=(-24.099, -0.945, -18.058)
+Frog hop breath ChocolateFrog1 placed=True point=(-69.205, 6.183, -14.051) elapsed=0.201
+Frog hop begin ChocolateFrog4 placed=True start=(-23.707, -1.564, -20.466) target=(-23.150, -1.564, -20.770) velocity=(1.392, 2.601, -0.762) gravity=-13.005 duration=0.400
+MECH HERD flight 7 frog=(-23.707, -1.564, -20.466) Harry=(-23.449, -0.945, -18.190) duration=0.400
+Frog hop landed ChocolateFrog1 placed=True point=(-69.318, 5.392, -15.868) elapsed=0.808 normalY=1.000
+Frog hop breath ChocolateFrog4 placed=True point=(-23.427, -1.304, -20.619) elapsed=0.201
+Frog hop landed ChocolateFrog4 placed=True point=(-23.149, -1.566, -20.771) elapsed=0.405 normalY=1.000
+MECH HERD landed 7 frog=(-23.149, -1.566, -20.771) moved=(0.558, -0.002, -0.305) Harry=(-23.572, -0.945, -18.415)
+Frog hop begin ChocolateFrog4 placed=True start=(-23.149, -1.566, -20.771) target=(-22.592, -1.566, -21.076) velocity=(1.392, 2.601, -0.762) gravity=-13.005 duration=0.400
+MECH HERD flight 8 frog=(-23.149, -1.566, -20.771) Harry=(-22.842, -0.945, -18.408) duration=0.400
+FROG SWITCH CROSS ChocolateFrog4 -> spellTrigger2 active=False (-23.081680, -1.455809, -20.807800) -> (-23.073060, -1.443834, -20.812520)
+Frog hop breath ChocolateFrog4 placed=True point=(-22.870, -1.306, -20.924) elapsed=0.200
+Frog hop begin ChocolateFrog0 placed=True start=(-50.902, 7.009, 11.336) target=(-53.200, 7.049, 10.904) velocity=(-2.872, 5.251, -0.539) gravity=-13.005 duration=0.800
+Frog hop begin ChocolateFrog2 placed=True start=(16.685, -5.994, -10.170) target=(17.294, -5.956, -12.112) velocity=(0.762, 5.249, -2.428) gravity=-13.005 duration=0.800
+Frog hop landed ChocolateFrog4 placed=True point=(-22.590, -1.569, -21.077) elapsed=0.405 normalY=1.000
+MECH HERD landed 8 frog=(-22.590, -1.569, -21.077) moved=(0.559, -0.003, -0.306) Harry=(-22.965, -0.945, -18.632)
+Frog hop breath ChocolateFrog0 placed=True point=(-51.491, 7.812, 11.225) elapsed=0.205
+Frog hop breath ChocolateFrog2 placed=True point=(16.840, -5.193, -10.666) elapsed=0.204
+Frog hop begin ChocolateFrog1 placed=True start=(-69.318, 5.392, -15.868) target=(-69.030, 5.423, -13.533) velocity=(0.359, 5.241, 2.919) gravity=-13.005 duration=0.800
+Frog hop wall ChocolateFrog2 point=(17.157, -5.240, -11.676) normal=(0.000, 0.000, 1.000)
+Frog hop wall ChocolateFrog0 point=(-53.131, 7.169, 10.917) normal=(1.000, 0.000, 0.000)
+Frog hop breath ChocolateFrog1 placed=True point=(-69.244, 6.193, -15.270) elapsed=0.205
+Frog hop landed ChocolateFrog0 placed=True point=(-53.131, 7.009, 10.900) elapsed=0.812 normalY=1.000
+Frog hop landed ChocolateFrog2 placed=True point=(17.298, -5.994, -11.676) elapsed=0.811 normalY=1.000
+Frog hop begin ChocolateFrog3 placed=True start=(49.947, -23.875, 16.742) target=(48.910, -23.838, 17.518) velocity=(-1.296, 5.249, 0.970) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog3 placed=True point=(49.686, -23.083, 16.937) elapsed=0.201
+Frog hop landed ChocolateFrog1 placed=True point=(-69.028, 5.390, -13.515) elapsed=0.808 normalY=1.000
+Frog hop wall ChocolateFrog3 point=(49.107, -23.204, 17.370) normal=(0.000, 0.000, -1.000)
+Frog hop landed ChocolateFrog3 placed=True point=(48.902, -23.877, 17.370) elapsed=0.812 normalY=1.000
+Frog hop begin ChocolateFrog2 placed=True start=(17.298, -5.994, -11.676) target=(15.469, -5.956, -10.384) velocity=(-2.287, 5.249, 1.615) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog2 placed=True point=(16.833, -5.196, -11.348) elapsed=0.203
+Frog hop begin ChocolateFrog3 placed=True start=(48.902, -23.877, 17.370) target=(47.834, -23.838, 15.395) velocity=(-1.335, 5.250, -2.469) gravity=-13.005 duration=0.800
+Frog hop begin ChocolateFrog4 placed=True start=(-22.590, -1.569, -21.077) target=(-32.061, -1.486, -13.341) velocity=(-11.838, 5.306, 9.670) gravity=-13.005 duration=0.800
+MECH HERD flight 9 frog=(-22.590, -1.569, -21.077) Harry=(-22.346, -0.945, -18.322) duration=0.800
+Frog hop wall ChocolateFrog3 point=(48.647, -23.109, 16.897) normal=(0.707, -0.707, 0.000)
+Frog hop breath ChocolateFrog3 placed=True point=(48.651, -23.105, 16.881) elapsed=0.202
+Frog hop breath ChocolateFrog4 placed=True point=(-25.020, -0.754, -19.092) elapsed=0.205
+Frog hop landed ChocolateFrog2 placed=True point=(15.452, -5.996, -10.372) elapsed=0.810 normalY=1.000
+Frog hop landed ChocolateFrog3 placed=True point=(48.924, -23.878, 15.907) elapsed=0.598 normalY=1.000
+Frog hop landed ChocolateFrog4 placed=True point=(-32.269, -1.578, -13.171) elapsed=0.818 normalY=1.000
+MECH HERD landed 8 frog=(-32.269, -1.578, -13.171) moved=(-9.679, -0.009, 7.906) Harry=(-22.346, -0.945, -18.322)
+Frog hop begin ChocolateFrog0 placed=True start=(-53.131, 7.009, 10.900) target=(-52.594, 7.049, 10.239) velocity=(0.671, 5.251, -0.827) gravity=-13.005 duration=0.800
+Frog hop begin ChocolateFrog1 placed=True start=(-69.028, 5.390, -13.515) target=(-70.156, 5.423, -15.803) velocity=(-1.410, 5.243, -2.861) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog0 placed=True point=(-52.993, 7.813, 10.730) elapsed=0.205
+Frog hop breath ChocolateFrog1 placed=True point=(-69.317, 6.191, -14.100) elapsed=0.205
+Frog hop wall ChocolateFrog1 point=(-70.125, 5.531, -15.742) normal=(0.000, 0.000, 1.000)
+Frog hop landed ChocolateFrog0 placed=True point=(-52.589, 7.009, 10.232) elapsed=0.810 normalY=1.000
+Frog hop landed ChocolateFrog1 placed=True point=(-70.166, 5.384, -15.742) elapsed=0.811 normalY=1.000
+Frog hop begin ChocolateFrog4 placed=True start=(-32.269, -1.578, -13.171) target=(-31.741, -1.486, -15.860) velocity=(0.660, 5.317, -3.362) gravity=-13.005 duration=0.800
+MECH HERD flight 9 frog=(-32.269, -1.578, -13.171) Harry=(-29.583, -0.945, -12.019) duration=0.800
+Frog hop breath ChocolateFrog4 placed=True point=(-32.134, -0.764, -13.856) elapsed=0.204
+Frog hop landed ChocolateFrog4 placed=True point=(-31.728, -1.585, -15.924) elapsed=0.820 normalY=1.000
+MECH HERD landed 8 frog=(-31.728, -1.585, -15.924) moved=(0.541, -0.007, -2.754) Harry=(-29.826, -0.945, -11.807)
+Frog hop begin ChocolateFrog0 placed=True start=(-52.589, 7.009, 10.232) target=(-53.266, 7.049, 11.611) velocity=(-0.847, 5.251, 1.723) gravity=-13.005 duration=0.800
+Frog hop begin ChocolateFrog1 placed=True start=(-70.166, 5.384, -15.742) target=(-68.422, 5.423, -14.872) velocity=(2.180, 5.250, 1.087) gravity=-13.005 duration=0.800
+Frog hop begin ChocolateFrog2 placed=True start=(15.452, -5.996, -10.372) target=(16.131, -5.956, -12.644) velocity=(0.849, 5.251, -2.841) gravity=-13.005 duration=0.800
+Frog hop begin ChocolateFrog3 placed=True start=(48.924, -23.878, 15.907) target=(47.540, -23.838, 16.581) velocity=(-1.729, 5.252, 0.842) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog0 placed=True point=(-52.760, 7.806, 10.581) elapsed=0.202
+Frog hop breath ChocolateFrog1 placed=True point=(-69.726, 6.179, -15.522) elapsed=0.202
+Frog hop breath ChocolateFrog2 placed=True point=(15.623, -5.200, -10.945) elapsed=0.202
+Frog hop wall ChocolateFrog3 point=(48.614, -23.147, 16.058) normal=(0.707, -0.707, 0.000)
+Frog hop breath ChocolateFrog3 placed=True point=(48.627, -23.138, 16.076) elapsed=0.204
+Frog hop wall ChocolateFrog2 point=(15.843, -4.957, -11.682) normal=(0.000, 0.000, 1.000)
+Frog hop begin ChocolateFrog4 placed=True start=(-31.728, -1.585, -15.924) target=(-29.515, -1.585, -17.170) velocity=(5.533, 2.601, -3.115) gravity=-13.005 duration=0.400
+MECH HERD flight 9 frog=(-31.728, -1.585, -15.924) Harry=(-31.510, -0.945, -13.799) duration=0.400
+Frog hop wall ChocolateFrog0 point=(-53.134, 7.695, 11.342) normal=(1.000, 0.000, 0.000)
+Frog hop breath ChocolateFrog4 placed=True point=(-30.611, -1.325, -16.553) elapsed=0.202
+Frog hop landed ChocolateFrog3 placed=True point=(48.834, -23.878, 16.380) elapsed=0.568 normalY=1.000
+Frog hop landed ChocolateFrog0 placed=True point=(-53.134, 7.008, 11.622) elapsed=0.812 normalY=1.000
+Frog hop landed ChocolateFrog1 placed=True point=(-68.406, 5.383, -14.864) elapsed=0.810 normalY=1.000
+Frog hop landed ChocolateFrog2 placed=True point=(16.137, -6.000, -11.682) elapsed=0.810 normalY=1.000
+Frog hop landed ChocolateFrog4 placed=True point=(-29.498, -1.593, -17.179) elapsed=0.405 normalY=1.000
+MECH HERD landed 9 frog=(-29.498, -1.593, -17.179) moved=(2.230, -0.008, -1.255) Harry=(-31.635, -0.945, -14.023)
+Frog hop begin ChocolateFrog4 placed=True start=(-29.498, -1.593, -17.179) target=(-27.285, -1.593, -18.425) velocity=(5.534, 2.601, -3.115) gravity=-13.005 duration=0.400
+MECH HERD flight 10 frog=(-29.498, -1.593, -17.179) Harry=(-29.135, -0.945, -14.753) duration=0.400
+Frog hop breath ChocolateFrog4 placed=True point=(-28.384, -1.333, -17.807) elapsed=0.201
+Frog hop landed ChocolateFrog4 placed=True point=(-27.268, -1.601, -18.434) elapsed=0.405 normalY=1.000
+MECH HERD landed 10 frog=(-27.268, -1.601, -18.434) moved=(2.230, -0.008, -1.255) Harry=(-29.261, -0.945, -14.976)
+Frog hop begin ChocolateFrog0 placed=True start=(-53.134, 7.008, 11.622) target=(-51.349, 7.049, 12.450) velocity=(2.231, 5.252, 1.035) gravity=-13.005 duration=0.800
+Frog hop wall ChocolateFrog0 point=(-53.003, 7.293, 11.683) normal=(0.000, 0.000, -1.000)
+Frog hop breath ChocolateFrog0 placed=True point=(-52.684, 7.800, 11.683) elapsed=0.203
+Frog hop begin ChocolateFrog4 placed=True start=(-27.268, -1.601, -18.434) target=(-25.055, -1.601, -19.680) velocity=(5.534, 2.601, -3.114) gravity=-13.005 duration=0.400
+MECH HERD flight 11 frog=(-27.268, -1.601, -18.434) Harry=(-26.958, -0.945, -16.102) duration=0.400
+Frog hop landed ChocolateFrog0 placed=True point=(-51.332, 6.996, 11.683) elapsed=0.809 normalY=1.000
+Frog hop breath ChocolateFrog4 placed=True point=(-26.132, -1.341, -19.074) elapsed=0.205
+Frog hop landed ChocolateFrog4 placed=True point=(-25.038, -1.608, -19.690) elapsed=0.405 normalY=1.000
+MECH HERD landed 11 frog=(-25.038, -1.608, -19.690) moved=(2.230, -0.008, -1.255) Harry=(-27.084, -0.945, -16.326)
+Frog hop begin ChocolateFrog4 placed=True start=(-25.038, -1.608, -19.690) target=(-24.485, -1.608, -20.001) velocity=(1.383, 2.601, -0.779) gravity=-13.005 duration=0.400
+MECH HERD flight 12 frog=(-25.038, -1.608, -19.690) Harry=(-24.701, -0.945, -17.310) duration=0.400
+Frog hop begin ChocolateFrog1 placed=True start=(-68.406, 5.383, -14.864) target=(-69.045, 5.423, -13.524) velocity=(-0.799, 5.252, 1.675) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog4 placed=True point=(-24.761, -1.348, -19.846) elapsed=0.200
+Frog hop breath ChocolateFrog1 placed=True point=(-68.567, 6.179, -14.525) elapsed=0.202
+Frog hop landed ChocolateFrog4 placed=True point=(-24.478, -1.621, -20.005) elapsed=0.405 normalY=1.000
+MECH HERD landed 12 frog=(-24.478, -1.621, -20.005) moved=(0.560, -0.013, -0.315) Harry=(-24.828, -0.945, -17.535)
+Frog hop begin ChocolateFrog0 placed=True start=(-51.332, 6.996, 11.683) target=(-50.900, 7.049, 10.771) velocity=(0.540, 5.267, -1.140) gravity=-13.005 duration=0.800
+Frog hop begin ChocolateFrog3 placed=True start=(48.834, -23.878, 16.380) target=(47.580, -23.838, 15.806) velocity=(-1.568, 5.253, -0.717) gravity=-13.005 duration=0.800
+Frog hop begin ChocolateFrog2 placed=True start=(16.137, -6.000, -11.682) target=(16.131, -5.956, -10.117) velocity=(-0.008, 5.256, 1.957) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog0 placed=True point=(-51.222, 7.800, 11.450) elapsed=0.204
+Frog hop wall ChocolateFrog3 point=(48.573, -23.183, 16.260) normal=(0.707, -0.707, 0.000)
+Frog hop breath ChocolateFrog3 placed=True point=(48.597, -23.166, 16.237) elapsed=0.202
+Frog hop breath ChocolateFrog2 placed=True point=(16.136, -5.201, -11.285) elapsed=0.203
+Frog hop landed ChocolateFrog1 placed=True point=(-69.051, 5.382, -13.511) elapsed=0.810 normalY=1.000
+Frog hop begin ChocolateFrog4 placed=True start=(-24.478, -1.621, -20.005) target=(-23.925, -1.621, -20.316) velocity=(1.383, 2.601, -0.779) gravity=-13.005 duration=0.400
+MECH HERD flight 13 frog=(-24.478, -1.621, -20.005) Harry=(-24.200, -0.945, -17.745) duration=0.400
+Frog hop landed ChocolateFrog3 placed=True point=(48.862, -23.883, 15.981) elapsed=0.561 normalY=1.000
+Frog hop breath ChocolateFrog4 placed=True point=(-24.201, -1.361, -20.161) elapsed=0.201
+Frog hop landed ChocolateFrog0 placed=True point=(-50.895, 6.996, 10.759) elapsed=0.812 normalY=1.000
+Frog hop landed ChocolateFrog2 placed=True point=(16.131, -6.005, -10.098) elapsed=0.811 normalY=1.000
+Frog hop landed ChocolateFrog4 placed=True point=(-23.920, -1.630, -20.319) elapsed=0.405 normalY=1.000
+MECH HERD landed 13 frog=(-23.920, -1.630, -20.319) moved=(0.558, -0.009, -0.314) Harry=(-24.326, -0.945, -17.969)
+Frog hop begin ChocolateFrog4 placed=True start=(-23.920, -1.630, -20.319) target=(-23.367, -1.630, -20.630) velocity=(1.383, 2.601, -0.779) gravity=-13.005 duration=0.400
+MECH HERD flight 14 frog=(-23.920, -1.630, -20.319) Harry=(-23.568, -0.945, -17.934) duration=0.400
+Frog hop breath ChocolateFrog4 placed=True point=(-23.638, -1.370, -20.478) elapsed=0.204
+Frog hop landed ChocolateFrog4 placed=True point=(-23.364, -1.636, -20.632) elapsed=0.405 normalY=1.000
+MECH HERD landed 14 frog=(-23.364, -1.636, -20.632) moved=(0.557, -0.006, -0.313) Harry=(-23.694, -0.945, -18.158)
+Frog hop begin ChocolateFrog4 placed=True start=(-23.364, -1.636, -20.632) target=(-22.811, -1.636, -20.944) velocity=(1.383, 2.601, -0.779) gravity=-13.005 duration=0.400
+MECH HERD flight 15 frog=(-23.364, -1.636, -20.632) Harry=(-23.078, -0.945, -18.357) duration=0.400
+Frog hop begin ChocolateFrog2 placed=True start=(16.131, -6.005, -10.098) target=(15.869, -5.956, -10.171) velocity=(-0.327, 5.263, -0.091) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog4 placed=True point=(-23.081, -1.376, -20.792) elapsed=0.205
+FROG SWITCH CROSS ChocolateFrog4 -> spellTrigger2 active=False (-23.080800, -1.376037, -20.791560) -> (-23.072730, -1.376610, -20.796110)
+Frog hop breath ChocolateFrog2 placed=True point=(16.064, -5.205, -10.117) elapsed=0.203
+Frog hop landed ChocolateFrog4 placed=True point=(-22.805, -1.646, -20.947) elapsed=0.405 normalY=1.000
+MECH HERD landed 15 frog=(-22.805, -1.646, -20.947) moved=(0.559, -0.010, -0.315) Harry=(-23.203, -0.945, -18.580)
+Frog hop landed ChocolateFrog2 placed=True point=(15.866, -6.006, -10.172) elapsed=0.812 normalY=1.000
+Frog hop begin ChocolateFrog1 placed=True start=(-69.051, 5.382, -13.511) target=(-70.762, 5.423, -15.277) velocity=(-2.139, 5.253, -2.207) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog1 placed=True point=(-69.482, 6.176, -13.956) elapsed=0.201
+Frog hop wall ChocolateFrog1 point=(-70.199, 6.328, -14.696) normal=(1.000, 0.000, 0.000)
+Frog hop begin ChocolateFrog3 placed=True start=(48.862, -23.883, 15.981) target=(49.194, -23.838, 17.452) velocity=(0.415, 5.258, 1.840) gravity=-13.005 duration=0.800
+Frog hop landed ChocolateFrog1 placed=True point=(-70.199, 5.381, -15.290) elapsed=0.811 normalY=1.000
+Frog hop breath ChocolateFrog3 placed=True point=(48.947, -23.080, 16.357) elapsed=0.204
+Frog hop begin ChocolateFrog0 placed=True start=(-50.895, 6.996, 10.759) target=(-51.714, 7.049, 12.604) velocity=(-1.024, 5.268, 2.306) gravity=-13.005 duration=0.800
+Frog hop wall ChocolateFrog3 point=(49.175, -23.618, 17.369) normal=(0.000, 0.000, -1.000)
+Frog hop landed ChocolateFrog3 placed=True point=(49.198, -23.890, 17.369) elapsed=0.813 normalY=1.000
+Frog hop breath ChocolateFrog0 placed=True point=(-51.104, 7.802, 11.231) elapsed=0.205
+Frog hop wall ChocolateFrog0 point=(-51.302, 8.062, 11.676) normal=(0.000, 0.000, -1.000)
+Frog hop begin ChocolateFrog4 placed=True start=(-22.805, -1.646, -20.947) target=(-33.062, -1.486, -15.064) velocity=(-12.821, 5.402, 7.353) gravity=-13.005 duration=0.800
+MECH HERD flight 16 frog=(-22.805, -1.646, -20.947) Harry=(-22.345, -0.945, -18.198) duration=0.800
+Frog hop breath ChocolateFrog4 placed=True point=(-25.403, -0.819, -19.457) elapsed=0.203
+Frog hop landed ChocolateFrog0 placed=True point=(-51.721, 6.996, 11.676) elapsed=0.812 normalY=1.000
+Frog hop landed ChocolateFrog4 placed=True point=(-33.477, -1.655, -14.826) elapsed=0.833 normalY=1.000
+MECH HERD landed 15 frog=(-33.477, -1.655, -14.826) moved=(-10.672, -0.008, 6.121) Harry=(-22.345, -0.945, -18.198)
+Frog hop begin ChocolateFrog2 placed=True start=(15.866, -6.006, -10.172) target=(17.268, -5.956, -10.614) velocity=(1.753, 5.265, -0.552) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog2 placed=True point=(16.221, -5.207, -10.284) elapsed=0.203
+Frog hop landed ChocolateFrog2 placed=True point=(17.289, -6.019, -10.620) elapsed=0.812 normalY=1.000
+Frog hop begin ChocolateFrog3 placed=True start=(49.198, -23.890, 17.369) target=(49.685, -23.838, 15.377) velocity=(0.609, 5.267, -2.489) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog3 placed=True point=(49.320, -23.096, 16.870) elapsed=0.200
+Frog hop begin ChocolateFrog1 placed=True start=(-70.199, 5.381, -15.290) target=(-68.434, 5.423, -14.925) velocity=(2.207, 5.254, 0.457) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog1 placed=True point=(-69.751, 6.180, -15.197) elapsed=0.203
+Frog hop landed ChocolateFrog3 placed=True point=(49.691, -23.891, 15.352) elapsed=0.812 normalY=1.000
+Frog hop landed ChocolateFrog1 placed=True point=(-68.416, 5.380, -14.921) elapsed=0.810 normalY=0.984
+Frog hop begin ChocolateFrog0 placed=True start=(-51.721, 6.996, 11.676) target=(-51.381, 7.049, 12.469) velocity=(0.425, 5.268, 0.991) gravity=-13.005 duration=0.800
+Frog hop wall ChocolateFrog0 point=(-51.719, 7.023, 11.682) normal=(0.000, 0.000, -1.000)
+Frog hop breath ChocolateFrog0 placed=True point=(-51.635, 7.789, 11.682) elapsed=0.205
+Frog hop begin ChocolateFrog4 placed=True start=(-33.477, -1.655, -14.826) target=(-33.150, -1.486, -14.643) velocity=(0.409, 5.413, 0.229) gravity=-13.005 duration=0.800
+MECH HERD flight 16 frog=(-33.477, -1.655, -14.826) Harry=(-32.813, -0.945, -12.083) duration=0.800
+Frog hop landed ChocolateFrog0 placed=True point=(-51.378, 6.991, 11.682) elapsed=0.810 normalY=1.000
+Frog hop breath ChocolateFrog4 placed=True point=(-33.393, -0.818, -14.779) elapsed=0.205
+Frog hop landed ChocolateFrog4 placed=True point=(-33.137, -1.655, -14.635) elapsed=0.835 normalY=1.000
+MECH HERD landed 15 frog=(-33.137, -1.655, -14.635) moved=(0.341, 0.000, 0.191) Harry=(-32.813, -0.945, -12.082)
+Frog hop begin ChocolateFrog2 placed=True start=(17.289, -6.019, -10.620) target=(15.204, -5.956, -12.093) velocity=(-2.606, 5.280, -1.841) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog2 placed=True point=(16.753, -5.208, -10.999) elapsed=0.206
+Frog hop begin ChocolateFrog4 placed=True start=(-33.137, -1.655, -14.635) target=(-30.966, -1.655, -15.954) velocity=(5.427, 2.601, -3.296) gravity=-13.005 duration=0.400
+MECH HERD flight 16 frog=(-33.137, -1.655, -14.635) Harry=(-32.872, -0.945, -12.536) duration=0.400
+Frog hop breath ChocolateFrog4 placed=True point=(-32.030, -1.395, -15.308) elapsed=0.204
+Frog hop wall ChocolateFrog2 point=(15.791, -5.132, -11.678) normal=(0.000, 0.000, 1.000)
+Frog hop landed ChocolateFrog4 placed=True point=(-30.950, -1.663, -15.964) elapsed=0.405 normalY=1.000
+MECH HERD landed 16 frog=(-30.950, -1.663, -15.964) moved=(2.187, -0.008, -1.328) Harry=(-33.006, -0.945, -12.756)
+Frog hop begin ChocolateFrog3 placed=True start=(49.691, -23.891, 15.352) target=(50.024, -23.838, 16.446) velocity=(0.415, 5.269, 1.368) gravity=-13.005 duration=0.800
+Frog hop landed ChocolateFrog2 placed=True point=(15.175, -6.025, -11.678) elapsed=0.816 normalY=1.000
+Frog hop breath ChocolateFrog3 placed=True point=(49.776, -23.087, 15.631) elapsed=0.204
+Frog hop landed ChocolateFrog3 placed=True point=(50.028, -23.892, 16.460) elapsed=0.813 normalY=1.000
+Frog hop begin ChocolateFrog1 placed=True start=(-68.416, 5.380, -14.921) target=(-70.856, 5.423, -15.081) velocity=(-3.051, 5.255, -0.201) gravity=-13.005 duration=0.800
+Frog hop begin ChocolateFrog4 placed=True start=(-30.950, -1.663, -15.964) target=(-28.779, -1.663, -17.282) velocity=(5.427, 2.601, -3.296) gravity=-13.005 duration=0.400
+MECH HERD flight 17 frog=(-30.950, -1.663, -15.964) Harry=(-30.744, -0.945, -13.943) duration=0.400
+Frog hop breath ChocolateFrog1 placed=True point=(-69.043, 6.186, -14.962) elapsed=0.206
+Frog hop breath ChocolateFrog4 placed=True point=(-29.850, -1.402, -16.632) elapsed=0.203
+Frog hop landed ChocolateFrog4 placed=True point=(-28.761, -1.671, -17.293) elapsed=0.405 normalY=1.000
+MECH HERD landed 17 frog=(-28.761, -1.671, -17.293) moved=(2.189, -0.009, -1.329) Harry=(-30.878, -0.945, -14.163)
+Frog hop wall ChocolateFrog1 point=(-70.202, 6.228, -15.038) normal=(1.000, 0.000, 0.000)
+Frog hop landed ChocolateFrog1 placed=True point=(-70.202, 5.380, -15.083) elapsed=0.811 normalY=1.000
+Frog hop begin ChocolateFrog0 placed=True start=(-51.378, 6.991, 11.682) target=(-50.928, 7.049, 12.021) velocity=(0.562, 5.274, 0.424) gravity=-13.005 duration=0.800
+Frog hop wall ChocolateFrog0 point=(-51.375, 7.018, 11.684) normal=(0.000, 0.000, -1.000)
+Frog hop breath ChocolateFrog0 placed=True point=(-51.264, 7.794, 11.684) elapsed=0.204
+Frog hop begin ChocolateFrog4 placed=True start=(-28.761, -1.671, -17.293) target=(-26.590, -1.671, -18.611) velocity=(5.428, 2.601, -3.296) gravity=-13.005 duration=0.400
+MECH HERD flight 18 frog=(-28.761, -1.671, -17.293) Harry=(-28.551, -0.945, -15.266) duration=0.400
+Frog hop breath ChocolateFrog4 placed=True point=(-27.664, -1.411, -17.959) elapsed=0.202
+Frog hop landed ChocolateFrog4 placed=True point=(-26.574, -1.679, -18.621) elapsed=0.405 normalY=1.000
+MECH HERD landed 18 frog=(-26.574, -1.679, -18.621) moved=(2.187, -0.008, -1.328) Harry=(-28.685, -0.945, -15.487)
+Frog hop landed ChocolateFrog0 placed=True point=(-50.923, 6.991, 11.684) elapsed=0.813 normalY=1.000
+Frog hop begin ChocolateFrog3 placed=True start=(50.028, -23.892, 16.460) target=(47.579, -23.838, 16.701) velocity=(-3.062, 5.269, 0.301) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog3 placed=True point=(49.412, -23.095, 16.521) elapsed=0.201
+Frog hop begin ChocolateFrog2 placed=True start=(15.175, -6.025, -11.678) target=(17.510, -5.956, -11.584) velocity=(2.918, 5.287, 0.117) gravity=-13.005 duration=0.800
+Frog hop wall ChocolateFrog3 point=(48.930, -22.838, 16.568) normal=(0.707, -0.707, 0.000)
+Frog hop breath ChocolateFrog2 placed=True point=(15.762, -5.224, -11.654) elapsed=0.201
+Frog hop landed ChocolateFrog3 placed=True point=(48.531, -23.903, 16.665) elapsed=0.682 normalY=1.000
+Frog hop begin ChocolateFrog4 placed=True start=(-26.574, -1.679, -18.621) target=(-26.031, -1.679, -18.951) velocity=(1.357, 2.601, -0.824) gravity=-13.005 duration=0.400
+MECH HERD flight 19 frog=(-26.574, -1.679, -18.621) Harry=(-26.343, -0.945, -16.562) duration=0.400
+Frog hop wall ChocolateFrog2 point=(17.367, -5.721, -11.590) normal=(-1.000, 0.000, 0.000)
+Frog hop landed ChocolateFrog2 placed=True point=(17.367, -6.027, -11.583) elapsed=0.818 normalY=1.000
+Frog hop breath ChocolateFrog4 placed=True point=(-26.302, -1.419, -18.786) elapsed=0.200
+Frog hop landed ChocolateFrog4 placed=True point=(-26.025, -1.691, -18.955) elapsed=0.405 normalY=1.000
+MECH HERD landed 19 frog=(-26.025, -1.691, -18.955) moved=(0.549, -0.012, -0.333) Harry=(-26.476, -0.945, -16.782)
+Frog hop begin ChocolateFrog0 placed=True start=(-50.923, 6.991, 11.684) target=(-51.509, 7.049, 12.534) velocity=(-0.733, 5.274, 1.063) gravity=-13.005 duration=0.800
+Frog hop wall ChocolateFrog0 point=(-50.923, 6.991, 11.684) normal=(0.000, 0.000, -1.000)
+Frog hop breath ChocolateFrog0 placed=True point=(-51.069, 7.786, 11.684) elapsed=0.200
+Frog hop begin ChocolateFrog4 placed=True start=(-26.025, -1.691, -18.955) target=(-25.482, -1.691, -19.284) velocity=(1.357, 2.601, -0.824) gravity=-13.005 duration=0.400
+MECH HERD flight 20 frog=(-26.025, -1.691, -18.955) Harry=(-25.766, -0.945, -16.868) duration=0.400
+Frog hop breath ChocolateFrog4 placed=True point=(-25.748, -1.431, -19.123) elapsed=0.204
+Frog hop begin ChocolateFrog3 placed=True start=(48.531, -23.903, 16.665) target=(49.717, -23.838, 15.412) velocity=(1.483, 5.283, -1.565) gravity=-13.005 duration=0.800
+Frog hop begin ChocolateFrog1 placed=True start=(-70.202, 5.380, -15.083) target=(-69.464, 5.423, -13.377) velocity=(0.922, 5.255, 2.132) gravity=-13.005 duration=0.800
+Frog hop landed ChocolateFrog4 placed=True point=(-25.479, -1.698, -19.287) elapsed=0.405 normalY=1.000
+MECH HERD landed 20 frog=(-25.479, -1.698, -19.287) moved=(0.546, -0.007, -0.332) Harry=(-25.900, -0.945, -17.087)
+MECH HERD incomplete hops=20 frog=(-25.479, -1.698, -19.287) Harry=(-25.899, -0.945, -17.087)
+MECH CMD pos pos=(-25.90, -0.95, -17.09)
+MECH POS (-25.899, -0.945, -17.087) ground=True
+MECH CMD shot after-herd pos=(-25.90, -0.95, -17.09)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-6zze_90_\after-herd.png
+MECH CMD lookat -22.3147 -.3023 -21.1853 pos=(-25.90, -0.95, -17.09)
+MECH LOOKAT (-22.31, -0.30, -21.19) yaw=138.8 pitch=-7.9
+MECH CMD aimhold pos=(-25.90, -0.95, -17.09)
+CURSORFX seek at (-22.70, -0.22, -20.74) rate=20
+CURSOR free at (-28.02, 0.90, -14.66) -> (0.65, -0.14, -0.75)
+MECH CMD wait .42 pos=(-25.90, -0.95, -17.09)
+MECH WAIT health=100 pos=(-25.90, -0.95, -17.09)
+Frog hop landed ChocolateFrog0 placed=True point=(-51.517, 6.991, 11.684) elapsed=0.813 normalY=1.000
+Frog hop breath ChocolateFrog3 placed=True point=(48.833, -23.096, 16.346) elapsed=0.204
+Frog hop breath ChocolateFrog1 placed=True point=(-70.013, 6.184, -14.646) elapsed=0.205
+MECH CMD wandstate pos=(-25.90, -0.95, -17.09)
+MECH WAND phase=Aiming lock=- launches=0
+MECH CURSOR mode=seek live=8 origin=(-22.701, -0.221, -20.743) start=FFEB04 end=FFEB04 aimLoop=True lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=36 origin=(-26.979, -0.028, -17.173)
+MECH CMD shot after-aim pos=(-25.90, -0.95, -17.09)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-6zze_90_\after-aim.png
+MECH CMD save pos=(-25.90, -0.95, -17.09)
+Campaign checkpoint Ch2Skurge.unr GState050
+MECH CMD aimrelease pos=(-25.90, -0.95, -17.09)
+CURSORFX hidden
+MECH CMD wait 7.5 pos=(-25.90, -0.95, -17.09)
+Frog hop wall ChocolateFrog1 point=(-69.525, 5.735, -13.518) normal=(0.000, 0.000, -1.000)
+Frog hop landed ChocolateFrog3 placed=True point=(49.736, -23.904, 15.392) elapsed=0.815 normalY=1.000
+Frog hop landed ChocolateFrog1 placed=True point=(-69.457, 5.380, -13.518) elapsed=0.813 normalY=1.000
+Frog hop begin ChocolateFrog4 placed=True start=(-25.479, -1.698, -19.287) target=(-32.497, -1.486, -15.709) velocity=(-8.772, 5.467, 4.472) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog4 placed=True point=(-27.260, -0.856, -18.378) elapsed=0.203
+MECH WAIT health=100 pos=(-25.90, -0.95, -17.09)
+Frog hop begin ChocolateFrog3 placed=True start=(49.736, -23.904, 15.392) target=(49.656, -23.838, 17.164) velocity=(-0.100, 5.284, 2.215) gravity=-13.005 duration=0.800
+FROG SWITCH CROSS ChocolateFrog4 -> spellTrigger18 active=True (-32.797240, -1.662766, -15.555410) -> (-32.841640, -1.690178, -15.532770)
+Frog hop landed ChocolateFrog4 placed=True point=(-32.864, -1.704, -15.521) elapsed=0.843 normalY=1.000
+Frog hop breath ChocolateFrog3 placed=True point=(49.715, -23.094, 15.846) elapsed=0.205
+Frog hop begin ChocolateFrog0 placed=True start=(-51.517, 6.991, 11.684) target=(-50.789, 7.049, 11.688) velocity=(0.910, 5.274, 0.006) gravity=-13.005 duration=0.800
+Frog hop wall ChocolateFrog0 point=(-51.491, 7.138, 11.684) normal=(0.000, 0.000, -1.000)
+Frog hop begin ChocolateFrog2 placed=True start=(17.367, -6.027, -11.583) target=(16.139, -5.956, -12.645) velocity=(-1.535, 5.290, -1.328) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog0 placed=True point=(-51.335, 7.780, 11.684) elapsed=0.203
+Frog hop wall ChocolateFrog2 point=(17.253, -5.671, -11.681) normal=(0.000, 0.000, 1.000)
+Frog hop breath ChocolateFrog2 placed=True point=(17.062, -5.236, -11.681) elapsed=0.201
+Frog hop landed ChocolateFrog3 placed=True point=(49.655, -23.905, 17.193) elapsed=0.815 normalY=1.000
+Frog hop wall ChocolateFrog0 point=(-50.905, 7.573, 11.684) normal=(-1.000, 0.000, 0.000)
+Frog hop landed ChocolateFrog0 placed=True point=(-50.905, 6.991, 11.684) elapsed=0.813 normalY=1.000
+Frog hop landed ChocolateFrog2 placed=True point=(16.124, -6.027, -11.681) elapsed=0.814 normalY=1.000
+MECH WAIT health=100 pos=(-25.90, -0.95, -17.09)
+Frog hop begin ChocolateFrog1 placed=True start=(-69.457, 5.380, -13.518) target=(-70.307, 5.423, -13.532) velocity=(-1.063, 5.256, -0.017) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog1 placed=True point=(-69.671, 6.174, -13.522) elapsed=0.201
+Frog hop begin ChocolateFrog4 placed=True start=(-32.864, -1.704, -15.521) target=(-30.612, -1.486, -14.551) velocity=(2.816, 5.475, 1.213) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog4 placed=True point=(-32.294, -0.862, -15.276) elapsed=0.203
+Frog hop wall ChocolateFrog1 point=(-70.202, 5.867, -13.531) normal=(1.000, 0.000, 0.000)
+Frog hop landed ChocolateFrog1 placed=True point=(-70.202, 5.380, -13.532) elapsed=0.813 normalY=1.000
+Frog hop landed ChocolateFrog4 placed=True point=(-30.489, -1.713, -14.498) elapsed=0.844 normalY=1.000
+MECH WAIT health=100 pos=(-25.90, -0.95, -17.09)
+Frog hop begin ChocolateFrog3 placed=True start=(49.655, -23.905, 17.193) target=(47.498, -23.838, 16.232) velocity=(-2.695, 5.286, -1.200) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog3 placed=True point=(49.114, -23.107, 16.952) elapsed=0.200
+Frog hop wall ChocolateFrog3 point=(48.870, -22.917, 16.843) normal=(0.707, -0.707, 0.000)
+Frog hop begin ChocolateFrog2 placed=True start=(16.124, -6.027, -11.681) target=(15.801, -5.956, -12.566) velocity=(-0.404, 5.291, -1.107) gravity=-13.005 duration=0.800
+Frog hop wall ChocolateFrog2 point=(16.124, -6.024, -11.681) normal=(0.000, 0.000, 1.000)
+Frog hop landed ChocolateFrog3 placed=True point=(48.655, -23.905, 16.429) elapsed=0.642 normalY=1.000
+Frog hop breath ChocolateFrog2 placed=True point=(16.042, -5.227, -11.681) elapsed=0.205
+Frog hop begin ChocolateFrog0 placed=True start=(-50.905, 6.991, 11.684) target=(-51.165, 7.049, 12.311) velocity=(-0.326, 5.274, 0.784) gravity=-13.005 duration=0.800
+Frog hop wall ChocolateFrog0 point=(-50.905, 6.991, 11.684) normal=(0.197, 0.000, -0.980)
+MECH WAIT health=100 pos=(-25.90, -0.95, -17.09)
+MECH CMD wandstate pos=(-25.90, -0.95, -17.09)
+MECH WAND phase=Idle lock=- launches=0
+MECH CURSOR mode=idle live=0 origin=(-22.701, -0.221, -20.743) start=FFEB04 end=FFEB04 aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP absent
+MECH CMD shot after-cast pos=(-25.90, -0.95, -17.09)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-6zze_90_\after-cast.png
+Frog hop breath ChocolateFrog0 placed=True point=(-50.937, 7.790, 11.677) elapsed=0.202
+MECH CMD stop pos=(-25.90, -0.95, -17.09)
+Snail orangesnail0 trail disabled; cause=disabled cleared=30
+Snail orangesnail2 trail disabled; cause=disabled cleared=21
+Snail orangesnail3 trail disabled; cause=disabled cleared=32
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

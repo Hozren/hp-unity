@@ -26,6 +26,8 @@ namespace Hp2.Preview
             public List<BookState> books = new List<BookState>();
             public int health;
             public double bookClock;
+            public bool drinking, gulpPlayed;
+            public Hp2.Models.CutsceneBoneAnimation.SavedChannel potionAnimation;
         }
         [Serializable] private sealed class BookState
         {
@@ -43,6 +45,11 @@ namespace Hp2.Preview
         internal Hp2.Cutscenes.CampaignState State => owner.State;
         private CharacterController player;
         private PreviewMovement movement;
+        private Hp2.Models.PlayableHarryVisual visual;
+        private Hp2.Cutscenes.CampaignState potionState;
+        private float potionStarted;
+        private bool potionGulpPlayed;
+        private AudioSource potionAudio;
         private int minAfterDeath;
         private float damageMultiplier, minimumDamage;
         private bool autoQuaff;
@@ -75,15 +82,18 @@ namespace Hp2.Preview
             }
             node.player=scene.Player;
             node.movement=node.player.GetComponent<PreviewMovement>();
-            node.gameObject.AddComponent<PlayerHealthDisplay>().Initialize(node, System.IO.Directory.GetParent(System.IO.Path.GetDirectoryName(map.Path)).FullName);
-            string system=System.IO.Path.Combine(System.IO.Path.GetDirectoryName(map.Path),"../System/hgame.u");
+            node.visual=node.player.GetComponent<Hp2.Models.PlayableHarryVisual>();
+            string gameRoot = System.IO.Path.GetDirectoryName(System.IO.Path.GetDirectoryName(map.Path));
+            node.gameObject.AddComponent<PlayerHealthDisplay>().Initialize(node, gameRoot);
+            PlayerSettings.Load(gameRoot);
+            string system = System.IO.Path.Combine(gameRoot, "System", "hgame.u");
             var game=UnrealPackage.Open(system);
             var harry=Array.Find(game.Exports, e=>e.ClassIndex==0 && e.Name.Equals("harry",StringComparison.OrdinalIgnoreCase));
             TaggedDefaults.TryInt(game,harry,"iMinHealthAfterDeath",out node.minAfterDeath);
             string config = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(system), "DefUser.ini");
             string documents = System.IO.Path.Combine(Hp2.Player.PlayerSettings.ConfigDirectory(), "User.ini");
             string userConfig = System.IO.File.Exists(documents) ? documents : config;
-            string multiplier = "fDamageMultiplier_" + new[]{"Easy","Medium","Hard"}[Hp2.Spells.SpellLesson.ReadDifficulty(userConfig)];
+            string multiplier = "fDamageMultiplier_" + new[]{"Easy","Medium","Hard"}[PlayerSettings.Difficulty];
             TaggedDefaults.TryFloat(game, harry, multiplier, out node.damageMultiplier);
             TaggedDefaults.TryFloat(game, harry, "fMinDamageScalar", out node.minimumDamage);
             TaggedDefaults.TryBool(game, harry, "bAutoQuaff", out node.autoQuaff);
@@ -124,6 +134,15 @@ namespace Hp2.Preview
         private void LateUpdate()
         {
             if (CampaignPauseMenu.DebugOpen) return;
+            if (potionState != null)
+            {
+                if (!potionGulpPlayed && Time.time - potionStarted >= .5f)
+                {
+                    potionGulpPlayed = true;
+                    PlayPotionSound("Har_Emotes.gulping" + UnityEngine.Random.Range(2, 5));
+                }
+                if (!visual || !visual.DrinkingPotion) FinishPotion();
+            }
             UpdateBookMotion();
             if (!player || !player.enabled || !movement.enabled) return;
             var center=player.transform.TransformPoint(player.center);
@@ -187,25 +206,93 @@ namespace Hp2.Preview
             Debug.Log("Harry died in "+zoneNames[zone]+"; restoring campaign checkpoint");
             CampaignSaves.Respawn(owner, minAfterDeath);
         }
-        internal bool TryDrinkPotion()
+        internal bool TryDrinkPotion(bool rescue = false)
         {
-            if (!owner.State.DrinkWiggenwell()) return false;
-            var visual = player.GetComponent<Hp2.Models.PlayableHarryVisual>();
-            if (visual) visual.DrinkPotion();
-            Debug.Log($"Drank Wiggenwell potion: health={owner.State.Health}, remaining={owner.State.WiggenwellPotions}");
+            var state = owner.State;
+            if (potionState != null || state.Health >= 100 || state.WiggenwellPotions < 1) return false;
+            if (rescue) state.Health = Mathf.Max(1, state.Health);
+            // Reserve the dose before cancelling the aim. A committed cast can change the scene.
+            potionState = state;
+            potionStarted = Time.time;
+            potionGulpPlayed = false;
+            var spells = GetComponent<Hp2.Spells.SpellInteraction>();
+            spells?.StopOrdinaryAimForDrink();
+            if (isActiveAndEnabled && (!visual || !visual.DrinkPotion(FinishPotion))) FinishPotion();
             return true;
         }
 
-        internal int Hurt(int rawDamage)
+        private void RestorePotion(Saved saved)
+        {
+            if (!saved.drinking || owner.State.WiggenwellPotions < 1) return;
+            potionState = owner.State;
+            potionStarted = Time.time - (saved.potionAnimation?.time ?? 0f);
+            potionGulpPlayed = saved.gulpPlayed;
+            if (!visual || !visual.DrinkPotion(FinishPotion, saved.potionAnimation)) FinishPotion();
+        }
+
+        private void FinishPotion()
+        {
+            var state = potionState;
+            potionState = null;
+            if (visual) visual.EndPotionAnimation();
+            // A death or a debug reload installs a different state before disabling this scene.
+            if (state == null || state != owner.State || !state.FinishWiggenwellDrink()) return;
+            if (isActiveAndEnabled) PlayPotionSound("Magic_sfx.health_boost1");
+            Debug.Log($"Drank Wiggenwell potion: health={state.Health}, remaining={state.WiggenwellPotions}");
+        }
+
+        private void OnDisable()
+        {
+            if (potionState != null) FinishPotion();
+        }
+
+        private void PlayPotionSound(string key)
+        {
+            var sounds = GetComponent<Hp2.Music.MapSoundEffects>();
+            if (!sounds || !player) return;
+            if (!potionAudio) potionAudio = Hp2.Music.MapSoundEffects.CreateActorSoundSource(player.gameObject);
+            sounds.PlayAt(potionAudio, key);
+        }
+
+        internal int Hurt(int rawDamage, Action beforeHealthChange = null, bool ordinaryKnockBack = true) =>
+            ApplyDamage(rawDamage, beforeHealthChange, projectile: false, suppressHealthDamage: false,
+                ordinaryKnockBack: ordinaryKnockBack);
+
+        internal int HurtByProjectile(int rawDamage, bool suppressHealthDamage = false) =>
+            ApplyDamage(rawDamage, null, projectile: true, suppressHealthDamage);
+
+        private int ApplyDamage(int rawDamage, Action beforeHealthChange, bool projectile, bool suppressHealthDamage,
+            bool ordinaryKnockBack = true)
         {
             if (CampaignPauseMenu.DebugOpen || owner.State.DebugInvulnerable || owner.State.Health <= 0) return 0;
             if (damageMultiplier <= 0f) damageMultiplier = 1f;
-            int damage = (int)Mathf.Max(rawDamage * damageMultiplier, minimumDamage);
+            int damage = suppressHealthDamage ? 0 : (int)Mathf.Max(rawDamage * damageMultiplier, minimumDamage);
+            // Harry.TakeDamage drops the forearm bottle and exits the drink state before damage.
+            if (potionState != null && visual && visual.DrinkingPotion) FinishPotion();
+            var spells = GetComponent<Hp2.Spells.SpellInteraction>();
+            if (projectile) spells?.ReactToProjectileImpact(damage);
+            else if (damage > 0)
+            {
+                spells?.ReleaseHorklumpCarry("damage");
+                spells?.InterruptSwordCharge();
+                // An accepted cast exits before ordinary damage changes health, including a lethal hit.
+                if (ordinaryKnockBack && beforeHealthChange == null &&
+                    (damage < owner.State.Health || spells?.WandCastInProgress == true))
+                {
+                    spells?.ReactToOrdinaryWandDamage();
+                    if (!isActiveAndEnabled) return 0;
+                }
+            }
+            beforeHealthChange?.Invoke();
+            // A committed close-range cast can run a receiver synchronously.
+            if ((projectile || beforeHealthChange != null) && !isActiveAndEnabled) return 0;
+            if (suppressHealthDamage) return 0;
             owner.State.Health = Mathf.Max(0, owner.State.Health - damage);
             Debug.Log($"Harry damaged {damage} (raw {rawDamage}), health {owner.State.Health}");
             if (owner.State.Health == 0)
             {
-                if (!autoQuaff || !TryDrinkPotion()) CampaignSaves.Respawn(owner, minAfterDeath);
+                if (autoQuaff && potionState == owner.State) owner.State.Health = 1;
+                else if (!autoQuaff || !TryDrinkPotion(rescue: true)) CampaignSaves.Respawn(owner, minAfterDeath);
             }
             return damage;
         }
@@ -217,7 +304,9 @@ namespace Hp2.Preview
         }
         public string CaptureCheckpoint()
         {
-            var saved=new Saved {bookClock=(Time.timeAsDouble-bookClockOrigin)%BookPeriod};
+            var saved = new Saved { bookClock = (Time.timeAsDouble - bookClockOrigin) % BookPeriod,
+                drinking = potionState != null, gulpPlayed = potionGulpPlayed,
+                potionAnimation = potionState != null && visual ? visual.CapturePotionAnimation() : null };
             foreach (var b in books) saved.books.Add(new BookState{name=b.Name,inside=b.Inside,used=b.Used,wait=Mathf.Max(0,b.Ready-Time.time)});
             return JsonUtility.ToJson(saved);
         }
@@ -227,6 +316,7 @@ namespace Hp2.Preview
             // Older checkpoints stored the book's health floor inside the world snapshot.
             if (saved.health > 0) owner.State.Health=saved.health;
             bookClockOrigin=Time.timeAsDouble-saved.bookClock;
+            RestorePotion(saved);
             foreach (var row in saved.books)
             {
                 var b=books.Find(item=>item.Name==row.name);

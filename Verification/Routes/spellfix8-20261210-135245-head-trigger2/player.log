@@ -1,0 +1,126 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.074 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.339600 ms
+Campaign build 2026-12-10 13:52:34 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 510 mapped surfaces, 256x256 atlas, 25031 shadow bytes
+MOUNT limit=2.4511
+SnakeHeadFire origin SnakeHead0 consumed TorchFire5 at (4.026, -2.201, -63.372)
+SnakeHeadFire origin SnakeHead1 consumed TorchFire1 at (3.778, -2.201, -58.471)
+SnakeHeadFire origin SnakeHead2 consumed TorchFire9 at (3.773, -2.201, -53.460)
+SnakeHeadFire origin SnakeHead3 consumed TorchFire11 at (3.839, -2.201, -40.645)
+SnakeHeadFire origin SnakeHead4 consumed TorchFire13 at (3.807, -2.201, -35.747)
+SnakeHeadFire origin SnakeHead5 consumed TorchFire15 at (3.884, -2.201, -30.885)
+SnakeHeadFire origin SnakeHead6 consumed TorchFire4 at (-3.674, -2.190, -63.383)
+SnakeHeadFire origin SnakeHead8 consumed TorchFire0 at (-3.922, -2.190, -58.482)
+SnakeHeadFire origin SnakeHead9 consumed TorchFire8 at (-3.927, -2.190, -53.472)
+SnakeHeadFire origin SnakeHead10 consumed TorchFire10 at (-3.862, -2.190, -40.656)
+SnakeHeadFire origin SnakeHead11 consumed TorchFire12 at (-3.893, -2.190, -35.758)
+SnakeHeadFire origin SnakeHead12 consumed TorchFire14 at (-3.816, -2.190, -30.897)
+Opened campaign map Adv12Chamber.unr in GState170
+Fawkes Fawkes0 loop: Fawkes_eerie_music_loop
+MECH MAP Adv12Chamber.unr state=GState170
+MECH CMD wait .4 pos=(0.01, 1.73, -93.19)
+Scene check Adv12Chamber #1 start Adv12Chamber.unr.CutScene6 frame=13 time=0.20 state=GState170 playerCaptures=0
+Level-start cutscene Adv12Chamber.unr.CutScene6
+Scene check Adv12Chamber #1 finish Adv12Chamber.unr.CutScene6 frame=13 time=0.20 state=GState170 playerCaptures=0
+Music playing SM_COS_Basilisk01Orch_01 (loop=True, volume=0.00, isPlaying=True)
+MECH CMD tp 0 -2.03 -20.20 pos=(0.01, 1.09, -93.19)
+MECH CMD lookat 0 -2.12 -30.88 pos=(0.00, -2.03, -20.20)
+MECH LOOKAT (0.00, -2.12, -30.88) yaw=180.0 pitch=-7.9
+MECH CMD wait .25 pos=(0.00, -2.07, -20.20)
+MECH CMD health pos=(0.00, -2.16, -20.20)
+MECH HEALTH 100
+MECH CMD mapfx TorchFire pos=(0.00, -2.16, -20.20)
+MECH MAP FX TorchFire3 emits=True live=10 euler=(270.26, 180.00, 180.00)
+MECH MAP FX TorchFire2 emits=True live=11 euler=(270.26, 180.00, 180.00)
+MECH MAP FX TorchFire6 emits=True live=11 euler=(270.26, 180.00, 180.00)
+MECH MAP FX TorchFire18 emits=True live=12 euler=(270.26, 180.00, 180.00)
+MECH CMD shot near-before-entry pos=(0.00, -2.16, -20.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wj0ozxl_\near-before-entry.png
+MECH CMD tp -.1514 -2.03 -25.2013 pos=(0.00, -2.16, -20.20)
+SnakeHeadFire event SnakeHead toggled 12 heads
+MECH CMD wait .20 pos=(-0.15, -2.03, -25.20)
+MECH CMD tp 0 -2.03 -30.883 pos=(-0.15, -2.16, -25.20)
+MECH CMD lookat 3.884 -2.20 -30.885 pos=(0.00, -2.03, -30.88)
+MECH LOOKAT (3.88, -2.20, -30.89) yaw=90.0 pitch=-22.0
+MECH CMD wait 2.18 pos=(0.00, -2.07, -30.88)
+MECH WAIT health=100 pos=(0.00, -2.16, -30.88)
+SnakeHeadFire shot SnakeHead0 at (4.026, -2.201, -63.372), direction=(-1.000, 0.000, -0.003)
+SnakeHeadFire shot SnakeHead3 at (3.839, -2.201, -40.645), direction=(-1.000, 0.000, -0.003)
+SnakeHeadFire shot SnakeHead6 at (-3.674, -2.190, -63.383), direction=(1.000, 0.000, -0.001)
+SnakeHeadFire shot SnakeHead10 at (-3.862, -2.190, -40.656), direction=(1.000, 0.000, -0.007)
+SnakeHeadFire shot SnakeHead1 at (3.778, -2.201, -58.471), direction=(-1.000, 0.000, -0.003)
+SnakeHeadFire shot SnakeHead4 at (3.807, -2.201, -35.747), direction=(-1.000, 0.000, -0.003)
+SnakeHeadFire shot SnakeHead8 at (-3.922, -2.190, -58.482), direction=(1.000, 0.000, -0.002)
+SnakeHeadFire shot SnakeHead11 at (-3.893, -2.190, -35.758), direction=(1.000, 0.000, 0.005)
+SnakeHeadFire SnakeHead6 stopped by SnakeHead0
+SnakeHeadFire SnakeHead3 stopped by SnakeHead10
+SnakeHeadFire SnakeHead10 stopped by SnakeHead3
+SnakeHeadFire SnakeHead0 stopped by SnakeHead6
+MECH CMD mapfx TorchFire04 pos=(0.00, -2.16, -30.88)
+MECH CMD shot near-fireball pos=(0.00, -2.16, -30.88)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wj0ozxl_\near-fireball.png
+MECH CMD wait .50 pos=(0.00, -2.16, -30.88)
+SnakeHeadFire shot SnakeHead2 at (3.773, -2.201, -53.460), direction=(-1.000, 0.000, -0.003)
+SnakeHeadFire shot SnakeHead5 at (3.884, -2.201, -30.885), direction=(-1.000, 0.000, -0.003)
+SnakeHeadFire shot SnakeHead9 at (-3.927, -2.190, -53.472), direction=(1.000, 0.000, -0.002)
+SnakeHeadFire shot SnakeHead12 at (-3.816, -2.190, -30.897), direction=(1.000, 0.000, 0.001)
+SnakeHeadFire SnakeHead1 stopped by SnakeHead8
+SnakeHeadFire SnakeHead4 stopped by SnakeHead11
+SnakeHeadFire SnakeHead11 stopped by SnakeHead4
+SnakeHeadFire SnakeHead8 stopped by SnakeHead1
+Harry damaged 12 (raw 10), health 88
+SnakeHeadFire SnakeHead5 hit Harry, raw=10 at (1.143, -2.201, -30.894)
+Harry damaged 12 (raw 10), health 76
+SnakeHeadFire SnakeHead12 hit Harry, raw=10 at (-1.143, -2.190, -30.893)
+MECH CMD health pos=(0.00, -2.16, -30.88)
+MECH HEALTH 76
+MECH CMD save pos=(0.00, -2.16, -30.88)
+SnakeHeadFire SnakeHead2 stopped by SnakeHead9
+SnakeHeadFire SnakeHead9 stopped by SnakeHead2
+MECH CMD tp -.2682 -2.03 -70.8265 pos=(0.00, -2.16, -30.88)
+SnakeHeadFire event SnakeHead toggled 12 heads
+MECH CMD wait .18 pos=(-0.27, -2.03, -70.83)
+MECH WAIT health=76 pos=(-0.27, -2.16, -70.83)
+MECH CMD tp 0 -2.03 -76.00 pos=(-0.27, -2.16, -70.83)
+MECH CMD lookat 0 -2.15 -63.38 pos=(0.00, -2.03, -76.00)
+MECH LOOKAT (0.00, -2.15, -63.38) yaw=0.0 pitch=-6.9
+MECH CMD wait 3.50 pos=(0.00, -2.07, -76.00)
+MECH WAIT health=76 pos=(0.00, -2.16, -76.00)
+MECH CMD health pos=(0.00, -2.16, -76.00)
+MECH HEALTH 76
+MECH CMD mapfx TorchFire04 pos=(0.00, -2.16, -76.00)
+MECH CMD shot near-after-exit pos=(0.00, -2.16, -76.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wj0ozxl_\near-after-exit.png
+MECH CMD stop pos=(0.00, -2.16, -76.00)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

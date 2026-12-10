@@ -1,0 +1,19 @@
+wait .8
+tp -117.01 -2.10 28.97
+wait .7
+pos
+targets gargoyle6
+lookat -116.02 -1.91 24.90
+wait .28
+lookat -116.02 -1.91 24.90
+wait .3
+wand458 block
+aimhold
+wait .42
+wandstate
+shot wand-locked
+aimrelease
+wait .62
+wandstate
+shot wand-after
+stop

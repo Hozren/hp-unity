@@ -1,0 +1,89 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.075 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.314900 ms
+Campaign build 2026-12-10 16:42:09 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 1145 mapped surfaces, 512x512 atlas, 52233 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 6, destinations 6
+Loaded campaign slot 6: BeanRewardRoom.unr
+Diffindo obstacles loaded: 3
+MECH MAP BeanRewardRoom.unr state=GState000
+MECH CMD wait .7 pos=(34.71, -19.10, -0.88)
+Bean room countdown started for 30 seconds
+MECH CMD targets ChestGold0 pos=(34.71, -18.42, -0.88)
+MECH TARGET ChestGold0 (0.99, -25.34, 16.56)
+MECH CMD tp -4.0140 -24.8296 16.5555 pos=(34.71, -18.42, -0.88)
+MECH CMD wait .55 pos=(-4.01, -24.83, 16.56)
+MECH CMD pos pos=(-4.01, -24.92, 16.56)
+MECH POS (-4.014, -24.923, 16.556) ground=True
+MECH CMD lookat .9860 -24.94 16.5555 pos=(-4.01, -24.92, 16.56)
+MECH LOOKAT (0.99, -24.94, 16.56) yaw=90.0 pitch=-15.8
+MECH CMD wait .25 pos=(-4.01, -24.92, 16.56)
+MECH CMD shot chest-before pos=(-4.01, -24.92, 16.56)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-uyj67ps0\chest-before.png
+MECH CMD aimhold pos=(-4.01, -24.92, 16.56)
+CURSORFX lock at (0.18, -24.71, 16.56) rate=60
+CURSOR locked ChestGold0 at (-7.14, -22.64, 16.56) -> (0.96, -0.27, 0.00)
+MECH CMD wait .35 pos=(-4.01, -24.92, 16.56)
+MECH WAIT health=100 pos=(-4.01, -24.92, 16.56)
+MECH CMD wandstate pos=(-4.01, -24.92, 16.56)
+MECH WAND phase=Aiming lock=ChestGold0 launches=0
+MECH CURSOR mode=lock live=23 origin=(0.986, -25.340, 16.555) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=32 origin=(-4.746, -23.813, 15.882)
+MECH CMD shot chest-lock pos=(-4.01, -24.92, 16.56)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-uyj67ps0\chest-lock.png
+MECH CMD aimrelease pos=(-4.01, -24.92, 16.56)
+MECH CMD wait 4.00 pos=(-4.01, -24.92, 16.56)
+CURSORFX hidden
+CURSOR free at (-7.14, -22.64, 16.56) -> (0.96, -0.27, 0.00)
+Spell 1 hit ChestGold0 (Chest)
+MECH WAIT health=100 pos=(-4.01, -24.92, 16.56)
+Dropped item ChestGold0/0 (SpottedJellyBean) requested=(0.986, -24.324, 16.555) placed=(0.986, -24.324, 16.555)
+Dropped item ChestGold0/1 (SpottedJellyBean) requested=(0.701, -24.324, 16.222) placed=(0.701, -24.324, 16.222)
+MECH WAIT health=100 pos=(-4.01, -24.92, 16.56)
+Dropped item ChestGold0/2 (RedBlackStripeBean) requested=(0.592, -24.324, 16.955) placed=(0.592, -24.324, 16.955)
+MECH CMD wandstate pos=(-4.01, -24.92, 16.56)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=0 origin=(0.986, -25.340, 16.555) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP absent
+MECH CMD beans pos=(-4.01, -24.92, 16.56)
+MECH BEANS 0
+MECH CMD shot chest-mid-save pos=(-4.01, -24.92, 16.56)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-uyj67ps0\chest-mid-save.png
+MECH CMD save pos=(-4.01, -24.92, 16.56)
+Campaign checkpoint BeanRewardRoom.unr GState000
+MECH CMD wait .15 pos=(-4.01, -24.92, 16.56)
+MECH CMD stop pos=(-4.01, -24.92, 16.56)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

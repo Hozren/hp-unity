@@ -101,11 +101,12 @@ namespace Hp2.Preview
             var here=transform.position;
             float distance=new Vector2(goal.x-here.x,goal.z-here.z).magnitude;
             float fraction=distance>.001f ? Mathf.Min(1f, Speed*Unit*Time.deltaTime/distance) : 1f;
-            transform.position=Vector3.Lerp(here,goal,fraction);
-            var position=transform.position;
-            if (UnityEngine.Random.Range(0,20)==0)
+            var position=Vector3.Lerp(here,goal,fraction);
+            bool hitVine = obstacles && obstacles.SweepVines(here, position, source.CollisionRadius,
+                source.CollisionHeight, out position);
+            transform.position=position;
+            if (position != here && UnityEngine.Random.Range(0,20)==0)
                 particles?.SpawnAt("DustCloud01_tiny",position+new Vector3(UnityEngine.Random.Range(-40f,40f),-100f,UnityEngine.Random.Range(-10f,10f))*Unit);
-            obstacles?.BumpVines(position,source.CollisionRadius,source.CollisionHeight);
             if (harry && harry.enabled && health)
             {
                 var delta=harry.bounds.center-position;
@@ -113,11 +114,11 @@ namespace Hp2.Preview
                 if (Mathf.Abs(delta.y)<=harry.height*.5f+source.CollisionHeight && delta.x*delta.x+delta.z*delta.z<=radius*radius)
                 {
                     Debug.Log($"{name} rolled over Harry at {position}");
-                    health.Hurt(10000);
+                    health.Hurt(10000, ordinaryKnockBack: false);
                     return;
                 }
             }
-            if (fraction<1f || ++state.point<route.Count) return;
+            if (hitVine || fraction<1f || ++state.point<route.Count) return;
             state.stopped=true;
             sounds?.PlayAt(speaker,"Adv11_COS.Adv11b_blockslide_crash");
             wreck.transform.position=position;

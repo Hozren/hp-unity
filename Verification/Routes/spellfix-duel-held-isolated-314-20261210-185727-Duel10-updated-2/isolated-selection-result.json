@@ -1,0 +1,155 @@
+{
+  "map": "Duel10",
+  "baseline": false,
+  "states": {
+    "before": [
+      1,
+      0.0,
+      0
+    ],
+    "mim-stable": [
+      2,
+      0.0,
+      0
+    ],
+    "charged-before-key": [
+      2,
+      0.367,
+      0
+    ],
+    "charged-with-key": [
+      2,
+      0.75,
+      0
+    ],
+    "released-with-key": [
+      1,
+      0.0,
+      1
+    ],
+    "priority-stable": [
+      2,
+      0.0,
+      1
+    ],
+    "cycle-held": [
+      2,
+      0.0,
+      1
+    ],
+    "cycle-released": [
+      1,
+      0.0,
+      1
+    ],
+    "exp-stable": [
+      3,
+      0.0,
+      1
+    ],
+    "right-held": [
+      3,
+      0.0,
+      1
+    ],
+    "right-released": [
+      1,
+      0.0,
+      1
+    ]
+  },
+  "keys": {
+    "mim-down": [
+      2,
+      0,
+      46,
+      true
+    ],
+    "mim-stable": [
+      0,
+      2,
+      72,
+      true
+    ],
+    "ric-down": [
+      1,
+      0,
+      107,
+      true
+    ],
+    "released-with-key": [
+      0,
+      1,
+      153,
+      true
+    ],
+    "priority-down": [
+      6,
+      0,
+      164,
+      true
+    ],
+    "priority-stable": [
+      0,
+      6,
+      186,
+      true
+    ],
+    "cycle-down": [
+      9,
+      0,
+      196,
+      true
+    ],
+    "cycle-up": [
+      1,
+      9,
+      220,
+      true
+    ],
+    "cycle-released": [
+      0,
+      1,
+      242,
+      true
+    ],
+    "exp-down": [
+      4,
+      0,
+      251,
+      true
+    ],
+    "exp-stable": [
+      0,
+      4,
+      270,
+      true
+    ],
+    "right-down": [
+      16,
+      0,
+      281,
+      true
+    ],
+    "right-up": [
+      0,
+      16,
+      301,
+      true
+    ]
+  },
+  "cue_requests": {
+    "mim-down": 25,
+    "mim-stable": 1,
+    "charge-release-boundary": 22,
+    "released-with-key": 1,
+    "priority-down": 21,
+    "priority-stable": 1,
+    "cycle-up": 21,
+    "cycle-released": 1,
+    "exp-down": 18,
+    "exp-stable": 1,
+    "right-up": 1
+  },
+  "all_inputs_in_background": false
+}

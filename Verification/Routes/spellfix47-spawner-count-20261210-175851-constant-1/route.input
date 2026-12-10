@@ -1,0 +1,26 @@
+wait .70
+targets MucusSpawn0
+tp 15.2200 24.3116 51.8200
+wait .50
+pos
+lookat 15.5121 25.1968 53.0990
+wait .25
+shot jar-before
+aimhold
+wait .45
+wandstate
+shot jar-locked
+aimrelease
+wait .15
+shot jar-cast
+wait .18
+shot jar-break
+wait .14
+shot jar-release
+wait .25
+shot jar-followthrough
+wait 1.30
+wandstate
+save
+wait .25
+stop

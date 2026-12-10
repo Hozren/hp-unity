@@ -1,0 +1,111 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave54-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave54-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave54-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.071 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.315100 ms
+Campaign build 2026-12-10 18:52:38 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 328 mapped surfaces, 512x512 atlas, 84270 shadow bytes
+SmartStart SmartStart4 from Adv8Forest at (-103.35, -41.05, 116.97)
+MOUNT limit=2.4511
+Aragog encounter loaded: 8 anchors, home (-71.49, -46.74, 116.86)
+Loaded campaign slot 6: Adv9Aragog.unr
+MECH MAP Adv9Aragog.unr state=GState150
+MECH CMD wait .80 pos=(-89.50, -44.50, 124.43)
+MECH CMD lookat -92.273 -44.297 125.689 pos=(-89.50, -46.06, 124.43)
+MECH LOOKAT (-92.27, -44.30, 125.69) yaw=-65.6 pitch=6.8
+MECH CMD wait .32 pos=(-89.50, -46.06, 124.43)
+MECH CMD pos pos=(-89.50, -46.06, 124.43)
+MECH POS (-89.500, -46.056, 124.430) ground=True
+MECH CMD shot pre-fall pos=(-89.50, -46.06, 124.43)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ph46bh6_\pre-fall.png
+MECH CMD aimhold pos=(-89.50, -46.06, 124.43)
+CURSORFX lock at (-91.16, -44.44, 125.19) rate=60
+CURSOR locked AragogWebAnchor0 at (-86.92, -44.99, 123.26) -> (-0.90, 0.12, 0.41)
+MECH CMD wait .25 pos=(-89.50, -46.06, 124.43)
+MECH CMD wandstate pos=(-89.50, -46.06, 124.43)
+MECH WAND phase=Aiming lock=AragogWebAnchor0 launches=0
+MECH CURSOR mode=lock live=17 origin=(-92.273, -44.297, 125.689) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=25 origin=(-88.936, -44.733, 124.310)
+MECH CMD shot last-anchor-lock pos=(-89.50, -46.06, 124.43)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ph46bh6_\last-anchor-lock.png
+MECH CMD aimrelease pos=(-89.50, -46.06, 124.43)
+MECH CMD wait .6 pos=(-89.50, -46.06, 124.43)
+CURSORFX hidden
+ACTOR TALK source=-13748 cue=AllDialog.PC_Hry_SpellCast_05b played replacing=False spatial=True
+WAND AUDIO type=19 effect=Magic_sfx.cast_Diffindo played=True talk=PC_Hry_SpellCast_05b spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-86.92, -44.99, 123.26) -> (-0.90, 0.12, 0.41)
+Aragog Diffindo anchor 1; severed=255
+MECH WAIT health=81 pos=(-89.50, -46.06, 124.43)
+Scene check Adv9Aragog #1 start 15065Adv9bHarryWins.int frame=102 time=2.02 state=GState150 playerCaptures=0
+MAPSHAKE triggerShakeCamera seconds=6.000 roll=75.0 vertical=150.0
+Scene 15065Adv9bHarryWins.int waiting at line 5, cues 
+Scene 15065Adv9bHarryWins.int waiting at line 6, cues 
+Scene 15065Adv9bHarryWins.int waiting at line 11, cues 
+Scene 15065Adv9bHarryWins.int waiting at line 12, cues 
+Scene 15065Adv9bHarryWins.int waiting at line 17, cues 
+Scene 15065Adv9bHarryWins.int waiting at line 19, cues 
+Played map sound WebPopStompSFX (SS_ARA_Stomp_0001)
+Scene 15065Adv9bHarryWins.int waiting at line 22, cues 
+Played map sound WebPopStompSFX (SS_ARA_Stomp_0001)
+Scene 15065Adv9bHarryWins.int waiting at line 25, cues 
+Played map sound WebPopStompSFX (SS_ARA_Stomp_0001)
+Scene 15065Adv9bHarryWins.int waiting at line 28, cues 
+Played map sound WebPopStompSFX (SS_ARA_Stomp_0001)
+Scene 15065Adv9bHarryWins.int waiting at line 31, cues 
+Played map sound WebPopStompSFX (SS_ARA_Stomp_0001)
+Scene 15065Adv9bHarryWins.int waiting at line 34, cues 
+Played map sound WebPopStompSFX (SS_ARA_Stomp_0001)
+Scene 15065Adv9bHarryWins.int waiting at line 37, cues 
+Played map sound WebPopStompSFX (SS_ARA_Stomp_0001)
+Scene 15065Adv9bHarryWins.int waiting at line 40, cues 
+Played map sound WebPopStompSFX (SS_ARA_Stomp_0001)
+Scene 15065Adv9bHarryWins.int waiting at line 43, cues 
+MAPSHAKE triggerShakeCamera seconds=6.000 roll=75.0 vertical=150.0
+Played map sound WebCrashOnFloor (web_crash_down_on_floor)
+Scene 15065Adv9bHarryWins.int waiting at line 51, cues 
+Mover Mover2 (OuterWebMover) reached key 1 at (-156.26, -34.14, 103.23)
+Scene 15065Adv9bHarryWins.int waiting at line 52, cues 
+Scene 15065Adv9bHarryWins.int waiting at line 54, cues 
+Played map sound WebCrashOnFloor (web_crash_down_on_floor)
+Scene 15065Adv9bHarryWins.int waiting at line 56, cues 
+Scene 15065Adv9bHarryWins.int waiting at line 57, cues 
+Aragog hunting at (-71.49, -46.74, 116.86); spell cylinder 2.54 x 2.286
+Scene check Adv9Aragog #1 finish 15065Adv9bHarryWins.int frame=1214 time=20.57 state=GState150 playerCaptures=0
+Music playing SM_ARA_AragogBossOrch_01 (loop=True, volume=0.00, isPlaying=True)
+MECH CMD shot after-win pos=(-86.70, -46.08, 123.25)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ph46bh6_\after-win.png
+MECH CMD save pos=(-86.70, -46.08, 123.25)
+Campaign checkpoint Adv9Aragog.unr GState150
+MECH CMD wait .15 pos=(-86.70, -46.08, 123.25)
+MECH WAIT health=81 pos=(-86.70, -46.06, 123.25)
+MECH CMD stop pos=(-86.70, -46.06, 123.25)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

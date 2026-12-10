@@ -1,0 +1,26 @@
+wait .65
+learn 13
+tp -98.02 8.92 1.48
+wait .60
+pos
+lookat -99.62 10.35 .81
+wait .25
+lookat -99.62 10.35 .81
+wait .30
+mapfx Ecto_fly
+shot bridge-pre-cast
+aimhold
+wait .30
+wandstate
+shot bridge-lock
+aimrelease
+wait 11.8
+wandstate
+mapfx Ecto_fly
+shot bridge-after-streams
+wait 11
+mapfx Ecto_fly
+shot bridge-drained
+save
+wait .30
+stop

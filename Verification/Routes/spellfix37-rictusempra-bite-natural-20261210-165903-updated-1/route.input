@@ -1,0 +1,28 @@
+wait 1
+learn 22
+tp -12.7 -1.65 -11.7
+wait .70
+pos
+lookat -12.79 -2.49 -9.72
+wait 1.30
+tp -5.04 -1.80 -9.73
+wait .80
+pos
+lookat -12.79 -2.49 -9.72
+shot natural-before
+tp -11.45 -1.55 -9.72
+wait .10
+lookat -12.79 -2.49 -9.72
+aimhold
+wait .08
+wandstate
+shot natural-bite-aim
+wait .08
+wandstate
+shot natural-bite-follow
+aimrelease
+wait 1.18
+wandstate
+shot natural-bite-hit
+health
+stop

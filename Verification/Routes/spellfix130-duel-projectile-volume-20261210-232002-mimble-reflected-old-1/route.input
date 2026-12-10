@@ -1,0 +1,20 @@
+wait .8
+pos
+trigger DuelTrigger
+wait .12
+duelselect 2
+aimhold
+wait .37
+duelstate
+aimrelease
+wait .22
+duelstate
+wait .54
+duelstate
+wait .52
+duelstate
+wait .65
+duelstate
+move .8 0 .40
+wait 3.85
+stop

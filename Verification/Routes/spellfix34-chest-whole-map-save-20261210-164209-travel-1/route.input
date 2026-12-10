@@ -1,0 +1,33 @@
+wait .7
+targets ChestGold0
+tp -4.0140 -24.8296 16.5555
+wait .55
+pos
+lookat .9860 -24.94 16.5555
+wait .25
+shot chest-before
+aimhold
+wait .35
+wandstate
+shot chest-lock
+aimrelease
+wait 6.0
+wandstate
+beans
+shot chest-live
+trigger EndLevel
+wait 4
+pos
+shot chest-hub
+trigger ChangeLevelBeanRoom
+wait 4
+pos
+shot chest-map-return
+tp -4.0140 -24.8296 16.5555
+wait .55
+lookat .9860 -24.94 16.5555
+wait .27
+shot chest-travel-cleared
+save
+wait .22
+stop

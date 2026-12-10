@@ -1,0 +1,23 @@
+wait .55
+tp 16.67309 0.82360 -75.87455
+wait .42
+pos
+targets Bowtruckle3
+targets OilCanSpawn1
+lookat 21.89060 0.54610 -67.92787
+wait .24
+lookat 21.89060 0.54610 -67.92787
+aimhold
+wait .38
+wandstate
+shot aimed
+aimrelease
+wait .28
+wandstate
+shot released
+wait .93
+wandstate
+shot aftermath
+save
+wait .09
+stop

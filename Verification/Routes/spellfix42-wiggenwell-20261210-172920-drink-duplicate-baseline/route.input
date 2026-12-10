@@ -1,0 +1,19 @@
+wait .60
+lookat -116.02 -1.91 24.90
+wait .20
+aimhold
+wait .23
+wandstate
+capturestep .004 12
+drink
+health
+hurt 10
+health
+drink
+health
+wandstate
+aimrelease
+wait 1.05
+drink
+health
+stop

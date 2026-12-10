@@ -19,6 +19,7 @@ namespace Hp2.Spells
             public Vector3 PlatformOffset;
             public Quaternion PlatformRotation;
             public PickupFlight Flight;
+            public bool KeepOwnedAtSpawn;
         }
 
         private readonly List<Card> available = new List<Card>();
@@ -56,10 +57,10 @@ namespace Hp2.Spells
 
         internal bool Owns(int id) => state.HasWizardCard(id);
 
-        internal void Add(Transform actor, ActorProperties data, Transform platform = null)
+        internal void Add(Transform actor, ActorProperties data, Transform platform = null, bool keepOwnedAtSpawn = false)
         {
-            if (Owns(data.WizardCardId)) actor.gameObject.SetActive(false);
-            else available.Add(new Card { Actor = actor, Data = data, Platform = platform,
+            if (!keepOwnedAtSpawn && Owns(data.WizardCardId)) actor.gameObject.SetActive(false);
+            else available.Add(new Card { Actor = actor, Data = data, Platform = platform, KeepOwnedAtSpawn = keepOwnedAtSpawn,
                 PlatformOffset = platform ? platform.InverseTransformPoint(actor.position) : Vector3.zero,
                 PlatformRotation = platform ? Quaternion.Inverse(platform.rotation) * actor.rotation : Quaternion.identity,
                 Flight = PickupFlight.Attach(actor, mapRoot, data, PickupBanner.Kind.Card, () => Collect(actor, data))
@@ -74,9 +75,9 @@ namespace Hp2.Spells
             for (int i = available.Count - 1; i >= 0; i--)
             {
                 var card = available[i];
-                if (!card.Actor) { available.RemoveAt(i); continue; }
+                if (!card.Actor || (card.KeepOwnedAtSpawn && !card.Actor.gameObject.activeSelf)) { available.RemoveAt(i); continue; }
                 var data = card.Data;
-                if (Owns(data.WizardCardId))
+                if (!card.KeepOwnedAtSpawn && Owns(data.WizardCardId))
                 {
                     card.Actor.gameObject.SetActive(false);
                     available.RemoveAt(i);
@@ -110,7 +111,11 @@ namespace Hp2.Spells
         private void Collect(Transform actor, ActorProperties data)
         {
             actor.gameObject.SetActive(false);
-            if (!state.PickUpWizardCard(data.WizardCardId)) return;
+            bool newCard = state.PickUpWizardCard(data.WizardCardId);
+            foreach (var card in available)
+                if (card.Actor && card.Actor != actor && card.Data.WizardCardId == data.WizardCardId)
+                    card.Actor.gameObject.SetActive(false);
+            if (!newCard) return;
             PickupBanner.Current?.Show(PickupBanner.Kind.Card, state.WizardCards.Length);
             if (sounds && !string.IsNullOrEmpty(data.PickupSound))
             {

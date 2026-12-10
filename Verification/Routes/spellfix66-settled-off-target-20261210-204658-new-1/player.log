@@ -1,0 +1,103 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave66-spawner-new-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave66-spawner-new-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave66-spawner-new-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.073 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.459900 ms
+Campaign build 2026-12-10 20:20:32 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 2112 mapped surfaces, 512x1024 atlas, 271800 shadow bytes
+MOUNT limit=2.4511
+Loaded campaign slot 6: Adv1Willow.unr
+MECH MAP Adv1Willow.unr state=GState010
+MECH CMD wait .75 pos=(-27.63, -9.72, 0.08)
+MECH CMD tp -27.6252 -9.72 .0808 pos=(-27.63, -11.92, 0.08)
+MECH CMD wait .40 pos=(-27.63, -9.72, 0.08)
+MECH CMD targets spellTrigger1 pos=(-27.63, -11.68, 0.08)
+MECH TARGET spellTrigger1 (-32.03, -9.96, 0.08)
+MECH CMD lookat -32.0252 -9.9568 .0808 pos=(-27.63, -11.68, 0.08)
+MECH LOOKAT (-32.03, -9.96, 0.08) yaw=-90.0 pitch=4.3
+MECH CMD wait .17 pos=(-27.63, -11.82, 0.08)
+MECH CMD pos pos=(-27.63, -11.92, 0.08)
+MECH POS (-27.625, -11.918, 0.081) ground=True
+MECH CMD aimhold pos=(-27.63, -11.92, 0.08)
+CURSORFX lock at (-30.81, -10.28, 0.08) rate=60
+CURSOR locked spellTrigger1 at (-24.64, -10.74, 0.08) -> (-1.00, 0.07, 0.00)
+MECH CMD wait .40 pos=(-27.63, -11.92, 0.08)
+MECH CMD wandstate pos=(-27.63, -11.92, 0.08)
+MECH WAND phase=Aiming lock=spellTrigger1 launches=0
+MECH CURSOR mode=lock live=27 origin=(-32.025, -9.957, 0.081) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Land
+MECH WAND TIP emits=True live=38 origin=(-27.011, -11.008, 0.973)
+MECH CMD shot cross-lock pos=(-27.63, -11.92, 0.08)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-lzar8wv3\cross-lock.png
+MECH CMD gswatch Knightspawn2 before-cross pos=(-27.63, -11.92, 0.08)
+SPAWNER WATCH before-cross Knightspawn2 frame=118 {"lives":2,"serial":0,"nextItem":0,"phase":0,"pending":[],"remaining":0.0,"visible":true,"pendingHit":false,"pendingEcto":false}
+MECH CMD gscross Knightspawn2 spellTrigger1 1 pos=(-27.63, -11.92, 0.08)
+SPAWNER CROSS ARMED receiver=Knightspawn2 aim=spellTrigger1 spell=1
+MECH CMD aimrelease pos=(-27.63, -11.92, 0.08)
+MECH CMD wait .85 pos=(-27.63, -11.92, 0.08)
+MECH WAIT health=100 pos=(-27.63, -11.92, 0.08)
+CURSORFX hidden
+ACTOR TALK source=-11262 cue=AllDialog.PC_Hry_SpellCast_01c played replacing=False spatial=True
+WAND AUDIO type=1 effect=Magic_sfx.cast_Alohomora played=True talk=PC_Hry_SpellCast_01c spoke=True gain=0.75 radiusUU=1600
+SPAWNER SWEEP Knightspawn2 mark=before frame=132 time=2.20191 delta=0.04163 phase=0 lives=2 serial=0 playing=Start active=- version=1 normalized=0.408279 remaining=0.00000
+SPAWNER CROSS GEOMETRY receiver=Knightspawn2 aim=spellTrigger1 spell=1 available=True enter=0.26434 step=0.52869 frame=132
+SPAWNER CROSS RESULT receiver=Knightspawn2 spell=1 impact=Actor frame=132
+SPAWNER SWEEP Knightspawn2 mark=after frame=132 time=2.20191 delta=0.04163 phase=0 lives=2 serial=0 playing=Start active=- version=1 normalized=0.408279 remaining=0.00000
+CURSOR free at (-24.64, -10.74, 0.08) -> (-1.00, 0.07, 0.00)
+GenericSpawner sound Knightspawn2 opening General.knight_hit frame=133 detached=False origin=(-68.256, -4.101, 13.827) range=40.640
+MECH CMD wandstate pos=(-27.63, -11.92, 0.08)
+MECH WAND phase=Recovering lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-32.025, -9.957, 0.081) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=59 origin=(-27.047, -11.159, -0.300)
+MECH CMD gswatch Knightspawn2 after-cross pos=(-27.63, -11.92, 0.08)
+SPAWNER WATCH after-cross Knightspawn2 frame=174 {"lives":1,"serial":0,"nextItem":0,"phase":1,"pending":["Jellybean","Jellybean"],"remaining":2.3178329467773439,"visible":true,"pendingHit":false,"pendingEcto":false}
+MECH CMD shot cross-impact pos=(-27.63, -11.92, 0.08)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-lzar8wv3\cross-impact.png
+MECH CMD wait 8.3 pos=(-27.63, -11.92, 0.08)
+MECH WAIT health=100 pos=(-27.63, -11.92, 0.08)
+Dropped item Knightspawn2/0 (Jellybean) requested=(-68.256, -2.450, 13.827) placed=(-68.256, -2.450, 13.827)
+GenericSpawner FX Knightspawn2 Knightspawn2/0 Spawn_flash_2 origin=(-68.256, -2.450, 13.827) time=5.494 frame=330 forward=(0.008, 0.000, 1.000)
+Dropped item Knightspawn2/1 (Jellybean) requested=(-68.256, -2.450, 13.827) placed=(-68.256, -2.450, 13.827)
+GenericSpawner FX Knightspawn2 Knightspawn2/1 Spawn_flash_3 origin=(-68.256, -2.450, 13.827) time=5.760 frame=343 forward=(0.008, 0.000, 1.000)
+MECH WAIT health=100 pos=(-27.63, -11.92, 0.08)
+MECH WAIT health=100 pos=(-27.63, -11.92, 0.08)
+MECH WAIT health=100 pos=(-27.63, -11.92, 0.08)
+MECH CMD gswatch Knightspawn2 completed pos=(-27.63, -11.92, 0.08)
+SPAWNER WATCH completed Knightspawn2 frame=672 {"lives":1,"serial":2,"nextItem":2,"phase":0,"pending":["Jellybean","Jellybean"],"remaining":0.0,"visible":true,"pendingHit":false,"pendingEcto":false}
+MECH CMD shot cross-completed pos=(-27.63, -11.92, 0.08)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-lzar8wv3\cross-completed.png
+MECH CMD save pos=(-27.63, -11.92, 0.08)
+Campaign checkpoint Adv1Willow.unr GState010
+MECH CMD wait .22 pos=(-27.63, -11.92, 0.08)
+MECH CMD stop pos=(-27.63, -11.92, 0.08)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

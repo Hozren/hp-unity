@@ -1,0 +1,36 @@
+wait 1.2
+learn 19
+tp 13.8370 10.8836 3.0874
+wait .6
+pos
+targets Horklumps69
+lookat 13.8370 10.1600 -0.9126
+wait .25
+lookat 13.8370 10.1600 -0.9126
+wait .35
+horkobserve Horklumps69 whole
+aimhold
+wait .32
+wandstate
+aimrelease
+wait 2.5
+horkobserve Horklumps69 wilted
+horkapproach Horklumps69 0
+wait .2
+pos
+horkobserve Horklumps69 ready
+move 0 1 .37
+wait .55
+horkobserve Horklumps69 held
+shot 01-held
+tp -28.72 4.40 22.73
+wait .4
+pos
+lookat -22.66 5.90 22.82
+health
+wait 4
+horkobserve Horklumps69 projectile-contact
+shot 02-projectile-contact
+health
+wait .3
+stop

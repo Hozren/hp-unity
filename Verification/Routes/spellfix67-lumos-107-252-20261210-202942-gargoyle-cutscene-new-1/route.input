@@ -1,0 +1,23 @@
+wait .80
+tp -8.100 -11.880 39.000
+wait .50
+pos
+targets gargoyle3
+lookat -8.154 -10.007 44.703
+wait .28
+lookat -8.154 -10.007 44.703
+wait .24
+lumosprobe unlit
+aimhold
+wait .42
+wandstate
+shot wand-locked
+aimrelease
+wait .95
+wandstate
+lumosprobe cutscene-entry
+wait 2.40
+lumosprobe cutscene-body
+shot willow-cutscene-source
+wait 2.25
+stop

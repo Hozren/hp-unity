@@ -1,0 +1,23 @@
+learn 21
+tp -157.7 -33.75 24.84128
+lookat -159.76605 -35.10963 24.84128
+spongifypads SpongifyPad0
+aim SpongifyPad0
+shot gated
+trigger StalagA
+wait .45
+aim SpongifyPad0
+wait .85
+spongifypads SpongifyPad0
+shot active
+tp -159.76605 -33.95963 24.84128
+wait .45
+shot bounce
+wait 1.40
+pos
+shot near-target
+wait 1.60
+pos
+shot after-flight
+save
+stop

@@ -1,0 +1,19 @@
+wait 1.2
+tp -46.80 -9.36 10.55
+wait .45
+pos
+lookat -45.11 -6.43 9.65
+wait .40
+lookat -45.11 -6.43 9.65
+wait .30
+shot rope4-before
+aimhold
+wait .26
+wandstate
+shot rope4-lock
+aimrelease
+wait 1.12
+aimrelease
+wandstate
+shot voice-after
+stop

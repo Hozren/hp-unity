@@ -1,0 +1,96 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave49-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave49-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave49-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.073 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.408400 ms
+Campaign build 2026-12-10 18:21:14 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 5363 mapped surfaces, 1024x512 atlas, 278243 shadow bytes
+MOUNT limit=2.4511
+Small spiders loaded: 7 placed, 0 spawners
+Loaded campaign slot 6: Adv3DungeonQuest.unr
+MECH MAP Adv3DungeonQuest.unr state=GState060
+MECH CMD wait .60 pos=(-33.92, -51.82, -23.65)
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail6 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail3 trail started
+Snail orangesnail6 trail started
+Snail orangesnail0 trail started
+MECH CMD tp -66.3060 -11.9380 -12.5283 pos=(-33.92, -52.51, -23.65)
+Played map sound TopFloorZooBacktrackBlocker (SM_CDA_DADATrapped_01)
+MECH CMD wait .65 pos=(-66.31, -11.94, -12.53)
+Mover Mover87 (TopFloorZooBacktrackBlocker) reached key 1 at (-61.37, -11.79, -4.67)
+Mover Mover88 (TopFloorZooBacktrackBlocker) reached key 1 at (-60.96, -10.57, -1.83)
+MECH CMD pos pos=(-66.31, -11.92, -12.53)
+MECH POS (-66.306, -11.918, -12.528) ground=True
+MECH CMD targets bronzecauldron0 pos=(-66.31, -11.92, -12.53)
+MECH TARGET bronzecauldron0 (-63.46, -12.27, -15.02)
+MECH CMD lookat -63.4612 -11.6649 -15.0175 pos=(-66.31, -11.92, -12.53)
+MECH LOOKAT (-63.46, -11.66, -15.02) yaw=131.2 pitch=-16.8
+MECH CMD wait .25 pos=(-66.31, -11.92, -12.53)
+MECH CMD shot cauldron-closed pos=(-66.31, -11.92, -12.53)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mnqag4eg\cauldron-closed.png
+MECH CMD aimhold pos=(-66.31, -11.92, -12.53)
+CURSORFX lock at (-64.14, -11.39, -14.42) rate=60
+CURSOR locked bronzecauldron0 at (-68.65, -9.58, -10.48) -> (0.72, -0.29, -0.63)
+MECH CMD wait .4 pos=(-66.31, -11.92, -12.53)
+MECH WAIT health=100 pos=(-66.31, -11.92, -12.53)
+MECH CMD wandstate pos=(-66.31, -11.92, -12.53)
+MECH WAND phase=Aiming lock=bronzecauldron0 launches=0
+MECH CURSOR mode=lock live=26 origin=(-63.461, -12.274, -15.017) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=38 origin=(-67.347, -10.989, -12.797)
+MECH CMD shot ordinary-locked pos=(-66.31, -11.92, -12.53)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mnqag4eg\ordinary-locked.png
+MECH CMD aimrelease pos=(-66.31, -11.92, -12.53)
+MECH CMD wait 1.45 pos=(-66.31, -11.92, -12.53)
+CURSORFX hidden
+ACTOR TALK source=-29950 cue=AllDialog.PC_Hry_SpellCast_02b played replacing=False spatial=True
+WAND AUDIO type=13 effect=Magic_sfx.cast_Flipendo played=True talk=PC_Hry_SpellCast_02b spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-68.65, -9.58, -10.48) -> (0.72, -0.29, -0.63)
+Spell 13 hit bronzecauldron0 (Cauldron)
+Snail orangesnail3 ectoplasm contacts=0 mode=Ram speed=100.00 UU/s
+Snail orangesnail6 ectoplasm contacts=0 mode=Ram speed=100.00 UU/s
+MECH CMD wandstate pos=(-66.31, -11.92, -12.53)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-63.461, -12.274, -15.017) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=56 origin=(-66.489, -11.162, -11.858)
+MECH CMD shot after-release pos=(-66.31, -11.92, -12.53)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mnqag4eg\after-release.png
+MECH CMD save pos=(-66.31, -11.92, -12.53)
+Campaign checkpoint Adv3DungeonQuest.unr GState060
+MECH CMD wait .15 pos=(-66.31, -11.92, -12.53)
+MECH CMD stop pos=(-66.31, -11.92, -12.53)
+Snail orangesnail3 trail disabled; cause=disabled cleared=17
+Snail orangesnail6 trail disabled; cause=disabled cleared=19
+Snail orangesnail0 trail disabled; cause=disabled cleared=13
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

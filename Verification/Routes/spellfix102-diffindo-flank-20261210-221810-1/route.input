@@ -1,0 +1,26 @@
+wait .20
+lookat -76.873 -22.149 -112.585
+move 0 -1 .62
+wait .15
+pos
+tentacast body body 4
+wait .95
+aimrelease
+wait .25
+aimrelease
+wandstate
+shot body-stun
+tentacast protected 6 5
+wait 1.15
+aimrelease
+wandstate
+shot after-passage
+move 1 0 .61
+wait .20
+pos
+tentacast recovered 6 14
+wait .90
+shot after-sever
+save
+wait .25
+stop

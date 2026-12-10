@@ -1,0 +1,234 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave43-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave43-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave43-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.407700 ms
+Campaign build 2026-12-10 17:31:19 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 8488 mapped surfaces, 1024x512 atlas, 499874 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 8, destinations 8
+Opened campaign map Ch6WizardCard.unr in GState145
+Diffindo obstacles loaded: 14
+Hedwig Hedwig1 loop: owl_wing_flap
+MECH MAP Ch6WizardCard.unr state=GState145
+MECH CMD wait 2.20 pos=(65.64, 20.85, -33.28)
+Mover GridMover6 entered Trigger63 (VatC0)
+Mover GridMover5 entered Trigger67 (VatB0)
+Mover GridMover4 entered Trigger71 (VatA0)
+Scene check Ch6WizardCard #1 start Ch6WizardCard.unr.CutScene0 frame=3 time=0.35 state=GState145 playerCaptures=0
+Level-start cutscene Ch6WizardCard.unr.CutScene0
+Scene Ch6WizardCard.unr.CutScene0 waiting at line 12, cues 
+Music playing sm_scl_DayFollow_01_loop.ogg (loop=True, volume=0.00, isPlaying=True)
+Hedwig Hedwig1 follows Carpath: InterpolationPoint10 -> InterpolationPoint11
+MECH WAIT health=100 pos=(65.36, 20.70, -24.57)
+Scene Ch6WizardCard.unr.CutScene0 waiting at line 14, cues 
+Scene check Ch6WizardCard #1 finish Ch6WizardCard.unr.CutScene0 frame=155 time=3.17 state=GState145 playerCaptures=0
+MECH CMD learn 22 pos=(65.20, 20.57, -19.65)
+MECH LEARN 22
+MECH CMD learn 13 pos=(65.20, 20.57, -19.65)
+MECH LEARN 13
+MECH CMD tp -130.767 54.845 -0.357 pos=(65.20, 20.57, -19.65)
+MECH CMD wait .60 pos=(-130.77, 54.85, -0.36)
+MECH CMD pos pos=(-130.77, 54.73, -0.36)
+MECH POS (-130.767, 54.732, -0.357) ground=True
+MECH CMD targets firecrabLarge0 pos=(-130.77, 54.73, -0.36)
+MECH TARGET firecrabLarge0 (-129.83, 54.76, -2.62)
+MECH CMD lookat -129.829 54.762 -2.620 pos=(-130.77, 54.73, -0.36)
+MECH LOOKAT (-129.83, 54.76, -2.62) yaw=157.5 pitch=-29.2
+MECH CMD wait .30 pos=(-130.77, 54.73, -0.36)
+MECH WAIT health=100 pos=(-130.77, 54.73, -0.36)
+MECH CMD lookat -129.829 54.762 -2.620 pos=(-130.77, 54.73, -0.36)
+MECH LOOKAT (-129.83, 54.76, -2.62) yaw=157.5 pitch=-29.2
+MECH CMD wait .22 pos=(-130.77, 54.73, -0.36)
+MECH CMD aimhold pos=(-130.77, 54.73, -0.36)
+CURSORFX lock at (-130.40, 55.60, -1.24) rate=60
+CURSOR locked firecrabLarge0 at (-131.85, 57.71, 2.27) -> (0.33, -0.49, -0.81)
+MECH CMD wait .30 pos=(-130.77, 54.73, -0.36)
+MECH CMD wandstate pos=(-130.77, 54.73, -0.36)
+MECH WAND phase=Aiming lock=firecrabLarge0 launches=0
+MECH CURSOR mode=lock live=20 origin=(-129.830, 54.763, -2.620) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=28 origin=(-131.313, 56.019, 0.156)
+MECH CMD aimrelease pos=(-130.77, 54.73, -0.36)
+MECH CMD wait .80 pos=(-130.77, 54.73, -0.36)
+CURSORFX hidden
+ACTOR TALK source=-23132 cue=AllDialog.PC_Hry_SpellCast_06a played replacing=False spatial=True
+WAND AUDIO type=22 effect=Magic_sfx.cast_Rictusempra played=True talk=PC_Hry_SpellCast_06a spoke=True gain=0.75 radiusUU=1600
+Spell 22 hit firecrabLarge0 (Crab)
+CURSOR free at (-131.85, 57.71, 2.27) -> (0.33, -0.49, -0.81)
+MECH CMD lookat -129.829 54.762 -2.620 pos=(-130.77, 54.73, -0.36)
+MECH LOOKAT (-129.83, 54.76, -2.62) yaw=157.5 pitch=-29.2
+MECH CMD wait .30 pos=(-130.77, 54.73, -0.36)
+MECH CMD lookat -129.829 54.762 -2.620 pos=(-130.77, 54.73, -0.36)
+MECH LOOKAT (-129.83, 54.76, -2.62) yaw=157.5 pitch=-29.2
+MECH CMD wait .22 pos=(-130.77, 54.73, -0.36)
+MECH WAIT health=100 pos=(-130.77, 54.73, -0.36)
+MECH CMD aimhold pos=(-130.77, 54.73, -0.36)
+CURSORFX lock at (-130.40, 55.60, -1.24) rate=60
+CURSOR locked firecrabLarge0 at (-131.85, 57.71, 2.27) -> (0.33, -0.49, -0.81)
+MECH CMD wait .30 pos=(-130.77, 54.73, -0.36)
+MECH CMD wandstate pos=(-130.77, 54.73, -0.36)
+MECH WAND phase=Aiming lock=firecrabLarge0 launches=1
+MECH CURSOR mode=lock live=30 origin=(-129.830, 54.763, -2.620) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=28 origin=(-131.302, 56.019, 0.160)
+MECH CMD aimrelease pos=(-130.77, 54.73, -0.36)
+MECH CMD wait .80 pos=(-130.77, 54.73, -0.36)
+Fire crab firecrabLarge1 launched fire at (-130.762, 54.732, -0.052) origin=(-120.401, 55.094, -2.532) flight=0.834
+CURSORFX hidden
+ACTOR TALK source=-23132 cue=AllDialog.PC_Hry_SpellCast_06a played replacing=False spatial=True
+WAND AUDIO type=22 effect=Magic_sfx.cast_Rictusempra played=True talk=PC_Hry_SpellCast_06a spoke=True gain=0.75 radiusUU=1600
+Spell 22 hit firecrabLarge0 (Crab)
+CURSOR free at (-131.85, 57.71, 2.27) -> (0.33, -0.49, -0.81)
+MECH CMD wait 1.60 pos=(-130.77, 54.73, -0.36)
+Harry damaged 12 (raw 10), health 88
+Fire crab firecrabLarge1 hit Harry (Small, 10)
+Fire crab firecrabLarge1 launched fire at (-130.762, 54.732, -0.078) origin=(-120.401, 55.094, -2.532) flight=0.834
+MECH WAIT health=88 pos=(-130.77, 54.73, -0.36)
+Harry damaged 12 (raw 10), health 76
+Fire crab firecrabLarge1 hit Harry (Small, 10)
+MECH CMD targets firecrabLarge0 pos=(-130.77, 54.73, -0.36)
+MECH TARGET firecrabLarge0 (-129.83, 54.76, -2.62)
+MECH CMD shot crab-initial-onback pos=(-130.77, 54.73, -0.36)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qx3qlce6\crab-initial-onback.png
+MECH CMD lookat -129.829 54.762 -2.620 pos=(-130.77, 54.73, -0.36)
+MECH LOOKAT (-129.83, 54.76, -2.62) yaw=157.5 pitch=-29.2
+MECH CMD wait .30 pos=(-130.77, 54.73, -0.36)
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+Fire crab firecrabLarge1 launched fire at (-131.146, 54.732, 0.184) origin=(-120.401, 55.094, -2.532) flight=0.834
+MECH CMD lookat -129.829 54.762 -2.620 pos=(-130.77, 54.73, -0.36)
+MECH LOOKAT (-129.83, 54.76, -2.62) yaw=157.5 pitch=-29.2
+MECH CMD wait .22 pos=(-130.77, 54.73, -0.36)
+MECH CMD aimhold pos=(-130.77, 54.73, -0.36)
+CURSORFX lock at (-130.40, 55.60, -1.24) rate=60
+CURSOR locked firecrabLarge0 at (-131.85, 57.71, 2.27) -> (0.33, -0.49, -0.81)
+MECH CMD wait .30 pos=(-130.77, 54.73, -0.36)
+MECH WAIT health=76 pos=(-130.77, 54.73, -0.36)
+MECH CMD wandstate pos=(-130.77, 54.73, -0.36)
+MECH WAND phase=Aiming lock=firecrabLarge0 launches=2
+MECH CURSOR mode=lock live=20 origin=(-129.830, 54.763, -2.620) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=28 origin=(-131.311, 56.019, 0.156)
+MECH CMD aimrelease pos=(-130.77, 54.73, -0.36)
+MECH CMD wait .58 pos=(-130.77, 54.73, -0.36)
+Harry damaged 12 (raw 10), health 64
+Fire crab firecrabLarge1 hit Harry (Small, 10)
+CURSORFX hidden
+ACTOR TALK source=-23132 cue=AllDialog.PC_Hry_SpellCast_02b played replacing=False spatial=True
+WAND AUDIO type=13 effect=Magic_sfx.cast_Flipendo played=True talk=PC_Hry_SpellCast_02b spoke=True gain=0.75 radiusUU=1600
+Crab repeat Flipendo firecrabLarge0 clip=flip2back ouch=True hit=True time=10.254
+Spell 13 hit firecrabLarge0 (Crab)
+CURSOR free at (-131.85, 57.71, 2.27) -> (0.33, -0.49, -0.81)
+Fire crab firecrabLarge1 launched fire at (-130.750, 54.732, -0.338) origin=(-120.401, 55.094, -2.532) flight=0.834
+MECH CMD shot crab-repeat-1-early pos=(-130.77, 54.73, -0.36)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qx3qlce6\crab-repeat-1-early.png
+MECH CMD wait .40 pos=(-130.77, 54.73, -0.36)
+MECH CMD shot crab-repeat-1-late pos=(-130.77, 54.73, -0.36)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qx3qlce6\crab-repeat-1-late.png
+MECH CMD wait 1.62 pos=(-130.77, 54.73, -0.36)
+Crab repeat Flipendo firecrabLarge0 landing=True airborne=False time=11.254
+Harry damaged 12 (raw 10), health 52
+Fire crab firecrabLarge1 hit Harry (Small, 10)
+MECH WAIT health=52 pos=(-130.77, 54.73, -0.36)
+Crab repeat Flipendo firecrabLarge0 clip=onback time=12.270
+MECH CMD wandstate pos=(-130.77, 54.73, -0.36)
+MECH WAND phase=Idle lock=- launches=3
+MECH CURSOR mode=idle live=0 origin=(-129.830, 54.763, -2.620) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=40 origin=(-130.635, 55.488, 0.324)
+MECH CMD targets firecrabLarge0 pos=(-130.77, 54.73, -0.36)
+MECH TARGET firecrabLarge0 (-129.35, 54.76, -3.77)
+MECH CMD lookat -129.351 54.762 -3.775 pos=(-130.77, 54.73, -0.36)
+MECH LOOKAT (-129.35, 54.76, -3.78) yaw=157.5 pitch=-20.3
+MECH CMD wait .30 pos=(-130.77, 54.73, -0.36)
+MECH CMD lookat -129.351 54.762 -3.775 pos=(-130.77, 54.73, -0.36)
+MECH LOOKAT (-129.35, 54.76, -3.78) yaw=157.5 pitch=-20.3
+MECH CMD wait .22 pos=(-130.77, 54.73, -0.36)
+Hedwig Hedwig1 reached InterpolationPoint11 at (74.21, -14.58, 65.82)
+MECH CMD aimhold pos=(-130.77, 54.73, -0.36)
+CURSORFX lock at (-129.93, 55.32, -2.38) rate=60
+CURSOR locked firecrabLarge0 at (-131.93, 57.26, 2.46) -> (0.36, -0.35, -0.87)
+MECH CMD wait .30 pos=(-130.77, 54.73, -0.36)
+Fire crab firecrabLarge1 launched grenade at (-129.785, 54.732, 4.316)
+MECH CMD wandstate pos=(-130.77, 54.73, -0.36)
+MECH WAND phase=Aiming lock=firecrabLarge0 launches=3
+MECH CURSOR mode=lock live=21 origin=(-129.352, 54.763, -3.773) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=30 origin=(-131.458, 55.978, 0.136)
+MECH CMD aimrelease pos=(-130.77, 54.73, -0.36)
+MECH CMD wait .58 pos=(-130.77, 54.73, -0.36)
+CURSORFX hidden
+ACTOR TALK source=-23132 cue=AllDialog.PC_Hry_SpellCast_02b played replacing=False spatial=True
+WAND AUDIO type=13 effect=Magic_sfx.cast_Flipendo played=True talk=PC_Hry_SpellCast_02b spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-131.93, 57.26, 2.46) -> (0.36, -0.35, -0.87)
+Fire crab firecrabLarge1 grenade wall rebound from (-123.704, 55.970, -0.097), velocity=(-4.502, 0.378, -3.267)
+MECH WAIT health=52 pos=(-130.77, 54.73, -0.36)
+Crab repeat Flipendo firecrabLarge0 clip=flip2back ouch=True hit=True time=14.187
+Spell 13 hit firecrabLarge0 (Crab)
+MECH CMD shot crab-repeat-2-early pos=(-130.77, 54.73, -0.36)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qx3qlce6\crab-repeat-2-early.png
+MECH CMD wait .40 pos=(-130.77, 54.73, -0.36)
+Fire crab firecrabLarge1 grenade wall rebound from (-126.404, 53.792, -2.056), velocity=(-1.801, 3.056, -1.307)
+MECH CMD shot crab-repeat-2-late pos=(-130.77, 54.73, -0.36)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qx3qlce6\crab-repeat-2-late.png
+MECH CMD wait 1.62 pos=(-130.77, 54.73, -0.36)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.275, 53.697, -2.688), velocity=(-0.720, 1.379, -0.523)
+Crab repeat Flipendo firecrabLarge0 landing=True airborne=False time=15.187
+Fire crab firecrabLarge1 grenade wall rebound from (-127.407, 53.711, -2.784), velocity=(-0.288, 0.488, -0.209)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.431, 53.698, -2.801), velocity=(-0.115, 0.325, -0.084)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.435, 53.698, -2.804), velocity=(-0.046, 0.131, -0.033)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.435, 53.696, -2.805), velocity=(-0.018, 0.121, -0.013)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.435, 53.696, -2.805), velocity=(-0.007, 0.038, -0.005)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.435, 53.696, -2.805), velocity=(-0.003, 0.071, -0.002)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.435, 53.696, -2.805), velocity=(-0.001, 0.058, -0.001)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.435, 53.696, -2.805), velocity=(0.000, 0.065, 0.000)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.435, 53.696, -2.805), velocity=(0.000, 0.060, 0.000)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.435, 53.696, -2.805), velocity=(0.000, 0.063, 0.000)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.435, 53.696, -2.805), velocity=(0.000, 0.062, 0.000)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.435, 53.696, -2.805), velocity=(0.000, 0.062, 0.000)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.435, 53.696, -2.805), velocity=(0.000, 0.062, 0.000)
+Fire crab firecrabLarge1 grenade wall rebound from (-127.435, 53.696, -2.805), velocity=(0.000, 0.062, 0.000)
+Fire crab firecrabLarge1 grenade fuse started at (-127.435, 53.696, -2.805)
+MECH WAIT health=52 pos=(-130.77, 54.73, -0.36)
+Crab repeat Flipendo firecrabLarge0 clip=onback time=16.204
+MECH CMD wandstate pos=(-130.77, 54.73, -0.36)
+MECH WAND phase=Idle lock=- launches=4
+MECH CURSOR mode=idle live=0 origin=(-129.352, 54.763, -3.773) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=40 origin=(-130.648, 55.487, 0.319)
+MECH CMD targets firecrabLarge0 pos=(-130.77, 54.73, -0.36)
+MECH TARGET firecrabLarge0 (-128.88, 54.76, -4.92)
+MECH CMD shot crab-final-onback pos=(-130.77, 54.73, -0.36)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qx3qlce6\crab-final-onback.png
+MECH CMD save pos=(-130.77, 54.73, -0.36)
+MECH CMD wait .24 pos=(-130.77, 54.73, -0.36)
+MECH CMD stop pos=(-130.77, 54.73, -0.36)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

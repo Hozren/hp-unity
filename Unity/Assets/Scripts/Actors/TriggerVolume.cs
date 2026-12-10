@@ -7,9 +7,13 @@ namespace Hp2.Actors
         // Scratch space for clipping one tilted box face to the upright player cylinder.
         private static readonly Vector3[] face = new Vector3[12], cut = new Vector3[12];
 
-        internal static bool Overlaps(ActorProperties volume, Vector3 center, float radius, float halfHeight)
+        internal static bool Overlaps(ActorProperties volume, Vector3 center, float radius, float halfHeight) =>
+            Overlaps(volume, volume.Position, volume.Rotation, center, radius, halfHeight);
+
+        internal static bool Overlaps(ActorProperties volume, Vector3 position, Quaternion rotation,
+            Vector3 center, float radius, float halfHeight)
         {
-            Vector3 delta = center - volume.Position;
+            Vector3 delta = center - position;
             if (volume.CollideType != 2)
             {
                 float combined = radius + volume.CollisionRadius;
@@ -18,7 +22,6 @@ namespace Hp2.Actors
             }
 
             Vector3 half = new Vector3(volume.CollisionWidth, volume.CollisionHeight, volume.CollisionRadius);
-            Quaternion rotation = volume.Rotation;
             Vector3 local = Quaternion.Inverse(rotation) * delta;
             if (Mathf.Abs((rotation * Vector3.up).y) > .999999f)
             {
@@ -41,6 +44,48 @@ namespace Hp2.Actors
                         corner[v] = i >= 2 ? half[v] : -half[v];
                         face[i] = rotation * corner - delta;
                     }
+                    int count = Clip(face, 4, cut, -halfHeight, 1);
+                    count = Clip(cut, count, face, halfHeight, -1);
+                    if (MeetsDisc(count, radius)) return true;
+                }
+            }
+            return false;
+        }
+
+        internal static bool Crosses(ActorProperties volume, Pose pose, Vector3 start, Vector3 end,
+            float radius, float halfHeight)
+        {
+            Vector3 travel = end - start;
+            float length = travel.magnitude;
+            if (length <= 0f) return false;
+            var ray = new Ray(start, travel / length);
+            if (volume.CollideType != 2)
+                return ActorCollision.IntersectsCylinder(ray, pose.position, radius + volume.CollisionRadius,
+                    halfHeight + volume.CollisionHeight, length, out _);
+
+            // The caller ruled out both endpoints. Test the center line and the
+            // faces formed by the box edges over the reverse movement.
+            Vector3 half = new Vector3(volume.CollisionWidth, volume.CollisionHeight, volume.CollisionRadius);
+            Quaternion inverse = Quaternion.Inverse(pose.rotation);
+            var local = new Ray(inverse * (start - pose.position), inverse * ray.direction);
+            var bounds = new Bounds(Vector3.zero, 2f * half);
+            if (bounds.IntersectRay(local, out float enter) && enter <= length) return true;
+
+            Vector3 offset = pose.position - start;
+            for (int axis = 0; axis < 3; axis++)
+            {
+                int u = (axis + 1) % 3, v = (axis + 2) % 3;
+                for (int i = 0; i < 4; i++)
+                {
+                    Vector3 corner = Vector3.zero;
+                    corner[u] = (i & 1) != 0 ? half[u] : -half[u];
+                    corner[v] = (i & 2) != 0 ? half[v] : -half[v];
+                    corner[axis] = -half[axis];
+                    face[0] = pose.rotation * corner + offset;
+                    corner[axis] = half[axis];
+                    face[1] = pose.rotation * corner + offset;
+                    face[2] = face[1] - travel;
+                    face[3] = face[0] - travel;
                     int count = Clip(face, 4, cut, -halfHeight, 1);
                     count = Clip(cut, count, face, halfHeight, -1);
                     if (MeetsDisc(count, radius)) return true;

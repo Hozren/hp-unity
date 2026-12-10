@@ -1,0 +1,30 @@
+wait .65
+pos
+lookat -22.3147 -.3023 -21.1853
+aimhold
+wait .42
+wandstate
+shot before-touch
+aimrelease
+wait 1.02
+wandstate
+shot beginning-contact
+lookat -22.3147 -.953 -21.1853
+move 0 1 .84
+wait .18
+pos
+shot after-touch
+tp -26.379 -.953 -21.185
+wait .63
+pos
+lookat -22.3147 -.3023 -21.1853
+aimhold
+wait .42
+wandstate
+shot after-touch-aim
+save
+aimrelease
+wait 7.5
+wandstate
+shot after-spell
+stop

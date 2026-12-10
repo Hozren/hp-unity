@@ -1,0 +1,27 @@
+wait 1.2
+tp -63.70 -2.10 27.45
+wait 0.2
+lookat -65.32 -0.81 29.60
+wait 0.5
+lookat -65.32 -0.81 29.60
+wait 0.3
+targets DiffindoVines5
+aimhold
+wait 0.26
+wandstate
+shot before-cast
+aimrelease
+wait 0.84
+shot burst-early
+wait 0.17
+shot burst-full
+fxtrajectory Diffindo_LeavesFx
+fxtrajectory Sticks1
+fxtrajectory Sticks3
+wait 0.40
+shot burst-late
+wait 0.55
+wandstate
+shot burst-tail
+wait 0.35
+stop

@@ -1,0 +1,26 @@
+wait 1
+learn 22
+tp -12.7 -1.65 -11.7
+wait .70
+pos
+lookat -12.79 -2.49 -9.72
+wait 1.30
+tp -5.04 -1.80 -9.73
+wait .80
+pos
+lookat -12.79 -2.49 -9.72
+shot bite-approach
+tp -11.45 -1.55 -9.72
+wait .10
+tp -11.45 -2.144 -11.15
+wait .04
+spider266 edge SpiderLarge0
+aimhold
+wait .025
+spider266 report SpiderLarge0
+wandstate
+shot bite-edge
+aimrelease
+wait .32
+health
+stop

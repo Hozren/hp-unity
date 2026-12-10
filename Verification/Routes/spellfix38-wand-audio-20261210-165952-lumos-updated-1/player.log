@@ -1,0 +1,93 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.068 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.467200 ms
+Campaign build 2026-12-10 16:59:51 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 6588 mapped surfaces, 1024x1024 atlas, 770498 shadow bytes
+SmartStart SmartStart0 from Entryhall_hub at (-50.16, -8.31, -22.81)
+MOUNT limit=2.4511
+Small spiders loaded: 18 placed, 0 spawners
+Loaded campaign slot 6: Adv6Goyle.unr
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail1 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail4 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Diffindo obstacles loaded: 22
+MECH MAP Adv6Goyle.unr state=GState115
+MECH CMD wait 0.6 pos=(-117.01, -2.10, 28.97)
+Snail orangesnail0 trail started
+Snail orangesnail1 trail started
+Snail orangesnail2 trail started
+Snail orangesnail3 trail started
+Snail orangesnail4 trail started
+MECH CMD lookat -116.02 -1.91 24.90 pos=(-117.01, -2.16, 28.97)
+MECH LOOKAT (-116.02, -1.91, 24.90) yaw=166.3 pitch=-15.3
+MECH CMD wait 0.2 pos=(-117.01, -2.16, 28.97)
+MECH CMD aimtap pos=(-117.01, -2.16, 28.97)
+MECH CMD wandstate pos=(-117.01, -2.16, 28.97)
+MECH WAND phase=Idle lock=- launches=0
+MECH CURSOR mode=idle live=0 origin=(-50.159, -8.308, -22.811) start=000000 end=000000 aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.250 motion=Idle
+MECH WAND TIP absent
+MECH CMD aimhold pos=(-117.01, -2.16, 28.97)
+CURSORFX lock at (-116.37, -1.51, 26.32) rate=60
+CURSOR locked gargoyle6 at (-117.39, -0.33, 30.54) -> (0.23, -0.26, -0.94)
+MECH CMD wait 0.23 pos=(-117.01, -2.16, 28.97)
+MECH CMD wandstate pos=(-117.01, -2.16, 28.97)
+MECH WAND phase=Aiming lock=gargoyle6 launches=0
+MECH CURSOR mode=lock live=16 origin=(-116.016, -1.905, 24.901) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=22 origin=(-117.149, -0.804, 29.323)
+MECH CMD shot cast-aim pos=(-117.01, -2.16, 28.97)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0y0st68e\cast-aim.png
+MECH CMD aimrelease pos=(-117.01, -2.16, 28.97)
+MECH CMD wait 1.12 pos=(-117.01, -2.16, 28.97)
+CURSORFX hidden
+ACTOR TALK source=-38116 cue=AllDialog.PC_Hry_SpellCast_03c played replacing=False spatial=True
+WAND AUDIO type=4 effect=Magic_sfx.cast_Lumos played=True talk=PC_Hry_SpellCast_03c spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-117.39, -0.33, 30.54) -> (0.23, -0.26, -0.94)
+MECH WAIT health=41 pos=(-117.01, -2.16, 28.97)
+Fire crab firecrabSmall2 launched fire at (-116.201, -2.164, 29.812) origin=(-115.162, -2.743, 33.514) flight=0.486
+MECH CMD aimrelease pos=(-117.01, -2.16, 28.97)
+MECH CMD wandstate pos=(-117.01, -2.16, 28.97)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-116.016, -1.905, 24.901) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=40 origin=(-116.764, -1.409, 29.623)
+MECH CMD shot voice-after pos=(-117.01, -2.16, 28.97)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0y0st68e\voice-after.png
+MECH CMD stop pos=(-117.01, -2.16, 28.97)
+Snail orangesnail0 trail disabled; cause=disabled cleared=12
+Snail orangesnail1 trail disabled; cause=disabled cleared=12
+Snail orangesnail2 trail disabled; cause=disabled cleared=1
+Snail orangesnail3 trail disabled; cause=disabled cleared=1
+Snail orangesnail4 trail disabled; cause=disabled cleared=12
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

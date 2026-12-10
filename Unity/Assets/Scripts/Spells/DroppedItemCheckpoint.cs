@@ -15,8 +15,10 @@ namespace Hp2.Spells
             public string visual, motion, pickup, gnome;
             public Vector3 position, velocity, spin;
             public Quaternion rotation;
-            public bool hasDrawScale;
+            public bool hasDrawScale, chest;
+            public string cardMotion;
             public float drawScale;
+            public int jellybeanSkin; // One-based original index; zero preserves legacy colours.
             [NonSerialized] public Rigidbody body;
             [NonSerialized] public CharacterModel model;
             [NonSerialized] public ChocolateFrogMotion frog;
@@ -40,10 +42,10 @@ namespace Hp2.Spells
         }
 
         public void Register(string type, string id, Rigidbody body, CharacterModel model, ChocolateFrogMotion frog,
-            float? drawScale)
+            float? drawScale, bool chest, int jellybeanSkin)
         {
             items.Add(new Item {
-                type = type, id = id, body = body, model = model, frog = frog,
+                type = type, id = id, body = body, model = model, frog = frog, chest = chest, jellybeanSkin = jellybeanSkin,
                 hasDrawScale = drawScale.HasValue, drawScale = drawScale.GetValueOrDefault()
             });
         }
@@ -51,6 +53,7 @@ namespace Hp2.Spells
         public string CaptureCheckpoint()
         {
             var snapshot = new Snapshot();
+            // The whole-level save includes live items. The native bPersistent flag belongs to the travel cache.
             foreach (var item in items)
             {
                 if (!item.body || !item.body.gameObject.activeSelf) continue;
@@ -62,6 +65,7 @@ namespace Hp2.Spells
                 item.motion = item.frog ? item.frog.CaptureMotion() : null;
                 item.pickup = item.body.GetComponent<PickupFlight>()?.CaptureMotion();
                 item.gnome = item.body.GetComponent<GnomeAI>()?.CaptureCheckpoint();
+                item.cardMotion = item.body.GetComponent<DroppedWizardCardMotion>()?.CaptureMotion();
                 snapshot.items.Add(item);
             }
             return JsonUtility.ToJson(snapshot);
@@ -76,8 +80,12 @@ namespace Hp2.Spells
                 if (item == null || string.IsNullOrEmpty(item.id) || string.IsNullOrEmpty(item.type)) continue;
                 var body = FindItem(item.id);
                 if (!body)
-                    body = drops.Spawn(item.type, item.id, item.position, item.rotation, false, out _, resolvePlacement: false,
-                        drawScale: item.hasDrawScale ? item.drawScale : (float?)null);
+                {
+                    var chestLoot = drops.ChestLootForDrop(item.id);
+                    body = drops.Spawn(item.type, item.id, item.position, item.rotation, item.chest || chestLoot != null,
+                        out _, resolvePlacement: false, drawScale: item.hasDrawScale ? item.drawScale : (float?)null,
+                        jellybeanSkin: item.jellybeanSkin);
+                }
                 if (!body) continue;
                 body.position = item.position;
                 body.rotation = item.rotation;
@@ -94,6 +102,8 @@ namespace Hp2.Spells
                     body.GetComponent<PickupFlight>()?.RestoreCheckpoint(item.pickup);
                 if (!string.IsNullOrEmpty(item.gnome))
                     body.GetComponent<GnomeAI>()?.RestoreCheckpoint(item.gnome);
+                if (!string.IsNullOrEmpty(item.cardMotion))
+                    body.GetComponent<DroppedWizardCardMotion>()?.RestoreMotion(item.cardMotion);
             }
         }
     }

@@ -1,0 +1,37 @@
+wait .50
+learn 22
+tp 18.300 -9.85 0
+wait .56
+pos
+targets firecrabSmall9
+lookat 14.9615 -10.695 0
+wait .20
+shot stock-upper-deck
+aimhold
+wait .34
+wandstate
+aimrelease
+wait .87
+crabs
+shot rict-on-back
+lookat 14.9615 -10.695 0
+wait .17
+aimhold
+wait .30
+wandstate
+aimrelease
+wait .91
+targets firecrabSmall9
+shot first-flip
+lookat 13.790 -10.690 0
+wait .17
+aimhold
+wait .32
+wandstate
+aimrelease
+wait 1.04
+crabs
+shot after-two
+save
+wait .22
+stop

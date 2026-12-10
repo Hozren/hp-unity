@@ -17,6 +17,9 @@ namespace Hp2.Spells
         private readonly DialoguePlayback speech;
         private float next;
 
+        // The native NoGap inquiry adds its 0.1 s interval twice; next already includes one.
+        internal bool BlocksPlayerCast => Time.time < next + .1f;
+
         internal DuelCommentary(UnrealPackage game, PackageExport opponent, byte house, GameObject root, string gameData)
         {
             speech=DialoguePlayback.GetOrCreate(root,gameData);

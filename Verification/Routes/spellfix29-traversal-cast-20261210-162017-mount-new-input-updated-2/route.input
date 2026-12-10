@@ -1,0 +1,34 @@
+wait 1
+tp -1.725 4.36 93.589
+wait .3
+learn 13
+lookat -2.164 6.478 95.796
+wandstate
+move 0 1 .63
+aimhold
+wandstate
+shot mount-early-input
+aimrelease
+wandstate
+wait .50
+aimhold
+wandstate
+shot mount-late-input
+aimrelease
+wandstate
+wait 1.10
+pos
+aimrelease
+wandstate
+tp -62.5421 -15.1765 -1.7598
+wait .45
+lookat -66.6061 -12.627 -1.7598
+wait .35
+aimhold
+wait .25
+wandstate
+shot mount-walking-lock
+aimrelease
+wait 1.20
+wandstate
+stop

@@ -1,0 +1,21 @@
+wait .8
+trigger DuelTrigger
+tp -21.0974 -7.0358 39.0127
+lookat -21.2068 -8.5344 57.9426
+wait .10
+duelstate
+shot duel10-eye-clear-center-blocked
+wait 2.00
+duelstate
+shot duel10-rival-cast
+wait .20
+duelstate
+wait .20
+duelstate
+wait .20
+duelstate
+wait .20
+duelstate
+wait .20
+duelstate
+stop

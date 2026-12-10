@@ -1,0 +1,31 @@
+wait .60
+tp -66.9534 -11.8248 -12.6841
+wait .65
+pos
+targets bronzecauldron0
+lookat -63.4612 -11.6649 -15.0175
+wait .25
+shot cauldron-closed
+aim bronzecauldron0
+aimhold
+wait .075
+wandstate
+shot held-before-impact
+wait .48
+wandstate
+shot held-after-impact
+lookat -70.4456 -9.1748 -10.3507
+wait .28
+wandstate
+shot away-after-impact
+lookat -63.4612 -11.6649 -15.0175
+wait .28
+wandstate
+shot back-after-impact
+aimrelease
+wait 1.50
+wandstate
+shot cauldron-opened
+save
+wait .12
+stop

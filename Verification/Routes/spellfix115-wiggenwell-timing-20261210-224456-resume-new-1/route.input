@@ -1,0 +1,17 @@
+wait .60
+lookat -116.02 -1.91 24.90
+wait .20
+potionstate before
+drink
+potionstate start
+wait .68
+potionstate mid
+shot bottle-gulp
+save
+loadbook
+potionstate restored
+shot bottle-restored
+wait .65
+potionstate after
+shot bottle-end
+stop

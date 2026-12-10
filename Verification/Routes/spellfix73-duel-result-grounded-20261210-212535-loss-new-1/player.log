@@ -1,0 +1,119 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave73-duel-result-new-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave73-duel-result-new-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave73-duel-result-new-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.334700 ms
+Campaign build 2026-12-10 21:01:37 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 252 mapped surfaces, 256x256 atlas, 35540 shadow bytes
+MOUNT limit=2.4511
+Loaded campaign slot 6: Duel08.unr
+MECH MAP Duel08.unr state=GState000
+MECH CMD wait .8 pos=(-21.56, -8.55, 46.35)
+MECH CMD trigger DuelTrigger pos=(-21.56, -8.67, 46.35)
+Duel camera started, horizontal FOV 50, distance 5.08
+Duel started: intellect=0.8, charge=1, speeds=12.7/10.16, saved health=100, Harry=(-21.56, -8.67, 46.35), opponent=(-21.21, -8.44, 58.01)
+MECH TRIGGER DuelTrigger
+MECH CMD wait .12 pos=(-21.56, -8.67, 46.35)
+MECH CMD duelresultsetup loss pos=(-21.56, -8.67, 46.35)
+DUELRESULT setup outcome=loss health=1 rival=100
+MECH CMD duelselect 1 pos=(-21.56, -8.67, 46.35)
+MECH CMD aimhold pos=(-21.56, -8.67, 46.35)
+MECH CMD duelresultgate loss pos=(-21.56, -8.67, 46.35)
+Duel rival Cast begin phase=0.0000 elapsed=0.0000s
+Duel rival Cast release phase=0.6061 elapsed=0.9500s
+Duel rival cast sound spell=25 cue=Magic_sfx.cast_Rictusempra played=True frame=202 attached=True origin=(-21.207, -8.442, 58.010) spatial=1.00 pitch=1.00 radiusUU=1600
+Duel shot opponent 25 charge=1.00
+DUELFLIGHT launch id=1 spell=25 owner=rival frame=202 position=-21.1676/-8.4260/56.7505 speed=12.7000 left=8.0000 active=True
+DUELRESULT gate stage=loss incoming=1 frame=203 feet=(-22.410, -9.704, 46.338)
+MECH CMD aimrelease pos=(-22.41, -9.70, 46.34)
+Duel shot Harry 25 charge=1.00
+DUELFLIGHT launch id=2 spell=25 owner=Harry frame=204 position=-21.8511/-8.7448/46.8463 speed=12.7000 left=8.0000 active=True
+MECH CMD duelresultgate contact pos=(-22.41, -9.70, 46.34)
+DUELRESULT gate stage=contact incoming=1 frame=205 feet=(-21.143, -9.704, 54.998)
+MECH CMD tp -21.12 -8.6668 52.90 pos=(-21.14, -9.70, 55.00)
+MECH CMD wait 2.5 pos=(-21.12, -8.67, 52.90)
+MECH WAIT health=1 pos=(-21.12, -8.67, 52.90)
+DUELFLIGHT participant id=1 spell=25 owner=rival frame=218 position=-21.1197/-8.4260/53.2810 speed=12.7000 left=7.7167 active=True
+Duel impact 25: Harry=0, opponent=100, damage=25
+DUELRESULT terminal tag=HarryLostDuel receiver=- frame=218 active=True camera=True health=0 rival=100 saved=100 pending=1 rank=1
+DUELFLIGHT pending id=2 spell=25 owner=Harry frame=218 position=-22.0566/-9.0077/50.2805 speed=12.7000 left=7.7333 active=True
+DUELRESULT receiver tag=HarryLostDuel receiver=120000Duel01HarryLoses.int frame=218 active=True camera=True health=0 rival=100 saved=100 pending=1 rank=1
+Scene check Duel08 #1 start 120000Duel01HarryLoses.int frame=218 time=4.02 state=GState000 playerCaptures=0
+Duel finished: HarryLostDuel, campaign health restored to 100
+DUELRESULT reset tag=HarryLostDuel receiver=- frame=218 active=False camera=False health=100 rival=0 saved=100 pending=1 rank=1
+Campaign checkpoint Duel08.unr GState000
+DUELRESULT checkpoint state=GState000
+Scene 120000Duel01HarryLoses.int waiting at line 8, cues 
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=219 position=-22.0694/-9.0241/50.4947 speed=12.7000 left=7.7166 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=220 position=-22.0955/-9.0574/50.9302 speed=12.7000 left=7.6833 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=221 position=-22.1637/-9.1448/52.0713 speed=12.7000 left=7.6000 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=222 position=-22.1766/-9.1612/52.2856 speed=12.7000 left=7.5833 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=223 position=-22.1894/-9.1776/52.4998 speed=12.7000 left=7.5666 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=224 position=-22.2022/-9.1939/52.7138 speed=12.7000 left=7.5500 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=225 position=-22.2150/-9.2103/52.9281 speed=12.7000 left=7.5333 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=226 position=-22.2278/-9.2267/53.1423 speed=12.7000 left=7.5166 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=227 position=-22.2406/-9.2431/53.3563 speed=12.7000 left=7.5000 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=228 position=-22.2534/-9.2595/53.5707 speed=12.7000 left=7.4833 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=229 position=-22.2663/-9.2759/53.7849 speed=12.7000 left=7.4666 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=230 position=-22.2791/-9.2923/53.9989 speed=12.7000 left=7.4500 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=231 position=-22.2919/-9.3087/54.2133 speed=12.7000 left=7.4333 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=232 position=-22.3047/-9.3251/54.4274 speed=12.7000 left=7.4166 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=233 position=-22.3175/-9.3415/54.6417 speed=12.7000 left=7.4000 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=234 position=-22.3303/-9.3579/54.8556 speed=12.7000 left=7.3833 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=235 position=-22.3432/-9.3743/55.0701 speed=12.7000 left=7.3666 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=236 position=-22.3560/-9.3907/55.2840 speed=12.7000 left=7.3500 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=237 position=-22.3688/-9.4071/55.4984 speed=12.7000 left=7.3333 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=238 position=-22.3816/-9.4235/55.7126 speed=12.7000 left=7.3166 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=239 position=-22.3944/-9.4399/55.9269 speed=12.7000 left=7.3000 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=240 position=-22.4072/-9.4563/56.1411 speed=12.7000 left=7.2833 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=241 position=-22.4200/-9.4727/56.3550 speed=12.7000 left=7.2666 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=242 position=-22.4329/-9.4891/56.5695 speed=12.7000 left=7.2500 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=243 position=-22.4457/-9.5055/56.7835 speed=12.7000 left=7.2333 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=244 position=-22.4585/-9.5219/56.9978 speed=12.7000 left=7.2166 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=245 position=-22.4713/-9.5383/57.2118 speed=12.7000 left=7.2000 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=246 position=-22.4841/-9.5547/57.4262 speed=12.7000 left=7.1833 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=247 position=-22.4969/-9.5710/57.6401 speed=12.7000 left=7.1666 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=248 position=-22.5098/-9.5875/57.8545 speed=12.7000 left=7.1500 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=249 position=-22.5226/-9.6038/58.0685 speed=12.7000 left=7.1333 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=250 position=-22.5354/-9.6203/58.2829 speed=12.7000 left=7.1166 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=251 position=-22.5482/-9.6366/58.4971 speed=12.7000 left=7.1000 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=252 position=-22.5610/-9.6530/58.7113 speed=12.7000 left=7.0833 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=253 position=-22.5739/-9.6694/58.9255 speed=12.7000 left=7.0666 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=254 position=-22.5867/-9.6858/59.1395 speed=12.7000 left=7.0500 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=255 position=-22.5995/-9.7022/59.3539 speed=12.7000 left=7.0333 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=256 position=-22.6123/-9.7186/59.5681 speed=12.7000 left=7.0166 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=257 position=-22.6251/-9.7350/59.7821 speed=12.7000 left=7.0000 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=258 position=-22.6379/-9.7514/59.9965 speed=12.7000 left=6.9833 active=False
+DUELFLIGHT advance id=2 spell=25 owner=Harry frame=259 position=-22.6396/-9.7536/60.0249 speed=12.7000 left=6.9666 active=False
+DUELFLIGHT world id=2 spell=25 owner=Harry frame=259 position=-22.6396/-9.7536/60.0249 speed=12.7000 left=6.9666 active=False
+MECH WAIT health=100 pos=(-21.20, -8.65, 49.28)
+MECH CMD duelresultstop pos=(-21.22, -8.64, 48.23)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

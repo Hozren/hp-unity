@@ -1,0 +1,21 @@
+wait .7
+learn 20
+tp -46.0388 6.0763 -19.9369
+wait .5
+pos
+targets EctoplasmaBIG2
+lookat -52.1708 5.6949 -13.3754
+wait .35
+aimhold
+wait .42
+wandstate
+shot off-ray-fresh
+lookat -52.0473 4.9108 -13.5075
+wait .42
+wandstate
+shot direct-first-lock
+lookat -52.1708 5.6949 -13.3754
+wait .42
+wandstate
+shot same-off-ray-retained
+stop

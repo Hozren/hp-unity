@@ -1,0 +1,20 @@
+wait .70
+
+tp -68.2565 -4.9524 16.8274
+wait .65
+pos
+targets Knightspawn2
+lookat -68.2565 -4.1008 13.8274
+wait .25
+
+aimhold
+wait .43
+wandstate
+aimrelease
+
+wait .82
+gswatch Knightspawn2 first-hit
+shot first-opening
+save
+wait .12
+stop

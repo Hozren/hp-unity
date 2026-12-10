@@ -4,6 +4,7 @@ using System.IO;
 using Hp2.Actors;
 using Hp2.Models;
 using Hp2.Packages;
+using Hp2.Preview;
 using UnityEngine;
 
 namespace Hp2.Spells
@@ -15,26 +16,26 @@ namespace Hp2.Spells
             Array.Empty<int>(), new[] { 0 }, new[] { 0, 4 }, new[] { 0, 3, 5 }, new[] { 0, 2, 4, 6 }
         };
 
-        private enum LimbPose { Idle, Attack, Stun, Stunned, Wake, Severed, Twitch }
+        private enum LimbPose { Idle, Attack, Stun, Stunned, Wake, Severed, Twitch, BackToIdle }
 
         [Serializable] private sealed class LimbSnapshot
         {
             public LimbPose pose;
-            public float wait, drop;
-            public bool falling;
+            public float wait, headWait, contactWait;
+            public bool headTouch;
             public string visual;
         }
 
         private sealed class Limb
         {
-            public Transform Root, Anchor, HitBone;
+            public Transform Root, Anchor, HitBone, Head;
             public CharacterModel Model;
             public LimbPose Pose;
-            public float Due, Drop, Scale;
-            public bool Falling;
+            public float Due, Scale, HeadUntil, ContactAt;
+            public bool HeadTouch;
             public bool Detached => Pose == LimbPose.Severed || Pose == LimbPose.Twitch;
             public bool Attached => !Detached && Root.gameObject.activeSelf;
-            public bool CanStun => Pose == LimbPose.Idle || Pose == LimbPose.Attack;
+            public bool CanStun => Pose == LimbPose.Idle || Pose == LimbPose.Attack || Pose == LimbPose.BackToIdle;
             public bool CanSever => Attached && CanStun;
         }
 
@@ -62,6 +63,8 @@ namespace Hp2.Spells
         private Limb[] limbs = Array.Empty<Limb>();
         private Transform limbWorldRoot;
         private Vector2 limbIdle, limbStun;
+        private int limbDamage;
+        private float headRadius, headHalfHeight;
 
         private void InstallLimbs(LimbAssets assets, Transform root, SpellInteraction spells, ActorProperties data, float scale)
         {
@@ -69,6 +72,9 @@ namespace Hp2.Spells
             limbWorldRoot = root;
             limbIdle = data.TentaculaLimbIdle;
             limbStun = data.TentaculaLimbStun;
+            limbDamage = data.TentaculaLimbDamage;
+            headRadius = 18f * .0254f * scale;
+            headHalfHeight = 8f * .0254f * scale;
             int[] boneIndices = LimbBones[Mathf.Clamp(data.TentaculaLimbs, 1, LimbBones.Length - 1)];
             var installed = new List<Limb>(boneIndices.Length);
             foreach (int index in boneIndices)
@@ -80,7 +86,9 @@ namespace Hp2.Spells
                 var limb = new Limb
                 {
                     Root = limbRoot, Anchor = anchor, Model = limbModel, Scale = assets.DrawScale * scale,
-                    HitBone = Array.Find(limbModel.Bones, bone => bone.name.Equals("Bone_Tent04", StringComparison.OrdinalIgnoreCase)) ?? limbRoot
+                    HitBone = Array.Find(limbModel.Bones, bone => bone.name.Equals("Bone_Tent04", StringComparison.OrdinalIgnoreCase)) ?? limbRoot,
+                    Head = Array.Find(limbModel.Bones, bone => bone.name.Equals("Head", StringComparison.OrdinalIgnoreCase)) ?? limbRoot,
+                    ContactAt = Time.time + .2f
                 };
                 PlaceLimb(limb, anchor);
                 EnterLimb(limb, LimbPose.Idle, "Idle", true, LimbWait(limbIdle));
@@ -89,10 +97,9 @@ namespace Hp2.Spells
                 if (assets.Target == null || assets.Target.VulnerableToSpell == 0) continue;
                 var target = assets.Target.CloneLighting();
                 target.ProjTarget = target.CollideActors = true;
-                target.CollisionHeight *= scale;
-                target.CollisionRadius *= scale;
+                // An attached limb can be aimed at during stun and wake, but Diffindo passes through it.
                 spells.RegisterSpawned(limbRoot.name, target, _ => SeverLimb(limb),
-                    () => limb.HitBone.position, () => limb.CanSever);
+                    () => limb.HitBone.position, () => limb.Attached, () => limb.CanSever);
             }
             limbs = installed.ToArray();
         }
@@ -112,15 +119,21 @@ namespace Hp2.Spells
         private void StunLimbs()
         {
             foreach (var limb in limbs)
-                if (limb.CanStun) EnterLimb(limb, LimbPose.Stun, "stun");
+                if (limb.CanStun)
+                {
+                    PlayOuch(limb.Root.position);
+                    EnterLimb(limb, LimbPose.Stun, "stun");
+                }
         }
 
         private bool SeverLimb(Limb limb)
         {
             if (!limb.CanSever) return false;
+            float yaw = limb.Root.eulerAngles.y;
             PlaceLimb(limb, limbWorldRoot);
-            limb.Drop = 0f;
-            limb.Falling = world != null;
+            limb.Root.rotation = Quaternion.Euler(0f, yaw, 0f);
+            limb.HeadUntil = Time.time + 1f;
+            PlayOuch(limb.Root.position);
             EnterLimb(limb, LimbPose.Severed, "Die");
             return true;
         }
@@ -135,16 +148,17 @@ namespace Hp2.Spells
             float closest = float.PositiveInfinity;
             foreach (var limb in limbs)
             {
-                if (limb.Detached)
-                {
-                    if (limb.Falling) MoveDetachedLimb(limb);
-                }
-                else
+                if (!limb.Detached)
                 {
                     if (limb.Root.gameObject.activeSelf != near) limb.Root.gameObject.SetActive(near);
-                    if (!near) continue;
+                    if (!near)
+                    {
+                        limb.HeadTouch = false;
+                        continue;
+                    }
                 }
 
+                UpdateHeadContact(limb);
                 if (Time.time >= limb.Due) AdvanceLimb(limb);
                 if (limb.Pose == LimbPose.Attack) mayAttack = false;
                 if (!mayAttack || limb.Pose != LimbPose.Idle || Time.time < limb.Due) continue;
@@ -156,17 +170,20 @@ namespace Hp2.Spells
             if (mayAttack && candidate != null) EnterLimb(candidate, LimbPose.Attack, "attack");
         }
 
-        private void MoveDetachedLimb(Limb limb)
+        private void UpdateHeadContact(Limb limb)
         {
-            limb.Drop += 950f * .0254f * Time.deltaTime;
-            float distance = limb.Drop * Time.deltaTime;
-            Vector3 from = limb.Root.position;
-            if (world.Raycast(new Ray(from + Vector3.up * .05f, Vector3.down), out var floor, distance + .05f))
+            bool touching = (!limb.Detached || Time.time <= limb.HeadUntil) &&
+                TouchesHarry(limb.Head.position, headRadius, headHalfHeight);
+            bool entered = touching && !limb.HeadTouch;
+            limb.HeadTouch = touching;
+            if (!entered) return;
+            if (limbDamage > 0 && Time.time > limb.ContactAt)
             {
-                limb.Root.position = floor.point;
-                limb.Falling = false;
+                limb.ContactAt = Time.time + .2f;
+                MapSavePoints.Current?.Hurt(limbDamage);
             }
-            else limb.Root.position = from + Vector3.down * distance;
+            if (limb.Pose == LimbPose.Attack || limb.Pose == LimbPose.Wake || limb.Pose == LimbPose.Idle)
+                EnterLimb(limb, LimbPose.BackToIdle, "Idle", tween: .5f);
         }
 
         private void AdvanceLimb(Limb limb)
@@ -175,10 +192,14 @@ namespace Hp2.Spells
             {
                 case LimbPose.Attack:
                 case LimbPose.Wake:
+                case LimbPose.BackToIdle:
                     EnterLimb(limb, LimbPose.Idle, "Idle", true, LimbWait(limbIdle));
                     break;
                 case LimbPose.Stun:
-                    EnterLimb(limb, LimbPose.Stunned, "Stunned", true, LimbWait(limbStun));
+                    if (UnityEngine.Random.Range(0, 8) == 0)
+                        sounds?.PlaySpatial(limb.Root.position, "Critters_sfx.VT_big_wilt", 1600f * .0254f, 2f);
+                    float delay = TimeToLoopEnd(limb.Model, "Stunned", LimbWait(limbStun));
+                    EnterLimb(limb, LimbPose.Stunned, "Stunned", true, delay);
                     break;
                 case LimbPose.Stunned:
                     EnterLimb(limb, LimbPose.Wake, "wake");
@@ -192,11 +213,12 @@ namespace Hp2.Spells
         private static float LimbWait(Vector2 range) =>
             Mathf.Max(.01f, UnityEngine.Random.Range(Mathf.Min(range.x, range.y), Mathf.Max(range.x, range.y)));
 
-        private static void EnterLimb(Limb limb, LimbPose pose, string clip, bool loop = false, float rest = 0f)
+        private static void EnterLimb(Limb limb, LimbPose pose, string clip, bool loop = false,
+            float rest = 0f, float tween = 0f)
         {
             limb.Pose = pose;
-            limb.Model.PlaySequence(clip, loop, holdAtEnd: !loop);
-            limb.Due = Time.time + (loop ? rest : limb.Model.SequenceDuration(clip));
+            limb.Model.PlaySequence(clip, loop, tween: tween, holdAtEnd: !loop);
+            limb.Due = Time.time + (loop ? rest : limb.Model.SequenceDuration(clip) + tween);
         }
 
         private LimbSnapshot[] CaptureLimbs()
@@ -204,7 +226,9 @@ namespace Hp2.Spells
             return Array.ConvertAll(limbs, limb => new LimbSnapshot
             {
                 pose = limb.Pose, wait = Mathf.Max(0f, limb.Due - Time.time),
-                drop = limb.Drop, falling = limb.Falling, visual = limb.Model.CaptureVisualState()
+                visual = limb.Model.CaptureVisualState(),
+                headWait = Mathf.Max(0f, limb.HeadUntil - Time.time), headTouch = limb.HeadTouch,
+                contactWait = Mathf.Max(0f, limb.ContactAt - Time.time)
             });
         }
 
@@ -218,8 +242,9 @@ namespace Hp2.Spells
                 var limb = limbs[i];
                 limb.Pose = row.pose;
                 limb.Due = Time.time + row.wait;
-                limb.Drop = row.drop;
-                limb.Falling = row.falling && world != null;
+                limb.HeadUntil = Time.time + row.headWait;
+                limb.HeadTouch = row.headTouch;
+                limb.ContactAt = Time.time + row.contactWait;
                 PlaceLimb(limb, limb.Detached ? limbWorldRoot : limb.Anchor);
                 limb.Model.RestoreCheckpoint(row.visual);
             }

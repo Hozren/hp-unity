@@ -1,0 +1,24 @@
+wait 1.55
+pos
+lookat 26.0 -6.22 10.45
+wait .25
+localwand down
+wait .30
+wand325 before
+shot aiming-before-hit
+healthwatch
+tp 26.0314 -5.3556 9.4482
+lookat 26.70 -6.22 10.45
+healthloss 8
+wand325 release
+shot knocking-before-release
+localwand up
+wait .14
+wand325 after-release
+shot knocking-after-release
+wait 1.35
+wand325 recovered
+shot recovered
+save
+wait .20
+stop

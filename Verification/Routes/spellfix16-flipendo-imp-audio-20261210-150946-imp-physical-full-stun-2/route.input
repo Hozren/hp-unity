@@ -1,0 +1,16 @@
+wait .7
+learn 13
+tp .20 1.2 5.48
+wait .55
+lookat .088 .95 6.021
+trigger Imps1
+shot imp-before-hit
+wait 1.9
+health
+aim Imp1
+wait .15
+shot imp-paired-voice-knockback
+wait .55
+shot imp-full-stun
+save
+stop

@@ -1,0 +1,51 @@
+wait .75
+learn 4
+tp -38 .45 -32
+wait .65
+pos
+lookat -33.8445 0 -30.4392
+wait .25
+lookat -33.8445 0 -30.4392
+wait .35
+shot wall-before
+bsppixel wall-before-a -23.1046 1.8505 7.3152
+wait .12
+bsppixel wall-before-b -20.5808 2.8054 7.3152
+wait .12
+bsppixel wall-before-control -28.4480 2.3919 -9.2601
+wait .12
+bsppixel wall-before-grass -33.8547 0 -28.8160
+wait .12
+tp -37.00 -3.76 -31.50
+wait .65
+pos
+lookat -36.1066 -3.5291 -30.8797
+wait .25
+lookat -36.1066 -3.5291 -30.8797
+wait .35
+aimhold
+wait .35
+wandstate
+aimrelease
+wait 1.10
+wandstate
+shot grounds-cast
+tp -38 .45 -32
+wait .65
+pos
+lookat -33.8445 0 -30.4392
+wait .25
+lookat -33.8445 0 -30.4392
+wait .35
+shot wall-active
+bsppixel wall-active-a -23.1046 1.8505 7.3152
+wait .12
+bsppixel wall-active-b -20.5808 2.8054 7.3152
+wait .12
+bsppixel wall-active-control -28.4480 2.3919 -9.2601
+wait .12
+bsppixel wall-active-grass -33.8547 0 -28.8160
+wait .12
+save
+wait .25
+stop

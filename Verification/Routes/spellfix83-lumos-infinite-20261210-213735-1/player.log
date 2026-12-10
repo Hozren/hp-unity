@@ -1,0 +1,92 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave83-lumos-infinite-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave83-lumos-infinite-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave83-lumos-infinite-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.354 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.476300 ms
+Campaign build 2026-12-10 21:37:34 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 2827 mapped surfaces, 512x1024 atlas, 154264 shadow bytes
+SmartStart SmartStart3 from Grounds_Night at (-160.98, -18.94, -174.88)
+MOUNT limit=2.4511
+Spongify pads loaded: 12, destinations 12
+Imps loaded: 3
+Small spiders loaded: 0 placed, 5 spawners
+Forest spiders loaded: placed=10 spawners=0 vuln=22
+Loaded campaign slot 6: Adv8Forest.unr
+Diffindo obstacles loaded: 29
+MECH MAP Adv8Forest.unr state=GState150
+MECH CMD wait 2.2 pos=(-134.90, -19.32, -138.50)
+MECH WAIT health=100 pos=(-134.90, -19.38, -138.50)
+MECH CMD pos pos=(-134.90, -19.38, -138.50)
+MECH POS (-134.900, -19.376, -138.498) ground=True
+MECH CMD targets gargoyle3 pos=(-134.90, -19.38, -138.50)
+MECH TARGET gargoyle3 (-132.13, -20.17, -138.93)
+MECH CMD lookat -132.1296 -19.6750 -138.9319 pos=(-134.90, -19.38, -138.50)
+MECH LOOKAT (-132.13, -19.68, -138.93) yaw=98.9 pitch=-31.2
+MECH CMD wait .24 pos=(-134.90, -19.38, -138.50)
+MECH CMD lookat -132.1296 -19.6750 -138.9319 pos=(-134.90, -19.38, -138.50)
+MECH LOOKAT (-132.13, -19.68, -138.93) yaw=98.9 pitch=-31.2
+MECH CMD wait .40 pos=(-134.90, -19.38, -138.50)
+MECH CMD pos pos=(-134.90, -19.38, -138.50)
+MECH POS (-134.900, -19.376, -138.498) ground=True
+MECH CMD shot lumos-unlit pos=(-134.90, -19.38, -138.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-dvgxtxjt\lumos-unlit.png
+MECH CMD aimhold pos=(-134.90, -19.38, -138.50)
+CURSORFX lock at (-134.06, -18.49, -138.63) rate=60
+CURSOR locked gargoyle3 at (-137.65, -16.30, -138.07) -> (0.85, -0.52, -0.13)
+MECH CMD wait .37 pos=(-134.90, -19.38, -138.50)
+MECH CMD wandstate pos=(-134.90, -19.38, -138.50)
+MECH WAND phase=Aiming lock=gargoyle3 launches=0
+MECH CURSOR mode=lock live=25 origin=(-132.130, -20.172, -138.932) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=35 origin=(-135.701, -18.463, -139.221)
+MECH CMD aimrelease pos=(-134.90, -19.38, -138.50)
+MECH CMD wait .88 pos=(-134.90, -19.38, -138.50)
+CURSORFX hidden
+ACTOR TALK source=-19672 cue=AllDialog.PC_Hry_SpellCast_03a played replacing=False spatial=True
+WAND AUDIO type=4 effect=Magic_sfx.cast_Lumos played=True talk=PC_Hry_SpellCast_03a spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-137.65, -16.30, -138.07) -> (0.85, -0.52, -0.13)
+LUMOS298 hit infinite=True frame=208 baseSize=0.914400
+LUMOS298 render sample=0 frame=208 elapsed=0.016667 radius=10.160000 submitted=10.160000 width=0.914400 live=0
+Mover Mover12 (SpongifyCoverB) reached key 1 at (-122.33, -27.43, -141.02)
+LUMOS298 render sample=1 frame=209 elapsed=0.033335 radius=8.546041 submitted=8.546041 width=0.681990 live=0
+LUMOS298 render sample=2 frame=210 elapsed=0.050002 radius=8.532812 submitted=8.532812 width=0.680085 live=0
+LUMOS298 render sample=3 frame=211 elapsed=0.066669 radius=8.519584 submitted=8.519584 width=0.678180 live=0
+MECH WAIT health=100 pos=(-134.90, -19.38, -138.50)
+MECH CMD wandstate pos=(-134.90, -19.38, -138.50)
+MECH WAND phase=Recovering lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-132.130, -20.172, -138.932) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=52 origin=(-135.415, -18.679, -138.045)
+MECH CMD shot lumos-settled pos=(-134.90, -19.38, -138.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-dvgxtxjt\lumos-settled.png
+MECH CMD wait .40 pos=(-134.90, -19.38, -138.50)
+MECH CMD stop pos=(-134.90, -19.38, -138.50)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

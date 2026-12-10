@@ -25,8 +25,20 @@ namespace Hp2.Music
         private readonly Dictionary<int, AudioClip> clips = new Dictionary<int, AudioClip>();
         private readonly Dictionary<AudioSource, int> references = new Dictionary<AudioSource, int>();
         private readonly Dictionary<AudioSource, float> gains = new Dictionary<AudioSource, float>();
-        private UnrealPackage map, sounds;
+        private readonly Dictionary<AudioSource, float> mixedSourceGains = new Dictionary<AudioSource, float>();
+        private static event Action<float> ListenerVolumeChanged;
+        private static readonly bool TraceMoverGain =
+            Array.IndexOf(Environment.GetCommandLineArgs(), "--verify-scenes") >= 0;
+        private UnrealPackage map, sounds, dialogueSounds;
         private readonly Dictionary<Transform, AudioSource> actorLoops = new Dictionary<Transform, AudioSource>();
+        private sealed class ActorTalkSlot
+        {
+            internal AudioSource Source;
+            internal MonoBehaviour Owner;
+            internal double EndTime;
+        }
+        private readonly Dictionary<GameObject, ActorTalkSlot> actorTalk = new Dictionary<GameObject, ActorTalkSlot>();
+        private static readonly bool TraceActorTalk = Array.IndexOf(Environment.GetCommandLineArgs(), "--verify-scenes") >= 0;
         private readonly Dictionary<string, Transform> hiddenEmitters = new Dictionary<string, Transform>(StringComparer.OrdinalIgnoreCase);
         internal bool TryFindHiddenEmitter(string name, out Transform emitter) => hiddenEmitters.TryGetValue(name, out emitter);
         private readonly Dictionary<string, AudioClip> namedClips = new Dictionary<string, AudioClip>(StringComparer.OrdinalIgnoreCase);
@@ -54,11 +66,11 @@ namespace Hp2.Music
             return true;
         }
 
-        internal void PlayAt(AudioSource source, int reference)
+        internal void PlayAt(AudioSource source, int reference, float gain = 1f)
         {
             if (reference >= 0) return;
             var clip = GetClip(reference, source.name);
-            if (clip) source.PlayOneShot(clip);
+            if (clip) source.PlayOneShot(clip, gain);
         }
 
         internal void PlayLoop(AudioSource source, int reference)
@@ -71,6 +83,17 @@ namespace Hp2.Music
             source.Play();
         }
 
+        internal bool PlayLoop(AudioSource source, string key)
+        {
+            var clip = NamedClip(key);
+            if (!clip) return false;
+            source.loop = true;
+            source.clip = clip;
+            source.Play();
+            return true;
+        }
+
+
         internal bool PlayAt(AudioSource source, string key, float gain = 1f, float pitch = 1f)
         {
             var clip = NamedClip(key);
@@ -80,19 +103,167 @@ namespace Hp2.Music
             return true;
         }
 
-        internal void PlayAt(Vector3 position, string key, float distance)
+        internal AudioSource PlayActorOneShotAt(Vector3 position, string key, float radius = 1600f * .0254f)
         {
             var clip = NamedClip(key);
-            if (!clip) return;
+            if (!clip) return null;
+            var voice = new GameObject(clip.name);
+            voice.transform.SetParent(transform, false);
+            voice.transform.position = position;
+            var source = CreateActorSoundSource(voice, radius);
+            source.clip = clip;
+            source.Play();
+            Destroy(voice, clip.length);
+            return source;
+        }
+
+        internal void PlayAt(Vector3 position, string key, float distance) =>
+            PlaySpatial(position, key, distance, 1f, AudioRolloffMode.Logarithmic);
+
+        internal float PlaySpatial(Vector3 position, string key, float distance, float gain = 1f,
+            AudioRolloffMode rolloff = AudioRolloffMode.Linear, float pitch = 1f)
+        {
+            var clip = NamedClip(key);
+            if (!clip) return 0f;
             var source = new GameObject(clip.name).AddComponent<AudioSource>();
             source.transform.SetParent(transform, false);
             source.transform.position = position;
             source.playOnAwake = false;
             source.spatialBlend = 1f;
             source.maxDistance = distance;
+            source.rolloffMode = rolloff;
+            source.pitch = pitch;
+            source.PlayOneShot(clip, gain);
+            Destroy(source.gameObject, clip.length / Mathf.Max(.01f, Mathf.Abs(pitch)));
+            return clip.length;
+        }
+
+        internal bool PlayControlled(AudioSource source, string key, float gain, float pitch, bool loop,
+            float? spatialBlend = null, float? radius = null, bool mixBeforeClamp = false)
+        {
+            var clip = NamedClip(key);
+            if (!clip) return false;
+            if (spatialBlend.HasValue) source.spatialBlend = spatialBlend.Value;
+            if (radius.HasValue)
+            {
+                source.minDistance = radius.Value * .25f;
+                source.maxDistance = radius.Value;
+            }
             source.clip = clip;
+            if (mixBeforeClamp) ConfigureMixedSource(source, gain);
+            else
+            {
+                if (mixedSourceGains.Remove(source)) source.ignoreListenerVolume = false;
+                source.volume = gain;
+            }
+            source.pitch = pitch;
+            source.loop = loop;
             source.Play();
-            Destroy(source.gameObject, clip.length);
+            return true;
+        }
+
+        internal static void SetListenerVolume(float volume)
+        {
+            AudioListener.volume = volume;
+            ListenerVolumeChanged?.Invoke(AudioListener.volume);
+        }
+
+        internal bool PlayMixedOneShot(AudioSource source, string key, float gain)
+        {
+            var clip = NamedClip(key);
+            if (!clip) return false;
+            ConfigureMixedSource(source, gain);
+            source.PlayOneShot(clip);
+            return true;
+        }
+
+        internal bool PlayMoverSound(AudioSource source, string key, float gain, float pitch, float radius, bool loop)
+        {
+            var clip = NamedClip(key);
+            if (!clip) return false;
+
+            ConfigureMixedSource(source, gain);
+            source.pitch = pitch;
+            source.minDistance = radius * .25f;
+            source.maxDistance = radius;
+            if (loop)
+            {
+                source.loop = true;
+                source.clip = clip;
+                source.Play();
+            }
+            else source.PlayOneShot(clip);
+
+            if (TraceMoverGain)
+                Debug.Log(FormattableString.Invariant(
+                    $"MOVER VOICE {source.name} cue={key} loop={loop} authored={gain:F5} listener={AudioListener.volume:F5} voice={source.volume:F5}"));
+            return true;
+        }
+
+        private void ConfigureMixedSource(AudioSource source, float gain)
+        {
+            mixedSourceGains[source] = gain;
+            // ALAudio applies its volume setting before saturating each voice.
+            source.ignoreListenerVolume = true;
+            SetMixedSourceVolume(source, gain, AudioListener.volume);
+        }
+
+        private static void SetMixedSourceVolume(AudioSource source, float gain, float listenerVolume)
+        {
+            source.volume = Mathf.Clamp01(gain * listenerVolume);
+        }
+
+        private void RefreshMixedSourceVolumes(float listenerVolume)
+        {
+            foreach (var voice in mixedSourceGains)
+                if (voice.Key) SetMixedSourceVolume(voice.Key, voice.Value, listenerVolume);
+        }
+
+        internal static AudioSource CreateActorSoundSource(GameObject actor, float radius = 1600f * .0254f)
+        {
+            var source = actor.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 1f;
+            // OpenAL uses one quarter of the requested radius as the reference distance.
+            source.minDistance = radius * .25f;
+            source.maxDistance = radius;
+            source.rolloffMode = AudioRolloffMode.Logarithmic;
+            return source;
+        }
+
+        internal bool PlayActorTalk(GameObject actor, string key, float gain, MonoBehaviour owner, bool spatial,
+            bool noOverride = false, float pitch = 1f, float radius = 1600f * .0254f, bool mixBeforeClamp = false)
+        {
+            if (!actor) return false;
+            if (!actorTalk.TryGetValue(actor, out var slot) || !slot.Source)
+            {
+                slot = new ActorTalkSlot { Source = CreateActorSoundSource(actor) };
+                actorTalk[actor] = slot;
+            }
+            var source = slot.Source;
+            bool replacing = source.isPlaying || (AudioListener.pause && AudioSettings.dspTime < slot.EndTime);
+            if (noOverride && replacing)
+            {
+                if (TraceActorTalk)
+                    Debug.Log($"ACTOR TALK source={source.GetInstanceID()} cue={key} suppressed active={source.clip.name}");
+                return false;
+            }
+            if (!PlayControlled(source, key, gain, pitch, false, spatial ? 1f : 0f, radius, mixBeforeClamp)) return false;
+            slot.Owner = owner;
+            slot.EndTime = AudioSettings.dspTime + source.clip.length / Mathf.Max(.01f, Mathf.Abs(pitch));
+            if (TraceActorTalk)
+                Debug.Log($"ACTOR TALK source={source.GetInstanceID()} cue={key} played replacing={replacing} spatial={spatial}");
+            return true;
+        }
+
+        internal void StopActorTalk(GameObject actor, MonoBehaviour owner)
+        {
+            if (actorTalk.TryGetValue(actor, out var slot) && slot.Owner == owner && slot.Source)
+            {
+                slot.Source.Stop();
+                slot.Owner = null;
+                slot.EndTime = 0;
+            }
         }
 
         private AudioClip NamedClip(string key)
@@ -109,6 +280,7 @@ namespace Hp2.Music
         {
             var result = parent.gameObject.AddComponent<MapSoundEffects>();
             result.map = map;
+            ListenerVolumeChanged += result.RefreshMixedSourceVolumes;
             foreach (var actor in LevelActors.InLevel(map))
             {
                 var type = map.ClassName(actor);
@@ -236,40 +408,52 @@ namespace Hp2.Music
 
         private AudioClip Load(int reference)
         {
-            var import = map.Imports[-reference - 1];
+            string key = ImportedSoundKey(map, reference);
+            return key == null ? null : LoadSound(key);
+        }
+
+        internal static string ImportedSoundKey(UnrealPackage sourcePackage, int reference)
+        {
+            if (reference >= 0 || reference < -sourcePackage.Imports.Length) return null;
+            var import = sourcePackage.Imports[-reference - 1];
             if (import.ClassName != "Sound") return null;
             string key = import.Name;
-            int outer = import.OuterIndex;
-            while (outer < 0)
+            for (int outer = import.OuterIndex; outer < 0 && outer >= -sourcePackage.Imports.Length;)
             {
-                var owner = map.Imports[-outer - 1];
+                var owner = sourcePackage.Imports[-outer - 1];
                 if (owner.OuterIndex == 0)
-                {
-                    if (!owner.Name.Equals("HPSounds", StringComparison.OrdinalIgnoreCase)) return null;
-                    break;
-                }
+                    return owner.Name.Equals("HPSounds", StringComparison.OrdinalIgnoreCase) ? key : null;
                 key = owner.Name + "." + key;
                 outer = owner.OuterIndex;
             }
-            if (outer >= 0) return null;
-            return LoadSound(key);
+            return null;
         }
 
         private AudioClip LoadSound(string key)
         {
-            if (sounds == null)
+            var root = Directory.GetParent(Path.GetDirectoryName(map.Path)).FullName;
+            const string dialoguePrefix = "AllDialog.";
+            UnrealPackage package;
+            bool dialogue = key.StartsWith(dialoguePrefix, StringComparison.OrdinalIgnoreCase);
+            if (dialogue)
             {
-                var root = Directory.GetParent(Path.GetDirectoryName(map.Path)).FullName;
-                sounds = UnrealPackage.Open(Path.Combine(root, "System", "HPSounds.u"));
+                dialogueSounds ??= UnrealPackage.Open(Path.Combine(root, "Sounds", "AllDialog.uax"));
+                package = dialogueSounds;
+                key = key.Substring(dialoguePrefix.Length);
             }
-            foreach (var sound in sounds.Exports)
+            else
             {
-                if (sounds.ClassName(sound) != "Sound") continue;
+                sounds ??= UnrealPackage.Open(Path.Combine(root, "System", "HPSounds.u"));
+                package = sounds;
+            }
+            foreach (var sound in package.Exports)
+            {
+                if (package.ClassName(sound) != "Sound") continue;
                 string full = sound.Name;
-                for (int i = sound.OuterIndex; i > 0; i = sounds.Exports[i - 1].OuterIndex)
-                    full = sounds.ObjectName(i) + "." + full;
+                for (int i = dialogue ? 0 : sound.OuterIndex; i > 0; i = package.Exports[i - 1].OuterIndex)
+                    full = package.ObjectName(i) + "." + full;
                 if (!full.Equals(key, StringComparison.OrdinalIgnoreCase)) continue;
-                var audio = DialogueAudio.Read(sounds, sound);
+                var audio = DialogueAudio.Read(package, sound);
                 var samples = Array.ConvertAll(audio.Samples, value => value / 32768f);
                 var clip = AudioClip.Create(sound.Name, samples.Length / audio.Channels, audio.Channels, audio.SampleRate, false);
                 clip.SetData(samples, 0);
@@ -280,6 +464,7 @@ namespace Hp2.Music
 
         private void OnDestroy()
         {
+            ListenerVolumeChanged -= RefreshMixedSourceVolumes;
             foreach (var clip in clips.Values) if (clip) Destroy(clip);
             foreach (var clip in namedClips.Values) if (clip) Destroy(clip);
         }

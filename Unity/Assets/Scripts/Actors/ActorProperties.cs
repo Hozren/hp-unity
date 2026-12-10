@@ -32,10 +32,14 @@ namespace Hp2.Actors
         internal bool? AnimLoop;
         public bool AlsoTriggerPatrolActor;
         public float PatrolPause, SnailPatrolSpeed;
+        internal bool SnailAllowsRam;
+        internal int SnailBodyDamage = 5, SnailRamDamage = 25, SnailRetreatMin = 100, SnailRetreatMax = 200;
+        internal float SnailRamSpeed = 100f, SnailDamageWait = 2f;
+        internal float? SnailEctoPatrolSpeed, SnailEctoRamSpeed;
         public bool FallDistanceCheck;
         internal Vector4?[,] WillowTiming;
         internal int?[] WillowDamage;
-        internal float EctoShrink, EctoGrow, EctoInterval, EctoDefaultScale;
+        internal float EctoShrink, EctoGrow, EctoInterval, EctoDefaultScale, EctoFxRate;
         internal int EctoDamage;
         internal bool EctoGrowsOnTrigger;
         internal string RailTag, HarryRailTag, BossDefeatedEvent, BossSecondDefeatedEvent, FirstThrowEvent;
@@ -43,10 +47,12 @@ namespace Hp2.Actors
         internal int AnchorIndex, GrateFlyOffYaw;
         internal string DespawnEvent;
         internal float? ImpDamage, ImpStunSeconds, ImpCarryWarning;
-        internal float CloudDamage;
+        internal float CloudDamage, CloudLifetime, CloudRadius, CloudDamageInterval;
         internal float? CloudTriggerDistance;
         internal bool ImpWait;
-        internal bool SpiderWait;
+        internal bool SpiderWait, SpiderDoTerminalEvent, PixieGoToPatrolPoint;
+        internal string PixiePatrolPointTag, PixieFlightEffect;
+        internal float PixieStayOnSpline = 3f, PixieStopAttackDistance = 800f, PixieEncroachRadius = 50f;
         internal bool SpiderWanders, SpiderCenter;
         internal float SpiderCorpseSeconds;
         internal byte SpiderPreAttack;
@@ -67,12 +73,12 @@ namespace Hp2.Actors
         internal bool SpiderJumper;
         internal float AragogWebLifetime, AragogAttackInterval, AragogWeakDamage, AragogBiteDamage, AragogBigBiteDamage;
         internal float EndSpeed;
-        internal string EctoShrinkSound, EctoHitFx, EctoReactFx;
+        internal string EctoShrinkSound, EctoHitFx, EctoReactFx, EctoAmbientSound;
         internal ChallengeSettings Challenge;
         public byte[] LessonArrows;
         public string Group, Tag, Event, CutName, FileName, NewMapName, NextLevelName, InitialState, ClassProximityType;
         public string NextPatrolName, BumpLineSet, BumpLinePrefix;
-        public string AttachTag;
+        public string AttachTag, MoverReturnGroup;
         internal int AttachmentBase;
         internal bool MoverSlave;
         public bool? UseBumpLines, RandomBumpLines;
@@ -103,7 +109,7 @@ namespace Hp2.Actors
         internal bool HedwigWaitForScript;
         internal float PawnSplineSpeed, SplinePointSpeed;
         internal string SplinePatrolAnimation;
-        internal int TentaculaLimbs;
+        internal int TentaculaLimbs, TentaculaLimbDamage, TentaculaBulbDamage;
         internal float TentaculaScale = 1f, TentaculaAttachDistance, TentaculaStopDistance;
         internal Vector2 TentaculaLimbIdle, TentaculaLimbStun;
         internal float BowtruckleAttackRange, BowtruckleTauntRange, BowtruckleWander, BowtruckleTauntChance;
@@ -137,12 +143,13 @@ namespace Hp2.Actors
         }
 
         public bool BlocksCamera, BlocksPlayers, TriggerTogglesCollision;
+        internal bool BlocksActors;
         internal float GestureSize = 1f, GestureDistance;
         internal Vector3 GestureCenter;
         internal bool HorizontalGesture;
         internal byte? CountLimit;
         internal bool? ResetCounter, LoopEvents, ShowCount;
-        internal string CountMessage, CompleteMessage;
+        internal string CountMessage, CompleteMessage, TriggerMessage;
         internal string[] OutEvents;
         internal bool MixingEnabled;
         internal byte StartMixOn;
@@ -158,7 +165,7 @@ namespace Hp2.Actors
         public float MoveIncrement = 64f * .0254f, OmniGridSize = 2f * .0254f, DelayTime;
         public int OpeningSound;
         public bool OmniGridMover;
-        public bool ProjTarget, HitJustFromFront;
+        public bool ProjTarget, HitJustFromFront, ThrownObjectDamage;
         public bool InfiniteLumos, LumosEnter = true, LumosLeave, LumosUseZ, SpellCausesTrigger;
         public float LumosDistance = 512f * .0254f, LumosZDistance = 64f * .0254f;
         public bool CutTriggerStarts, CutLevelLoadStarts, CutToggleBump, CutBumpStarts = true, CutPlayOnce = true;
@@ -167,6 +174,7 @@ namespace Hp2.Actors
         public System.Collections.Generic.SortedDictionary<int, string> EmbeddedThreads;
         // Engine.Triggers overrides the inherited Actor cylinder to 40 by 40 Unreal units.
         public float CollisionRadius = 40f * 0.0254f, CollisionHeight = 40f * 0.0254f;
+        internal float? EyeHeight;
         public float? GroundSpeed, GroundWalkSpeed, GroundRunSpeed, DuelIntellect;
         public float? FinalGroundSpeed, PatrolAnimRate;
         public string DuelWonEvent, DuelLostEvent;
@@ -218,6 +226,8 @@ namespace Hp2.Actors
         public float Radius, LightRadiusInner, LevelBrightness = 1f, ScaleGlow = 1f, SpecularGlow = 1f;
         public byte AmbientBrightness, AmbientHue, AmbientSaturation, AmbientGlow, SpecularWidth = 170;
         public bool DarkLight, SpecialLit, Unlit, InitiallyOn;
+        internal int DesiredMaxLightCount = 32, LightThreshold = 32;
+        internal float MeshLightScale = 1f;
         public ContainerLoot Loot;
         internal GenericSpawnerData Spawner;
         internal CreatureGeneratorData CreatureGenerator;
@@ -292,7 +302,8 @@ namespace Hp2.Actors
             string typeName = package.ClassName(actor);
             bool spawnTrigger = string.Equals(typeName, "SpawnThingy", System.StringComparison.OrdinalIgnoreCase);
             if (typeName == "PuzzleTrigger") properties.PicturePuzzle = new PicturePuzzleData();
-            if (typeName == "LoopMover" || typeName == "Mover" || typeName == "ElevatorMover" || typeName == "ElevatorTrigger") properties.Elevator = new ElevatorData();
+            if (typeName == "LoopMover" || typeName == "Mover" || typeName == "ElevatorMover" || typeName == "ElevatorTrigger" ||
+                typeName == "GridMover") properties.Elevator = new ElevatorData();
             using (var reader = new BinaryReader(new MemoryStream(package.ReadPayload(actor))))
             {
                 if ((actor.Flags & 0x02000000) != 0)
@@ -321,10 +332,13 @@ namespace Hp2.Actors
                             case "bAnimLoop": properties.AnimLoop = value; break;
                             case "bWaitForTrigger": properties.ImpWait = value; break;
                             case "waitForTrigger": properties.SpiderWait = value; break;
+                            case "bDoEvent": properties.SpiderDoTerminalEvent = value; break;
+                            case "goToPatrolPoint": properties.PixieGoToPatrolPoint = value; break;
                             case "canWander": properties.SpiderWanders = value; break;
                             case "bCenter": properties.SpiderCenter = value; break;
                             case "bSmallSpiders": properties.SmallSpiders = value; break;
                             case "bJumper": properties.SpiderJumper = value; break;
+                            case "bAllowRam": properties.SnailAllowsRam = value; break;
                             case "bMakeLumosInfinite": properties.InfiniteLumos = value; break;
                             case "bSpellCausesTrigger": properties.SpellCausesTrigger = value; break;
                             case "bChangeToHarry": properties.ChangeToHarry = value; break;
@@ -370,6 +384,7 @@ namespace Hp2.Actors
                             case "bFlipPushable": properties.FlipPushable = value; break;
                             case "bOpened": properties.Opened = value; break;
                             case "bProjTarget": properties.ProjTarget = value; break;
+                            case "bThrownObjectDamage": properties.ThrownObjectDamage = value; break;
                             case "bHitJustFromFront": properties.HitJustFromFront = value; break;
                             case "bResetWhenDone": properties.ResetCounter = value; break;
                             case "bShowMessage": properties.ShowCount = value; break;
@@ -380,6 +395,7 @@ namespace Hp2.Actors
                             case "bBlockCamera": properties.BlocksCamera = value; break;
                             case "bMixingEnabled": properties.MixingEnabled = value; break;
                             case "bTriggerToggles": properties.TriggerTogglesCollision = value; break;
+                            case "bBlockActors": properties.BlocksActors = value; break;
                             case "bBlockPlayers": properties.BlocksPlayers = value; properties.BumpBlocksPlayer = value; break;
                             case "bCollideActors": properties.CollideActors = value; properties.BumpCollides = value; break;
                             case "bInitiallyActive": properties.InitiallyActive = value; break;
@@ -519,6 +535,7 @@ namespace Hp2.Actors
                             case "Path": if (arrayIndex == 0) properties.QuidditchFlightPath = value; break;
                             case "PuzzleName": properties.PuzzleName = value; break;
                             case "AttachTag": properties.AttachTag = value; break;
+                            case "ReturnGroup": properties.MoverReturnGroup = value; break;
                             case "DamageType": properties.ZoneDamageType = value; break;
                             case "Tags":
                                 if (properties.PicturePuzzle != null && (uint)arrayIndex < 8) properties.PicturePuzzle.Tags[arrayIndex] = value;
@@ -542,6 +559,7 @@ namespace Hp2.Actors
                                 }
                                 break;
                             case "PatrolAnim": properties.SplinePatrolAnimation = value; break;
+                            case "patrolPointTag": properties.PixiePatrolPointTag = value; break;
                             case "RunAnimName": properties.RunAnimName = value; break;
                             case "NavPoint_MoveTagName": properties.RailTag = value; break;
                             case "NavPoint_HarryDistanceTagName": properties.HarryRailTag = value; break;
@@ -575,7 +593,7 @@ namespace Hp2.Actors
                     if (name == "ClassProximityType" && (type == 5 || type == 8))
                         properties.ClassProximityType = package.ObjectName(UnrealPackage.Compact(reader));
                     if (type == 1 && name == "NumToCount") properties.CountLimit = reader.ReadByte();
-                    if (type == 13 && (name == "ExcludeGameStates" || name == "CountMessage" || name == "CompleteMessage" || name == "NextLevelName" || name == "NewMapName" || name == "FileName" || name == "CutName" ||
+                    if (type == 13 && (name == "ExcludeGameStates" || name == "CountMessage" || name == "CompleteMessage" || name == "Message" || name == "NextLevelName" || name == "NewMapName" || name == "FileName" || name == "CutName" ||
                         name == "GroupName" || name == "Song" || name == "PreviousLevelName" || name == "LevelEnterText" || name == "aThreadScripts" || name == "BumpLineSet" || name == "BumpLineSetPrefix" ||
                         name == "strVendorOwnedAfterGState" || name == "BaseAlarmSound"))
                     {
@@ -590,6 +608,7 @@ namespace Hp2.Actors
                         else if (name == "ExcludeGameStates") properties.ExcludeGameStates = text;
                         else if (name == "CountMessage") properties.CountMessage = text;
                         else if (name == "CompleteMessage") properties.CompleteMessage = text;
+                        else if (name == "Message") properties.TriggerMessage = text;
                         else if (name == "CutName") properties.CutName = text;
                         else if (name == "BumpLineSet") properties.BumpLineSet = text;
                         else if (name == "BumpLineSetPrefix") properties.BumpLinePrefix = text;
@@ -701,6 +720,14 @@ namespace Hp2.Actors
                             case "NumberOfSpikes": properties.NumberOfSpikes = reader.ReadInt32(); break;
                         }
                     }
+                    if (name == "nNormalBodyDamage" && type == 2) properties.SnailBodyDamage = reader.ReadInt32();
+                    if (name == "nRamBodyDamage" && type == 2) properties.SnailRamDamage = reader.ReadInt32();
+                    if (name == "nBumpRetreatMin" && type == 2) properties.SnailRetreatMin = reader.ReadInt32();
+                    if (name == "nBumpRetreatMax" && type == 2) properties.SnailRetreatMax = reader.ReadInt32();
+                    if (name == "fGroundspeedRam" && type == 4) properties.SnailRamSpeed = reader.ReadSingle();
+                    if (name == "fGroundspeedEcto" && type == 4) properties.SnailEctoPatrolSpeed = reader.ReadSingle();
+                    if (name == "fGroundspeedEctoRam" && type == 4) properties.SnailEctoRamSpeed = reader.ReadSingle();
+                    if (name == "fTrailDamageWait" && type == 4) properties.SnailDamageWait = reader.ReadSingle();
                     if (name == "durationNoSpikes" && type == 4)
                         properties.DurationNoSpikes = reader.ReadSingle();
                     if (name == "timeStunnedWhenHit" && type == 4) properties.SpiderStunSeconds = reader.ReadSingle();
@@ -710,7 +737,13 @@ namespace Hp2.Actors
                     if (name == "DesiredSpeed" && type == 4) properties.SplinePointSpeed = reader.ReadSingle();
                     if (name == "numAttacksDefault" && type == 2) properties.PixieHits = reader.ReadInt32();
                     if (name == "timeStunned" && type == 4) properties.PixieStunSeconds = reader.ReadSingle();
+                    if (name == "StayOnSplineDefault" && type == 4) properties.PixieStayOnSpline = reader.ReadSingle();
+                    if (name == "StopAttackDistance" && type == 4) properties.PixieStopAttackDistance = reader.ReadSingle();
+                    if (name == "encroachRadius" && type == 4) properties.PixieEncroachRadius = reader.ReadSingle();
                     if (name == "cloudDamage" && type == 4) properties.CloudDamage = reader.ReadSingle();
+                    if (name == "cloudLifetime" && type == 4) properties.CloudLifetime = reader.ReadSingle();
+                    if (name == "cloudRadius" && type == 4) properties.CloudRadius = reader.ReadSingle() * .0254f;
+                    if (name == "cloudDamageInterval" && type == 4) properties.CloudDamageInterval = reader.ReadSingle();
                     if (name == "triggerCloudDistance" && type == 4) properties.CloudTriggerDistance = reader.ReadSingle() * .0254f;
                     if (name == "timeStunnedDefault" && type == 4) properties.ImpStunSeconds = reader.ReadSingle();
                     if (name == "timeWarningWhileCarried" && type == 4) properties.ImpCarryWarning = reader.ReadSingle();
@@ -726,6 +759,7 @@ namespace Hp2.Actors
 
                     if (name == "fShrinkTime" && type == 4) properties.EctoShrink = reader.ReadSingle();
                     if (name == "fGrowTime" && type == 4) properties.EctoGrow = reader.ReadSingle();
+                    if (name == "fxParticlesPerSecond" && type == 4) properties.EctoFxRate = reader.ReadSingle();
                     if (name == "fDamageTimer" && type == 4) properties.EctoInterval = reader.ReadSingle();
                     if (name == "iDamage" && type == 2) properties.EctoDamage = reader.ReadInt32();
                     if (name == "PickupFlyTo" && type == 1) properties.PickupFlyTo = reader.ReadByte();
@@ -753,6 +787,8 @@ namespace Hp2.Actors
                         properties.BowtruckleTwigDamage = reader.ReadInt32();
                     }
                     if (name == "NumLimbs" && type == 2) properties.TentaculaLimbs = reader.ReadInt32();
+                    if (name == "LimbDamageToHarry" && type == 2) properties.TentaculaLimbDamage = reader.ReadInt32();
+                    if (name == "BulbDamageToHarry" && type == 2) properties.TentaculaBulbDamage = reader.ReadInt32();
                     if (name == "AttachRaduis" && type == 2) properties.TentaculaAttachDistance = reader.ReadInt32() * .0254f;
                     if (name == "TooClose" && type == 2) properties.TentaculaStopDistance = reader.ReadInt32() * .0254f;
                     if (name == "Scale" && type == 4) properties.TentaculaScale = reader.ReadSingle();
@@ -829,6 +865,7 @@ namespace Hp2.Actors
                         if (name == "SizeModifier") properties.GestureSize = reader.ReadSingle();
                         if (name == "CollisionWidth") properties.CollisionWidth = reader.ReadSingle() * .0254f;
                         if (name == "CollisionHeight") { properties.CollisionHeight = reader.ReadSingle() * .0254f; properties.HasCollisionHeightOverride = true; }
+                        if (name == "EyeHeight") properties.EyeHeight = reader.ReadSingle() * .0254f;
                         if (name == "SavedPrePivotZ") properties.SavedPrePivotZ = reader.ReadSingle() * .0254f;
                     }
                     if (properties.Lesson != null && size == 4)
@@ -838,6 +875,8 @@ namespace Hp2.Actors
                         if (name == "nMaxLoops" && type == 2 && (uint)arrayIndex < 3) properties.Lesson.Loops[arrayIndex] = reader.ReadInt32();
                     }
                     if (name == "Position" && type == 2 && size == 4) properties.PathIndex = reader.ReadInt32();
+                    if (name == "DesiredMaxLightCount" && type == 2) properties.DesiredMaxLightCount = reader.ReadInt32();
+                    if (name == "LightThreshold" && type == 2) properties.LightThreshold = reader.ReadInt32();
                     if ((name == "StartControlPoint" || name == "EndControlPoint") && type == 10 && size == 12)
                     {
                         float x = reader.ReadSingle(), y = reader.ReadSingle(), z = reader.ReadSingle();

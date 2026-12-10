@@ -1,0 +1,22 @@
+wait 1
+lookat -1.35 -2.54 3.35
+swordstate
+shot SwordIdle
+aimhold
+wait .60
+swordstate
+aimrelease
+wait .25
+swordstate
+aimhold
+wait 1.15
+swordstate
+shot SwordPartial
+move 0 1 .25
+lookat -4.35 -3.45 3.35
+shot SwordBeforeRelease
+aimrelease
+wait .82
+save
+wait .18
+stop

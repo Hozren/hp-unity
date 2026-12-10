@@ -1,0 +1,17 @@
+wait 1.55
+pos
+lookat 26.0 -6.22 10.45
+wait .25
+aimhold
+wait .30
+wandstate
+shot wand-locked
+capturestep .016667 12
+aimrelease
+wandstate
+wait .18
+wandstate
+shot interrupted
+wait 1.20
+wandstate
+stop

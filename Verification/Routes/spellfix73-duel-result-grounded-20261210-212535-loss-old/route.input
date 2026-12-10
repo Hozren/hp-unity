@@ -1,0 +1,12 @@
+wait .8
+trigger DuelTrigger
+wait .12
+duelresultsetup loss
+duelselect 1
+aimhold
+duelresultgate loss
+aimrelease
+duelresultgate contact
+tp -21.12 -8.6668 52.90
+wait 2.5
+duelresultstop

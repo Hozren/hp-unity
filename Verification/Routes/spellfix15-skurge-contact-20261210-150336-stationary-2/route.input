@@ -1,0 +1,19 @@
+wait .14
+lookat -98.935 10.0435 2.7931
+shot ecto-before
+capturestep .016667 12
+tp -97.78 8.87 1.43
+lookat -98.935 10.0435 2.7931
+shot ecto-first-before
+wait .27
+health
+shot ecto-first-flash
+wait 1
+shot ecto-faded
+wait 2.15
+health
+shot ecto-seventh-hit
+tp -96.50 8.87 .82
+wait .18
+save
+stop

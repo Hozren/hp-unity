@@ -1,0 +1,22 @@
+wait .70
+targets GenericSpawner0
+tp 1.8883 -11.6548 -111.2621
+wait .65
+pos
+lookat 4.0096 -12.3222 -113.3834
+wait .25
+shot entryhall-before
+aimhold
+wait .45
+wandstate
+shot entryhall-locked
+aimrelease
+wait .30
+wandstate
+shot entryhall-reaction
+wait 3.4
+shot entryhall-complete
+wandstate
+save
+wait .25
+stop

@@ -1,0 +1,24 @@
+wait .8
+trigger DuelTrigger
+tp -24.0000 -8.6614 43.4831
+lookat -21.2068 -8.5344 57.9426
+wait 2.00
+duelstate
+wait .025
+duelstate
+shot duel10-strafe-before-cover
+tp -25.5678 -7.0358 36.9807
+lookat -22.0000 -8.5344 57.9426
+wait .10
+duelstate
+shot duel10-strafe-blocked
+wait .25
+duelstate
+tp -24.0000 -8.6614 43.4831
+lookat -22.0000 -8.5344 57.9426
+wait .10
+duelstate
+shot duel10-strafe-resumed
+wait .25
+duelstate
+stop

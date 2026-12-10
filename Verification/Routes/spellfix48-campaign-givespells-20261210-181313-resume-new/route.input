@@ -1,0 +1,17 @@
+wait .65
+tp 14.6692 27.12 -8.5270
+wait .38
+pos
+targets DiffindoRope4
+lookat 17.1692 29.2170 -8.5270
+wait .25
+aimhold
+wait .40
+wandstate
+shot after-reload
+aimrelease
+wait 1.0
+wandstate
+save
+wait .15
+stop

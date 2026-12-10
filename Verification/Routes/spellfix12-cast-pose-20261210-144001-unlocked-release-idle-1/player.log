@@ -1,0 +1,123 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.066 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.415500 ms
+Campaign build 2026-12-10 14:32:04 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 6588 mapped surfaces, 1024x1024 atlas, 770498 shadow bytes
+SmartStart SmartStart0 from Entryhall_hub at (-50.16, -8.31, -22.81)
+MOUNT limit=2.4511
+Small spiders loaded: 18 placed, 0 spawners
+Loaded campaign slot 6: Adv6Goyle.unr
+Diffindo obstacles loaded: 22
+MECH MAP Adv6Goyle.unr state=GState115
+MECH CMD wait .60 pos=(-117.01, -2.10, 28.97)
+MECH CMD tp -59.18 -2.10 34.49 pos=(-117.01, -2.16, 28.97)
+MECH CMD wait .20 pos=(-59.18, -2.10, 34.49)
+MECH CMD lookat -59.18 -.77 34.95 pos=(-59.18, -2.16, 34.49)
+MECH LOOKAT (-59.18, -0.77, 34.95) yaw=0.0 pitch=-0.3
+MECH CMD wait .18 pos=(-59.18, -2.16, 34.49)
+MECH CMD shot free-before pos=(-59.18, -2.16, 34.49)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-jhscs73c\free-before.png
+MECH CMD aimhold pos=(-59.18, -2.16, 34.49)
+CURSORFX seek at (-59.18, -0.77, 34.87) rate=20
+CURSOR free at (-59.18, -0.75, 31.24) -> (0.00, -0.01, 1.00)
+MECH CMD wait .62 pos=(-59.18, -2.16, 34.49)
+MECH CMD wandstate pos=(-59.18, -2.16, 34.49)
+MECH WAND phase=Aiming lock=- launches=0
+MECH CURSOR mode=seek live=10 origin=(-59.180, -0.770, 34.874) start=FFEB04 end=FFEB04 aimLoop=True lockLoop=False
+MECH WAND TIP emits=True live=56 origin=(-58.698, -0.758, 34.472)
+MECH CMD shot free-aiming pos=(-59.18, -2.16, 34.49)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-jhscs73c\free-aiming.png
+MECH CMD capturestep .016667 12 pos=(-59.18, -2.16, 34.49)
+MECH CMD aimrelease pos=(-59.18, -2.16, 34.49)
+CURSORFX hidden
+MECH CMD wait .02 pos=(-59.18, -2.16, 34.49)
+MECH CMD wandstate pos=(-59.18, -2.16, 34.49)
+MECH WAND phase=Idle lock=- launches=0
+MECH CURSOR mode=idle live=10 origin=(-59.180, -0.770, 34.874) start=FFEB04 end=FFEB04 aimLoop=False lockLoop=False
+MECH WAND TIP emits=False live=61 origin=(-58.933, -0.767, 34.476)
+MECH CMD shot free-idle-early pos=(-59.18, -2.16, 34.49)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-jhscs73c\free-idle-early.png
+MECH CMD wait .065 pos=(-59.18, -2.16, 34.49)
+MECH CMD wandstate pos=(-59.18, -2.16, 34.49)
+MECH WAND phase=Idle lock=- launches=0
+MECH CURSOR mode=idle live=10 origin=(-59.180, -0.770, 34.874) start=FFEB04 end=FFEB04 aimLoop=False lockLoop=False
+MECH WAND TIP emits=False live=61 origin=(-58.933, -0.767, 34.476)
+MECH CMD shot free-idle-middle pos=(-59.18, -2.16, 34.49)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-jhscs73c\free-idle-middle.png
+MECH CMD wait .24 pos=(-59.18, -2.16, 34.49)
+MECH WAIT health=41 pos=(-59.18, -2.16, 34.49)
+MECH CMD wandstate pos=(-59.18, -2.16, 34.49)
+MECH WAND phase=Idle lock=- launches=0
+MECH CURSOR mode=idle live=10 origin=(-59.180, -0.770, 34.874) start=FFEB04 end=FFEB04 aimLoop=False lockLoop=False
+MECH WAND TIP emits=False live=61 origin=(-58.933, -0.767, 34.476)
+MECH CMD shot free-idle-finished pos=(-59.18, -2.16, 34.49)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-jhscs73c\free-idle-finished.png
+MECH CMD aimhold pos=(-59.18, -2.16, 34.49)
+CURSORFX seek at (-59.18, -0.77, 34.87) rate=20
+CURSOR free at (-59.18, -0.75, 31.24) -> (0.00, -0.01, 1.00)
+MECH CMD wait .37 pos=(-59.18, -2.16, 34.49)
+MECH CMD aimrelease pos=(-59.18, -2.16, 34.49)
+CURSORFX hidden
+MECH CMD wait .025 pos=(-59.18, -2.16, 34.49)
+MECH CMD wandstate pos=(-59.18, -2.16, 34.49)
+MECH WAND phase=Idle lock=- launches=0
+MECH CURSOR mode=idle live=10 origin=(-59.180, -0.770, 34.874) start=FFEB04 end=FFEB04 aimLoop=False lockLoop=False
+MECH WAND TIP emits=False live=35 origin=(-58.365, -1.193, 33.810)
+MECH CMD aimhold pos=(-59.18, -2.16, 34.49)
+CURSORFX seek at (-59.18, -0.77, 34.87) rate=20
+CURSOR free at (-59.18, -0.75, 31.24) -> (0.00, -0.01, 1.00)
+MECH CMD wait .055 pos=(-59.18, -2.16, 34.49)
+MECH CMD wandstate pos=(-59.18, -2.16, 34.49)
+MECH WAND phase=Aiming lock=- launches=0
+MECH CURSOR mode=seek live=10 origin=(-59.180, -0.770, 34.874) start=FFEB04 end=FFEB04 aimLoop=True lockLoop=False
+MECH WAND TIP emits=True live=8 origin=(-58.523, -1.153, 34.621)
+MECH CMD shot free-reaim-during-blend pos=(-59.18, -2.16, 34.49)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-jhscs73c\free-reaim-during-blend.png
+MECH CMD aimrelease pos=(-59.18, -2.16, 34.49)
+CURSORFX hidden
+MECH CMD wait .025 pos=(-59.18, -2.16, 34.49)
+MECH CMD wandstate pos=(-59.18, -2.16, 34.49)
+MECH WAND phase=Idle lock=- launches=0
+MECH CURSOR mode=idle live=10 origin=(-59.180, -0.770, 34.874) start=FFEB04 end=FFEB04 aimLoop=False lockLoop=False
+MECH WAND TIP emits=False live=11 origin=(-58.646, -0.987, 34.536)
+MECH CMD move -1 0 .11 pos=(-59.18, -2.16, 34.49)
+MECH MOVE start pos=(-59.180, -2.164, 34.490) axes=(-1.00, 0.00)
+MECH MOVE end pos=(-59.440, -2.164, 34.490)
+MECH CMD wandstate pos=(-59.44, -2.16, 34.49)
+MECH WAND phase=Idle lock=- launches=0
+MECH CURSOR mode=idle live=10 origin=(-59.180, -0.770, 34.874) start=FFEB04 end=FFEB04 aimLoop=False lockLoop=False
+MECH WAND TIP emits=False live=11 origin=(-58.646, -0.987, 34.536)
+MECH CMD shot free-move-during-blend pos=(-59.44, -2.16, 34.49)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-jhscs73c\free-move-during-blend.png
+MECH CMD stop pos=(-59.44, -2.16, 34.49)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

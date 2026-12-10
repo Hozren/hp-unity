@@ -1,0 +1,19 @@
+wait .70
+learn 1
+targets spellTrigger
+tp -30.7764 76.6776 66.6686
+wait .55
+pos
+lookat -33.6405 78.1812 65.4823
+wait .27
+shot trigger5-before
+aimhold
+wait .36
+wandstate
+shot trigger5-locked
+aimrelease
+wait 1.12
+aimrelease
+wandstate
+shot voice-after
+stop

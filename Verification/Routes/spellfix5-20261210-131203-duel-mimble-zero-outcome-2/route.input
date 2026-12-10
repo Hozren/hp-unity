@@ -1,0 +1,24 @@
+wait .8
+trigger DuelTrigger
+wait .3
+tp -21.29 -8.61 55.3
+lookat -21.21 -8.53 57.94
+duelselect 3
+aimhold
+wait .12
+duelselect 2
+duelstate
+aimrelease
+wait .22
+duelstate
+shot mimble-zero-hit
+wait .90
+duelstate
+shot mimble-zero-reaction
+wait .90
+duelstate
+shot mimble-zero-retreat
+wait 1.70
+duelstate
+shot mimble-zero-recovered
+stop

@@ -1,0 +1,92 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave49-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave49-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave49-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.071 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.351700 ms
+Campaign build 2026-12-10 18:21:14 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 4248 mapped surfaces, 1024x512 atlas, 323881 shadow bytes
+SmartStart SmartStart2 from Entryhall_hub at (-26.18, -1.29, 0.82)
+MOUNT limit=2.4511
+Small spiders loaded: 0 placed, 7 spawners
+Forest spiders loaded: placed=2 spawners=0 vuln=22
+Loaded campaign slot 6: Adv7SlythComRoom.unr
+Diffindo obstacles loaded: 9
+MECH MAP Adv7SlythComRoom.unr state=GState130
+MECH CMD wait 1.5 pos=(-80.45, -1.39, 0.81)
+Mover Mover3 (PressurePlate) reached key 0 at (-80.47, -2.44, 0.81)
+MECH CMD tp -100.48 -0.1 5.8 pos=(-80.45, -1.35, 0.81)
+MECH CMD wait .7 pos=(-100.48, -0.10, 5.80)
+MECH WAIT health=41 pos=(-100.48, 0.17, 5.80)
+MECH CMD pos pos=(-100.48, 0.17, 5.80)
+MECH POS (-100.480, 0.172, 5.800) ground=True
+MECH CMD targets Ectoblob pos=(-100.48, 0.17, 5.80)
+MECH TARGET Ectoblob0 (-100.09, -2.38, 0.81)
+MECH TARGET Ectoblob1 (-100.06, -2.38, 3.95)
+MECH TARGET Ectoblob2 (-100.03, -2.38, -2.26)
+MECH TARGET Ectoblob3 (-100.45, -2.38, 0.85)
+MECH TARGET Ectoblob4 (-100.43, -2.38, 3.99)
+MECH TARGET Ectoblob5 (-100.39, -2.38, -2.22)
+MECH CMD lookat -100.06 -2.38 3.95 pos=(-100.48, 0.17, 5.80)
+MECH LOOKAT (-100.06, -2.38, 3.95) yaw=167.2 pitch=-64.3
+MECH CMD wait .4 pos=(-100.48, 0.17, 5.80)
+MECH CMD shot corridor-before pos=(-100.48, 0.17, 5.80)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-r8adi6ex\corridor-before.png
+MECH CMD aimhold pos=(-100.48, 0.17, 5.80)
+CURSORFX lock at (-100.08, -2.17, 4.05) rate=60
+CURSOR locked Ectoblob1 at (-100.79, 4.50, 7.17) -> (0.10, -0.90, -0.42)
+MECH CMD wait .40 pos=(-100.48, 0.17, 5.80)
+MECH CMD wandstate pos=(-100.48, 0.17, 5.80)
+MECH WAND phase=Aiming lock=Ectoblob1 launches=0
+MECH CURSOR mode=lock live=26 origin=(-100.065, -2.381, 3.949) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=37 origin=(-101.566, 1.404, 6.265)
+MECH CMD shot ordinary-locked pos=(-100.48, 0.17, 5.80)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-r8adi6ex\ordinary-locked.png
+MECH CMD aimrelease pos=(-100.48, 0.17, 5.80)
+MECH CMD wait 1.45 pos=(-100.48, 0.17, 5.80)
+CURSORFX hidden
+ACTOR TALK source=-34614 cue=AllDialog.PC_AsG_Adv7aSlyth_23 played replacing=False spatial=True
+WAND AUDIO type=20 effect=Magic_sfx.cast_Skurge played=True talk=PC_AsG_Adv7aSlyth_23 spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-100.79, 4.50, 7.17) -> (0.10, -0.90, -0.42)
+Skurge cleared Ectoblob1, event=EctoBlobGONE
+MECH WAIT health=41 pos=(-100.48, 0.17, 5.80)
+MECH CMD wandstate pos=(-100.48, 0.17, 5.80)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-100.065, -2.381, 3.949) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=55 origin=(-100.274, 1.242, 6.510)
+MECH CMD shot after-release pos=(-100.48, 0.17, 5.80)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-r8adi6ex\after-release.png
+MECH CMD save pos=(-100.48, 0.17, 5.80)
+Campaign checkpoint Adv7SlythComRoom.unr GState130
+MECH CMD wait .15 pos=(-100.48, 0.17, 5.80)
+MECH CMD stop pos=(-100.48, 0.17, 5.80)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

@@ -1,0 +1,26 @@
+wait .8
+pos
+trigger DuelTrigger
+wait .12
+duelselect 1
+aimhold
+wait .37
+duelstate
+shot duel08-ric-charged
+aimrelease
+wait .22
+duelstate
+shot duel08-ric-approach
+wait .24
+duelstate
+shot duel08-ric-at-brush
+wait .38
+duelstate
+shot duel08-ric-after-brush
+fxmotion DustCloud02_small
+wait .45
+duelstate
+shot duel08-ric-resolved
+save
+wait .22
+stop

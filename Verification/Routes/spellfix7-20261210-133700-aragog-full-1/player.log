@@ -1,0 +1,96 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.066 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.340100 ms
+Campaign build 2026-12-10 13:36:55 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 328 mapped surfaces, 512x512 atlas, 84270 shadow bytes
+SmartStart SmartStart4 from Adv8Forest at (-103.35, -41.05, 116.97)
+MOUNT limit=2.4511
+Aragog encounter loaded: 8 anchors, home (-71.49, -46.74, 116.86)
+Loaded campaign slot 6: Adv9Aragog.unr
+MECH MAP Adv9Aragog.unr state=GState150
+MECH CMD wait .7 pos=(-85.69, -46.00, 108.47)
+MECH CMD pos pos=(-85.69, -46.06, 108.47)
+MECH POS (-85.689, -46.056, 108.471) ground=True
+MECH CMD lookat -71.49 -46.74 116.86 pos=(-85.69, -46.06, 108.47)
+MECH LOOKAT (-71.49, -46.74, 116.86) yaw=59.4 pitch=-7.2
+MECH CMD shot aragog-spit-before pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8bqjdcht\aragog-spit-before.png
+MECH CMD wait 2.4 pos=(-85.69, -46.06, 108.47)
+MECH WAIT health=100 pos=(-85.69, -46.06, 108.47)
+MECH CMD shot aragog-spit-sequence-one pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8bqjdcht\aragog-spit-sequence-one.png
+MECH CMD wait .65 pos=(-85.69, -46.06, 108.47)
+MECH CMD shot aragog-spit-sequence-two pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8bqjdcht\aragog-spit-sequence-two.png
+MECH CMD wait .65 pos=(-85.69, -46.06, 108.47)
+MECH WAIT health=100 pos=(-85.69, -46.06, 108.47)
+MECH CMD health pos=(-85.69, -46.06, 108.47)
+MECH HEALTH 100
+MECH CMD shot aragog-sticky pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8bqjdcht\aragog-sticky.png
+MECH CMD wait 2.8 pos=(-85.69, -46.06, 108.47)
+MECH WAIT health=100 pos=(-85.69, -46.06, 108.47)
+MECH CMD health pos=(-85.69, -46.06, 108.47)
+MECH HEALTH 100
+MECH CMD shot aragog-after-spit pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8bqjdcht\aragog-after-spit.png
+MECH CMD wait 3.0 pos=(-85.69, -46.06, 108.47)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-76.646, -46.183, 101.193) velocity=(-2.360, 0.196, -18.222)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-80.879, -46.183, 103.300) velocity=(-8.004, 0.196, -15.412)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-84.340, -46.183, 106.522) velocity=(-12.619, 0.196, -11.117)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-86.745, -46.183, 110.593) velocity=(-15.826, 0.196, -5.689)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-87.897, -46.183, 115.179) velocity=(-17.361, 0.196, 0.426)
+Aragog sticky web slot=6 reused=False at=(-74.876, -42.672, 114.859)
+Aragog sticky web slot=5 reused=False at=(-74.876, -42.672, 114.859)
+Aragog sticky web slot=4 reused=False at=(-74.876, -42.672, 114.859)
+Aragog sticky web slot=3 reused=False at=(-74.876, -42.672, 114.859)
+Aragog sticky web slot=2 reused=False at=(-74.876, -42.672, 114.859)
+MECH WAIT health=100 pos=(-85.69, -46.06, 108.47)
+MECH WAIT health=100 pos=(-85.69, -46.06, 108.47)
+MECH CMD shot aragog-late-a pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8bqjdcht\aragog-late-a.png
+MECH CMD wait 3.0 pos=(-85.69, -46.06, 108.47)
+MECH WAIT health=100 pos=(-85.69, -46.06, 108.47)
+MECH CMD shot aragog-late-b pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8bqjdcht\aragog-late-b.png
+MECH CMD health pos=(-85.69, -46.06, 108.47)
+MECH HEALTH 100
+MECH CMD wait 4.0 pos=(-85.69, -46.06, 108.47)
+MECH WAIT health=100 pos=(-85.69, -46.06, 108.47)
+MECH WAIT health=100 pos=(-85.69, -46.06, 108.47)
+MECH CMD shot aragog-late-c pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8bqjdcht\aragog-late-c.png
+MECH CMD health pos=(-85.69, -46.06, 108.47)
+MECH HEALTH 100
+MECH CMD stop pos=(-85.69, -46.06, 108.47)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

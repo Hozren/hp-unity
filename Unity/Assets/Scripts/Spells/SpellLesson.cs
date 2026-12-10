@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Globalization;
 using Hp2.Actors;
 using Hp2.Cutscenes;
 using Hp2.Dialogue;
@@ -8,22 +9,30 @@ using Hp2.Models;
 using Hp2.Music;
 using Hp2.Packages;
 using Hp2.Preview;
+using Hp2.Player;
 using UnityEngine;
 
 namespace Hp2.Spells
 {
+    [DefaultExecutionOrder(110)]
     public sealed class SpellLesson : MonoBehaviour
     {
-        private enum Phase { Idle, FlyingCamera, Introduction, Announce, Trace, Award, AwardPoints, NextRound, Finish }
+        private enum Phase { Idle, FlyingCamera, Introduction, Announce, Trace, FadeResultMusic, Award, AwardPoints, NextRound, Finish }
+        private const float MusicFade = .5f;
         private static readonly byte[] Spells = {22,20,19,21};
+        private static readonly string[] ArrowNames = { "Up", "Down", "Left", "Right" };
+        private static readonly KeyCode[] ArrowKeys = { KeyCode.UpArrow, KeyCode.DownArrow, KeyCode.LeftArrow, KeyCode.RightArrow };
         private sealed class Lesson
         {
             internal ActorProperties Trigger;
             internal SpellLessonView Board;
             internal List<ActorProperties> Knots;
             internal CutsceneSpline Spline;
+            internal Vector3 LastInputWand;
+            internal readonly bool[] Held = new bool[4];
         }
 
+        private readonly bool traceLines = Array.IndexOf(Environment.GetCommandLineArgs(), "--trace-cutscene-lines") >= 0;
         private readonly List<Lesson> lessons = new List<Lesson>();
         private CampaignState campaign;
         private Func<string,bool> dispatch;
@@ -42,7 +51,13 @@ namespace Hp2.Spells
         private float awardWait;
         private int pointsRemaining;
         private string roundLabel;
-        private readonly bool[] held = new bool[4];
+        private Phase phaseAfterFade;
+        private float waitAfterFade;
+        private readonly int[] keyboardBindings = new int[4];
+        private readonly int[] dpadBindings = new int[4];
+        private readonly List<(int Arrow, bool Vertical, float Direction, float Threshold)> stickButtons =
+            new List<(int, bool, float, float)>();
+        private bool rawStickX, rawStickY;
 
         public static SpellLesson Install(UnrealPackage map, Transform root, CampaignState state, string group, Func<string,bool> dispatch)
         {
@@ -63,31 +78,20 @@ namespace Hp2.Spells
             var gameRoot = Directory.GetParent(Path.GetDirectoryName(map.Path)).FullName;
             var game = UnrealPackage.Open(Path.Combine(gameRoot,"System","hgame.u"));
             var defaults = Array.Find(game.Exports,e => e.Name == "SpellLessonTrigger" && e.ClassIndex == 0);
-            int difficulty = ReadDifficulty(Path.Combine(gameRoot,"System","DefUser.ini"));
+            PlayerSettings.Load(gameRoot);
+            lesson.LoadArrowBindings();
             foreach (var trigger in triggers)
             {
                 var cfg = trigger.Lesson;
                 if (cfg.Shape >= Spells.Length) continue;
                 for (int i = 0; i < cfg.Loops.Length; i++)
                     if (cfg.Loops[i] == 0) TaggedDefaults.TryInt(game,defaults,"nMaxLoops",out cfg.Loops[i],i);
-                lesson.AddLesson(map,root,trigger,game,difficulty);
+                lesson.AddLesson(map, root, trigger, game, group);
             }
             return lesson;
         }
 
-        internal static int ReadDifficulty(string file)
-        {
-            if (File.Exists(file))
-                foreach (string line in File.ReadLines(file))
-                {
-                    if (!line.StartsWith("Difficulty=", StringComparison.OrdinalIgnoreCase)) continue;
-                    if (line.EndsWith("Hard", StringComparison.OrdinalIgnoreCase)) return 2;
-                    if (line.EndsWith("Medium", StringComparison.OrdinalIgnoreCase) || line.EndsWith("Normal", StringComparison.OrdinalIgnoreCase)) return 1;
-                }
-            return 0;
-        }
-
-        private void AddLesson(UnrealPackage map, Transform root, ActorProperties trigger, UnrealPackage game, int difficulty)
+        private void AddLesson(UnrealPackage map, Transform root, ActorProperties trigger, UnrealPackage game, string group)
         {
             var cfg = trigger.Lesson;
             ActorProperties board = null, camera = null;
@@ -112,8 +116,8 @@ namespace Hp2.Spells
                 if (i==last) break;
             }
             lessons.Add(new Lesson { Trigger=trigger, Knots=selected,
-                Spline=CutsceneSpline.Linear(selected,(cfg.WandSpeed + 10*difficulty)*.0254f),
-                Board=new SpellLessonView(root,map,game,cfg.Board,board,camera,selected) });
+                Spline=CutsceneSpline.Linear(selected,(cfg.WandSpeed + 10 * PlayerSettings.Difficulty) * .0254f),
+                Board=new SpellLessonView(root, map, game, cfg.Board, board, camera, selected, cfg.Shape, group) });
         }
 
         public bool ReceiveTrigger(string tag)
@@ -130,7 +134,7 @@ namespace Hp2.Spells
             if (!speech) speech = DialoguePlayback.GetOrCreate(gameObject, lesson.Board.GameRoot);
             lesson.Board.Open();
             wait = elapsed = introLine = 0;
-            Array.Clear(held, 0, held.Length);
+            lesson.Board.SelectProfessor(movement.transform.position);
             phase = Phase.FlyingCamera;
             Debug.Log($"Started spell lesson {tag} with {lesson.Knots.Count} spline points");
             return true;
@@ -139,13 +143,14 @@ namespace Hp2.Spells
         private float Say(string id, bool showSubtitle = true)
         {
             if (string.IsNullOrEmpty(id)) return 0;
-            if (speech.TryStart(id,out var voice,showSubtitle)) return voice.clip.length + .5f;
-            return (speech.TextFor(id)?.Length ?? 0) * .01f + 3f;
+            float duration = active.Board.Say(speech, id, showSubtitle);
+            if (traceLines) Debug.Log($"Spell lesson dialogue {id} speaker {active.Board.ProfessorName} t={Time.time:F3} wait={duration:F3}");
+            return duration;
         }
 
         private void SayAny(string[] ids)
         {
-            if (ids.Length > 0) Say(ids[UnityEngine.Random.Range(0,ids.Length)],false);
+            if (ids.Length > 0) Say(ids[(int)UnityEngine.Random.Range(0f, ids.Length - 1f)],false);
         }
 
         private void Update()
@@ -179,8 +184,13 @@ namespace Hp2.Spells
                 case Phase.Announce:
                     BeginLoop();
                     break;
+                case Phase.FadeResultMusic:
+                    if (traceLines) Debug.Log($"Spell lesson result fade t={Time.time:F3}");
+                    music?.PlayScriptTrack("StopMusic", MusicFade);
+                    wait = waitAfterFade;
+                    phase = phaseAfterFade;
+                    break;
                 case Phase.Award:
-                    if (round == 2) music?.PlayScriptTrack("StopMusic",.5f);
                     awardWait = Say(lines.Awards[round]) * .5f;
                     wait = awardWait;
                     pointsRemaining = (round+1)*5;
@@ -233,7 +243,9 @@ namespace Hp2.Spells
             nextKnot = 1;
             ResetArrows();
             wand = active.Knots[0].Position;
-            active.Board.ShowWand(wand);
+            active.Board.BeginWandLap(wand);
+            if (traceLines)
+                Debug.Log($"Spell lesson lap {round+1}/{attempt+1} duration={active.Spline.Duration:F3} t={Time.time:F3}");
             if (attempt == 0)
             {
                 byte shape = active.Trigger.Lesson.Shape;
@@ -245,9 +257,8 @@ namespace Hp2.Spells
         private void Trace(float dt)
         {
             elapsed += dt;
-            Vector3 previous = wand;
             wand = active.Spline.Sample(elapsed,out _);
-            frameTravel = Vector3.Distance(previous,wand);
+            frameTravel = Vector3.Distance(active.LastInputWand, wand);
             active.Board.ShowWand(wand);
             while (nextKnot < active.Knots.Count-1 && elapsed >= active.Spline.KnotTime(nextKnot))
             {
@@ -258,33 +269,31 @@ namespace Hp2.Spells
                 if (++passedArrows == required/2 && attempt%2 == 1)
                     SayAny(passedArrows > 1 && hits >= passedArrows-1 && lines.DoingWell.Length > 0 ? lines.DoingWell : lines.Encourage);
             }
-            float x=Input.GetAxisRaw("Horizontal"), y=Input.GetAxisRaw("Vertical");
-            for (int i=0;i<4;i++)
-            {
-                bool down = i==0 ? y>.5f : i==1 ? y<-.5f : i==2 ? x<-.5f : x>.5f;
-                if (down && !held[i]) Press(i);
-                held[i] = down;
-            }
+            ReadArrows();
             if (recentArrow>=0 && !unavailable[recentArrow] &&
                 Vector3.Distance(wand,active.Knots[recentArrow].Position) > 17.01f*.0254f + frameTravel)
                 ResolveArrow(recentArrow,false);
+            active.LastInputWand = wand;
             if (elapsed < active.Spline.Duration) return;
             if (hits == required || ++attempt >= active.Trigger.Lesson.Loops[round])
             {
+                active.Board.EndWandLap();
                 active.Board.HideWand();
                 active.Board.StopWandSound();
-                music?.PlayScriptTrack("StopMusic",.5f);
+                music?.PlayScriptTrack("StopMusic", MusicFade);
                 if (hits == required)
                 {
-                    if (round==2) music?.PlayScriptTrack("sm_bur_PlayfulReward_01",.5f);
-                    wait = Say(round==2 ? lines.Final : lines.Complete);
-                    phase = Phase.Award;
+                    if (round == 2)
+                        FinishWithMusic("sm_bur_PlayfulReward_01", 7.5f, lines.Final, Phase.Award);
+                    else
+                    {
+                        wait = Say(lines.Complete);
+                        phase = Phase.Award;
+                    }
                 }
                 else
                 {
-                    music?.PlayScriptTrack("sm_bur_PlayfulFail_01",.5f);
-                    wait = Say(lines.MoveOn) + .5f;
-                    phase = Phase.Finish;
+                    FinishWithMusic("sm_bur_PlayfulFail_01", 9f, lines.MoveOn, Phase.Finish);
                 }
                 Debug.Log($"Spell lesson {active.Trigger.Tag} round {round+1}: {hits}/{required}");
             }
@@ -294,6 +303,112 @@ namespace Hp2.Spells
                 BeginLoop();
             }
         }
+
+        private void FinishWithMusic(string track, float trackDuration, string line, Phase next)
+        {
+            music?.PlayScriptTrack(track, MusicFade);
+            float dialogueWait = Say(line);
+            wait = dialogueWait > trackDuration + MusicFade ? trackDuration - MusicFade : dialogueWait;
+            waitAfterFade = Mathf.Max(MusicFade, dialogueWait - wait);
+            phaseAfterFade = next;
+            phase = Phase.FadeResultMusic;
+        }
+
+        private void LoadArrowBindings()
+        {
+            for (int i = 0; i < ArrowNames.Length; i++)
+            {
+                keyboardBindings[i] = ButtonMask(ArrowNames[i]);
+                dpadBindings[i] = ButtonMask("XBDPad" + ArrowNames[i]);
+            }
+            rawStickX = LoadStickAxis("XBLeftStickX", false, "aSpellLessonX");
+            rawStickY = LoadStickAxis("XBLeftStickY", true, "aSpellLessonY");
+        }
+
+        private static IEnumerable<string[]> Bindings(string key)
+        {
+            foreach (string command in PlayerSettings.InputBinding(key).Split('|'))
+            {
+                var words = command.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+                if (words.Length >= 2) yield return words;
+            }
+        }
+
+        private static int ArrowButton(string[] words)
+        {
+            if (!string.Equals(words[0], "Button", StringComparison.OrdinalIgnoreCase)) return -1;
+            return Array.FindIndex(ArrowNames,
+                name => string.Equals(words[1], "bSpellLesson" + name, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private static int ButtonMask(string key)
+        {
+            int mask = 0;
+            foreach (var words in Bindings(key))
+            {
+                int arrow = ArrowButton(words);
+                if (arrow >= 0) mask |= 1 << arrow;
+            }
+            return mask;
+        }
+
+        private bool LoadStickAxis(string binding, bool vertical, string rawAxis)
+        {
+            bool hasRawAxis = false;
+            foreach (var words in Bindings(binding))
+            {
+                if (string.Equals(words[0], "Axis", StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(words[1], rawAxis, StringComparison.OrdinalIgnoreCase))
+                    hasRawAxis = true;
+                int arrow = ArrowButton(words);
+                if (arrow < 0) continue;
+                float direction = BindingNumber(words, "Direction", arrow == 0 || arrow == 3 ? 1f : -1f);
+                float threshold = BindingNumber(words, "PressDelta", .5f);
+                stickButtons.Add((arrow, vertical, Mathf.Sign(direction), threshold));
+            }
+            return hasRawAxis;
+        }
+
+        private static float BindingNumber(string[] words, string name, float fallback)
+        {
+            string prefix = name + "=";
+            foreach (string word in words)
+                if (word.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) &&
+                    float.TryParse(word.Substring(prefix.Length), NumberStyles.Float, CultureInfo.InvariantCulture,
+                        out float value) && !float.IsNaN(value) && !float.IsInfinity(value))
+                    return value;
+            return fallback;
+        }
+
+        private void ReadArrows()
+        {
+            float stickX = Input.GetAxisRaw("Lesson Stick X"), stickY = Input.GetAxisRaw("Lesson Stick Y");
+            float dpadX = Input.GetAxisRaw("Lesson DPad X"), dpadY = Input.GetAxisRaw("Lesson DPad Y");
+            float rawX = rawStickX ? stickX : 0f;
+            float rawY = rawStickY ? stickY : 0f;
+            bool vertical = Mathf.Abs(rawY) > Mathf.Abs(rawX);
+            bool horizontal = Mathf.Abs(rawX) > Mathf.Abs(rawY);
+            int buttons = 0;
+            for (int i = 0; i < ArrowKeys.Length; i++)
+            {
+                if (Input.GetKey(ArrowKeys[i])) buttons |= keyboardBindings[i];
+                if (Direction(i, dpadX, dpadY) > .5f) buttons |= dpadBindings[i];
+            }
+            foreach (var button in stickButtons)
+                if (button.Direction * (button.Vertical ? stickY : stickX) > button.Threshold)
+                    buttons |= 1 << button.Arrow;
+            // PlayerInput dispatches the optional dominant-axis input together with the button state.
+            for (int i = 0; i < ArrowKeys.Length; i++)
+            {
+                bool axis = (i < 2 ? vertical : horizontal) && Direction(i, rawX, rawY) > 0f;
+                bool down = (buttons & (1 << i)) != 0 || axis;
+                if (down && !active.Held[i]) Press(i);
+                active.Held[i] = down;
+            }
+        }
+
+        private static float Direction(int key, float x, float y) =>
+            key == 0 ? y : key == 1 ? -y : key == 2 ? -x : x;
 
         private void Press(int key)
         {
@@ -320,8 +435,10 @@ namespace Hp2.Spells
             unavailable[i]=true;
             byte arrow = active.Knots[i].LessonArrows[round];
             if (success) hits++;
+            if (traceLines)
+                Debug.Log($"Spell lesson arrow {active.Knots[i].CutName} {(success ? "hit" : "miss")} round={round+1} lap={attempt+1} elapsed={elapsed:F3}");
             active.Board.SetArrow(i,arrow,success ? 1 : 2);
-            active.Board.PlayArrowSound(arrow,success);
+            active.Board.PlayArrowSound(arrow, success, active.Knots[i].Position);
             particles?.SpawnAt(success ? "SpellLessonHit" : "SpellLessonMiss", active.Knots[i].Position);
         }
 
@@ -330,7 +447,6 @@ namespace Hp2.Spells
             var lesson = active;
             active = null;
             phase = Phase.Idle;
-            music?.PlayScriptTrack("StopMusic",.5f);
             lesson.Board.Close();
             movement.enabled = restoreMovement;
             byte spell=Spells[lesson.Trigger.Lesson.Shape];
@@ -338,6 +454,8 @@ namespace Hp2.Spells
             Debug.Log($"Spell lesson {lesson.Trigger.Tag} learned {spell}, emitting {lesson.Trigger.Event}");
             if (!string.IsNullOrEmpty(lesson.Trigger.Event) && lesson.Trigger.Event!="None") dispatch(lesson.Trigger.Event);
         }
+
+        private void LateUpdate() => active?.Board.UpdateSpeech();
 
         private void OnGUI()
         {
@@ -349,6 +467,11 @@ namespace Hp2.Spells
 
         private void OnDestroy()
         {
+            if (active != null)
+            {
+                active.Board.Close();
+                if (movement) movement.enabled = restoreMovement;
+            }
             foreach (var lesson in lessons) lesson.Board.Dispose();
         }
     }

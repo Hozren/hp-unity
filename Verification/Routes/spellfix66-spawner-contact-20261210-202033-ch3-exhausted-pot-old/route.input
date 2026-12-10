@@ -1,0 +1,44 @@
+wait .75
+targets PlantPotSpawn0
+tp -41.5316 -2.0212 57.0512
+wait .75
+pos
+lookat -38.6339 -1.3701 57.8276
+wait .30
+lookat -38.6339 -1.3701 57.8276
+wait .25
+aimhold
+wait .35
+wandstate
+aimrelease
+wait 7
+gswatch PlantPotSpawn0 exhausted
+shot exhausted
+aimhold
+wait .40
+wandstate
+aimrelease
+wait .33
+tp -13.0040 -18.4072 38.4684
+wait .60
+pos
+targets ChestWood6
+lookat -13.0040 -18.6966 42.4684
+wait .35
+aimhold
+wait .38
+wandstate
+shot cross-lock
+gswatch PlantPotSpawn0 before-cross
+gscross PlantPotSpawn0 ChestWood6 1
+aimrelease
+wait .85
+wandstate
+gswatch PlantPotSpawn0 after-cross
+shot cross-impact
+wait 7.5
+gswatch PlantPotSpawn0 completed
+shot cross-completed
+save
+wait .22
+stop

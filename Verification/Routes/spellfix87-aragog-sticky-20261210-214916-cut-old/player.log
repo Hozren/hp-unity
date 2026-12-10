@@ -1,0 +1,101 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave87-sticky-web-old-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave87-sticky-web-old-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave87-sticky-web-old-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.071 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.406200 ms
+Campaign build 2026-12-10 21:48:57 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 328 mapped surfaces, 512x512 atlas, 84270 shadow bytes
+SmartStart SmartStart4 from Adv8Forest at (-103.35, -41.05, 116.97)
+MOUNT limit=2.4511
+Aragog encounter loaded: 8 anchors, home (-71.49, -46.74, 116.86)
+Loaded campaign slot 6: Adv9Aragog.unr
+MECH MAP Adv9Aragog.unr state=GState150
+MECH CMD wait .7 pos=(-85.69, -46.00, 108.47)
+MECH CMD pos pos=(-85.69, -46.06, 108.47)
+MECH POS (-85.689, -46.056, 108.471) ground=True
+MECH CMD lookat -71.49 -46.74 116.86 pos=(-85.69, -46.06, 108.47)
+MECH LOOKAT (-71.49, -46.74, 116.86) yaw=59.4 pitch=-7.2
+MECH CMD shot before-web pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kggd1n0a\before-web.png
+MECH CMD webwait 6 Grown 15 pos=(-85.69, -46.06, 108.47)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-80.879, -46.183, 103.300) velocity=(-8.004, 0.196, -15.412)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-84.340, -46.183, 106.522) velocity=(-12.619, 0.196, -11.117)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-86.745, -46.183, 110.593) velocity=(-15.826, 0.196, -5.689)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-87.897, -46.183, 115.179) velocity=(-17.361, 0.196, 0.426)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-87.700, -46.183, 119.903) velocity=(-17.099, 0.196, 6.725)
+ARAGOGSTICKY event=show slot=6 frame=499 at=8.30541 phase=Growing point=(-88.27012, -46.50827, 120.12740) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.06460 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=6 reused=False at=(-88.270, -46.508, 120.127)
+Aragog spit landed: oldLocation=(-88.270, -46.508, 120.127) wall=Map geometry traveled=15.322 time=0.800
+ARAGOGSTICKY event=show slot=5 frame=499 at=8.30541 phase=Growing point=(-88.47550, -46.50827, 115.19310) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.06151 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=5 reused=False at=(-88.476, -46.508, 115.193)
+Aragog spit landed: oldLocation=(-88.476, -46.508, 115.193) wall=Map geometry traveled=14.558 time=0.800
+ARAGOGSTICKY event=show slot=4 frame=499 at=8.30541 phase=Growing point=(-87.27277, -46.50827, 110.40330) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.06323 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=4 reused=False at=(-87.273, -46.508, 110.403)
+Aragog spit landed: oldLocation=(-87.273, -46.508, 110.403) wall=Map geometry traveled=14.142 time=0.800
+ARAGOGSTICKY event=show slot=3 frame=499 at=8.30541 phase=Growing point=(-84.76071, -46.50827, 106.15140) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.07094 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=3 reused=False at=(-84.761, -46.508, 106.151)
+Aragog spit landed: oldLocation=(-84.761, -46.508, 106.151) wall=Map geometry traveled=14.142 time=0.800
+ARAGOGSTICKY event=show slot=2 frame=499 at=8.30541 phase=Growing point=(-81.14565, -46.50827, 102.78680) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.06469 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=2 reused=False at=(-81.146, -46.508, 102.787)
+Aragog spit landed: oldLocation=(-81.146, -46.508, 102.787) wall=Map geometry traveled=14.558 time=0.800
+ARAGOGSTICKY event=grown slot=2 frame=502 at=8.35540 phase=Grown point=(-81.14565, -46.50827, 102.78680) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06469 life=1.65515 cooldown=-0.06663 speed=0.00000
+ARAGOGSTICKY event=grown slot=4 frame=502 at=8.35540 phase=Grown point=(-87.27277, -46.50827, 110.40330) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06323 life=1.44436 cooldown=-0.06663 speed=0.00000
+ARAGOGSTICKY event=grown slot=5 frame=502 at=8.35540 phase=Grown point=(-88.47550, -46.50827, 115.19310) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06151 life=1.45629 cooldown=-0.06663 speed=0.00000
+ARAGOGSTICKY event=grown slot=6 frame=502 at=8.35540 phase=Grown point=(-88.27012, -46.50827, 120.12740) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06460 life=1.70704 cooldown=-0.06663 speed=0.00000
+ARAGOGSTICKY event=witness-Grown slot=6 frame=503 at=8.37206 phase=Grown point=(-88.27012, -46.50827, 120.12740) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06460 life=1.70704 cooldown=-0.06663 speed=0.00000
+ARAGOGSTICKY event=grown slot=3 frame=503 at=8.37206 phase=Grown point=(-84.76071, -46.50827, 106.15140) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.07094 life=1.54097 cooldown=-0.08329 speed=0.00000
+MECH CMD shot grown-web pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kggd1n0a\grown-web.png
+MECH CMD aim AragogStickyWeb6 pos=(-85.69, -46.06, 108.47)
+Scripted spell 19 aimed at AragogStickyWeb6
+MECH AIM AragogStickyWeb6 hit=True
+MECH CMD webwait 6 Shrinking 1 pos=(-85.69, -46.06, 108.47)
+ARAGOGSTICKY event=diffindo slot=6 frame=558 at=9.30541 phase=Grown point=(-88.27012, -46.50827, 120.12740) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06460 life=0.77368 cooldown=-1.93335 speed=0.00000
+ARAGOGSTICKY event=shrink slot=6 frame=558 at=9.30541 phase=Grown point=(-88.27012, -46.50827, 120.12740) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06460 life=0.77368 cooldown=-1.93335 speed=0.00000
+ARAGOGSTICKY event=witness-Shrinking slot=6 frame=559 at=9.32210 phase=Shrinking point=(-88.27012, -46.50827, 120.12740) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.98847 grow=0.06460 life=0.77368 cooldown=-1.93335 speed=0.00000
+MECH CMD shot cut-web pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kggd1n0a\cut-web.png
+MECH CMD webwait 6 Hidden 2.8 pos=(-85.69, -46.06, 108.47)
+ARAGOGSTICKY event=timeout slot=4 frame=588 at=9.80544 phase=Grown point=(-87.27277, -46.50827, 110.40330) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06323 life=-0.00568 cooldown=-2.93338 speed=0.00000
+ARAGOGSTICKY event=shrink slot=4 frame=588 at=9.80544 phase=Grown point=(-87.27277, -46.50827, 110.40330) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06323 life=-0.00568 cooldown=-2.93338 speed=0.00000
+ARAGOGSTICKY event=timeout slot=5 frame=589 at=9.82232 phase=Grown point=(-88.47550, -46.50827, 115.19310) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06151 life=-0.01063 cooldown=-2.96669 speed=0.00000
+ARAGOGSTICKY event=shrink slot=5 frame=589 at=9.82232 phase=Grown point=(-88.47550, -46.50827, 115.19310) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06151 life=-0.01063 cooldown=-2.96669 speed=0.00000
+ARAGOGSTICKY event=timeout slot=3 frame=595 at=9.92210 phase=Grown point=(-84.76071, -46.50827, 106.15140) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.07094 life=-0.00906 cooldown=-3.15001 speed=0.00000
+ARAGOGSTICKY event=shrink slot=3 frame=595 at=9.92210 phase=Grown point=(-84.76071, -46.50827, 106.15140) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.07094 life=-0.00906 cooldown=-3.15001 speed=0.00000
+ARAGOGSTICKY event=timeout slot=2 frame=601 at=10.02211 phase=Grown point=(-81.14565, -46.50827, 102.78680) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06469 life=-0.01156 cooldown=-3.36671 speed=0.00000
+ARAGOGSTICKY event=shrink slot=2 frame=601 at=10.02211 phase=Grown point=(-81.14565, -46.50827, 102.78680) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06469 life=-0.01156 cooldown=-3.36671 speed=0.00000
+ARAGOGSTICKY event=hidden slot=6 frame=644 at=10.73876 phase=Hidden point=(-88.27012, -46.50827, 120.12740) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.06460 life=0.77368 cooldown=-1.93335 speed=0.00000
+ARAGOGSTICKY event=witness-Hidden slot=6 frame=645 at=10.75544 phase=Hidden point=(-88.27012, -46.50827, 120.12740) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.06460 life=0.77368 cooldown=-1.93335 speed=0.00000
+MECH CMD shot hidden-web pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kggd1n0a\hidden-web.png
+MECH CMD stop pos=(-85.69, -46.06, 108.47)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

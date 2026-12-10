@@ -1,0 +1,35 @@
+wait .80
+tp 45.5220 -11.9180 -24.7940
+wait .65
+lookat 45.5220 -10.00725 -27.99448
+wait .24
+lookat 45.5220 -10.00725 -27.99448
+wait .40
+pos
+lumosmesh gargoyle4 mesh-unlit
+shot mesh-unlit
+tp 45.5220 -11.9180 -24.7940
+wait .7
+pos
+targets gargoyle4
+lookat 45.5220 -10.00725 -27.99448
+wait .28
+lookat 45.5220 -10.00725 -27.99448
+wait .30
+aimhold
+wait .42
+wandstate
+aimrelease
+wait .45
+wandstate
+pos
+lumosmesh gargoyle4 mesh-early
+shot mesh-early
+wait .12
+lumosmesh gargoyle4 mesh-mid
+shot mesh-mid
+wait .31
+lumosmesh gargoyle4 mesh-settled
+shot mesh-settled
+wait .20
+stop

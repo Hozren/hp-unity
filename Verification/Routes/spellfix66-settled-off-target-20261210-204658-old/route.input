@@ -1,0 +1,25 @@
+wait .75
+
+tp -27.6252 -9.72 .0808
+wait .40
+targets spellTrigger1
+lookat -32.0252 -9.9568 .0808
+wait .17
+pos
+aimhold
+wait .40
+wandstate
+shot cross-lock
+gswatch Knightspawn2 before-cross
+gscross Knightspawn2 spellTrigger1 1
+aimrelease
+wait .85
+wandstate
+gswatch Knightspawn2 after-cross
+shot cross-impact
+wait 8.3
+gswatch Knightspawn2 completed
+shot cross-completed
+save
+wait .22
+stop

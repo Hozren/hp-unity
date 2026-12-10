@@ -1,0 +1,90 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.065 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.354900 ms
+Campaign build 2026-12-10 17:23:59 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 4248 mapped surfaces, 1024x512 atlas, 323881 shadow bytes
+SmartStart SmartStart2 from Entryhall_hub at (-26.18, -1.29, 0.82)
+MOUNT limit=2.4511
+Small spiders loaded: 0 placed, 7 spawners
+Forest spiders loaded: placed=2 spawners=0 vuln=22
+Loaded campaign slot 6: Adv7SlythComRoom.unr
+Diffindo obstacles loaded: 9
+MECH MAP Adv7SlythComRoom.unr state=GState130
+MECH CMD wait 1.2 pos=(-50.39, -9.42, 13.75)
+Dropped item dropped_af440bbb3e50462bbd7cd5cbc1e74bec (Jellybean) requested=(-50.390, -7.651, 13.748) placed=(-50.390, -7.651, 13.748)
+Gnome stole 1 beans, left=0
+MECH CMD tp -46.80 -9.36 10.55 pos=(-50.39, -9.48, 13.75)
+MECH CMD wait .45 pos=(-46.80, -9.36, 10.55)
+MECH CMD pos pos=(-46.80, -9.48, 10.55)
+MECH POS (-46.800, -9.480, 10.550) ground=True
+MECH CMD lookat -45.11 -6.43 9.65 pos=(-46.80, -9.48, 10.55)
+MECH LOOKAT (-45.11, -6.43, 9.65) yaw=118.0 pitch=40.8
+MECH CMD wait .40 pos=(-46.80, -9.48, 10.55)
+MECH WAIT health=41 pos=(-46.80, -9.48, 10.55)
+Gnome collected bean, held=1
+MECH CMD lookat -45.11 -6.43 9.65 pos=(-46.80, -9.48, 10.55)
+MECH LOOKAT (-45.11, -6.43, 9.65) yaw=118.0 pitch=40.8
+MECH CMD wait .30 pos=(-46.80, -9.48, 10.55)
+MECH CMD shot rope4-before pos=(-46.80, -9.48, 10.55)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ta3_qj9f\rope4-before.png
+MECH CMD aimhold pos=(-46.80, -9.48, 10.55)
+CURSORFX lock at (-45.50, -6.81, 9.86) rate=60
+CURSOR locked DiffindoRope4 at (-47.36, -8.63, 10.85) -> (0.67, 0.65, -0.36)
+MECH CMD wait .26 pos=(-46.80, -9.48, 10.55)
+MECH CMD wandstate pos=(-46.80, -9.48, 10.55)
+MECH WAND phase=Aiming lock=DiffindoRope4 launches=0
+MECH CURSOR mode=lock live=18 origin=(-45.110, -6.426, 9.653) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=25 origin=(-47.420, -7.839, 10.673)
+MECH CMD shot rope4-lock pos=(-46.80, -9.48, 10.55)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ta3_qj9f\rope4-lock.png
+MECH CMD aimrelease pos=(-46.80, -9.48, 10.55)
+MECH CMD wait 1.12 pos=(-46.80, -9.48, 10.55)
+CURSORFX hidden
+ACTOR TALK source=-34644 cue=AllDialog.PC_AsG_Adv7aSlyth_22 played replacing=False spatial=True
+WAND AUDIO type=19 effect=Magic_sfx.cast_Diffindo played=True talk=PC_AsG_Adv7aSlyth_22 spoke=True gain=0.75 radiusUU=1600
+Diffindo hit DiffindoRope4: cut 0.25s
+CURSOR free at (-47.36, -8.63, 10.85) -> (0.67, 0.65, -0.36)
+Diffindo removed DiffindoRope4: event=RopeCount1
+MECH WAIT health=41 pos=(-46.80, -9.48, 10.55)
+MECH CMD aimrelease pos=(-46.80, -9.48, 10.55)
+MECH CMD wandstate pos=(-46.80, -9.48, 10.55)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-45.110, -6.426, 9.653) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=43 origin=(-47.193, -8.410, 11.188)
+MECH CMD shot voice-after pos=(-46.80, -9.48, 10.55)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ta3_qj9f\voice-after.png
+MECH CMD stop pos=(-46.80, -9.48, 10.55)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

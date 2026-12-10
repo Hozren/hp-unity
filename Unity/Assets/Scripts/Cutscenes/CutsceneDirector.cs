@@ -95,6 +95,7 @@ namespace Hp2.Cutscenes
         private readonly Dictionary<string,BoneAttachment> carriedActors =
             new Dictionary<string,BoneAttachment>(StringComparer.OrdinalIgnoreCase);
         public event Action<string, bool> ActorCaptureChanged;
+        internal event Action PlayerReleased;
         public void SetMarkPosition(string name, Vector3 position) => marks.SetPosition(name, position);
         private bool campaignTouch;
         private readonly List<Actor> touchActors = new List<Actor>();
@@ -322,7 +323,7 @@ namespace Hp2.Cutscenes
                 {
                     if (file != Path.GetFileName(file)) throw new InvalidDataException("Invalid cutscene name " + file);
                     if (!file.EndsWith(".int", StringComparison.OrdinalIgnoreCase)) file += ".int";
-                    actor.Script = Path.Combine(host.dataRoot, "System", "cutscenes", file);
+                    actor.Script = ResolveScriptFile(host.dataRoot, file);
                 }
                 else
                 {
@@ -338,6 +339,23 @@ namespace Hp2.Cutscenes
                     host.touchActors.Add(actor);
             }
             return host;
+        }
+
+        private static string ResolveScriptFile(string dataRoot, string file)
+        {
+            string folder = Path.Combine(dataRoot, "System", "cutscenes");
+            string path = Path.Combine(folder, file);
+            string actual = UnrealPackage.FindFile(path);
+            if (actual != null) return actual;
+
+            // The Quidditch intro refers to these two shipped files by misspelled names.
+            string alias = file.ToLowerInvariant() switch
+            {
+                "qudditchcamlesson1.int" => "00307QuidditchCamLesson1.int",
+                "qudditchcamlesson2.int" => "00307QuidditchCamLesson2.int",
+                _ => null
+            };
+            return alias == null ? path : UnrealPackage.FindFile(Path.Combine(folder, alias)) ?? path;
         }
 
         public bool SendTrigger(string tag)
@@ -688,17 +706,25 @@ namespace Hp2.Cutscenes
                 }));
                 return !track.WaitingOnAnimation;
             }
-            if (actorArgs.Length == 3 && actorArgs[1].Equals("CastSpell", StringComparison.OrdinalIgnoreCase) &&
-                actorArgs[2].StartsWith("SpellTarget=", StringComparison.OrdinalIgnoreCase) &&
-                characters.TryFind(actorArgs[0], out var caster))
+            if (actorArgs.Length >= 2 && actorArgs[1].Equals("CastSpell", StringComparison.OrdinalIgnoreCase))
             {
-                var socket = PlayableHarryVisual.FindWeaponSocket(caster);
-                Vector3 origin = socket ? socket.position - socket.up * .508f : caster.Renderer.bounds.center;
-                if (GetComponent<Hp2.Spells.SpellInteraction>().CastFromActor(actorArgs[2].Substring(12), origin))
+                string spellTarget = null, spellName = null;
+                // HPawn parses the two optional command arguments in either order.
+                for (int i = 2; i < actorArgs.Length && i < 4; i++)
                 {
-                    if (!string.IsNullOrEmpty(turnCue)) instance.Cues.Add(turnCue);
-                    return true;
+                    string argument = actorArgs[i];
+                    if (argument.StartsWith("SpellTarget=", StringComparison.OrdinalIgnoreCase))
+                        spellTarget = argument.Substring(12);
+                    else if (argument.StartsWith("SpellName=", StringComparison.OrdinalIgnoreCase))
+                        spellName = argument.Substring(10);
                 }
+                var spells = GetComponent<Hp2.Spells.SpellInteraction>();
+                if (!spells || !characters || !characters.TryFind(actorArgs[0], out var caster) || !caster ||
+                    !spells.CastFromCutscene(
+                        spellTarget, spellName, caster, caster == characters.Player))
+                    Debug.LogWarning($"Could not execute cutscene CastSpell for {actorArgs[0]} targeting {spellTarget}");
+                if (!string.IsNullOrEmpty(turnCue)) instance.Cues.Add(turnCue);
+                return true;
             }
             if (actorArgs.Length == 2 &&
                 (actorArgs[1].Equals("EnableEmission", StringComparison.OrdinalIgnoreCase) ||
@@ -1396,6 +1422,7 @@ namespace Hp2.Cutscenes
             if (hold && captures == 1) SyncAuthoredPlayerFromCylinder();
             if (!hold && captures == 0) SyncCylinderFromAuthoredPlayer();
             movement.enabled = captures == 0;
+            if (!hold && captures == 0) PlayerReleased?.Invoke();
             return true;
         }
 

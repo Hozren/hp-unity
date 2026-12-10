@@ -1,0 +1,20 @@
+wait .8
+trigger DuelTrigger
+tp -25.5678 -7.0358 36.9807
+lookat -21.2068 -8.5344 57.9426
+wait 2.10
+duelstate
+shot duel10-hidden-stay
+wait .30
+duelstate
+wait .30
+duelstate
+shot duel10-hidden-stable
+tp -21.0974 -8.6614 43.4831
+lookat -21.2068 -8.5344 57.9426
+wait .12
+duelstate
+wait .20
+duelstate
+shot duel10-sight-returned
+stop

@@ -1,0 +1,19 @@
+wait .8
+trigger DuelTrigger
+wait .2
+duelselect 1
+aimhold
+wait .18
+aimrelease
+duelstate
+wait .15
+aimhold
+duelstate
+move 1 0 .55
+wait .87
+duelstate
+shot offensive-held-restart
+aimrelease
+duelstate
+shot offensive-second
+stop

@@ -7,6 +7,7 @@ Shader "HP2/UnlitSurface"
         [HideInInspector] _Cull ("Culling", Float) = 2
         _MainTex ("Texture", 2D) = "white" {}
         _Cutoff ("Mask threshold", Float) = 0
+        [HideInInspector] _LumosAlpha ("Lumos opacity", Float) = 1
     }
     SubShader
     {
@@ -20,7 +21,7 @@ Shader "HP2/UnlitSurface"
             #pragma fragment frag
             #include "UnityCG.cginc"
             sampler2D _MainTex;
-            half _Cutoff;
+            half _Cutoff, _LumosAlpha;
             struct Input { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
             struct Output { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
             Output vert(Input v)
@@ -33,6 +34,7 @@ Shader "HP2/UnlitSurface"
             fixed4 frag(Output i) : SV_Target
             {
                 fixed4 color = tex2D(_MainTex, i.uv);
+                color.a *= _LumosAlpha;
                 clip(color.a - _Cutoff);
                 return color;
             }

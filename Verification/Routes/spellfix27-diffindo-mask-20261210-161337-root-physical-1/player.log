@@ -1,0 +1,128 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.067 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.307200 ms
+Campaign build 2026-12-10 16:13:20 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 2827 mapped surfaces, 512x1024 atlas, 154264 shadow bytes
+SmartStart SmartStart3 from Grounds_Night at (-160.98, -18.94, -174.88)
+MOUNT limit=2.4511
+Spongify pads loaded: 12, destinations 12
+Imps loaded: 3
+Small spiders loaded: 0 placed, 5 spawners
+Forest spiders loaded: placed=10 spawners=0 vuln=22
+Loaded campaign slot 6: Adv8Forest.unr
+Imp Imp1 woke (ImpAttack)
+Imp Imp2 woke (ImpAttack)
+Diffindo obstacles loaded: 29
+MECH MAP Adv8Forest.unr state=GState150
+MECH CMD wait 1.2 pos=(-126.03, -36.24, -5.25)
+MECH CMD tp -121.00 -36.24 0.65 pos=(-126.03, -36.30, -5.25)
+MECH CMD wait 0.2 pos=(-121.00, -36.24, 0.65)
+Pickup HUD wall handoff BlueJellyBean18
+MECH CMD lookat -117.19 -34.25 1.64 pos=(-121.00, -36.30, 0.65)
+MECH LOOKAT (-117.19, -34.25, 1.64) yaw=75.4 pitch=9.4
+MECH CMD wait 0.5 pos=(-121.00, -36.30, 0.65)
+Collected Adv8Forest/BlueJellyBean18, beans=12
+MECH CMD lookat -117.19 -34.25 1.64 pos=(-121.00, -36.30, 0.65)
+MECH LOOKAT (-117.19, -34.25, 1.64) yaw=75.4 pitch=9.4
+MECH CMD wait 0.3 pos=(-121.00, -36.30, 0.65)
+MECH WAIT health=100 pos=(-121.00, -36.30, 0.65)
+MECH CMD targets DiffindoRoots2 pos=(-121.00, -36.30, 0.65)
+MECH TARGET DiffindoRoots2 (-117.19, -34.25, 1.64)
+MECH CMD aimhold pos=(-121.00, -36.30, 0.65)
+CURSORFX lock at (-117.90, -34.37, 1.46) rate=60
+CURSOR locked DiffindoRoots2 at (-123.57, -35.35, -0.02) -> (0.95, 0.16, 0.25)
+MECH CMD wait 0.26 pos=(-121.00, -36.30, 0.65)
+MECH CMD wandstate pos=(-121.00, -36.30, 0.65)
+MECH WAND phase=Aiming lock=DiffindoRoots2 launches=0
+MECH CURSOR mode=lock live=18 origin=(-117.194, -34.249, 1.638) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=25 origin=(-121.513, -34.980, 0.385)
+MECH CMD shot before-cast pos=(-121.00, -36.30, 0.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-g7tk8ee4\before-cast.png
+MECH CMD aimrelease pos=(-121.00, -36.30, 0.65)
+MECH CMD wait 0.84 pos=(-121.00, -36.30, 0.65)
+CURSORFX hidden
+CURSOR free at (-123.57, -35.35, -0.02) -> (0.95, 0.16, 0.25)
+Diffindo hit DiffindoRoots2: cut 0.50s
+MECH CMD shot burst-early pos=(-121.00, -36.30, 0.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-g7tk8ee4\burst-early.png
+MECH CMD wait 0.17 pos=(-121.00, -36.30, 0.65)
+Diffindo removed DiffindoRoots2: event=
+MECH CMD shot burst-full pos=(-121.00, -36.30, 0.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-g7tk8ee4\burst-full.png
+MECH CMD fxtrajectory Sticks1 pos=(-121.00, -36.30, 0.65)
+MECH FX PATH Sticks1 seed=1 age=0.11667 position=(-117.13350, -33.81643, 2.02576) velocity=(-0.15534, 1.97510, 3.08332)
+MECH FX PATH Sticks1 seed=2 age=0.11667 position=(-117.61650, -34.04523, 1.77177) velocity=(-3.40079, 1.16892, 1.22308)
+MECH FX PATH Sticks1 seed=3 age=0.11667 position=(-116.75700, -34.07941, 1.69892) velocity=(3.69900, 0.80939, 0.96002)
+MECH FX PATH Sticks1 seed=4 age=0.11667 position=(-117.09440, -34.68237, 2.00893) velocity=(0.64108, -2.69580, 3.31801)
+MECH FX PATH Sticks1 seed=5 age=0.11667 position=(-117.06830, -34.21437, 1.22488) velocity=(1.77532, 0.15730, -2.96498)
+MECH FX PATH Sticks1 seed=6 age=0.11667 position=(-117.26400, -33.80079, 1.71495) velocity=(-0.50540, 2.89243, 0.05285)
+MECH FX PATH Sticks1 seed=7 age=0.11667 position=(-116.99480, -34.70217, 1.83188) velocity=(1.84707, -4.10196, 0.82106)
+MECH FX PATH Sticks1 seed=8 age=0.11667 position=(-117.57100, -34.01929, 2.05158) velocity=(-2.25327, 1.35974, 2.86234)
+MECH CMD fxtrajectory Sticks2 pos=(-121.00, -36.30, 0.65)
+MECH FX PATH Sticks2 seed=1 age=0.13334 position=(-117.72480, -33.98716, 1.62127) velocity=(-2.72201, 1.47362, 0.02863)
+MECH FX PATH Sticks2 seed=2 age=0.13334 position=(-117.24360, -33.58366, 1.47873) velocity=(-0.15919, 3.08695, -1.18380)
+MECH FX PATH Sticks2 seed=3 age=0.13334 position=(-117.31190, -33.78275, 1.72175) velocity=(0.01089, 2.76176, -0.00133)
+MECH FX PATH Sticks2 seed=4 age=0.13334 position=(-117.52630, -34.89711, 1.55364) velocity=(-1.68235, -3.95255, -1.02089)
+MECH FX PATH Sticks2 seed=5 age=0.13334 position=(-116.91590, -34.64859, 2.11994) velocity=(1.35570, -2.09048, 2.78081)
+MECH FX PATH Sticks2 seed=6 age=0.13334 position=(-117.33570, -33.78025, 1.70317) velocity=(-0.16425, 2.91681, -0.17970)
+MECH FX PATH Sticks2 seed=7 age=0.13334 position=(-117.07340, -34.97235, 1.62196) velocity=(1.22186, -4.07285, -0.07673)
+MECH FX PATH Sticks2 seed=8 age=0.13334 position=(-117.07760, -34.94671, 1.47747) velocity=(0.66757, -4.28109, -0.70075)
+MECH CMD fxtrajectory Sticks3 pos=(-121.00, -36.30, 0.65)
+MECH FX PATH Sticks3 seed=1 age=0.15000 position=(-117.71570, -34.09893, 1.70560) velocity=(-3.30617, -0.21161, 0.99020)
+MECH FX PATH Sticks3 seed=2 age=0.15000 position=(-117.00860, -35.01724, 1.77213) velocity=(0.63627, -3.87167, 1.02339)
+MECH FX PATH Sticks3 seed=3 age=0.15000 position=(-117.34780, -33.56680, 1.74921) velocity=(-0.20528, 2.61272, 0.74669)
+MECH FX PATH Sticks3 seed=4 age=0.15000 position=(-116.86970, -34.00046, 2.02930) velocity=(1.87128, 0.69215, 2.59781)
+MECH FX PATH Sticks3 seed=5 age=0.15000 position=(-117.25490, -33.74030, 1.53682) velocity=(-0.65826, 2.35023, -0.61499)
+MECH FX PATH Sticks3 seed=6 age=0.15000 position=(-117.29170, -34.87952, 1.77461) velocity=(0.11172, -3.97984, 1.23469)
+MECH FX PATH Sticks3 seed=7 age=0.15000 position=(-116.99540, -34.78747, 1.90033) velocity=(0.80118, -3.71776, 1.49214)
+MECH FX PATH Sticks3 seed=8 age=0.15000 position=(-117.14660, -35.08825, 1.72374) velocity=(-0.16992, -4.34731, -0.04080)
+MECH CMD wait 0.40 pos=(-121.00, -36.30, 0.65)
+MECH WAIT health=100 pos=(-121.00, -36.30, 0.65)
+Harry damaged 48 (raw 40), health 52
+Imp Imp2 bit Harry for 40
+MECH CMD shot burst-late pos=(-121.00, -36.30, 0.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-g7tk8ee4\burst-late.png
+MECH CMD wait 0.55 pos=(-121.00, -36.30, 0.65)
+Harry damaged 48 (raw 40), health 4
+Imp Imp0 bit Harry for 40
+MECH CMD wandstate pos=(-121.00, -36.30, 0.65)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=2 origin=(-117.194, -34.249, 1.638) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=43 origin=(-121.657, -35.546, 0.879)
+MECH CMD shot burst-tail pos=(-121.00, -36.30, 0.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-g7tk8ee4\burst-tail.png
+MECH CMD wait 0.35 pos=(-121.00, -36.30, 0.65)
+MECH CMD stop pos=(-121.00, -36.30, 0.65)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

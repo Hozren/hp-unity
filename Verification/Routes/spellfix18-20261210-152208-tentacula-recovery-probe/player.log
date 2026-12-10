@@ -1,0 +1,71 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.066 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.443900 ms
+Campaign build 2026-12-10 15:21:55 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 1325 mapped surfaces, 512x512 atlas, 70698 shadow bytes
+MOUNT limit=2.4511
+Forest spiders loaded: placed=3 spawners=0 vuln=22
+Loaded campaign slot 6: Adv4Greenhouse.unr
+Diffindo obstacles loaded: 12
+MECH MAP Adv4Greenhouse.unr state=GState090
+MECH CMD wait .60 pos=(28.41, -8.75, 38.00)
+MECH CMD pos pos=(28.41, -9.48, 38.00)
+MECH POS (28.409, -9.483, 38.000) ground=False
+MECH CMD lookat 28.409 -9.243 42.361 pos=(28.41, -9.48, 38.00)
+MECH LOOKAT (28.41, -9.24, 42.36) yaw=0.0 pitch=-14.9
+MECH CMD aim Tentacula1 pos=(28.41, -9.56, 38.00)
+Scripted spell 19 aimed at Tentacula1
+MECH AIM Tentacula1 hit=True
+MECH CMD wait .95 pos=(28.41, -9.56, 38.00)
+Gnome collected bean, held=1
+MECH CMD shot recovery-after-body-cast pos=(28.41, -20.29, 38.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-88f0wnfz\recovery-after-body-cast.png
+MECH CMD save pos=(28.41, -20.29, 38.00)
+Campaign checkpoint Adv4Greenhouse.unr GState090
+MECH CMD wait 11.05 pos=(28.41, -20.29, 38.00)
+MECH WAIT health=100 pos=(28.41, -26.79, 38.00)
+MECH WAIT health=100 pos=(28.41, -96.13, 38.00)
+MECH WAIT health=100 pos=(28.41, -213.50, 38.00)
+MECH WAIT health=100 pos=(28.41, -340.50, 38.00)
+MECH WAIT health=100 pos=(28.41, -467.51, 38.00)
+MECH WAIT health=100 pos=(28.41, -594.51, 38.00)
+MECH CMD pos pos=(28.41, -641.08, 38.00)
+MECH POS (28.409, -641.077, 38.000) ground=False
+MECH CMD targets Tentacula1 pos=(28.41, -641.08, 38.00)
+MECH TARGET Tentacula1 limb 0 (-28.41, -8.93, 42.64)
+MECH TARGET Tentacula1 limb 4 (-28.80, -9.77, 41.35)
+MECH TARGET Tentacula1 (-28.41, -9.24, 42.36)
+MECH CMD shot recovery-claw-probe pos=(28.41, -641.08, 38.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-88f0wnfz\recovery-claw-probe.png
+MECH CMD stop pos=(28.41, -641.08, 38.00)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

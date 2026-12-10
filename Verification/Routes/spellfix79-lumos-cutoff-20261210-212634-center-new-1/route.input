@@ -1,0 +1,35 @@
+wait .80
+tp -141.08051 -2.1500 17.21504
+wait .65
+lookat -146.08051 -.7712 17.21504
+wait .24
+lookat -146.08051 -.7712 17.21504
+wait .40
+pos
+lumosmesh MapleTreeFull0 mesh-unlit
+shot mesh-unlit
+tp -117.01 -2.10 28.97
+wait .7
+pos
+targets gargoyle6
+lookat -116.02 -1.91 24.90
+wait .28
+lookat -116.02 -1.91 24.90
+wait .30
+aimhold
+wait .42
+wandstate
+aimrelease
+wait .92
+wandstate
+tp -141.08051 -2.1500 17.21504
+wait .65
+lookat -146.08051 -.7712 17.21504
+wait .24
+lookat -146.08051 -.7712 17.21504
+wait .40
+pos
+lumosmesh MapleTreeFull0 mesh-lit
+shot mesh-lit
+wait .27
+stop

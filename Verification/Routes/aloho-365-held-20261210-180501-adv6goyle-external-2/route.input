@@ -1,0 +1,31 @@
+wait .75
+targets ChestIron0
+tp -73.1771 17.3560 -45.1963
+wait .65
+pos
+lookat -77.1771 17.2394 -45.1963
+wait .35
+shot chest-with-closed-lid
+aim ChestIron0
+aimhold
+wait .065
+wandstate
+shot held-before-impact
+wait .48
+wandstate
+shot held-after-impact
+lookat -69.1771 17.2394 -45.1963
+wait .28
+wandstate
+shot away-from-opened-chest
+lookat -77.1771 17.2394 -45.1963
+wait .28
+wandstate
+shot back-facing-opened-chest
+aimrelease
+wait .95
+wandstate
+shot finished-open-chest
+save
+wait .15
+stop

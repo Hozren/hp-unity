@@ -1,0 +1,103 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave115-wiggenwell-new/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave115-wiggenwell-new/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave115-wiggenwell-new/Campaign_Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.071 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.193500 ms
+Campaign build 2026-12-10 22:44:55 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 6588 mapped surfaces, 1024x1024 atlas, 770498 shadow bytes
+SmartStart SmartStart0 from Entryhall_hub at (-50.16, -8.31, -22.81)
+MOUNT limit=2.4511
+Small spiders loaded: 18 placed, 0 spawners
+Loaded campaign slot 6: Adv6Goyle.unr
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail1 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail4 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Diffindo obstacles loaded: 22
+MECH MAP Adv6Goyle.unr state=GState115
+MECH CMD wait .60 pos=(-117.01, -2.10, 28.97)
+Snail orangesnail0 trail started
+Snail orangesnail1 trail started
+Snail orangesnail2 trail started
+Snail orangesnail3 trail started
+Snail orangesnail4 trail started
+MECH CMD lookat -116.02 -1.91 24.90 pos=(-117.01, -2.16, 28.97)
+MECH LOOKAT (-116.02, -1.91, 24.90) yaw=166.3 pitch=-15.3
+MECH CMD wait .20 pos=(-117.01, -2.16, 28.97)
+MECH CMD potionstate before pos=(-117.01, -2.16, 28.97)
+POTION326 state=before time=0.8180 hp=41 doses=1 active=False bottle=False goyle=False
+MECH CMD drink pos=(-117.01, -2.16, 28.97)
+POTION326 begin time=0.8218 rescue=False hp=41 doses=1
+POTION326 attempt result=True
+MECH CMD potionstate start pos=(-117.01, -2.16, 28.97)
+POTION326 state=start time=0.8309 hp=41 doses=1 active=True bottle=True goyle=False
+MECH CMD wait .68 pos=(-117.01, -2.16, 28.97)
+POTION326 audio cue=Har_Emotes.gulping2 played=True time=1.3237
+MECH CMD potionstate mid pos=(-117.01, -2.16, 28.97)
+POTION326 state=mid time=1.5187 hp=41 doses=1 active=True bottle=True goyle=False
+MECH CMD shot bottle-gulp pos=(-117.01, -2.16, 28.97)
+Captured map frame C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fzig17l_\bottle-gulp.png
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fzig17l_\bottle-gulp.png
+MECH CMD save pos=(-117.01, -2.16, 28.97)
+Campaign checkpoint Adv6Goyle.unr GState115
+MECH CMD loadbook pos=(-117.01, -2.16, 28.97)
+BSP lighting: 6588 mapped surfaces, 1024x1024 atlas, 770498 shadow bytes
+SmartStart SmartStart0 from Entryhall_hub at (-50.16, -8.31, -22.81)
+MOUNT limit=2.4511
+Small spiders loaded: 18 placed, 0 spawners
+Snail orangesnail0 trail disabled; cause=disabled cleared=8
+Snail orangesnail1 trail disabled; cause=disabled cleared=8
+Snail orangesnail2 trail disabled; cause=disabled cleared=1
+Snail orangesnail3 trail disabled; cause=disabled cleared=1
+Snail orangesnail4 trail disabled; cause=disabled cleared=8
+POTION326 restore=True
+Diffindo obstacles loaded: 22
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail1 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail4 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+MECH CMD potionstate restored pos=(-117.01, -2.16, 28.97)
+POTION326 state=restored time=1.9479 hp=41 doses=1 active=True bottle=True goyle=False
+MECH CMD shot bottle-restored pos=(-117.01, -2.16, 28.97)
+Captured map frame C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fzig17l_\bottle-restored.png
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fzig17l_\bottle-restored.png
+MECH CMD wait .65 pos=(-117.01, -2.16, 28.97)
+Fire crab firecrabSmall2 launched fire at (-116.034, -2.164, 29.400) origin=(-115.162, -2.743, 33.514) flight=0.486
+MECH WAIT health=41 pos=(-117.01, -2.16, 28.97)
+POTION326 audio cue=Magic_sfx.health_boost1 played=True time=2.0965
+Drank Wiggenwell potion: health=100, remaining=0
+MECH CMD potionstate after pos=(-117.01, -2.16, 28.97)
+POTION326 state=after time=2.6447 hp=100 doses=0 active=False bottle=False goyle=False
+MECH CMD shot bottle-end pos=(-117.01, -2.16, 28.97)
+Captured map frame C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fzig17l_\bottle-end.png
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fzig17l_\bottle-end.png
+MECH CMD stop pos=(-117.01, -2.16, 28.97)
+Snail orangesnail0 trail disabled; cause=disabled cleared=12
+Snail orangesnail1 trail disabled; cause=disabled cleared=12
+Snail orangesnail2 trail disabled; cause=disabled cleared=1
+Snail orangesnail3 trail disabled; cause=disabled cleared=1
+Snail orangesnail4 trail disabled; cause=disabled cleared=12
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

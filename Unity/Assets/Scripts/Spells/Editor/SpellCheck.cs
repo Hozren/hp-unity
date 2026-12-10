@@ -23,13 +23,12 @@ namespace Hp2.Spells.Editor
             const float clearance = .5f;
             var ray = new Ray(p.Position - Vector3.right * (p.CollisionRadius + clearance), Vector3.right);
             int before = director.ActiveScripts;
-            // An inactive switch still accepts a locked projectile, but rejects its touch.
-            if (!spells.Cast(ray, 0, out string target) || target != item.Name)
-                throw new InvalidDataException("Willow spell gate not targetable");
-            spells.Advance(.25);
-            if (director.ActiveScripts != before || spells.FlyingCount != 0 || !session.SendTrigger(p.Tag))
+            if (spells.Cast(ray, 0, out _) || spells.FlyingCount != 0 || director.ActiveScripts != before)
+                throw new InvalidDataException("Willow spell gate was targetable before SaveRon");
+            if (!session.SendTrigger(p.Tag))
                 throw new InvalidDataException("Willow spell gate activation failed");
-            if (!spells.Cast(ray, .5, out target)) throw new InvalidDataException("Could not launch cover probe");
+            if (!spells.Cast(ray, .5, out string target) || target != item.Name)
+                throw new InvalidDataException("Could not launch cover probe at the enabled Willow spell gate");
             // Place a test wall between the cast origin and the cylinder after launch.
             var cover = new GameObject("Projectile occlusion probe");
             cover.transform.SetParent(spells.transform, false);

@@ -91,7 +91,7 @@ namespace Hp2.Preview
                 }
                 if (item.Remaining == 0) continue;
                 item.Remaining--;
-                if (data.ShowCount == true)
+                if (message != null && data.ShowCount == true)
                 {
                     string text = item.Remaining == 0 ? data.CompleteMessage : data.CountMessage;
                     if (!string.IsNullOrEmpty(text)) message(item.Remaining == 0 ? text :

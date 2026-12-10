@@ -1,0 +1,35 @@
+wait .70
+pos
+targets GenericSpawner0
+tp 23.2320 -17.9572 -23.3915
+wait .50
+pos
+lookat 19.5365 -15.6972 -24.9223
+wait .25
+shot beans-before
+aimhold
+wait .45
+wandstate
+shot beans-locked
+aimrelease
+wait 5.75
+wandstate
+beans
+shot beans-live
+trigger EndLevel
+wait 4
+pos
+shot bean-room-travel-hub
+trigger ChangeLevelBeanRoom
+wait 4
+pos
+shot bean-room-reentry
+tp 23.2320 -17.9572 -23.3915
+wait .50
+lookat 19.5365 -15.6972 -24.9223
+wait .25
+shot beans-cleared-after-travel
+beans
+save
+wait .25
+stop

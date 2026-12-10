@@ -1,0 +1,16 @@
+wait .045
+lookat -32 2.712 -32
+pos
+peeves
+railbodytrace
+shot rail-before
+move 0 1 .14
+jump 0 1
+shot rail-after
+wait .15
+railbodytrace off
+peeves
+health
+save
+wait .10
+stop

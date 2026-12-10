@@ -1,0 +1,109 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave44-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave44-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave44-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.072 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.398000 ms
+Campaign build 2026-12-10 17:39:41 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 5363 mapped surfaces, 1024x512 atlas, 278243 shadow bytes
+MOUNT limit=2.4511
+Small spiders loaded: 7 placed, 0 spawners
+Loaded campaign slot 6: Adv3DungeonQuest.unr
+MECH MAP Adv3DungeonQuest.unr state=GState060
+MECH CMD wait .70 pos=(-108.38, 0.94, -77.84)
+Snail orangesnail0 trail started
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail3 trail started
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail6 trail started
+Snail orangesnail6 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+MECH CMD targets BarkSpawn4 pos=(-108.38, 0.68, -77.84)
+MECH TARGET BarkSpawn4 (-76.53, -12.51, -17.88)
+MECH CMD tp -71.5312 -11.4548 -17.8830 pos=(-108.38, 0.68, -77.84)
+MECH CMD wait .50 pos=(-71.53, -11.45, -17.88)
+MECH CMD pos pos=(-71.53, -11.92, -17.88)
+MECH POS (-71.531, -11.918, -17.883) ground=True
+MECH CMD lookat -76.5311 -12.5120 -17.8830 pos=(-71.53, -11.92, -17.88)
+MECH LOOKAT (-76.53, -12.51, -17.88) yaw=-90.0 pitch=-21.7
+MECH CMD wait .25 pos=(-71.53, -11.92, -17.88)
+MECH CMD shot bark-before pos=(-71.53, -11.92, -17.88)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-7ofmz8o9\bark-before.png
+MECH CMD aimhold pos=(-71.53, -11.92, -17.88)
+CURSORFX lock at (-76.09, -12.34, -17.88) rate=60
+CURSOR locked BarkSpawn4 at (-69.32, -9.64, -17.88) -> (-0.93, -0.37, 0.00)
+MECH CMD wait .45 pos=(-71.53, -11.92, -17.88)
+MECH WAIT health=100 pos=(-71.53, -11.92, -17.88)
+MECH CMD wandstate pos=(-71.53, -11.92, -17.88)
+MECH WAND phase=Aiming lock=BarkSpawn4 launches=0
+MECH CURSOR mode=lock live=30 origin=(-76.531, -12.512, -17.883) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=42 origin=(-71.088, -10.896, -16.948)
+MECH CMD shot bark-locked pos=(-71.53, -11.92, -17.88)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-7ofmz8o9\bark-locked.png
+MECH CMD aimrelease pos=(-71.53, -11.92, -17.88)
+MECH CMD wait .15 pos=(-71.53, -11.92, -17.88)
+CURSORFX hidden
+ACTOR TALK source=-29980 cue=AllDialog.PC_Hry_SpellCast_02a played replacing=False spatial=True
+WAND AUDIO type=13 effect=Magic_sfx.cast_Flipendo played=True talk=PC_Hry_SpellCast_02a spoke=True gain=0.75 radiusUU=1600
+MECH CMD shot bark-cast pos=(-71.53, -11.92, -17.88)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-7ofmz8o9\bark-cast.png
+CURSOR free at (-69.32, -9.64, -17.88) -> (-0.93, -0.37, 0.00)
+MECH CMD wait .18 pos=(-71.53, -11.92, -17.88)
+MECH CMD shot bark-break pos=(-71.53, -11.92, -17.88)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-7ofmz8o9\bark-break.png
+MECH CMD wait .14 pos=(-71.53, -11.92, -17.88)
+MECH CMD shot bark-release pos=(-71.53, -11.92, -17.88)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-7ofmz8o9\bark-release.png
+GenericSpawner FX BarkSpawn4 base GlassJarBreak origin=(-76.531, -11.496, -17.883) time=2.748 frame=165 forward=(0.844, 0.000, -0.536)
+MECH CMD wait .25 pos=(-71.53, -11.92, -17.88)
+Dropped item BarkSpawn4/0 (WiggentreeBark) requested=(-76.531, -11.496, -17.883) placed=(-76.531, -11.496, -17.883)
+GenericSpawner FX BarkSpawn4 BarkSpawn4/0 Spawn_flash_3 origin=(-76.531, -11.496, -17.883) time=2.764 frame=166 forward=(0.844, 0.000, -0.536)
+GenericSpawner sound BarkSpawn4 spawning hub1_sfx.vase_breaking frame=166 detached=True origin=(-76.531, -12.512, -17.883) range=40.640
+MECH CMD shot bark-followthrough pos=(-71.53, -11.92, -17.88)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-7ofmz8o9\bark-followthrough.png
+MECH CMD wait 1.30 pos=(-71.53, -11.92, -17.88)
+Snail orangesnail3 ectoplasm contacts=0 mode=Ram speed=100.00 UU/s
+Snail orangesnail6 ectoplasm contacts=0 mode=Ram speed=100.00 UU/s
+MECH WAIT health=100 pos=(-71.53, -11.92, -17.88)
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+MECH CMD wandstate pos=(-71.53, -11.92, -17.88)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=0 origin=(-76.531, -12.512, -17.883) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=60 origin=(-70.952, -11.161, -18.267)
+MECH CMD save pos=(-71.53, -11.92, -17.88)
+Campaign checkpoint Adv3DungeonQuest.unr GState060
+MECH CMD wait .25 pos=(-71.53, -11.92, -17.88)
+MECH CMD stop pos=(-71.53, -11.92, -17.88)
+Snail orangesnail3 trail disabled; cause=disabled cleared=27
+Snail orangesnail6 trail disabled; cause=disabled cleared=30
+Snail orangesnail0 trail disabled; cause=disabled cleared=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

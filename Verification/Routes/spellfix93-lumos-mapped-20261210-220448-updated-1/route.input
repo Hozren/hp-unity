@@ -1,0 +1,94 @@
+wait .75
+learn 4
+tp -38 .45 -32
+wait .65
+pos
+lookat -33.8445 0 -30.4392
+wait .25
+lookat -33.8445 0 -30.4392
+wait .35
+shot scan-before-0
+bsppixel scan-before-0-near-cap -33.8444 0 -28.8062
+bsppixel scan-before-0-wand -33.8445 0 -30.4392
+wait .12
+tp -33.60 .45 -29.60
+wait .65
+pos
+lookat -36.500 0 -31.500
+wait .25
+lookat -36.500 0 -31.500
+wait .35
+shot scan-before-1
+bsppixel scan-before-1-near-cap -33.8444 0 -28.8062
+bsppixel scan-before-1-wand -33.8445 0 -30.4392
+wait .12
+tp -32.50 .45 -30.50
+wait .65
+pos
+lookat -33.8445 0 -30.4392
+wait .25
+lookat -33.8445 0 -30.4392
+wait .35
+shot scan-before-2
+bsppixel scan-before-2-near-cap -33.8444 0 -28.8062
+bsppixel scan-before-2-wand -33.8445 0 -30.4392
+wait .12
+tp -37.00 -3.76 -31.50
+wait .65
+pos
+lookat -36.1066 -3.5291 -30.8797
+wait .25
+lookat -36.1066 -3.5291 -30.8797
+wait .35
+shot scan-before-3
+aimhold
+wait .35
+wandstate
+aimrelease
+wait 1.10
+wandstate
+shot grounds-cast
+tp -38 .45 -32
+wait .65
+pos
+lookat -33.8445 0 -30.4392
+wait .25
+lookat -33.8445 0 -30.4392
+wait .35
+shot scan-lit-0
+bsppixel scan-lit-0-near-cap -33.8444 0 -28.8062
+bsppixel scan-lit-0-wand -33.8445 0 -30.4392
+wait .12
+tp -33.60 .45 -29.60
+wait .65
+pos
+lookat -36.500 0 -31.500
+wait .25
+lookat -36.500 0 -31.500
+wait .35
+shot scan-lit-1
+bsppixel scan-lit-1-near-cap -33.8444 0 -28.8062
+bsppixel scan-lit-1-wand -33.8445 0 -30.4392
+wait .12
+tp -32.50 .45 -30.50
+wait .65
+pos
+lookat -33.8445 0 -30.4392
+wait .25
+lookat -33.8445 0 -30.4392
+wait .35
+shot scan-lit-2
+bsppixel scan-lit-2-near-cap -33.8444 0 -28.8062
+bsppixel scan-lit-2-wand -33.8445 0 -30.4392
+wait .12
+tp -37.00 -3.76 -31.50
+wait .65
+pos
+lookat -36.1066 -3.5291 -30.8797
+wait .25
+lookat -36.1066 -3.5291 -30.8797
+wait .35
+shot scan-lit-3
+save
+wait .25
+stop

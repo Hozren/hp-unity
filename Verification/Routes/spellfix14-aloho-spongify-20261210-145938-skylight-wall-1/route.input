@@ -1,0 +1,22 @@
+learn 21
+tp -157.7 -33.75 24.84128
+lookat -159.76605 -35.10963 24.84128
+trigger StalagA
+wait .45
+aim SpongifyPad0
+wait .85
+spongifypads SpongifyPad0
+lookat -107.70 -33.75 24.84128
+tp -159.76605 -33.95963 24.84128
+wait .48
+pos
+shot skylight-flight-before-probe
+tp -157.89 -27.40 24.64
+capturestep .016667 12
+move 0 1 .14
+pos
+shot skylight-wall-after-steer
+wait .10
+pos
+shot skylight-wall-no-input
+stop

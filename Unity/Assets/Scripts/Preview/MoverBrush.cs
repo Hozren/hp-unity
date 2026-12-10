@@ -10,6 +10,7 @@ namespace Hp2.Preview
     internal sealed class MoverBrush : MonoBehaviour
     {
         private Mesh visible, solid;
+        private MeshCollider collision;
         private WorldMaterials materials;
         private ActorProperties modelLighting;
         private MapSceneContents scene;
@@ -21,6 +22,9 @@ namespace Hp2.Preview
         private float seamWeight = -1f;
         private string seamTrace;
         private static readonly int SeamWeight = Shader.PropertyToID("_BrushSeamWeight");
+
+        internal MeshCollider ProjectileBlocker =>
+            modelLighting is { MoverClass: true, CollideActors: true, BlocksActors: true } ? collision : null;
 
         internal static MeshCollider Create(UnrealPackage map, PackageExport actor, ActorProperties props, Transform parent,
             Pose? closedPose = null, bool moving = true)
@@ -73,9 +77,9 @@ namespace Hp2.Preview
             if (!props.CollideActors) return null;
             brush.solid = WorldGeometry.LoadCollision(bsp, actor.Name);
             if (brush.solid.vertexCount == 0) return null;
-            var collider = brush.gameObject.AddComponent<MeshCollider>();
-            collider.sharedMesh = brush.solid;
-            return collider;
+            brush.collision = brush.gameObject.AddComponent<MeshCollider>();
+            brush.collision.sharedMesh = brush.solid;
+            return brush.collision;
         }
 
         private void Start()

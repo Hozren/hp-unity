@@ -3,14 +3,16 @@ Shader "HP2/Particle"
     Properties
     {
         _MainTex ("Particle", 2D) = "white" {}
+        [HideInInspector] _SrcBlend ("Source blend", Int) = 5
         [HideInInspector] _DstBlend ("Destination blend", Int) = 1
+        [HideInInspector] _PremultiplyRgb ("Premultiply RGB", Float) = 0
         [HideInInspector] _DepthWrite ("Depth write", Int) = 0
         [HideInInspector] _Cutout ("Texture alpha threshold", Float) = 0
     }
     SubShader
     {
         Tags { "Queue"="Transparent" "RenderType"="Transparent" "IgnoreProjector"="True" }
-        Blend SrcAlpha [_DstBlend]
+        Blend [_SrcBlend] [_DstBlend]
         Cull Off Lighting Off ZWrite [_DepthWrite]
         Pass
         {
@@ -22,6 +24,7 @@ Shader "HP2/Particle"
             struct Varying { float4 position : SV_POSITION; fixed4 color : COLOR; float2 uv : TEXCOORD0; };
             sampler2D _MainTex;
             fixed _Cutout;
+            fixed _PremultiplyRgb;
             Varying vert(Input v)
             {
                 Varying o;
@@ -38,7 +41,9 @@ Shader "HP2/Particle"
                     clip(pixel.a - _Cutout);
                     return fixed4(pixel.rgb * v.color.rgb, 1);
                 }
-                return pixel * v.color;
+                fixed4 source = pixel * v.color;
+                source.rgb *= lerp(1, source.a, _PremultiplyRgb);
+                return source;
             }
             ENDCG
         }

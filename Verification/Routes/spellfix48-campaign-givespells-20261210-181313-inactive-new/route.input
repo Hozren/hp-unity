@@ -1,0 +1,28 @@
+wait .65
+tp 14.6913 20.62 12.1982
+wait .38
+pos
+targets DiffindoRope6
+lookat 12.1913 22.6240 12.1982
+wait .20
+aimhold
+wait .40
+wandstate
+shot before-givespells
+aimrelease
+wait .30
+wandstate
+wait .3
+lookat 12.1913 22.6240 12.1982
+wait .20
+aimhold
+wait .40
+wandstate
+shot after-givespells
+aimrelease
+wait 1.00
+wandstate
+shot after-cast
+save
+wait .15
+stop

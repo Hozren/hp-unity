@@ -14,6 +14,7 @@ namespace Hp2.Geometry
 
     public sealed class SurfaceTextures
     {
+        internal enum Footstep : byte { Stone, Rug, Wood, Cave, Cloud, Wet, Grass, Metal }
         internal readonly struct FireSpark
         {
             internal readonly byte Type, Heat, X, Y, A, B, C, D;
@@ -43,6 +44,7 @@ namespace Hp2.Geometry
 
         private readonly UnrealPackage map;
         private readonly Dictionary<int,uint> drawFlags = new Dictionary<int,uint>();
+        private readonly Dictionary<int, Footstep> footsteps = new Dictionary<int, Footstep>();
         private readonly Dictionary<string, string> files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, UnrealPackage> opened = new Dictionary<string, UnrealPackage>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, Dictionary<string, PackageExport>> exports = new Dictionary<string, Dictionary<string, PackageExport>>(StringComparer.OrdinalIgnoreCase);
@@ -74,10 +76,10 @@ namespace Hp2.Geometry
             return String.Join(".", path.ToArray());
         }
 
-        public SurfaceImage Read(int reference, bool masked)
-        {
-            return Read(map, reference, masked, 0);
-        }
+        public SurfaceImage Read(int reference, bool masked) => Read(reference, masked, true);
+
+        internal SurfaceImage Read(int reference, bool masked, bool extendMaskedEdges) =>
+            Read(map, reference, masked, extendMaskedEdges, 0);
 
         internal FireImage ReadFire(int reference) =>
             ReadProceduralFire(reference) ?? throw new InvalidDataException(map.ObjectName(reference) + " is not a fire texture");
@@ -128,12 +130,12 @@ namespace Hp2.Geometry
             return table;
         }
 
-        private SurfaceImage Read(UnrealPackage p, int reference, bool masked, int depth)
+        private SurfaceImage Read(UnrealPackage p, int reference, bool masked, bool extendMaskedEdges, int depth)
         {
             if (depth > 8) throw new InvalidDataException("Texture source cycle");
             if (reference == 0) return null;
             var e = Resolve(ref p, reference);
-            return ReadBitmap(p, e, masked, depth);
+            return ReadBitmap(p, e, masked, extendMaskedEdges, depth);
         }
 
         internal (int Width, int Height, byte[] Blocks) ReadDxt5(int reference)
@@ -189,6 +191,26 @@ namespace Hp2.Geometry
             return flags;
         }
 
+        internal Footstep ReadFootstep(int reference)
+        {
+            if (reference == 0) return Footstep.Stone;
+            if (footsteps.TryGetValue(reference, out var cached)) return cached;
+            byte step = (byte)Footstep.Stone;
+            try
+            {
+                var package = map;
+                var texture = Resolve(ref package, reference);
+                using var reader = new BinaryReader(new MemoryStream(package.ReadPayload(texture), false));
+                if (package.Version == 115) UnrealPackage.Compact(reader);
+                Header(package, reader, out _, out _, out _, out _, out step);
+            }
+            catch (IOException) { }
+            catch (InvalidDataException) { }
+            var result = (Footstep)step;
+            footsteps.Add(reference, result);
+            return result;
+        }
+
         private PackageExport Resolve(ref UnrealPackage p, int reference)
         {
             PackageExport e;
@@ -219,7 +241,12 @@ namespace Hp2.Geometry
 
         private static uint Header(UnrealPackage p, BinaryReader r, out int palette, out int format,
             out int sourceTexture, out int compressedFormat, FireImage fire = null)
+            => Header(p, r, out palette, out format, out sourceTexture, out compressedFormat, out _, fire);
+
+        private static uint Header(UnrealPackage p, BinaryReader r, out int palette, out int format,
+            out int sourceTexture, out int compressedFormat, out byte footstep, FireImage fire = null)
         {
+            footstep = (byte)Footstep.Stone;
             uint flags = 0;
             sourceTexture = 0;
             palette = 0;
@@ -272,6 +299,7 @@ namespace Hp2.Geometry
                 if (name == "SourceTexture") sourceTexture = UnrealPackage.Compact(r);
                 if (name == "Format") format = r.ReadByte();
                 if (name == "CompFormat") compressedFormat = r.ReadByte();
+                if (name == "FootstepSound" && type == 1 && size == 1) footstep = r.ReadByte();
                 if (fire != null) switch (name)
                 {
                     case "RenderHeat" when size == 1: fire.RenderHeat = r.ReadByte(); break;
@@ -284,14 +312,14 @@ namespace Hp2.Geometry
             }
         }
 
-        private SurfaceImage ReadBitmap(UnrealPackage p, PackageExport e, bool masked, int depth)
+        private SurfaceImage ReadBitmap(UnrealPackage p, PackageExport e, bool masked, bool extendMaskedEdges, int depth)
         {
             using (var r = new BinaryReader(new MemoryStream(p.ReadPayload(e))))
             {
                 int palette, format, sourceTexture;
                 if (p.Version == 115) UnrealPackage.Compact(r);
                 uint flags = Header(p, r, out palette, out format, out sourceTexture);
-                if (sourceTexture != 0) return Read(p, sourceTexture, masked, depth + 1);
+                if (sourceTexture != 0) return Read(p, sourceTexture, masked, extendMaskedEdges, depth + 1);
                 if (r.ReadByte() == 0) throw new InvalidDataException("No mipmaps in " + e.Name);
                 if (p.Version >= 63) r.ReadInt32(); // lazy array end in package
                 int size = UnrealPackage.Compact(r);
@@ -330,7 +358,7 @@ namespace Hp2.Geometry
                     rgba[dst+3] = masked && source[i] == 0 ? (byte)0 :
                         (flags & 0x20000000u) != 0 ? table[src+3] : (byte)255;
                 }
-                if (masked) ExtendMaskedEdges(rgba, source, width, height);
+                if (masked && extendMaskedEdges) ExtendMaskedEdges(rgba, source, width, height);
                 return new SurfaceImage { Name = e.Name, Width = width, Height = height, Rgba = rgba };
             }
         }

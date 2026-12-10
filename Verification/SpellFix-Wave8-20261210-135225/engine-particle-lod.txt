@@ -1,0 +1,18 @@
+hp2_orig\System\Engine.dll sha256=e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+RVA 0xBD47E  c7 83 d0 2f 00 00 00 00 80 3f mov      dword ptr [rbx + 0x2fd0], 0x3f800000
+RVA 0xBEB14  80 bf 14 30 00 00 01     cmp      byte ptr [rdi + 0x3014], 1
+RVA 0xBEB1B  74 4f                    je       0xbeb6c
+RVA 0xBEB1D  f3 0f 10 8f d0 2f 00 00  movss    xmm1, dword ptr [rdi + 0x2fd0]
+RVA 0xBEB25  f3 0f 59 0d 63 18 11 00  mulss    xmm1, dword ptr [rip + 0x111863]  ; PE RVA 0x001D0390: bytes 00 00 40 40 = f32 3.0
+RVA 0xBEB2D  f3 0f 10 05 8b 16 11 00  movss    xmm0, dword ptr [rip + 0x11168b]  ; PE RVA 0x001D01C0: bytes cd cc cc 3d = f32 0.10000000149011612
+RVA 0xBEB35  f3 44 0f 10 25 f2 16 11 00 movss    xmm12, dword ptr [rip + 0x1116f2]  ; PE RVA 0x001D0230: bytes 00 00 80 3f = f32 1.0
+RVA 0xBEB3E  0f 2f c1                 comiss   xmm0, xmm1
+RVA 0xBEB41  77 08                    ja       0xbeb4b
+RVA 0xBEB43  0f 28 c1                 movaps   xmm0, xmm1
+RVA 0xBEB46  f3 41 0f 5d c4           minss    xmm0, xmm12
+RVA 0xBEB4B  f3 44 0f 59 c8           mulss    xmm9, xmm0
+RVA 0xBEB50  f3 44 0f 11 4c 24 40     movss    dword ptr [rsp + 0x40], xmm9
+RVA 0xBEB57  f3 44 0f 59 8f 88 30 00 00 mulss    xmm9, dword ptr [rdi + 0x3088]
+RVA 0xBEB60  f3 44 0f 11 4c 24 40     movss    dword ptr [rsp + 0x40], xmm9
+Random distribution rate multiplier = clamp(3*LOD, 0.1, 1)
+Constructor LOD=1 gives multiplier 1.0 and cursor 20/s seeking or 60/s locked.

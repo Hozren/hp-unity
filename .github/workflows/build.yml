@@ -83,7 +83,8 @@ jobs:
           $arguments = @('-batchmode', '-nographics', '-quit', '-projectPath', "`"$project`"",
             '-buildTarget', $env:BUILD_TARGET, '-executeMethod', $env:BUILD_METHOD,
             '-campaignBuildPath', "`"$output`"", '-logFile', "`"$log`"")
-          $player = Start-Process -FilePath $editor -ArgumentList $arguments -WindowStyle Hidden -Wait -PassThru
+          $player = Start-Process -FilePath $editor -ArgumentList $arguments -WindowStyle Hidden -PassThru
+          $player.WaitForExit()
           Get-Content $log -Tail 80
           if ($player.ExitCode -ne 0) { exit $player.ExitCode }
 

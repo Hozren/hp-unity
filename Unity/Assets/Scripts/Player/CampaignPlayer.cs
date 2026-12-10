@@ -27,6 +27,9 @@ namespace Hp2.Player
         private CampaignPauseMenu pauseMenu;
         private CampaignDebugPanel debugPanel;
         private bool debugOpen;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        private Font webFont;
+#endif
         internal string[] DebugMaps => maps;
         internal string[] DebugStates => states;
         internal string Message => message;
@@ -55,6 +58,7 @@ namespace Hp2.Player
             menuCamera.clearFlags = CameraClearFlags.SolidColor;
             menuCamera.backgroundColor = Color.black;
 #if UNITY_WEBGL && !UNITY_EDITOR
+            webFont = Resources.Load<Font>("Fonts/NotoSans-Regular");
             StartCoroutine(StartWeb());
 #else
             Initialize();
@@ -487,6 +491,7 @@ namespace Hp2.Player
         private void OnGUI()
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
+            if (webFont && GUI.skin.font != webFont) GUI.skin.font = webFont;
             if (!frontEnd && !string.IsNullOrEmpty(message))
                 GUI.Label(new Rect(20, 20, Screen.width - 40, 40), message);
 #endif

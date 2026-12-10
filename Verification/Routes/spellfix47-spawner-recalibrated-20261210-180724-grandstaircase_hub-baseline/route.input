@@ -1,0 +1,24 @@
+wait .75
+targets CigarBoxSpawn0
+tp -158.0003 54.4684 -115.6953
+wait .75
+pos
+lookat -160.1216 56.5861 -117.8166
+wait .3
+lookat -160.1216 56.5861 -117.8166
+wait .25
+shot before-spawner
+aimhold
+wait .35
+wandstate
+shot lock-spawner
+aimrelease
+wait 1.4
+wandstate
+shot release-spawner
+wait 5.3
+targets CigarBoxSpawn0
+shot after-spawner
+save
+wait .2
+stop

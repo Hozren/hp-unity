@@ -1,0 +1,29 @@
+wait .48
+tp -82.476 -48.04 -113.665
+wait .25
+lookat -82.457 -47.142 -119.149
+wait .22
+lookat -82.457 -47.142 -119.149
+wait .10
+pos
+targets Padlock1
+padlock243frame before-cast
+capturestep .0166667 145
+aimhold
+wait .16
+wandstate
+aimrelease
+padlock243menu
+wait .05
+aimhold
+wait .05
+wandstate
+aimrelease
+wait .55
+pos
+wandstate
+padlock243frame padlock-result
+wait 1.25
+wandstate
+padlock243frame door-result
+stop

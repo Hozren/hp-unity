@@ -1,0 +1,18 @@
+wait .8
+trigger DuelTrigger
+lookat -21.2068 -8.5344 57.9426
+wait .12
+duelstate
+shot selector-1
+wait .10
+duelselect 2
+wait .10
+duelstate
+shot selector-2
+wait .10
+duelselect 3
+wait .10
+duelstate
+shot selector-3
+wait .18
+stop

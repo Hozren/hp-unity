@@ -157,12 +157,36 @@ public class MechanicsQA : MonoBehaviour
                 if (sp != null) Debug.Log("MECH AIM " + words[1] + " hit=" + sp.CastFromActor(words[1], h.transform.position + Vector3.up * .4f));
                 cmd = null;
                 return false;
+            case "duelselect":
+                m.GetComponentInChildren<DuelEncounter>()?.SelectSpell(int.Parse(words[1]) - 1);
+                cmd = null;
+                return false;
+            case "duelstate":
+                m.GetComponentInChildren<DuelEncounter>()?.ReportDefenceForVerification();
+                cmd = null;
+                return false;
             case "aimhold":
                 sp?.ApplyInput(true, false);
                 cmd = null;
                 return false;
             case "aimrelease":
                 sp?.ApplyInput(false, true);
+                cmd = null;
+                return false;
+            case "aimtap":
+                sp?.ApplyInput(true, true);
+                cmd = null;
+                return false;
+            case "eyebeamstate":
+                m.GetComponentInChildren<BasiliskEncounter>()?.ReportEyeSpellForVerification();
+                cmd = null;
+                return false;
+            case "swordstate":
+                sp?.ReportSwordForVerification();
+                cmd = null;
+                return false;
+            case "wandstate":
+                sp?.ReportWandForVerification();
                 cmd = null;
                 return false;
             case "learn":

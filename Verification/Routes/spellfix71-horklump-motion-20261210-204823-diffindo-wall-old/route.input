@@ -1,0 +1,29 @@
+wait 1.2
+learn 19
+tp 15.3559 -5.3724 -31.2906
+wait .60
+pos
+targets Horklumps29
+lookat 11.3559 -6.0960 -31.2906
+wait .25
+lookat 11.3559 -6.0960 -31.2906
+wait .35
+shot 01-original
+aimhold
+wait .32
+wandstate
+aimrelease
+wait .61
+horkpose Horklumps29 fall-one
+shot 02-fall-one
+wait .25
+horkpose Horklumps29 fall-two
+shot 03-fall-two
+wait .45
+horkpose Horklumps29 turn
+shot 04-turn
+wait 1.30
+horkpose Horklumps29 settled
+shot 05-settled
+wait .3
+stop

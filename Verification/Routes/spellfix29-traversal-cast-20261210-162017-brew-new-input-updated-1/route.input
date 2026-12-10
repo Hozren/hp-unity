@@ -1,0 +1,33 @@
+wait .75
+learn 1
+tp -90.66 2.77 10.56
+wait .5
+lookat -89.466 2.24 8.134
+tp -91.5 3.2 10.56
+wait .16
+aimhold
+wandstate
+shot brew-begin-input
+aimrelease
+wandstate
+wait 1.00
+aimhold
+wandstate
+shot brew-stir-input
+aimrelease
+wandstate
+wait 2.00
+pos
+aimrelease
+wandstate
+lookat -89.466 2.24 8.134
+wait .30
+aimhold
+wait .30
+wandstate
+shot brew-walking-lock
+aimrelease
+wait 1.20
+wandstate
+stop
+

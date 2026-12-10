@@ -1,0 +1,111 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave94-lethal-new/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave94-lethal-new/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave94-lethal-new/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.362 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.340000 ms
+Campaign build 2026-12-10 22:09:00 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90 dollyZoom=False
+BSP lighting: 6628 mapped surfaces, 1024x512 atlas, 217504 shadow bytes
+MOUNT limit=2.4511
+Peeves rail loaded: 5 hits, projectile speed 10.16
+Loaded campaign slot 6: Ch2Skurge.unr
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+MECH MAP Ch2Skurge.unr state=GState050
+MECH CMD wait 1.55 pos=(23.80, -5.36, 8.00)
+Snail orangesnail0 trail started
+Snail orangesnail1 trail started
+Snail orangesnail2 trail started
+Snail orangesnail3 trail started
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+MECH CMD pos pos=(23.80, -5.42, 8.00)
+MECH POS (23.800, -5.416, 8.000) ground=True
+MECH CMD lookat 26.0 -6.22 10.45 pos=(23.80, -5.42, 8.00)
+MECH LOOKAT (26.00, -6.22, 10.45) yaw=41.9 pitch=-33.8
+MECH CMD wait .25 pos=(23.80, -5.42, 8.00)
+MECH CMD aimhold pos=(23.80, -5.42, 8.00)
+CURSORFX lock at (25.64, -5.86, 10.04) rate=60
+CURSOR locked orangesnail0 at (21.99, -2.21, 5.99) -> (0.56, -0.56, 0.62)
+MECH CMD wait .30 pos=(23.80, -5.42, 8.00)
+MECH WAIT health=8 pos=(23.80, -5.42, 8.00)
+MECH CMD wandstate pos=(23.80, -5.42, 8.00)
+MECH WAND phase=Aiming lock=orangesnail0 launches=0
+MECH CURSOR mode=lock live=21 origin=(26.020, -5.740, 11.140) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=30 origin=(23.720, -4.233, 7.078)
+MECH CMD shot wand-locked pos=(23.80, -5.42, 8.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-e25tmzxw\wand-locked.png
+MECH CMD capturestep .016667 12 pos=(23.80, -5.42, 8.00)
+MECH CMD aimrelease pos=(23.80, -5.42, 8.00)
+MECH CMD wandstate pos=(23.80, -5.42, 8.00)
+MECH WAND phase=CastPending lock=orangesnail0 launches=0
+MECH CURSOR mode=lock live=25 origin=(26.020, -5.740, 11.201) start=FFEB04 end=FF00FF aimLoop=False lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=36 origin=(23.895, -4.322, 6.998)
+MECH CMD tp 26.0314 -5.3556 9.4482 pos=(23.80, -5.42, 8.00)
+CURSORFX lock at (30.85, -6.78, 9.70) rate=60
+CURSOR locked EctoplasmaBIG0 at (24.23, -2.15, 7.44) -> (0.56, -0.56, 0.62)
+WAND299L trail-enter actor=orangesnail0 raw=10 frame=120
+WAND299L hurt-enter raw=10 frame=120 phase=CastPending knockBack=False target=EctoplasmaBIG0 launches=0 health=8 potions=1
+WAND299L dispatch raw=0 frame=120 phase=CastPending knockBack=False target=EctoplasmaBIG0 launches=0 health=8 potions=1
+CURSORFX hidden
+ACTOR TALK source=-32944 cue=AllDialog.PC_Hry_SpellCast_04a played replacing=False spatial=True
+WAND AUDIO type=20 effect=Magic_sfx.cast_Skurge played=True talk=PC_Hry_SpellCast_04a spoke=True gain=0.75 radiusUU=1600
+WAND299L hurt-exit raw=10 frame=120 phase=InterruptedCast knockBack=True target=- launches=1 health=8 potions=1
+Harry damaged 12 (raw 10), health 0
+Drank Wiggenwell potion: health=100, remaining=0
+Snail orangesnail0 trail touch raw=10
+WAND299L trail-enter actor=orangesnail0 raw=10 frame=120
+WAND299L trail-enter actor=orangesnail0 raw=10 frame=120
+MECH CMD wait .10 pos=(26.03, -5.36, 9.45)
+MECH CMD wandstate pos=(26.03, -5.42, 9.45)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=26 origin=(30.850, -6.779, 9.696) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=
+MECH WAND TIP emits=False live=37 origin=(23.836, -4.222, 7.091)
+MECH CMD shot interrupted pos=(26.03, -5.42, 9.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-e25tmzxw\interrupted.png
+MECH CMD wait 1.20 pos=(26.03, -5.42, 9.45)
+Skurge cleared EctoplasmaBIG0, event=TrapDoor1
+Mover Mover60 (TrapDoor1) reached key 1 at (22.76, -12.19, 9.75)
+MECH CMD aimrelease pos=(26.03, -5.42, 9.45)
+MECH CMD wandstate pos=(26.03, -5.42, 9.45)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=26 origin=(30.850, -6.779, 9.696) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=37 origin=(23.836, -4.222, 7.091)
+MECH CMD stop pos=(26.03, -5.42, 9.45)
+Snail orangesnail0 trail disabled; cause=disabled cleared=14
+Snail orangesnail1 trail disabled; cause=disabled cleared=1
+Snail orangesnail2 trail disabled; cause=disabled cleared=8
+Snail orangesnail3 trail disabled; cause=disabled cleared=12
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

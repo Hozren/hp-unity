@@ -1,0 +1,26 @@
+wait .4
+tp 0 -2.03 -76.00
+lookat 0 -2.12 -63.38
+wait .25
+health
+mapfx TorchFire
+shot far-before-entry
+tp -.2682 -2.03 -70.8265
+wait .20
+tp 0 -2.03 -63.382
+lookat -3.674 -2.20 -63.383
+wait 1.22
+mapfx TorchFire04
+shot far-fireball
+wait .50
+health
+save
+tp -.1514 -2.03 -25.2013
+wait .18
+tp 0 -2.03 -20.20
+lookat 0 -2.15 -30.88
+wait 3.50
+health
+mapfx TorchFire04
+shot far-after-exit
+stop

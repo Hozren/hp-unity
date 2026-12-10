@@ -1,0 +1,25 @@
+wait 1
+learn 19
+tp -27.6335 -166.345 -7.5518
+wait .24
+lookat -27.6335 -164.5933 -11.3618
+shot pendulum-rope
+aim DiffindoRope9
+wait .85
+tp -30.6943 -166.345 23.2181
+wait .25
+lookat -27.5193 -161.6602 20.1701
+shot pendulum-wall-before
+wait 3.25
+shot pendulum-wall-a
+wait .13
+shot pendulum-wall-b
+wait .32
+shot pendulum-wall-c
+wait 1.7
+shot pendulum-wall-open
+trigger BreakWall
+wait .4
+shot pendulum-no-repeat
+save
+stop

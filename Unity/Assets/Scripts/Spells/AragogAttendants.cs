@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using Hp2.Actors;
 using Hp2.Models;
+using Hp2.Music;
 using Hp2.Packages;
 using Hp2.Preview;
 using UnityEngine;
@@ -23,12 +24,15 @@ namespace Hp2.Spells
             public int hits;
             public string waypoint, placedName, visual;
             public bool outCold, biting, retreating;
-            public float chaseUntil;
+            public float chaseUntil, reactionAnimation, terminalTime;
+            [NonSerialized] public Transform webEffect, dustEffect;
+            [NonSerialized] public bool terminalParticlesStarted;
         }
         private readonly List<Transform> placedSmall = new List<Transform>();
         private readonly List<Spider> spiders = new List<Spider>();
         private readonly List<ActorProperties> spawners = new List<ActorProperties>();
         private readonly Dictionary<string,ActorProperties> patrol = new Dictionary<string,ActorProperties>(StringComparer.OrdinalIgnoreCase);
+        private const float Unit = .0254f;
         private readonly Transform root, harry;
         private readonly SpellInteraction spells;
         private readonly UnrealPackage models;
@@ -140,31 +144,102 @@ namespace Hp2.Spells
         internal void ResumeVisualTransitions()
         {
             foreach (var spider in spiders)
-                if (spider.outCold && spider.model)
-                    spider.model.OnSequenceFinished("flippedOver", () => PlayOnBack(spider), completeIfHeld: true);
+                if (spider.outCold && spider.model && spider.terminalTime >= 1.22f &&
+                    !spider.model.IsPlayingSequence("idleOnBack"))
+                    spider.model.PlaySequence("idleOnBack", true);
         }
-
-        private static void PlayOnBack(Spider spider) => spider.model.PlaySequence("idleOnBack", true);
 
         private bool Strike(Spider spider)
         {
-            if(spider.stunned>0 || --spider.hits<=0)
+            if (spider.outCold) return false;
+            spider.biting = spider.retreating = false;
+            bool repeated = spider.stunned > 0f;
+            if (!repeated)
             {
-                spider.outCold=true;
-                if (!spider.model.PlaySequence("flippedOver", false, 1.4f, .1f, () => PlayOnBack(spider), holdAtEnd: true))
-                    PlayOnBack(spider);
-                dispatch("OutForTheCount");
+                PlaySound(spider, "Critters_sfx.SPI_hit", 2000f);
+                PlaySound(spider, UnityEngine.Random.value < .5f ? "Critters_sfx.SPI_large_ouch1" : "Critters_sfx.SPI_large_ouch2", 2000f);
             }
-            else {spider.stunned=stunTime;spider.model.PlaySequence("flippedOver");}
+            if (repeated || --spider.hits <= 0)
+            {
+                spider.outCold = true;
+                spider.terminalTime = 0f;
+                dispatch("OutForTheCount");
+                if (spider.body && spider.model)
+                    spider.model.PlaySequence("flippedOver", false, 1.4f, holdAtEnd: true);
+            }
+            else
+            {
+                spider.stunned = stunTime;
+                if (spider.model && spider.model.PlaySequence("lungeAttackStart", tween: .2f, holdAtEnd: true))
+                    spider.reactionAnimation = spider.model.SequenceDuration("lungeAttackStart");
+            }
             return true;
         }
+
+        private void PlaySound(Spider spider, string key, float radius) =>
+            root.GetComponent<MapSoundEffects>()?.PlaySpatial(spider.body.position, key, radius * Unit,
+                UnityEngine.Random.Range(.9f, 1f), AudioRolloffMode.Logarithmic, UnityEngine.Random.Range(.8f, 1.2f));
+
+        private bool AdvanceTerminal(Spider spider, float delta)
+        {
+            float before = spider.terminalTime;
+            spider.terminalTime += delta;
+            if (before < .72f && spider.terminalTime >= .72f)
+                PlaySound(spider, "Critters_sfx.SPI_large_LandOnBack", 200000f);
+            if (before < 1.22f && spider.terminalTime >= 1.22f && spider.model)
+                spider.model.PlaySequence("idleOnBack", true);
+            // Reloads can enter this interval with no live emitter.
+            if (!spider.terminalParticlesStarted && before < 1.52f && spider.terminalTime >= 1.42f)
+            {
+                spider.terminalParticlesStarted = true;
+                var effects = root.GetComponent<MapParticleEffects>();
+                if (effects)
+                {
+                    var local = root.InverseTransformPoint(spider.body.position);
+                    spider.webEffect = effects.CreateEmitter("WebFx", root, local, true);
+                    spider.dustEffect = effects.CreateEmitter("WebDust", root, local, true);
+                }
+            }
+            if (before < 1.52f && spider.terminalTime >= 1.52f) DrainEffects(spider);
+            return spider.terminalTime >= 1.57f;
+        }
+
+        private static void DrainEffects(Spider spider)
+        {
+            if (spider.webEffect) spider.webEffect.GetComponent<OriginalParticleEmitter>()?.Shutdown();
+            if (spider.dustEffect) spider.dustEffect.GetComponent<OriginalParticleEmitter>()?.Shutdown();
+            spider.webEffect = spider.dustEffect = null;
+        }
+
         internal void Advance(MapSavePoints health)
         {
-            foreach(var s in spiders)
+            float delta = Time.deltaTime;
+            if (delta <= 0f) return;
+            foreach (var s in spiders)
             {
-                if(!s.body||s.outCold) continue;
-                s.delay-=Time.deltaTime;if(s.delay>0) continue;
-                s.stunned-=Time.deltaTime;if(s.stunned>0) continue;
+                if (!s.body) continue;
+                if (s.outCold)
+                {
+                    if (AdvanceTerminal(s, delta))
+                    {
+                        Remove(s);
+                        s.body = null;
+                    }
+                    continue;
+                }
+                s.delay -= delta;
+                if (s.delay > 0f) continue;
+                if (s.stunned > 0f)
+                {
+                    s.stunned -= delta;
+                    if (s.reactionAnimation > 0f)
+                    {
+                        s.reactionAnimation -= delta;
+                        if (s.reactionAnimation <= 0f) s.model.PlaySequence("Idle", true, tween: .5f);
+                    }
+                    if (s.stunned > 0f) continue;
+                    s.model.PlaySequence("Walk", true);
+                }
                 var goal=harry.position;
                 if(!string.IsNullOrEmpty(s.waypoint) && patrol.TryGetValue(s.waypoint,out var node))
                 {
@@ -201,19 +276,29 @@ namespace Hp2.Spells
                         s.model.PlaySequence("Idle",true); continue;
                     }
                 }
-                var delta=goal-s.body.position;var facing=Vector3.ProjectOnPlane(delta,Vector3.up);
+                var gap=goal-s.body.position;var facing=Vector3.ProjectOnPlane(gap,Vector3.up);
                 if(facing.sqrMagnitude>.01f) s.body.rotation=Quaternion.LookRotation(facing);
                 s.body.position=Vector3.MoveTowards(s.body.position,goal,s.speed*Time.deltaTime);
             }
+            spiders.RemoveAll(s => !s.body);
         }
         internal void HideArenaSpiders()
         {
             foreach(var body in placedSmall) if(body) body.gameObject.SetActive(false);
             Clear();
         }
+        private static void Remove(Spider spider)
+        {
+            DrainEffects(spider);
+            spider.unregister?.Invoke();
+            if (!spider.body) return;
+            if (string.IsNullOrEmpty(spider.placedName)) UnityEngine.Object.Destroy(spider.body.gameObject);
+            else spider.body.gameObject.SetActive(false);
+        }
+
         internal void Clear()
         {
-            foreach(var spider in spiders) { spider.unregister?.Invoke(); if(spider.body) { if(string.IsNullOrEmpty(spider.placedName)) UnityEngine.Object.Destroy(spider.body.gameObject); else spider.body.gameObject.SetActive(false); } }
+            foreach (var spider in spiders) Remove(spider);
             spiders.Clear();
         }
     }

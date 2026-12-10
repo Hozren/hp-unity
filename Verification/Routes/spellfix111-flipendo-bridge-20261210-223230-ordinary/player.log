@@ -1,0 +1,151 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave111-bridge-fx-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave111-bridge-fx-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave111-bridge-fx-qa/Campaign_Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.413 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.302300 ms
+Campaign build 2026-12-10 22:32:30 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 4248 mapped surfaces, 1024x512 atlas, 323881 shadow bytes
+SmartStart SmartStart2 from Entryhall_hub at (-26.18, -1.29, 0.82)
+MOUNT limit=2.4511
+Small spiders loaded: 0 placed, 7 spawners
+Forest spiders loaded: placed=2 spawners=0 vuln=22
+Loaded campaign slot 6: Adv7SlythComRoom.unr
+Diffindo obstacles loaded: 9
+MECH MAP Adv7SlythComRoom.unr state=GState130
+MECH CMD wait .65 pos=(-97.87, 8.87, -0.04)
+MECH CMD learn 13 pos=(-97.87, 8.81, -0.04)
+MECH LEARN 13
+MECH CMD tp -97.92 8.92 1.20 pos=(-97.87, 8.81, -0.04)
+MECH CMD wait .60 pos=(-97.92, 8.92, 1.20)
+MECH CMD pos pos=(-97.92, 8.81, 1.20)
+MECH POS (-97.920, 8.808, 1.200) ground=True
+MECH CMD lookat -99.62 10.35 .81 pos=(-97.92, 8.81, 1.20)
+MECH LOOKAT (-99.62, 10.35, 0.81) yaw=-102.9 pitch=4.7
+MECH CMD wait .25 pos=(-97.92, 8.81, 1.20)
+MECH CMD lookat -99.62 10.35 .81 pos=(-97.92, 8.81, 1.20)
+MECH LOOKAT (-99.62, 10.35, 0.81) yaw=-102.9 pitch=4.7
+MECH CMD wait .30 pos=(-97.92, 8.81, 1.20)
+MECH CMD mapfx Ecto_fly pos=(-97.92, 8.81, 1.20)
+MECH MAP FX Ecto_fly1 emits=False live=0 euler=(89.25, 359.12, 359.34)
+MECH MAP FX Ecto_fly2 emits=False live=0 euler=(89.25, 359.12, 359.34)
+MECH MAP FX Ecto_fly3 emits=False live=0 euler=(89.25, 359.12, 359.34)
+MECH CMD shot bridge-pre-cast pos=(-97.92, 8.81, 1.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-eglgs0nw\bridge-pre-cast.png
+MECH CMD aimhold pos=(-97.92, 8.81, 1.20)
+CURSORFX lock at (-98.68, 10.27, 1.03) rate=60
+CURSOR locked spellTrigger19 at (-95.03, 9.96, 1.86) -> (-0.97, 0.08, -0.22)
+MECH CMD wait .30 pos=(-97.92, 8.81, 1.20)
+MECH WAIT health=41 pos=(-97.92, 8.81, 1.20)
+MECH CMD wandstate pos=(-97.92, 8.81, 1.20)
+MECH WAND phase=Aiming lock=spellTrigger19 launches=0
+MECH CURSOR mode=lock live=19 origin=(-99.619, 10.354, 0.812) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=27 origin=(-97.315, 10.431, 1.647)
+MECH CMD shot bridge-lock pos=(-97.92, 8.81, 1.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-eglgs0nw\bridge-lock.png
+MECH CMD aimrelease pos=(-97.92, 8.81, 1.20)
+MECH CMD wait 11.8 pos=(-97.92, 8.81, 1.20)
+CURSORFX hidden
+ACTOR TALK source=-34562 cue=AllDialog.PC_AsG_Emote_08 played replacing=False spatial=True
+WAND AUDIO type=13 effect=Magic_sfx.cast_Flipendo played=True talk=PC_AsG_Emote_08 spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-95.03, 9.96, 1.86) -> (-0.97, 0.08, -0.22)
+Mover Mover55 (OpenBridgeButton) reached key 1 at (-101.40, 9.75, 1.63)
+MOVER VOICE Mover1 cue=Ch2Skurge.see-saw_tilt_1 loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover1 (ReleaseGoodEcto) stage=opening cue=Ch2Skurge.see-saw_tilt_1 played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=3.4698
+Scene check Adv7SlythComRoom #1 start 12060Adv7EctoStreamCut.int frame=1398 time=3.47 state=GState130 playerCaptures=0
+Scene 12060Adv7EctoStreamCut.int waiting at line 4, cues 
+Scene 12060Adv7EctoStreamCut.int waiting at line 1, cues 
+ParticleTrigger Ecto_Streams target=Ecto_fly1 emitting=True time=3.584
+ParticleTrigger Ecto_Streams target=Ecto_fly2 emitting=True time=3.584
+ParticleTrigger Ecto_Streams target=Ecto_fly3 emitting=True time=3.584
+MECH WAIT health=41 pos=(-97.92, 8.81, 1.20)
+Played map sound EctoStreamSound (Ecto_dribble1)
+Played map sound EctoStreamSound (Ecto_dribble2)
+Mover Mover1 (ReleaseGoodEcto) reached key 1 at (-101.19, 11.38, 4.88)
+BRIDGE234 SAMPLE n=1 frame=1925 time=4.928 elapsed=1.452 camera=(-89.87483, 11.37920, -1.48484) rotation=(0.015587, 0.621464, 0.012368, -0.783190) fov=67.6728
+BRIDGE234 STREAM n=1 name=Ecto_fly1 emitting=True live=36 inFrame=36 alphaCap=0 life=8.1941/9.8761 origin=(0.366075, 0.554282, 9.707917)
+BRIDGE234 STREAM n=1 name=Ecto_fly2 emitting=True live=36 inFrame=36 alphaCap=0 life=8.0418/9.9403 origin=(0.496628, 0.547901, 10.506200)
+BRIDGE234 STREAM n=1 name=Ecto_fly3 emitting=True live=36 inFrame=36 alphaCap=0 life=8.0210/9.9032 origin=(0.610246, 0.543518, 11.135110)
+Scene 12060Adv7EctoStreamCut.int waiting at line 7, cues 
+MECH WAIT health=41 pos=(-97.92, 8.81, 1.20)
+BRIDGE234 SAMPLE n=2 frame=2508 time=6.729 elapsed=3.252 camera=(-89.85761, 9.75518, -1.37454) rotation=(0.046928, 0.625728, 0.037757, -0.777712) fov=67.6728
+BRIDGE234 STREAM n=2 name=Ecto_fly1 emitting=True live=81 inFrame=81 alphaCap=0 life=8.0640/9.9907 origin=(0.370322, 0.614500, 9.962506)
+BRIDGE234 STREAM n=2 name=Ecto_fly2 emitting=True live=81 inFrame=81 alphaCap=0 life=8.0418/9.9658 origin=(0.497873, 0.600112, 10.715110)
+BRIDGE234 STREAM n=2 name=Ecto_fly3 emitting=True live=81 inFrame=81 alphaCap=0 life=8.0056/9.9691 origin=(0.610066, 0.590262, 11.299500)
+MECH WAIT health=41 pos=(-97.92, 8.81, 1.20)
+BRIDGE234 SAMPLE n=3 frame=3300 time=9.029 elapsed=5.552 camera=(-89.76051, 0.59847, -0.75268) rotation=(0.158989, 0.639194, 0.137370, -0.739786) fov=67.6728
+BRIDGE234 STREAM n=3 name=Ecto_fly1 emitting=True live=138 inFrame=138 alphaCap=0 life=8.0044/9.9920 origin=(0.408861, 0.862303, 13.907520)
+BRIDGE234 STREAM n=3 name=Ecto_fly2 emitting=True live=138 inFrame=138 alphaCap=0 life=8.0053/9.9658 origin=(0.501442, 0.838240, 14.403780)
+BRIDGE234 STREAM n=3 name=Ecto_fly3 emitting=True live=138 inFrame=138 alphaCap=0 life=8.0056/9.9691 origin=(0.588255, 0.822574, 14.746350)
+MECH WAIT health=41 pos=(-97.92, 8.81, 1.20)
+BRIDGE234 SAMPLE n=4 frame=3878 time=10.827 elapsed=7.351 camera=(-89.73746, -1.57480, -0.60508) rotation=(0.129275, 0.649895, 0.113488, -0.740300) fov=67.6728
+BRIDGE234 STREAM n=4 name=Ecto_fly1 emitting=True live=183 inFrame=171 alphaCap=0 life=8.0044/9.9920 origin=(0.410478, 1.019650, 14.125480)
+BRIDGE234 STREAM n=4 name=Ecto_fly2 emitting=True live=183 inFrame=183 alphaCap=0 life=8.0053/9.9658 origin=(0.501863, 0.994445, 14.592010)
+BRIDGE234 STREAM n=4 name=Ecto_fly3 emitting=True live=183 inFrame=183 alphaCap=0 life=8.0056/9.9973 origin=(0.587930, 0.978660, 14.900230)
+MOVER VOICE Mover1 cue=Ch2Skurge.see-saw_tilt_2 loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover1 (ReleaseGoodEcto) stage=closing cue=Ch2Skurge.see-saw_tilt_2 played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=11.4700
+ParticleTrigger Ecto_Streams target=Ecto_fly1 emitting=False time=11.597
+ParticleTrigger Ecto_Streams target=Ecto_fly2 emitting=False time=11.597
+ParticleTrigger Ecto_Streams target=Ecto_fly3 emitting=False time=11.597
+Mover Mover55 (OpenBridgeButton) reached key 0 at (-100.79, 9.75, 1.63)
+MECH WAIT health=41 pos=(-97.92, 8.81, 1.20)
+Mover Mover1 (ReleaseGoodEcto) reached key 0 at (-101.19, 11.38, 4.88)
+BRIDGE234 SAMPLE n=5 frame=4442 time=12.627 elapsed=9.150 camera=(-89.73746, -1.57480, -0.60508) rotation=(0.122291, 0.650982, 0.107371, -0.741444) fov=67.6728
+BRIDGE234 STREAM n=5 name=Ecto_fly1 emitting=False live=196 inFrame=191 alphaCap=0 life=8.0033/9.9920 origin=(0.409312, 1.040774, 13.938010)
+BRIDGE234 STREAM n=5 name=Ecto_fly2 emitting=False live=192 inFrame=187 alphaCap=0 life=8.0053/9.9658 origin=(0.501926, 1.014923, 14.407260)
+BRIDGE234 STREAM n=5 name=Ecto_fly3 emitting=False live=192 inFrame=189 alphaCap=0 life=8.0056/9.9973 origin=(0.589063, 0.998756, 14.717140)
+Scene check Adv7SlythComRoom #1 finish 12060Adv7EctoStreamCut.int frame=4698 time=13.48 state=GState130 playerCaptures=0
+MECH CMD wandstate pos=(-97.92, 8.81, 1.20)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=0 origin=(-99.619, 10.354, 0.812) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP absent
+MECH CMD mapfx Ecto_fly pos=(-97.92, 8.81, 1.20)
+MECH MAP FX Ecto_fly1 emits=False live=160 euler=(89.25, 359.12, 359.34)
+MECH MAP FX Ecto_fly2 emits=False live=161 euler=(89.25, 359.12, 359.34)
+MECH MAP FX Ecto_fly3 emits=False live=167 euler=(89.25, 359.12, 359.34)
+MECH CMD shot bridge-after-streams pos=(-97.92, 8.81, 1.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-eglgs0nw\bridge-after-streams.png
+MECH CMD wait 11 pos=(-97.92, 8.81, 1.20)
+MECH WAIT health=41 pos=(-97.92, 8.81, 1.20)
+MECH WAIT health=41 pos=(-97.92, 8.81, 1.20)
+MECH WAIT health=41 pos=(-97.92, 8.81, 1.20)
+MECH WAIT health=41 pos=(-97.92, 8.81, 1.20)
+MECH WAIT health=41 pos=(-97.92, 8.81, 1.20)
+MECH WAIT health=41 pos=(-97.92, 8.81, 1.20)
+MECH CMD mapfx Ecto_fly pos=(-97.92, 8.81, 1.20)
+MECH MAP FX Ecto_fly1 emits=False live=0 euler=(89.25, 359.12, 359.34)
+MECH MAP FX Ecto_fly2 emits=False live=0 euler=(89.25, 359.12, 359.34)
+MECH MAP FX Ecto_fly3 emits=False live=0 euler=(89.25, 359.12, 359.34)
+MECH CMD shot bridge-drained pos=(-97.92, 8.81, 1.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-eglgs0nw\bridge-drained.png
+MECH CMD save pos=(-97.92, 8.81, 1.20)
+Campaign checkpoint Adv7SlythComRoom.unr GState130
+MECH CMD wait .30 pos=(-97.92, 8.81, 1.20)
+MECH CMD stop pos=(-97.92, 8.81, 1.20)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

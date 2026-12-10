@@ -319,13 +319,27 @@ namespace Hp2.Player.Verification
         private bool CastRoute(Vector3 target, bool completed)
         {
             if (completed) return true;
-            if (spells.FlyingCount == 0 && (!routeCast || Time.time - launchTime > 2f))
+            if (awaitingWandLaunch != -1 || (spells.FlyingCount == 0 && (!routeCast || Time.time - launchTime > 2f)))
                 routeCast |= AimAndCast(target);
             return false;
         }
 
+        private int awaitingWandLaunch = -1;
+
         private bool AimAndCast(Vector3 target)
         {
+            if (awaitingWandLaunch != -1)
+            {
+                if (spells.WandLaunchCount != awaitingWandLaunch)
+                {
+                    awaitingWandLaunch = -1;
+                    launchTime = Time.time;
+                    return true;
+                }
+                if (spells.WandCastInProgress) return false;
+                awaitingWandLaunch = -1;
+            }
+            if (spells.WandCastInProgress) return false;
             var forward = eyes.transform.forward;
             Vector3 toward = (target - eyes.transform.position).normalized;
             float yaw = Vector3.SignedAngle(Vector3.ProjectOnPlane(forward, Vector3.up),
@@ -346,9 +360,8 @@ namespace Hp2.Player.Verification
             wasAiming = !release;
             if (!release) return false;
             aimTime = 0f;
-            if (spells.FlyingCount == 0) return false;
-            launchTime = Time.time;
-            return true;
+            if (spells.WandCastInProgress) awaitingWandLaunch = spells.WandLaunchCount;
+            return false;
         }
     }
 }

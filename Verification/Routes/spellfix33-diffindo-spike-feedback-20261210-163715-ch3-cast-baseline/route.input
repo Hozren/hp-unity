@@ -1,0 +1,42 @@
+wait .7
+learn 19
+tp -31.30 2.00 -81.50
+wait .55
+pos
+lookat -27.6256 .2277 -82.9089
+wait .35
+lookat -27.6256 .2277 -82.9089
+wait .25
+health
+shot spikyplant7-before
+aimhold
+wait .24
+wandstate
+shot spikyplant7-lock
+aimrelease
+wandstate
+wait .13
+shot spike-react-1
+wait .13
+shot spike-react-2
+wait .13
+shot spike-react-3
+wait .13
+shot spike-react-4
+wait .13
+shot spike-react-5
+wait .13
+shot spike-react-6
+wait .13
+shot spike-react-7
+wait .13
+shot spike-react-8
+wait .13
+shot spike-react-9
+wait .90
+wandstate
+health
+shot spike-recovered
+save
+wait .25
+stop

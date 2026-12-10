@@ -1,0 +1,27 @@
+wait .14
+lookat -98.935 10.0435 2.7931
+tp -97.78 8.87 1.43
+wait .45
+shot ecto-single-entry
+tp -97.78 8.87 .77
+wait .37
+shot ecto-overlap
+health
+tp -97.87 8.87 -.05
+wait .27
+shot ecto-single-left
+health
+tp -96.50 8.87 .82
+wait .16
+tp -97.78 8.87 1.43
+wait .48
+shot ecto-reentry
+health
+learn 20
+lookat -98.935 10.0435 2.7931
+aim EctoplasmaBIG0
+wait .85
+shot ecto-clear-last
+health
+save
+stop

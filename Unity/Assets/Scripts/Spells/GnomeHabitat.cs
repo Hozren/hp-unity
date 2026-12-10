@@ -10,7 +10,6 @@ namespace Hp2.Spells
     internal sealed class GnomeHabitat
     {
         internal const float Unit = .0254f;
-        internal static readonly Vector3 Gravity = Vector3.down * (950f * Unit);
         private readonly List<ActorProperties> holes = new List<ActorProperties>();
         private readonly List<Vector3> targets = new List<Vector3>();
         private readonly RaycastHit[] contacts = new RaycastHit[24];
@@ -34,6 +33,9 @@ namespace Hp2.Spells
                 else targets.Add(data.Position);
             }
         }
+
+        internal Vector3 ZoneGravityAt(Vector3 position) =>
+            root.GetComponent<MapParticleEffects>()?.MotionWorld?.GravityAt(position) ?? Vector3.down * (512f * Unit);
 
         internal bool CastWorld(Vector3 from, Vector3 direction, float distance, float radius, out RaycastHit hit)
         {
@@ -86,7 +88,7 @@ namespace Hp2.Spells
                 var flat = Vector3.ProjectOnPlane(offset, Vector3.up).normalized;
                 if (distance >= best || Mathf.Abs(offset.y) > 128f * Unit || Vector3.Dot(forward, flat) <= .5f) continue;
                 best = distance;
-                velocity = (target - from) * 2f - Gravity * .25f;
+                velocity = (target - from) * 2f - ZoneGravityAt(harry) * .25f;
             }
             return velocity;
         }
@@ -104,15 +106,21 @@ namespace Hp2.Spells
             return null;
         }
 
-        internal void Reward(ActorProperties hole, Vector3 position, Vector3 harry, MapBeanPickups pickups)
+        internal void SignalBurrow(ActorProperties hole)
         {
-            root.GetComponent<MapParticleEffects>()?.SpawnAt("DustCloud01_tiny", position);
-            int beans = UnityEngine.Random.Range(1, 4);
-            var towardHarry = (harry - position).normalized * (40f * Unit);
-            pickups?.Drop(position + towardHarry + Vector3.up * (30f * Unit), beans);
-            Debug.Log($"Gnome burrow at {hole.Position:F3} released {beans} beans");
             if (!string.IsNullOrEmpty(hole.DespawnEvent) && !string.Equals(hole.DespawnEvent, "None", StringComparison.OrdinalIgnoreCase))
                 dispatch(hole.DespawnEvent);
+        }
+
+        internal void Reward(Vector3 position, Vector3 harry, Vector3 velocity, MapBeanPickups pickups)
+        {
+            string dust = UnityEngine.Random.Range(0, 2) == 0 ? "DustCloud01_tiny" : "DustCloud02_small";
+            root.GetComponent<MapParticleEffects>()?.SpawnAt(dust, position);
+            int beans = UnityEngine.Random.Range(1, 4);
+            var towardHarry = (harry - position).normalized * (40f * Unit);
+            var backwards = Vector3.ProjectOnPlane(-velocity, Vector3.up);
+            pickups?.Drop(position + towardHarry + Vector3.up * (30f * Unit), beans, backwards);
+            Debug.Log($"Gnome burrow at {position:F3} released {beans} beans");
         }
     }
 }

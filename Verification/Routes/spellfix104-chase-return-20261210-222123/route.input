@@ -1,0 +1,28 @@
+wait .65
+tp -16.282248 -93.549684 -109.704932
+wait .34
+pos
+shot chase-release
+lookat -15.90 -93.75 -140
+wait .15
+lookat -15.90 -93.75 -140
+move 0 1 1.55
+pos
+shot approach-from-descent
+move 0 1 .36
+pos
+jump 0 1
+pos
+shot ordinary-return-jump
+move 0 1 1.40
+pos
+shot beneath-book
+jump 0 1
+pos
+move 0 1 1.20
+pos
+health
+shot return-end
+save
+wait .15
+stop

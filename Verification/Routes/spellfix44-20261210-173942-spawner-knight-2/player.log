@@ -1,0 +1,98 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave44-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave44-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave44-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.069 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.426600 ms
+Campaign build 2026-12-10 17:39:41 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 2112 mapped surfaces, 512x1024 atlas, 271800 shadow bytes
+MOUNT limit=2.4511
+Loaded campaign slot 6: Adv1Willow.unr
+MECH MAP Adv1Willow.unr state=GState010
+MECH CMD wait .70 pos=(-8.78, -11.86, 18.74)
+MECH CMD targets Knightspawn2 pos=(-8.78, -11.92, 18.74)
+MECH TARGET Knightspawn2 (-68.26, -4.10, 13.83)
+MECH CMD tp -68.2565 -4.9524 16.8274 pos=(-8.78, -11.92, 18.74)
+MECH CMD wait .50 pos=(-68.26, -4.95, 16.83)
+MECH CMD pos pos=(-68.26, -5.42, 16.83)
+MECH POS (-68.257, -5.416, 16.827) ground=True
+MECH CMD lookat -68.2565 -4.1008 13.8274 pos=(-68.26, -5.42, 16.83)
+MECH LOOKAT (-68.26, -4.10, 13.83) yaw=180.0 pitch=-1.6
+MECH CMD wait .25 pos=(-68.26, -5.42, 16.83)
+MECH CMD shot knight-before pos=(-68.26, -5.42, 16.83)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fzfqpu0u\knight-before.png
+MECH CMD aimhold pos=(-68.26, -5.42, 16.83)
+CURSORFX lock at (-68.26, -4.09, 14.31) rate=60
+CURSOR locked Knightspawn2 at (-68.26, -3.93, 20.08) -> (0.00, -0.03, -1.00)
+MECH CMD wait .45 pos=(-68.26, -5.42, 16.83)
+MECH WAIT health=100 pos=(-68.26, -5.42, 16.83)
+MECH CMD wandstate pos=(-68.26, -5.42, 16.83)
+MECH WAND phase=Aiming lock=Knightspawn2 launches=0
+MECH CURSOR mode=lock live=30 origin=(-68.256, -4.101, 13.827) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=42 origin=(-69.191, -4.394, 17.271)
+MECH CMD shot knight-locked pos=(-68.26, -5.42, 16.83)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fzfqpu0u\knight-locked.png
+MECH CMD aimrelease pos=(-68.26, -5.42, 16.83)
+MECH CMD wait .15 pos=(-68.26, -5.42, 16.83)
+CURSORFX hidden
+ACTOR TALK source=-11334 cue=AllDialog.PC_Hry_SpellCast_02a played replacing=False spatial=True
+WAND AUDIO type=13 effect=Magic_sfx.cast_Flipendo played=True talk=PC_Hry_SpellCast_02a spoke=True gain=0.75 radiusUU=1600
+MECH CMD shot knight-cast pos=(-68.26, -5.42, 16.83)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fzfqpu0u\knight-cast.png
+CURSOR free at (-68.26, -3.93, 20.08) -> (0.00, -0.03, -1.00)
+MECH CMD wait .18 pos=(-68.26, -5.42, 16.83)
+GenericSpawner sound Knightspawn2 opening General.knight_hit frame=155 detached=False origin=(-68.256, -4.101, 13.827) range=40.640
+MECH CMD shot knight-break pos=(-68.26, -5.42, 16.83)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fzfqpu0u\knight-break.png
+MECH CMD wait .14 pos=(-68.26, -5.42, 16.83)
+MECH CMD shot knight-release pos=(-68.26, -5.42, 16.83)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fzfqpu0u\knight-release.png
+MECH CMD wait .25 pos=(-68.26, -5.42, 16.83)
+MECH CMD shot knight-followthrough pos=(-68.26, -5.42, 16.83)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fzfqpu0u\knight-followthrough.png
+MECH CMD wait 3.30 pos=(-68.26, -5.42, 16.83)
+MECH WAIT health=100 pos=(-68.26, -5.42, 16.83)
+Dropped item Knightspawn2/0 (Jellybean) requested=(-68.256, -2.450, 13.827) placed=(-68.256, -2.450, 13.827)
+GenericSpawner FX Knightspawn2 Knightspawn2/0 Spawn_flash_2 origin=(-68.256, -2.450, 13.827) time=5.830 frame=350 forward=(0.008, 0.000, 1.000)
+MECH WAIT health=100 pos=(-68.26, -5.42, 16.83)
+Dropped item Knightspawn2/1 (Jellybean) requested=(-68.256, -2.450, 13.827) placed=(-68.256, -2.450, 13.827)
+GenericSpawner FX Knightspawn2 Knightspawn2/1 Spawn_flash_3 origin=(-68.256, -2.450, 13.827) time=6.097 frame=363 forward=(0.008, 0.000, 1.000)
+MECH CMD wandstate pos=(-68.26, -5.42, 16.83)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=0 origin=(-68.256, -4.101, 13.827) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP absent
+MECH CMD save pos=(-68.26, -5.42, 16.83)
+Campaign checkpoint Adv1Willow.unr GState010
+MECH CMD wait .25 pos=(-68.26, -5.42, 16.83)
+MECH CMD stop pos=(-68.26, -5.42, 16.83)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

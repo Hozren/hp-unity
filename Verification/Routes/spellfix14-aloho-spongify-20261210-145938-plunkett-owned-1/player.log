@@ -1,0 +1,68 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.066 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.490900 ms
+Campaign build 2026-12-10 14:45:33 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 2496 mapped surfaces, 1024x512 atlas, 246314 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+Loaded campaign slot 6: Grounds_Night.unr
+Diffindo obstacles loaded: 3
+MECH MAP Grounds_Night.unr state=GState000
+MECH CMD wait .5 pos=(60.10, 7.82, -1.65)
+MECH CMD learn 1 pos=(60.10, 7.59, -1.65)
+MECH LEARN 1
+MECH CMD tp -22.74 9.10 33.50 pos=(60.10, 7.59, -1.65)
+MECH CMD lookat -22.735 8.133 39.017 pos=(-22.74, 9.10, 33.50)
+MECH LOOKAT (-22.74, 8.13, 39.02) yaw=0.1 pitch=-23.2
+MECH CMD shot plunkett-chest-before pos=(-22.74, 9.06, 33.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-weggm78u\plunkett-chest-before.png
+MECH CMD cut ChestWood4 pos=(-22.74, 9.06, 33.50)
+Spell 1 hit ChestWood4 (Chest)
+MECH CUT ChestWood4 count=1
+MECH CMD wait 2.58 pos=(-22.74, 9.06, 33.50)
+MECH WAIT health=100 pos=(-22.74, 7.59, 33.50)
+Dropped item ChestWood4/0 (WCPlunkett) requested=(-22.735, 8.133, 39.017) placed=(-22.735, 8.133, 39.017)
+Dropped card ChestWood4/0 requested=(-22.737, 10.165, 37.289) placed=(-22.737, 10.165, 37.289)
+MECH CMD shot plunkett-spawn pos=(-22.74, 7.59, 33.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-weggm78u\plunkett-spawn.png
+MECH CMD save pos=(-22.74, 7.59, 33.50)
+Campaign checkpoint Grounds_Night.unr GState000
+MECH CMD wait .42 pos=(-22.74, 7.59, 33.50)
+MECH CMD shot plunkett-midair pos=(-22.74, 7.59, 33.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-weggm78u\plunkett-midair.png
+MECH CMD wait .85 pos=(-22.74, 7.59, 33.50)
+MECH WAIT health=100 pos=(-22.74, 7.59, 33.50)
+MECH CMD shot plunkett-floor pos=(-22.74, 7.59, 33.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-weggm78u\plunkett-floor.png
+MECH CMD stop pos=(-22.74, 7.59, 33.50)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

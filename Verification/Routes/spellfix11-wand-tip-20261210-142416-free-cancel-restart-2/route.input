@@ -1,0 +1,26 @@
+wait .60
+tp -59.18 -2.10 34.49
+wait .16
+lookat -59.18 -0.77 34.95
+wait .18
+wandstate
+aimhold
+wait .55
+wandstate
+shot tip-only-at-wand
+lookat -58.71 -0.75 34.95
+wait .35
+wandstate
+shot tip-after-turn
+aimrelease
+wait .28
+wandstate
+shot tip-after-cancel
+aimhold
+wait .16
+wandstate
+shot tip-restart
+aimrelease
+wait 3.12
+wandstate
+stop

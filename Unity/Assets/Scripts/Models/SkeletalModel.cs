@@ -20,7 +20,7 @@ namespace Hp2.Models
     public sealed class SkeletalModel
     {
         public MeshPoint[] Points, LocalPoints;
-        public MeshPoint Scale, Origin, BoundsMin;
+        public MeshPoint Scale, Origin, BoundsMin, BoundsMax;
         public int OriginPitch, OriginYaw, OriginRoll;
         public MeshWedge[] Wedges;
         public MeshFace[] Faces;
@@ -29,6 +29,8 @@ namespace Hp2.Models
         public MeshBone[] Bones;
         public MeshInfluence[] Influences;
         public int Animation;
+        internal int WeaponBone = -1;
+        internal MeshPoint WeaponOrigin, WeaponForward, WeaponUp;
 
         private static int Count(BinaryReader r, int stride)
         {
@@ -77,7 +79,8 @@ namespace Hp2.Models
                 if (p.Names[UnrealPackage.Compact(r)] != "None" || p.Names[UnrealPackage.Compact(r)] != "None")
                     throw new InvalidDataException("Unexpected mesh header");
                 result.BoundsMin = Vector(r);
-                Skip(r, 29); // remainder of UPrimitive box and sphere
+                result.BoundsMax = Vector(r);
+                Skip(r, 17); // validity byte and UPrimitive sphere
                 SkipLazy(r, export); // vertex frames
                 SkipLazy(r, export); // triangles
                 SkipLazy(r, export); // additional vertex stream
@@ -142,6 +145,15 @@ namespace Hp2.Models
                 result.LocalPoints = PointsArray(r);
                 r.ReadInt32(); // skeletal depth
                 result.Animation = UnrealPackage.Compact(r);
+                // v115 stores a skeletal weapon attachment as a bone index and FCoords.
+                if (r.BaseStream.Length - r.BaseStream.Position >= 52)
+                {
+                    result.WeaponBone = r.ReadInt32();
+                    result.WeaponOrigin = Vector(r);
+                    result.WeaponForward = Vector(r);
+                    Vector(r); // The second axis follows from the forward and up axes.
+                    result.WeaponUp = Vector(r);
+                }
                 result.Validate();
                 return result;
             }

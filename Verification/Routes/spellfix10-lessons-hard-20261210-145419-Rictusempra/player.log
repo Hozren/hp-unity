@@ -1,0 +1,233 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave10-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave10-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave10-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.072 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.331300 ms
+Campaign build 2026-12-10 14:08:45 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90
+BSP lighting: 4954 mapped surfaces, 1024x512 atlas, 268949 shadow bytes
+MOUNT limit=2.4511
+Can not play a disabled audio source
+Peeves Peeves1 loaded in Annoyance mode
+Spongify pads loaded: 9, destinations 9
+Opened campaign map Grandstaircase_hub.unr in GState020
+Diffindo obstacles loaded: 1
+MECH MAP Grandstaircase_hub.unr state=GState020
+MECH CMD wait 0.5 pos=(-121.09, 17.88, -9.60)
+NPC spawn CreatureGenerator5 CreatureGenerator5_GMaleHuf2_0 class=GMaleHuf2 at=(-146.464, 10.300, -18.598)
+Peeves Peeves1 AnnoyanceTaunt pos=(-9.191, 7.162, -9.990)
+Scene check Grandstaircase_hub #1 start levelStart_GrandStaircaseHub_GState020.int frame=3 time=0.35 state=GState020 playerCaptures=0
+Level-start cutscene levelStart_GrandStaircaseHub_GState020.int
+Scene check Grandstaircase_hub #2 start PrepareForGoToDADA2.int frame=3 time=0.35 state=GState020 playerCaptures=0
+Level-start cutscene PrepareForGoToDADA2.int
+Scene levelStart_GrandStaircaseHub_GState020.int waiting at line 4, cues 
+Scene check Grandstaircase_hub #2 finish PrepareForGoToDADA2.int frame=3 time=0.35 state=GState020 playerCaptures=0
+Music playing hogwarts_neutral_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+Scene levelStart_GrandStaircaseHub_GState020.int waiting at line 6, cues 
+Scene check Grandstaircase_hub #1 finish levelStart_GrandStaircaseHub_GState020.int frame=7 time=0.60 state=GState020 playerCaptures=0
+MECH CMD tp -212.54 39.50 -42.99 pos=(-121.09, 17.34, -9.60)
+MECH CMD trigger SpellLessonRictuTrigger pos=(-212.54, 39.50, -42.99)
+Started spell lesson SpellLessonRictuTrigger with 31 spline points
+MECH TRIGGER SpellLessonRictuTrigger
+MECH CMD wait 3.4 pos=(-212.54, 39.50, -42.99)
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+Mover Mover23 (MMBathroom_Bars) reached key 0 at (-185.32, 30.07, 40.64)
+Mover Mover24 (MMBathroom_Bars) reached key 0 at (-185.72, 31.70, 40.64)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+Mover Mover55 (charms) reached key 0 at (-163.37, 30.07, 24.38)
+Mover Mover56 (charms) reached key 0 at (-162.97, 31.70, 24.38)
+Mover Mover25 (Transfig) reached key 0 at (-179.63, 30.07, 24.38)
+Mover Mover51 (Transfig) reached key 0 at (-180.04, 31.70, 24.38)
+Pig Pig0 played Critters_sfx.Pig_snort01
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 AnnoyanceLeave pos=(-9.191, 7.162, -9.990)
+Spell lesson dialogue PC_Gil_DADARictaTeach_09 speaker ProfLockhart1 t=3.620 wait=6.884
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH CMD shot professor-line pos=(-212.54, 39.50, -42.99)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-lesson-vv3chc0c\professor-line.png
+MECH CMD wait 16.6 pos=(-212.54, 39.50, -42.99)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Peeves Peeves1 AnnoyanceFade pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 Defeated pos=(-9.191, 7.162, -9.990)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson dialogue PC_Gil_DADARictaTeach_08 speaker ProfLockhart1 t=10.520 wait=4.529
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson dialogue PC_Gil_DADARictaTeach_19 speaker ProfLockhart1 t=15.054 wait=5.757
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH CMD shot lesson-20s pos=(-212.54, 39.50, -42.99)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-lesson-vv3chc0c\lesson-20s.png
+MECH CMD wait 6.0 pos=(-212.54, 39.50, -42.99)
+Spell lesson dialogue PC_Gil_DADARictaTeach_20 speaker ProfLockhart1 t=20.821 wait=8.369
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH CMD shot lesson-26s pos=(-212.54, 39.50, -42.99)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-lesson-vv3chc0c\lesson-26s.png
+MECH CMD wait 6.0 pos=(-212.54, 39.50, -42.99)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson dialogue PC_Gil_DADARictaTeach_14 speaker ProfLockhart1 t=29.204 wait=2.209
+Spell lesson SpellLessonRictuTrigger round 1 requires 12 arrows
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson lap 1/1 duration=8.910 t=31.421
+Music playing sm_bur_playful_01_loopedit (loop=True, volume=0.00, isPlaying=True)
+Spell lesson arrow SpellLessonInterpolationPoint18 hit round=1 lap=1 elapsed=0.317
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson arrow SpellLessonInterpolationPoint19 hit round=1 lap=1 elapsed=0.633
+Spell lesson arrow SpellLessonInterpolationPoint20 hit round=1 lap=1 elapsed=0.933
+MECH CMD shot lesson-32s pos=(-212.54, 39.50, -42.99)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-lesson-vv3chc0c\lesson-32s.png
+MECH CMD wait 93 pos=(-212.54, 39.50, -42.99)
+Spell lesson arrow SpellLessonInterpolationPoint25 hit round=1 lap=1 elapsed=2.317
+Spell lesson arrow SpellLessonInterpolationPoint26 hit round=1 lap=1 elapsed=2.583
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson arrow SpellLessonInterpolationPoint27 hit round=1 lap=1 elapsed=2.883
+Spell lesson arrow SpellLessonInterpolationPoint32 hit round=1 lap=1 elapsed=4.450
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson arrow SpellLessonInterpolationPoint33 hit round=1 lap=1 elapsed=4.767
+Spell lesson arrow SpellLessonInterpolationPoint34 hit round=1 lap=1 elapsed=5.117
+Spell lesson arrow SpellLessonInterpolationPoint39 hit round=1 lap=1 elapsed=6.533
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson arrow SpellLessonInterpolationPoint40 hit round=1 lap=1 elapsed=6.784
+Spell lesson arrow SpellLessonInterpolationPoint41 hit round=1 lap=1 elapsed=7.067
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson dialogue PC_Gil_DADARictaTeach_00 speaker ProfLockhart1 t=40.338 wait=3.298
+Spell lesson SpellLessonRictuTrigger round 1: 12/12
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson dialogue PC_Gil_DADARictaTeach_01 speaker ProfLockhart1 t=43.638 wait=2.511
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson dialogue PC_Gil_DADARictaTeach_15 speaker ProfLockhart1 t=46.238 wait=2.220
+Spell lesson SpellLessonRictuTrigger round 2 requires 16 arrows
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson lap 2/1 duration=8.910 t=48.471
+Music playing sm_bur_playful_01_loopedit (loop=True, volume=0.00, isPlaying=True)
+Spell lesson arrow SpellLessonInterpolationPoint18 hit round=2 lap=1 elapsed=0.333
+Spell lesson arrow SpellLessonInterpolationPoint19 hit round=2 lap=1 elapsed=0.633
+Spell lesson arrow SpellLessonInterpolationPoint20 hit round=2 lap=1 elapsed=0.950
+Spell lesson arrow SpellLessonInterpolationPoint21 hit round=2 lap=1 elapsed=1.250
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson arrow SpellLessonInterpolationPoint25 hit round=2 lap=1 elapsed=2.317
+Spell lesson arrow SpellLessonInterpolationPoint26 hit round=2 lap=1 elapsed=2.583
+Spell lesson arrow SpellLessonInterpolationPoint27 hit round=2 lap=1 elapsed=2.883
+Spell lesson arrow SpellLessonInterpolationPoint28 hit round=2 lap=1 elapsed=3.217
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson arrow SpellLessonInterpolationPoint32 hit round=2 lap=1 elapsed=4.450
+Spell lesson arrow SpellLessonInterpolationPoint33 hit round=2 lap=1 elapsed=4.767
+Spell lesson arrow SpellLessonInterpolationPoint34 hit round=2 lap=1 elapsed=5.117
+Spell lesson arrow SpellLessonInterpolationPoint35 hit round=2 lap=1 elapsed=5.433
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson arrow SpellLessonInterpolationPoint39 hit round=2 lap=1 elapsed=6.533
+Spell lesson arrow SpellLessonInterpolationPoint40 hit round=2 lap=1 elapsed=6.783
+Spell lesson arrow SpellLessonInterpolationPoint41 hit round=2 lap=1 elapsed=7.050
+Spell lesson arrow SpellLessonInterpolationPoint42 hit round=2 lap=1 elapsed=7.384
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson dialogue PC_Gil_DADARictaTeach_00 speaker ProfLockhart1 t=57.388 wait=3.298
+Spell lesson SpellLessonRictuTrigger round 2: 16/16
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson dialogue PC_Gil_DADARictaTeach_02 speaker ProfLockhart1 t=60.688 wait=2.007
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson dialogue PC_Gil_DADARictaTeach_16 speaker ProfLockhart1 t=62.872 wait=2.684
+Spell lesson SpellLessonRictuTrigger round 3 requires 24 arrows
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson lap 3/1 duration=8.910 t=65.572
+Music playing sm_bur_playful_01_loopedit (loop=True, volume=0.00, isPlaying=True)
+Spell lesson arrow SpellLessonInterpolationPoint18 hit round=3 lap=1 elapsed=0.333
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson arrow SpellLessonInterpolationPoint19 hit round=3 lap=1 elapsed=0.633
+Spell lesson arrow SpellLessonInterpolationPoint20 hit round=3 lap=1 elapsed=0.933
+Spell lesson arrow SpellLessonInterpolationPoint21 hit round=3 lap=1 elapsed=1.250
+Spell lesson arrow SpellLessonInterpolationPoint22 hit round=3 lap=1 elapsed=1.567
+Spell lesson arrow SpellLessonInterpolationPoint23 hit round=3 lap=1 elapsed=1.817
+Spell lesson arrow SpellLessonInterpolationPoint25 hit round=3 lap=1 elapsed=2.333
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson arrow SpellLessonInterpolationPoint26 hit round=3 lap=1 elapsed=2.583
+Spell lesson arrow SpellLessonInterpolationPoint27 hit round=3 lap=1 elapsed=2.883
+Spell lesson arrow SpellLessonInterpolationPoint28 hit round=3 lap=1 elapsed=3.217
+Spell lesson arrow SpellLessonInterpolationPoint29 hit round=3 lap=1 elapsed=3.517
+Spell lesson arrow SpellLessonInterpolationPoint30 hit round=3 lap=1 elapsed=3.850
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson arrow SpellLessonInterpolationPoint32 hit round=3 lap=1 elapsed=4.450
+Spell lesson arrow SpellLessonInterpolationPoint33 hit round=3 lap=1 elapsed=4.767
+Spell lesson arrow SpellLessonInterpolationPoint34 hit round=3 lap=1 elapsed=5.117
+Spell lesson arrow SpellLessonInterpolationPoint35 hit round=3 lap=1 elapsed=5.433
+Spell lesson arrow SpellLessonInterpolationPoint36 hit round=3 lap=1 elapsed=5.733
+Spell lesson arrow SpellLessonInterpolationPoint37 hit round=3 lap=1 elapsed=6.067
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson arrow SpellLessonInterpolationPoint39 hit round=3 lap=1 elapsed=6.533
+Spell lesson arrow SpellLessonInterpolationPoint40 hit round=3 lap=1 elapsed=6.783
+Spell lesson arrow SpellLessonInterpolationPoint41 hit round=3 lap=1 elapsed=7.067
+Spell lesson arrow SpellLessonInterpolationPoint42 hit round=3 lap=1 elapsed=7.384
+Spell lesson arrow SpellLessonInterpolationPoint43 hit round=3 lap=1 elapsed=7.717
+Spell lesson arrow SpellLessonInterpolationPoint44 hit round=3 lap=1 elapsed=8.050
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson dialogue PC_Gil_DADARictaTeach_12 speaker ProfLockhart1 t=74.489 wait=7.780
+Spell lesson SpellLessonRictuTrigger round 3: 24/24
+Music playing sm_bur_PlayfulReward_01 (loop=True, volume=0.00, isPlaying=True)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson result fade t=82.272
+Spell lesson dialogue PC_Gil_DADARictaTeach_04 speaker ProfLockhart1 t=82.772 wait=2.295
+MECH WAIT health=100 pos=(-212.54, 39.50, -42.99)
+Spell lesson SpellLessonRictuTrigger learned 22, emitting EndSpellLesson
+Scene check Grandstaircase_hub #3 start 02080DADARictaEnd.int frame=5078 time=85.31 state=GState020 playerCaptures=0
+MECH CMD wait 0.3 pos=(-212.54, 39.50, -42.99)
+Scene 02080DADARictaEnd.int waiting at line 7, cues 
+Scene 02080DADARictaEnd.int waiting at line 9, cues 
+Scene 02080DADARictaEnd.int waiting at line 10, cues 
+Scene 02080DADARictaEnd.int waiting at line 11, cues 
+Scene 02080DADARictaEnd.int waiting at line 42, cues 
+Scene check Grandstaircase_hub #3 finish 02080DADARictaEnd.int frame=5689 time=95.52 state=GState030 playerCaptures=0
+BSP lighting: 4962 mapped surfaces, 512x1024 atlas, 183657 shadow bytes
+SmartStart SmartStart1 from Grandstaircase_hub at (-0.73, -18.29, 120.49)
+MOUNT limit=2.4511
+MECH CMD shot learned pos=(-0.73, -18.29, 120.49)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-lesson-vv3chc0c\learned.png
+MECH CMD wait 0.3 pos=(-0.73, -18.29, 120.49)
+MECH WAIT health=100 pos=(-0.73, -18.30, 120.49)
+Scene check Ch1Rictusempra #1 start Ch1RictuIntro.int frame=5691 time=95.87 state=GState030 playerCaptures=0
+Level-start cutscene Ch1RictuIntro.int
+Scene Ch1RictuIntro.int waiting at line 6, cues FirstTimeThread
+Scene Ch1RictuIntro.int waiting at line 8, cues FirstTimeThread
+Scene Ch1RictuIntro.int waiting at line 13, cues FirstTimeThread
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

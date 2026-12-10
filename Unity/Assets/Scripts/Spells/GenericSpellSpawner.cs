@@ -12,20 +12,24 @@ namespace Hp2.Spells
 {
     internal sealed class GenericSpellSpawner : MonoBehaviour, Hp2.Player.IMapCheckpoint
     {
+        private static readonly string[] ReleaseEffects = { "Spawn_flash_1", "Spawn_flash_2", "Spawn_flash_3" };
+        private static readonly bool VerifyEffects = Array.IndexOf(Environment.GetCommandLineArgs(), "--verify-scenes") >= 0;
         private GenericSpawnerData spec;
+        private ActorProperties properties;
         private CharacterModel model;
         private ContainerDrops drops;
         private MapSoundEffects sounds;
         private AudioSource audioSource;
+        private AudioSource batchAudioSource;
         private Func<string, bool> dispatch;
         private string spawnId;
         private Action unregister;
         private int lives, serial;
-        private bool busy;
+        private bool pendingHit;
         private string[] pending = Array.Empty<string>();
         private int nextItem;
         private float due;
-        private enum Phase { Idle, Opening, Ejecting, Closing }
+        private enum Phase { Idle, Opening, Ejecting, Closing, FinishingPreviousAnimation }
         private Phase phase;
 
         [Serializable]
@@ -35,12 +39,15 @@ namespace Hp2.Spells
             public Phase phase;
             public string[] pending;
             public float remaining;
-            public bool visible;
+            public bool visible, pendingHit;
+            // Older checkpoints can hold one pending Ecto contact.
+            public bool pendingEcto;
         }
 
         public string CaptureCheckpoint() => JsonUtility.ToJson(new Snapshot {
             lives = lives, serial = serial, nextItem = nextItem, phase = phase,
-            pending = pending, remaining = Mathf.Max(0, due - Time.time), visible = gameObject.activeSelf
+            pending = pending, remaining = Mathf.Max(0, due - Time.time), visible = gameObject.activeSelf,
+            pendingHit = pendingHit
         });
 
         public void RestoreCheckpoint(string json)
@@ -53,9 +60,10 @@ namespace Hp2.Spells
             pending = saved.pending ?? Array.Empty<string>();
             nextItem = Mathf.Clamp(saved.nextItem, 0, pending.Length);
             phase = saved.phase;
-            busy = phase != Phase.Idle;
+            pendingHit = (saved.pendingHit || saved.pendingEcto) && saved.visible;
             gameObject.SetActive(saved.visible);
-            if (busy && saved.visible)
+            if (pendingHit) return;
+            if (phase != Phase.Idle && saved.visible)
             {
                 due = Time.time + saved.remaining;
                 StartCoroutine(ResumeOpening());
@@ -104,8 +112,8 @@ namespace Hp2.Spells
                     placed.SetParent(root, false);
                     placed.SetPositionAndRotation(data.Position, data.Rotation);
                 }
-                var spawner = Attach(placed, drops, data.Spawner, dispatch, actor.Name);
-                spells.Register(actor, data, spawner.Hit, () => placed.position, spawner.CanHit);
+                var spawner = Attach(placed, drops, data, dispatch, actor.Name);
+                spawner.unregister = spells.RegisterSpawner(actor.Name, data, spawner);
             }
         }
 
@@ -113,18 +121,19 @@ namespace Hp2.Spells
             ActorProperties data, Func<string, bool> dispatch, string id)
         {
             if (!HasOutput(data)) return;
-            var spawner = Attach(host, drops, data.Spawner, dispatch, id);
-            spawner.unregister = spells.RegisterSpawned(host.name, data, spawner.Hit, () => host.position, spawner.CanHit);
+            var spawner = Attach(host, drops, data, dispatch, id);
+            spawner.unregister = spells.RegisterSpawner(host.name, data, spawner);
         }
 
         private static bool HasOutput(ActorProperties data) => data.Spawner != null &&
             !string.IsNullOrEmpty(data.Spawner.Classes[0]) && !data.Spawner.Classes[0].Equals("None", StringComparison.OrdinalIgnoreCase);
 
-        private static GenericSpellSpawner Attach(Transform host, ContainerDrops drops, GenericSpawnerData spec,
+        private static GenericSpellSpawner Attach(Transform host, ContainerDrops drops, ActorProperties properties,
             Func<string, bool> dispatch, string id)
         {
             var spawner = host.gameObject.AddComponent<GenericSpellSpawner>();
-            spawner.spec = spec;
+            spawner.properties = properties;
+            var spec = spawner.spec = properties.Spawner;
             spawner.lives = spec.Lives;
             spawner.model = host.GetComponentInChildren<CharacterModel>(true);
             spawner.drops = drops;
@@ -138,28 +147,51 @@ namespace Hp2.Spells
             return spawner;
         }
 
-        private bool CanHit() => this && isActiveAndEnabled && !busy && lives > 0;
+        // GotoState only schedules Begin; the original clears vulnerability when Begin executes.
+        internal byte VulnerableSpell =>
+            phase == Phase.Idle && lives > 0 ? properties.VulnerableToSpell : (byte)0;
 
-        private void OnDestroy() => unregister?.Invoke();
-
-        private bool Hit(double now)
+        internal bool EctoContact(Ray ray, float radius, float halfHeight, float limit, out float distance)
         {
-            if (busy || lives <= 0) return false;
-            lives--;
-            busy = true;
-            pending = PlanItems();
-            nextItem = 0;
-            phase = Phase.Opening;
-            due = Time.time;
-            if (!string.IsNullOrEmpty(spec.Opening) && spec.Opening != "None")
-            {
-                sounds?.PlayAt(audioSource, spec.OpeningSound);
-                model?.PlaySequence(spec.Opening, holdAtEnd: true);
-                due += Mathf.Max(spec.BaseDelay, model ? model.SequenceDuration(spec.Opening) : 0f);
-            }
-            StartCoroutine(ContinueOpening());
+            distance = 0f;
+            return isActiveAndEnabled && properties.CollideActors &&
+                ActorCollision.IntersectsCylinder(ray, transform.position, properties.CollisionRadius + radius,
+                    properties.CollisionHeight + halfHeight, limit, out distance);
+        }
+
+        internal void ReceiveEcto() => QueueHit();
+
+        internal bool ReceiveSpell(byte spell)
+        {
+            if (!isActiveAndEnabled || spell is not (1 or 4 or 13 or 19 or 20 or 21 or 22)) return false;
+            QueueHit();
             return true;
         }
+
+        private void QueueHit()
+        {
+            // Re-entering stateHitBySpell cancels the old wait. Contacts before the state
+            // executes share one Begin, while previously ejected items keep their serials.
+            StopAllCoroutines();
+            pendingHit = true;
+            if (properties.SpellCausesTrigger && !string.IsNullOrEmpty(properties.Event) && properties.Event != "None")
+                dispatch(properties.Event);
+        }
+
+        private void Update()
+        {
+            if (!pendingHit) return;
+            pendingHit = false;
+            if (lives > 0) lives--;
+            pending = PlanItems();
+            nextItem = 0;
+            phase = Phase.FinishingPreviousAnimation;
+            // The original Begin calls FinishAnim before starting an opening, including on re-entry.
+            if (model) model.FinishSpeechLoop(model.PlaybackVersion);
+            StartCoroutine(ContinueOpening());
+        }
+
+        private void OnDestroy() => unregister?.Invoke();
 
         private string[] PlanItems()
         {
@@ -176,7 +208,8 @@ namespace Hp2.Spells
             {
                 int minimum = Mathf.Max(0, spec.Minimum);
                 int maximum = Mathf.Max(minimum, spec.Maximum);
-                int count = Random.Range(minimum, maximum + 1);
+                // Native RandRange returns a float before the reward count is truncated.
+                int count = minimum < maximum ? (int)(minimum + (maximum - minimum) * Random.value) : minimum;
                 for (int i = 0; classes > 0 && i < count; i++) items.Add(spec.Classes[Random.Range(0, classes)]);
             }
             return items.ToArray();
@@ -184,11 +217,28 @@ namespace Hp2.Spells
 
         private IEnumerator ContinueOpening()
         {
+            if (phase == Phase.FinishingPreviousAnimation)
+            {
+                while (model && model.ActiveOneShot != null) yield return null;
+                phase = Phase.Opening;
+                due = Time.time;
+                if (!string.IsNullOrEmpty(spec.Opening) && spec.Opening != "None")
+                {
+                    PlaySound(spec.OpeningSound, "opening");
+                    model?.PlaySequence(spec.Opening, holdAtEnd: true);
+                    due += Mathf.Max(spec.BaseDelay, model ? model.SequenceDuration(spec.Opening) : 0f);
+                    if (due <= Time.time) yield return null;
+                }
+            }
             if (phase == Phase.Opening)
             {
                 while (Time.time < due) yield return null;
+                if (!string.IsNullOrEmpty(spec.BaseParticles) && spec.BaseParticles != "None")
+                    PlayEffect(spec.BaseParticles, OutputOrigin(), "base");
                 phase = Phase.Ejecting;
                 due = Time.time + spec.Delay;
+                // Sleep(0) in the original still defers each scheduled release to another state tick.
+                if (nextItem < pending.Length && spec.Delay <= 0f) yield return null;
             }
             if (phase == Phase.Ejecting)
             {
@@ -197,36 +247,70 @@ namespace Hp2.Spells
                     while (Time.time < due) yield return null;
                     Spawn(pending[nextItem++]);
                     due = Time.time + spec.Delay;
+                    if (nextItem < pending.Length && spec.Delay <= 0f) yield return null;
                 }
-                sounds?.PlayAt(audioSource, spec.SpawnSound);
+                PlaySound(spec.SpawnSound, "spawning", detached: lives <= 0 && spec.DestroyOnEnd);
                 phase = Phase.Closing;
                 due = Time.time;
                 if (lives > 0)
                 {
-                    sounds?.PlayAt(audioSource, spec.ClosingSound);
+                    if (!string.IsNullOrEmpty(spec.Closing) && spec.Closing != "None")
+                        PlaySound(spec.ClosingSound, "closing");
                     if (model && model.PlaySequence(spec.Closing, holdAtEnd: true)) due += model.SequenceDuration(spec.Closing);
                 }
-                else if (!string.IsNullOrEmpty(spec.Event) && spec.Event != "None") dispatch(spec.Event);
+                else if (!string.IsNullOrEmpty(spec.Event) && spec.Event != "None")
+                {
+                    dispatch(spec.Event);
+                    if (pendingHit) yield break;
+                }
             }
             while (Time.time < due) yield return null;
             model?.SetIdle(lives > 0 ? spec.Start : spec.End);
-            busy = false;
             phase = Phase.Idle;
             if (lives <= 0 && spec.DestroyOnEnd) gameObject.SetActive(false);
+        }
+
+        private Vector3 OutputOrigin()
+        {
+            if (model && model.Bones != null && !string.IsNullOrEmpty(spec.Bone))
+                foreach (var bone in model.Bones)
+                    if (bone && string.Equals(bone.name, spec.Bone, StringComparison.OrdinalIgnoreCase))
+                        return bone.position;
+            return transform.position + transform.rotation * spec.StartPoint;
+        }
+
+        private void PlaySound(string key, string stage, bool detached = false)
+        {
+            if (key == null || !sounds) return;
+
+            // Native NoteDestroy keeps a regular one-shot at its last world position.
+            AudioSource voice;
+            if (detached)
+                voice = sounds.PlayActorOneShotAt(transform.position, key);
+            else
+            {
+                if (!batchAudioSource) batchAudioSource = MapSoundEffects.CreateActorSoundSource(gameObject);
+                voice = sounds.PlayAt(batchAudioSource, key) ? batchAudioSource : null;
+            }
+            if (voice && VerifyEffects)
+                Debug.Log($"GenericSpawner sound {spawnId} {stage} {key} frame={Time.frameCount} detached={detached} " +
+                    $"origin={voice.transform.position.ToString("F3")} range={voice.maxDistance:F3}");
+        }
+
+        private void PlayEffect(string name, Vector3 origin, string cue)
+        {
+            // Native Spawn uses this actor's rotation when the script omits that argument.
+            var effect = drops.SpawnEffect(name, origin, transform.rotation);
+            if (effect && VerifyEffects)
+                Debug.Log($"GenericSpawner FX {spawnId} {cue} {name} origin={effect.position.ToString("F3")} time={Time.time:F3} frame={Time.frameCount} forward={effect.forward.ToString("F3")}");
         }
 
         private void Spawn(string type)
         {
             if (string.IsNullOrEmpty(type) || type == "None") return;
-            Vector3 origin = transform.position + transform.rotation * spec.StartPoint;
-            if (model && model.Bones != null && !string.IsNullOrEmpty(spec.Bone))
-                foreach (var bone in model.Bones)
-                    if (bone && string.Equals(bone.name, spec.Bone, StringComparison.OrdinalIgnoreCase))
-                    {
-                        origin = bone.position;
-                        break;
-                    }
-            var body = drops.Spawn(type, spawnId + "/" + serial++, origin, transform.rotation, false, out _,
+            Vector3 origin = OutputOrigin();
+            string id = spawnId + "/" + serial++;
+            var body = drops.Spawn(type, id, origin, transform.rotation, false, out _,
                 sourcePosition: transform.position);
             if (!body) return;
             Vector3 front = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
@@ -236,6 +320,7 @@ namespace Hp2.Spells
             if (!body.isKinematic)
                 body.linearVelocity = spec.Velocity != Vector3.zero ? spec.Velocity :
                     (horizontal * Random.Range(50f,100f) + Vector3.up * Random.Range(100f,200f)) * .0254f;
+            PlayEffect(ReleaseEffects[Random.Range(0, ReleaseEffects.Length)], origin, id);
             sounds?.PlayAt(audioSource, "Magic_sfx.spawn_bean0" + Random.Range(1, 4));
         }
     }

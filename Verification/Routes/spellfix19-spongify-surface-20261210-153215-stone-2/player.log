@@ -1,0 +1,68 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.065 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.435800 ms
+Campaign build 2026-12-10 15:32:07 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 2827 mapped surfaces, 512x1024 atlas, 154264 shadow bytes
+SmartStart SmartStart3 from Grounds_Night at (-160.98, -18.94, -174.88)
+MOUNT limit=2.4511
+Spongify pads loaded: 12, destinations 12
+Imps loaded: 3
+Small spiders loaded: 0 placed, 5 spawners
+Forest spiders loaded: placed=10 spawners=0 vuln=22
+Loaded campaign slot 6: Adv8Forest.unr
+Diffindo obstacles loaded: 29
+MECH MAP Adv8Forest.unr state=GState150
+MECH CMD wait .80 pos=(-121.26, -19.41, -141.05)
+Spongify landing cue=FootSteps.HAR_landing_stone texture=FF_SpongifyRock gain=0.033 played=True position=(-121.260, -19.468, -141.046)
+Spongify bounce SpongifyPad9 toward AbyssJumpA in 2.00s, velocity=(9.055, 18.648, 6.595), gravity=-13.005
+MECH CMD pos pos=(-117.49, -12.83, -138.30)
+MECH POS (-117.487, -12.827, -138.298) ground=False
+MECH CMD spongifypads SpongifyPad9 pos=(-117.49, -12.83, -138.30)
+MECH SPONGIFY SpongifyPad9 phase=Enabled waiting=False yaw=53.931 target=53.931 remaining=28.427 y=-20.476 sheet=True previousYaw=0 sheetY=-20.4760418 raisedY=-20.4760418
+MECH CMD shot abyss-stone-first-bounce pos=(-117.49, -12.83, -138.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ut5espdw\abyss-stone-first-bounce.png
+MECH CMD wait .50 pos=(-117.49, -12.83, -138.30)
+MECH CMD pos pos=(-112.81, -7.73, -134.89)
+MECH POS (-112.809, -7.728, -134.890) ground=False
+MECH CMD shot abyss-stone-mid-flight pos=(-112.81, -7.73, -134.89)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ut5espdw\abyss-stone-mid-flight.png
+MECH CMD wait 1.15 pos=(-112.81, -7.73, -134.89)
+MECH WAIT health=100 pos=(-107.38, -6.16, -130.93)
+Forest spider SpiderLarge10 woke (group BoulderLad, tag LogBridgeAttack)
+Spongify landing cue=FootSteps.HAR_landing_stone texture=None gain=1.793 played=True position=(-102.546, -8.673, -127.415)
+MECH CMD pos pos=(-102.42, -8.70, -127.32)
+MECH POS (-102.420, -8.702, -127.323) ground=True
+MECH CMD shot abyss-stone-after-flight pos=(-102.42, -8.70, -127.32)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ut5espdw\abyss-stone-after-flight.png
+MECH CMD stop pos=(-102.42, -8.70, -127.32)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

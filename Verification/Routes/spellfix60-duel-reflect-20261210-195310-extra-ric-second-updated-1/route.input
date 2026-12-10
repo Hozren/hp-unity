@@ -1,0 +1,31 @@
+wait .8
+pos
+trigger DuelTrigger
+wait .12
+duelselect 1
+aimhold
+wait .37
+duelstate
+shot charged
+aimrelease
+wait .28
+duelstate
+shot outbound
+wait .26
+duelselect 3
+wait .49
+duelstate
+shot rival-guard
+aimhold
+wait .10
+aimrelease
+wait .25
+duelstate
+shot harry-guard
+wait .63
+duelstate
+shot twice-reflected
+wait .51
+duelstate
+shot impact
+stop

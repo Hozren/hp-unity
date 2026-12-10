@@ -1,0 +1,25 @@
+wait .65
+learn 22
+trigger CritterBucketsMove
+wait 4.3
+crabs
+tp -75.700 -11.750 -2.321
+wait 1.15
+pos
+crabs
+targets firecrabSmall1
+lookat -77.273 -12.150 -.833
+wait .27
+shot before
+aimhold
+wait .32
+wandstate
+shot held
+aimrelease
+wait .86
+wandstate
+shot reaction
+crabs
+save
+wait .18
+stop

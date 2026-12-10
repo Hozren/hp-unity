@@ -1,0 +1,33 @@
+wait .46
+pos
+lookat -15.854 -127.130 -38.486
+wait .24
+lookat -15.854 -127.130 -38.486
+aimhold
+wait .38
+wandstate
+shot extended-resumed
+aimrelease
+wait 2.20
+wandstate
+shot long-cast-hit
+tp -15.850 -148.510 3.067
+wait .22
+pos
+shot hall-stop
+tp -14.6 -130.695 -34.960
+wait .40
+pos
+targets DiffindoVines5
+lookat -15.770 -136.849 -18.960
+wait .24
+lookat -15.770 -136.849 -18.960
+aimhold
+wait .42
+wandstate
+shot after-stop
+aimrelease
+wait .20
+save
+stop
+

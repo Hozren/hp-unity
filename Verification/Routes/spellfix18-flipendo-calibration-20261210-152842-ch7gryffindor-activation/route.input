@@ -1,0 +1,25 @@
+wait .65
+pos
+learn 13
+targets spellTrigger4
+lookat -1.689 41.5036 2.7146
+aimhold
+wait .40
+wandstate
+shot ch7-before-enable
+aimrelease
+wait 1.10
+wandstate
+trigger spellturnon1
+lookat -1.689 41.5036 2.7146
+aimhold
+wait .40
+wandstate
+shot ch7-after-enable
+aimrelease
+wait 1.15
+shot ch7-after-release
+wandstate
+wait 5
+pos
+stop

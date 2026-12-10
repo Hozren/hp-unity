@@ -19,6 +19,8 @@ namespace Hp2.Spells
         {
             public string name;
             public float remaining, pulse, yaw;
+            public float previousYaw;
+            public bool hasPreviousYaw;
             public bool waiting, raisedWhenDisabled;
             public Phase phase;
         }
@@ -32,15 +34,24 @@ namespace Hp2.Spells
             public float gravity, targetYaw, waitingYaw;
             public State state;
             public Transform view, sheet, particles;
-            public AudioSource sound;
+            public Renderer sheetRenderer;
+            public AudioSource speaker;
         }
 
         private readonly List<Pad> pads = new List<Pad>();
+        private readonly List<Pad> contacts = new List<Pad>();
+        private Pad queuedPad;
         private MapSoundEffects sounds;
         private MapParticleEffects effects;
+        private CharacterController player;
+        private AudioListener listener;
         private UnrealPackage models;
         private PackageExport mesh;
         private PlacedModelDefaults.Settings sheetDefaults;
+        private ActorProperties sheetLighting;
+
+        private const float UnitsToMetres = .0254f;
+        private const float SoundRadius = 1600f * UnitsToMetres;
 
         internal static SpongifyPads Install(UnrealPackage map, Transform root, SpellInteraction spells, string state)
         {
@@ -54,8 +65,15 @@ namespace Hp2.Spells
             var system = Path.Combine(Directory.GetParent(Path.GetDirectoryName(map.Path)).FullName, "System");
             host.models = UnrealPackage.Open(Path.Combine(system, "HPModels.u"));
             var classes = UnrealPackage.Open(Path.Combine(system, "hgame.u"));
+            var engine = UnrealPackage.Open(Path.Combine(system, "Engine.u"));
             new ClassModelCatalog(classes, host.models).TryFind("SpongifySheet", out host.mesh);
-            host.sheetDefaults = new PlacedModelDefaults(classes, host.models).Get("HGame", "SpongifySheet");
+            host.sheetDefaults = new PlacedModelDefaults(classes, host.models, engine).Get("HGame", "SpongifySheet");
+            int sheetClass = Array.FindIndex(classes.Exports, item => item.ClassIndex == 0 && item.Name == "SpongifySheet");
+            host.sheetLighting = settings.Resolve(classes, sheetClass + 1);
+            var scene = root.GetComponent<MapSceneContents>();
+            host.player = scene.Player;
+            host.sounds = root.GetComponent<MapSoundEffects>();
+            host.effects = root.GetComponent<MapParticleEffects>();
             var targets = new Dictionary<string,Vector3>(StringComparer.OrdinalIgnoreCase);
             ActorProperties level = null;
             foreach (var a in actors)
@@ -64,7 +82,7 @@ namespace Hp2.Spells
                 if (map.ClassName(a) == "LevelInfo") level = settings.Read(a);
                 if (!string.IsNullOrEmpty(p.Tag) && !targets.ContainsKey(p.Tag)) targets[p.Tag] = p.Position;
             }
-            var bsp = root.GetComponent<MapSceneContents>().Bsp;
+            var bsp = scene.Bsp;
             foreach (var a in pads)
             {
                 var p = settings.Read(a);
@@ -81,9 +99,6 @@ namespace Hp2.Spells
                 pad.view = new GameObject(a.Name).transform;
                 pad.view.SetParent(root,false);
                 SetPose(pad);
-                pad.sound=pad.view.gameObject.AddComponent<AudioSource>();
-                pad.sound.playOnAwake=false;
-                pad.sound.spatialBlend=1;
                 p.ProjTarget=true;
                 p.CollideActors=true;
                 p.VulnerableToSpell=21;
@@ -98,20 +113,18 @@ namespace Hp2.Spells
         private bool Enable(Pad pad)
         {
             if (pad.state.waiting || pad.state.phase != Phase.Inactive) return false;
-            pad.state.phase=Phase.TurningOn;
+            PlayPadSound(pad, "Magic_sfx.SPN_activate");
+            BeginTurn(pad, Phase.TurningOn, pad.targetYaw);
             pad.state.raisedWhenDisabled=false;
             pad.state.remaining=pad.properties.PadEnabledTime;
             Show(pad);
             SetPose(pad);
-            sounds?.PlayAt(pad.sound,"Magic_sfx.SPN_activate");
             Debug.Log($"Spongify enabled {pad.name} for {pad.state.remaining:F2}s at {pad.properties.Position}");
             return true;
         }
 
         private void Show(Pad pad)
         {
-            if (!sounds) sounds=GetComponent<MapSoundEffects>();
-            if (!effects) effects=GetComponent<MapParticleEffects>();
             var p=pad.properties;
             if (!pad.sheet && mesh!=null)
             {
@@ -123,7 +136,9 @@ namespace Hp2.Spells
                 if (!visual.SetIdle(sheetDefaults.AnimSequence)) visual.SetIdle("Idle");
                 visual.AuthoredPlacement = true;
                 ApplyPulse(pad);
-                GetComponent<WorldLights>()?.RegisterModel(visual,pad.sheet,p);
+                GetComponent<WorldCharacterModels>()?.DressModel(visual, sheetDefaults, sheetLighting);
+                pad.sheetRenderer = visual.Renderer;
+                GetComponent<WorldLights>()?.RegisterModel(visual, pad.sheet, sheetLighting);
             }
             if (!pad.particles && effects)
             {
@@ -144,13 +159,29 @@ namespace Hp2.Spells
             SetPose(pad);
             if (pad.sheet)
             {
+                GetComponent<WorldLights>()?.UnregisterRenderer(pad.sheetRenderer);
                 pad.sheet.gameObject.SetActive(false);
-                pad.sheet.SetParent(null,true);
                 Destroy(pad.sheet.gameObject);
             }
             if (pad.particles) pad.particles.GetComponent<OriginalParticleEmitter>().Shutdown();
             pad.sheet=pad.particles=null;
+            pad.sheetRenderer=null;
             pad.state.remaining=pad.state.pulse=0;
+            pad.state.hasPreviousYaw=false;
+        }
+
+        private void PlayPadSound(Pad pad, string cue)
+        {
+            if (!sounds || !player) return;
+            if (!listener || !listener.isActiveAndEnabled)
+                listener = Array.Find(GetComponentsInChildren<AudioListener>(true), item => item.isActiveAndEnabled);
+            Vector3 listenerPosition = listener ? listener.transform.position : player.bounds.center;
+            float distanceSquared = (listenerPosition - pad.view.position).sqrMagnitude;
+            if (distanceSquared >= SoundRadius * SoundRadius / 1.3f) return;
+
+            // PlayerPawn dispatches in-range sounds even across BSP. SLOT_None gives each cue its own voice.
+            if (!pad.speaker) pad.speaker = MapSoundEffects.CreateActorSoundSource(pad.view.gameObject);
+            sounds.PlayMixedOneShot(pad.speaker, cue, 2f);
         }
 
         internal bool Trigger(string tag)
@@ -166,37 +197,73 @@ namespace Hp2.Spells
             return handled;
         }
 
-        internal bool TryBounce(CharacterController controller,out Vector3 velocity,out float gravity)
+        internal void UpdateContacts(CharacterController controller)
         {
-            foreach(var pad in pads)
+            Vector3 center = controller.bounds.center;
+            float radius = controller.radius;
+            float halfHeight = controller.height * .5f;
+            for (int i = contacts.Count - 1; i >= 0; i--)
             {
-                if(pad.state.phase==Phase.Inactive || !TriggerVolume.Overlaps(pad.properties,controller.bounds.center,controller.radius,controller.height*.5f)) continue;
-                var p=pad.properties;
-                gravity=pad.gravity;
-                float time=Mathf.Max(.0001f,p.PadTime);
-                velocity=pad.destination.HasValue ? (pad.destination.Value-p.Position)/time-Vector3.up*(.5f*gravity*time) : p.PadDirection*p.PadSpeed;
-                pad.state.pulse=1;
-                ApplyPulse(pad);
-                sounds?.PlayAt(pad.sound,"Magic_sfx.SPN_bounce_on");
-                Debug.Log($"Spongify bounce {pad.name} toward {p.Event} in {time:F2}s, velocity={velocity:F3}, gravity={gravity:F3}");
+                if (!TriggerVolume.Overlaps(contacts[i].properties, center, radius, halfHeight)) contacts.RemoveAt(i);
+            }
+            foreach (var pad in pads)
+                if (!contacts.Contains(pad) && TriggerVolume.Overlaps(pad.properties, center, radius, halfHeight))
+                    contacts.Add(pad);
+        }
+
+        internal bool QueueLanding()
+        {
+            for (int i = contacts.Count - 1; i >= 0; i--)
+            {
+                var pad = contacts[i];
+                if (pad.state.phase == Phase.Inactive) continue;
+                queuedPad = pad;
                 return true;
             }
-            velocity=Vector3.zero;
-            gravity=0;
             return false;
+        }
+
+        internal bool HasQueuedBounce => queuedPad != null;
+        internal bool CanConsumeBounce => queuedPad != null && queuedPad.state.phase != Phase.Inactive;
+
+        internal void ResetContacts()
+        {
+            contacts.Clear();
+            queuedPad = null;
+        }
+
+        internal bool ConsumeBounce(out Vector3 velocity, out float gravity)
+        {
+            var pad = queuedPad;
+            velocity = Vector3.zero;
+            gravity = 0f;
+            if (pad == null || pad.state.phase == Phase.Inactive) return false;
+            queuedPad = null;
+            var p = pad.properties;
+            gravity = pad.gravity;
+            float time = Mathf.Max(.0001f,p.PadTime);
+            velocity = pad.destination.HasValue ? (pad.destination.Value-p.Position)/time-Vector3.up*(.5f*gravity*time) : p.PadDirection*p.PadSpeed;
+            pad.state.pulse = 1f;
+            ApplyPulse(pad);
+            PlayPadSound(pad, "Magic_sfx.SPN_bounce_on");
+            Debug.Log($"Spongify bounce {pad.name} toward {p.Event} in {time:F2}s, velocity={velocity:F3}, gravity={gravity:F3}");
+            return true;
         }
 
         private void Update()
         {
+            float delta = Time.deltaTime;
+            if (delta <= 0f) return;
             foreach(var pad in pads)
             {
                 var state = pad.state;
                 if (state.phase == Phase.Inactive) continue;
-                float delta = Time.deltaTime;
+                float oldYaw = state.yaw;
                 var before = state.phase;
                 if (before == Phase.TurningOn)
                 {
-                    bool settled=AtYaw(state.yaw,pad.targetYaw);
+                    bool settled = SampleSettledRotation(state, pad.targetYaw) && pad.sheet &&
+                        pad.sheet.position.y == RaisedY(pad);
                     state.yaw=ActorProperties.StepYaw(state.yaw,pad.targetYaw,pad.properties.YawRate,delta);
                     if (settled) state.phase=Phase.Enabled;
                 }
@@ -204,10 +271,11 @@ namespace Hp2.Spells
                 {
                     state.remaining-=delta;
                     if (state.remaining<0f) state.phase=Phase.TurningOff;
+                    else state.yaw=ActorProperties.StepYaw(state.yaw,pad.targetYaw,pad.properties.YawRate,delta);
                 }
                 else
                 {
-                    bool settled=AtYaw(state.yaw,0f);
+                    bool settled=SampleSettledRotation(state, 0f);
                     state.yaw=ActorProperties.StepYaw(state.yaw,0f,pad.properties.YawRate,delta);
                     if (settled)
                     {
@@ -215,7 +283,7 @@ namespace Hp2.Spells
                         continue;
                     }
                 }
-                if (before != Phase.Enabled || state.phase == Phase.TurningOff) SetPose(pad);
+                if (before != Phase.Enabled || state.phase == Phase.TurningOff || oldYaw != state.yaw) SetPose(pad);
                 state.pulse=StepPulse(state.pulse,sheetDefaults.DrawScale,delta);
                 ApplyPulse(pad);
             }
@@ -225,17 +293,35 @@ namespace Hp2.Spells
         {
             Vector3 position = pad.origin;
             if (pad.state.phase == Phase.TurningOn || pad.state.phase == Phase.Enabled || pad.state.raisedWhenDisabled)
-                position.y += pad.properties.PadRaise;
+                position.y = RaisedY(pad);
             var rotation = Quaternion.Euler(0f,pad.state.yaw,0f);
             pad.properties.Position=position;
             pad.properties.Rotation=rotation;
             pad.view.SetPositionAndRotation(position,rotation);
         }
 
-        private static bool AtYaw(float from, float to) => Mathf.Abs(Mathf.DeltaAngle(from,to)) < .005f;
+        // Match the precision of Transform.position when Mono evaluates float expressions as doubles.
+        private static float RaisedY(Pad pad) => (float)(pad.origin.y + pad.properties.PadRaise);
+
+        private static void BeginTurn(Pad pad, Phase phase, float requestedYaw)
+        {
+            pad.state.phase = phase;
+            pad.state.previousYaw = requestedYaw;
+            pad.state.hasPreviousYaw = true;
+        }
+
+        private static bool SampleSettledRotation(State state, float requestedYaw)
+        {
+            float previous = state.hasPreviousYaw ? state.previousYaw : requestedYaw;
+            state.previousYaw = state.yaw;
+            state.hasPreviousYaw = true;
+            // The native state remembers the 16-bit rotator sampled before physics.
+            const float rotatorUnits = 65536f / 360f;
+            return ((Mathf.RoundToInt(previous * rotatorUnits) - Mathf.RoundToInt(state.yaw * rotatorUnits)) & 65535) == 0;
+        }
 
         internal static float StepPulse(float pulse, float baseScale, float delta) =>
-            baseScale > 0 ? Mathf.Max(0f,pulse-4f*delta/baseScale) : 0f;
+            baseScale > 0f && pulse > 0f ? pulse - 4f * delta / baseScale : 0f;
 
         private void ApplyPulse(Pad pad)
         {
@@ -248,7 +334,9 @@ namespace Hp2.Spells
                 if (pad.name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
                     Debug.Log($"MECH SPONGIFY {pad.name} phase={pad.state.phase} waiting={pad.state.waiting}" +
                               $" yaw={pad.state.yaw:F3} target={pad.targetYaw:F3} remaining={pad.state.remaining:F3}" +
-                              $" y={pad.view.position.y:F3} sheet={pad.sheet != null}");
+                              $" y={pad.view.position.y:F3} sheet={pad.sheet != null}" +
+                              $" previousYaw={pad.state.previousYaw:R} sheetY={(pad.sheet ? pad.sheet.position.y : float.NaN):R}" +
+                              $" raisedY={RaisedY(pad):R}");
         }
 
         public string CaptureCheckpoint()=>JsonUtility.ToJson(new Snapshot{pads=pads.ConvertAll(p=>p.state).ToArray()});
@@ -256,6 +344,7 @@ namespace Hp2.Spells
         {
             var saved=JsonUtility.FromJson<Snapshot>(json);
             if(saved?.pads==null) return;
+            ResetContacts();
             foreach(var state in saved.pads)
             {
                 var pad=pads.Find(p=>p.name==state.name);
@@ -275,5 +364,6 @@ namespace Hp2.Spells
                 if (state.phase!=Phase.Inactive) Show(pad);
             }
         }
+
     }
 }

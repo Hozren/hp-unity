@@ -1,0 +1,92 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave130-duel-volume-old/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave130-duel-volume-old/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave130-duel-volume-old/Campaign_Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.098 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.204900 ms
+Campaign build 2026-12-10 23:19:40 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 252 mapped surfaces, 256x256 atlas, 35540 shadow bytes
+MOUNT limit=2.4511
+Loaded campaign slot 6: Duel08.unr
+MECH MAP Duel08.unr state=GState000
+MECH CMD wait .8 pos=(-21.56, -8.55, 46.35)
+MECH CMD pos pos=(-21.56, -8.67, 46.35)
+MECH POS (-21.560, -8.667, 46.350) ground=True
+MECH CMD trigger DuelTrigger pos=(-21.56, -8.67, 46.35)
+Duel camera started, horizontal FOV 50, distance 5.08
+Duel started: intellect=0.8, charge=1, speeds=12.7/10.16, saved health=100, Harry=(-21.56, -8.67, 46.35), opponent=(-21.21, -8.44, 58.01)
+MECH TRIGGER DuelTrigger
+MECH CMD wait .12 pos=(-21.56, -8.67, 46.35)
+MECH CMD duelselect 1 pos=(-21.56, -8.67, 46.35)
+MECH CMD aimhold pos=(-21.56, -8.67, 46.35)
+MECH CMD wait .37 pos=(-21.56, -8.67, 46.35)
+MECH CMD duelstate pos=(-21.56, -8.67, 46.35)
+MECH DUEL spell=1 charge=0.382 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=False charging=True castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.442, 58.010) harry=(-21.560, -8.667, 46.350)
+MECH CMD aimrelease pos=(-21.56, -8.67, 46.35)
+Duel shot Harry 25 charge=0.39
+MECH CMD wait .22 pos=(-21.56, -8.67, 46.35)
+MECH CMD duelstate pos=(-21.56, -8.67, 46.35)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=True charging=False castHeld=False launches=1 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.442, 58.010) harry=(-21.560, -8.667, 46.350)
+MECH CMD wait .54 pos=(-21.56, -8.67, 46.35)
+MECH WAIT health=100 pos=(-21.56, -8.67, 46.35)
+MECH CMD duelstate pos=(-21.56, -8.67, 46.35)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Reflect rivalFlash=False casting=True charging=False castHeld=False launches=1 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.442, 58.010) harry=(-21.560, -8.667, 46.350)
+MECH CMD wait .52 pos=(-21.56, -8.67, 46.35)
+Duel volume 282 spell=25 caster=Harry kind=participant stopUU=0.889745 stepUU=1.610151 bare=True bareUU=0.889745 expanded=True expandedUU=0.000000 shellRejected=False actorTraceUU=3.610151 pointUU=Infinity sweepUU=Infinity origin=(-21.571310, -8.535254, 57.880260) direction=(-0.052087, -0.078498, 0.995553)
+Duel spell reflected by opponent: spell=25, charge=0.850, speed=15.875, direction=(0.001, -0.011, -1.000), lifetime=8.000
+MECH CMD duelstate pos=(-21.56, -8.67, 46.35)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Reflect rivalFlash=True casting=True charging=False castHeld=False launches=1 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.442, 58.010) harry=(-21.560, -8.667, 46.350)
+MECH CMD wait .65 pos=(-21.56, -8.67, 46.35)
+Duel volume 282 spell=25 caster=opponent kind=participant stopUU=0.248882 stepUU=1.515065 bare=True bareUU=0.248882 expanded=True expandedUU=0.000000 shellRejected=False actorTraceUU=3.515065 pointUU=Infinity sweepUU=Infinity origin=(-21.561640, -8.664579, 46.737320) direction=(0.000982, -0.011407, -0.999934)
+Duel impact 25: Harry=75, opponent=100, damage=25
+MECH CMD duelstate pos=(-21.56, -8.67, 46.35)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=True flash=0.000 trackedShields=0 rivalAction=Reflect rivalFlash=False casting=False charging=False castHeld=False launches=1 stunRemaining=1.381 playerRictus=True rivalRictus=False playerHurtCue=ouch9 rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.442, 58.010) harry=(-21.560, -8.667, 46.350)
+MECH CMD move .8 0 .40 pos=(-21.56, -8.67, 46.35)
+MECH MOVE start pos=(-21.560, -8.667, 46.350) axes=(0.80, 0.00)
+MECH MOVE end pos=(-20.177, -8.667, 46.350)
+MECH CMD wait 3.85 pos=(-20.18, -8.67, 46.35)
+MECH WAIT health=75 pos=(-19.83, -8.67, 46.35)
+Duel rival Cast begin phase=0.0000 elapsed=0.0000s
+Duel rival Cast release phase=0.6077 elapsed=0.9655s
+Duel rival cast sound spell=25 cue=Magic_sfx.cast_Rictusempra played=True frame=1985 attached=True origin=(-19.834, -8.442, 58.010) spatial=1.00 pitch=1.00 radiusUU=1600
+Duel shot opponent 25 charge=1.00
+Duel rival Cast finish phase=0.9697 elapsed=1.3656s
+Duel rival Cast begin phase=0.0000 elapsed=0.0000s
+MECH WAIT health=75 pos=(-19.83, -8.67, 46.35)
+Duel volume 282 spell=25 caster=opponent kind=participant stopUU=0.772554 stepUU=1.217249 bare=True bareUU=0.772554 expanded=True expandedUU=0.000000 shellRejected=False actorTraceUU=3.217249 pointUU=Infinity sweepUU=Infinity origin=(-19.657230, -8.428805, 46.707530) direction=(0.013805, 0.000000, -0.999905)
+Duel impact 25: Harry=50, opponent=100, damage=25
+Duel rival Cast release phase=0.6070 elapsed=0.9652s
+Duel rival cast sound spell=25 cue=Magic_sfx.cast_Rictusempra played=True frame=2624 attached=True origin=(-19.834, -8.442, 58.010) spatial=1.00 pitch=1.00 radiusUU=1600
+Duel shot opponent 25 charge=1.00
+Duel rival Cast finish phase=0.9697 elapsed=1.3651s
+MECH CMD stop pos=(-19.83, -8.67, 46.35)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

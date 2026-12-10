@@ -33,7 +33,7 @@ namespace Hp2.Spells
             public bool active;
             public float hideAt;
             public float forwardRemaining;
-            public float phaseTime, fallSpeed, wallDistance;
+            public float phaseTime, fallSpeed, wallDistance, terminalTime;
             public Vector3 wallNormal;
             public bool prepared;
             public Vector3 retreatDirection;
@@ -53,7 +53,9 @@ namespace Hp2.Spells
             public CharacterModel model;
             public AudioSource voice;
             public Action unregister;
-            public float speed, attackSpeed, damage, sight, stun, downAt;
+            public Transform webEffect, dustEffect;
+            public bool terminalParticlesStarted;
+            public float speed, attackSpeed, damage, sight, stun;
             public float biteRadius, biteHalfHeight;
             public int hitsToFlip;
             public bool jumper, placed, restartLegacyBite;
@@ -74,6 +76,9 @@ namespace Hp2.Spells
         private MapSavePoints health;
         private MapSoundEffects sounds;
         private SpellInteraction spells;
+        private Func<string, bool> dispatch;
+        private MapParticleEffects effects;
+        private bool aragogPresent;
         private UnrealPackage models;
         private PackageExport mesh;
         private ActorProperties template;
@@ -85,15 +90,18 @@ namespace Hp2.Spells
         internal static ForestSpiders Install(UnrealPackage map, Transform root, SpellInteraction spells,
             MapLightSettings settings, string stateAtLoad, Func<string, bool> dispatch)
         {
-            bool any = false;
+            bool any = false, aragogPresent = false;
             foreach (var actor in LevelActors.InLevel(map))
             {
                 string type = map.ClassName(actor);
                 if (type == "SpiderLarge") any = true;
+                else if (type == "Aragog") aragogPresent = true;
             }
             if (!any) return null;
             var fight = root.gameObject.AddComponent<ForestSpiders>();
             fight.spells = spells;
+            fight.dispatch = dispatch;
+            fight.aragogPresent = aragogPresent;
             fight.player = root.GetComponentInChildren<CharacterController>(true);
             string gameData = Directory.GetParent(Path.GetDirectoryName(map.Path)).FullName;
             var game = UnrealPackage.Open(Path.Combine(gameData, "System", "hgame.u"));
@@ -141,7 +149,9 @@ namespace Hp2.Spells
             }
             if (fight.spiders.Count > 0) fight.template = fight.spiders[0].data;
             if (fight.template == null) fight.template = new ActorProperties { CollideActors = true, ProjTarget = true };
+            fight.template = fight.template.CloneLighting();
             fight.template.VulnerableToSpell = fight.vulnerable;
+            fight.template.SpiderDoTerminalEvent = false;
             Debug.Log($"Forest spiders loaded: placed={fight.spiders.Count} spawners={fight.spawners.Count} vuln={fight.vulnerable}");
             return fight;
         }
@@ -183,6 +193,7 @@ namespace Hp2.Spells
                     mode = wait ? Mode.Wait : EntryMode(data.SpiderForwardDistance), active = !wait,
                     forwardRemaining = Mathf.Max(0f, data.SpiderForwardDistance) }
             };
+            SetAimCylinder(spider, false);
             body.gameObject.SetActive(true);
             spider.voice = body.gameObject.AddComponent<AudioSource>();
             spider.voice.playOnAwake = false;
@@ -196,6 +207,7 @@ namespace Hp2.Spells
             health = GetComponent<MapSavePoints>();
             sounds = GetComponent<MapSoundEffects>();
             cutscene = GetComponent<CutsceneDirector>();
+            effects = GetComponent<MapParticleEffects>();
         }
 
         internal bool Receive(string tag)
@@ -276,42 +288,80 @@ namespace Hp2.Spells
         }
 
         private static bool CanHit(Spider spider) =>
-            spider.state.active && !spider.state.mode.Equals(Mode.Dead) && spider.body;
+            spider.state.active && spider.state.mode != Mode.Dead && spider.state.mode != Mode.Down && spider.body;
 
         private bool Hit(Spider spider)
         {
-            if (spider.state.mode == Mode.Dead) return false;
+            if (!CanHit(spider)) return false;
             spider.restartLegacyBite = false;
-            bool opening = IsPreAttack(spider.state.mode) || IsBiting(spider.state.mode) || spider.state.prepared;
             spider.state.prepared = false;
-            if (spider.state.mode == Mode.Down)
+            spider.state.hits++;
+            PlayHitSound(spider, "Critters_sfx.SPI_hit", 2000f);
+            PlayHitSound(spider, UnityEngine.Random.value < .5f ? "Critters_sfx.SPI_large_ouch1" : "Critters_sfx.SPI_large_ouch2", 2000f);
+            Debug.Log($"Forest spider {spider.state.name} Rictusempra hit {spider.state.hits}/{spider.hitsToFlip}");
+            if (spider.state.hits < spider.hitsToFlip)
             {
-                spider.state.mode = Mode.Dead;
-                spider.state.hideAt = .9f;
-                sounds?.PlayAt(spider.voice, "SPI_hit");
-                if (spider.model) spider.model.PlaySequence("flippedOver", false, 1.4f, .1f);
-                Debug.Log($"Forest spider defeated: {spider.state.name}");
+                SetAimCylinder(spider, false);
+                AnimateOpening(spider, Mode.OpeningHit, "jump2walk", 2.5f);
                 return true;
             }
-            spider.state.hits++;
-            sounds?.PlayAt(spider.voice, "SPI_hit");
-            Debug.Log($"Forest spider {spider.state.name} Rictusempra hit {spider.state.hits}/{spider.hitsToFlip}");
-            if (spider.state.hits >= spider.hitsToFlip)
-            {
-                spider.state.mode = Mode.Down;
-                spider.downAt = spider.stun * 3f;
-                if (spider.model) spider.model.PlaySequence("flippedOver", false, 1.4f, .1f,
-                    () => { spider.model?.PlaySequence("idleOnBack", true); });
-                Debug.Log($"Forest spider stunned: {spider.state.name}");
-            }
-            else if (opening)
-            {
-                sounds?.PlayAt(spider.voice, UnityEngine.Random.value < .5f ? "Critters_sfx.SPI_large_ouch1" : "Critters_sfx.SPI_large_ouch2");
-                AnimateOpening(spider, Mode.OpeningHit, "jump2walk", 2.5f);
-            }
-            else if (spider.model) spider.model.PlaySequence("flippedOver", false, 1.4f, .1f,
-                () => { spider.model?.PlaySequence("Walk", true); });
+
+            spider.state.mode = Mode.Down;
+            spider.state.terminalTime = 0f;
+            SetAimCylinder(spider, false);
+            if (spider.data.SpiderDoTerminalEvent) dispatch?.Invoke("OutForTheCount");
+            if (spider.body && spider.model) spider.model.PlaySequence("flippedOver", false, 1.4f, holdAtEnd: true);
+            Debug.Log($"Forest spider stunned: {spider.state.name}");
             return true;
+        }
+
+        private void PlayHitSound(Spider spider, string cue, float radius) =>
+            sounds?.PlaySpatial(spider.body.position, cue, radius * Unit, UnityEngine.Random.Range(.9f, 1f),
+                AudioRolloffMode.Logarithmic, UnityEngine.Random.Range(.8f, 1.2f));
+
+        private void SetAimCylinder(Spider spider, bool attacking)
+        {
+            bool down = spider.state.mode == Mode.Down || spider.state.mode == Mode.Dead;
+            float scale = spider.data.DrawScale;
+            float reduction = scale >= 1f ? 14f * scale : 17f;
+            // AttackHarry narrows the scaled class defaults, even when a placed actor has its own bite radius.
+            spider.data.CollisionRadius = down ? 15f * Unit : attacking
+                ? Mathf.Max(0f, defaultCollisionRadius * scale - reduction * Unit) : spider.biteRadius;
+            spider.data.CollisionHeight = down ? 20f * Unit :
+                attacking ? defaultCollisionHeight * scale : spider.biteHalfHeight;
+        }
+
+        private void AdvanceTerminal(Spider spider, float dt)
+        {
+            var state = spider.state;
+            float before = state.terminalTime;
+            state.terminalTime += dt;
+            if (before < .72f && state.terminalTime >= .72f)
+                PlayHitSound(spider, "Critters_sfx.SPI_large_LandOnBack", 200000f);
+            if (before < 1.22f && state.terminalTime >= 1.22f && spider.model)
+                spider.model.PlaySequence("idleOnBack", true);
+            if (!aragogPresent) return;
+            if (!spider.terminalParticlesStarted && before < 1.52f && state.terminalTime >= 1.42f && effects)
+            {
+                spider.terminalParticlesStarted = true;
+                var offset = transform.InverseTransformPoint(spider.body.position);
+                spider.webEffect = effects.CreateEmitter("WebFx", transform, offset, true);
+                spider.dustEffect = effects.CreateEmitter("WebDust", transform, offset, true);
+            }
+            if (before < 1.52f && state.terminalTime >= 1.52f)
+                DrainTerminalParticles(spider);
+            if (state.terminalTime >= 1.57f)
+            {
+                state.mode = Mode.Dead;
+                Hide(spider);
+            }
+        }
+
+        private static void DrainTerminalParticles(Spider spider)
+        {
+            if (spider.webEffect) spider.webEffect.GetComponent<OriginalParticleEmitter>()?.Shutdown();
+            if (spider.dustEffect) spider.dustEffect.GetComponent<OriginalParticleEmitter>()?.Shutdown();
+            spider.webEffect = spider.dustEffect = null;
         }
 
         private void Advance(Spider spider, float dt)
@@ -331,11 +381,8 @@ namespace Hp2.Spells
             delta.y = 0;
             if (state.mode == Mode.Down)
             {
-                state.mode = Mode.Down;
-                if ((spider.downAt -= dt) > 0) return;
-                state.mode = Mode.Chase;
-                if (spider.model) spider.model.PlaySequence("Walk", true);
-                Debug.Log($"Forest spider recovered: {state.name}");
+                AdvanceTerminal(spider, dt);
+                return;
             }
             if (state.mode == Mode.Fall)
             {
@@ -375,6 +422,7 @@ namespace Hp2.Spells
             if (delta.magnitude > spider.sight || height > 3f)
             {
                 state.prepared = false;
+                SetAimCylinder(spider, false);
                 return;
             }
             float readyDistance = BiteRange(spider) - 9f * spider.data.DrawScale * Unit;
@@ -397,6 +445,7 @@ namespace Hp2.Spells
                     return;
                 }
             }
+            SetAimCylinder(spider, true);
             TryWalk(spider, delta.normalized, (state.prepared ? spider.attackSpeed : spider.speed) * dt);
         }
 
@@ -419,6 +468,7 @@ namespace Hp2.Spells
         {
             spider.restartLegacyBite = false;
             spider.state.mode = Mode.Attack;
+            SetAimCylinder(spider, true);
             spider.state.phaseTime = BiteWindup;
             if (toHarry.sqrMagnitude > .0001f) spider.body.rotation = Quaternion.LookRotation(toHarry);
             sounds?.PlayAt(spider.voice, "Critters_sfx.SPI_large_jump",
@@ -600,8 +650,11 @@ namespace Hp2.Spells
             {
                 var spider = spiders.Find(s => s.placed && s.state.name == row.name);
                 if (spider == null) continue;
+                DrainTerminalParticles(spider);
+                spider.terminalParticlesStarted = false;
                 if (row.mode == Mode.Wait) row.forwardRemaining = Mathf.Max(0f, spider.data.SpiderForwardDistance);
                 spider.state = row;
+                SetAimCylinder(spider, row.mode == Mode.Chase || IsBiting(row.mode));
                 if (spider.body) spider.body.SetPositionAndRotation(row.position, row.rotation);
                 if (spider.body) spider.body.gameObject.SetActive(row.mode != Mode.Dead);
                 // Legacy attack snapshots have no timer. Restart after the model's own checkpoint has been restored.
@@ -612,9 +665,15 @@ namespace Hp2.Spells
                     spider.model.PlaySequence(retreating ? BiteRetreatClip : BiteClip,
                         playbackRate: retreating ? BiteRetreatRate : BiteRate, holdAtEnd: true);
                 }
+                else if (spider.model && row.mode == Mode.Down)
+                {
+                    if (row.terminalTime >= 1.22f) spider.model.PlaySequence("idleOnBack", true);
+                    else if (spider.model.PlaySequence("flippedOver", false, 1.4f, holdAtEnd: true))
+                        spider.model.SeekNormalizedPhase(row.terminalTime * 1.4f /
+                            Mathf.Max(.01f, spider.model.SequenceDuration("flippedOver")));
+                }
                 else if (spider.model && row.mode < Mode.JumpWindup && row.mode != Mode.Fall)
-                    spider.model.PlaySequence(row.mode == Mode.Wait ? "Idle" :
-                        row.mode == Mode.Down ? "idleOnBack" : "Walk", true);
+                    spider.model.PlaySequence(row.mode == Mode.Wait ? "Idle" : "Walk", true);
             }
             foreach (var name in saved.fired)
             {

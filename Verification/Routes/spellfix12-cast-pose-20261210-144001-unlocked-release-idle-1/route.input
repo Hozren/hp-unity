@@ -1,0 +1,37 @@
+wait .60
+tp -59.18 -2.10 34.49
+wait .20
+lookat -59.18 -.77 34.95
+wait .18
+shot free-before
+aimhold
+wait .62
+wandstate
+shot free-aiming
+capturestep .016667 12
+aimrelease
+wait .02
+wandstate
+shot free-idle-early
+wait .065
+wandstate
+shot free-idle-middle
+wait .24
+wandstate
+shot free-idle-finished
+aimhold
+wait .37
+aimrelease
+wait .025
+wandstate
+aimhold
+wait .055
+wandstate
+shot free-reaim-during-blend
+aimrelease
+wait .025
+wandstate
+move -1 0 .11
+wandstate
+shot free-move-during-blend
+stop

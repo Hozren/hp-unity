@@ -1,0 +1,83 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.064 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.498400 ms
+Campaign build 2026-12-10 18:10:41 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 3059 mapped surfaces, 512x512 atlas, 112116 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 4, destinations 4
+Loaded campaign slot 6: Ch7Gryffindor.unr
+Diffindo obstacles loaded: 13
+MECH MAP Ch7Gryffindor.unr state=GState180
+MECH CMD wait .65 pos=(12.19, 20.59, 9.70)
+Mover Mover13 (DoorA) reached key 1 at (12.19, 18.90, 12.19)
+MECH CMD tp 14.6692 27.12 -8.5270 pos=(12.19, 20.59, 9.70)
+MECH CMD wait .38 pos=(14.67, 27.12, -8.53)
+MECH CMD pos pos=(14.67, 27.10, -8.53)
+MECH POS (14.669, 27.096, -8.527) ground=True
+MECH CMD targets DiffindoRope4 pos=(14.67, 27.10, -8.53)
+MECH TARGET DiffindoRope4 (17.17, 29.22, -8.53)
+MECH CMD lookat 17.1692 29.2170 -8.5270 pos=(14.67, 27.10, -8.53)
+MECH LOOKAT (17.17, 29.22, -8.53) yaw=90.0 pitch=16.1
+Mover Mover12 (DoorA) reached key 1 at (10.57, 22.15, 8.13)
+MECH CMD wait .25 pos=(14.67, 27.10, -8.53)
+MECH CMD aimhold pos=(14.67, 27.10, -8.53)
+CURSORFX lock at (16.72, 29.09, -8.53) rate=60
+CURSOR locked DiffindoRope4 at (12.46, 27.86, -8.53) -> (0.96, 0.28, 0.00)
+MECH CMD wait .40 pos=(14.67, 27.10, -8.53)
+MECH CMD wandstate pos=(14.67, 27.10, -8.53)
+MECH WAND phase=Aiming lock=DiffindoRope4 launches=0
+MECH CURSOR mode=lock live=27 origin=(17.169, 29.217, -8.527) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=37 origin=(14.063, 28.025, -9.413)
+MECH CMD shot after-reload pos=(14.67, 27.10, -8.53)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-9suekp2j\after-reload.png
+MECH CMD aimrelease pos=(14.67, 27.10, -8.53)
+MECH CMD wait 1.0 pos=(14.67, 27.10, -8.53)
+MECH WAIT health=100 pos=(14.67, 27.10, -8.53)
+CURSORFX hidden
+ACTOR TALK source=-13702 cue=AllDialog.PC_Hry_SpellCast_05c played replacing=False spatial=True
+WAND AUDIO type=19 effect=Magic_sfx.cast_Diffindo played=True talk=PC_Hry_SpellCast_05c spoke=True gain=0.75 radiusUU=1600
+Diffindo hit DiffindoRope4: cut 0.25s
+CURSOR free at (12.46, 27.86, -8.53) -> (0.96, 0.28, 0.00)
+Diffindo removed DiffindoRope4: event=Rope1
+MECH CMD wandstate pos=(14.67, 27.10, -8.53)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(17.169, 29.217, -8.527) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.150 motion=Idle
+MECH WAND TIP emits=False live=56 origin=(14.090, 27.852, -8.141)
+MECH CMD save pos=(14.67, 27.10, -8.53)
+Campaign checkpoint Ch7Gryffindor.unr GState180
+MECH CMD wait .15 pos=(14.67, 27.10, -8.53)
+MECH CMD stop pos=(14.67, 27.10, -8.53)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

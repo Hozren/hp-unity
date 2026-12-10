@@ -1,0 +1,25 @@
+wait .85
+tp -23.55 24.5 -26.05
+wait .30
+pos
+targets Padlock2
+lookat -26.31 25.60 -26.01
+wait .16
+localwand down
+wait .30
+wand325 before
+shot aiming-before-hit
+healthwatch
+healthloss 8
+wand325 release
+shot knocking-before-release
+localwand up
+wait .14
+wand325 after-release
+shot knocking-after-release
+wait 1.35
+wand325 recovered
+shot recovered
+save
+wait .20
+stop

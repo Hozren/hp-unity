@@ -66,6 +66,7 @@ namespace Hp2.Preview
             Bsp = bsp;
             string name = System.IO.Path.GetFileNameWithoutExtension(package.Path);
             worldMaterials = new WorldMaterials(package);
+            var triggerLights = MapTriggerLights.Install(package, transform, stateAtLoad);
             foreach (var actor in LevelActors.InLevel(package))
             {
                 if (package.ClassName(actor) != "SkyZoneInfo") continue;
@@ -82,13 +83,13 @@ namespace Hp2.Preview
                     int zone = bsp.FindZone(settings.Position.z / .0254f, settings.Position.x / .0254f, settings.Position.y / .0254f);
                     if ((uint)zone >= bsp.ZoneActors.Length || bsp.ZoneActors[zone] <= 0 ||
                         package.ClassName(package.Exports[bsp.ZoneActors[zone] - 1]) != "SkyZoneInfo") continue;
-                    calmLighting = new BspLighting(package, bsp, Array.IndexOf(package.Exports, actor) + 1);
+                    calmLighting = new BspLighting(package, bsp, triggerLights, Array.IndexOf(package.Exports, actor) + 1);
                     thunderstorm = SkyThunderstorm.Create(transform, actor.Name, settings);
                     break;
                 }
             }
-            lighting = new BspLighting(package, bsp);
-            worldMesh = WorldGeometry.Load(bsp, name, worldMaterials, lighting, separateMirrors: true);
+            lighting = new BspLighting(package, bsp, triggerLights);
+            worldMesh = WorldGeometry.Load(bsp, name, worldMaterials, lighting, separateMirrors: true, separateLumosPanels: true);
             ProbeBspNear(package, bsp);
             if (System.Environment.GetEnvironmentVariable("HP2_BSP_PROBE") != null)
             {
@@ -115,7 +116,6 @@ namespace Hp2.Preview
                                          $"min={min.ToString("F2")} max={max.ToString("F2")} verts={n}");
                 }
             }
-            lighting.Apply(worldMaterials.Materials);
             if (worldMesh == null || worldMesh.vertexCount == 0 || worldMesh.subMeshCount == 0)
                 throw new InvalidOperationException("This map has no playable world geometry.");
 
@@ -123,6 +123,8 @@ namespace Hp2.Preview
             geometry.transform.SetParent(transform, false);
             geometry.AddComponent<MeshFilter>().sharedMesh = worldMesh;
             geometry.AddComponent<MeshRenderer>().sharedMaterials = worldMaterials.Materials;
+            Hp2.Spells.LumosBspPanels.Install(bsp, geometry.transform, worldMaterials, lighting);
+            lighting.Apply(worldMaterials.Materials);
             BspMirror.Create(bsp, geometry.transform);
             collisionMesh = WorldGeometry.LoadCollision(bsp, name);
             var worldCollider=geometry.AddComponent<MeshCollider>();
@@ -186,7 +188,7 @@ namespace Hp2.Preview
             camera.farClipPlane = Mathf.Max(500f, worldMesh.bounds.size.magnitude * 2f);
             player.AddComponent<PreviewMovement>().Initialize(controller, eyes.transform, package, worldCollider);
             WorldCharacterModels.Create(package, transform, controller, stateAtLoad);
-            WorldLights.Create(package, transform, bsp, worldCollider);
+            WorldLights.Create(package, transform, bsp, worldCollider, stateAtLoad);
         }
 
         private static bool HasKeyTravel(ActorProperties props)
@@ -252,6 +254,8 @@ namespace Hp2.Preview
 
         private void LateUpdate()
         {
+            lighting?.RefreshTriggerLights();
+            calmLighting?.RefreshTriggerLights();
             const byte rotatingPhysics = 5;
             if (!sky || skyZone.PhysicsMode != rotatingPhysics || skyZone.YawRate == 0f) return;
 

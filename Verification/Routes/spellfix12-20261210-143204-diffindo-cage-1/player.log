@@ -1,0 +1,102 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.068 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.421400 ms
+Campaign build 2026-12-10 14:32:04 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 2361 mapped surfaces, 512x512 atlas, 92064 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 5, destinations 5
+Imps loaded: 2
+Opened campaign map Adv11bSecrets.unr in GState160
+Diffindo obstacles loaded: 10
+MECH MAP Adv11bSecrets.unr state=GState160
+MECH CMD wait 1 pos=(-89.57, -50.72, -74.75)
+MECH CMD learn 19 pos=(-89.57, -51.14, -74.75)
+MECH LEARN 19
+MECH CMD tp -67.4183 -28.982 -70.907 pos=(-89.57, -51.14, -74.75)
+MECH CMD wait .24 pos=(-67.42, -28.98, -70.91)
+MECH CMD lookat -66.6563 -29.2633 -69.2814 pos=(-67.06, -28.99, -71.10)
+MECH LOOKAT (-66.66, -29.26, -69.28) yaw=12.5 pitch=-19.5
+MECH CMD shot cage-rope-a pos=(-67.06, -28.99, -71.10)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j79lz_7y\cage-rope-a.png
+MECH CMD aim DiffindoRope0 pos=(-67.06, -28.99, -71.10)
+Scripted spell 19 aimed at DiffindoRope0
+MECH AIM DiffindoRope0 hit=True
+MECH CMD wait .82 pos=(-67.06, -28.99, -71.10)
+Diffindo hit DiffindoRope0: cut 0.25s
+Diffindo removed DiffindoRope0: event=CageDropCounter
+MECH WAIT health=100 pos=(-67.06, -28.99, -71.10)
+MECH CMD tp -66.6649 -28.982 -78.6189 pos=(-67.06, -28.99, -71.10)
+MECH CMD wait .24 pos=(-66.66, -28.98, -78.62)
+MECH CMD lookat -66.6649 -29.2633 -81.0573 pos=(-66.66, -28.99, -78.62)
+MECH LOOKAT (-66.66, -29.26, -81.06) yaw=180.0 pitch=-15.2
+MECH CMD shot cage-rope-b pos=(-66.66, -28.99, -78.62)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j79lz_7y\cage-rope-b.png
+MECH CMD aim DiffindoRope1 pos=(-66.66, -28.99, -78.62)
+Scripted spell 19 aimed at DiffindoRope1
+MECH AIM DiffindoRope1 hit=True
+MECH CMD wait .82 pos=(-66.66, -28.99, -78.62)
+Diffindo hit DiffindoRope1: cut 0.25s
+Scene check Adv11bSecrets #1 start Adv11bSecrets.unr.CutScene1 frame=180 time=3.01 state=GState160 playerCaptures=0
+Diffindo removed DiffindoRope1: event=CageDropCounter
+Scene Adv11bSecrets.unr.CutScene1 waiting at line 7, cues 
+Scene Adv11bSecrets.unr.CutScene1 waiting at line 11, cues 
+Mover Mover18 entered Trigger0 (CrackFloorFork)
+Scene Adv11bSecrets.unr.CutScene1 waiting at line 15, cues 
+MAPSHAKE CrackFloor seconds=2.000 roll=100.0 vertical=100.0
+Spawned map particles CrackFloor (DustCloud05_lrg)
+Spawned map particles CrackFloor (DustCloud05_lrg)
+Spawned map particles CrackFloor (DustCloud05_lrg)
+Played map sound CrackFloor (floor_grate_explode_open)
+Mover Mover28 (CrackFloor) reached key 1 at (-66.65, -82.50, -74.78)
+Scene check Adv11bSecrets #1 finish Adv11bSecrets.unr.CutScene1 frame=449 time=7.53 state=GState160 playerCaptures=0
+MECH CMD shot cage-before-crack pos=(-66.66, -29.01, -78.62)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j79lz_7y\cage-before-crack.png
+MECH CMD wait 2.2 pos=(-66.66, -29.01, -78.62)
+MECH WAIT health=100 pos=(-66.66, -29.26, -78.62)
+Mover Mover18 (CageDrop) reached key 2 at (-63.40, -72.34, -78.03)
+MECH WAIT health=100 pos=(-66.66, -29.26, -78.62)
+MECH CMD shot cage-crack-a pos=(-66.66, -29.26, -78.62)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j79lz_7y\cage-crack-a.png
+MECH CMD wait .12 pos=(-66.66, -29.26, -78.62)
+MECH CMD shot cage-crack-b pos=(-66.66, -29.26, -78.62)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j79lz_7y\cage-crack-b.png
+MECH CMD wait .75 pos=(-66.66, -29.26, -78.62)
+MECH CMD shot cage-descent pos=(-66.66, -29.26, -78.62)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j79lz_7y\cage-descent.png
+MECH CMD wait 4 pos=(-66.66, -29.26, -78.62)
+MECH WAIT health=100 pos=(-66.66, -29.26, -78.62)
+MECH WAIT health=100 pos=(-66.66, -29.26, -78.62)
+MECH CMD shot cage-end pos=(-66.66, -29.26, -78.62)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j79lz_7y\cage-end.png
+MECH CMD stop pos=(-66.66, -29.26, -78.62)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

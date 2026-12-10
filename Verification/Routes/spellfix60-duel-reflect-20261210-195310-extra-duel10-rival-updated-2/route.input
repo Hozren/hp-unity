@@ -1,0 +1,37 @@
+wait .8
+trigger DuelTrigger
+wait .3
+duelselect 3
+aimhold
+wait .12
+aimrelease
+duelstate
+wait .64
+duelstate
+shot guard-late
+wait .46
+duelstate
+aimhold
+wait .10
+aimrelease
+wait .42
+duelstate
+shot rebound-window-a
+wait .76
+aimhold
+wait .10
+aimrelease
+wait .42
+duelstate
+shot rebound-window-b
+wait .76
+aimhold
+wait .10
+aimrelease
+wait .42
+duelstate
+shot rebound-window-c
+wait 1.20
+duelstate
+shot rebound-expired
+stop

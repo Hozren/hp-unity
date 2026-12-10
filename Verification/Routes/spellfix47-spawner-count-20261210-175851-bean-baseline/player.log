@@ -1,0 +1,141 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave46-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave46-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave46-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.077 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.423400 ms
+Campaign build 2026-12-10 17:50:45 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 1145 mapped surfaces, 512x512 atlas, 52233 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 6, destinations 6
+Loaded campaign slot 6: BeanRewardRoom.unr
+Diffindo obstacles loaded: 3
+MECH MAP BeanRewardRoom.unr state=GState000
+MECH CMD wait .70 pos=(34.71, -19.10, -0.88)
+Bean room countdown started for 30 seconds
+MECH CMD pos pos=(34.71, -18.42, -0.88)
+MECH POS (34.707, -18.420, -0.879) ground=True
+MECH CMD targets GenericSpawner0 pos=(34.71, -18.42, -0.88)
+MECH TARGET GenericSpawner0 (19.54, -15.70, -24.92)
+MECH CMD tp 23.2320 -17.9572 -23.3915 pos=(34.71, -18.42, -0.88)
+MECH CMD wait .50 pos=(23.23, -17.96, -23.39)
+Pickup HUD wall handoff Jellybean226
+Collected BeanRewardRoom/Jellybean226, beans=1
+MECH CMD pos pos=(23.23, -18.42, -23.39)
+MECH POS (23.232, -18.420, -23.392) ground=True
+MECH CMD lookat 19.5365 -15.6972 -24.9223 pos=(23.23, -18.42, -23.39)
+MECH LOOKAT (19.54, -15.70, -24.92) yaw=-112.5 pitch=18.3
+MECH CMD wait .25 pos=(23.23, -18.42, -23.39)
+MECH CMD shot beans-before pos=(23.23, -18.42, -23.39)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-uu5outdr\beans-before.png
+MECH CMD aimhold pos=(23.23, -18.42, -23.39)
+CURSORFX lock at (20.47, -16.03, -24.54) rate=60
+CURSOR locked GenericSpawner0 at (25.13, -17.70, -22.60) -> (-0.88, 0.31, -0.36)
+MECH CMD wait .45 pos=(23.23, -18.42, -23.39)
+MECH WAIT health=100 pos=(23.23, -18.42, -23.39)
+MECH CMD wandstate pos=(23.23, -18.42, -23.39)
+MECH WAND phase=Aiming lock=GenericSpawner0 launches=0
+MECH CURSOR mode=lock live=29 origin=(19.536, -15.697, -24.922) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=42 origin=(23.284, -17.398, -22.358)
+MECH CMD shot beans-locked pos=(23.23, -18.42, -23.39)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-uu5outdr\beans-locked.png
+MECH CMD aimrelease pos=(23.23, -18.42, -23.39)
+MECH CMD wait .90 pos=(23.23, -18.42, -23.39)
+CURSORFX hidden
+ACTOR TALK source=-13940 cue=AllDialog.PC_Hry_SpellCast_01b played replacing=False spatial=True
+WAND AUDIO type=1 effect=Magic_sfx.cast_Alohomora played=True talk=PC_Hry_SpellCast_01b spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (25.13, -17.70, -22.60) -> (-0.88, 0.31, -0.36)
+Dropped item GenericSpawner0/0 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/0 Spawn_flash_2 origin=(19.536, -15.443, -24.922) time=2.869 frame=169 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/1 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/1 Spawn_flash_3 origin=(19.536, -15.443, -24.922) time=3.085 frame=180 forward=(0.000, 0.000, 1.000)
+MECH CMD shot beans-flash-a pos=(23.23, -18.42, -23.39)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-uu5outdr\beans-flash-a.png
+MECH CMD wait .22 pos=(23.23, -18.42, -23.39)
+Dropped item GenericSpawner0/2 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/2 Spawn_flash_2 origin=(19.536, -15.443, -24.922) time=3.302 frame=193 forward=(0.000, 0.000, 1.000)
+MECH CMD shot beans-flash-b pos=(23.23, -18.42, -23.39)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-uu5outdr\beans-flash-b.png
+MECH CMD wait 4.63 pos=(23.23, -18.42, -23.39)
+Dropped item GenericSpawner0/3 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/3 Spawn_flash_1 origin=(19.536, -15.443, -24.922) time=3.502 frame=205 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/4 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/4 Spawn_flash_3 origin=(19.536, -15.443, -24.922) time=3.719 frame=218 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/5 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/5 Spawn_flash_3 origin=(19.536, -15.443, -24.922) time=3.919 frame=230 forward=(0.000, 0.000, 1.000)
+MECH WAIT health=100 pos=(23.23, -18.42, -23.39)
+Dropped item GenericSpawner0/6 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/6 Spawn_flash_1 origin=(19.536, -15.443, -24.922) time=4.135 frame=243 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/7 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/7 Spawn_flash_3 origin=(19.536, -15.443, -24.922) time=4.335 frame=255 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/8 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/8 Spawn_flash_2 origin=(19.536, -15.443, -24.922) time=4.552 frame=268 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/9 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/9 Spawn_flash_2 origin=(19.536, -15.443, -24.922) time=4.752 frame=280 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/10 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/10 Spawn_flash_2 origin=(19.536, -15.443, -24.922) time=4.952 frame=292 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/11 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/11 Spawn_flash_3 origin=(19.536, -15.443, -24.922) time=5.169 frame=305 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/12 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/12 Spawn_flash_1 origin=(19.536, -15.443, -24.922) time=5.369 frame=317 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/13 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/13 Spawn_flash_3 origin=(19.536, -15.443, -24.922) time=5.569 frame=329 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/14 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/14 Spawn_flash_2 origin=(19.536, -15.443, -24.922) time=5.769 frame=341 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/15 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/15 Spawn_flash_2 origin=(19.536, -15.443, -24.922) time=5.985 frame=354 forward=(0.000, 0.000, 1.000)
+MECH WAIT health=100 pos=(23.23, -18.42, -23.39)
+Dropped item GenericSpawner0/16 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/16 Spawn_flash_2 origin=(19.536, -15.443, -24.922) time=6.185 frame=366 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/17 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/17 Spawn_flash_1 origin=(19.536, -15.443, -24.922) time=6.385 frame=378 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/18 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/18 Spawn_flash_1 origin=(19.536, -15.443, -24.922) time=6.585 frame=390 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/19 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/19 Spawn_flash_3 origin=(19.536, -15.443, -24.922) time=6.785 frame=402 forward=(0.000, 0.000, 1.000)
+Dropped item GenericSpawner0/20 (Jellybean) requested=(19.536, -15.443, -24.922) placed=(19.536, -15.443, -24.922)
+GenericSpawner FX GenericSpawner0 GenericSpawner0/20 Spawn_flash_2 origin=(19.536, -15.443, -24.922) time=7.002 frame=415 forward=(0.000, 0.000, 1.000)
+MECH CMD wandstate pos=(23.23, -18.42, -23.39)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=0 origin=(19.536, -15.697, -24.922) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP absent
+MECH CMD beans pos=(23.23, -18.42, -23.39)
+MECH BEANS 1
+MECH CMD shot beans-live pos=(23.23, -18.42, -23.39)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-uu5outdr\beans-live.png
+MECH CMD save pos=(23.23, -18.42, -23.39)
+Campaign checkpoint BeanRewardRoom.unr GState000
+MECH CMD wait .25 pos=(23.23, -18.42, -23.39)
+MECH WAIT health=100 pos=(23.23, -18.42, -23.39)
+MECH CMD stop pos=(23.23, -18.42, -23.39)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

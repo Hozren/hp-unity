@@ -15,8 +15,8 @@ namespace Hp2.Preview
     {
         private readonly Dictionary<string, List<ActorProperties>> spawns =
             new Dictionary<string, List<ActorProperties>>(StringComparer.OrdinalIgnoreCase);
-        private readonly Dictionary<(UnrealPackage, int, bool), Material> materials =
-            new Dictionary<(UnrealPackage, int, bool), Material>();
+        private readonly Dictionary<(UnrealPackage, int, bool, bool, bool), Material> materials =
+            new Dictionary<(UnrealPackage, int, bool, bool, bool), Material>();
         private readonly Dictionary<(string, int), ProceduralParticleTexture> animatedTextures =
             new Dictionary<(string, int), ProceduralParticleTexture>();
         private readonly Dictionary<Material, ProceduralParticleTexture> animatedMaterials =
@@ -25,6 +25,8 @@ namespace Hp2.Preview
         private readonly Dictionary<string, PackageExport> particleTypes = new Dictionary<string, PackageExport>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, OriginalParticleEmitter> placed = new Dictionary<string, OriginalParticleEmitter>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, OriginalParticleEmitter> aliases = new Dictionary<string, OriginalParticleEmitter>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, List<OriginalParticleEmitter>> placedByTag =
+            new Dictionary<string, List<OriginalParticleEmitter>>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, List<OriginalParticleEmitter>> toggles =
             new Dictionary<string, List<OriginalParticleEmitter>>(StringComparer.OrdinalIgnoreCase);
         private UnrealPackage map, particles, engine;
@@ -43,7 +45,8 @@ namespace Hp2.Preview
             public OriginalParticleEmitter.PlacedState state;
         }
 
-        public static MapParticleEffects Install(UnrealPackage map, Transform parent, string state)
+        public static MapParticleEffects Install(UnrealPackage map, Transform parent, string state,
+            ISet<PackageExport> consumedMarkers = null)
         {
             var effects = parent.gameObject.AddComponent<MapParticleEffects>();
             effects.map = map;
@@ -51,6 +54,7 @@ namespace Hp2.Preview
             effects.MotionWorld = new ParticleMotion.World(map, parent.GetComponent<MapSceneContents>(), settings);
             foreach (var actor in LevelActors.InLevel(map))
             {
+                if (consumedMarkers?.Contains(actor) == true) continue;
                 string typeName = map.ClassName(actor);
                 if (settings.IsSubclassOf(map, actor.ClassIndex, "HPawn"))
                     effects.InstallPawnEffects(actor.Name, typeName, settings.Read(actor), state);
@@ -88,7 +92,11 @@ namespace Hp2.Preview
                 TaggedDefaults.TryString(source, cls, "CutName", out cutName);
             if (!string.IsNullOrEmpty(cutName) && !aliases.ContainsKey(cutName))
                 aliases.Add(cutName, emitter);
-            if (emitter.ToggleOnTrigger && !string.IsNullOrEmpty(data.Tag))
+            if (string.IsNullOrEmpty(data.Tag)) return;
+            if (!placedByTag.TryGetValue(data.Tag, out var placedGroup))
+                placedByTag.Add(data.Tag, placedGroup = new List<OriginalParticleEmitter>());
+            placedGroup.Add(emitter);
+            if (emitter.ToggleOnTrigger)
             {
                 if (!toggles.TryGetValue(data.Tag, out var group))
                     toggles.Add(data.Tag, group = new List<OriginalParticleEmitter>());
@@ -155,6 +163,19 @@ namespace Hp2.Preview
             return handled;
         }
 
+        internal void TogglePlacedEmission(string tag)
+        {
+            if (!placedByTag.TryGetValue(tag, out var emitters)) return;
+            bool verify = Array.IndexOf(Environment.GetCommandLineArgs(), "--verify-scenes") >= 0;
+            foreach (var emitter in emitters)
+            {
+                if (!emitter) continue;
+                emitter.SetEmission(!emitter.Emitting);
+                if (verify)
+                    Debug.Log($"ParticleTrigger {tag} target={emitter.name} emitting={emitter.Emitting} time={Time.time:F3}");
+            }
+        }
+
         private void OpenParticles()
         {
             if (particles == null)
@@ -198,8 +219,18 @@ namespace Hp2.Preview
                 CreateEmitter(particles, cls, name, parent, position, placedEmitter, inheritRotation) : null;
         }
 
+        internal Transform CreateCampaignSpellEmitter(string name, Vector3 position, Quaternion? flightRotation)
+        {
+            OpenParticles();
+            if (!particleTypes.TryGetValue(name, out var cls)) return null;
+            var emitter = CreateEmitter(particles, cls, name, transform, transform.InverseTransformPoint(position),
+                false, campaignSpell: true);
+            if (emitter && flightRotation.HasValue) emitter.rotation = flightRotation.Value;
+            return emitter;
+        }
+
         private Transform CreateEmitter(UnrealPackage source, PackageExport cls, string name, Transform parent, Vector3 position,
-            bool placedEmitter, bool inheritRotation = false, PackageExport actor = null)
+            bool placedEmitter, bool inheritRotation = false, PackageExport actor = null, bool campaignSpell = false)
         {
             var textureSource = source;
             int texture = 0;
@@ -217,9 +248,11 @@ namespace Hp2.Preview
                     textureSource = engine;
             }
             if (texture == 0) return null;
-            if (!TaggedDefaults.TryInt(source, cls, "ParticlesMax", out var limit) && !placedEmitter) return null;
+            if (!TaggedDefaults.TryInt(source, cls, "ParticlesMax", out var limit) && !placedEmitter && !campaignSpell) return null;
             bool masked = IsMasked(source, cls, actor);
-            var key = (textureSource, texture, masked);
+            bool bitmapCutout = masked && source == particles &&
+                cls.Name is ("Diffindo_LeavesFx" or "Sticks1" or "Sticks2" or "Sticks3");
+            var key = (textureSource, texture, masked, campaignSpell, bitmapCutout);
             if (!materials.TryGetValue(key, out var material))
             {
                 if (!decoders.TryGetValue(textureSource, out var textures))
@@ -230,7 +263,8 @@ namespace Hp2.Preview
                 else
                 {
                     SurfaceImage image;
-                    try { image = textures.Read(texture, false); }
+                    // The DX11 palette path keeps the source RGB of masked palette entries.
+                    try { image = textures.Read(texture, bitmapCutout, extendMaskedEdges: false); }
                     catch (Exception error) when (error is IOException || error is InvalidDataException || error is NotSupportedException)
                     {
                         Debug.LogWarning($"Particle texture {name}: {error.Message}");
@@ -243,16 +277,21 @@ namespace Hp2.Preview
                 }
                 material = new Material(Resources.Load<Shader>("Hp2Particle")) { mainTexture = tex };
                 materials.Add(key, material);
-                if (animation != null)
+                if (campaignSpell)
                 {
-                    animatedMaterials.Add(material, animation);
-                    if (masked)
-                    {
-                        material.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.Zero);
-                        material.SetInt("_DepthWrite", 1);
-                        material.SetFloat("_Cutout", .5f);
-                        material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest;
-                    }
+                    material.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.One);
+                    material.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcColor);
+                    material.SetFloat("_PremultiplyRgb", 1f);
+                }
+                if (animation != null) animatedMaterials.Add(material, animation);
+                if (bitmapCutout || (animation != null && masked))
+                {
+                    if (bitmapCutout) material.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.One);
+                    material.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.Zero);
+                    material.SetInt("_DepthWrite", 1);
+                    // MaskedAlphaReject of the original DX11 world particle path.
+                    material.SetFloat("_Cutout", bitmapCutout ? .8f : .5f);
+                    material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest;
                 }
             }
             var emitter = new GameObject(name);
@@ -260,7 +299,7 @@ namespace Hp2.Preview
             emitter.transform.localPosition = position;
             var effect = emitter.AddComponent<OriginalParticleEmitter>();
             bool procedural = animatedMaterials.TryGetValue(material, out var animated);
-            effect.Configure(source, cls, limit, material, engine, particleBase, inheritRotation, map, actor, procedural);
+            effect.Configure(source, cls, limit, material, engine, particleBase, inheritRotation, map, actor, procedural, campaignSpell, bitmapCutout);
             if (procedural) animated.AddEmitter(effect);
             return emitter.transform;
         }

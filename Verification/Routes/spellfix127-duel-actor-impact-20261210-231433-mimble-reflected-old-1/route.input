@@ -1,0 +1,27 @@
+wait .8
+pos
+trigger DuelTrigger
+wait .12
+duelselect 2
+aimhold
+wait .37
+duelstate
+impact62frame charged
+aimrelease
+wait .22
+duelstate
+impact62frame outbound
+wait .54
+duelstate
+impact62frame rival-guard
+wait .52
+duelstate
+impact62frame returning
+wait .65
+duelstate
+impact62frame impact
+move .8 0 .40
+impact62frame impact-move
+wait 3.85
+impact62frame impact-expired
+stop

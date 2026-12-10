@@ -1,0 +1,31 @@
+wait .75
+targets ChestGold7
+tp -14.1682 -21.6584 8.1155
+wait .65
+pos
+lookat -18.1682 -21.6456 8.1155
+wait .35
+shot chest-with-closed-lid
+aim ChestGold7
+aimhold
+wait .065
+wandstate
+shot held-before-impact
+wait .48
+wandstate
+shot held-after-impact
+lookat -10.1682 -21.6456 8.1155
+wait .28
+wandstate
+shot away-from-opened-chest
+lookat -18.1682 -21.6456 8.1155
+wait .28
+wandstate
+shot back-facing-opened-chest
+aimrelease
+wait .95
+wandstate
+shot finished-open-chest
+save
+wait .15
+stop

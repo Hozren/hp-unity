@@ -1,0 +1,13 @@
+wait .60
+pos
+lookat -116.02 -1.91 24.90
+wait .25
+wandstate
+shot camera-before
+move 0 .40 .20
+wait .65
+wandstate
+shot camera-after
+save
+wait .12
+stop

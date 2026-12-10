@@ -1,8 +1,10 @@
 using System;
 using Hp2.Actors;
 using Hp2.Models;
+using Hp2.Music;
 using Hp2.Packages;
 using Hp2.Player;
+using Hp2.Preview;
 using UnityEngine;
 
 namespace Hp2.Spells
@@ -14,15 +16,20 @@ namespace Hp2.Spells
         [Serializable] private sealed class Snapshot
         {
             public Pose pose;
-            public float stunWait;
+            public float stunWait, bulbContactWait;
+            public bool bulbTouching;
             public LimbSnapshot[] limbs;
         }
 
         private CharacterModel model;
         private Transform player;
+        private CharacterController controller;
+        private MapSoundEffects sounds;
         private Collider world;
         private float speed, sight, attachDistance, stopDistance;
-        private float stunUntil;
+        private float stunUntil, bulbContactAt, bulbRadius, bulbHalfHeight;
+        private int bulbDamage;
+        private bool bulbTouching;
         private Pose pose;
 
         internal static void Install(UnrealPackage map, Transform root, SpellInteraction spells,
@@ -43,6 +50,8 @@ namespace Hp2.Spells
                 plant.model = model;
                 plant.world = world;
                 plant.player = player ? player.transform : null;
+                plant.controller = player;
+                plant.sounds = root.GetComponent<MapSoundEffects>();
                 float scale = data.TentaculaScale > 0f ? data.TentaculaScale : 1f;
                 host.localScale *= scale;
                 plant.speed = data.TentaculaMobile && data.TentaculaLimbs != 0
@@ -50,6 +59,10 @@ namespace Hp2.Spells
                 plant.sight = data.SpiderSightRadius * .0254f * scale;
                 plant.attachDistance = data.TentaculaAttachDistance;
                 plant.stopDistance = data.TentaculaStopDistance * scale;
+                plant.bulbDamage = data.TentaculaBulbDamage;
+                plant.bulbRadius = data.CollisionRadius * scale;
+                plant.bulbHalfHeight = data.CollisionHeight * scale;
+                plant.bulbContactAt = Time.time + .2f;
                 model.SetIdle("idlemad");
                 if (data.TentaculaLimbs != 0)
                 {
@@ -66,22 +79,47 @@ namespace Hp2.Spells
 
         private bool Stun()
         {
-            stunUntil = Time.time + 2f;
-            SetPose(Pose.Stunned);
+            PlayOuch(transform.position);
+            stunUntil = Time.time + TimeToLoopEnd(model, "Idle", 2f);
+            pose = Pose.Stunned;
+            model.PlaySequence("Idle", true);
             StunLimbs();
             return true;
         }
 
         private void Update()
         {
+            if (pose == Pose.Stunned && Time.time >= stunUntil) SetPose(Pose.Idle);
             UpdateLimbs();
-            if (pose == Pose.Stunned)
+            bool touching = bulbDamage > 0 && TouchesHarry(transform.position, bulbRadius, bulbHalfHeight);
+            bool entered = touching && !bulbTouching;
+            bulbTouching = touching;
+            if (pose == Pose.Stunned) return;
+            if (entered && Time.time > bulbContactAt)
             {
-                if (Time.time >= stunUntil) SetPose(Pose.Idle);
-                return;
+                bulbContactAt = Time.time + .2f;
+                MapSavePoints.Current?.Hurt(bulbDamage);
             }
             SetPose(TryWalk() ? Pose.Walking : Pose.Idle);
         }
+
+        private bool TouchesHarry(Vector3 point, float radius, float halfHeight)
+        {
+            if (!controller || !controller.enabled) return false;
+            Vector3 delta = controller.transform.TransformPoint(controller.center) - point;
+            float combinedRadius = radius + controller.radius;
+            return Mathf.Abs(delta.y) <= halfHeight + controller.height * .5f &&
+                delta.x * delta.x + delta.z * delta.z <= combinedRadius * combinedRadius;
+        }
+
+        private static float TimeToLoopEnd(CharacterModel model, string clip, float delay)
+        {
+            float cycle = model.SequenceDuration(clip, true);
+            return cycle > 0f ? Mathf.Ceil(delay / cycle) * cycle : delay;
+        }
+
+        private void PlayOuch(Vector3 position) =>
+            sounds?.PlaySpatial(position, $"Critters_sfx.VT_big_ouch{UnityEngine.Random.Range(1, 4)}", 1600f * .0254f, 2f);
 
         private bool TryWalk()
         {
@@ -111,7 +149,8 @@ namespace Hp2.Spells
         }
 
         public string CaptureCheckpoint() => JsonUtility.ToJson(new Snapshot {
-            pose = pose, stunWait = Mathf.Max(0f, stunUntil - Time.time), limbs = CaptureLimbs()
+            pose = pose, stunWait = Mathf.Max(0f, stunUntil - Time.time),
+            bulbContactWait = Mathf.Max(0f, bulbContactAt - Time.time), bulbTouching = bulbTouching, limbs = CaptureLimbs()
         });
 
         public void RestoreCheckpoint(string json)
@@ -119,6 +158,8 @@ namespace Hp2.Spells
             var saved = JsonUtility.FromJson<Snapshot>(json);
             pose = saved.pose;
             stunUntil = Time.time + saved.stunWait;
+            bulbContactAt = Time.time + saved.bulbContactWait;
+            bulbTouching = saved.bulbTouching;
             RestoreLimbs(saved.limbs);
         }
     }

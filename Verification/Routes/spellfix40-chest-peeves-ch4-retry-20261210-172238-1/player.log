@@ -1,0 +1,173 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave40-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave40-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave40-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.403 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.433700 ms
+Campaign build 2026-12-10 17:06:59 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 4750 mapped surfaces, 1024x512 atlas, 196775 shadow bytes
+SmartStart SmartStart1 from Grandstaircase_hub at (0.15, -5.28, -55.36)
+MOUNT limit=2.4511
+Spongify pads loaded: 28, destinations 28
+Imps loaded: 4
+Forest spiders loaded: placed=5 spawners=0 vuln=22
+Loaded campaign slot 6: Ch4Spongify.unr
+Diffindo obstacles loaded: 3
+MECH MAP Ch4Spongify.unr state=GState140
+MECH CMD wait .75 pos=(0.02, -5.36, -48.40)
+MECH CMD targets ChestIron4 pos=(0.02, -5.42, -48.40)
+MECH TARGET ChestIron4 (-47.14, 23.57, -68.28)
+MECH CMD tp -44.3139 23.8584 -65.4468 pos=(0.02, -5.42, -48.40)
+MECH CMD wait .6 pos=(-44.31, 23.86, -65.45)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+MECH CMD pos pos=(-44.31, 23.85, -65.45)
+MECH POS (-44.314, 23.845, -65.447) ground=True
+MECH CMD lookat -47.1424 23.8712 -68.2752 pos=(-44.31, 23.85, -65.45)
+MECH LOOKAT (-47.14, 23.87, -68.28) yaw=-135.0 pitch=-18.9
+MECH CMD wait .35 pos=(-44.31, 23.85, -65.45)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+MECH CMD shot chest-before pos=(-44.31, 23.85, -65.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-zk0ievvr\chest-before.png
+MECH CMD aimhold pos=(-44.31, 23.85, -65.45)
+CURSORFX lock at (-46.58, 24.15, -67.71) rate=60
+CURSOR locked ChestIron4 at (-42.14, 26.30, -63.27) -> (-0.67, -0.32, -0.67)
+MECH CMD wait .40 pos=(-44.31, 23.85, -65.45)
+Hedwig Hedwig0 follows Hedwig: InterpolationPoint0 -> InterpolationPoint1
+MECH WAIT health=100 pos=(-44.31, 23.85, -65.45)
+MECH CMD wandstate pos=(-44.31, 23.85, -65.45)
+MECH WAND phase=Aiming lock=ChestIron4 launches=0
+MECH CURSOR mode=lock live=27 origin=(-47.142, 23.571, -68.275) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=37 origin=(-44.515, 24.774, -64.388)
+MECH CMD shot chest-locked pos=(-44.31, 23.85, -65.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-zk0ievvr\chest-locked.png
+MECH CMD aimrelease pos=(-44.31, 23.85, -65.45)
+MECH CMD wait 1.20 pos=(-44.31, 23.85, -65.45)
+CURSORFX hidden
+ACTOR TALK source=-27398 cue=AllDialog.PC_Hry_SpellCast_01b played replacing=False spatial=True
+WAND AUDIO type=1 effect=Magic_sfx.cast_Alohomora played=True talk=PC_Hry_SpellCast_01b spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-42.14, 26.30, -63.27) -> (-0.67, -0.32, -0.67)
+Spell 1 hit ChestIron4 (Chest)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+MECH CMD wandstate pos=(-44.31, 23.85, -65.45)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-47.142, 23.571, -68.275) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=56 origin=(-43.635, 24.601, -65.307)
+MECH CMD shot chest-opening pos=(-44.31, 23.85, -65.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-zk0ievvr\chest-opening.png
+MECH CMD wait 1.65 pos=(-44.31, 23.85, -65.45)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+MECH WAIT health=100 pos=(-44.31, 23.85, -65.45)
+MECH CMD shot peeves-taunt pos=(-44.31, 23.85, -65.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-zk0ievvr\peeves-taunt.png
+Peeves Peeves [ChestIron4%2F0] spawned in Annoyance mode exit=PatrolPoint1 at=(-50.315, 26.353, -65.036)
+Dropped item ChestIron4/0 (Peeves) requested=(-47.142, 24.587, -68.275) placed=(-47.142, 24.587, -68.275)
+MECH CMD wait 1.05 pos=(-44.31, 23.85, -65.45)
+Peeves Peeves [ChestIron4%2F0] AnnoyanceTaunt pos=(-47.142, 25.055, -68.131)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+MECH WAIT health=100 pos=(-44.31, 23.85, -65.45)
+Peeves Peeves [ChestIron4%2F0] AnnoyanceAim pos=(-47.142, 23.885, -66.327)
+MECH CMD shot peeves-aim pos=(-44.31, 23.85, -65.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-zk0ievvr\peeves-aim.png
+MECH CMD wait .80 pos=(-44.31, 23.85, -65.45)
+Peeves Peeves [ChestIron4%2F0] AnnoyanceThrow pos=(-47.142, 23.885, -66.327)
+MECH CMD shot peeves-first-ecto pos=(-44.31, 23.85, -65.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-zk0ievvr\peeves-first-ecto.png
+MECH CMD wait .95 pos=(-44.31, 23.85, -65.45)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves [ChestIron4%2F0] AnnoyanceRecover pos=(-47.142, 23.885, -66.327)
+Hedwig Hedwig0 reached InterpolationPoint1 at (-41.52, 36.58, 5.22)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Harry damaged 18 (raw 15), health 82
+Peeves spellEcto hit Harry, effect=Skurge_hitHarry
+Peeves Peeves [ChestIron4%2F0] AnnoyanceThrow pos=(-47.142, 23.885, -66.327)
+MECH WAIT health=82 pos=(-44.31, 23.85, -65.45)
+MECH CMD shot peeves-second-ecto pos=(-44.31, 23.85, -65.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-zk0ievvr\peeves-second-ecto.png
+MECH CMD lookat -50.3146 26.3525 -65.0363 pos=(-44.31, 23.85, -65.45)
+MECH LOOKAT (-50.31, 26.35, -65.04) yaw=-86.1 pitch=10.5
+MECH CMD wait .7 pos=(-44.31, 23.85, -65.45)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves [ChestIron4%2F0] AnnoyanceRecover pos=(-47.142, 23.885, -66.327)
+Harry damaged 18 (raw 15), health 64
+Peeves spellEcto hit Harry, effect=Skurge_hitHarry
+Peeves Peeves [ChestIron4%2F0] AnnoyanceLeave pos=(-47.142, 23.885, -66.327)
+MECH CMD shot peeves-leaving pos=(-44.31, 23.85, -65.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-zk0ievvr\peeves-leaving.png
+MECH CMD wait 9.2 pos=(-44.31, 23.85, -65.45)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Peeves Peeves [ChestIron4%2F0] AnnoyanceFade pos=(-50.315, 26.353, -65.036)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Peeves Peeves [ChestIron4%2F0] Defeated pos=(-50.315, 26.353, -65.036)
+MECH WAIT health=64 pos=(-44.31, 23.85, -65.45)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+MECH WAIT health=64 pos=(-44.31, 23.85, -65.45)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+MECH WAIT health=64 pos=(-44.31, 23.85, -65.45)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+MECH WAIT health=64 pos=(-44.31, 23.85, -65.45)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+MECH WAIT health=64 pos=(-44.31, 23.85, -65.45)
+MECH CMD shot peeves-after pos=(-44.31, 23.85, -65.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-zk0ievvr\peeves-after.png
+MECH CMD targets Peeves pos=(-44.31, 23.85, -65.45)
+MECH CMD health pos=(-44.31, 23.85, -65.45)
+MECH HEALTH 64
+MECH CMD save pos=(-44.31, 23.85, -65.45)
+Campaign checkpoint Ch4Spongify.unr GState140
+MECH CMD wait .24 pos=(-44.31, 23.85, -65.45)
+MECH CMD stop pos=(-44.31, 23.85, -65.45)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

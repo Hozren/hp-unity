@@ -1,0 +1,80 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.064 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.409000 ms
+Campaign build 2026-12-10 17:44:19 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 5363 mapped surfaces, 1024x512 atlas, 278243 shadow bytes
+MOUNT limit=2.4511
+Small spiders loaded: 7 placed, 0 spawners
+Loaded campaign slot 6: Adv3DungeonQuest.unr
+MECH MAP Adv3DungeonQuest.unr state=GState060
+MECH CMD wait .45 pos=(-33.92, -51.82, -23.65)
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail6 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail3 trail started
+Snail orangesnail6 trail started
+Snail orangesnail0 trail started
+MECH CMD tp -72.327 -12.986 12.994 pos=(-33.92, -52.02, -23.65)
+MECH CMD lookat -76.077 -12.250 12.994 pos=(-72.33, -12.99, 12.99)
+MECH LOOKAT (-76.08, -12.25, 12.99) yaw=-90.0 pitch=-10.0
+MECH CMD wait .30 pos=(-71.94, -12.99, 12.65)
+MECH CMD pos pos=(-71.94, -12.99, 12.65)
+MECH POS (-71.938, -12.986, 12.649) ground=True
+MECH CMD shot placed-before-hop pos=(-71.94, -12.99, 12.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0pw1x3zk\placed-before-hop.png
+MECH CMD wait .83 pos=(-71.94, -12.99, 12.65)
+Frog hop begin ChocolateFrog0 placed=True start=(-76.077, -12.459, 12.994) target=(-77.347, -12.459, 12.994) velocity=(-1.587, 5.202, 0.000) gravity=-13.005 duration=0.800
+Frog hop breath ChocolateFrog0 placed=True point=(-76.395, -11.678, 12.994) elapsed=0.200
+MECH CMD shot placed-airborne pos=(-71.94, -12.99, 12.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0pw1x3zk\placed-airborne.png
+MECH CMD wait .20 pos=(-71.94, -12.99, 12.65)
+Frog hop wall ChocolateFrog0 point=(-76.695, -11.419, 12.994) normal=(1.000, 0.000, 0.000)
+Frog hop begin ChocolateFrog1 placed=True start=(-76.068, -25.388, -19.134) target=(-77.338, -25.388, -19.180) velocity=(-1.586, 5.202, -0.058) gravity=-13.005 duration=0.800
+MECH CMD shot placed-near-wall pos=(-71.94, -12.99, 12.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0pw1x3zk\placed-near-wall.png
+MECH CMD wait .57 pos=(-71.94, -12.99, 12.65)
+MECH WAIT health=70 pos=(-71.94, -12.99, 12.65)
+Frog hop breath ChocolateFrog1 placed=True point=(-76.412, -24.566, -19.147) elapsed=0.217
+Frog hop landed ChocolateFrog0 placed=True point=(-76.695, -12.484, 12.994) elapsed=0.807 normalY=1.000
+Frog hop wall ChocolateFrog1 point=(-76.703, -24.348, -19.157) normal=(1.000, 0.000, 0.000)
+MECH CMD shot placed-after-landing pos=(-71.94, -12.99, 12.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0pw1x3zk\placed-after-landing.png
+MECH CMD save pos=(-71.94, -12.99, 12.65)
+Campaign checkpoint Adv3DungeonQuest.unr GState060
+MECH CMD wait .20 pos=(-71.94, -12.99, 12.65)
+Frog hop landed ChocolateFrog1 placed=True point=(-76.703, -25.489, -19.181) elapsed=0.821 normalY=1.000
+MECH CMD stop pos=(-71.94, -12.99, 12.65)
+Snail orangesnail3 trail disabled; cause=disabled cleared=9
+Snail orangesnail6 trail disabled; cause=disabled cleared=9
+Snail orangesnail0 trail disabled; cause=disabled cleared=9
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

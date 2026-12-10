@@ -1,0 +1,119 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.063 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.340100 ms
+Campaign build 2026-12-10 16:20:06 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 6035 mapped surfaces, 1024x512 atlas, 245555 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+HOUSEPNTS Grifpnt house=0 center=(-25.603, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS SlythPnt house=3 center=(-30.074, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS HuffPnt house=2 center=(-21.133, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS RavePnt house=1 center=(-34.544, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+Loaded campaign slot 6: Entryhall_hub.unr
+Diffindo obstacles loaded: 4
+MECH MAP Entryhall_hub.unr state=GState090
+MECH CMD wait .75 pos=(-17.64, -6.50, -19.01)
+NPC spawn CreatureGenerator10 CreatureGenerator10_GOldMaleHuf1_0 class=GOldMaleHuf1 at=(-48.641, -1.115, -8.627)
+NPC spawn CreatureGenerator23 CreatureGenerator23_GFemGry2_0 class=GFemGry2 at=(-52.043, -1.115, 22.404)
+NPC spawn CreatureGenerator32 CreatureGenerator32_GFemSly1_0 class=GFemSly1 at=(-72.427, 2.085, -54.099)
+Scene check Entryhall_hub #1 start LevelStart_EntryHallHub_GState090.int frame=14 time=0.21 state=GState090 playerCaptures=0
+Level-start cutscene LevelStart_EntryHallHub_GState090.int
+Scene check Entryhall_hub #1 finish LevelStart_EntryHallHub_GState090.int frame=14 time=0.21 state=GState090 playerCaptures=0
+Music playing happy_hogwarts_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+MECH CMD learn 1 pos=(-17.64, -7.04, -19.01)
+MECH LEARN 1
+MECH CMD tp -90.66 2.77 10.56 pos=(-17.64, -7.04, -19.01)
+MECH CMD wait .50 pos=(-90.66, 2.77, 10.56)
+Pickup HUD wall handoff Jellybean27
+Collected Entryhall_hub/Jellybean27, beans=1
+Mover Mover42 (Close_Ch4Bars) reached key 0 at (-71.53, 2.44, -59.74)
+Mover Mover44 (Close_Ch4Bars) reached key 0 at (-71.53, 4.06, -59.74)
+MECH CMD lookat -89.466 2.24 8.134 pos=(-90.66, 2.71, 10.56)
+MECH LOOKAT (-89.47, 2.24, 8.13) yaw=153.8 pitch=-34.7
+MECH CMD wait .30 pos=(-90.66, 2.71, 10.56)
+MECH CMD aimhold pos=(-90.66, 2.71, 10.56)
+CURSORFX lock at (-89.81, 2.78, 8.83) rate=60
+CURSOR locked ChestIron1 at (-91.84, 5.96, 12.96) -> (0.36, -0.57, -0.74)
+MECH CMD wait .25 pos=(-90.66, 2.71, 10.56)
+MECH CMD wandstate pos=(-90.66, 2.71, 10.56)
+MECH WAND phase=Aiming lock=ChestIron1 launches=0
+MECH CURSOR mode=lock live=17 origin=(-89.466, 2.235, 8.134) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=25 origin=(-91.025, 4.035, 11.008)
+MECH CMD capturestep .004 12 pos=(-90.66, 2.71, 10.56)
+MECH CMD aimrelease pos=(-90.66, 2.71, 10.56)
+MECH CMD wandstate pos=(-90.66, 2.71, 10.56)
+MECH WAND phase=CastPending lock=ChestIron1 launches=0
+MECH CURSOR mode=lock live=20 origin=(-89.466, 2.235, 8.134) start=FFEB04 end=FF00FF aimLoop=False lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=28 origin=(-91.219, 4.009, 11.035)
+MECH CMD tp -91.5 3.2 10.56 pos=(-90.66, 2.71, 10.56)
+MECH CMD wait .02 pos=(-91.50, 3.20, 10.56)
+MECH WAIT health=100 pos=(-91.50, 3.19, 10.56)
+MECH CMD wandstate pos=(-91.50, 3.14, 10.56)
+MECH WAND phase=CastPending lock=ChestIron1 launches=0
+MECH CURSOR mode=lock live=22 origin=(-89.466, 2.235, 8.134) start=FFEB04 end=FF00FF aimLoop=False lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=31 origin=(-91.919, 4.430, 10.979)
+MECH CMD shot brew-contact-pending pos=(-91.50, 3.14, 10.56)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qnoxb96n\brew-contact-pending.png
+MECH CMD move -1 0 .13 pos=(-91.50, 3.14, 10.56)
+MECH MOVE start pos=(-91.500, 3.139, 10.560) axes=(-1.00, 0.00)
+MECH MOVE end pos=(-91.466, 2.702, 10.577)
+CURSORFX hidden
+MECH CMD pos pos=(-91.47, 2.70, 10.58)
+MECH POS (-91.466, 2.702, 10.577) ground=True
+CURSOR free at (-92.65, 5.95, 12.98) -> (0.36, -0.57, -0.74)
+MECH CMD wait .38 pos=(-91.47, 2.70, 10.58)
+Spell 1 hit ChestIron1 (Chest)
+MECH CMD wandstate pos=(-91.47, 2.70, 10.58)
+MECH WAND phase=Recovering lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-89.466, 2.235, 8.134) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=43 origin=(-91.380, 3.424, 11.266)
+MECH CMD shot brew-committed-cast pos=(-91.47, 2.70, 10.58)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-qnoxb96n\brew-committed-cast.png
+MECH CMD wait 2.50 pos=(-91.47, 2.70, 10.58)
+MECH WAIT health=100 pos=(-91.47, 2.70, 10.58)
+Pickup HUD wall handoff Reward WWellCauldronBottle
+Wiggenwell mixed at CauldronMixing1: 1
+Dropped item ChestIron1/0 (WCAndros) requested=(-89.466, 3.251, 8.134) placed=(-89.466, 3.251, 8.134)
+Dropped card ChestIron1/0 requested=(-89.462, 5.283, 9.861) placed=(-89.462, 5.283, 9.861)
+MECH CMD wandstate pos=(-91.47, 2.70, 10.58)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=0 origin=(-89.466, 2.235, 8.134) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP absent
+MECH CMD stop pos=(-91.47, 2.70, 10.58)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

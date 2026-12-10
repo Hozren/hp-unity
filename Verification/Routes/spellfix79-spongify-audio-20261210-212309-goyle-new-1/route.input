@@ -1,0 +1,27 @@
+wait .7
+learn 21
+tp -153.366 -32.1253 24.8413
+wait .5
+pos
+targets SpongifyPad0
+trigger StalagA
+wait .45
+lookat -159.766 -35.1096 24.8413
+wait .32
+aimhold
+wait .32
+wandstate
+shot pad-before-cast
+aimrelease
+wait 1.12
+wandstate
+spongifypads SpongifyPad0
+shot pad-raised
+tp -159.76605 -33.95963 24.84128
+wait .45
+shot pad-automatic-bounce
+wait 1.4
+pos
+shot pad-flight
+wait 1.6
+stop

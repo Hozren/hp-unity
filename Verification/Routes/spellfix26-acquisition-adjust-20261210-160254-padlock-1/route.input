@@ -1,0 +1,21 @@
+wait .7
+learn 1
+tp -130.6001 17.4555 2.4195
+wait .5
+pos
+targets Padlock0
+lookat -130.04 16.3688 7.5893
+wait .35
+aimhold
+wait .42
+wandstate
+shot off-ray-fresh
+lookat -130.4292 16.3688 7.6167
+wait .42
+wandstate
+shot direct-first-lock
+lookat -130.04 16.3688 7.5893
+wait .42
+wandstate
+shot same-off-ray-retained
+stop

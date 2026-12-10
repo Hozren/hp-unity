@@ -1,0 +1,10 @@
+wait .8
+trigger DuelTrigger
+wait .12
+duelresultsetup win
+duelselect 1
+aimhold
+duelresultgate win
+aimrelease
+wait 2.5
+duelresultstop

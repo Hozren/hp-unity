@@ -1,0 +1,22 @@
+wait .75
+pos
+learn 1
+targets spellTrigger1
+lookat -32.0252 -9.9568 .0808
+wait .15
+shot willow-ray-before
+aimhold
+wait .40
+wandstate
+shot willow-ray-aim
+aimrelease
+wait .75
+wandstate
+tp -27.6252 -9.72 .0808
+wait .40
+lookat -32.0252 -9.9568 .0808
+wait .20
+shot willow-ray-after
+save
+wait .25
+stop

@@ -1,0 +1,109 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.066 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.387300 ms
+Campaign build 2026-12-10 13:24:32 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 510 mapped surfaces, 256x256 atlas, 25031 shadow bytes
+SmartStart SmartStart0 from Adv11bSecrets at (0.00, 1.22, -94.54)
+MOUNT limit=2.4511
+Scene check Adv12Chamber #1 start 17170VoldRevealedV2.int frame=1 time=0.00 state=GState170 playerCaptures=0
+Loaded campaign slot 6: Adv12Chamber.unr
+Fawkes Fawkes0 loop: Fawkes_eerie_music_loop
+MECH MAP Adv12Chamber.unr state=GState170
+CURSORFX sword idle air at (-1.64, 2.39, 4.41) rate=20
+Scene check Adv12Chamber #1 finish 17170VoldRevealedV2.int frame=130 time=4.02 state=GState170 playerCaptures=0
+Music playing Basil_fight_phase2 (loop=True, volume=0.52, isPlaying=True)
+MECH CMD wait 1 pos=(-2.46, -7.04, -7.96)
+MECH WAIT health=100 pos=(-2.46, -7.04, -7.96)
+MECH CMD lookat -1.35 -2.54 3.35 pos=(-2.46, -7.04, -7.96)
+MECH LOOKAT (-1.35, -2.54, 3.35) yaw=5.6 pitch=15.3
+MECH CMD swordstate pos=(-2.46, -7.04, -7.96)
+MECH SWORD phase=Idle charge=0.000 launches=0 bossPhase=2 walk=1.000
+MECH CMD shot SwordIdle pos=(-2.46, -7.04, -7.96)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mc2r5361\SwordIdle.png
+MECH CMD aimhold pos=(-2.46, -7.04, -7.96)
+CURSORFX sword seek air at (-1.17, -2.03, 5.20) rate=20
+MECH CMD wait .60 pos=(-2.46, -7.04, -7.96)
+MECH CMD swordstate pos=(-2.46, -7.04, -7.96)
+MECH SWORD phase=Aiming charge=0.344 launches=0 bossPhase=2 walk=0.690
+MECH CMD aimrelease pos=(-2.46, -7.04, -7.96)
+CURSORFX sword idle air at (-1.17, -2.03, 5.20) rate=20
+MECH CMD wait .25 pos=(-2.46, -7.04, -7.96)
+MECH WAIT health=100 pos=(-2.46, -7.04, -7.96)
+MECH CMD swordstate pos=(-2.46, -7.04, -7.96)
+MECH SWORD phase=Idle charge=0.000 launches=0 bossPhase=2 walk=1.000
+MECH CMD aimhold pos=(-2.46, -7.04, -7.96)
+CURSORFX sword seek air at (-1.17, -2.03, 5.20) rate=20
+MECH CMD wait 1.15 pos=(-2.46, -7.04, -7.96)
+MECH CMD swordstate pos=(-2.46, -7.04, -7.96)
+MECH SWORD phase=Aiming charge=0.609 launches=0 bossPhase=2 walk=0.452
+MECH CMD shot SwordPartial pos=(-2.46, -7.04, -7.96)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mc2r5361\SwordPartial.png
+MECH CMD move 0 1 .25 pos=(-2.46, -7.04, -7.96)
+MECH MOVE start pos=(-2.460, -7.041, -7.961) axes=(0.00, 1.00)
+MECH MOVE end pos=(-2.412, -7.041, -7.475)
+MECH CMD aimrelease pos=(-2.41, -7.04, -7.47)
+MECH CMD swordstate pos=(-2.41, -7.04, -7.47)
+MECH SWORD phase=Pending charge=0.797 launches=0 bossPhase=2 walk=0.283
+MECH CMD wait .18 pos=(-2.41, -7.04, -7.47)
+Sword spell fired with charge 0.859, damage 20.181, interrupt=False
+CURSORFX sword idle air at (-1.12, -2.03, 5.71) rate=20
+MECH WAIT health=100 pos=(-2.41, -7.04, -7.45)
+MECH CMD swordstate pos=(-2.41, -7.04, -7.45)
+MECH SWORD phase=Recovering charge=0.000 launches=1 bossPhase=2 walk=1.000
+MECH CMD shot SwordRecovery pos=(-2.41, -7.04, -7.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mc2r5361\SwordRecovery.png
+MECH CMD wait .75 pos=(-2.41, -7.04, -7.45)
+MECH CMD swordstate pos=(-2.41, -7.04, -7.45)
+MECH SWORD phase=Idle charge=0.000 launches=1 bossPhase=2 walk=1.000
+MECH CMD aimhold pos=(-2.41, -7.04, -7.45)
+CURSORFX sword seek air at (-1.12, -2.03, 5.71) rate=20
+MECH CMD wait 2.10 pos=(-2.41, -7.04, -7.45)
+MECH WAIT health=100 pos=(-2.41, -7.04, -7.45)
+MECH CMD swordstate pos=(-2.41, -7.04, -7.45)
+MECH SWORD phase=Aiming charge=1.000 launches=1 bossPhase=2 walk=0.100
+MECH CMD shot SwordCharged pos=(-2.41, -7.04, -7.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mc2r5361\SwordCharged.png
+MECH CMD aimrelease pos=(-2.41, -7.04, -7.45)
+MECH CMD wait .24 pos=(-2.41, -7.04, -7.45)
+Sword spell fired with charge 1.000, damage 23.000, interrupt=False
+CURSORFX sword idle air at (-1.12, -2.03, 5.71) rate=20
+MECH CMD swordstate pos=(-2.41, -7.04, -7.45)
+MECH SWORD phase=Recovering charge=0.000 launches=2 bossPhase=2 walk=1.000
+MECH CMD shot SwordShot pos=(-2.41, -7.04, -7.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mc2r5361\SwordShot.png
+MECH CMD wait .80 pos=(-2.41, -7.04, -7.45)
+MECH WAIT health=100 pos=(-2.41, -7.04, -7.45)
+MECH CMD swordstate pos=(-2.41, -7.04, -7.45)
+MECH SWORD phase=Idle charge=0.000 launches=2 bossPhase=2 walk=1.000
+MECH CMD stop pos=(-2.41, -7.04, -7.45)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

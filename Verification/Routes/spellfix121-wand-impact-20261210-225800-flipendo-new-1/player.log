@@ -1,0 +1,88 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave121-impact-new/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave121-impact-new/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave121-impact-new/Campaign_Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.073 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.198900 ms
+Campaign build 2026-12-10 22:58:00 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 6628 mapped surfaces, 1024x512 atlas, 217504 shadow bytes
+MOUNT limit=2.4511
+Peeves rail loaded: 5 hits, projectile speed 10.16
+Loaded campaign slot 6: Ch2Skurge.unr
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+MECH MAP Ch2Skurge.unr state=GState050
+MECH CMD wait .8 pos=(-26.38, -0.95, -21.19)
+MECH CMD learn 13 pos=(-26.38, -0.95, -21.19)
+MECH LEARN 13
+MECH CMD tp 28.7276 -5.37 -17.8530 pos=(-26.38, -0.95, -21.19)
+MECH CMD wait .30 pos=(28.73, -5.37, -17.85)
+MECH CMD lookat 30.8864 -5.69 -17.8816 pos=(29.01, -5.25, -17.85)
+MECH LOOKAT (30.89, -5.69, -17.88) yaw=90.9 pitch=-44.3
+MECH CMD wait .25 pos=(29.01, -5.25, -17.85)
+MECH CMD lookat 30.8864 -5.69 -17.8816 pos=(29.01, -5.25, -17.85)
+MECH LOOKAT (30.89, -5.69, -17.88) yaw=90.9 pitch=-44.3
+MECH CMD wait .12 pos=(29.01, -5.25, -17.85)
+MECH CMD pos pos=(29.01, -5.25, -17.85)
+MECH POS (29.006, -5.252, -17.853) ground=True
+MECH CMD shot ignore-before pos=(29.01, -5.25, -17.85)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-k1b9b6ow\ignore-before.png
+MECH CMD aimhold pos=(29.01, -5.25, -17.85)
+CURSORFX lock at (29.93, -4.75, -17.87) rate=60
+CURSOR locked GridMover2 at (26.68, -1.58, -17.82) -> (0.72, -0.70, -0.01)
+MECH CMD wait .32 pos=(29.01, -5.25, -17.85)
+MECH CMD wandstate pos=(29.01, -5.25, -17.85)
+MECH WAND phase=Aiming lock=GridMover2 launches=0
+MECH CURSOR mode=lock live=20 origin=(30.886, -5.690, -17.882) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=29 origin=(28.285, -4.160, -18.260)
+MECH CMD aimrelease pos=(29.01, -5.25, -17.85)
+MECH CMD wait .33 pos=(29.01, -5.25, -17.85)
+MECH WAIT health=100 pos=(29.01, -5.25, -17.85)
+CURSORFX hidden
+ACTOR TALK source=-33502 cue=AllDialog.PC_Hry_SpellCast_02a played replacing=False spatial=True
+WAND AUDIO type=13 effect=Magic_sfx.cast_Flipendo played=True talk=PC_Hry_SpellCast_02a spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (26.68, -1.58, -17.82) -> (0.72, -0.70, -0.01)
+WAND17 impact frame=526 type=13 actor=GridMover2 contact=GridMover outcome=Actor point=(30.02280, -5.10813, -18.05489) source=(30.02280, -5.10813, -18.05489) listenerDistance=4.86361
+WAND17 voice frame=526 cue=Magic_sfx.spell_hit source=-33540 origin=(30.02280, -5.10813, -18.05489) reference=12.7000 radius=50.8000 volume=1.0000 gain=1.0000 listener=0.9000 pitch=1.0000 spatial=1.0000 rolloff=Logarithmic loop=False playing=True samples=17892 hz=22050 channels=1
+MECH CMD tp 32.72 -5.37 -17.8816 pos=(29.01, -5.25, -17.85)
+MECH CMD lookat 30.8864 -5.69 -17.8816 pos=(32.72, -5.37, -17.88)
+MECH LOOKAT (30.89, -5.69, -17.88) yaw=-90.0 pitch=-43.1
+MECH CMD wait .13 pos=(32.72, -5.41, -17.88)
+MECH CMD pos pos=(32.72, -5.42, -17.88)
+MECH POS (32.720, -5.416, -17.882) ground=True
+MECH CMD wait 1.15 pos=(32.72, -5.42, -17.88)
+GridMover GridMover2 reached (32.51, -5.69, -17.88)
+MECH CMD shot ignore-after pos=(33.71, -5.42, -17.88)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-k1b9b6ow\ignore-after.png
+MECH CMD stop pos=(33.71, -5.42, -17.88)
+Snail orangesnail0 trail disabled; cause=disabled cleared=28
+Snail orangesnail1 trail disabled; cause=disabled cleared=1
+Snail orangesnail2 trail disabled; cause=disabled cleared=20
+Snail orangesnail3 trail disabled; cause=disabled cleared=26
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

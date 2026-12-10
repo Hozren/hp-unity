@@ -1,0 +1,164 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave32-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave32-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave32-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.069 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.378200 ms
+Campaign build 2026-12-10 16:30:27 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 1325 mapped surfaces, 512x512 atlas, 70698 shadow bytes
+MOUNT limit=2.4511
+Forest spiders loaded: placed=3 spawners=0 vuln=22
+Opened campaign map Adv4Greenhouse.unr in GState090
+Diffindo obstacles loaded: 12
+MECH MAP Adv4Greenhouse.unr state=GState090
+MECH CMD wait 1 pos=(-38.99, -8.38, 76.46)
+Scene check Adv4Greenhouse #1 start Adv4Greenhouse.unr.CutScene3 frame=14 time=0.22 state=GState090 playerCaptures=0
+Level-start cutscene Adv4Greenhouse.unr.CutScene3
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 10, cues 
+Gnome collected bean, held=1
+Mover Mover4 (EntryBars) reached key 1 at (-39.22, -8.94, 81.08)
+Mover Mover10 (EntryBars) reached key 1 at (-38.81, -7.32, 80.87)
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 12, cues 
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 15, cues HarryDoneIntro
+Scene check Adv4Greenhouse #1 finish Adv4Greenhouse.unr.CutScene3 frame=263 time=4.45 state=GState090 playerCaptures=0
+MECH CMD learn 19 pos=(-39.01, -8.69, 69.93)
+MECH LEARN 19
+MECH CMD tp 10.0 -0.3 33.2 pos=(-39.01, -8.69, 69.93)
+MECH CMD wait .60 pos=(10.00, -0.30, 33.20)
+MECH WAIT health=100 pos=(10.00, -0.30, 33.20)
+MECH CMD pos pos=(10.00, -2.16, 33.20)
+MECH POS (10.000, -2.164, 33.200) ground=True
+MECH CMD lookat 8.00 -2.42 31.64 pos=(10.00, -2.16, 33.20)
+MECH LOOKAT (8.00, -2.42, 31.64) yaw=-128.0 pitch=-33.1
+MECH CMD wait .35 pos=(10.00, -2.16, 33.20)
+MECH CMD lookat 8.00 -2.42 31.64 pos=(10.00, -2.16, 33.20)
+MECH LOOKAT (8.00, -2.42, 31.64) yaw=-128.0 pitch=-33.1
+MECH CMD wait .25 pos=(10.00, -2.16, 33.20)
+MECH CMD health pos=(10.00, -2.16, 33.20)
+MECH HEALTH 100
+MECH CMD shot spikyplant5-before pos=(10.00, -2.16, 33.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j_m77l1c\spikyplant5-before.png
+MECH CMD aimhold pos=(10.00, -2.16, 33.20)
+CURSORFX lock at (8.54, -1.97, 32.06) rate=60
+CURSOR locked SpikyPlant5 at (12.15, 1.01, 34.88) -> (-0.66, -0.55, -0.52)
+MECH CMD wait .24 pos=(10.00, -2.16, 33.20)
+MECH CMD wandstate pos=(10.00, -2.16, 33.20)
+MECH WAND phase=Aiming lock=SpikyPlant5 launches=0
+MECH CURSOR mode=lock live=17 origin=(7.997, -2.593, 31.636) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=24 origin=(10.314, -0.815, 33.565)
+MECH CMD shot spikyplant5-lock pos=(10.00, -2.16, 33.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j_m77l1c\spikyplant5-lock.png
+MECH CMD aimrelease pos=(10.00, -2.16, 33.20)
+MECH CMD wandstate pos=(10.00, -2.16, 33.20)
+MECH WAND phase=CastPending lock=SpikyPlant5 launches=0
+MECH CURSOR mode=lock live=19 origin=(7.997, -2.593, 31.636) start=FFEB04 end=FF00FF aimLoop=False lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=28 origin=(10.360, -0.832, 33.698)
+MECH CMD wait 1.55 pos=(10.00, -2.16, 33.20)
+CURSORFX hidden
+CURSOR free at (12.15, 1.01, 34.88) -> (-0.66, -0.55, -0.52)
+MECH WAIT health=100 pos=(10.00, -2.16, 33.20)
+SpikyPlant5 fired 10 spikes (Wilting)
+MECH CMD wandstate pos=(10.00, -2.16, 33.20)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(7.997, -2.593, 31.636) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=42 origin=(10.692, -1.408, 33.254)
+MECH CMD health pos=(10.00, -2.16, 33.20)
+MECH HEALTH 100
+MECH CMD tp 12.90 -.30 36.50 pos=(10.00, -2.16, 33.20)
+MECH CMD wait .6 pos=(12.90, -0.30, 36.50)
+SpikyPlant6 fired 10 spikes (Regrowing)
+MECH CMD pos pos=(12.90, -2.16, 36.50)
+MECH POS (12.900, -2.164, 36.500) ground=True
+MECH CMD lookat 15.06 -2.59 37.84 pos=(12.90, -2.16, 36.50)
+MECH LOOKAT (15.06, -2.59, 37.84) yaw=58.2 pitch=-35.6
+MECH CMD wait 4.10 pos=(12.90, -2.16, 36.50)
+MECH WAIT health=100 pos=(12.90, -2.16, 36.50)
+MECH WAIT health=100 pos=(12.90, -2.16, 36.50)
+MECH WAIT health=100 pos=(12.90, -2.16, 36.50)
+MECH CMD lookat 15.06 -2.59 37.84 pos=(12.90, -2.16, 36.50)
+MECH LOOKAT (15.06, -2.59, 37.84) yaw=58.2 pitch=-35.6
+MECH CMD shot plant-before-bump pos=(12.90, -2.16, 36.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j_m77l1c\plant-before-bump.png
+MECH CMD npc SpikyPlant6 1.4 pos=(12.90, -2.16, 36.50)
+MECH NPC target SpikyPlant6 at=(15.058, -2.593, 37.834)
+SpikyPlant6 fired 10 spikes (Regrowing)
+Harry damaged 9 (raw 8), health 91
+Harry damaged 9 (raw 8), health 82
+SpikyPlant6 fired 10 spikes (Wilting)
+Harry damaged 9 (raw 8), health 73
+Harry damaged 9 (raw 8), health 64
+MECH NPC finish SpikyPlant6 player=(15.164, -2.164, 37.889) grounded=True
+MECH CMD wait .13 pos=(15.16, -2.16, 37.89)
+MECH CMD shot spike-react-1 pos=(14.84, -2.16, 37.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j_m77l1c\spike-react-1.png
+MECH CMD wait .13 pos=(14.84, -2.16, 37.72)
+MECH CMD shot spike-react-2 pos=(14.83, -2.16, 37.71)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j_m77l1c\spike-react-2.png
+MECH CMD wait .13 pos=(14.83, -2.16, 37.71)
+MECH CMD shot spike-react-3 pos=(14.83, -2.16, 37.71)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j_m77l1c\spike-react-3.png
+MECH CMD wait .13 pos=(14.83, -2.16, 37.71)
+MECH WAIT health=64 pos=(14.83, -2.16, 37.71)
+MECH CMD shot spike-react-4 pos=(14.83, -2.16, 37.71)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j_m77l1c\spike-react-4.png
+MECH CMD wait .13 pos=(14.83, -2.16, 37.71)
+MECH CMD shot spike-react-5 pos=(14.83, -2.16, 37.71)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j_m77l1c\spike-react-5.png
+MECH CMD wait .13 pos=(14.83, -2.16, 37.71)
+MECH CMD shot spike-react-6 pos=(14.83, -2.16, 37.71)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j_m77l1c\spike-react-6.png
+MECH CMD wait .13 pos=(14.83, -2.16, 37.71)
+MECH CMD shot spike-react-7 pos=(14.83, -2.16, 37.71)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j_m77l1c\spike-react-7.png
+MECH CMD wait .13 pos=(14.83, -2.16, 37.71)
+MECH CMD shot spike-react-8 pos=(14.83, -2.16, 37.71)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j_m77l1c\spike-react-8.png
+MECH CMD wait .13 pos=(14.83, -2.16, 37.71)
+MECH CMD shot spike-react-9 pos=(14.83, -2.16, 37.71)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j_m77l1c\spike-react-9.png
+MECH CMD wait .90 pos=(14.83, -2.16, 37.71)
+MECH CMD wandstate pos=(14.83, -2.16, 37.71)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=0 origin=(7.997, -2.593, 31.636) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP absent
+MECH CMD health pos=(14.83, -2.16, 37.71)
+MECH HEALTH 64
+MECH CMD shot spike-recovered pos=(14.83, -2.16, 37.71)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-j_m77l1c\spike-recovered.png
+MECH CMD save pos=(14.83, -2.16, 37.71)
+MECH CMD wait .25 pos=(14.83, -2.16, 37.71)
+MECH WAIT health=64 pos=(14.83, -2.16, 37.71)
+MECH CMD stop pos=(14.83, -2.16, 37.71)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

@@ -70,8 +70,8 @@ namespace Hp2.Actors
                 if (!cache.Packages.TryGetValue(packageName, out source))
                 {
                     if (Path.GetFileName(packageName) != packageName) return false;
-                    string path = Path.Combine(Path.GetDirectoryName(map.Path), "../System", packageName + ".u");
-                    source = File.Exists(path) ? UnrealPackage.Open(path) : null;
+                    string path = UnrealPackage.FindFile(Path.Combine(Path.GetDirectoryName(map.Path), "../System", packageName + ".u"));
+                    source = path == null ? null : UnrealPackage.Open(path);
                     cache.Packages[packageName] = source;
                     if (source != null)
                         foreach (var type in source.Exports)
@@ -106,6 +106,8 @@ namespace Hp2.Actors
             var result = Resolve(source, cls.SuperIndex).CloneLighting();
             cache.Classes.Add(cls, result);
             if (cls.Name == "Trigger") result.TriggerClass = true;
+            if (TaggedDefaults.TryBool(source, cls, "bThrownObjectDamage", out bool thrownDamage))
+                result.ThrownObjectDamage = thrownDamage;
             if (cls.Name.Equals("SpawnThingy", StringComparison.OrdinalIgnoreCase))
             {
                 if (TaggedDefaults.TryFloat(source, cls, "fVelocityModifier", out var multiplier))
@@ -189,6 +191,8 @@ namespace Hp2.Actors
                 result.GoyleWakeDistance = wakeDistance;
             if (TaggedDefaults.TryBool(source, cls, "bSaveOnce", out bool once)) result.SaveOnce = once;
             if (TaggedDefaults.TryBool(source, cls, "waitForTrigger", out bool spiderWait)) result.SpiderWait = spiderWait;
+            if (cls.Name == "SpiderLarge" && TaggedDefaults.TryBool(source, cls, "bDoEvent", out bool terminalEvent))
+                result.SpiderDoTerminalEvent = terminalEvent;
             if (cls.Name == "Spider" || cls.Name == "SpiderLarge")
             {
                 TaggedDefaults.TryByte(source, cls, "ePreAttackAnim", ref result.SpiderPreAttack);
@@ -229,6 +233,9 @@ namespace Hp2.Actors
             if (cls.Name == "Horklumps")
             {
                 if (TaggedDefaults.TryFloat(source, cls, "cloudDamage", out float cloudDamage)) result.CloudDamage = cloudDamage;
+                if (TaggedDefaults.TryFloat(source, cls, "cloudLifetime", out float cloudLife)) result.CloudLifetime = cloudLife;
+                if (TaggedDefaults.TryFloat(source, cls, "cloudRadius", out float cloudRadius)) result.CloudRadius = cloudRadius * .0254f;
+                if (TaggedDefaults.TryFloat(source, cls, "cloudDamageInterval", out float cloudInterval)) result.CloudDamageInterval = cloudInterval;
                 if (TaggedDefaults.TryFloat(source, cls, "triggerCloudDistance", out float cloudRange))
                     result.CloudTriggerDistance = cloudRange * .0254f;
             }
@@ -264,6 +271,12 @@ namespace Hp2.Actors
                 if (TaggedDefaults.TryInt(source, cls, "iDamage", out int hurt)) result.EctoDamage = hurt;
                 if (TaggedDefaults.TryBool(source, cls, "bGrowOnEvent", out bool regrow)) result.EctoGrowsOnTrigger = regrow;
                 if (TaggedDefaults.TryFloat(source, cls, "DrawScale", out float scale)) result.EctoDefaultScale = scale;
+                if (TaggedDefaults.TryFloat(source, cls, "fxParticlesPerSecond", out float rate)) result.EctoFxRate = rate;
+                if (TaggedDefaults.TryObject(source, cls, "AmbientSound", out int ambientSound) && ambientSound < 0)
+                {
+                    var cue = source.Imports[-ambientSound - 1];
+                    result.EctoAmbientSound = source.ObjectName(cue.OuterIndex) + "." + cue.Name;
+                }
                 if (TaggedDefaults.TryObject(source, cls, "fxHitClass", out int hitFx)) result.EctoHitFx = source.ObjectName(hitFx);
                 if (TaggedDefaults.TryObject(source, cls, "fxReactClass", out int reactFx)) result.EctoReactFx = source.ObjectName(reactFx);
                 if (TaggedDefaults.TryObject(source, cls, "ShrinkSound", out int shrinkSound) && shrinkSound < 0)
@@ -302,6 +315,8 @@ namespace Hp2.Actors
             if (cls.Name == "Tentacula")
             {
                 if (TaggedDefaults.TryInt(source, cls, "NumLimbs", out int plantLimbs)) result.TentaculaLimbs = plantLimbs;
+                if (TaggedDefaults.TryInt(source, cls, "LimbDamageToHarry", out int limbDamage)) result.TentaculaLimbDamage = limbDamage;
+                if (TaggedDefaults.TryInt(source, cls, "BulbDamageToHarry", out int bulbDamage)) result.TentaculaBulbDamage = bulbDamage;
                 if (TaggedDefaults.TryBool(source, cls, "bCouldMove", out bool plantMobile)) result.TentaculaMobile = plantMobile;
                 if (TaggedDefaults.TryFloat(source, cls, "Scale", out float plantScale)) result.TentaculaScale = plantScale;
                 if (TaggedDefaults.TryInt(source, cls, "AttachRaduis", out int plantRange))
@@ -332,6 +347,13 @@ namespace Hp2.Actors
                 if (TaggedDefaults.TryFloat(source, cls, "timeStunned", out float pixieStun)) result.PixieStunSeconds = pixieStun;
                 if (TaggedDefaults.TryFloat(source, cls, "SightRadius", out float pixieSight)) result.SpiderSightRadius = pixieSight;
                 if (TaggedDefaults.TryFloat(source, cls, "fDamageAmount", out float pixieDamage)) result.ImpDamage = pixieDamage;
+                if (TaggedDefaults.TryFloat(source, cls, "StayOnSplineDefault", out float splineDuration)) result.PixieStayOnSpline = splineDuration;
+                if (TaggedDefaults.TryFloat(source, cls, "StopAttackDistance", out float stop)) result.PixieStopAttackDistance = stop;
+                if (TaggedDefaults.TryFloat(source, cls, "encroachRadius", out float encroach)) result.PixieEncroachRadius = encroach;
+                if (TaggedDefaults.TryBool(source, cls, "goToPatrolPoint", out bool approach)) result.PixieGoToPatrolPoint = approach;
+                if (TaggedDefaults.TryName(source, cls, "patrolPointTag", out string patrolTag)) result.PixiePatrolPointTag = patrolTag;
+                if (TaggedDefaults.TryObject(source, cls, "fxFlyParticleEffectClass", out int fly, includeClass: true))
+                    result.PixieFlightEffect = source.ObjectName(fly);
             }
             if (TaggedDefaults.TryFloat(source, cls, "fPatrolAnimRate", out float patrolRate)) result.PatrolAnimRate = patrolRate;
             if (TaggedDefaults.TryFloat(source, cls, "FinalGroundSpeed", out float finalGroundSpeed)) result.FinalGroundSpeed = finalGroundSpeed;
@@ -345,6 +367,18 @@ namespace Hp2.Actors
             if (TaggedDefaults.TryVector(source, cls, "ZoneGravity", out var gx, out var gy, out var gz)) result.ZoneGravity = new Vector3(gy,gz,gx) * .0254f;
             if (TaggedDefaults.TryBool(source, cls, "bEnableOnEvent", out bool gated)) result.PadWaitForEvent = gated;
             if (TaggedDefaults.TryFloat(source, cls, "fGroundspeedNormal", out float snailSpeed)) result.SnailPatrolSpeed = snailSpeed;
+            if (cls.Name.Equals("orangesnail", StringComparison.OrdinalIgnoreCase))
+            {
+                if (TaggedDefaults.TryBool(source, cls, "bAllowRam", out bool ramAllowed)) result.SnailAllowsRam = ramAllowed;
+                if (TaggedDefaults.TryFloat(source, cls, "fGroundspeedRam", out float ramSpeed)) result.SnailRamSpeed = ramSpeed;
+                if (TaggedDefaults.TryFloat(source, cls, "fGroundspeedEcto", out float ectoPatrol)) result.SnailEctoPatrolSpeed = ectoPatrol;
+                if (TaggedDefaults.TryFloat(source, cls, "fGroundspeedEctoRam", out float ectoRam)) result.SnailEctoRamSpeed = ectoRam;
+                if (TaggedDefaults.TryFloat(source, cls, "fTrailDamageWait", out float rearm)) result.SnailDamageWait = rearm;
+                if (TaggedDefaults.TryInt(source, cls, "nNormalBodyDamage", out int bodyDamage)) result.SnailBodyDamage = bodyDamage;
+                if (TaggedDefaults.TryInt(source, cls, "nRamBodyDamage", out int ramDamage)) result.SnailRamDamage = ramDamage;
+                if (TaggedDefaults.TryInt(source, cls, "nBumpRetreatMin", out int retreatMin)) result.SnailRetreatMin = retreatMin;
+                if (TaggedDefaults.TryInt(source, cls, "nBumpRetreatMax", out int retreatMax)) result.SnailRetreatMax = retreatMax;
+            }
             if (TaggedDefaults.TryName(source, cls, "WalkAnimName", out var walk)) result.WalkAnimName = walk;
             if (TaggedDefaults.TryBool(source, cls, "bFallDistanceCheck", out bool fallCheck)) result.FallDistanceCheck = fallCheck;
             if (TaggedDefaults.TryInt(source, cls, "iNumSpellHitsToFlipDefault", out int hits)) result.HitsToFlip = hits;
@@ -369,6 +403,7 @@ namespace Hp2.Actors
             if (TaggedDefaults.TryBool(source, cls, "bBlockCamera", out bool camera)) result.BlocksCamera = camera;
             if (TaggedDefaults.TryBool(source, cls, "bTriggerToggles", out bool toggle)) result.TriggerTogglesCollision = toggle;
             if (TaggedDefaults.TryBool(source, cls, "bBlockPlayers", out bool block)) result.BlocksPlayers = block;
+            if (TaggedDefaults.TryBool(source, cls, "bBlockActors", out bool blocksActors)) result.BlocksActors = blocksActors;
             if (TaggedDefaults.TryBool(source, cls, "bCollideActors", out bool collide)) result.CollideActors = collide;
             if (TaggedDefaults.TryFloat(source, cls, "CollisionRadius", out float cylinder)) result.CollisionRadius = cylinder * .0254f;
             if (TaggedDefaults.TryFloat(source, cls, "CollisionHeight", out float height)) result.CollisionHeight = height * .0254f;
@@ -386,6 +421,10 @@ namespace Hp2.Actors
             TaggedDefaults.TryByte(source, cls, "AmbientSaturation", ref result.AmbientSaturation);
             TaggedDefaults.TryByte(source, cls, "AmbientGlow", ref result.AmbientGlow);
             TaggedDefaults.TryByte(source, cls, "SpecularWidth", ref result.SpecularWidth);
+            if (TaggedDefaults.TryInt(source, cls, "DesiredMaxLightCount", out int lightCount)) result.DesiredMaxLightCount = lightCount;
+            if (TaggedDefaults.TryInt(source, cls, "LightThreshold", out int lightThreshold)) result.LightThreshold = lightThreshold;
+            if (TaggedDefaults.TryBool(source, cls, "bStatic", out bool fixedInWorld)) result.Static = fixedInWorld;
+            if (TaggedDefaults.TryFloat(source, cls, "DrawScale", out float lightScale)) result.MeshLightScale = lightScale;
             if (TaggedDefaults.TryFloat(source, cls, "LightRadius", out float radius)) result.Radius = radius;
             if (TaggedDefaults.TryFloat(source, cls, "LightRadiusInner", out float inner)) result.LightRadiusInner = inner;
             if (TaggedDefaults.TryFloat(source, cls, "Brightness", out float level)) result.LevelBrightness = level;

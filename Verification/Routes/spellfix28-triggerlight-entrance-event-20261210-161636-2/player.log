@@ -1,0 +1,234 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.066 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.324500 ms
+Campaign build 2026-12-10 16:14:51 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 6035 mapped surfaces, 1024x512 atlas, 245555 shadow bytes
+SmartStart SmartStart5 from Grounds_hub at (-19.25, -6.91, -18.18)
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+HOUSEPNTS Grifpnt house=0 center=(-25.603, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS SlythPnt house=3 center=(-30.074, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS HuffPnt house=2 center=(-21.133, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS RavePnt house=1 center=(-34.544, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+Loaded campaign slot 6: Entryhall_hub.unr
+Diffindo obstacles loaded: 4
+MECH MAP Entryhall_hub.unr state=GState020
+MECH CMD wait .65 pos=(-19.25, -6.91, -18.18)
+NPC spawn CreatureGenerator6 CreatureGenerator6_GFemSly1_0 class=GFemSly1 at=(-48.641, -1.115, -8.627)
+NPC spawn CreatureGenerator7 CreatureGenerator7_GFemSly2_0 class=GFemSly2 at=(-72.427, 2.085, -54.099)
+NPC spawn CreatureGenerator20 CreatureGenerator20_GFemGry4_0 class=GFemGry4 at=(-52.043, -1.115, 22.404)
+Scene check Entryhall_hub #1 start levelStart_EntryHallHub_GState020.int frame=14 time=0.21 state=GState020 playerCaptures=0
+Level-start cutscene levelStart_EntryHallHub_GState020.int
+Scene check Entryhall_hub #2 start 02020GoToDADA.int frame=14 time=0.21 state=GState020 playerCaptures=0
+Level-start cutscene 02020GoToDADA.int
+Scene levelStart_EntryHallHub_GState020.int waiting at line 4, cues 
+Campaign objective 
+Scene 02020GoToDADA.int waiting at line 16, cues 
+Music playing happy_hogwarts_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+Scene levelStart_EntryHallHub_GState020.int waiting at line 6, cues 
+Scene levelStart_EntryHallHub_GState020.int waiting at line 9, cues 
+Scene check Entryhall_hub #1 finish levelStart_EntryHallHub_GState020.int frame=18 time=0.53 state=GState020 playerCaptures=1
+Scene 02020GoToDADA.int waiting at line 18, cues 
+Mover Mover40 (Close_Ch1Bars) reached key 0 at (-35.76, -0.81, 15.44)
+Mover Mover41 (Close_Ch1Bars) reached key 0 at (-35.76, 0.81, 15.44)
+Mover Mover61 (CloseDungeon) reached key 0 at (-27.64, -7.32, -29.67)
+Mover Mover62 (CloseDungeon) reached key 0 at (-27.64, -6.10, -29.67)
+Mover Mover45 (Close_Ch2Bars) reached key 0 at (-71.53, 2.44, 24.79)
+Mover Mover46 (Close_Ch2Bars) reached key 0 at (-71.53, 4.06, 25.20)
+Mover Mover42 (Close_Ch4Bars) reached key 0 at (-71.53, 2.44, -59.74)
+Mover Mover44 (Close_Ch4Bars) reached key 0 at (-71.53, 4.06, -59.74)
+Scene 02020GoToDADA.int waiting at line 21, cues 
+Mover Mover38 (CloseDungeon) reached key 0 at (-29.26, -8.13, -30.07)
+Mover Mover39 (CloseDungeon) reached key 0 at (-26.01, -8.13, -29.26)
+Scene 02020GoToDADA.int waiting at line 22, cues 
+Scene 02020GoToDADA.int waiting at line 24, cues HarryDone1
+Scene 02020GoToDADA.int waiting at line 29, cues HarryDone1,RonDone1
+Scene 02020GoToDADA.int waiting at line 31, cues HarryDone1,RonDone1
+Scene 02020GoToDADA.int waiting at line 32, cues HarryDone1,RonDone1
+Scene 02020GoToDADA.int waiting at line 35, cues HarryDone1,RonDone1,HermioneDone1
+Scene 02020GoToDADA.int waiting at line 36, cues HarryDone1,RonDone1,HermioneDone1
+Scene 02020GoToDADA.int waiting at line 39, cues HarryDone1,RonDone1,HermioneDone1,HermioneDoneTwice
+NPC spawn CreatureGenerator6 CreatureGenerator6_GFemHuf1_1 class=GFemHuf1 at=(-48.641, -1.115, -8.627)
+Scene 02020GoToDADA.int waiting at line 43, cues HarryDone1,RonDone1,HermioneDone1,HermioneDoneTwice
+NPC spawn CreatureGenerator7 CreatureGenerator7_GMaleHuf2_1 class=GMaleHuf2 at=(-72.427, 2.085, -54.099)
+Campaign objective PC_Hry_GoToDADA2_02
+Scene 02020GoToDADA.int waiting at line 46, cues HarryDone1,RonDone1,HermioneDone1,HermioneDoneTwice
+Scene check Entryhall_hub #2 finish 02020GoToDADA.int frame=867 time=14.80 state=GState020 playerCaptures=0
+MECH CMD pos pos=(-48.95, -0.56, 12.85)
+MECH POS (-48.946, -0.559, 12.855) ground=False
+MECH CMD lookat -15.407 -6.424 -16.171 pos=(-48.95, -0.56, 12.85)
+MECH LOOKAT (-15.41, -6.42, -16.17) yaw=130.9 pitch=-9.3
+MECH CMD wait .15 pos=(-48.95, -0.56, 12.85)
+MECH WAIT health=100 pos=(-48.95, -0.56, 12.85)
+MECH CMD shot entrance-off pos=(-48.95, -0.56, 12.85)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8svu2kk_\entrance-off.png
+MECH CMD trigger Entrance pos=(-48.95, -0.56, 12.85)
+TriggerLight TriggerLight0 (Entrance) direction=1 alpha=0.000
+MECH TRIGGER Entrance
+TriggerLight TriggerLight0 brightness=1 alpha=0.017
+MECH CMD wait .38 pos=(-48.95, -0.56, 12.85)
+TriggerLight TriggerLight0 brightness=4 alpha=0.040
+TriggerLight TriggerLight0 brightness=5 alpha=0.058
+TriggerLight TriggerLight0 brightness=7 alpha=0.075
+TriggerLight TriggerLight0 brightness=9 alpha=0.092
+TriggerLight TriggerLight0 brightness=11 alpha=0.111
+TriggerLight TriggerLight0 brightness=13 alpha=0.128
+TriggerLight TriggerLight0 brightness=15 alpha=0.146
+TriggerLight TriggerLight0 brightness=17 alpha=0.167
+TriggerLight TriggerLight0 brightness=19 alpha=0.184
+TriggerLight TriggerLight0 brightness=21 alpha=0.202
+TriggerLight TriggerLight0 brightness=22 alpha=0.220
+TriggerLight TriggerLight0 brightness=24 alpha=0.238
+TriggerLight TriggerLight0 brightness=26 alpha=0.257
+TriggerLight TriggerLight0 brightness=28 alpha=0.276
+TriggerLight TriggerLight0 brightness=30 alpha=0.293
+TriggerLight TriggerLight0 brightness=32 alpha=0.310
+TriggerLight TriggerLight0 brightness=34 alpha=0.328
+TriggerLight TriggerLight0 brightness=35 alpha=0.344
+TriggerLight TriggerLight0 brightness=37 alpha=0.361
+TriggerLight TriggerLight0 brightness=39 alpha=0.378
+TriggerLight TriggerLight0 brightness=41 alpha=0.395
+TriggerLight TriggerLight0 brightness=43 alpha=0.417
+TriggerLight TriggerLight0 brightness=45 alpha=0.433
+MECH CMD shot entrance-ramp-on pos=(-48.95, -0.56, 12.85)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8svu2kk_\entrance-ramp-on.png
+TriggerLight TriggerLight0 brightness=46 alpha=0.451
+MECH CMD wait .85 pos=(-48.95, -0.56, 12.85)
+TriggerLight TriggerLight0 brightness=49 alpha=0.474
+TriggerLight TriggerLight0 brightness=51 alpha=0.492
+TriggerLight TriggerLight0 brightness=52 alpha=0.509
+TriggerLight TriggerLight0 brightness=54 alpha=0.526
+TriggerLight TriggerLight0 brightness=56 alpha=0.542
+TriggerLight TriggerLight0 brightness=58 alpha=0.558
+TriggerLight TriggerLight0 brightness=59 alpha=0.576
+TriggerLight TriggerLight0 brightness=61 alpha=0.593
+TriggerLight TriggerLight0 brightness=63 alpha=0.609
+TriggerLight TriggerLight0 brightness=65 alpha=0.625
+TriggerLight TriggerLight0 brightness=66 alpha=0.642
+TriggerLight TriggerLight0 brightness=68 alpha=0.657
+TriggerLight TriggerLight0 brightness=70 alpha=0.674
+TriggerLight TriggerLight0 brightness=71 alpha=0.690
+TriggerLight TriggerLight0 brightness=73 alpha=0.706
+TriggerLight TriggerLight0 brightness=75 alpha=0.723
+TriggerLight TriggerLight0 brightness=76 alpha=0.739
+TriggerLight TriggerLight0 brightness=78 alpha=0.756
+TriggerLight TriggerLight0 brightness=80 alpha=0.772
+TriggerLight TriggerLight0 brightness=82 alpha=0.789
+TriggerLight TriggerLight0 brightness=83 alpha=0.805
+TriggerLight TriggerLight0 brightness=85 alpha=0.821
+TriggerLight TriggerLight0 brightness=87 alpha=0.838
+TriggerLight TriggerLight0 brightness=88 alpha=0.855
+TriggerLight TriggerLight0 brightness=90 alpha=0.871
+TriggerLight TriggerLight0 brightness=92 alpha=0.887
+TriggerLight TriggerLight0 brightness=94 alpha=0.904
+TriggerLight TriggerLight0 brightness=95 alpha=0.920
+TriggerLight TriggerLight0 brightness=97 alpha=0.936
+TriggerLight TriggerLight0 brightness=99 alpha=0.953
+TriggerLight TriggerLight0 brightness=100 alpha=0.969
+TriggerLight TriggerLight0 brightness=102 alpha=0.986
+TriggerLight TriggerLight0 brightness=104 alpha=1.000
+MECH CMD shot entrance-full pos=(-48.95, -0.56, 12.85)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8svu2kk_\entrance-full.png
+MECH CMD trigger Entrance pos=(-48.95, -0.56, 12.85)
+TriggerLight TriggerLight0 (Entrance) direction=-1 alpha=1.000
+MECH TRIGGER Entrance
+TriggerLight TriggerLight0 brightness=102 alpha=0.983
+MECH CMD wait .38 pos=(-48.95, -0.56, 12.85)
+TriggerLight TriggerLight0 brightness=100 alpha=0.965
+TriggerLight TriggerLight0 brightness=98 alpha=0.947
+TriggerLight TriggerLight0 brightness=96 alpha=0.930
+TriggerLight TriggerLight0 brightness=94 alpha=0.912
+TriggerLight TriggerLight0 brightness=93 alpha=0.895
+TriggerLight TriggerLight0 brightness=91 alpha=0.877
+TriggerLight TriggerLight0 brightness=89 alpha=0.858
+TriggerLight TriggerLight0 brightness=87 alpha=0.840
+TriggerLight TriggerLight0 brightness=85 alpha=0.822
+TriggerLight TriggerLight0 brightness=83 alpha=0.804
+TriggerLight TriggerLight0 brightness=81 alpha=0.787
+TriggerLight TriggerLight0 brightness=79 alpha=0.767
+TriggerLight TriggerLight0 brightness=77 alpha=0.749
+TriggerLight TriggerLight0 brightness=76 alpha=0.731
+TriggerLight TriggerLight0 brightness=74 alpha=0.714
+TriggerLight TriggerLight0 brightness=72 alpha=0.697
+TriggerLight TriggerLight0 brightness=70 alpha=0.679
+TriggerLight TriggerLight0 brightness=68 alpha=0.662
+TriggerLight TriggerLight0 brightness=67 alpha=0.644
+TriggerLight TriggerLight0 brightness=65 alpha=0.626
+TriggerLight TriggerLight0 brightness=63 alpha=0.609
+TriggerLight TriggerLight0 brightness=61 alpha=0.591
+TriggerLight TriggerLight0 brightness=59 alpha=0.574
+MECH CMD shot entrance-ramp-off pos=(-48.95, -0.56, 12.85)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8svu2kk_\entrance-ramp-off.png
+TriggerLight TriggerLight0 brightness=57 alpha=0.557
+MECH CMD wait .85 pos=(-48.95, -0.56, 12.85)
+TriggerLight TriggerLight0 brightness=55 alpha=0.533
+MECH WAIT health=100 pos=(-48.95, -0.56, 12.85)
+TriggerLight TriggerLight0 brightness=53 alpha=0.515
+TriggerLight TriggerLight0 brightness=51 alpha=0.497
+TriggerLight TriggerLight0 brightness=49 alpha=0.480
+TriggerLight TriggerLight0 brightness=48 alpha=0.462
+TriggerLight TriggerLight0 brightness=46 alpha=0.445
+TriggerLight TriggerLight0 brightness=44 alpha=0.428
+TriggerLight TriggerLight0 brightness=42 alpha=0.411
+TriggerLight TriggerLight0 brightness=40 alpha=0.393
+TriggerLight TriggerLight0 brightness=38 alpha=0.374
+TriggerLight TriggerLight0 brightness=36 alpha=0.355
+TriggerLight TriggerLight0 brightness=34 alpha=0.333
+TriggerLight TriggerLight0 brightness=32 alpha=0.315
+TriggerLight TriggerLight0 brightness=30 alpha=0.297
+TriggerLight TriggerLight0 brightness=29 alpha=0.279
+TriggerLight TriggerLight0 brightness=27 alpha=0.262
+TriggerLight TriggerLight0 brightness=25 alpha=0.245
+TriggerLight TriggerLight0 brightness=23 alpha=0.229
+TriggerLight TriggerLight0 brightness=22 alpha=0.212
+TriggerLight TriggerLight0 brightness=20 alpha=0.196
+TriggerLight TriggerLight0 brightness=18 alpha=0.181
+TriggerLight TriggerLight0 brightness=17 alpha=0.164
+TriggerLight TriggerLight0 brightness=14 alpha=0.144
+TriggerLight TriggerLight0 brightness=13 alpha=0.126
+TriggerLight TriggerLight0 brightness=11 alpha=0.109
+TriggerLight TriggerLight0 brightness=9 alpha=0.092
+TriggerLight TriggerLight0 brightness=7 alpha=0.074
+TriggerLight TriggerLight0 brightness=5 alpha=0.057
+TriggerLight TriggerLight0 brightness=4 alpha=0.039
+TriggerLight TriggerLight0 brightness=2 alpha=0.022
+TriggerLight TriggerLight0 brightness=0 alpha=0.004
+MECH CMD shot entrance-reset pos=(-48.95, -0.56, 12.85)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8svu2kk_\entrance-reset.png
+MECH CMD save pos=(-48.95, -0.56, 12.85)
+Campaign checkpoint Entryhall_hub.unr GState020
+MECH CMD wait .25 pos=(-48.95, -0.56, 12.85)
+Mover Mover37 (Entrance) reached key 0 at (-12.60, -8.13, -14.63)
+MECH CMD stop pos=(-48.95, -0.56, 12.85)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

@@ -27,14 +27,85 @@ namespace Hp2.Preview
         private float minPitch, maxPitch, desiredPitch, yaw, pitch;
         private byte[] standardSettings, duelSettings;
         private bool positioned, dueling;
+        private int basiliskPhase;
+        private enum AutoCenterMode { Unspecified, Preference, Suppressed, Forced }
+        private AutoCenterMode autoCenterMode = AutoCenterMode.Preference;
+
+        internal bool AutoCenterCamera => autoCenterMode == AutoCenterMode.Forced ||
+            (autoCenterMode == AutoCenterMode.Preference && Hp2.Player.PlayerSettings.AutoCenterCamera);
+
+        internal void SetBasiliskAutoCenter(bool? value) => autoCenterMode = value.HasValue
+            ? (value.Value ? AutoCenterMode.Forced : AutoCenterMode.Suppressed)
+            : AutoCenterMode.Preference;
+        private float swordShakeSeconds, swordShakeRemaining, swordShakeMagnitude;
+        private Vector3 swordShakeAngles;
+        private double eventShakeUntil;
+        private float eventShakeDuration, eventShakeRoll, eventShakeOther;
+        private int eventShakeFrame = -1;
+        private Quaternion eventShake = Quaternion.identity;
+        internal Quaternion AppliedEventShake { get; private set; } = Quaternion.identity;
+
+        internal void StartEventShake(float seconds, float roll, float vertical)
+        {
+            eventShakeUntil = Time.timeAsDouble + seconds;
+            eventShakeDuration = seconds;
+            eventShakeRoll = (int)roll;
+            eventShakeOther = vertical;
+            eventShakeFrame = -1;
+        }
+
+        internal Quaternion SampleEventShake()
+        {
+            if (eventShakeFrame == Time.frameCount) return eventShake;
+            eventShakeFrame = Time.frameCount;
+            float remaining = (float)(eventShakeUntil - Time.timeAsDouble);
+            if (remaining <= 0f || eventShakeDuration <= 0f) return eventShake = Quaternion.identity;
+            // Harry.PlayerTick adds PlayerPawn.ViewShake to BaseCam.rExtraRotation.
+            float scale = remaining / eventShakeDuration;
+            float pitch = (int)(UnityEngine.Random.Range(-eventShakeOther, eventShakeOther) * scale);
+            float yaw = (int)(UnityEngine.Random.Range(-eventShakeOther, eventShakeOther) * scale);
+            float roll = (int)(UnityEngine.Random.Range(-eventShakeRoll, eventShakeRoll) * scale);
+            return eventShake = Quaternion.Euler(-pitch * Degrees, yaw * Degrees, -roll * Degrees);
+        }
+        private float MinimumPitch => basiliskPhase == 0 ? minPitch : (basiliskPhase == 1 ? -4000f : -7000f) * Degrees;
+        private float MaximumPitch => basiliskPhase == 0 ? maxPitch : (basiliskPhase == 1 ? 10000f : 7000f) * Degrees;
+
+        internal void SetBasiliskView(int phase)
+        {
+            basiliskPhase = phase;
+            desiredPitch = Mathf.Clamp(desiredPitch, MinimumPitch, MaximumPitch);
+            pitch = Mathf.Clamp(pitch, MinimumPitch, MaximumPitch);
+            if (phase == 0)
+            {
+                swordShakeRemaining = 0f;
+                swordShakeAngles = Vector3.zero;
+            }
+        }
+
+        internal void ShakeBasiliskHit(float seconds, float magnitude)
+        {
+            swordShakeSeconds = swordShakeRemaining = seconds;
+            swordShakeMagnitude = magnitude * Degrees;
+        }
         public float OrbitYaw { get; private set; }
         public Vector3 LookAt { get; private set; }
-        [Serializable] private sealed class Saved { public float orbit, yaw, pitch, desired, distance; public bool dueling; }
-        public string CaptureCheckpoint() => JsonUtility.ToJson(new Saved {dueling=dueling,orbit=OrbitYaw,yaw=yaw,pitch=pitch,desired=desiredPitch,distance=distance});
+        [Serializable] private sealed class Saved
+        {
+            public float orbit, yaw, pitch, desired, distance;
+            public bool dueling;
+            public AutoCenterMode autoCenter;
+        }
+        public string CaptureCheckpoint() => JsonUtility.ToJson(new Saved
+        {
+            dueling = dueling, orbit = OrbitYaw, yaw = yaw, pitch = pitch,
+            desired = desiredPitch, distance = distance, autoCenter = autoCenterMode
+        });
         public void RestoreCheckpoint(string data)
         {
             var row=JsonUtility.FromJson<Saved>(data);
             SetDueling(row.dueling);
+            // Older snapshots leave the encounter's reconstructed value in place.
+            if (row.autoCenter != AutoCenterMode.Unspecified) autoCenterMode = row.autoCenter;
             positioned=false;
             OrbitYaw=row.orbit; yaw=row.yaw; pitch=row.pitch; desiredPitch=row.desired; distance=row.distance;
             if (enabled) MoveCamera(0);
@@ -91,12 +162,28 @@ namespace Hp2.Preview
             return true;
         }
 
+        internal void RecenterWhileMoving()
+        {
+            if (AutoCenterCamera && !dueling && basiliskPhase == 0 &&
+                isActiveAndEnabled && view && view.isActiveAndEnabled)
+                desiredPitch = -1500f * Degrees;
+        }
+
         public void MouseLook(float dx,float dy)
         {
             // Unity supplies mouse displacement each frame. Convert to the local standard-camera gain.
             if (dueling) return;
             OrbitYaw=Mathf.Repeat(OrbitYaw+dx*rotSpeed*0.5f,360f);
-            desiredPitch=Mathf.Clamp(desiredPitch+dy*rotSpeed*0.5f,minPitch,maxPitch);
+            desiredPitch=Mathf.Clamp(desiredPitch+dy*rotSpeed*0.5f,MinimumPitch,MaximumPitch);
+        }
+
+        internal void ApplyWandKeyboardPitch(float baseY, float delta)
+        {
+            if (dueling) return;
+            float fovScale = Hp2.Player.PlayerSettings.FieldOfView * .01111f;
+            float pitchDelta = Mathf.Clamp(.5f * baseY * fovScale * delta, -10000f, 10000f);
+            if (Hp2.Player.PlayerSettings.InvertMouse) pitchDelta = -pitchDelta;
+            desiredPitch = Mathf.Clamp(desiredPitch + pitchDelta * rotSpeed * Degrees, MinimumPitch, MaximumPitch);
         }
 
         internal void FaceMount(float heading) => OrbitYaw = heading;
@@ -107,18 +194,32 @@ namespace Hp2.Preview
             if(!player) return;
             yaw=OrbitYaw=player.eulerAngles.y;
             pitch=desiredPitch=0f;
-            distance=normalDistance;
+            distance=DollyZoomDistance(normalDistance);
             MoveCamera(0f);
         }
 
-        internal void SpongifyPitch() => desiredPitch = Mathf.Clamp(-8000f * Degrees, minPitch, maxPitch);
-
-        private void LateUpdate() { if(player && view.enabled) MoveCamera(Time.deltaTime); }
-
-        public void MoveCamera(float delta)
+        private float DollyZoomDistance(float nominalDistance)
         {
+            return !dueling && Hp2.Player.PlayerSettings.DollyZoomCamera
+                ? nominalDistance / Mathf.Tan(Hp2.Player.PlayerSettings.FieldOfView * Mathf.Deg2Rad * .5f)
+                : nominalDistance;
+        }
+
+        internal void SpongifyPitch() => desiredPitch = Mathf.Clamp(-8000f * Degrees, MinimumPitch, MaximumPitch);
+
+        private void LateUpdate()
+        {
+            if (player && view.enabled) MoveCamera(Time.deltaTime, basiliskPhase == 1);
+        }
+
+        public void MoveCamera(float delta) => MoveCamera(delta, false);
+
+        private void MoveCamera(float delta, bool usePreviousPitchForDistance)
+        {
+            float previousPitch = pitch;
             float alpha=positioned && rotTightness>0 ? Mathf.Min(1f,rotTightness*delta):1f;
             yaw=Mathf.LerpAngle(yaw,OrbitYaw,alpha);
+            desiredPitch=Mathf.Clamp(desiredPitch,MinimumPitch,MaximumPitch);
             pitch=Mathf.Lerp(pitch,desiredPitch,alpha);
             var rotation=Quaternion.Euler(-pitch,yaw,0f);
             var center=player.position;
@@ -127,7 +228,13 @@ namespace Hp2.Preview
             if(up.sqrMagnitude>0 && world.Raycast(new Ray(center,up.normalized),out var ceiling,up.magnitude))
                 target=ceiling.point-up.normalized*(5f*Metres)+ceiling.normal*Metres;
             LookAt=target;
-            float maxDistance=normalDistance*(pitch>0 ? Mathf.Max(.15f,1f-pitch/(10000f*Degrees)):1f);
+            // BaseCam updates distance from the current pitch before applying the new rotation.
+            float distancePitch = usePreviousPitchForDistance && positioned ? previousPitch : pitch;
+            float minimumDistanceScale = basiliskPhase == 0 ? .15f : .05f;
+            float distanceScale = distancePitch > 0f
+                ? Mathf.Max(minimumDistanceScale, 1f - distancePitch / (10000f * Degrees))
+                : 1f;
+            float maxDistance = DollyZoomDistance(normalDistance * distanceScale);
             distance=Mathf.Min(distance,maxDistance);
             distance=Mathf.Lerp(distance,maxDistance,!positioned || moveBack<=0 ? 1f : Mathf.Min(1f,moveBack*delta));
             var back=rotation*Vector3.back;
@@ -150,13 +257,18 @@ namespace Hp2.Preview
             var eye = Vector3.Lerp(transform.position,destination,follow);
             foreach (var trunk in trunks)
                 if (trunk && trunk.gameObject.activeInHierarchy) eye = trunk.KeepEyeOutside(eye, back, clearance);
-            transform.SetPositionAndRotation(eye,rotation);
+            if (delta > 0f && swordShakeRemaining > 0f)
+            {
+                swordShakeRemaining = Mathf.Max(0f, swordShakeRemaining - delta);
+                float amount = swordShakeMagnitude * (swordShakeRemaining / swordShakeSeconds);
+                swordShakeAngles = new Vector3(UnityEngine.Random.Range(-amount, amount),
+                    UnityEngine.Random.Range(-amount, amount), UnityEngine.Random.Range(-amount, amount));
+            }
+            AppliedEventShake = SampleEventShake();
+            transform.SetPositionAndRotation(eye, rotation * Quaternion.Euler(swordShakeAngles) * AppliedEventShake);
             view.fieldOfView=Camera.HorizontalToVerticalFieldOfView(dueling ? 50f : Hp2.Player.PlayerSettings.FieldOfView,
                 Mathf.Max(view.aspect,0.01f));
             positioned=true;
         }
     }
 }
-
-
-

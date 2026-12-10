@@ -1,0 +1,25 @@
+wait .60
+lookat -116.02 -1.91 24.90
+wait .20
+aimhold
+wait .23
+wandstate
+capturestep .004 12
+aimrelease
+wandstate
+drink
+wandstate
+shot drink-committed-cast
+aimhold
+wandstate
+shot drink-pending-blocked-new-aim
+aimrelease
+wait 1.05
+wandstate
+aimhold
+wait .23
+wandstate
+aimrelease
+wait 1.12
+wandstate
+stop

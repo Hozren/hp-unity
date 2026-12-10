@@ -1,0 +1,150 @@
+{
+  "map": "Duel10",
+  "baseline": true,
+  "states": {
+    "before": [
+      1,
+      0.0,
+      0
+    ],
+    "mim-stable": [
+      2,
+      0.0,
+      0
+    ],
+    "charged-before-key": [
+      2,
+      0.367,
+      0
+    ],
+    "charged-with-key": [
+      2,
+      0.75,
+      0
+    ],
+    "released-with-key": [
+      2,
+      0.0,
+      1
+    ],
+    "priority-stable": [
+      3,
+      0.0,
+      1
+    ],
+    "cycle-held": [
+      1,
+      0.0,
+      1
+    ],
+    "cycle-released": [
+      2,
+      0.0,
+      1
+    ],
+    "exp-stable": [
+      3,
+      0.0,
+      1
+    ],
+    "right-held": [
+      3,
+      0.0,
+      1
+    ],
+    "right-released": [
+      1,
+      0.0,
+      1
+    ]
+  },
+  "keys": {
+    "mim-down": [
+      2,
+      0,
+      47,
+      true
+    ],
+    "mim-stable": [
+      0,
+      2,
+      73,
+      true
+    ],
+    "ric-down": [
+      1,
+      0,
+      108,
+      true
+    ],
+    "released-with-key": [
+      0,
+      1,
+      155,
+      true
+    ],
+    "priority-down": [
+      6,
+      0,
+      166,
+      true
+    ],
+    "priority-stable": [
+      0,
+      6,
+      189,
+      true
+    ],
+    "cycle-down": [
+      9,
+      0,
+      199,
+      true
+    ],
+    "cycle-up": [
+      1,
+      9,
+      223,
+      true
+    ],
+    "cycle-released": [
+      0,
+      1,
+      245,
+      true
+    ],
+    "exp-down": [
+      4,
+      0,
+      254,
+      true
+    ],
+    "exp-stable": [
+      0,
+      4,
+      274,
+      true
+    ],
+    "right-down": [
+      16,
+      0,
+      285,
+      false
+    ],
+    "right-up": [
+      0,
+      16,
+      305,
+      false
+    ]
+  },
+  "cue_requests": {
+    "mim-down": 1,
+    "priority-down": 1,
+    "cycle-down": 1,
+    "cycle-up": 1,
+    "exp-down": 1,
+    "right-up": 1
+  },
+  "all_inputs_in_background": false
+}

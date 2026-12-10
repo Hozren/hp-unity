@@ -1,0 +1,24 @@
+wait 1.05
+pos
+lookat 12.965 -5.956 -61.756
+aim Tentacula1
+wait .95
+save
+wait 11.05
+pos
+targets Tentacula1
+lookat 13.97 -6.52 -62.16
+wait .15
+aimhold
+wait .3
+wandstate
+shot locked
+aimrelease
+wait .40
+wandstate
+shot contact
+fxtrajectory DustCloud02_small
+wait .2
+save
+wait .25
+stop

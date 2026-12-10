@@ -1,0 +1,27 @@
+wait .70
+targets Knightspawn2
+tp -68.2565 -4.9524 16.8274
+wait .50
+pos
+lookat -68.2565 -4.1008 13.8274
+wait .25
+shot knight-before
+aimhold
+wait .45
+wandstate
+shot knight-locked
+aimrelease
+wait .15
+shot knight-cast
+wait .18
+shot knight-break
+wait .14
+shot knight-release
+wait .25
+shot knight-followthrough
+wait 3.30
+wandstate
+save
+wait .25
+stop
+

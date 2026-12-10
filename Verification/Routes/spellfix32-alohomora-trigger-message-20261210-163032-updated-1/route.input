@@ -1,0 +1,54 @@
+wait .70
+learn 1
+targets spellTrigger
+tp -30.7764 76.6776 66.6686
+wait .55
+pos
+lookat -33.6405 78.1812 65.4823
+wait .27
+shot trigger5-before
+aimhold
+wait .36
+wandstate
+shot trigger5-locked
+aimrelease
+wait .90
+wandstate
+shot trigger5-after
+wait .65
+lookat -33.6405 78.1812 65.4823
+wait .2
+aimhold
+wait .35
+wandstate
+shot trigger5-spent
+aimrelease
+wait .30
+wandstate
+tp -60.1413 76.6776 66.6038
+wait .55
+pos
+lookat -63.0053 78.0288 65.4174
+wait .27
+shot trigger6-before
+aimhold
+wait .36
+wandstate
+shot trigger6-locked
+aimrelease
+wait .90
+wandstate
+shot trigger6-after
+wait .65
+lookat -63.0053 78.0288 65.4174
+wait .20
+aimhold
+wait .35
+wandstate
+shot trigger6-spent
+aimrelease
+wait .30
+wandstate
+save
+wait .28
+stop

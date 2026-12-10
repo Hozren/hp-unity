@@ -34,6 +34,11 @@ namespace Hp2.Cutscenes
             _ => availableInStory
         };
 
+        internal bool SpellBookCheckBypassed { get; set; }
+
+        internal bool CanCastWandSpell(byte type) =>
+            CanPlayerCast(type, KnowsSpell(type) || (SpellBookCheckBypassed && type is 1 or 4 or 13 or 19 or 20 or 21 or 22));
+
         internal void CarryDebugOverridesFrom(CampaignState previous)
         {
             debugSpells = previous.debugSpells;
@@ -234,10 +239,11 @@ namespace Hp2.Cutscenes
         public int WiggenBark { get; private set; }
         public int FlobberMucus { get; private set; }
         public int WiggenwellPotions { get; private set; }
-        internal bool DrinkWiggenwell()
+        internal bool FinishWiggenwellDrink()
         {
-            if (!DrinkWiggenwell(Health, out int restored)) return false;
-            Health = restored;
+            if (WiggenwellPotions == 0) return false;
+            WiggenwellPotions--;
+            Health = Math.Min(100, Health + 100);
             return true;
         }
 

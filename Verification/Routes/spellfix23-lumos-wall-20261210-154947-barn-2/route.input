@@ -1,0 +1,15 @@
+wait .60
+lookat -116.02 -1.91 24.90
+wait .20
+shot before-lumos
+capturestep .016667 12
+aimhold
+wait .62
+aimrelease
+wait .36
+shot first-wall-light
+lookat -116.0058 4.1778 23.1648
+wait .18
+shot stone-beyond-gargoyle
+state
+stop

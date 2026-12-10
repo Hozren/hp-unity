@@ -1,0 +1,21 @@
+wait .70
+learn 13
+tp -62.5421 -15.1765 -1.7598
+wait .45
+pos
+lookat -66.6061 -12.627 -1.7598
+wait .32
+aimhold
+wait .32
+wandstate
+shot camera-aimed
+aimrelease
+wait .25
+wandstate
+move 0 -.40 .19
+wandstate
+wait .45
+shot camera-after
+save
+wait .12
+stop

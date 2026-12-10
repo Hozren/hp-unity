@@ -1,0 +1,39 @@
+wait .85
+learn 4
+tp -35.50 -3.20 -32.70
+wait .40
+pos
+lookat -36.1066 -3.5291 -30.8797
+wait .30
+lookat -36.1066 -3.5291 -30.8797
+wait .35
+shot grounds-calibrate-before
+aimhold
+wait .35
+wandstate
+shot grounds-calibrate-aim
+aimrelease
+wait 1.00
+wandstate
+shot grounds-calibrate-lit
+tp -38.00 .40 -32.00
+wait .70
+pos
+lookat -33.8445 0 -30.4392
+wait .40
+shot grounds-ground-west
+tp -33.60 .45 -29.60
+wait .70
+pos
+lookat -33.8445 0 -30.4392
+wait .40
+shot grounds-ground-east
+tp -32.50 .35 -30.50
+wait .70
+pos
+lookat -33.8445 0 -30.4392
+wait .40
+shot grounds-ground-east2
+save
+wait .25
+stop

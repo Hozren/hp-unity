@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using Hp2.Dialogue;
 using Hp2.Models;
+using Hp2.Music;
 using UnityEngine;
 
 namespace Hp2.Cutscenes
@@ -33,7 +34,7 @@ namespace Hp2.Cutscenes
                     ? line.Text : "";
             }
             savedVolume = AudioListener.volume;
-            AudioListener.volume = 0f;
+            MapSoundEffects.SetListenerVolume(0f);
             skipDisplay = true;
             lastProgress = Time.realtimeSinceStartupAsDouble;
             Debug.Log("Fast-forward started: " + Path.GetFileName(skippedScenes[0].Owner.Script));
@@ -116,7 +117,7 @@ namespace Hp2.Cutscenes
             skipLines.Clear();
             skipModels.Clear();
             skipDisplay = false;
-            AudioListener.volume = savedVolume;
+            MapSoundEffects.SetListenerVolume(savedVolume);
             Debug.Log("Fast-forward ended");
         }
 

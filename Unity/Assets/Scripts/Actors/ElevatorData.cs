@@ -9,7 +9,9 @@ namespace Hp2.Actors
         internal readonly Vector3[] Positions = new Vector3[8], Rotations = new Vector3[8];
         internal readonly float[] MoveTimes = new float[8];
         internal Vector3? BasePosition, BaseRotation, PlacedRotation;
-        internal int GotoKey, ClosingSound, OpenedSound, ClosedSound, AmbientMove;
+        internal int GotoKey, ClosingSound, OpenedSound, ClosedSound, AmbientMove, FailSound;
+        internal float MoverRadius = 1024f;
+        internal byte Encroachment = 1, MoverVolume = 192, MoverPitch = 64;
         internal bool? Straight, TriggerTime, KeepDirection;
         internal byte? Glide;
         internal bool AuthoredTime;
@@ -29,7 +31,17 @@ namespace Hp2.Actors
             if (type == 4 && name == "MoveTime") AuthoredTime = true;
             if (type == 4 && name == "MoveTimes" && (uint)index < MoveTimes.Length) MoveTimes[index] = r.ReadSingle();
             if (type == 2 && name.Equals("GotoKeyframe", System.StringComparison.OrdinalIgnoreCase)) GotoKey = r.ReadInt32();
-            if (type == 1 && name == "MoverGlideType") Glide = r.ReadByte();
+            if (type == 4 && name == "MoverRadius") MoverRadius = r.ReadSingle();
+            if (type == 1)
+            {
+                switch (name)
+                {
+                    case "MoverGlideType": Glide = r.ReadByte(); break;
+                    case "MoverEncroachType": Encroachment = r.ReadByte(); break;
+                    case "MoverVolume": MoverVolume = r.ReadByte(); break;
+                    case "MoverPitch": MoverPitch = r.ReadByte(); break;
+                }
+            }
             if (type == 10 && (uint)index < Positions.Length)
             {
                 switch (name)
@@ -48,6 +60,7 @@ namespace Hp2.Actors
                     case "OpenedSound": OpenedSound = UnrealPackage.Compact(r); break;
                     case "ClosedSound": ClosedSound = UnrealPackage.Compact(r); break;
                     case "MoveAmbientSound": AmbientMove = UnrealPackage.Compact(r); break;
+                    case "FailSound": FailSound = UnrealPackage.Compact(r); break;
                 }
             }
         }

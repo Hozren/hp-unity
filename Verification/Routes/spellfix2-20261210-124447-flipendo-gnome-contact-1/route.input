@@ -1,0 +1,37 @@
+wait .30
+pos
+gnomes
+gnomeview GNOME1
+shot before
+aimhold
+gnomeview GNOME1
+aimrelease
+wait .28
+gnomes
+shot push
+wait .52
+gnomes
+shot down
+tp -147.50 30.35 -48.10
+wait .16
+npc GNOME1 .85
+wait .3
+pos
+gnomes
+gnomeview GNOME1
+shot carry
+tp -150.86 30.43 -50.22
+wait .15
+lookat -150.26387 29.972 -52.077782
+aimhold
+wait .32
+aimrelease
+shot throw
+wait .7
+gnomes
+shot reward
+lookat -150.24 29.8 -51.3
+move 0 1 .38
+wait .4
+beans
+stop

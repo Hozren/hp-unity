@@ -1,0 +1,37 @@
+wait .12
+capturestep .016667 170
+tp -97.78 8.87 1.43
+wait .15
+lookat -97.78 10.22 -9
+ectospeed before
+move 0 1 .26
+ectospeed before-end
+tp -97.78 8.87 1.43
+wait .12
+lookat -81.0 -6.0 1.43
+aimhold
+wait .19
+wandstate
+shot empty-lock
+ectospeed release
+aimrelease
+wait .06
+wandstate
+lookat -97.78 10.22 -9
+ectospeed after
+move 0 1 .28
+ectospeed after-end
+shot empty-after
+save
+wait .09
+tp -96.50 8.87 .82
+wait .17
+ectospeed dry
+tp -97.78 8.87 1.43
+wait .17
+lookat -97.78 10.22 -9
+ectospeed reentry
+move 0 1 .26
+ectospeed reentry-end
+shot empty-reentry
+stop

@@ -8,20 +8,24 @@ using Hp2.Packages;
 using Hp2.Player;
 using Hp2.Preview;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace Hp2.Spells
 {
-    internal sealed class FireCrabVolley : MonoBehaviour, IMapCheckpoint
+    internal sealed partial class FireCrabVolley : MonoBehaviour, IMapCheckpoint
     {
         private const float Unit = .0254f;
         private const float Gravity = -512f * Unit;
         private const float ShotRadius = 2f * Unit;
-        private const float SpellLifetime = 10f;
         private const float GrenadeFuse = 2.5f;
         private const float GrenadeContactRadius = 10f * Unit;
-        private enum Phase { Patrol, Roar, Prepare, Volley, Grenade, Strafe, Reposition, GrenadeRecovery, KnockBack, Look }
-        private enum Ball { Small, Grenade, Burst, Shard, BurstCenter }
+        private enum Phase
+        {
+            Patrol, Roar, Prepare, Volley, Grenade, Strafe, Reposition, GrenadeRecovery, KnockBack, Look,
+            SmallTurnRoar, SmallTurnPrepare, SmallPrepareDelay, SmallTurnShot, SmallShotSpacing,
+            SmallTurnCover, SmallTurnStrafe, SmallFinishStrafe, SmallPatrolDelay,
+            LargeRoarTurn, LargeVolleyTurn, LargeReturnTurn
+        }
+        private enum Ball { Small, Grenade, Burst, Shard, BurstCenter, SmallWallFireball, SmallPawnFireball }
 
         [Serializable]
         private sealed class Shot
@@ -30,7 +34,13 @@ namespace Hp2.Spells
             public Vector3 position, velocity;
             public float gravity, remaining, bounceTime;
             public bool touched;
+            public bool largeInitialized, largeTrailBounced, largeHarryContact;
+            public Quaternion largeRotation, largeTrailRotation;
+            [NonSerialized] public Transform largeTrail;
+            [NonSerialized] public HashSet<Transform> largeContacts;
+            public bool smallUsesScriptLifetime, harryInsideFireball;
             [NonSerialized] public Transform visual;
+            [NonSerialized] public OriginalParticleEmitter smallTrail;
         }
 
         [Serializable]
@@ -39,7 +49,12 @@ namespace Hp2.Spells
             public Phase phase;
             public float remaining;
             public int shots;
-            public bool left;
+            public bool left, usesSmallAttackPhases;
+            public bool smallRecoveryTimerHeld;
+            public float smallRecoveryTimer;
+            public bool largeTurning, usesLargeReturnHeading;
+            public float largeYaw, largeReturnYaw;
+            public Vector3 turnTarget, smallMoveDirection;
             public List<Shot> fire = new List<Shot>();
         }
 
@@ -48,9 +63,10 @@ namespace Hp2.Spells
             public float range, cooldown, spacing, damage, grenadeAccuracyDistance, grenadeDamage,
                 grenadeRadius, grenadeGravity, bounceTime, shardsGravity, strafeSpeed, flightDistance, flightInterval,
                 grenadeFlightDistance, grenadeFlightInterval;
+            public float walkingRadius, walkingGain = 1f, walkingPitch = 1f;
             public int shots, accuracyMin, accuracyMax;
             public bool canStrafe, playRoar, moveAround;
-            public string roar, attack;
+            public string roar, attack, walking;
 
             public void Read(UnrealPackage pkg, PackageExport actor, bool large)
             {
@@ -93,6 +109,10 @@ namespace Hp2.Spells
                 Flag("bMoveAround", ref moveAround);
                 Sound("RoarSound", ref roar);
                 Sound("AttackSound", ref attack);
+                Sound("WalkingSound", ref walking);
+                Number("SoundRadius", ref walkingRadius);
+                if (TaggedDefaults.TryFloat(pkg, actor, "SoundVolume", out float volume)) walkingGain = volume / 128f;
+                if (TaggedDefaults.TryFloat(pkg, actor, "SoundPitch", out float pitch)) walkingPitch = pitch / 64f;
             }
         }
 
@@ -103,18 +123,18 @@ namespace Hp2.Spells
         private CharacterController harry;
         private CutsceneDirector director;
         private Transform root;
-        private AudioSource audioSource;
+        private AudioSource audioSource, walkingSource;
         private MapSoundEffects sounds;
         private MapParticleEffects particles;
         private MapSavePoints health;
         private PlacedSpellTargets crab;
-        private readonly RaycastHit[] shotHits = new RaycastHit[16];
-        private bool large;
+        private bool large, restoreShotVisuals;
 
         internal bool Busy => state.phase != Phase.Patrol;
 
         internal static FireCrabVolley Install(UnrealPackage map, PackageExport actor, UnrealPackage game,
-            Transform root, PlacedSpellTargets crab, CharacterModel model, ActorProperties data, bool large)
+            Transform root, PlacedSpellTargets crab, CharacterModel model, ActorProperties data, bool large,
+            Dictionary<Transform, ActorProperties> smallPawns, Dictionary<Transform, ActorProperties> smallTriggers)
         {
             var player = root.GetComponentInChildren<CharacterController>(true);
             if (!player) return null;
@@ -136,6 +156,9 @@ namespace Hp2.Spells
             volley.data = data;
             volley.rules = rules;
             volley.large = large;
+            if (large) volley.largeCamera = root.GetComponentInChildren<StandardFollowCamera>(true);
+            volley.smallPawns = smallPawns;
+            volley.smallTriggers = smallTriggers;
             volley.crab = crab;
             volley.health = root.GetComponent<MapSavePoints>();
             volley.sounds = root.GetComponent<MapSoundEffects>();
@@ -144,34 +167,107 @@ namespace Hp2.Spells
             volley.audioSource.spatialBlend = 1f;
             volley.audioSource.playOnAwake = false;
             volley.state.remaining = rules.cooldown;
+            volley.state.usesSmallAttackPhases = !large;
             return volley;
         }
 
-        private void Start() => director = root.GetComponent<CutsceneDirector>();
+        private void Start()
+        {
+            director = root.GetComponent<CutsceneDirector>();
+            if (director) director.PlayerReleased += OnPlayerReleased;
+            if (!large && state.phase == Phase.Patrol && crab.CanFire) SetSmallWalkingSound(true);
+        }
+
+        private void OnPlayerReleased()
+        {
+            if (!isActiveAndEnabled) return;
+            if (Busy)
+            {
+                state.smallRecoveryTimerHeld = false;
+                Interrupt();
+            }
+            state.remaining = rules.cooldown;
+            if (state.smallRecoveryTimerHeld) state.smallRecoveryTimer = rules.cooldown;
+            crab.RestoreCrabRictusempraVulnerability();
+        }
+
+        private void OnDestroy()
+        {
+            if (director) director.PlayerReleased -= OnPlayerReleased;
+        }
 
         internal void Interrupt()
         {
             state.phase = Phase.Patrol;
+            state.largeTurning = false;
             state.remaining = rules.cooldown;
             state.shots = 0;
             crab.ResumeCrabPatrol();
         }
 
-        internal void Recoil() => Play(Phase.KnockBack, "KnockBack");
+        internal void Recoil()
+        {
+            BeginSmallRecovery();
+            Play(Phase.KnockBack, "KnockBack");
+        }
+
+        internal void BeginSmallRecovery()
+        {
+            if (!state.smallRecoveryTimerHeld)
+            {
+                state.smallRecoveryTimer = state.phase == Phase.Patrol ? state.remaining : rules.cooldown;
+                state.smallRecoveryTimerHeld = true;
+            }
+            Interrupt();
+            SetSmallWalkingSound(false);
+        }
+
+        internal void FinishSmallRecovery()
+        {
+            float remaining = state.smallRecoveryTimerHeld ? state.smallRecoveryTimer : rules.cooldown;
+            Interrupt();
+            state.remaining = remaining + 1f;
+            state.smallRecoveryTimerHeld = false;
+            SetSmallWalkingSound(true);
+        }
+
+        private void SetSmallWalkingSound(bool enabled)
+        {
+            if (!enabled)
+            {
+                if (walkingSource) walkingSource.Stop();
+                return;
+            }
+            if (!sounds || string.IsNullOrEmpty(rules.walking)) return;
+            if (!walkingSource) walkingSource = MapSoundEffects.CreateActorSoundSource(gameObject);
+            if (!walkingSource.isPlaying)
+                sounds.PlayControlled(walkingSource, "Critters_sfx." + rules.walking,
+                    rules.walkingGain, rules.walkingPitch, true, radius: rules.walkingRadius * data.SoundRadiusMultiplier * Unit);
+        }
 
         private Vector3 HarryCenter => harry.transform.TransformPoint(harry.center);
 
         private void Update()
         {
             if (!harry || !health || Time.deltaTime <= 0f) return;
+            if (restoreShotVisuals)
+            {
+                restoreShotVisuals = false;
+                foreach (var shot in state.fire) BuildVisual(shot);
+            }
+            // PlayerCutCapture is dispatched to HPawn. Airborne spells and the quiet
+            // Fireball residue keep their normal update/timer through capture.
+            var activeState = state;
+            if (!AdvanceShots(Time.deltaTime) || !isActiveAndEnabled || state != activeState) return;
             if (director && (director.PlayerCaptured || director.HoldsActor(data.CutName)))
             {
-                ClearShots();
-                if (Busy) Interrupt();
+                if (Busy)
+                {
+                    state.smallRecoveryTimerHeld = false;
+                    Interrupt();
+                }
                 return;
             }
-            AdvanceShots(Time.deltaTime);
-            if (!isActiveAndEnabled) return;
             if (!crab.CanFire)
             {
                 if (Busy) Interrupt();
@@ -180,127 +276,8 @@ namespace Hp2.Spells
             // The mover may have advanced in Update since the last physics tick.
             crab.FollowCrabBase();
             state.remaining -= Time.deltaTime;
-            Vector3 offset = HarryCenter - transform.position;
-            if (state.phase == Phase.Strafe) Strafe(offset);
-            else if (state.phase == Phase.Reposition) StrafeTowardCover(offset);
-            if (state.remaining > 0f) return;
-            bool inRange = offset.sqrMagnitude < Mathf.Pow(rules.range * Unit, 2);
-            switch (state.phase)
-            {
-                case Phase.Patrol:
-                    if (!inRange || (!large && !Visible(HarryCenter)))
-                    {
-                        if (!large) state.remaining = 2f;
-                        return;
-                    }
-                    if (rules.playRoar)
-                    {
-                        Face(offset);
-                        int sample = Random.Range(0, 4);
-                        Sound(sample == 0 ? rules.roar : rules.roar + "_" + (char)('A' + sample - 1),
-                            Random.Range(.6f, 1f), Random.Range(.8f, 1.2f));
-                        Play(Phase.Roar, "roar");
-                    }
-                    else Prepare(offset);
-                    break;
-                case Phase.Roar:
-                    Prepare(offset);
-                    break;
-                case Phase.Prepare:
-                case Phase.Volley:
-                    if (!large && state.phase == Phase.Volley && !Visible(HarryCenter) &&
-                        rules.moveAround)
-                    {
-                        Face(-offset);
-                        float side = Vector3.Cross(transform.position, HarryCenter).y;
-                        model.PlaySequence(side > 0f ? "StrafeLeft" : side < 0f ? "StrafeRight" : "Walk", true);
-                        state.phase = Phase.Reposition;
-                        state.remaining = 1.5f;
-                    }
-                    else ContinueVolley(offset, inRange);
-                    break;
-                case Phase.Grenade:
-                    Face(-offset);
-                    Fire(true);
-                    state.phase = Phase.GrenadeRecovery;
-                    state.remaining = .8f;
-                    break;
-                case Phase.GrenadeRecovery:
-                    EndVolley();
-                    break;
-                case Phase.Strafe:
-                    if (inRange) Prepare(offset);
-                    else EndVolley(.3f);
-                    break;
-                case Phase.Reposition:
-                    if (Visible(HarryCenter)) ContinueVolley(offset, inRange);
-                    else EndVolley(.8f);
-                    break;
-                case Phase.KnockBack:
-                    Play(Phase.Look, "Look");
-                    break;
-                case Phase.Look:
-                    EndVolley(1f);
-                    break;
-            }
-        }
-
-        private void ContinueVolley(Vector3 offset, bool inRange)
-        {
-            if (!large && !Visible(HarryCenter) && state.shots > 0)
-            {
-                EndVolley(.8f);
-                return;
-            }
-            if (state.shots > 0)
-            {
-                state.shots--;
-                if (large && offset.magnitude >= rules.grenadeAccuracyDistance * Unit)
-                {
-                    state.phase = Phase.Volley;
-                    state.remaining = rules.spacing;
-                }
-                else
-                {
-                    Face(-offset);
-                    Sound(rules.attack);
-                    Fire(false);
-                    Play(Phase.Volley, "Attack", rules.spacing);
-                }
-            }
-            else if (large) PrepareGrenade(offset);
-            else if (rules.canStrafe)
-            {
-                state.left = !state.left;
-                model.PlaySequence(state.left ? "StrafeLeft" : "StrafeRight", true, 2f);
-                state.phase = Phase.Strafe;
-                state.remaining = .65f;
-            }
-            else if (inRange) Prepare(offset);
-            else EndVolley(.3f);
-        }
-
-        private void Prepare(Vector3 offset)
-        {
-            Face(-offset);
-            state.shots = large ? 4 : rules.shots;
-            if (large && offset.magnitude >= rules.grenadeAccuracyDistance * Unit)
-            {
-                state.phase = Phase.Prepare;
-                state.remaining = 0f;
-            }
-            else
-            {
-                Sound("firecrab_preattack");
-                Play(Phase.Prepare, "preattack");
-            }
-        }
-
-        private void PrepareGrenade(Vector3 offset)
-        {
-            Face(-offset);
-            Sound("firecrab_preattack");
-            Play(Phase.Grenade, "preattack");
+            if (large) AdvanceLargeAttack(HarryCenter - transform.position, Time.deltaTime);
+            else AdvanceSmallVolley(Time.deltaTime);
         }
 
         private void EndVolley(float pause = 0f)
@@ -325,40 +302,23 @@ namespace Hp2.Spells
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) || obstruction.collider == harry;
         }
 
-        private void Face(Vector3 direction)
-        {
-            direction.y = 0f;
-            if (direction.sqrMagnitude > .0001f) crab.FaceCrab(Quaternion.LookRotation(direction));
-        }
-
-        private void Strafe(Vector3 offset)
-        {
-            Face(-offset);
-            MoveAlongFloor(StrafeDirection(), rules.strafeSpeed);
-        }
-
-        private Vector3 StrafeDirection() =>
-            Quaternion.Euler(0f, (state.left ? -1f : 1f) * (90f - 4000f * 360f / 65536f), 0f) * transform.forward;
-
-        private void StrafeTowardCover(Vector3 offset)
-        {
-            Vector3 away = new Vector3(-offset.x, 0f, -offset.z).normalized;
-            float side = Vector3.Cross(transform.position, HarryCenter).y;
-            var direction = side == 0f ? away : Quaternion.Euler(0f, Mathf.Sign(side) * 90f, 0f) * away;
-            MoveAlongFloor(direction, data.GroundSpeed.GetValueOrDefault());
-        }
-
-        private void MoveAlongFloor(Vector3 direction, float speed)
+        private void MoveAlongFloor(Vector3 direction, float speed, bool reflect = false)
         {
             float step = speed * Unit * Time.deltaTime;
             if (step <= 0f || direction.sqrMagnitude < .0001f) return;
             if (crab.HasCrabBase)
             {
-                crab.MoveCrabOnBase(direction, step);
+                if (!crab.MoveCrabOnBase(direction, step, out var contact) && reflect &&
+                    contact.collider && contact.normal.y < .7f)
+                    ReflectSmallReposition(contact.normal);
                 return;
             }
-            if (Physics.SphereCast(transform.position, data.CollisionRadius * .85f, direction, out _,
-                step, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return;
+            if (Physics.SphereCast(transform.position, data.CollisionRadius * .85f, direction, out var wall,
+                step, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                if (reflect) ReflectSmallReposition(wall.normal);
+                return;
+            }
             Vector3 next = transform.position + direction * step;
             var foot = next - Vector3.up * data.CollisionHeight;
             if (!Physics.Raycast(foot + Vector3.up * .4f, Vector3.down, out var floor, .8f,
@@ -372,35 +332,6 @@ namespace Hp2.Spells
             if (!string.IsNullOrEmpty(name)) sounds?.PlayAt(audioSource, "Critters_sfx." + name, gain, pitch);
         }
 
-        private void Fire(bool grenade)
-        {
-            var start = transform.position + Vector3.up * (12f * Unit);
-            Vector3 target = HarryCenter;
-            if (grenade)
-            {
-                float towardCrab = transform.eulerAngles.y;
-                float random = towardCrab + Random.Range(-4095, 8193) * 360f / 65536f;
-                float angle = towardCrab + (Random.value < .5f ? -random : random);
-                target += Quaternion.Euler(0f, angle, 0f) * Vector3.forward * (Random.Range(100, 200) * Unit);
-            }
-            else
-            {
-                start += (-transform.forward * 3f + Vector3.up) * Unit;
-                var direction = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f) * Vector3.forward;
-                target += direction * ((rules.accuracyMin + Random.Range(0, rules.accuracyMax)) * Unit);
-            }
-            float gravity = grenade ? rules.grenadeGravity * Unit : Gravity;
-            float authoredDistance = grenade ? rules.grenadeFlightDistance : rules.flightDistance;
-            float interval = grenade ? rules.grenadeFlightInterval : rules.flightInterval;
-            float flight = Mathf.Max(.06f, Vector3.Distance(start, HarryCenter) / (Mathf.Max(authoredDistance, 1f) * Unit) * interval);
-            AddShot(new Shot {
-                kind = grenade ? Ball.Grenade : Ball.Small, position = start, gravity = gravity,
-                velocity = (target - start) / flight - Vector3.up * (.5f * gravity * flight),
-                remaining = SpellLifetime, bounceTime = grenade ? rules.bounceTime : 0f
-            });
-            Debug.Log($"Fire crab {name} launched {(grenade ? "grenade" : "fire")} at {target:F3}");
-        }
-
         private void AddShot(Shot shot)
         {
             BuildVisual(shot);
@@ -409,90 +340,17 @@ namespace Hp2.Spells
 
         private void BuildVisual(Shot shot)
         {
-            shot.visual = new GameObject("Crab " + shot.kind).transform;
-            shot.visual.SetParent(root, false);
-            shot.visual.position = shot.position;
-            string effect = shot.kind == Ball.Burst ? "Crabfire3" : shot.kind == Ball.BurstCenter ? "Crabfireball" : "Crabfire";
-            // These original emitters have no ParticlesMax and emit until the projectile shuts them down.
-            particles?.CreateEmitter(effect, shot.visual, Vector3.zero, true);
-            if (shot.kind == Ball.Grenade)
-                particles?.CreateEmitter("Crabfireball", shot.visual, Vector3.zero, true);
+            if (!BuildSmallVisual(shot)) BuildLargeVisual(shot);
         }
-
-        private void AdvanceShots(float dt)
+        private bool AdvanceShots(float dt)
         {
             for (int i = state.fire.Count - 1; i >= 0; i--)
             {
                 var shot = state.fire[i];
-                shot.remaining -= dt;
-                shot.bounceTime -= dt;
-                if (shot.kind == Ball.Burst || shot.kind == Ball.BurstCenter)
-                {
-                    if (!shot.touched && TouchesGrenade(shot.position))
-                    {
-                        shot.touched = true;
-                        if (shot.kind == Ball.Burst) shot.remaining = .2f;
-                        health?.Hurt((int)rules.grenadeDamage);
-                        if (!isActiveAndEnabled) return;
-                    }
-                    if (shot.remaining > 0f) continue;
-                    RemoveAt(i);
-                    if (shot.kind == Ball.Burst) Explode(shot.position);
-                    if (!isActiveAndEnabled) return;
-                    continue;
-                }
-                Vector3 step = (shot.velocity + Vector3.up * (.5f * shot.gravity * dt)) * dt;
-                shot.velocity += Vector3.up * (shot.gravity * dt);
-                var ray = new Ray(shot.position, step.normalized);
-                bool wall = FindWall(ray, step.magnitude, out var hit);
-                bool player = ActorCollision.IntersectsCylinder(ray, HarryCenter,
-                    harry.radius + ShotRadius, harry.height * .5f + ShotRadius, wall ? hit.distance : step.magnitude, out _);
-                if (player)
-                {
-                    RemoveAt(i);
-                    int damage = (int)(shot.kind == Ball.Grenade ? rules.grenadeDamage : rules.damage);
-                    health?.Hurt(damage);
-                    Debug.Log($"Fire crab {name} hit Harry ({shot.kind}, {damage})");
-                    if (!isActiveAndEnabled) return;
-                }
-                else if (wall)
-                {
-                    if (shot.kind == Ball.Grenade && hit.normal.y < .6f && shot.bounceTime > 0f)
-                    {
-                        shot.position = ray.GetPoint(hit.distance) + hit.normal * .001f;
-                        shot.velocity = Vector3.Reflect(shot.velocity, hit.normal) * .4f;
-                        shot.visual.position = shot.position;
-                        continue;
-                    }
-                    RemoveAt(i);
-                    if (shot.kind == Ball.Grenade)
-                        AddShot(new Shot { kind = Ball.Burst, position = ray.GetPoint(hit.distance), remaining = GrenadeFuse });
-                    else particles?.SpawnAt("SmokeExplo_01", hit.point);
-                }
-                else if (shot.remaining <= 0f) RemoveAt(i);
-                else
-                {
-                    shot.position += step;
-                    shot.visual.position = shot.position;
-                }
+                if (!(IsSmallShot(shot.kind) ? AdvanceSmallShot(i, shot, dt) : AdvanceLargeShot(shot, i, dt))) return false;
             }
+            return true;
         }
-
-        private bool FindWall(Ray ray, float distance, out RaycastHit nearest)
-        {
-            nearest = default;
-            int hits = Physics.SphereCastNonAlloc(ray, ShotRadius, shotHits, distance,
-                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-            for (int i = 0; i < hits; i++)
-            {
-                var hit = shotHits[i];
-                if (hit.collider == harry || hit.transform.IsChildOf(transform) || hit.distance > distance) continue;
-                distance = hit.distance;
-                nearest = hit;
-            }
-            return nearest.collider;
-        }
-
         private bool TouchesGrenade(Vector3 point)
         {
             var offset = HarryCenter - point;
@@ -501,42 +359,17 @@ namespace Hp2.Spells
                 offset.x * offset.x + offset.z * offset.z <= combinedRadius * combinedRadius;
         }
 
-        private void Explode(Vector3 point)
-        {
-            float radius = rules.grenadeRadius * Unit;
-            float distance = Vector3.Distance(point, HarryCenter);
-            if (distance < radius)
-            {
-                int damage = (int)(rules.grenadeDamage * (1f - distance / radius));
-                if (damage > 0) health?.Hurt(damage);
-            }
-            if (!isActiveAndEnabled) return;
-            AddShot(new Shot { kind = Ball.BurstCenter, position = point, remaining = GrenadeFuse });
-            Vector3 origin = point + Vector3.up * (5f * Unit);
-            var behind = (origin - HarryCenter).normalized;
-            float distanceBehind = Vector3.Distance(origin, HarryCenter + 2f * harry.radius * behind) / Unit;
-            float speed = distanceBehind > 390f ? 350f : 300f;
-            float gravity = distanceBehind > 390f ? 350f : distanceBehind > 356f ? 300f : 200f;
-            float elevation = Mathf.Sin(distanceBehind * gravity / (speed * speed)) * .5f;
-            for (int i = 0; i < 10; i++)
-            {
-                var rotation = Quaternion.Euler(0f, i * 36f + Random.Range(0, 10000) * 360f / 65536f, 0f);
-                var direction = (rotation * Vector3.forward + Vector3.up * elevation).normalized;
-                AddShot(new Shot {
-                    kind = Ball.Shard, gravity = rules.shardsGravity * Unit, remaining = SpellLifetime,
-                    position = origin, velocity = direction * (speed * Unit)
-                });
-            }
-        }
-
         private static void DestroyShot(Shot shot)
         {
+            if (shot.smallTrail) Destroy(shot.smallTrail.gameObject);
             if (shot.visual) Destroy(shot.visual.gameObject);
         }
 
         private void RemoveAt(int index)
         {
-            var visual = state.fire[index].visual;
+            var shot = state.fire[index];
+            if (shot.smallTrail) shot.smallTrail.Shutdown();
+            var visual = shot.visual;
             if (visual)
             {
                 foreach (var emitter in visual.GetComponentsInChildren<OriginalParticleEmitter>()) emitter.Shutdown();
@@ -547,18 +380,32 @@ namespace Hp2.Spells
 
         private void ClearShots()
         {
+            restoreShotVisuals = false;
             foreach (var shot in state.fire) DestroyShot(shot);
             state.fire.Clear();
         }
 
-        private void OnDisable() => ClearShots();
+        private void OnEnable()
+        {
+            if (crab && !large && state.phase == Phase.Patrol && crab.CanFire) SetSmallWalkingSound(true);
+        }
+
+        private void OnDisable()
+        {
+            ClearShots();
+            if (walkingSource) walkingSource.Stop();
+        }
 
         internal void ReportForVerification()
         {
             Debug.Log($"MECH CRAB VOLLEY {name} phase={state.phase} remaining={state.remaining:F2} " +
                       $"left={state.left} strafeSpeed={rules.strafeSpeed:F1} attached={crab.HasCrabBase} pos={transform.position:F3}");
             if (state.phase == Phase.Strafe && crab.HasCrabBase)
-                Debug.Log($"MECH CRAB STEP {name} {crab.DescribeCrabBaseStep(StrafeDirection(), rules.strafeSpeed * Unit * Time.deltaTime)}");
+                Debug.Log($"MECH CRAB STEP {name} {crab.DescribeCrabBaseStep(state.smallMoveDirection, rules.strafeSpeed * Unit * Time.deltaTime)}");
+            if (!large)
+                Debug.Log($"MECH CRAB FIRE SMALL {name} yaw={transform.eulerAngles.y:F3} " +
+                          $"fixedHeading={state.smallMoveDirection:F3} turnTarget={state.turnTarget:F3} " +
+                          $"activeFire={state.fire.Count}");
         }
 
         public string CaptureCheckpoint() => JsonUtility.ToJson(state);
@@ -566,9 +413,37 @@ namespace Hp2.Spells
         public void RestoreCheckpoint(string json)
         {
             ClearShots();
-            state = JsonUtility.FromJson<Snapshot>(json);
-            if (!isActiveAndEnabled) { state.fire.Clear(); return; }
-            foreach (var shot in state.fire) BuildVisual(shot);
+            state = JsonUtility.FromJson<Snapshot>(json) ?? new Snapshot();
+            state.fire ??= new List<Shot>();
+            foreach (var shot in state.fire)
+            {
+                if (shot.kind == Ball.Small && !shot.smallUsesScriptLifetime)
+                {
+                    // Older saves stored the actor's ten-second lifespan in place of script time.
+                    shot.remaining -= 2f;
+                    shot.smallUsesScriptLifetime = true;
+                }
+                else if (!IsSmallShot(shot.kind)) RestoreLargeShot(shot);
+            }
+            state.fire.RemoveAll(shot => (shot.kind == Ball.Small || shot.kind == Ball.Grenade || shot.kind == Ball.Shard) &&
+                shot.remaining < 0f);
+            // Old checkpoints kept the actor pose but no separate pre-volley heading.
+            if (large && state.phase != Phase.Patrol && !state.usesLargeReturnHeading)
+            {
+                state.largeReturnYaw = transform.eulerAngles.y;
+                state.usesLargeReturnHeading = true;
+            }
+            if (!large && state.phase == Phase.Strafe && state.smallMoveDirection == Vector3.zero)
+                BeginSmallStrafeFromSavedState();
+            else if (!large && state.phase == Phase.Reposition && state.smallMoveDirection == Vector3.zero)
+                BeginSmallRepositionFromSavedState();
+            else if (!large && state.phase == Phase.Volley && !state.usesSmallAttackPhases)
+                state.phase = Phase.SmallShotSpacing;
+            state.usesSmallAttackPhases = !large;
+            if (!large) SetSmallWalkingSound(isActiveAndEnabled && state.phase == Phase.Patrol && crab.CanFire);
+            restoreShotVisuals = !isActiveAndEnabled;
+            if (!restoreShotVisuals)
+                foreach (var shot in state.fire) BuildVisual(shot);
         }
     }
 }

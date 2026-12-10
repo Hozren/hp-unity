@@ -1,0 +1,20 @@
+wait .8
+learn 13
+tp 28.7276 -5.37 -17.8530
+wait .28
+pos
+aim GridMover2
+wait .035
+tp -22.8300 10.88 8.128
+wait .035
+aim GridMover0
+wait .23
+tp -28.00 10.88 8.128
+lookat -26.40 10.86 8.128
+wait .15
+pos
+shot group-before-contact
+wait 1.16
+pos
+shot group-after-contact
+stop

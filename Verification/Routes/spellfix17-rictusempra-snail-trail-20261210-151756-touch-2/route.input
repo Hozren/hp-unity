@@ -1,0 +1,27 @@
+lookat 26 -6.22 10.45
+health
+wait 2.5
+shot patrol-trail-present
+crabs
+tp 26.0314 -5.3556 9.4482
+wait .10
+health
+shot patrol-touch-first
+tp 23.8 -5.3556 8
+wait .18
+tp 26.0314 -5.3556 9.4482
+wait .20
+health
+tp 23.8 -5.3556 8
+wait 2.05
+tp 26.0314 -5.3556 9.4482
+wait .12
+health
+shot patrol-touch-rearmed
+tp 23.8 -5.3556 8
+wait 5.4
+lookat 26 -6.23 10.45
+shot oldest-piece-expired
+health
+save
+stop

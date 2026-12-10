@@ -1,0 +1,21 @@
+wait .8
+tp -20.40 4.47 23.15
+wait .55
+pos
+targets firecrabLarge5
+lookat -18.302 4.370 22.882
+wait .35
+lookat -18.302 4.370 22.882
+wait .30
+shot crab-first-onback
+aimhold
+wait .30
+wandstate
+shot crab-first-lock
+aimrelease
+wait .75
+wandstate
+shot crab-mid-checkpoint
+save
+wait .30
+stop

@@ -1,0 +1,130 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave61-rail-body-candidate/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave61-rail-body-candidate/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave61-rail-body-candidate/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.361 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.407500 ms
+Campaign build 2026-12-10 19:55:59 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90 dollyZoom=False
+BSP lighting: 6628 mapped surfaces, 1024x512 atlas, 217504 shadow bytes
+MOUNT limit=2.4511
+Peeves rail loaded: 5 hits, projectile speed 10.16
+Loaded campaign slot 6: Ch2Skurge.unr
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+MECH MAP Ch2Skurge.unr state=GState050
+MECH CMD wait .045 pos=(-32.00, 2.71, -39.00)
+MECH CMD lookat -32 2.712 -32 pos=(-32.00, 2.71, -39.00)
+MECH LOOKAT (-32.00, 2.71, -32.00) yaw=0.0 pitch=-11.3
+MECH CMD pos pos=(-32.00, 2.71, -39.00)
+MECH POS (-32.000, 2.712, -39.000) ground=True
+MECH CMD peeves pos=(-32.00, 2.71, -39.00)
+MECH PEEVES phase=Patrol hits=0 elapsed=0.108 yaw=132.826 target=132.826 clip=Flying position=(-35.132, 3.480, -36.097)
+MECH PEEVES RAIL target=(-24.204, 3.480, -36.130) entrance=(-30.875, 3.480, -41.433)
+MECH CMD railbodytrace pos=(-32.00, 2.71, -39.00)
+MECH RAIL BODY frame=8 phase=Patrol ground=True player=(-32.00000, 2.71240, -39.00000) boss=(-34.94175, 3.47980, -36.09746) overlap=False crossing=False
+MECH CMD shot rail-before pos=(-32.00, 2.71, -39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kivd9foc\rail-before.png
+MECH RAIL BODY frame=9 phase=Patrol ground=True player=(-32.00000, 2.71240, -39.00000) boss=(-34.84660, 3.47980, -36.09775) overlap=False crossing=False
+MECH CMD move 0 1 .66 pos=(-32.00, 2.71, -39.00)
+MECH MOVE start pos=(-32.000, 2.712, -39.000) axes=(0.00, 1.00)
+MECH RAIL BODY frame=10 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.99276) boss=(-34.75123, 3.47980, -36.09804) overlap=False crossing=False
+MECH RAIL BODY frame=11 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.97829) boss=(-34.65595, 3.47980, -36.09833) overlap=False crossing=False
+MECH RAIL BODY frame=12 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.95663) boss=(-34.56080, 3.47980, -36.09862) overlap=False crossing=False
+MECH RAIL BODY frame=13 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.92771) boss=(-34.46548, 3.47980, -36.09891) overlap=False crossing=False
+MECH RAIL BODY frame=14 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.89157) boss=(-34.37022, 3.47980, -36.09920) overlap=False crossing=False
+MECH RAIL BODY frame=15 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.84826) boss=(-34.27507, 3.47980, -36.09949) overlap=False crossing=False
+MECH RAIL BODY frame=16 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.79763) boss=(-34.17973, 3.47980, -36.09978) overlap=False crossing=False
+MECH RAIL BODY frame=17 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.73988) boss=(-34.08457, 3.47980, -36.10007) overlap=False crossing=False
+MECH RAIL BODY frame=18 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.67477) boss=(-33.98921, 3.47980, -36.10036) overlap=False crossing=False
+MECH RAIL BODY frame=19 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.60259) boss=(-33.89405, 3.47980, -36.10065) overlap=False crossing=False
+MECH RAIL BODY frame=20 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.52306) boss=(-33.79875, 3.47980, -36.10094) overlap=False crossing=False
+MECH RAIL BODY frame=21 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.43632) boss=(-33.70346, 3.47980, -36.10123) overlap=False crossing=False
+MECH RAIL BODY frame=22 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.34738) boss=(-33.60818, 3.47980, -36.10152) overlap=False crossing=False
+MECH RAIL BODY frame=23 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.25857) boss=(-33.51302, 3.47980, -36.10181) overlap=False crossing=False
+MECH RAIL BODY frame=24 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.16967) boss=(-33.41777, 3.47980, -36.10210) overlap=False crossing=False
+MECH RAIL BODY frame=25 phase=Patrol ground=True player=(-32.00000, 2.71240, -38.08075) boss=(-33.32251, 3.47980, -36.10239) overlap=False crossing=False
+MECH RAIL BODY frame=26 phase=Patrol ground=True player=(-32.00000, 2.71240, -37.99194) boss=(-33.22735, 3.47980, -36.10268) overlap=False crossing=False
+MECH RAIL BODY frame=27 phase=Patrol ground=True player=(-32.00000, 2.71240, -37.90293) boss=(-33.13198, 3.47980, -36.10297) overlap=False crossing=False
+MECH RAIL BODY frame=28 phase=Patrol ground=True player=(-32.00000, 2.71240, -37.81412) boss=(-33.03682, 3.47980, -36.10326) overlap=False crossing=False
+MECH RAIL BODY frame=29 phase=Patrol ground=True player=(-32.00000, 2.71240, -37.72511) boss=(-32.94146, 3.47980, -36.10355) overlap=False crossing=False
+MECH RAIL BODY frame=30 phase=Patrol ground=True player=(-32.00000, 2.71240, -37.63629) boss=(-32.84630, 3.47980, -36.10384) overlap=False crossing=False
+MECH RAIL BODY frame=31 phase=Patrol ground=True player=(-32.00000, 2.71240, -37.54731) boss=(-32.75097, 3.47980, -36.10413) overlap=False crossing=False
+MECH RAIL BODY frame=32 phase=Patrol ground=True player=(-32.00000, 2.71240, -37.45850) boss=(-32.65582, 3.47980, -36.10442) overlap=False crossing=False
+PEEVES RAIL TOUCH frame=33 bossMoved=True accel=(-38.56812, 0.00000, -5247.92700) center=(-32.56044, 3.47980, -36.10471)
+MECH RAIL BODY frame=33 phase=Patrol ground=True player=(-32.00000, 2.71240, -37.36949) boss=(-32.56044, 3.47980, -36.10471) overlap=True crossing=True
+PEEVES RAIL INPUT frame=34 delta=0.016650 accel=(-38.56812, 0.00000, -5247.92700) request=(-0.00739, 0.00000, -0.99997) moved=(-0.00003, 0.00000, 0.08160) walking=True
+MECH RAIL BODY frame=34 phase=Patrol ground=True player=(-32.00003, 2.71240, -37.28789) boss=(-32.46529, 3.47980, -36.10500) overlap=True crossing=True
+MECH RAIL BODY frame=35 phase=Patrol ground=True player=(-32.00003, 2.71240, -37.19891) boss=(-32.36995, 3.47980, -36.10529) overlap=True crossing=True
+MECH RAIL BODY frame=36 phase=Patrol ground=True player=(-32.00003, 2.71240, -37.10996) boss=(-32.27465, 3.47980, -36.10558) overlap=True crossing=True
+MECH RAIL BODY frame=37 phase=Patrol ground=True player=(-32.00003, 2.71240, -37.02115) boss=(-32.17950, 3.47980, -36.10586) overlap=True crossing=True
+MECH RAIL BODY frame=38 phase=Patrol ground=True player=(-32.00003, 2.71240, -36.93221) boss=(-32.08420, 3.47980, -36.10615) overlap=True crossing=True
+MECH RAIL BODY frame=39 phase=Patrol ground=True player=(-32.00003, 2.71240, -36.84339) boss=(-31.98905, 3.47980, -36.10644) overlap=True crossing=True
+MECH RAIL BODY frame=40 phase=Patrol ground=True player=(-32.00003, 2.71240, -36.75431) boss=(-31.89360, 3.47980, -36.10673) overlap=True crossing=True
+MECH RAIL BODY frame=41 phase=Patrol ground=True player=(-32.00003, 2.71240, -36.66550) boss=(-31.79845, 3.47980, -36.10701) overlap=True crossing=True
+MECH RAIL BODY frame=42 phase=Patrol ground=True player=(-32.00003, 2.71240, -36.57669) boss=(-31.70329, 3.47980, -36.10730) overlap=True crossing=True
+MECH RAIL BODY frame=43 phase=Patrol ground=True player=(-32.00003, 2.71240, -36.48775) boss=(-31.60800, 3.47980, -36.10759) overlap=True crossing=True
+MECH RAIL BODY frame=44 phase=Patrol ground=True player=(-32.00003, 2.71240, -36.39880) boss=(-31.51270, 3.47980, -36.10788) overlap=True crossing=True
+MECH RAIL BODY frame=45 phase=Patrol ground=True player=(-32.00003, 2.71240, -36.30999) boss=(-31.41755, 3.47980, -36.10817) overlap=True crossing=True
+MECH RAIL BODY frame=46 phase=Patrol ground=True player=(-32.00003, 2.71240, -36.22103) boss=(-31.32223, 3.47980, -36.10846) overlap=True crossing=True
+MECH RAIL BODY frame=47 phase=Patrol ground=True player=(-32.00003, 2.71240, -36.13204) boss=(-31.22689, 3.47980, -36.10875) overlap=True crossing=True
+MECH RAIL BODY frame=48 phase=Patrol ground=True player=(-32.00003, 2.71240, -36.04323) boss=(-31.13174, 3.47980, -36.10904) overlap=True crossing=True
+MECH RAIL BODY frame=49 phase=Patrol ground=True player=(-32.00003, 2.71240, -35.95426) boss=(-31.03641, 3.47980, -36.10933) overlap=True crossing=True
+MECH MOVE end pos=(-32.000, 2.712, -35.865)
+MECH RAIL BODY frame=50 phase=Patrol ground=True player=(-32.00003, 2.71240, -35.86544) boss=(-30.94126, 3.47980, -36.10961) overlap=True crossing=True
+MECH CMD shot rail-after pos=(-32.00, 2.71, -35.87)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kivd9foc\rail-after.png
+MECH RAIL BODY frame=51 phase=Patrol ground=True player=(-32.00003, 2.71240, -35.86544) boss=(-30.84598, 3.47980, -36.10990) overlap=True crossing=True
+MECH CMD wait .15 pos=(-32.00, 2.71, -35.87)
+MECH RAIL BODY frame=52 phase=Patrol ground=True player=(-32.00003, 2.71240, -35.78376) boss=(-30.75072, 3.47980, -36.11019) overlap=True crossing=True
+MECH RAIL BODY frame=53 phase=Patrol ground=True player=(-32.00003, 2.71240, -35.70924) boss=(-30.65538, 3.47980, -36.11048) overlap=False crossing=True
+MECH RAIL BODY frame=54 phase=Patrol ground=True player=(-32.00003, 2.71240, -35.64209) boss=(-30.56022, 3.47980, -36.11077) overlap=False crossing=False
+MECH RAIL BODY frame=55 phase=Patrol ground=True player=(-32.00003, 2.71240, -35.58207) boss=(-30.46494, 3.47980, -36.11106) overlap=False crossing=False
+MECH RAIL BODY frame=56 phase=Patrol ground=True player=(-32.00003, 2.71240, -35.52930) boss=(-30.36969, 3.47980, -36.11135) overlap=False crossing=False
+MECH RAIL BODY frame=57 phase=Patrol ground=True player=(-32.00003, 2.71240, -35.48375) boss=(-30.27444, 3.47980, -36.11164) overlap=False crossing=False
+MECH RAIL BODY frame=58 phase=Patrol ground=True player=(-32.00003, 2.71240, -35.44540) boss=(-30.17912, 3.47980, -36.11193) overlap=False crossing=False
+MECH RAIL BODY frame=59 phase=Patrol ground=True player=(-32.00003, 2.71240, -35.41431) boss=(-30.08387, 3.47980, -36.11222) overlap=False crossing=False
+MECH RAIL BODY frame=60 phase=Patrol ground=True player=(-32.00003, 2.71240, -35.39046) boss=(-29.98872, 3.47980, -36.11250) overlap=False crossing=False
+MECH RAIL BODY frame=61 phase=Patrol ground=True player=(-32.00003, 2.71240, -35.37381) boss=(-29.89347, 3.47980, -36.11279) overlap=False crossing=False
+MECH CMD railbodytrace off pos=(-32.00, 2.71, -35.37)
+MECH CMD peeves pos=(-32.00, 2.71, -35.37)
+MECH PEEVES phase=Patrol hits=0 elapsed=1.041 yaw=288.560 target=-71.441 clip=Flying position=(-29.798, 3.480, -36.113)
+MECH PEEVES RAIL target=(-24.204, 3.480, -36.130) entrance=(-30.875, 3.480, -41.433)
+MECH CMD health pos=(-32.00, 2.71, -35.37)
+MECH HEALTH 82
+MECH CMD save pos=(-32.00, 2.71, -35.37)
+Campaign checkpoint Ch2Skurge.unr GState050
+MECH CMD wait .10 pos=(-32.00, 2.71, -35.37)
+MECH CMD stop pos=(-32.00, 2.71, -35.37)
+Snail orangesnail0 trail disabled; cause=disabled cleared=12
+Snail orangesnail1 trail disabled; cause=disabled cleared=1
+Snail orangesnail2 trail disabled; cause=disabled cleared=7
+Snail orangesnail3 trail disabled; cause=disabled cleared=10
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

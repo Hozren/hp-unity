@@ -1,5 +1,7 @@
+using System;
+using System.Collections.Generic;
 using Hp2.Actors;
-using Hp2.Cutscenes;
+using Hp2.Models;
 using Hp2.Music;
 using Hp2.Packages;
 using Hp2.Preview;
@@ -13,9 +15,12 @@ namespace Hp2.Spells
         private Collider brush;
         private CharacterController player;
         private Vector3 start, destination;
-        private float progress, nextBump, delayUntil, fallSpeed;
-        private bool moving, used;
-        private AudioSource sound;
+        private const float Unit = .0254f;
+        private float progress, nextBump, delayUntil;
+        private bool moving, used, opened, waitingToRearm, returnRequested;
+        private List<GridSpellMovers> returnGroup;
+        private AudioSource sound, movementLoop;
+        private MapPreview map;
         private MapSoundEffects sounds;
         private MapMoverAttachments attachments;
 
@@ -24,6 +29,7 @@ namespace Hp2.Spells
 
         internal static void Install(UnrealPackage map, Transform root, SpellInteraction spells, string stateAtLoad)
         {
+            var groups = new Dictionary<string, List<GridSpellMovers>>(StringComparer.OrdinalIgnoreCase);
             foreach (var actor in LevelActors.InLevel(map))
             {
                 if (map.ClassName(actor) != "GridMover") continue;
@@ -34,13 +40,20 @@ namespace Hp2.Spells
                 mover.transform.localPosition = data.Position;
                 mover.transform.localRotation = data.Rotation;
                 mover.data = data;
+                string group = data.MoverReturnGroup;
+                if (string.IsNullOrEmpty(group) || string.Equals(group, "None", StringComparison.OrdinalIgnoreCase))
+                    group = data.Tag ?? "GridMover";
+                if (!groups.TryGetValue(group, out var members))
+                    groups.Add(group, members = new List<GridSpellMovers>());
+                members.Add(mover);
+                mover.returnGroup = members;
                 mover.attachments = root.GetComponent<MapMoverAttachments>();
                 mover.player = root.GetComponentInChildren<CharacterController>(true);
                 mover.brush = MoverBrush.Create(map, actor, data, mover.transform);
                 mover.sounds = root.GetComponent<MapSoundEffects>();
-                mover.sound = mover.gameObject.AddComponent<AudioSource>();
-                mover.sound.playOnAwake = false;
-                mover.sound.spatialBlend = 1f;
+                mover.map = root.GetComponentInParent<MapPreview>();
+                mover.sound = mover.CreateSoundSource();
+                if (data.Elevator.AmbientMove < 0) mover.movementLoop = mover.CreateSoundSource();
                 if (mover.brush)
                 {
                     data.ProjTarget = true;
@@ -54,14 +67,15 @@ namespace Hp2.Spells
         private sealed class Snapshot
         {
             public Vector3 position, start, destination;
-            public float progress, delay, cooldown, fallSpeed;
-            public bool used, moving;
+            public float progress, delay, cooldown;
+            public bool used, moving, opened, waitingToRearm, returnRequested;
         }
 
         public string CaptureCheckpoint() => JsonUtility.ToJson(new Snapshot {
             position = NativePose.position, start = start, destination = destination, progress = progress,
             delay = Mathf.Max(0, delayUntil - Time.time), cooldown = Mathf.Max(0, nextBump - Time.time),
-            used = used, moving = moving, fallSpeed = fallSpeed
+            used = used, moving = moving, opened = opened, waitingToRearm = waitingToRearm,
+            returnRequested = returnRequested
         });
 
         public void RestoreCheckpoint(string json)
@@ -73,9 +87,36 @@ namespace Hp2.Spells
             progress = saved.progress;
             used = saved.used;
             moving = saved.moving;
-            fallSpeed = saved.fallSpeed;
+            opened = moving && (saved.opened || saved.progress > 0f);
+            waitingToRearm = saved.waitingToRearm;
+            returnRequested = saved.moving && saved.returnRequested;
             delayUntil = Time.time + saved.delay;
             nextBump = Time.time + saved.cooldown;
+            if (movementLoop) movementLoop.Stop();
+            if (opened && !returnRequested) StartMovementLoop();
+        }
+
+        private AudioSource CreateSoundSource()
+        {
+            var source = gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 1f;
+            source.rolloffMode = AudioRolloffMode.Linear;
+            source.maxDistance = data.Elevator.MoverRadius * Unit;
+            source.pitch = data.Elevator.MoverPitch / 64f;
+            return source;
+        }
+
+        private void StartMovementLoop()
+        {
+            if (!sounds || !movementLoop) return;
+            movementLoop.volume = data.Elevator.MoverVolume / 128f;
+            sounds.PlayLoop(movementLoop, data.Elevator.AmbientMove);
+        }
+
+        private void PlaySound(int reference)
+        {
+            if (sounds) sounds.PlayAt(sound, reference, data.Elevator.MoverVolume / 128f);
         }
 
         private Vector3 ToNative(Vector3 world)
@@ -117,14 +158,14 @@ namespace Hp2.Spells
             if (carry) PreviewMovement.CarryOnPlatform(player, transform.TransformPoint(riderPoint) - player.transform.position);
         }
 
-        private void Bump(Ray projectile)
+        internal void Bump(Ray projectile)
         {
-            if ((attachments && attachments.IsPassive(transform)) || moving || fallSpeed > 0f ||
+            if ((attachments && attachments.IsPassive(transform)) || moving || waitingToRearm ||
                 (used && data.OnceOnly) || Time.time < nextBump) return;
             start = NativePose.position;
             Vector3 push = Vector3.ProjectOnPlane(start - ToNative(projectile.origin), Vector3.up);
-            if (push.sqrMagnitude < .0001f) return;
-            if (data.OmniGridMover)
+            if (push.sqrMagnitude <= Unit * Unit) destination = start;
+            else if (data.OmniGridMover)
             {
                 destination = start + push.normalized * data.MoveIncrement;
                 if (data.OmniGridSize > 0)
@@ -143,82 +184,92 @@ namespace Hp2.Spells
             moving = used = true;
             progress = 0;
             delayUntil = Time.time + data.DelayTime;
-            if (sounds) sounds.PlayAt(sound, data.OpeningSound);
-        }
-
-        private readonly RaycastHit[] floorHits = new RaycastHit[24];
-
-        private bool CanStandOn(RaycastHit hit) =>
-            hit.collider != brush && !hit.collider.transform.IsChildOf(transform) && hit.normal.y >= .5f;
-
-        private void SettleOnFloor()
-        {
-            var bounds = brush.bounds;
-            const float inset = .012f;
-            fallSpeed += Mathf.Abs(Physics.gravity.y) * Time.deltaTime;
-            float drop = fallSpeed * Time.deltaTime;
-            var foot = new Vector3(bounds.center.x, bounds.min.y + inset, bounds.center.z);
-            var half = new Vector3(Mathf.Max(inset, bounds.extents.x - inset), inset, Mathf.Max(inset, bounds.extents.z - inset));
-            int count = Physics.BoxCastNonAlloc(foot + Vector3.up * inset, half, Vector3.down, floorHits,
-                Quaternion.identity, drop + inset, ~0, QueryTriggerInteraction.Ignore);
-            for (int i = 0; i < count; i++)
-            {
-                var hit = floorHits[i];
-                if (!CanStandOn(hit)) continue;
-                drop = Mathf.Min(drop, Mathf.Max(0f, hit.distance - inset));
-                fallSpeed = 0f;
-            }
-            // A rising elevator can already overlap the bottom face between two physics updates.
-            count = Physics.RaycastNonAlloc(bounds.center, Vector3.down, floorHits,
-                bounds.extents.y + drop + inset, ~0, QueryTriggerInteraction.Ignore);
-            for (int i = 0; i < count; i++)
-            {
-                var hit = floorHits[i];
-                if (!CanStandOn(hit)) continue;
-                drop = Mathf.Min(drop, bounds.min.y - hit.point.y);
-                fallSpeed = 0f;
-            }
-            if (Mathf.Abs(drop) > .0001f)
-            {
-                bool carry = TryBeginCarry(out var riderPoint);
-                Move(ToNative(transform.position + Vector3.down * drop));
-                FinishCarry(carry, riderPoint);
-            }
+            opened = false;
         }
 
         private void Update()
         {
-            if (attachments && attachments.IsPassive(transform)) return;
-            if (!moving)
+            if (Time.deltaTime <= 0f || (attachments && attachments.IsPassive(transform))) return;
+            if (waitingToRearm && Time.time >= nextBump) waitingToRearm = false;
+            if (!moving) return;
+            if (returnRequested)
             {
-                if (used && brush) SettleOnFloor();
+                Finish();
                 return;
             }
             if (Time.time < delayUntil) return;
-            progress = data.MoveTime > 0 ? Mathf.Clamp01(progress + Time.deltaTime / data.MoveTime) : 1;
-            Vector3 point = ToWorld(Vector3.Lerp(start, destination, progress));
-            Vector3 displacement = point - transform.position;
-            float distance = displacement.magnitude;
-            if (distance > 0)
+
+            if (!opened)
             {
-                Vector3 direction = displacement / distance;
-                var bounds = brush.bounds;
-                const float inset = .008f;
-                Vector3 half = Vector3.Max(bounds.extents - Vector3.one * inset, Vector3.one * inset);
-                foreach (var hit in Physics.BoxCastAll(bounds.center, half, direction, Quaternion.identity,
-                    distance + inset, ~0, QueryTriggerInteraction.Ignore))
-                {
-                    if (hit.collider == brush || hit.collider.transform.IsChildOf(transform)) continue;
-                    distance = Mathf.Min(distance, Mathf.Max(0, hit.distance - inset));
-                    if (distance < displacement.magnitude) progress = 1f;
-                }
-                bool carry = TryBeginCarry(out var riderPoint);
-                Move(ToNative(transform.position + direction * distance));
-                FinishCarry(carry, riderPoint);
+                opened = true;
+                PlaySound(data.OpeningSound);
+                StartMovementLoop();
             }
-            if (progress < 1f) return;
-            moving = false;
+            float duration = data.Elevator.MoveTimes[0] > 0f ? data.Elevator.MoveTimes[0] : data.MoveTime;
+            progress = duration > 0f ? Mathf.Clamp01(progress + Time.deltaTime / duration) : 1f;
+            float alpha = data.Elevator.Glide.GetValueOrDefault(1) == 1
+                ? progress * progress * (3f - 2f * progress) : progress;
+            var displacement = ToWorld(Vector3.Lerp(start, destination, alpha)) - transform.position;
+            float distance = displacement.magnitude;
+            if (distance > 0f && !Advance(displacement / distance, distance))
+                progress = 1f;
+            if (progress >= 1f) Finish();
+        }
+
+        private bool Advance(Vector3 direction, float distance)
+        {
+            var bounds = brush.bounds;
+            const float inset = .008f;
+            Vector3 half = Vector3.Max(bounds.extents - Vector3.one * inset, Vector3.one * inset);
+            bool carry = TryBeginCarry(out var riderPoint);
+            float staticDistance = distance;
+            float actorDistance = float.PositiveInfinity;
+            bool ignoreActors = data.Elevator.Encroachment == 3 || data.Elevator.Encroachment == 7;
+            foreach (var hit in Physics.BoxCastAll(bounds.center, half, direction, Quaternion.identity,
+                distance + inset, ~0, QueryTriggerInteraction.Ignore))
+            {
+                Collider collider = hit.collider;
+                if (collider == brush || collider.transform.IsChildOf(transform) || (carry && collider == player)) continue;
+                float limit = Mathf.Max(0f, hit.distance - inset);
+                if (collider is CharacterController || collider.GetComponentInParent<CharacterModel>())
+                {
+                    if (!ignoreActors) actorDistance = Mathf.Min(actorDistance, limit);
+                }
+                else
+                    staticDistance = Mathf.Min(staticDistance, limit);
+            }
+
+            if (actorDistance <= staticDistance)
+            {
+                if (data.Elevator.Encroachment == 1 || data.Elevator.Encroachment == 5)
+                    RequestGroupReturn();
+                return false;
+            }
+            Move(ToNative(transform.position + direction * staticDistance));
+            FinishCarry(carry, riderPoint);
+            return staticDistance >= distance;
+        }
+
+        private void RequestGroupReturn()
+        {
+            // Mover.MakeGroupReturn aborts every active group member. GridMover has no Close
+            // label in BumpMove, so its next tick finishes at the last accepted position.
+            foreach (var mover in returnGroup)
+            {
+                if (mover == this || !mover.moving) continue;
+                mover.returnRequested = true;
+                if (mover.movementLoop) mover.movementLoop.Stop();
+            }
+        }
+
+        private void Finish()
+        {
+            moving = opened = returnRequested = false;
+            if (movementLoop) movementLoop.Stop();
+            waitingToRearm = true;
             nextBump = Time.time + data.StayOpenTime;
+            PlaySound(NativePose.position == start ? data.Elevator.FailSound : data.Elevator.OpenedSound);
+            if (map) map.SendTrigger(data.Event);
             Debug.Log($"GridMover {name} reached {transform.position}");
         }
     }

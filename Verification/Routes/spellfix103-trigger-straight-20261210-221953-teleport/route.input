@@ -1,0 +1,23 @@
+wait .65
+tp -2.446989 41.32 1.319644
+wait .35
+lookat 100 41.32 1.319644
+pos
+shot ready-for-chord
+tp -1.437 41.32 1.319644
+pos
+shot finished-chord
+wait .65
+tp -1.778 40.094 5.080
+wait .65
+lookat -1.689 41.5036 2.7146
+aimhold
+wait .42
+wandstate
+shot after-swept-touch-aim
+save
+aimrelease
+wait 6
+wandstate
+shot after-spell
+stop

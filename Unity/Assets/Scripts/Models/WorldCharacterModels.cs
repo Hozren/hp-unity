@@ -21,6 +21,7 @@ namespace Hp2.Models
         };
         private readonly Dictionary<UnrealPackage, WorldMaterials> skins = new Dictionary<UnrealPackage, WorldMaterials>();
         private PlacedModelDefaults.SkinReference[] beanSkins;
+        internal static int JellybeanSkinCount => beanSkinNames.Length;
         private readonly Dictionary<PlacedModelDefaults.SkinReference, CandleFlameSprites> candleFlames =
             new Dictionary<PlacedModelDefaults.SkinReference, CandleFlameSprites>();
 
@@ -32,16 +33,21 @@ namespace Hp2.Models
         }
 
         internal void DressModel(CharacterModel model, PlacedModelDefaults.Settings settings, ActorProperties properties,
-            string beanId = null)
+            string beanId = null, int jellybeanSkin = 0)
         {
             var resolved = settings.ResolveSkins(properties);
             // Jellybean's mesh has an empty texture slot. PreBeginPlay applies a colour from HProps.
             if (beanId != null && beanSkins.Length > 0 && !resolved.ContainsKey(-1) && !resolved.ContainsKey(0))
             {
-                // Use the pickup's persistent ID so restoring a save keeps the same colour.
-                uint hash = 2166136261u;
-                foreach (char ch in beanId) hash = unchecked((hash ^ ch) * 16777619u);
-                resolved[-1] = beanSkins[hash % (uint)beanSkins.Length];
+                if (jellybeanSkin > 0 && jellybeanSkin <= beanSkins.Length && beanSkins.Length == JellybeanSkinCount)
+                    resolved[-1] = beanSkins[jellybeanSkin - 1];
+                else
+                {
+                    // Existing placements and saves without a sampled colour keep their original skin.
+                    uint hash = 2166136261u;
+                    foreach (char ch in beanId) hash = unchecked((hash ^ ch) * 16777619u);
+                    resolved[-1] = beanSkins[hash % (uint)beanSkins.Length];
+                }
             }
             model.ApplySkins(resolved, SkinMaterial, properties.RenderStyle ?? settings.RenderStyle);
         }
@@ -235,6 +241,7 @@ namespace Hp2.Models
                 if (!settings.ApplyAnimation(model, properties) && settings.Pawn)
                     if (!model.SetIdle("Idle")) model.SetIdle("Idle1");
                 if (lessonDisplay) model.Renderer.enabled = false;
+                model.CutsceneEyeHeight = properties.EyeHeight ?? settings.EyeHeight;
                 bindings.Bind(cutName, model);
                 if (type.Name.Equals("harry", StringComparison.OrdinalIgnoreCase)) bindings.BindPlayer(cutName, model);
                 if (type.Name == "WhompingWillow")
@@ -255,9 +262,8 @@ namespace Hp2.Models
                         parent.Find("Map geometry")?.GetComponent<Collider>(), player, placed: true);
                 if (type.Name.Equals("Horklumps", StringComparison.OrdinalIgnoreCase))
                 {
-                    string gameData = Directory.GetParent(Path.GetDirectoryName(map.Path)).FullName;
                     Hp2.Spells.HorklumpsPoison.Install(placement, model, player ? player.transform : null,
-                        propertiesByClass.Read(actor), cutName, gameData, models,
+                        propertiesByClass.Read(actor), cutName, models,
                         parent.Find("Map geometry")?.GetComponent<Collider>());
                 }
                 if (type.Name.Equals("GNOME", StringComparison.OrdinalIgnoreCase))

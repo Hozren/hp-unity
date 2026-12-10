@@ -1,0 +1,21 @@
+wait 1
+learn 22
+tp -12.28 -1.80 -9.72
+wait .60
+pos
+targets SpiderLarge0
+lookat -12.7947 -4.25 -8.35
+wait .30
+lookat -12.7947 -4.25 -8.35
+wait .25
+wandstate
+shot bite-edge-before
+capturestep .010 12
+trigger Spider1
+wait .07
+aimhold
+wait .07
+wandstate
+shot bite-edge-aim
+wait .8
+stop

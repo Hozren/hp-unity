@@ -1,0 +1,106 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave120-card-rebound-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave120-card-rebound-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave120-card-rebound-qa/Campaign_Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.339 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.204800 ms
+Campaign build 2026-12-10 22:57:08 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 6035 mapped surfaces, 1024x512 atlas, 245555 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+HOUSEPNTS Grifpnt house=0 center=(-25.603, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS SlythPnt house=3 center=(-30.074, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS HuffPnt house=2 center=(-21.133, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS RavePnt house=1 center=(-34.544, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+Opened campaign map Entryhall_hub.unr in GState090
+Diffindo obstacles loaded: 4
+MECH MAP Entryhall_hub.unr state=GState090
+MECH CMD wait .55 pos=(-17.64, -6.50, -19.01)
+NPC spawn CreatureGenerator10 CreatureGenerator10_GFemHuf1_0 class=GFemHuf1 at=(-48.641, -1.115, -8.627)
+NPC spawn CreatureGenerator23 CreatureGenerator23_GFemGry1_0 class=GFemGry1 at=(-52.043, -1.115, 22.404)
+NPC spawn CreatureGenerator32 CreatureGenerator32_GFemSly2_0 class=GFemSly2 at=(-72.427, 2.085, -54.099)
+Scene check Entryhall_hub #1 start LevelStart_EntryHallHub_GState090.int frame=52 time=0.20 state=GState090 playerCaptures=0
+Level-start cutscene LevelStart_EntryHallHub_GState090.int
+Scene check Entryhall_hub #1 finish LevelStart_EntryHallHub_GState090.int frame=52 time=0.20 state=GState090 playerCaptures=0
+Music playing happy_hogwarts_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+MECH CMD learn 1 pos=(-17.64, -7.04, -19.01)
+MECH LEARN 1
+MECH CMD tp -44.196 9.240 75.438 pos=(-17.64, -7.04, -19.01)
+MECH CMD wait .30 pos=(-44.20, 9.24, 75.44)
+MECH CMD lookat -43.696 9.400 77.428 pos=(-44.17, 9.21, 75.50)
+MECH LOOKAT (-43.70, 9.40, 77.43) yaw=13.8 pitch=-31.4
+MECH CMD wait .25 pos=(-44.17, 9.21, 75.50)
+MECH CMD lookat -43.696 9.400 77.428 pos=(-44.17, 9.21, 75.50)
+MECH LOOKAT (-43.70, 9.40, 77.43) yaw=13.8 pitch=-31.4
+MECH CMD wait .10 pos=(-44.17, 9.21, 75.50)
+Mover Mover42 (Close_Ch4Bars) reached key 0 at (-71.53, 2.44, -59.74)
+Mover Mover44 (Close_Ch4Bars) reached key 0 at (-71.53, 4.06, -59.74)
+MECH CMD pos pos=(-44.17, 9.21, 75.50)
+MECH POS (-44.171, 9.215, 75.498) ground=True
+MECH CMD targets ChestIron4 pos=(-44.17, 9.21, 75.50)
+MECH TARGET ChestIron4 (-43.70, 8.74, 77.43)
+MECH CMD card255frame before-open pos=(-44.17, 9.21, 75.50)
+Captured map frame C:\Users\Hozren\AppData\Local\Temp\hp2-mech-5dxbi7wo\before-open.png
+MECH CMD aimhold pos=(-44.17, 9.21, 75.50)
+CURSORFX lock at (-43.72, 9.45, 77.34) rate=60
+CURSOR locked ChestIron4 at (-44.22, 10.73, 75.31) -> (0.20, -0.52, 0.83)
+MECH CMD wait .30 pos=(-44.17, 9.21, 75.50)
+MECH CMD wandstate pos=(-44.17, 9.21, 75.50)
+MECH WAND phase=Aiming lock=ChestIron4 launches=0
+MECH CURSOR mode=lock live=22 origin=(-43.696, 8.738, 77.428) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=31 origin=(-43.777, 10.384, 74.640)
+MECH CMD aimrelease pos=(-44.17, 9.21, 75.50)
+MECH CMD wait 2.75 pos=(-44.17, 9.21, 75.50)
+CURSORFX hidden
+ACTOR TALK source=-55652 cue=AllDialog.PC_Hry_SpellCast_01c played replacing=False spatial=True
+WAND AUDIO type=1 effect=Magic_sfx.cast_Alohomora played=True talk=PC_Hry_SpellCast_01c spoke=True gain=0.75 radiusUU=1600
+Spell 1 hit ChestIron4 (Chest)
+CURSOR free at (-44.22, 10.73, 75.31) -> (0.20, -0.52, 0.83)
+MECH WAIT health=100 pos=(-44.17, 9.21, 75.50)
+MECH WAIT health=100 pos=(-44.17, 9.21, 75.50)
+Dropped item ChestIron4/0 (WCJones) requested=(-43.696, 9.754, 77.428) placed=(-43.696, 9.754, 77.428)
+Dropped card ChestIron4/0 requested=(-41.969, 11.786, 77.428) placed=(-41.969, 11.786, 77.428)
+MECH CMD card255frame initial-flight pos=(-44.17, 9.21, 75.50)
+Captured map frame C:\Users\Hozren\AppData\Local\Temp\hp2-mech-5dxbi7wo\initial-flight.png
+MECH CMD wait .35 pos=(-44.17, 9.21, 75.50)
+CARD255 HIT id=-55752 name=WCJones frame=1082 fixed=4.659998 floor=False pos=(-41.268730, 12.458650, 77.427760) normal=(-1.000000, 0.000000, 0.000000) raw=(-1.727200, -0.447041, 0.000000) incoming=(1.727200, 0.447041, 0.000000) out=(-0.863600, 0.223520, 0.000000) predicted=(1.727200, 0.316993, 0.000000) collider=Map geometry owner=Entryhall_hub otherRigidbody=-
+MECH CMD card255frame wall-view pos=(-44.17, 9.21, 75.50)
+Captured map frame C:\Users\Hozren\AppData\Local\Temp\hp2-mech-5dxbi7wo\wall-view.png
+MECH CMD wait 1.90 pos=(-44.17, 9.21, 75.50)
+CARD255 HIT id=-55752 name=WCJones frame=1333 fixed=5.839998 floor=True pos=(-42.270700, 8.331939, 77.427760) normal=(0.000000, 1.000000, 0.000000) raw=(0.863600, 7.319258, 0.000000) incoming=(-0.863600, -7.319258, 0.000000) out=(0.000000, 3.659629, 0.000000) predicted=(-0.863600, -7.449306, 0.000000) collider=Map geometry owner=Entryhall_hub otherRigidbody=-
+CARD255 READY id=-55752 name=WCJones frame=1333 time=5.844150
+MECH WAIT health=100 pos=(-44.17, 9.21, 75.50)
+MECH CMD card255frame after-floor pos=(-44.17, 9.21, 75.50)
+Captured map frame C:\Users\Hozren\AppData\Local\Temp\hp2-mech-5dxbi7wo\after-floor.png
+MECH CMD wandstate pos=(-44.17, 9.21, 75.50)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=0 origin=(-43.696, 8.738, 77.428) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP absent
+MECH CMD stop pos=(-44.17, 9.21, 75.50)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

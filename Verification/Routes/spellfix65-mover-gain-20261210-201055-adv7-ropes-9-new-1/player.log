@@ -1,0 +1,164 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave65-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave65-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave65-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.073 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.426400 ms
+Campaign build 2026-12-10 20:10:53 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 4248 mapped surfaces, 1024x512 atlas, 323881 shadow bytes
+SmartStart SmartStart2 from Entryhall_hub at (-26.18, -1.29, 0.82)
+MOUNT limit=2.4511
+Small spiders loaded: 0 placed, 7 spawners
+Forest spiders loaded: placed=2 spawners=0 vuln=22
+Loaded campaign slot 6: Adv7SlythComRoom.unr
+Diffindo obstacles loaded: 9
+MECH MAP Adv7SlythComRoom.unr state=GState130
+MECH CMD wait 1.2 pos=(-50.39, -9.42, 13.75)
+Dropped item dropped_aaec6c06c8ff4dcdb6dde1a063032830 (Jellybean) requested=(-50.390, -7.651, 13.748) placed=(-50.390, -7.651, 13.748)
+Gnome stole 1 beans, left=0
+MECH CMD tp -46.80 -9.36 10.55 pos=(-50.39, -9.48, 13.75)
+MECH CMD wait .45 pos=(-46.80, -9.36, 10.55)
+MECH CMD pos pos=(-46.80, -9.48, 10.55)
+MECH POS (-46.800, -9.480, 10.550) ground=True
+MECH CMD lookat -45.11 -6.43 9.65 pos=(-46.80, -9.48, 10.55)
+MECH LOOKAT (-45.11, -6.43, 9.65) yaw=118.0 pitch=40.8
+MECH CMD wait .40 pos=(-46.80, -9.48, 10.55)
+MECH WAIT health=41 pos=(-46.80, -9.48, 10.55)
+Gnome collected bean, held=1
+MECH CMD lookat -45.11 -6.43 9.65 pos=(-46.80, -9.48, 10.55)
+MECH LOOKAT (-45.11, -6.43, 9.65) yaw=118.0 pitch=40.8
+MECH CMD wait .30 pos=(-46.80, -9.48, 10.55)
+MECH CMD shot rope4-before pos=(-46.80, -9.48, 10.55)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0udva6fc\rope4-before.png
+MECH CMD aimhold pos=(-46.80, -9.48, 10.55)
+CURSORFX lock at (-45.50, -6.81, 9.86) rate=60
+CURSOR locked DiffindoRope4 at (-47.36, -8.63, 10.85) -> (0.67, 0.65, -0.36)
+MECH CMD wait .26 pos=(-46.80, -9.48, 10.55)
+MECH CMD wandstate pos=(-46.80, -9.48, 10.55)
+MECH WAND phase=Aiming lock=DiffindoRope4 launches=0
+MECH CURSOR mode=lock live=17 origin=(-45.110, -6.426, 9.653) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=25 origin=(-47.417, -7.839, 10.674)
+MECH CMD shot rope4-lock pos=(-46.80, -9.48, 10.55)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0udva6fc\rope4-lock.png
+MECH CMD aimrelease pos=(-46.80, -9.48, 10.55)
+MECH CMD wait 1.20 pos=(-46.80, -9.48, 10.55)
+CURSORFX hidden
+ACTOR TALK source=-34644 cue=AllDialog.PC_AsG_Adv7aSlyth_22 played replacing=False spatial=True
+WAND AUDIO type=19 effect=Magic_sfx.cast_Diffindo played=True talk=PC_AsG_Adv7aSlyth_22 spoke=True gain=0.75 radiusUU=1600
+Diffindo hit DiffindoRope4: cut 0.25s
+CURSOR free at (-47.36, -8.63, 10.85) -> (0.67, 0.65, -0.36)
+Diffindo removed DiffindoRope4: event=RopeCount1
+MECH WAIT health=41 pos=(-46.80, -9.48, 10.55)
+MECH CMD wandstate pos=(-46.80, -9.48, 10.55)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-45.110, -6.426, 9.653) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=43 origin=(-47.193, -8.409, 11.189)
+MECH CMD shot rope4-after pos=(-46.80, -9.48, 10.55)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0udva6fc\rope4-after.png
+MECH CMD tp -48.15 -9.36 8.35 pos=(-46.80, -9.48, 10.55)
+MECH CMD wait .45 pos=(-48.15, -9.36, 8.35)
+MECH CMD pos pos=(-48.15, -9.48, 8.35)
+MECH POS (-48.150, -9.480, 8.350) ground=True
+MECH CMD lookat -45.13 -9.07 4.17 pos=(-48.15, -9.48, 8.35)
+MECH LOOKAT (-45.13, -9.07, 4.17) yaw=144.2 pitch=-10.8
+MECH CMD wait .40 pos=(-48.15, -9.48, 8.35)
+MECH CMD lookat -45.13 -9.07 4.17 pos=(-48.15, -9.48, 8.35)
+MECH LOOKAT (-45.13, -9.07, 4.17) yaw=144.2 pitch=-10.8
+MECH CMD wait .30 pos=(-48.15, -9.48, 8.35)
+MECH CMD shot rope5-before pos=(-48.15, -9.48, 8.35)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0udva6fc\rope5-before.png
+MECH CMD aimhold pos=(-48.15, -9.48, 8.35)
+CURSORFX lock at (-45.50, -8.95, 4.68) rate=60
+CURSOR locked DiffindoRope5 at (-50.02, -7.47, 10.94) -> (0.58, -0.19, -0.80)
+MECH CMD wait .26 pos=(-48.15, -9.48, 8.35)
+MECH CMD wandstate pos=(-48.15, -9.48, 8.35)
+MECH WAND phase=Aiming lock=DiffindoRope5 launches=1
+MECH CURSOR mode=lock live=18 origin=(-45.126, -9.068, 4.167) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=25 origin=(-48.652, -7.839, 8.734)
+MECH CMD shot rope5-lock pos=(-48.15, -9.48, 8.35)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0udva6fc\rope5-lock.png
+MECH CMD aimrelease pos=(-48.15, -9.48, 8.35)
+MECH CMD wait 1.20 pos=(-48.15, -9.48, 8.35)
+CURSORFX hidden
+ACTOR TALK source=-34644 cue=AllDialog.PC_AsG_Adv7aSlyth_22 played replacing=False spatial=True
+WAND AUDIO type=19 effect=Magic_sfx.cast_Diffindo played=True talk=PC_AsG_Adv7aSlyth_22 spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-50.02, -7.47, 10.94) -> (0.58, -0.19, -0.80)
+MECH WAIT health=41 pos=(-48.15, -9.48, 8.35)
+Diffindo hit DiffindoRope5: cut 0.25s
+Diffindo removed DiffindoRope5: event=RopeCount1
+MOVER VOICE Mover34 cue=Ch1Rictusempra.hidden_gear03 loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover34 (TurnWheel1) stage=opening cue=Ch1Rictusempra.hidden_gear03 played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=6.6908
+MECH CMD wandstate pos=(-48.15, -9.48, 8.35)
+MECH WAND phase=Idle lock=- launches=2
+MECH CURSOR mode=idle live=30 origin=(-45.126, -9.068, 4.167) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=43 origin=(-48.222, -8.410, 9.096)
+MECH CMD shot rope5-after pos=(-48.15, -9.48, 8.35)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0udva6fc\rope5-after.png
+MECH CMD wait 5.6 pos=(-48.15, -9.48, 8.35)
+Mover Mover34 (TurnWheel1) reached key 1 at (-45.11, -7.72, 6.91)
+MOVER VOICE ElevatorMover13 cue=Ch2Skurge.dragon_statue_growl loop=False authored=1.99219 listener=0.90000 voice=1.00000
+ELEVATOR AUDIO ElevatorMover13 (TurningRoom) stage=opening cue=Ch2Skurge.dragon_statue_growl played=True requested=1.99219 sourceGain=1.00000 pitch=1.00000 radius=26.0096 reference=6.5024 loop=False current=1 next=2
+MECH WAIT health=41 pos=(-48.15, -9.48, 8.35)
+MOVER VOICE Mover47 cue=Ch2Skurge.metal_door_rises loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover47 (OpenGates) stage=opening cue=Ch2Skurge.metal_door_rises played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=8.6909
+MOVER VOICE Mover48 cue=Ch2Skurge.metal_door_rises loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover48 (OpenGates) stage=opening cue=Ch2Skurge.metal_door_rises played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=8.6909
+MOVER VOICE ElevatorMover3 cue=Ch2Skurge.crawlspace_gate_open loop=False authored=1.50000 listener=0.90000 voice=1.00000
+ELEVATOR AUDIO ElevatorMover3 (ArrowPointer) stage=opening cue=Ch2Skurge.crawlspace_gate_open played=True requested=1.50000 sourceGain=1.00000 pitch=1.00000 radius=26.0096 reference=6.5024 loop=False current=0 next=1
+MECH WAIT health=41 pos=(-48.15, -9.48, 8.35)
+MOVER VOICE ElevatorMover3 cue=Ch1Rictusempra.puzzle_walls_correct loop=False authored=1.50000 listener=0.90000 voice=1.00000
+ELEVATOR AUDIO ElevatorMover3 (ArrowPointer) stage=closed cue=Ch1Rictusempra.puzzle_walls_correct played=True requested=1.50000 sourceGain=1.00000 pitch=1.00000 radius=26.0096 reference=6.5024 loop=False current=1 next=1
+MOVER VOICE ElevatorMover3 cue=Ch2Skurge.crawlspace_gate_open loop=False authored=1.50000 listener=0.90000 voice=1.00000
+ELEVATOR AUDIO ElevatorMover3 (ArrowPointer) stage=opening cue=Ch2Skurge.crawlspace_gate_open played=True requested=1.50000 sourceGain=1.00000 pitch=1.00000 radius=26.0096 reference=6.5024 loop=False current=1 next=2
+MOVER VOICE ElevatorMover13 cue=Adv7SlythComRoom.Adv7_walls_stop loop=False authored=1.99219 listener=0.90000 voice=1.00000
+ELEVATOR AUDIO ElevatorMover13 (TurningRoom) stage=closed cue=Adv7SlythComRoom.Adv7_walls_stop played=True requested=1.99219 sourceGain=1.00000 pitch=1.00000 radius=26.0096 reference=6.5024 loop=False current=2 next=2
+MECH WAIT health=41 pos=(-48.15, -9.48, 8.35)
+MOVER VOICE Mover47 cue=Ch2Skurge.metal_elevator_starts loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover47 (OpenGates) stage=opened cue=Ch2Skurge.metal_elevator_starts played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=12.6743
+Mover Mover47 (OpenGates) reached key 1 at (-45.62, -10.57, 0.81)
+MOVER VOICE Mover48 cue=Ch2Skurge.metal_elevator_starts loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover48 (OpenGates) stage=opened cue=Ch2Skurge.metal_elevator_starts played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=12.6743
+Mover Mover48 (OpenGates) reached key 1 at (-55.17, -10.57, 0.81)
+MECH CMD lookat -50.40 -9.42 0.81 pos=(-48.15, -9.48, 8.35)
+MECH LOOKAT (-50.40, -9.42, 0.81) yaw=-163.4 pitch=-9.6
+MECH CMD wait .35 pos=(-48.15, -9.48, 8.35)
+MOVER VOICE ElevatorMover3 cue=Ch1Rictusempra.puzzle_walls_correct loop=False authored=1.50000 listener=0.90000 voice=1.00000
+ELEVATOR AUDIO ElevatorMover3 (ArrowPointer) stage=closed cue=Ch1Rictusempra.puzzle_walls_correct played=True requested=1.50000 sourceGain=1.00000 pitch=1.00000 radius=26.0096 reference=6.5024 loop=False current=2 next=2
+MECH CMD shot rope-shaft-clear pos=(-48.15, -9.48, 8.35)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-0udva6fc\rope-shaft-clear.png
+MECH CMD save pos=(-48.15, -9.48, 8.35)
+Campaign checkpoint Adv7SlythComRoom.unr GState130
+MECH CMD wait .30 pos=(-48.15, -9.48, 8.35)
+MECH CMD stop pos=(-48.15, -9.48, 8.35)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

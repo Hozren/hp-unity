@@ -1,0 +1,74 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.074 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.422900 ms
+Campaign build 2026-12-10 16:42:09 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 1145 mapped surfaces, 512x512 atlas, 52233 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 6, destinations 6
+Loaded campaign slot 6: BeanRewardRoom.unr
+Diffindo obstacles loaded: 3
+MECH MAP BeanRewardRoom.unr state=GState000
+MECH CMD wait .75 pos=(-4.01, -24.92, 16.56)
+Bean room countdown started for 30 seconds
+Dropped item ChestGold0/3 (GreenJellyBean) requested=(1.355, -24.324, 16.267) placed=(1.355, -24.324, 16.267)
+MECH CMD pos pos=(-4.01, -24.92, 16.56)
+MECH POS (-4.014, -24.923, 16.556) ground=True
+MECH CMD lookat .9860 -24.94 16.5555 pos=(-4.01, -24.92, 16.56)
+MECH LOOKAT (0.99, -24.94, 16.56) yaw=90.0 pitch=-15.8
+MECH CMD wait .22 pos=(-4.01, -24.92, 16.56)
+Dropped item ChestGold0/4 (GreenJellyBean) requested=(0.248, -24.324, 16.573) placed=(0.248, -24.324, 16.573)
+MECH CMD shot chest-resumed pos=(-4.01, -24.92, 16.56)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-l6a3prtz\chest-resumed.png
+MECH CMD wait 8.0 pos=(-4.01, -24.92, 16.56)
+Dropped item ChestGold0/5 (GreenJellyBean) requested=(1.043, -24.324, 15.846) placed=(1.043, -24.324, 15.846)
+Dropped item ChestGold0/6 (SpottedJellyBean) requested=(0.248, -24.324, 17.133) placed=(0.248, -24.324, 17.133)
+MECH WAIT health=100 pos=(-4.01, -24.92, 16.56)
+Dropped item ChestGold0/7 (GreenJellyBean) requested=(1.428, -24.324, 15.538) placed=(1.428, -24.324, 15.538)
+Dropped item ChestGold0/8 (GreenJellyBean) requested=(1.428, -24.324, 15.538) placed=(1.428, -24.324, 15.538)
+Dropped item ChestGold0/9 (GreenJellyBean) requested=(1.428, -24.324, 15.538) placed=(1.428, -24.324, 15.538)
+Dropped item ChestGold0/10 (GreenJellyBean) requested=(1.428, -24.324, 15.538) placed=(1.428, -24.324, 15.538)
+Dropped item ChestGold0/11 (GreenJellyBean) requested=(1.428, -24.324, 15.538) placed=(1.428, -24.324, 15.538)
+Pickup HUD wall handoff SpottedJellyBean
+MECH WAIT health=100 pos=(-4.01, -24.92, 16.56)
+Collected BeanRewardRoom/ChestGold0/6, beans=1
+MECH WAIT health=100 pos=(-4.01, -24.92, 16.56)
+MECH WAIT health=100 pos=(-4.01, -24.92, 16.56)
+MECH CMD shot chest-after-resume pos=(-4.01, -24.92, 16.56)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-l6a3prtz\chest-after-resume.png
+MECH CMD beans pos=(-4.01, -24.92, 16.56)
+MECH BEANS 1
+MECH CMD save pos=(-4.01, -24.92, 16.56)
+Campaign checkpoint BeanRewardRoom.unr GState000
+MECH CMD wait .22 pos=(-4.01, -24.92, 16.56)
+MECH CMD stop pos=(-4.01, -24.92, 16.56)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

@@ -1,0 +1,24 @@
+wait 1
+learn 19
+tp -67.4183 -28.982 -70.907
+wait .24
+lookat -66.6563 -29.2633 -69.2814
+shot cage-rope-a
+aim DiffindoRope0
+wait .82
+tp -66.6649 -28.982 -78.6189
+wait .24
+lookat -66.6649 -29.2633 -81.0573
+shot cage-rope-b
+aim DiffindoRope1
+wait .82
+shot cage-before-crack
+wait 2.2
+shot cage-crack-a
+wait .12
+shot cage-crack-b
+wait .75
+shot cage-descent
+wait 4
+shot cage-end
+stop

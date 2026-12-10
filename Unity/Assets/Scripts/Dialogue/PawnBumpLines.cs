@@ -81,6 +81,9 @@ namespace Hp2.Dialogue
         }
         internal bool IsSpeaking(CharacterModel model) => speaking == model;
 
+        internal CapsuleCollider BodyFor(CharacterModel model) =>
+            speakers.TryGetValue(model, out var speaker) ? speaker.Body : null;
+
         internal void Contact(Collider body)
         {
             if (body && bodies.TryGetValue(body, out var speaker)) speaker.ContactFrame = Time.frameCount;

@@ -1,0 +1,96 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.068 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.406300 ms
+Campaign build 2026-12-10 16:59:51 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 3059 mapped surfaces, 512x512 atlas, 112116 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 4, destinations 4
+Loaded campaign slot 6: Ch7Gryffindor.unr
+Diffindo obstacles loaded: 13
+MECH MAP Ch7Gryffindor.unr state=GState180
+MECH CMD wait .70 pos=(-1.78, 40.09, 5.08)
+Pickup HUD wall handoff Jellybean18
+Collected Ch7Gryffindor/Jellybean17, beans=1
+Collected Ch7Gryffindor/Jellybean18, beans=2
+MECH CMD learn 1 pos=(-1.78, 40.09, 5.08)
+MECH LEARN 1
+MECH CMD targets spellTrigger pos=(-1.78, 40.09, 5.08)
+MECH TARGET spellTrigger0 (-58.71, 77.64, 27.23)
+MECH TARGET spellTrigger1 (4.84, 28.76, -13.24)
+MECH TARGET spellTrigger2 (8.14, 28.76, -17.89)
+MECH TARGET spellTrigger3 (-48.80, 78.69, 62.73)
+MECH TARGET spellTrigger4 (-1.69, 41.50, 2.71)
+MECH TARGET spellTrigger5 (-33.64, 78.18, 65.48)
+MECH TARGET spellTrigger6 (-63.01, 78.03, 65.42)
+MECH TARGET spellTrigger13 (-14.62, 83.87, 58.99)
+MECH TARGET spellTrigger14 (-14.68, 83.87, 52.73)
+MECH TARGET spellTrigger11 (-37.10, 77.37, 10.51)
+MECH TARGET spellTrigger12 (-43.38, 77.37, 10.62)
+MECH CMD tp -30.7764 76.6776 66.6686 pos=(-1.78, 40.09, 5.08)
+MECH CMD wait .55 pos=(-30.78, 76.68, 66.67)
+MECH CMD pos pos=(-30.78, 75.86, 66.67)
+MECH POS (-30.776, 75.864, 66.669) ground=True
+MECH CMD lookat -33.6405 78.1812 65.4823 pos=(-30.78, 75.86, 66.67)
+MECH LOOKAT (-33.64, 78.18, 65.48) yaw=-112.5 pitch=16.5
+MECH CMD wait .27 pos=(-30.78, 75.86, 66.67)
+MECH CMD shot trigger5-before pos=(-30.78, 75.86, 66.67)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-4eh64p2t\trigger5-before.png
+MECH CMD aimhold pos=(-30.78, 75.86, 66.67)
+CURSORFX lock at (-32.29, 77.75, 66.04) rate=60
+CURSOR locked spellTrigger5 at (-28.76, 76.61, 67.50) -> (-0.89, 0.28, -0.37)
+MECH CMD wait .36 pos=(-30.78, 75.86, 66.67)
+MECH WAIT health=100 pos=(-30.78, 75.86, 66.67)
+MECH CMD wandstate pos=(-30.78, 75.86, 66.67)
+MECH WAND phase=Aiming lock=spellTrigger5 launches=0
+MECH CURSOR mode=lock live=23 origin=(-33.640, 78.181, 65.482) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=33 origin=(-30.414, 76.887, 67.652)
+MECH CMD shot trigger5-locked pos=(-30.78, 75.86, 66.67)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-4eh64p2t\trigger5-locked.png
+MECH CMD aimrelease pos=(-30.78, 75.86, 66.67)
+MECH CMD wait 1.12 pos=(-30.78, 75.86, 66.67)
+CURSORFX hidden
+ACTOR TALK source=-13770 cue=AllDialog.PC_Hry_SpellCast_01c played replacing=False spatial=True
+WAND AUDIO type=1 effect=Magic_sfx.cast_Alohomora played=True talk=PC_Hry_SpellCast_01c spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-28.76, 76.61, 67.50) -> (-0.89, 0.28, -0.37)
+ClientMessage spellTrigger5: TEST TEST TEST
+MECH CMD aimrelease pos=(-30.78, 75.86, 66.67)
+MECH CMD wandstate pos=(-30.78, 75.86, 66.67)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-33.640, 78.181, 65.482) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=51 origin=(-30.095, 76.620, 66.536)
+MECH CMD shot voice-after pos=(-30.78, 75.86, 66.67)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-4eh64p2t\voice-after.png
+MECH CMD stop pos=(-30.78, 75.86, 66.67)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

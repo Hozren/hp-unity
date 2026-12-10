@@ -1,0 +1,23 @@
+wait .60
+lookat -116.02 -1.91 24.90
+wait .20
+shot locked-before
+aimhold
+wait .62
+wandstate
+shot locked-aiming
+aimrelease
+wait .78
+capturestep .016667 12
+wandstate
+shot locked-late-cast
+wait .115
+wandstate
+shot locked-idle-early
+wait .075
+wandstate
+shot locked-idle-middle
+wait .21
+wandstate
+shot locked-idle-finished
+stop

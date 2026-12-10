@@ -21,10 +21,11 @@ namespace Hp2.Geometry
 
         internal void EnableBspLighting()
         {
-            bakedShader = Resources.Load<Shader>("BspLighting");
+            if (!bakedShader) bakedShader = Resources.Load<Shader>("BspLighting");
         }
         private int skySlot = -1;
         private readonly Dictionary<long, int> surfaceSlots = new Dictionary<long, int>();
+        private readonly Dictionary<long, int> lumosSlots = new Dictionary<long, int>();
 
         public void EnableSky()
         {
@@ -47,7 +48,38 @@ namespace Hp2.Geometry
         }
 
         public Material[] Materials { get { return materials.ToArray(); } }
+        internal Material At(int slot) => materials[slot];
         internal uint SurfaceFlags(BspSurface surface) => surface.Flags | source.Flags(surface.Texture);
+
+        internal (int depth, int blend) LumosSlots(BspSurface surface)
+        {
+            uint flags = SurfaceFlags(surface) & (0x400000u | 0x100u | 4u | 2u);
+            long key = ((long)surface.Texture << 32) | flags;
+            if (lumosSlots.TryGetValue(key, out int depth)) return (depth, depth + 1);
+
+            bool masked = (flags & 2u) != 0;
+            bool translucent = (flags & 4u) != 0;
+            var selected = (flags & 0x400000u) == 0 && bakedShader
+                ? bakedShader : Resources.Load<Shader>("Hp2UnlitSurface");
+            depth = CreateSlot(surface.Texture, masked, key, lumosSlots, selected);
+            var solid = materials[depth];
+            solid.SetFloat("_LumosAlpha", 1f);
+            solid.SetFloat("_SrcBlend", (int)(translucent ? BlendMode.One : BlendMode.SrcAlpha));
+            solid.SetFloat("_DstBlend", (int)(translucent ? BlendMode.OneMinusSrcColor : BlendMode.OneMinusSrcAlpha));
+            solid.SetFloat("_Cutoff", .01f);
+            if ((flags & 0x100u) != 0) solid.SetFloat("_Cull", (int)CullMode.Off);
+            if (translucent)
+            {
+                solid.SetOverrideTag("RenderType", "Transparent");
+                solid.renderQueue = (int)RenderQueue.Transparent;
+            }
+            var blend = new Material(solid) { name = solid.name + " Lumos blend" };
+            blend.SetFloat("_ZWrite", 0f);
+            blend.SetOverrideTag("RenderType", "Transparent");
+            blend.renderQueue = (int)RenderQueue.Transparent;
+            materials.Add(blend);
+            return (depth, depth + 1);
+        }
 
         internal int Slot(BspSurface surface)
         {

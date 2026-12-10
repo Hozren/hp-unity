@@ -1,0 +1,41 @@
+wait 1.2
+tp -46.80 -9.36 10.55
+wait .45
+pos
+lookat -45.11 -6.43 9.65
+wait .40
+lookat -45.11 -6.43 9.65
+wait .30
+shot rope4-before
+aimhold
+wait .26
+wandstate
+shot rope4-lock
+aimrelease
+wait 1.20
+wandstate
+shot rope4-after
+tp -48.15 -9.36 8.35
+wait .45
+pos
+lookat -45.13 -9.07 4.17
+wait .40
+lookat -45.13 -9.07 4.17
+wait .30
+shot rope5-before
+aimhold
+wait .26
+wandstate
+shot rope5-lock
+aimrelease
+wait 1.20
+wandstate
+shot rope5-after
+wait 5.6
+lookat -50.40 -9.42 0.81
+wait .35
+shot rope-shaft-clear
+save
+wait .30
+stop
+

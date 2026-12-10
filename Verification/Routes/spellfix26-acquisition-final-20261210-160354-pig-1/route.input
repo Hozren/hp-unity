@@ -1,0 +1,21 @@
+wait .7
+learn 22
+tp 83.28 -5.3029 39.1815
+wait .5
+pos
+targets Pig3
+lookat 87.9397 -4.9855 46.7865
+wait .35
+aimhold
+wait .42
+wandstate
+shot off-ray-fresh
+lookat 87.8775 -5.7669 46.685
+wait .42
+wandstate
+shot direct-first-lock
+lookat 87.9397 -4.9855 46.7865
+wait .42
+wandstate
+shot same-off-ray-retained
+stop

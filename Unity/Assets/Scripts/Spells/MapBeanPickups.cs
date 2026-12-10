@@ -112,7 +112,7 @@ namespace Hp2.Spells
             return true;
         }
 
-        internal void Drop(Vector3 position, int count)
+        internal void Drop(Vector3 position, int count, Vector3 preferredDirection = default)
         {
             if (root == null) return;
             for (int i = 0; i < count; i++)
@@ -128,7 +128,11 @@ namespace Hp2.Spells
                     sourcePosition: position);
                 if (body)
                 {
-                    var horizontal = Quaternion.AngleAxis(UnityEngine.Random.Range(0f, 360f), Vector3.up) * Vector3.forward;
+                    Vector3 horizontal;
+                    do
+                    {
+                        horizontal = Quaternion.AngleAxis(UnityEngine.Random.Range(0f, 360f), Vector3.up) * Vector3.forward;
+                    } while (preferredDirection != Vector3.zero && Vector3.Dot(horizontal, preferredDirection) <= 0f);
                     body.linearVelocity = (horizontal * UnityEngine.Random.Range(50f, 100f) +
                         Vector3.up * UnityEngine.Random.Range(100f, 200f)) * .0254f;
                 }

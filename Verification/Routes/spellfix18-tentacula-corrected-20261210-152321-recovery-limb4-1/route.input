@@ -1,0 +1,23 @@
+wait 1.05
+pos
+lookat -28.409 -9.243 42.361
+aim Tentacula1
+wait .95
+shot recovery-after-body-cast
+wait 11.05
+pos
+targets Tentacula1
+lookat -28.800 -9.770 41.350
+wait .15
+aimhold
+wait .23
+targets Tentacula1
+wandstate
+shot recovered-locked
+aimrelease
+wait .55
+wandstate
+shot recovered-cut
+save
+wait .30
+stop

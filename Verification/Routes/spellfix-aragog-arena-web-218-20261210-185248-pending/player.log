@@ -1,0 +1,64 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave54-aragog-candidate-20261210-185222/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave54-aragog-candidate-20261210-185222/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave54-aragog-candidate-20261210-185222/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.076 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.302900 ms
+Campaign build 2026-12-10 18:52:48 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 328 mapped surfaces, 512x512 atlas, 84270 shadow bytes
+SmartStart SmartStart4 from Adv8Forest at (-103.35, -41.05, 116.97)
+MOUNT limit=2.4511
+Aragog encounter loaded: 8 anchors, home (-71.49, -46.74, 116.86)
+Loaded campaign slot 6: Adv9Aragog.unr
+MECH MAP Adv9Aragog.unr state=GState150
+MECH CMD wait .55 pos=(-89.50, -44.50, 124.43)
+ARENA WEB ready AragogWeb0 time=0.00000 active=True
+ARENA WEB ready AragogWeb1 time=0.00000 active=True
+ARENA WEB ready AragogWeb2 time=0.00000 active=True
+ARENA WEB ready AragogWeb3 time=0.00000 active=True
+ARENA WEB ready AragogWeb4 time=0.00000 active=True
+ARENA WEB ready AragogWeb5 time=0.00000 active=True
+ARENA WEB ready AragogWeb6 time=0.00000 active=True
+ARENA WEB ready AragogWeb7 time=0.00000 active=True
+MECH CMD lookat -79.58 -38.20 97.58 pos=(-89.50, -46.06, 124.43)
+MECH LOOKAT (-79.58, -38.20, 97.58) yaw=159.7 pitch=12.7
+MECH CMD wait .30 pos=(-89.50, -46.06, 124.43)
+MECH CMD capturestep .02 12 pos=(-89.50, -46.06, 124.43)
+MECH CMD trigger AragogWeb1 pos=(-89.50, -46.06, 124.43)
+MECH TRIGGER AragogWeb1
+ARENA WEB reaction AragogWeb6 time=0.95153 active=True emitting=True live=0
+MECH CMD wait .04 pos=(-89.50, -46.06, 124.43)
+MECH CMD save pos=(-89.50, -46.06, 124.43)
+Campaign checkpoint Adv9Aragog.unr GState150
+MECH CMD wait .32 pos=(-89.50, -46.06, 124.43)
+ARENA WEB hidden AragogWeb6 time=1.17153 active=False emitting=False live=64
+MECH CMD stop pos=(-89.50, -46.06, 124.43)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

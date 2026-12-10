@@ -1,0 +1,96 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.066 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.343900 ms
+Campaign build 2026-12-10 16:59:51 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 3125 mapped surfaces, 1024x512 atlas, 702544 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+Opened campaign map Grounds_hub.unr in GState040
+Diffindo obstacles loaded: 7
+MECH MAP Grounds_hub.unr state=GState040
+MECH CMD wait .7 pos=(-58.70, 1.78, 1.96)
+NPC spawn CreatureGenerator3 CreatureGenerator3_GOldMaleSly1_0 class=GOldMaleSly1 at=(-66.458, 4.470, -1.599)
+Scene check Grounds_hub #1 start LevelStart_GroundsHub_GState040.int frame=3 time=0.35 state=GState040 playerCaptures=0
+Level-start cutscene LevelStart_GroundsHub_GState040.int
+Scene LevelStart_GroundsHub_GState040.int waiting at line 14, cues 
+Pig Pig3 played Critters_sfx.Pig_snort07
+Pig Pig1 played Critters_sfx.Pig_snort05
+Scene LevelStart_GroundsHub_GState040.int waiting at line 22, cues 
+Mover Mover30 (CloseHerbology) reached key 0 at (0.00, 0.81, -28.85)
+Mover Mover32 (CloseHerbology) reached key 0 at (0.00, 1.63, -29.26)
+Mover Mover23 (CloseHerbology) reached key 0 at (-1.63, 0.00, -30.07)
+Pig Pig2 played Critters_sfx.Pig_snort07
+Scene check Grounds_hub #1 finish LevelStart_GroundsHub_GState040.int frame=85 time=1.85 state=GState040 playerCaptures=0
+MECH CMD learn 22 pos=(-58.70, 2.31, 1.96)
+MECH LEARN 22
+MECH CMD tp 83.28 -5.3029 39.1815 pos=(-58.70, 2.31, 1.96)
+MECH CMD wait .5 pos=(83.28, -5.30, 39.18)
+Hedwig Hedwig0 follows HedwigSpline: InterpolationPoint0 -> InterpolationPoint1
+MECH WAIT health=100 pos=(83.28, -5.42, 39.18)
+MECH CMD pos pos=(83.28, -5.42, 39.18)
+MECH POS (83.280, -5.416, 39.182) ground=True
+MECH CMD targets Pig3 pos=(83.28, -5.42, 39.18)
+MECH TARGET Pig3 (87.88, -5.77, 46.68)
+MECH CMD lookat 87.8775 -5.7669 46.685 pos=(83.28, -5.42, 39.18)
+MECH LOOKAT (87.88, -5.77, 46.69) yaw=31.5 pitch=-11.2
+MECH CMD wait .32 pos=(83.28, -5.42, 39.18)
+MECH CMD aimhold pos=(83.28, -5.42, 39.18)
+CURSORFX lock at (87.24, -5.53, 45.65) rate=60
+CURSOR locked Pig3 at (81.61, -3.39, 36.46) -> (0.51, -0.19, 0.84)
+MECH CMD wait .32 pos=(83.28, -5.42, 39.18)
+MECH CMD wandstate pos=(83.28, -5.42, 39.18)
+MECH WAND phase=Aiming lock=Pig3 launches=0
+MECH CURSOR mode=lock live=22 origin=(87.878, -5.767, 46.685) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=30 origin=(83.372, -4.235, 38.257)
+MECH CMD shot voice-before pos=(83.28, -5.42, 39.18)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-d6dxey45\voice-before.png
+MECH CMD aimrelease pos=(83.28, -5.42, 39.18)
+MECH CMD wait 1.12 pos=(83.28, -5.42, 39.18)
+CURSORFX hidden
+ACTOR TALK source=-40300 cue=AllDialog.PC_Hry_SpellCast_06a played replacing=False spatial=True
+WAND AUDIO type=22 effect=Magic_sfx.cast_Rictusempra played=True talk=PC_Hry_SpellCast_06a spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (81.61, -3.39, 36.46) -> (0.51, -0.19, 0.84)
+Pig Pig1 Squeal: pig_squeal1 audio=True
+MECH WAIT health=100 pos=(83.28, -5.42, 39.18)
+Pig Pig3 React: pig_squeal1 audio=True
+MECH CMD aimrelease pos=(83.28, -5.42, 39.18)
+MECH CMD wandstate pos=(83.28, -5.42, 39.18)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(87.878, -5.767, 46.685) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=49 origin=(82.650, -4.660, 38.889)
+MECH CMD shot voice-after pos=(83.28, -5.42, 39.18)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-d6dxey45\voice-after.png
+MECH CMD stop pos=(83.28, -5.42, 39.18)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

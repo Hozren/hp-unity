@@ -3,6 +3,7 @@ using System.IO;
 using Hp2.Actors;
 using Hp2.Cutscenes;
 using Hp2.Models;
+using Hp2.Music;
 using Hp2.Packages;
 using Hp2.Player;
 using Hp2.Preview;
@@ -13,7 +14,7 @@ namespace Hp2.Spells
 {
     internal sealed class BowtruckleMotion : MonoBehaviour, IMapCheckpoint
     {
-        private enum Pose { Idle, Walk, Chase, Throw, Taunt, React, Gone }
+        private enum Pose { Idle, Walk, Chase, Throw, Taunt, React, Gone, CutReaction }
 
         [Serializable] private sealed class Snapshot
         {
@@ -31,6 +32,8 @@ namespace Hp2.Spells
         private Collider world;
         private Transform mapRoot, hand;
         private ContainerDrops drops;
+        private MapParticleEffects particles;
+        private MapSoundEffects sounds;
         private ActorProperties data;
         private UnrealPackage props;
         private PackageExport twigMesh;
@@ -68,6 +71,8 @@ namespace Hp2.Spells
                 motion.world = world;
                 motion.mapRoot = root;
                 motion.drops = drops;
+                motion.particles = root.GetComponent<MapParticleEffects>();
+                motion.sounds = root.GetComponent<MapSoundEffects>();
                 motion.data = data;
                 motion.cutName = string.IsNullOrEmpty(data.CutName) ? actor.Name : data.CutName;
                 motion.home = host.position;
@@ -76,7 +81,7 @@ namespace Hp2.Spells
                 if (data.VulnerableToSpell == 0) continue;
                 data.ProjTarget = data.CollideActors = true;
                 spells.Register(actor, data, _ => motion.Cut(), () => host.position,
-                    () => motion.isActiveAndEnabled && motion.pose != Pose.Gone);
+                    () => motion.isActiveAndEnabled && motion.pose != Pose.Gone && motion.pose != Pose.CutReaction);
             }
         }
 
@@ -85,6 +90,15 @@ namespace Hp2.Spells
         private void Update()
         {
             if (twig && !held) AdvanceTwig();
+            if (pose == Pose.CutReaction)
+            {
+                if (Time.time >= due)
+                {
+                    particles?.SpawnAt("Sticks3", mapRoot.InverseTransformPoint(transform.position));
+                    pose = Pose.Gone;
+                }
+                return;
+            }
             if (!player || pose == Pose.Gone || (director && (director.HoldsActor(cutName) || director.PlayerCaptured))) return;
             Vector3 target = player.transform.position;
             Vector3 offset = target - transform.position;
@@ -189,8 +203,11 @@ namespace Hp2.Spells
 
         private bool Cut()
         {
-            if (pose == Pose.Gone) return false;
-            pose = Pose.Gone;
+            if (pose == Pose.Gone || pose == Pose.CutReaction) return false;
+            pose = Pose.CutReaction;
+            var sound = $"Critters_sfx.BOW_ouch_{Random.Range(1, 8):00}";
+            due = Time.time + (sounds ? sounds.PlaySpatial(transform.position, sound, 1600f * .0254f, 2f) : 0f);
+            particles?.SpawnAt("Sticks2", mapRoot.InverseTransformPoint(transform.position));
             if (held) RemoveTwig();
             model.Renderer.enabled = false;
             var rotation = Quaternion.Euler(Random.Range(0f, 360f), Random.Range(0f, 360f), 0f);
@@ -292,7 +309,7 @@ namespace Hp2.Spells
             releaseAt = Time.time + saved.releaseWait;
             twigUntil = Time.time + saved.twigWait;
             twigVelocity = saved.twigVelocity;
-            model.Renderer.enabled = pose != Pose.Gone;
+            model.Renderer.enabled = pose != Pose.Gone && pose != Pose.CutReaction;
             if (string.IsNullOrEmpty(saved.twig) || twigMesh == null || (saved.held && !hand))
             {
                 RemoveTwig();

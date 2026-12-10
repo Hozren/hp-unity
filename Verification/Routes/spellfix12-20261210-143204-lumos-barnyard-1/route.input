@@ -1,0 +1,19 @@
+wait .65
+lookat -116.6368 -1.1 47.5488
+wait .25
+shot barnyard-marked-panel-control
+capturestep .016667 12
+tp -116.63 -2.1644 50.342
+wait .12
+lookat -112.7227 -.7674 59.547
+wait .26
+shot barnyard-view-before-graze
+capturestep .016667 12
+tp -116.63 -2.1644 50.512
+wait .12
+lookat -112.7227 -.7674 59.717
+wait .26
+shot barnyard-view-at-graze
+pos
+save
+stop

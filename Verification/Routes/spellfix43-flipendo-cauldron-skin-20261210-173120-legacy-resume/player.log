@@ -1,0 +1,64 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.062 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.368700 ms
+Campaign build 2026-12-10 17:31:19 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 5363 mapped surfaces, 1024x512 atlas, 278243 shadow bytes
+MOUNT limit=2.4511
+Small spiders loaded: 7 placed, 0 spawners
+Loaded campaign slot 6: Adv3DungeonQuest.unr
+Snail orangesnail3 ectoplasm contacts=0 mode=Ram speed=100.00 UU/s
+Snail orangesnail6 ectoplasm contacts=0 mode=Ram speed=100.00 UU/s
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+MECH MAP Adv3DungeonQuest.unr state=GState060
+MECH CMD wait .35 pos=(-66.31, -11.92, -12.53)
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+MECH CMD pos pos=(-66.24, -11.92, -12.62)
+MECH POS (-66.238, -11.918, -12.621) ground=True
+Harry damaged 30 (raw 25), health 70
+Snail orangesnail6 trail disabled; cause=body bump cleared=30
+MECH CMD lookat -65.6 -11.8 -14.25 pos=(-66.24, -11.92, -12.62)
+MECH LOOKAT (-65.60, -11.80, -14.25) yaw=158.6 pitch=-36.2
+Snail orangesnail6 ectoplasm contacts=0 mode=AboutFace speed=30.00 UU/s
+MECH CMD wait .30 pos=(-66.24, -11.92, -12.69)
+MECH CMD shot bean-reloaded pos=(-66.24, -11.92, -12.69)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-maypjfyb\bean-reloaded.png
+Snail orangesnail6 trail started
+MECH CMD save pos=(-66.24, -11.92, -12.69)
+Campaign checkpoint Adv3DungeonQuest.unr GState060
+MECH CMD wait .25 pos=(-66.24, -11.92, -12.69)
+MECH CMD stop pos=(-66.24, -11.92, -12.69)
+Snail orangesnail3 trail disabled; cause=disabled cleared=26
+Snail orangesnail6 trail disabled; cause=disabled cleared=2
+Snail orangesnail0 trail disabled; cause=disabled cleared=19
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

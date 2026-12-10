@@ -7,11 +7,20 @@ namespace Hp2.Actors
         internal static bool IntersectsSpellTarget(Ray ray, Pose pose, ActorProperties data,
             float padding, float limit, out float enter)
         {
-            if (data.VulnerableToSpell != 21 || data.CollideType != 2)
+            if (data.CollideType != 1 && data.CollideType != 2)
                 return IntersectsCylinder(ray, pose.position, data.CollisionRadius + padding, data.CollisionHeight + padding, limit, out enter);
             var inverse = Quaternion.Inverse(pose.rotation);
             var local = new Ray(inverse * (ray.origin - pose.position), inverse * ray.direction);
-            var half = new Vector3(data.CollisionWidth, data.CollisionHeight, data.CollisionRadius) + Vector3.one * padding;
+            if (data.CollideType == 1)
+            {
+                // The native cylinder tests along local height and uses width as its axial offset.
+                float radialPadding = ProjectExtent(pose.rotation * Vector3.forward, padding);
+                float axialPadding = ProjectExtent(pose.rotation * Vector3.up, padding);
+                return IntersectsCylinder(local, Vector3.up * data.CollisionWidth,
+                    data.CollisionRadius + radialPadding, data.CollisionHeight + axialPadding, limit, out enter);
+            }
+            float width = data.CollisionWidth == 0f ? data.CollisionRadius : data.CollisionWidth;
+            var half = new Vector3(width, data.CollisionHeight, data.CollisionRadius) + Vector3.one * padding;
             var bounds = new Bounds(Vector3.zero, 2f * half);
             if (bounds.Contains(local.origin))
             {
@@ -20,6 +29,10 @@ namespace Hp2.Actors
             }
             return bounds.IntersectRay(local, out enter) && enter <= limit;
         }
+
+        // The native trace projects the world-aligned spell extent into the actor's frame.
+        private static float ProjectExtent(Vector3 axis, float extent) =>
+            extent * (Mathf.Abs(axis.x) + Mathf.Abs(axis.y) + Mathf.Abs(axis.z));
 
         internal static bool IntersectsCylinder(Ray ray, Vector3 center, float radius,
             float halfHeight, float maximum, out float enter)

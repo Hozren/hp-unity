@@ -1,0 +1,79 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.063 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.322400 ms
+Campaign build 2026-12-10 15:21:55 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 245 mapped surfaces, 256x256 atlas, 34688 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Duel10.unr in GState000
+MECH MAP Duel10.unr state=GState000
+MECH CMD wait .8 pos=(-21.05, -8.37, 45.13)
+MECH CMD trigger DuelTrigger pos=(-21.05, -8.67, 45.13)
+Duel camera started, horizontal FOV 50, distance 5.08
+Duel started: intellect=1, charge=1, speeds=12.7/10.16, saved health=100, Harry=(-21.05, -8.67, 45.13), opponent=(-21.21, -8.53, 57.94)
+MECH TRIGGER DuelTrigger
+MECH CMD tp -25.5678 -7.0358 36.9807 pos=(-21.05, -8.67, 45.13)
+MECH CMD lookat -21.2068 -8.5344 57.9426 pos=(-25.57, -7.04, 36.98)
+MECH LOOKAT (-21.21, -8.53, 57.94) yaw=11.8 pitch=-7.0
+MECH CMD wait 2.10 pos=(-25.57, -7.04, 36.98)
+MECH WAIT health=100 pos=(-25.57, -7.04, 36.98)
+MECH CMD duelstate pos=(-25.57, -7.04, 36.98)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=False waiting=True moving=False rival=(-21.207, -8.534, 57.943) harry=(-25.568, -7.041, 36.981)
+MECH CMD shot duel10-hidden-stay pos=(-25.57, -7.04, 36.98)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-twai4hxk\duel10-hidden-stay.png
+MECH CMD wait .30 pos=(-25.57, -7.04, 36.98)
+MECH CMD duelstate pos=(-25.57, -7.04, 36.98)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=False waiting=True moving=False rival=(-21.207, -8.534, 57.943) harry=(-25.568, -7.041, 36.981)
+MECH CMD wait .30 pos=(-25.57, -7.04, 36.98)
+MECH CMD duelstate pos=(-25.57, -7.04, 36.98)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=False waiting=True moving=False rival=(-21.207, -8.534, 57.943) harry=(-25.568, -7.041, 36.981)
+MECH CMD shot duel10-hidden-stable pos=(-25.57, -7.04, 36.98)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-twai4hxk\duel10-hidden-stable.png
+MECH CMD tp -21.0974 -8.6614 43.4831 pos=(-25.57, -7.04, 36.98)
+MECH CMD lookat -21.2068 -8.5344 57.9426 pos=(-21.10, -8.66, 43.48)
+MECH LOOKAT (-21.21, -8.53, 57.94) yaw=-0.4 pitch=-4.0
+MECH CMD wait .12 pos=(-21.10, -8.67, 43.48)
+MECH CMD duelstate pos=(-21.10, -8.67, 43.48)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Cast rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.097, -8.667, 43.483)
+MECH CMD wait .20 pos=(-21.10, -8.67, 43.48)
+MECH WAIT health=100 pos=(-21.10, -8.67, 43.48)
+MECH CMD duelstate pos=(-21.10, -8.67, 43.48)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Cast rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.097, -8.667, 43.483)
+MECH CMD shot duel10-sight-returned pos=(-21.10, -8.67, 43.48)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-twai4hxk\duel10-sight-returned.png
+MECH CMD stop pos=(-21.10, -8.67, 43.48)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

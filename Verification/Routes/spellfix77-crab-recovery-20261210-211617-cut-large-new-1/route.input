@@ -1,0 +1,33 @@
+wait 2.20
+learn 22
+learn 13
+tp -73.281 27.210 -51.088
+wait .60
+pos
+targets firecrabLarge0
+crabwatch firecrabLarge0
+lookat -71.549 27.127 -52.820
+wait .30
+lookat -71.549 27.127 -52.820
+wait .22
+aimhold
+wait .30
+wandstate
+aimrelease
+wait .80
+lookat -71.549 27.127 -52.820
+wait .30
+lookat -71.549 27.127 -52.820
+wait .22
+aimhold
+wait .30
+wandstate
+aimrelease
+wait .80
+wait 1.60
+targets firecrabLarge0
+shot overturned-before-cut
+trigger FCSecret01
+wait 6.00
+shot overturned-after-cut
+stop

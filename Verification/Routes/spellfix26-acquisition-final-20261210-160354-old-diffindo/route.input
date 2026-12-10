@@ -1,0 +1,21 @@
+wait .7
+learn 19
+tp -34.7218 0.7931 -80.188
+wait .5
+pos
+targets SpikyPlant7
+lookat -27.5085 0.8566 -82.9538
+wait .35
+aimhold
+wait .42
+wandstate
+shot off-ray-fresh
+lookat -27.6256 0.2277 -82.9089
+wait .42
+wandstate
+shot direct-first-lock
+lookat -27.5085 0.8566 -82.9538
+wait .42
+wandstate
+shot same-off-ray-retained
+stop

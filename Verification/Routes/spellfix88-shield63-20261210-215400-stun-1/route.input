@@ -1,0 +1,15 @@
+wait .80
+trigger DuelTrigger
+wait .30
+duelselect 3
+pos
+shield63wait stun
+aimhold
+wait .065
+aimrelease
+duelstate
+shot shield-stunned
+wait 1.20
+duelstate
+shot shield-ended
+stop

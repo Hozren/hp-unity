@@ -1,0 +1,21 @@
+wait .7
+learn 4
+tp -53.8097 30.4603 -59.7869
+wait .5
+pos
+targets gargoyle8
+lookat -65.4655 30.6014 -64.0178
+wait .35
+aimhold
+wait .42
+wandstate
+shot off-ray-fresh
+lookat -65.0479 30.6014 -65.0274
+wait .42
+wandstate
+shot direct-first-lock
+lookat -65.4655 30.6014 -64.0178
+wait .42
+wandstate
+shot same-off-ray-retained
+stop

@@ -1,0 +1,21 @@
+wait .85
+learn 1
+tp -2.129380 57.970100 19.059883
+wait .70
+lookat -1.172672 58.255970 21.369583
+wait .23
+lookat -1.172672 58.255970 21.369583
+wait .4
+pos
+targets chestbronze0
+shot chest-closed
+aimhold
+wait .32
+wandstate
+shot chest-locked
+aimrelease
+wait 6.4
+wandstate
+shot chest-ejected
+wait .3
+stop

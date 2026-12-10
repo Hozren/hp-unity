@@ -1,0 +1,104 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave67-lumos-new-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave67-lumos-new-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave67-lumos-new-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.348000 ms
+Campaign build 2026-12-10 20:29:42 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 2112 mapped surfaces, 512x1024 atlas, 271800 shadow bytes
+MOUNT limit=2.4511
+Loaded campaign slot 6: Adv1Willow.unr
+MECH MAP Adv1Willow.unr state=GState010
+MECH CMD wait .80 pos=(45.52, -11.65, -24.79)
+MECH CMD tp -8.100 -11.880 39.000 pos=(45.52, -11.92, -24.79)
+MECH CMD wait .50 pos=(-8.10, -11.88, 39.00)
+MOVER VOICE Mover36 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover36 (Block04) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=0.8359
+MOVER VOICE Mover37 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover37 (Block04) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=0.8359
+Mover Mover36 (Block04) reached key 1 at (-8.33, -12.19, 35.36)
+Mover Mover37 (Block04) reached key 1 at (-7.92, -10.57, 35.36)
+MECH CMD pos pos=(-8.10, -11.92, 39.00)
+MECH POS (-8.100, -11.918, 39.000) ground=True
+MECH CMD targets gargoyle3 pos=(-8.10, -11.92, 39.00)
+MECH TARGET gargoyle3 (-8.15, -10.01, 44.70)
+MECH CMD lookat -8.154 -10.007 44.703 pos=(-8.10, -11.92, 39.00)
+MECH LOOKAT (-8.15, -10.01, 44.70) yaw=-0.5 pitch=5.1
+MECH CMD wait .28 pos=(-8.10, -11.92, 39.00)
+MECH CMD lookat -8.154 -10.007 44.703 pos=(-8.10, -11.92, 39.00)
+MECH LOOKAT (-8.15, -10.01, 44.70) yaw=-0.5 pitch=5.1
+MECH CMD wait .24 pos=(-8.10, -11.92, 39.00)
+MECH CMD lumosprobe unlit pos=(-8.10, -11.92, 39.00)
+LUMOS PROBE unlit lit=False elapsed=0.00000 duration=30.00000 radius=0.00000 glow=0 grounded=True player=(-8.10000, -11.91800, 39.00000) listener=(-8.07221, -10.78547, 36.06562) active=Preview_camera
+MECH CMD aimhold pos=(-8.10, -11.92, 39.00)
+CURSORFX lock at (-8.14, -10.12, 43.48) rate=60
+CURSOR locked gargoyle3 at (-8.07, -10.79, 36.07) -> (-0.01, 0.09, 1.00)
+MECH CMD wait .42 pos=(-8.10, -11.92, 39.00)
+MECH WAIT health=100 pos=(-8.10, -11.92, 39.00)
+MECH CMD wandstate pos=(-8.10, -11.92, 39.00)
+MECH WAND phase=Aiming lock=gargoyle3 launches=0
+MECH CURSOR mode=lock live=27 origin=(-8.154, -10.010, 44.703) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=39 origin=(-7.186, -10.982, 38.442)
+MECH CMD shot wand-locked pos=(-8.10, -11.92, 39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fd55dw6q\wand-locked.png
+MECH CMD aimrelease pos=(-8.10, -11.92, 39.00)
+MECH CMD wait .95 pos=(-8.10, -11.92, 39.00)
+CURSORFX hidden
+ACTOR TALK source=-11272 cue=AllDialog.PC_Hry_SpellCast_03b played replacing=False spatial=True
+WAND AUDIO type=4 effect=Magic_sfx.cast_Lumos played=True talk=PC_Hry_SpellCast_03b spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-8.07, -10.79, 36.07) -> (-0.01, 0.09, 1.00)
+Scene check Adv1Willow #1 start Adv1Willow.unr.CutScene16 frame=191 time=3.19 state=GState010 playerCaptures=0
+Scene Adv1Willow.unr.CutScene16 waiting at line 4, cues 
+LUMOS SPATIAL actor=LumosTrigger0 cue=Magic_sfx.Lumos_hit01 within=True played=True distance=9.59727 gate=35.64363 source=(-17.11033, -9.49960, 39.02647) listener=(-8.07221, -10.78547, 36.06562) active=BaseCam player=(-8.10000, -11.91800, 39.00000) grounded=True pitch=1.00000 gain=0.97656
+Mover Mover24 (LumosLedge) reached key 1 at (-17.07, -12.19, 39.01)
+LUMOS SPATIAL actor=gargoyle3 cue=Critters_sfx.Fawkes_wing_flap within=True played=True distance=8.36368 gate=35.64363 source=(-8.15376, -10.00959, 44.70273) listener=(-9.74168, -10.52884, 36.50760) active=BaseCam player=(-8.10000, -11.91800, 39.00000) grounded=True pitch=1.75000 gain=2.00000
+LUMOS SPATIAL actor=gargoyle3 cue=Critters_sfx.owl_wing_flap within=True played=True distance=8.34086 gate=35.64363 source=(-8.15376, -10.00959, 44.70273) listener=(-10.47757, -10.41572, 36.70242) active=BaseCam player=(-8.10000, -11.91800, 39.00000) grounded=True pitch=1.75000 gain=2.00000
+Scene Adv1Willow.unr.CutScene16 waiting at line 7, cues 
+LUMOS SPATIAL actor=gargoyle3 cue=General.dragon_statue_roar within=True played=True distance=8.40101 gate=35.64363 source=(-8.15376, -10.00959, 44.70273) listener=(-11.31494, -10.28700, 36.92411) active=BaseCam player=(-8.10000, -11.91800, 39.00000) grounded=True pitch=1.00000 gain=2.00000
+Scene check Adv1Willow #1 finish Adv1Willow.unr.CutScene16 frame=429 time=7.22 state=GState010 playerCaptures=0
+MECH CMD wandstate pos=(-8.10, -11.94, 39.00)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=0 origin=(-8.154, -10.010, 44.703) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP absent
+MECH CMD lumosprobe cutscene-entry pos=(-8.10, -11.94, 39.00)
+LUMOS PROBE cutscene-entry lit=True elapsed=4.06189 duration=30.00000 radius=9.30023 glow=15 grounded=True player=(-8.10000, -11.93800, 39.00000) listener=(-8.06922, -10.54100, 35.74895) active=Preview_camera
+MECH CMD wait 2.40 pos=(-8.10, -11.94, 39.00)
+MECH WAIT health=100 pos=(-8.10, -11.92, 39.00)
+MECH WAIT health=100 pos=(-8.10, -11.92, 39.00)
+MECH CMD lumosprobe cutscene-body pos=(-8.10, -11.92, 39.00)
+LUMOS PROBE cutscene-body lit=True elapsed=6.50947 duration=30.00000 radius=8.78216 glow=15 grounded=True player=(-8.10000, -11.91800, 39.00000) listener=(-8.06922, -10.52100, 35.74895) active=Preview_camera
+MECH CMD shot willow-cutscene-source pos=(-8.10, -11.92, 39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-fd55dw6q\willow-cutscene-source.png
+MECH CMD wait 2.25 pos=(-8.10, -11.92, 39.00)
+MECH WAIT health=100 pos=(-8.10, -11.92, 39.00)
+MECH CMD stop pos=(-8.10, -11.92, 39.00)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

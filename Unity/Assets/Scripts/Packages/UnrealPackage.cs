@@ -53,6 +53,7 @@ namespace Hp2.Packages
 
         public static UnrealPackage Open(string path)
         {
+            if (!File.Exists(path)) path = FindFile(path) ?? path;
             var p = new UnrealPackage { Path = System.IO.Path.GetFullPath(path) };
             using (var reader = new BinaryReader(File.OpenRead(p.Path)))
             {
@@ -90,6 +91,23 @@ namespace Hp2.Packages
                 }
             }
             return p;
+        }
+
+        internal static string FindFile(string path)
+        {
+            // Unreal references use Windows filename rules. Return the spelling stored on disk on every platform.
+            path = System.IO.Path.GetFullPath(path);
+            string directory = System.IO.Path.GetDirectoryName(path);
+            string name = System.IO.Path.GetFileName(path);
+            if (!Directory.Exists(directory)) return null;
+            string fallback = null;
+            foreach (string file in Directory.EnumerateFiles(directory))
+            {
+                string actual = System.IO.Path.GetFileName(file);
+                if (actual.Equals(name, StringComparison.Ordinal)) return file;
+                if (fallback == null && actual.Equals(name, StringComparison.OrdinalIgnoreCase)) fallback = file;
+            }
+            return fallback;
         }
 
         private string ReadNameRef(BinaryReader reader)

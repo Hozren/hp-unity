@@ -1,0 +1,265 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave75-difficulty-new-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave75-difficulty-new-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave75-difficulty-new-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.072 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.432100 ms
+Campaign build 2026-12-10 21:04:18 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90 dollyZoom=False
+BSP lighting: 510 mapped surfaces, 256x256 atlas, 25031 shadow bytes
+SmartStart SmartStart0 from Adv11bSecrets at (0.00, 1.22, -94.54)
+MOUNT limit=2.4511
+SnakeHeadFire origin SnakeHead0 consumed TorchFire5 at (4.026, -2.201, -63.372)
+SnakeHeadFire origin SnakeHead1 consumed TorchFire1 at (3.778, -2.201, -58.471)
+SnakeHeadFire origin SnakeHead2 consumed TorchFire9 at (3.773, -2.201, -53.460)
+SnakeHeadFire origin SnakeHead3 consumed TorchFire11 at (3.839, -2.201, -40.645)
+SnakeHeadFire origin SnakeHead4 consumed TorchFire13 at (3.807, -2.201, -35.747)
+SnakeHeadFire origin SnakeHead5 consumed TorchFire15 at (3.884, -2.201, -30.885)
+SnakeHeadFire origin SnakeHead6 consumed TorchFire4 at (-3.674, -2.190, -63.383)
+SnakeHeadFire origin SnakeHead8 consumed TorchFire0 at (-3.922, -2.190, -58.482)
+SnakeHeadFire origin SnakeHead9 consumed TorchFire8 at (-3.927, -2.190, -53.472)
+SnakeHeadFire origin SnakeHead10 consumed TorchFire10 at (-3.862, -2.190, -40.656)
+SnakeHeadFire origin SnakeHead11 consumed TorchFire12 at (-3.893, -2.190, -35.758)
+SnakeHeadFire origin SnakeHead12 consumed TorchFire14 at (-3.816, -2.190, -30.897)
+Scene check Adv12Chamber #1 start 17170VoldRevealedV2.int frame=1 time=0.00 state=GState170 playerCaptures=0
+Loaded campaign slot 6: Adv12Chamber.unr
+Fawkes Fawkes0 loop: Fawkes_eerie_music_loop
+MECH MAP Adv12Chamber.unr state=GState170
+CURSORFX sword idle air at (-4.26, -0.11, -19.70) rate=20
+BASILATTACK phase=1 wait opening=True duration=3.500
+Scene check Adv12Chamber #1 finish 17170VoldRevealedV2.int frame=241 time=4.00 state=GState170 playerCaptures=0
+Music playing Basil_fight_phase2 (loop=True, volume=0.53, isPlaying=True)
+MECH CMD tp -1.4 -6.981 -12.3 pos=(-2.46, -7.04, -7.96)
+MECH CMD lookat -1.35 -2.54 3.35 pos=(-1.40, -6.98, -12.30)
+MECH LOOKAT (-1.35, -2.54, 3.35) yaw=0.2 pitch=11.0
+MECH CMD pos pos=(-1.40, -7.02, -12.30)
+MECH POS (-1.400, -7.019, -12.300) ground=False
+MECH CMD shot phase1-ground pos=(-1.40, -7.02, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-ground.png
+MECH CMD health pos=(-1.40, -7.02, -12.30)
+MECH HEALTH 100
+MECH CMD wait 3.0 pos=(-1.40, -7.02, -12.30)
+MECH WAIT health=100 pos=(-1.40, -7.04, -12.30)
+BASILATTACK phase=1 branch=spit range=616.30
+MECH WAIT health=100 pos=(-1.40, -7.04, -12.30)
+DIFF52 ACID launch id=-7972 mode=1 phase=1 p=(-1.32181, -0.04311, 0.55129) v=(-0.06015, -2.65604, -9.88561) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-7994 mode=1 phase=1 p=(-1.35830, -0.12730, 0.38629) v=(-0.03208, -2.79199, -9.75869) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8010 mode=1 phase=1 p=(-1.37275, -0.16655, 0.31925) v=(-0.02096, -2.98766, -9.70712) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8026 mode=1 phase=1 p=(-1.37703, -0.17818, 0.29964) v=(-0.01767, -2.98843, -9.69203) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8042 mode=1 phase=1 p=(-1.38102, -0.19293, 0.27487) v=(-0.01460, -2.85859, -9.67297) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8058 mode=1 phase=1 p=(-1.38450, -0.20307, 0.25798) v=(-0.01193, -2.59131, -9.65998) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8074 mode=1 phase=1 p=(-1.38755, -0.21103, 0.24407) v=(-0.00958, -2.22601, -9.64929) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8090 mode=1 phase=1 p=(-1.38943, -0.21582, 0.23393) v=(-0.00813, -1.81971, -9.64148) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8106 mode=1 phase=1 p=(-1.38981, -0.21708, 0.22985) v=(-0.00784, -1.43611, -9.63835) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8122 mode=1 phase=1 p=(-1.38983, -0.21703, 0.22681) v=(-0.00783, -1.13466, -9.63601) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8138 mode=1 phase=1 p=(-1.38891, -0.21511, 0.22729) v=(-0.00853, -0.96285, -9.63637) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8154 mode=1 phase=1 p=(-1.38766, -0.21164, 0.23026) v=(-0.00949, -0.94788, -9.63866) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8170 mode=1 phase=1 p=(-1.38513, -0.20431, 0.23713) v=(-0.01144, -1.17312, -9.64395) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+DIFF52 ACID launch id=-8186 mode=1 phase=1 p=(-1.38352, -0.19948, 0.24325) v=(-0.01267, -1.37478, -9.64865) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8202 mode=1 phase=1 p=(-1.38097, -0.19162, 0.25419) v=(-0.01464, -1.75045, -9.65707) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8218 mode=1 phase=1 p=(-1.37845, -0.18381, 0.26578) v=(-0.01658, -2.15985, -9.66598) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8234 mode=1 phase=1 p=(-1.37566, -0.17516, 0.27935) v=(-0.01872, -2.54072, -9.67643) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD shot phase1-contact-00 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-00.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+DIFF52 ACID launch id=-8250 mode=1 phase=1 p=(-1.37305, -0.16765, 0.29175) v=(-0.02073, -2.83210, -9.68596) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8266 mode=1 phase=1 p=(-1.37049, -0.16055, 0.30487) v=(-0.02270, -2.98943, -9.69606) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8316 mode=1 phase=1 p=(-1.36846, -0.15472, 0.31801) v=(-0.02426, -2.98801, -9.70616) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8348 mode=1 phase=1 p=(-1.36655, -0.14907, 0.33169) v=(-0.02573, -2.82984, -9.71668) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD shot phase1-contact-01 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-01.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+DIFF52 ACID launch id=-8404 mode=1 phase=1 p=(-1.36534, -0.14633, 0.34275) v=(-0.02667, -2.53803, -9.72520) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+DIFF52 ACID launch id=-8420 mode=1 phase=1 p=(-1.36459, -0.14456, 0.35321) v=(-0.02724, -2.16122, -9.73324) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8452 mode=1 phase=1 p=(-1.36421, -0.14350, 0.37492) v=(-0.02753, -1.75837, -9.74994) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8484 mode=1 phase=1 p=(-1.36411, -0.14349, 0.41284) v=(-0.02761, -1.39377, -9.77911) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD shot phase1-contact-02 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-02.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-03 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-03.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+BASILATTACK phase=1 wait opening=False duration=1.181
+MECH WAIT health=100 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-04 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-04.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-05 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-05.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-06 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-06.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-07 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-07.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-08 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-08.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-09 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-09.png
+BASILATTACK phase=1 branch=spit range=616.30
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-10 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-10.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-11 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-11.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-12 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-12.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-13 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-13.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH WAIT health=100 pos=(-1.40, -7.04, -12.30)
+DIFF52 ACID launch id=-8850 mode=1 phase=1 p=(-1.32182, -0.04313, 0.55126) v=(-0.06014, -1.12930, -9.88558) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8866 mode=1 phase=1 p=(-1.35832, -0.12734, 0.38623) v=(-0.03207, -1.19183, -9.75864) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8882 mode=1 phase=1 p=(-1.37044, -0.16071, 0.32927) v=(-0.02274, -1.46237, -9.71482) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD shot phase1-contact-14 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-14.png
+DIFF52 ACID launch id=-8898 mode=1 phase=1 p=(-1.37704, -0.17819, 0.29962) v=(-0.01766, -1.82902, -9.69202) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+DIFF52 ACID launch id=-8914 mode=1 phase=1 p=(-1.38102, -0.19294, 0.27485) v=(-0.01460, -2.22341, -9.67296) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8930 mode=1 phase=1 p=(-1.38449, -0.20307, 0.25799) v=(-0.01193, -2.57584, -9.65999) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8946 mode=1 phase=1 p=(-1.38755, -0.21104, 0.24407) v=(-0.00958, -2.83522, -9.64928) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8962 mode=1 phase=1 p=(-1.38943, -0.21582, 0.23392) v=(-0.00813, -2.95734, -9.64148) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD shot phase1-contact-15 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-15.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+DIFF52 ACID launch id=-8978 mode=1 phase=1 p=(-1.38981, -0.21708, 0.22985) v=(-0.00784, -2.92289, -9.63835) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-8994 mode=1 phase=1 p=(-1.38983, -0.21703, 0.22681) v=(-0.00783, -2.73548, -9.63601) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9010 mode=1 phase=1 p=(-1.38891, -0.21511, 0.22729) v=(-0.00853, -2.42532, -9.63638) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9026 mode=1 phase=1 p=(-1.38766, -0.21164, 0.23026) v=(-0.00949, -2.04101, -9.63866) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD shot phase1-contact-16 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-16.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+DIFF52 ACID launch id=-9042 mode=1 phase=1 p=(-1.38588, -0.20660, 0.23436) v=(-0.01087, -1.64382, -9.64181) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+DIFF52 ACID launch id=-9058 mode=1 phase=1 p=(-1.38352, -0.19948, 0.24326) v=(-0.01268, -1.29737, -9.64866) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9074 mode=1 phase=1 p=(-1.38097, -0.19162, 0.25420) v=(-0.01464, -1.05616, -9.65707) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9090 mode=1 phase=1 p=(-1.37845, -0.18380, 0.26579) v=(-0.01658, -0.95871, -9.66599) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD shot phase1-contact-17 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-17.png
+DIFF52 ACID launch id=-9106 mode=1 phase=1 p=(-1.37566, -0.17516, 0.27936) v=(-0.01872, -1.02204, -9.67643) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+DIFF52 ACID launch id=-9122 mode=1 phase=1 p=(-1.37304, -0.16764, 0.29175) v=(-0.02074, -1.23572, -9.68597) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9138 mode=1 phase=1 p=(-1.37049, -0.16055, 0.30488) v=(-0.02270, -1.56771, -9.69606) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9154 mode=1 phase=1 p=(-1.36846, -0.15471, 0.31802) v=(-0.02426, -1.96508, -9.70617) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9170 mode=1 phase=1 p=(-1.36655, -0.14906, 0.33170) v=(-0.02573, -2.36722, -9.71670) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD shot phase1-contact-18 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-18.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+DIFF52 ACID launch id=-9202 mode=1 phase=1 p=(-1.36533, -0.14632, 0.34276) v=(-0.02667, -2.70934, -9.72520) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9258 mode=1 phase=1 p=(-1.36459, -0.14456, 0.35322) v=(-0.02724, -2.93874, -9.73325) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9306 mode=1 phase=1 p=(-1.36421, -0.14350, 0.37489) v=(-0.02753, -3.01993, -9.74992) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9338 mode=1 phase=1 p=(-1.36411, -0.14349, 0.41285) v=(-0.02761, -2.93996, -9.77912) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD shot phase1-contact-19 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-19.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-20 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-20.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+BASILATTACK phase=1 wait opening=False duration=2.166
+MECH CMD shot phase1-contact-21 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-21.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-22 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-22.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH WAIT health=100 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-23 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-23.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-24 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-24.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-25 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-25.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-26 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-h9m8ri0y\phase1-contact-26.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD stop pos=(-1.40, -7.04, -12.30)
+CURSORFX hidden
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

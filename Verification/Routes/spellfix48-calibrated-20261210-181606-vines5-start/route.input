@@ -1,0 +1,33 @@
+wait .65
+learn 19
+tp -14.6 -130.695 -34.960
+wait .40
+pos
+lookat -15.770 -136.849 -18.960
+wait .24
+lookat -15.770 -136.849 -18.960
+aimhold
+wait .36
+wandstate
+shot before-chase
+aimrelease
+wait .24
+tp -16.282248 -93.549684 -109.704932
+wait .26
+shot chase-scene
+wait .45
+tp -14.6 -130.695 -34.960
+wait .36
+pos
+targets DiffindoVines5
+lookat -15.770 -136.849 -18.960
+wait .24
+lookat -15.770 -136.849 -18.960
+aimhold
+wait .42
+wandstate
+shot extended-lock
+save
+wait .09
+stop
+

@@ -1,0 +1,27 @@
+wait 1.2
+tp -121.00 -36.24 0.65
+wait 0.2
+lookat -117.19 -34.25 1.64
+wait 0.5
+lookat -117.19 -34.25 1.64
+wait 0.3
+targets DiffindoRoots2
+aimhold
+wait 0.26
+wandstate
+shot before-cast
+aimrelease
+wait 0.84
+shot burst-early
+wait 0.17
+shot burst-full
+fxtrajectory Sticks1
+fxtrajectory Sticks2
+fxtrajectory Sticks3
+wait 0.40
+shot burst-late
+wait 0.55
+wandstate
+shot burst-tail
+wait 0.35
+stop

@@ -1,0 +1,67 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.067 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.345600 ms
+Campaign build 2026-12-10 15:41:24 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 6588 mapped surfaces, 1024x1024 atlas, 770498 shadow bytes
+SmartStart SmartStart0 from Entryhall_hub at (-50.16, -8.31, -22.81)
+MOUNT limit=2.4511
+Small spiders loaded: 18 placed, 0 spawners
+Loaded campaign slot 6: Adv6Goyle.unr
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail1 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail4 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Diffindo obstacles loaded: 22
+MECH MAP Adv6Goyle.unr state=GState115
+MECH CMD wait .50 pos=(-116.82, -2.39, 42.65)
+Fire crab firecrabSmall2 fire impact=Wall at (-117.879, -3.605, 45.091)
+MECH CMD lookat -116.63 -1.70 47.64 pos=(-116.82, -2.39, 42.65)
+MECH LOOKAT (-116.63, -1.70, 47.64) yaw=2.2 pitch=-8.0
+MECH CMD shot barnyard-resumed pos=(-116.82, -2.39, 42.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-s7e9ay33\barnyard-resumed.png
+MECH CMD trigger BarnyardLumosWallSAM pos=(-116.82, -2.39, 42.65)
+MECH TRIGGER BarnyardLumosWallSAM
+MECH CMD wait .25 pos=(-116.82, -2.39, 42.65)
+Fire crab firecrabSmall2 launched fire at (-117.801, -2.391, 43.285) origin=(-115.162, -2.743, 33.514) flight=0.915
+MECH CMD trigger BarnyardLumosWallSAM pos=(-116.82, -2.39, 42.65)
+MECH TRIGGER BarnyardLumosWallSAM
+MECH CMD wait .25 pos=(-116.82, -2.39, 42.65)
+MECH CMD save pos=(-116.82, -2.39, 42.65)
+Campaign checkpoint Adv6Goyle.unr GState115
+MECH CMD wait .25 pos=(-116.82, -2.39, 42.65)
+MECH CMD stop pos=(-116.82, -2.39, 42.65)
+Snail orangesnail0 trail disabled; cause=disabled cleared=29
+Snail orangesnail1 trail disabled; cause=disabled cleared=28
+Snail orangesnail2 trail disabled; cause=disabled cleared=1
+Snail orangesnail3 trail disabled; cause=disabled cleared=1
+Snail orangesnail4 trail disabled; cause=disabled cleared=29
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

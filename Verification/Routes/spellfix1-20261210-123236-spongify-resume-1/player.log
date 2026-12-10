@@ -1,0 +1,112 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.064 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.386900 ms
+Campaign build 2026-12-10 12:32:17 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 2827 mapped surfaces, 512x1024 atlas, 154264 shadow bytes
+SmartStart SmartStart3 from Grounds_Night at (-160.98, -18.94, -174.88)
+MOUNT limit=2.4511
+Spongify pads loaded: 12, destinations 12
+Imps loaded: 3
+Small spiders loaded: 0 placed, 5 spawners
+Forest spiders loaded: placed=10 spawners=0 vuln=22
+Loaded campaign slot 6: Adv8Forest.unr
+Diffindo obstacles loaded: 29
+MECH MAP Adv8Forest.unr state=GState150
+MECH CMD learn 21 pos=(-125.05, -21.61, -141.00)
+MECH LEARN 21
+MECH CMD tp -159.06605 -34.30963 24.04128 pos=(-125.05, -21.61, -141.00)
+MECH CMD lookat -159.76605 -35.10963 24.84128 pos=(-159.07, -34.31, 24.04)
+MECH LOOKAT (-159.77, -35.11, 24.84) yaw=-41.2 pitch=-64.2
+MECH CMD spongifypads SpongifyPad0 pos=(-159.07, -34.31, 24.04)
+MECH SPONGIFY SpongifyPad0 phase=Inactive waiting=True yaw=90.000 target=101.258 remaining=0.000 y=-35.110 sheet=False
+MECH CMD aim SpongifyPad0 pos=(-159.07, -34.31, 24.04)
+MECH AIM SpongifyPad0 hit=False
+MECH CMD shot gated pos=(-159.07, -34.31, 24.04)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-tyf38_md\gated.png
+MECH CMD trigger StalagA pos=(-159.07, -34.31, 24.04)
+Spawned map particles StalagA (DustCloud05_lrg)
+Spawned map particles StalagA (DustCloud05_lrg)
+Played map sound StalagA (BasiliskDead-SpellAtmos002o)
+MECH TRIGGER StalagA
+MECH CMD spongifypads SpongifyPad0 pos=(-159.07, -34.31, 24.04)
+MECH SPONGIFY SpongifyPad0 phase=Inactive waiting=False yaw=0.000 target=101.258 remaining=0.000 y=-35.110 sheet=False
+MECH CMD tp -159.11605 -34.54963 24.06128 pos=(-159.07, -34.31, 24.04)
+MECH CMD lookat -159.76605 -35.10963 24.84128 pos=(-159.12, -34.55, 24.06)
+MECH LOOKAT (-159.77, -35.11, 24.84) yaw=-39.8 pitch=-62.6
+MECH CMD aim SpongifyPad0 pos=(-159.12, -34.56, 24.06)
+Scripted spell 21 aimed at SpongifyPad0
+MECH AIM SpongifyPad0 hit=True
+MECH CMD wait .16 pos=(-159.12, -34.56, 24.06)
+Mover Mover19 (StalagA) reached key 1 at (-159.11, -35.26, 22.96)
+Spongify enabled SpongifyPad0 for 30.00s at (-159.77, -34.86, 24.84)
+MECH CMD spongifypads SpongifyPad0 pos=(-159.12, -34.07, 24.06)
+MECH SPONGIFY SpongifyPad0 phase=TurningOn waiting=False yaw=76.619 target=101.258 remaining=30.000 y=-34.856 sheet=True
+MECH CMD shot activation pos=(-159.12, -34.07, 24.06)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-tyf38_md\activation.png
+MECH CMD wait .78 pos=(-159.12, -34.07, 24.06)
+MECH WAIT health=100 pos=(-159.12, -34.07, 24.06)
+MECH CMD spongifypads SpongifyPad0 pos=(-159.12, -34.07, 24.06)
+MECH SPONGIFY SpongifyPad0 phase=TurningOn waiting=False yaw=101.258 target=101.258 remaining=30.000 y=-34.856 sheet=True
+MECH CMD tp -153.45 -32.2 25.1 pos=(-159.12, -34.07, 24.06)
+MECH CMD lookat -159.766 -34.856 24.841 pos=(-153.45, -32.20, 25.10)
+MECH LOOKAT (-159.77, -34.86, 24.84) yaw=-92.3 pitch=-32.7
+MECH CMD wait .15 pos=(-153.45, -32.24, 25.10)
+MECH CMD shot active pos=(-153.45, -32.24, 25.10)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-tyf38_md\active.png
+MECH CMD tp -159.76605 -33.95963 24.84128 pos=(-153.45, -32.24, 25.10)
+MECH CMD wait .54 pos=(-159.77, -33.96, 24.84)
+Spongify bounce SpongifyPad0 toward Skylight in 2.00s, velocity=(1.711, 17.982, -0.341), gravity=-13.005
+MECH CMD shot bounce pos=(-159.47, -31.12, 24.78)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-tyf38_md\bounce.png
+MECH CMD wait 2.2 pos=(-159.47, -31.12, 24.78)
+MECH WAIT health=100 pos=(-159.23, -29.05, 24.73)
+MECH CMD pos pos=(-157.97, -22.35, 24.48)
+MECH POS (-157.970, -22.354, 24.484) ground=False
+MECH CMD shot after-landing pos=(-157.97, -22.35, 24.48)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-tyf38_md\after-landing.png
+MECH CMD save pos=(-157.97, -22.35, 24.48)
+Campaign checkpoint Adv8Forest.unr GState150
+MECH CMD trigger StalagA pos=(-157.97, -22.35, 24.48)
+Spawned map particles StalagA (DustCloud05_lrg)
+Spawned map particles StalagA (DustCloud05_lrg)
+Played map sound StalagA (BasiliskDead-SpellAtmos002o)
+MECH TRIGGER StalagA
+MECH CMD spongifypads SpongifyPad0 pos=(-157.97, -22.35, 24.48)
+MECH SPONGIFY SpongifyPad0 phase=Inactive waiting=False yaw=0.000 target=101.258 remaining=0.000 y=-34.856 sheet=False
+MECH CMD wait .28 pos=(-157.97, -22.35, 24.48)
+MECH WAIT health=100 pos=(-157.91, -22.21, 24.47)
+Mover Mover19 (StalagA) reached key 0 at (-159.11, -27.23, 22.96)
+MECH CMD shot triggered-off pos=(-157.67, -21.80, 24.42)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-tyf38_md\triggered-off.png
+MECH CMD stop pos=(-157.67, -21.80, 24.42)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

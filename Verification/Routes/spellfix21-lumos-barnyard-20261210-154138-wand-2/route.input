@@ -1,0 +1,30 @@
+wait .4
+tp -116.597 -2.082 49.168
+wait .18
+pos
+shot barnyard-collide-disabled
+tp -117.01 -2.10 28.97
+wait .20
+lookat -116.02 -1.91 24.90
+shot barnyard-before-lumos
+aimhold
+wait .40
+wandstate
+shot barnyard-gargoyle-lock
+aimrelease
+wait .95
+wandstate
+wait .65
+tp -116.82 -2.10 42.65
+lookat -116.63 -1.70 47.64
+wait .65
+shot barnyard-revealed
+save
+wait .20
+trigger BarnyardLumosWallSAM
+wait .15
+trigger BarnyardLumosWallSAM
+wait .25
+save
+wait .20
+stop

@@ -1,0 +1,26 @@
+wait .60
+lookat -116.02 -1.91 24.90
+wait .20
+aimhold
+wait .23
+wandstate
+capturestep .004 12
+drink
+wandstate
+shot drink-cleared-old-aim
+aimrelease
+aimhold
+wandstate
+shot drink-blocked-new-aim
+aimrelease
+wait .95
+aimhold
+wait .23
+wandstate
+drink
+wandstate
+shot drink-reentry-lock
+aimrelease
+wait 1.12
+wandstate
+stop

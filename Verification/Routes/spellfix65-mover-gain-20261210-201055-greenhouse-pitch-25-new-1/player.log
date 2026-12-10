@@ -1,0 +1,65 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave65-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave65-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave65-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.069 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.435500 ms
+Campaign build 2026-12-10 20:10:53 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.25 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 1325 mapped surfaces, 512x512 atlas, 70698 shadow bytes
+MOUNT limit=2.4511
+Forest spiders loaded: placed=3 spawners=0 vuln=22
+Loaded campaign slot 6: Adv4Greenhouse.unr
+Diffindo obstacles loaded: 12
+MECH MAP Adv4Greenhouse.unr state=GState090
+MECH CMD wait 1.2 pos=(-24.60, -9.15, 24.02)
+Gnome collected bean, held=1
+MECH CMD trigger BridgeET2 pos=(-24.60, -18.86, 24.02)
+MECH TRIGGER BridgeET2
+MOVER VOICE ElevatorMover2 cue=Ch1Rictusempra.rotation_room_lift_end loop=False authored=1.81250 listener=0.25000 voice=0.45313
+ELEVATOR AUDIO ElevatorMover2 (Bridge) stage=opening cue=Ch1Rictusempra.rotation_room_lift_end played=True requested=1.81250 sourceGain=0.45313 pitch=0.93750 radius=26.0096 reference=6.5024 loop=False current=0 next=1
+MOVER VOICE ElevatorMover2 cue=Ch2Skurge.big_gate_squeak_2 loop=True authored=1.81250 listener=0.25000 voice=0.45313
+ELEVATOR AUDIO ElevatorMover2 (Bridge) stage=ambient-start cue=Ch2Skurge.big_gate_squeak_2 played=True requested=1.81250 sourceGain=0.45313 pitch=0.93750 radius=26.0096 reference=6.5024 loop=True current=0 next=1
+MECH CMD wait 5 pos=(-24.60, -18.86, 24.02)
+MECH WAIT health=100 pos=(-24.60, -35.28, 24.02)
+MOVER VOICE ElevatorMover2 cue=Ch2Skurge.see-saw_bump2 loop=False authored=1.81250 listener=0.25000 voice=0.45313
+ELEVATOR AUDIO ElevatorMover2 (Bridge) stage=closed cue=Ch2Skurge.see-saw_bump2 played=True requested=1.81250 sourceGain=0.45313 pitch=0.93750 radius=26.0096 reference=6.5024 loop=False current=1 next=1
+MOVER VOICE ElevatorMover2 cue=Ch1Rictusempra.rotation_room_lift_end loop=False authored=1.81250 listener=0.25000 voice=0.45313
+ELEVATOR AUDIO ElevatorMover2 (Bridge) stage=opening cue=Ch1Rictusempra.rotation_room_lift_end played=True requested=1.81250 sourceGain=0.45313 pitch=0.93750 radius=26.0096 reference=6.5024 loop=False current=1 next=2
+MOVER VOICE ElevatorMover2 cue=Ch2Skurge.big_gate_squeak_2 loop=True authored=1.81250 listener=0.25000 voice=0.45313
+ELEVATOR AUDIO ElevatorMover2 (Bridge) stage=ambient-start cue=Ch2Skurge.big_gate_squeak_2 played=True requested=1.81250 sourceGain=0.45313 pitch=0.93750 radius=26.0096 reference=6.5024 loop=True current=1 next=2
+MECH WAIT health=100 pos=(-24.60, -114.20, 24.02)
+MOVER VOICE ElevatorMover2 cue=Ch2Skurge.see-saw_bump2 loop=False authored=1.81250 listener=0.25000 voice=0.45313
+ELEVATOR AUDIO ElevatorMover2 (Bridge) stage=closed cue=Ch2Skurge.see-saw_bump2 played=True requested=1.81250 sourceGain=0.45313 pitch=0.93750 radius=26.0096 reference=6.5024 loop=False current=2 next=2
+MECH WAIT health=100 pos=(-24.60, -237.28, 24.02)
+MECH CMD save pos=(-24.60, -251.03, 24.02)
+Campaign checkpoint Adv4Greenhouse.unr GState090
+MECH CMD wait .3 pos=(-24.60, -251.03, 24.02)
+MECH CMD stop pos=(-24.60, -273.12, 24.02)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

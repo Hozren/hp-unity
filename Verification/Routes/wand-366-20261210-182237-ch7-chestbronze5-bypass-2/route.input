@@ -1,0 +1,24 @@
+wait .65
+tp 6.9328 20.62 11.0889
+wait .65
+pos
+targets chestbronze5
+lookat 2.9328 20.1168 11.0889
+wait .35
+trigger Givespells
+wait .25
+aim chestbronze5
+aimhold
+wait .065
+wandstate
+shot held-before-impact
+wait .48
+wandstate
+shot held-after-impact
+aimrelease
+wait 1.45
+wandstate
+shot after-release
+save
+wait .15
+stop

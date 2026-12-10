@@ -1,0 +1,36 @@
+wait .85
+learn 4
+tp -33.60 .45 -29.60
+wait .70
+pos
+lookat -33.8445 0 -30.4392
+wait .3
+lookat -33.8445 0 -30.4392
+wait .70
+shot grounds-grass-before
+tp -37.00 -3.76 -31.50
+wait .60
+pos
+targets gargoyle0
+lookat -36.1066 -3.5291 -30.8797
+wait .30
+lookat -36.1066 -3.5291 -30.8797
+wait .35
+aimhold
+wait .45
+wandstate
+shot grounds-gargoyle-lock
+aimrelease
+wait 1.10
+wandstate
+tp -33.60 .45 -29.60
+wait .70
+pos
+lookat -33.8445 0 -30.4392
+wait .3
+lookat -33.8445 0 -30.4392
+wait .70
+shot grounds-grass-lumos
+save
+wait .40
+stop

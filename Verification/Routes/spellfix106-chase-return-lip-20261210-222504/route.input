@@ -1,0 +1,25 @@
+wait .65
+tp -16.282248 -93.549684 -109.704932
+wait .34
+pos
+shot chase-release
+tp -15.85 -89.850 -116.20
+wait .42
+pos
+lookat -15.85 -89 -130
+wait .14
+lookat -15.85 -89 -130
+shot lower-entry
+jump 0 1
+pos
+shot lower-jump
+move 0 1 1.48
+pos
+shot lower-back-wall
+jump 0 1
+pos
+shot lower-back-wall-jump
+health
+save
+wait .15
+stop

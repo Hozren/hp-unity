@@ -1,0 +1,18 @@
+wait 1.5
+tp -100.48 -0.1 5.8
+wait .7
+pos
+targets Ectoblob
+lookat -100.06 -2.38 3.95
+wait .4
+shot corridor-before
+aimhold
+wait .40
+wandstate
+shot corridor-lock-1
+aimrelease
+wait 1.12
+aimrelease
+wandstate
+shot voice-after
+stop

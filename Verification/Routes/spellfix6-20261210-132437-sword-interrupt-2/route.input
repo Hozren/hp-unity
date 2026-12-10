@@ -1,0 +1,19 @@
+wait 1
+lookat -1.35 -2.54 3.35
+aimhold
+wait .50
+hurt 1
+swordstate
+wait .25
+aimrelease
+swordstate
+aimhold
+wait 1.30
+swordstate
+hurt 1
+swordstate
+shot SwordInterrupt
+aimrelease
+wait .65
+swordstate
+stop

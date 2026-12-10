@@ -1,0 +1,20 @@
+wait .7
+targets ChestGold0
+tp -4.0140 -24.8296 16.5555
+wait .55
+pos
+lookat .9860 -24.94 16.5555
+wait .25
+shot chest-before
+aimhold
+wait .35
+wandstate
+shot chest-lock
+aimrelease
+wait 1.60
+wandstate
+beans
+shot chest-mid-save
+save
+wait .15
+stop

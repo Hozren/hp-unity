@@ -1,0 +1,23 @@
+wait .65
+pos
+learn 13
+lookat -3.854 -7.313 4.599
+aimhold
+wait .40
+wandstate
+shot willow-before-saveron
+aimrelease
+wait 1.10
+wandstate
+trigger SaveRon
+lookat -3.854 -7.313 4.599
+aimhold
+wait .40
+wandstate
+shot willow-after-saveron
+aimrelease
+wait 1.5
+shot willow-ron-rescue
+wait 10
+wandstate
+stop

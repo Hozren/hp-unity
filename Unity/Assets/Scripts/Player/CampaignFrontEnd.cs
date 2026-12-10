@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using Hp2.Music;
 using UnityEngine;
 
 namespace Hp2.Player
@@ -85,7 +86,7 @@ namespace Hp2.Player
             speaker = gameObject.AddComponent<AudioSource>();
             speaker.playOnAwake = false;
             speaker.ignoreListenerPause = true;
-            AudioListener.volume = PlayerSettings.SoundGain;
+            MapSoundEffects.SetListenerVolume(PlayerSettings.SoundGain);
             ResetPage();
         }
 
@@ -464,6 +465,8 @@ namespace Hp2.Player
             float angle = PlayerSettings.FieldOfView;
             Slider(435, "fov", "Угол обзора", angle, Mathf.Min(50f, angle), Mathf.Max(130f, angle), 1f,
                 value => value.ToString("0") + "°", PlayerSettings.SetFieldOfView);
+            Toggle(485, "dolly-zoom-camera", "Регулировка расстояния камеры", PlayerSettings.DollyZoomCamera,
+                PlayerSettings.SetDollyZoomCamera);
             Back(() => Go(Page.Options));
         }
 
@@ -489,7 +492,7 @@ namespace Hp2.Player
             Slider(238, "sound", Windows("ConfigSound", "SoundVolume"), PlayerSettings.SoundGain, 0f, 1f, .01f, Percent, value =>
             {
                 PlayerSettings.SetSoundGain(value);
-                AudioListener.volume = PlayerSettings.SoundGain;
+                MapSoundEffects.SetListenerVolume(PlayerSettings.SoundGain);
             });
             Slider(307, "music", Windows("ConfigSound", "MusicVolume"), MusicGain, 0f, 1f, .01f, Percent,
                 PlayerSettings.SetMusicGain);
@@ -504,6 +507,15 @@ namespace Hp2.Player
             Toggle(275, "invert", T("Options_0035"), InvertMouse, PlayerSettings.SetInvertMouse);
             Toggle(329, "crosshair", "Прицел", PlayerSettings.Crosshair, PlayerSettings.SetCrosshair);
             Toggle(383, "auto-aim", "Автоприцеливание", PlayerSettings.AutoAim, PlayerSettings.SetAutoAim);
+            var map = returnToPause != null ? GetComponent<CampaignPlayer>().Active : null;
+            var follow = map ? map.GetComponentInChildren<Hp2.Preview.StandardFollowCamera>(true) : null;
+            Toggle(437, "auto-center-camera", T("InGameMenu_0032"),
+                follow ? follow.AutoCenterCamera : PlayerSettings.AutoCenterCamera, value =>
+                {
+                    if (PlayerSettings.SetAutoCenterCamera(value) && follow) follow.SetBasiliskAutoCenter(null);
+                });
+            Toggle(489, "keyboard-look", "Прицеливание с клавиатуры", PlayerSettings.KeyboardLook,
+                PlayerSettings.SetKeyboardLook);
             Back(() => BackFromSettings(Page.Options));
         }
 

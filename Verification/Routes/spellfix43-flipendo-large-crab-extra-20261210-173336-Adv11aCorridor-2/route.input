@@ -1,0 +1,62 @@
+wait 2.20
+learn 22
+learn 13
+tp -28.216 3.232 -14.626
+wait .60
+pos
+targets firecrabLarge5
+lookat -27.738 3.150 -17.029
+wait .30
+lookat -27.738 3.150 -17.029
+wait .22
+aimhold
+wait .30
+wandstate
+aimrelease
+wait .80
+lookat -27.738 3.150 -17.029
+wait .30
+lookat -27.738 3.150 -17.029
+wait .22
+aimhold
+wait .30
+wandstate
+aimrelease
+wait .80
+wait 1.60
+targets firecrabLarge5
+shot crab-initial-onback
+lookat -27.738 3.150 -17.029
+wait .30
+lookat -27.738 3.150 -17.029
+wait .22
+aimhold
+wait .30
+wandstate
+aimrelease
+wait .58
+shot crab-repeat-1-early
+wait .40
+shot crab-repeat-1-late
+wait 1.62
+wandstate
+targets firecrabLarge5
+lookat -27.495 3.150 -18.255
+wait .30
+lookat -27.495 3.150 -18.255
+wait .22
+aimhold
+wait .30
+wandstate
+aimrelease
+wait .58
+shot crab-repeat-2-early
+wait .40
+shot crab-repeat-2-late
+wait 1.62
+wandstate
+targets firecrabLarge5
+shot crab-final-onback
+save
+wait .24
+stop

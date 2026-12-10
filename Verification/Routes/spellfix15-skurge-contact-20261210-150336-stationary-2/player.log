@@ -1,0 +1,87 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.066 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.356100 ms
+Campaign build 2026-12-10 15:02:16 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 4248 mapped surfaces, 1024x512 atlas, 323881 shadow bytes
+SmartStart SmartStart2 from Entryhall_hub at (-26.18, -1.29, 0.82)
+MOUNT limit=2.4511
+Small spiders loaded: 0 placed, 7 spawners
+Forest spiders loaded: placed=2 spawners=0 vuln=22
+Loaded campaign slot 6: Adv7SlythComRoom.unr
+Diffindo obstacles loaded: 9
+MECH MAP Adv7SlythComRoom.unr state=GState130
+MECH CMD wait .14 pos=(-96.50, 8.87, 0.82)
+MECH CMD lookat -98.935 10.0435 2.7931 pos=(-96.50, 8.83, 0.82)
+MECH LOOKAT (-98.94, 10.04, 2.79) yaw=-51.0 pitch=-3.4
+MECH CMD shot ecto-before pos=(-96.50, 8.81, 0.82)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wl6lia9x\ecto-before.png
+MECH CMD capturestep .016667 12 pos=(-96.50, 8.81, 0.82)
+MECH CMD tp -97.78 8.87 1.43 pos=(-96.50, 8.81, 0.82)
+ECTO CONTACT count=1
+MECH CMD lookat -98.935 10.0435 2.7931 pos=(-97.78, 8.87, 1.43)
+MECH LOOKAT (-98.94, 10.04, 2.79) yaw=-40.3 pitch=-7.1
+MECH CMD shot ecto-first-before pos=(-97.78, 8.85, 1.43)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wl6lia9x\ecto-first-before.png
+Harry damaged 12 (raw 10), health 29
+ECTO FLASH contacts=1 scale=-0.600
+ECTO HURT EMOTE contacts=1 cue=Har_Emotes.PC_AsG_Emote_14a
+MECH CMD wait .27 pos=(-97.78, 8.85, 1.43)
+MECH CMD health pos=(-97.78, 8.81, 1.43)
+MECH HEALTH 29
+MECH CMD shot ecto-first-flash pos=(-97.78, 8.81, 1.43)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wl6lia9x\ecto-first-flash.png
+MECH CMD wait 1 pos=(-97.78, 8.81, 1.43)
+Harry damaged 12 (raw 10), health 17
+Harry damaged 12 (raw 10), health 5
+MECH CMD shot ecto-faded pos=(-97.78, 8.81, 1.43)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wl6lia9x\ecto-faded.png
+MECH CMD wait 2.15 pos=(-97.78, 8.81, 1.43)
+Harry damaged 12 (raw 10), health 0
+BSP lighting: 4248 mapped surfaces, 1024x512 atlas, 323881 shadow bytes
+SmartStart SmartStart2 from Entryhall_hub at (-26.18, -1.29, 0.82)
+MOUNT limit=2.4511
+Small spiders loaded: 0 placed, 7 spawners
+Forest spiders loaded: placed=2 spawners=0 vuln=22
+ECTO CONTACT count=0
+Diffindo obstacles loaded: 9
+MECH WAIT health=41 pos=(-96.50, 8.85, 0.82)
+MECH CMD health pos=(-96.50, 8.61, 0.82)
+MECH HEALTH 41
+MECH CMD shot ecto-seventh-hit pos=(-96.50, 8.61, 0.82)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wl6lia9x\ecto-seventh-hit.png
+MECH CMD tp -96.50 8.87 .82 pos=(-96.50, 8.61, 0.82)
+MECH CMD wait .18 pos=(-96.50, 8.87, 0.82)
+MECH CMD save pos=(-96.50, 8.61, 0.82)
+Campaign checkpoint Adv7SlythComRoom.unr GState130
+MECH CMD stop pos=(-96.50, 8.61, 0.82)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

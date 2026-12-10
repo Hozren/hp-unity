@@ -11,6 +11,7 @@ namespace Hp2.Dialogue
         private readonly Dictionary<string, PackageExport> sounds =
             new Dictionary<string, PackageExport>(StringComparer.OrdinalIgnoreCase);
         private readonly List<AudioSource> playing = new List<AudioSource>();
+        private readonly Dictionary<AudioSource, AudioClip> clips = new Dictionary<AudioSource, AudioClip>();
         private readonly Dictionary<AudioSource, string> subtitles = new Dictionary<AudioSource, string>();
         private readonly HashSet<AudioSource> cutsceneLines = new HashSet<AudioSource>();
         private DialogueTable dialogue, bump;
@@ -18,6 +19,7 @@ namespace Hp2.Dialogue
         private GUIStyle caption;
         private string timedGameplayCaption;
         private float timedGameplayCaptionUntil;
+        private uint timedGameplayCaptionVersion;
         private Func<string> heldGameplayCaption;
         internal bool HasCutsceneSubtitle => cutsceneLines.Count > 0;
         internal const float SubtitleBorderFraction = .125f;
@@ -50,9 +52,11 @@ namespace Hp2.Dialogue
 
         public string TextFor(string id)
         {
-            if (dialogue.TryGet(id, out var line) || bump.TryGet(id, out line)) return line.Text;
-            return null;
+            return LineFor(id)?.Text;
         }
+
+        internal DialogueLine LineFor(string id) =>
+            dialogue.TryGet(id, out var line) || bump.TryGet(id, out line) ? line : null;
 
         internal bool TryStartBump(string id, out float duration)
         {
@@ -69,31 +73,45 @@ namespace Hp2.Dialogue
             return true;
         }
 
-        internal void ShowTimedCaption(string text, float duration)
+        internal uint ShowTimedCaption(string text, float duration)
         {
             timedGameplayCaption = text;
             timedGameplayCaptionUntil = Time.time + duration;
+            return ++timedGameplayCaptionVersion;
         }
 
-        public bool TryStart(string lineId, out AudioSource source, bool showSubtitle = true, bool cutscene = false)
+        internal void ClearTimedCaption(uint version)
+        {
+            if (version == timedGameplayCaptionVersion) timedGameplayCaptionUntil = 0f;
+        }
+
+        public bool TryStart(string lineId, out AudioSource source, bool showSubtitle = true, bool cutscene = false) =>
+            TryStart(lineId, out source, out _, gameObject, 1f, showSubtitle, cutscene);
+
+        internal bool TryStart(string lineId, out AudioSource source, out DialogueAudio decoded, GameObject speaker,
+            float gain, bool showSubtitle = false, bool cutscene = false)
         {
             source = null;
+            decoded = null;
             PackageExport item;
-            if (package == null || !sounds.TryGetValue(lineId, out item)) return false;
-            var audio = DialogueAudio.Read(package, item);
+            if (!speaker || package == null || !sounds.TryGetValue(lineId, out item)) return false;
+            var audio = DialogueAudio.Read(package, item, speaker != gameObject);
             var samples = new float[audio.Samples.Length];
-            for (int i = 0; i < samples.Length; i++) samples[i] = audio.Samples[i] / 32768f;
+            for (int i = 0; i < samples.Length; i++)
+                samples[i] = Mathf.Clamp(audio.Samples[i] * (gain / 32768f), -1f, 1f);
             var clip = AudioClip.Create(lineId, samples.Length / audio.Channels, audio.Channels, audio.SampleRate, false);
             if (!clip.SetData(samples, 0))
             {
                 Destroy(clip);
                 return false;
             }
-            source = gameObject.AddComponent<AudioSource>();
+            decoded = audio;
+            source = speaker.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.clip = clip;
             source.Play();
             playing.Add(source);
+            clips.Add(source, clip);
             DialogueLine line;
             if (showSubtitle && (dialogue.TryGet(lineId, out line) || bump.TryGet(lineId, out line)))
             {
@@ -108,11 +126,28 @@ namespace Hp2.Dialogue
             for (int i = playing.Count - 1; i >= 0; i--)
             {
                 var source = playing[i];
-                if (source.isPlaying || AudioListener.pause) continue;
-                subtitles.Remove(source);
-                cutsceneLines.Remove(source);
-                playing.RemoveAt(i);
-                Destroy(source.clip);
+                if (source && (source.isPlaying || AudioListener.pause)) continue;
+                ReleaseAt(i);
+            }
+        }
+
+        internal void Stop(AudioSource source)
+        {
+            int index = playing.IndexOf(source);
+            if (index >= 0) ReleaseAt(index);
+        }
+
+        private void ReleaseAt(int index)
+        {
+            var source = playing[index];
+            subtitles.Remove(source);
+            cutsceneLines.Remove(source);
+            playing.RemoveAt(index);
+            Destroy(clips[source]);
+            clips.Remove(source);
+            if (source)
+            {
+                source.Stop();
                 Destroy(source);
             }
         }
@@ -168,8 +203,7 @@ namespace Hp2.Dialogue
 
         private void OnDestroy()
         {
-            foreach (var source in playing)
-                if (source && source.clip) Destroy(source.clip);
+            for (int i = playing.Count - 1; i >= 0; i--) ReleaseAt(i);
         }
     }
 }

@@ -1,0 +1,24 @@
+wait .35
+pos
+lookat -22.3147 -.3023 -21.1853
+aimhold
+wait .42
+wandstate
+aimrelease
+wait 1.02
+wandstate
+shot before-control
+wait 6.5
+pos
+shot after-control
+lookat -22.3147 -.3023 -21.1853
+aimhold
+wait .42
+wandstate
+shot after-aim
+save
+aimrelease
+wait 7.5
+wandstate
+shot after-cast
+stop

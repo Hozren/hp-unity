@@ -701,9 +701,11 @@ namespace Hp2.Models
         }
 
         public int PlaybackVersion { get; private set; }
+        internal float? CutsceneEyeHeight { get; set; }
         internal string ActiveOneShot => looping || holdingPose ? null : playing?.Name;
 
         internal string PlayingSequence => playing?.Name;
+        internal float PlayingNormalizedPhase => playing == null ? 0f : Mathf.Clamp01(elapsed / playing.CycleSeconds);
 
         internal bool IsPlayingSequence(string name) => playing != null &&
             string.Equals(playing.Name, ResolveSequence(name), StringComparison.OrdinalIgnoreCase);
@@ -748,8 +750,40 @@ namespace Hp2.Models
         // Convert bone frames in that basis too, so attachments retain a proper rotation.
         internal static Vector3 MeshVector(MeshPoint p) => new Vector3(-p.Y, p.Z, p.X);
 
+        internal Bounds WorldPrimitiveBounds()
+        {
+            var mesh = asset.Model;
+            Vector3 a = MeshVector(mesh.BoundsMin) * .0254f;
+            Vector3 b = MeshVector(mesh.BoundsMax) * .0254f;
+            var bounds = new Bounds(transform.TransformPoint(a), Vector3.zero);
+            for (int i = 1; i < 8; i++)
+            {
+                var corner = new Vector3((i & 1) == 0 ? a.x : b.x,
+                    (i & 2) == 0 ? a.y : b.y, (i & 4) == 0 ? a.z : b.z);
+                bounds.Encapsulate(transform.TransformPoint(corner));
+            }
+            return bounds;
+        }
+
         internal static Quaternion MeshRotation(float x, float y, float z, float w) =>
             Quaternion.Inverse(new Quaternion(y, -z, -x, w));
+
+        internal bool TryGetWeaponFrame(out Pose frame)
+        {
+            frame = default;
+            var mesh = asset?.Model;
+            if (mesh == null || Bones == null || (uint)mesh.WeaponBone >= (uint)Bones.Length ||
+                !Bones[mesh.WeaponBone]) return false;
+
+            Vector3 forward = MeshVector(mesh.WeaponForward);
+            Vector3 up = MeshVector(mesh.WeaponUp);
+            if (Vector3.Cross(forward, up).sqrMagnitude < 1e-6f) return false;
+
+            var bone = Bones[mesh.WeaponBone];
+            frame = new Pose(bone.TransformPoint(MeshVector(mesh.WeaponOrigin) * .0254f),
+                bone.rotation * Quaternion.LookRotation(forward, up));
+            return true;
+        }
 
         private void Build(UnrealPackage p, PackageExport e)
         {

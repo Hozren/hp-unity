@@ -1,0 +1,98 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave114-launch-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave114-launch-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave114-launch-qa/Campaign_Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.092 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.234000 ms
+Campaign build 2026-12-10 22:40:06 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 1325 mapped surfaces, 512x512 atlas, 70698 shadow bytes
+MOUNT limit=2.4511
+Forest spiders loaded: placed=3 spawners=0 vuln=22
+Opened campaign map Adv4Greenhouse.unr in GState090
+Diffindo obstacles loaded: 12
+MECH MAP Adv4Greenhouse.unr state=GState090
+MECH CMD wait 1.2 pos=(-38.99, -8.38, 76.46)
+Scene check Adv4Greenhouse #1 start Adv4Greenhouse.unr.CutScene3 frame=165 time=0.20 state=GState090 playerCaptures=0
+Level-start cutscene Adv4Greenhouse.unr.CutScene3
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 10, cues 
+MOVER VOICE Mover4 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover4 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=0.3041
+MOVER VOICE Mover10 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover10 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=0.3041
+Gnome collected bean, held=1
+Mover Mover4 (EntryBars) reached key 1 at (-39.22, -8.94, 81.08)
+Mover Mover10 (EntryBars) reached key 1 at (-38.81, -7.32, 80.87)
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 12, cues 
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 15, cues HarryDoneIntro
+Scene check Adv4Greenhouse #1 finish Adv4Greenhouse.unr.CutScene3 frame=3274 time=4.41 state=GState090 playerCaptures=0
+MECH CMD learn 19 pos=(-39.01, -8.69, 69.93)
+MECH LEARN 19
+MECH CMD tp -34.8654 -8.6236 27.6710 pos=(-39.01, -8.69, 69.93)
+MECH CMD wait .6 pos=(-34.87, -8.62, 27.67)
+MECH WAIT health=100 pos=(-34.87, -8.62, 27.67)
+MECH CMD pos pos=(-34.87, -8.67, 27.67)
+MECH POS (-34.865, -8.667, 27.671) ground=True
+MECH CMD targets Horklumps6 pos=(-34.87, -8.67, 27.67)
+MECH TARGET Horklumps6 (-30.87, -8.90, 27.67)
+MECH CMD lookat -30.8654 -8.9010 27.6710 pos=(-34.87, -8.67, 27.67)
+MECH LOOKAT (-30.87, -8.90, 27.67) yaw=90.0 pitch=-22.2
+MECH CMD wait .25 pos=(-34.87, -8.67, 27.67)
+MECH CMD lookat -30.8654 -8.9010 27.6710 pos=(-34.87, -8.67, 27.67)
+MECH LOOKAT (-30.87, -8.90, 27.67) yaw=90.0 pitch=-22.2
+MECH CMD wait .35 pos=(-34.87, -8.67, 27.67)
+MECH CMD shot 01-whole pos=(-34.87, -8.67, 27.67)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-befy016l\01-whole.png
+MECH CMD aimhold pos=(-34.87, -8.67, 27.67)
+CURSORFX lock at (-31.31, -8.72, 27.67) rate=60
+CURSOR locked Horklumps6 at (-37.88, -6.04, 27.67) -> (0.93, -0.38, 0.00)
+MECH CMD wait .32 pos=(-34.87, -8.67, 27.67)
+MECH CMD wandstate pos=(-34.87, -8.67, 27.67)
+MECH WAND phase=Aiming lock=Horklumps6 launches=0
+MECH CURSOR mode=lock live=20 origin=(-30.865, -8.901, 27.671) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=29 origin=(-35.567, -7.396, 27.307)
+MECH CMD aimrelease pos=(-34.87, -8.67, 27.67)
+MECH CMD wait 1.20 pos=(-34.87, -8.67, 27.67)
+CURSORFX hidden
+WAND12 launch frame=4422 type=19 target=Horklumps6 spawned=True first=True hasTip=True camera=(0.9259655, -0.3776088, -0.0000005) requestedAxis=(0.9259655, -0.3776088, -0.0000005) actor=(-34.8654000, -8.6668000, 27.6710000) eyeRetry=(-34.8654000, -7.6317510, 27.6710000) socket=(-35.3185900, -7.7095060, 27.6075800) tip=(-35.4512600, -7.9229390, 28.0490600) request=(-35.1859200, -7.4960720, 27.1661000) position=(-35.1859200, -7.4960720, 27.1661000) seed=(0.9259653, -0.3776087, -0.0000005) velocity=(11.7597600, -4.7956300, -0.0000062) accel=(11.7597600, -4.7956300, -0.0000062) targetPoint=(-30.8653500, -8.9010140, 27.6709800)
+ACTOR TALK source=-15268 cue=AllDialog.PC_Hry_SpellCast_05b played replacing=False spatial=True
+WAND AUDIO type=19 effect=Magic_sfx.cast_Diffindo played=True talk=PC_Hry_SpellCast_05b spoke=True gain=0.75 radiusUU=1600
+WAND12 first frame=4423 type=19 target=Horklumps6 delta=0.0441281 origin=(-35.1859200, -7.4960720, 27.1661000) direction=(0.9327524, -0.3592809, 0.0298366) velocity=(12.3683500, -4.7640830, 0.3956354) limit=0.5851409 blocked=False seek=6.0000000 offset=(-0.2540016, 0.1035757, 0.0000210) aim=(-30.8653500, -8.9010140, 27.6709800)
+CURSOR free at (-37.88, -6.04, 27.67) -> (0.93, -0.38, 0.00)
+MECH WAIT health=100 pos=(-34.87, -8.67, 27.67)
+HORK fallover actor=Horklumps6 time=6.5009 seed=(0.0000, 0.0000, 0.0000) jitter=(-8.6682, -1.3348, -17.8748) forward=(0.7145, 0.4550, 0.5314) drift=(0.0684, 0.0000, -0.0625)
+HORK cut actor=Horklumps6 time=6.5009 head=(-30.865, -8.012, 27.671)
+HORK wall-turn actor=Horklumps6 time=6.5500 position=(-29.3614, -8.0266, 26.2954) normal=(0.0000, 0.0000, 1.0000)
+HORK rest actor=Horklumps6 time=6.8899 position=(-29.361, -8.990, 26.295)
+HORK fallover actor=Horklumps6 time=7.0502 seed=(332.9330, 53.3587, 0.0000) jitter=(6.2292, 10.9369, 3.1476) forward=(0.5275, 0.7738, -0.3507) drift=(0.0684, 0.0000, -0.0625)
+MECH CMD wandstate pos=(-34.87, -8.67, 27.67)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-30.865, -8.901, 27.671) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=44 origin=(-35.446, -7.915, 28.055)
+MECH CMD stop pos=(-34.87, -8.67, 27.67)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

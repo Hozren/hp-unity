@@ -1,0 +1,111 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave56-rail-candidate/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave56-rail-candidate/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave56-rail-candidate/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.072 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.400600 ms
+Campaign build 2026-12-10 19:02:13 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90 dollyZoom=False
+BSP lighting: 6628 mapped surfaces, 1024x512 atlas, 217504 shadow bytes
+MOUNT limit=2.4511
+Peeves rail loaded: 5 hits, projectile speed 10.16
+Loaded campaign slot 6: Ch2Skurge.unr
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+MECH MAP Ch2Skurge.unr state=GState050
+MECH CMD wait .48 pos=(-32.00, 2.77, -39.00)
+Snail orangesnail0 trail started
+Snail orangesnail1 trail started
+Snail orangesnail2 trail started
+Snail orangesnail3 trail started
+MECH CMD pos pos=(-32.00, 2.71, -39.00)
+MECH POS (-32.000, 2.712, -39.000) ground=True
+MECH CMD peeves pos=(-32.00, 2.71, -39.00)
+MECH PEEVES phase=Patrol hits=0 elapsed=0.520 yaw=73.983 target=73.983 clip=Flying position=(-32.899, 3.480, -39.258)
+MECH PEEVES RAIL target=(-35.889, 3.480, -36.044) entrance=(-30.875, 3.480, -41.433)
+MECH CMD peeveslook pos=(-32.00, 2.71, -39.00)
+MECH LOOKAT (-32.96, 3.48, -39.19) yaw=-101.0 pitch=-32.7
+MECH CMD shot rail-before pos=(-32.00, 2.71, -39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-9cn8n34b\rail-before.png
+MECH CMD aimhold pos=(-32.00, 2.71, -39.00)
+CURSORFX lock at (-31.91, 4.17, -38.98) rate=60
+CURSOR locked BossRailMove0 at (-29.31, 5.86, -38.48) -> (-0.83, -0.54, -0.16)
+MECH CMD wait .075 pos=(-32.00, 2.71, -39.00)
+MECH CMD peeveslook pos=(-32.00, 2.71, -39.00)
+MECH LOOKAT (-33.55, 3.48, -38.56) yaw=-74.1 pitch=-21.4
+MECH CMD wait .12 pos=(-32.00, 2.71, -39.00)
+MECH CMD wandstate pos=(-32.00, 2.71, -39.00)
+MECH WAND phase=Aiming lock=BossRailMove0 launches=0
+MECH CURSOR mode=lock live=16 origin=(-34.131, 3.480, -37.933) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=24 origin=(-31.523, 4.060, -39.048)
+MECH CMD shot rail-lock pos=(-32.00, 2.71, -39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-9cn8n34b\rail-lock.png
+MECH CMD aimrelease pos=(-32.00, 2.71, -39.00)
+MECH CMD wait .28 pos=(-32.00, 2.71, -39.00)
+CURSORFX hidden
+ACTOR TALK source=-32722 cue=AllDialog.PC_Hry_SpellCast_04b played replacing=False spatial=True
+WAND AUDIO type=20 effect=Magic_sfx.cast_Skurge played=True talk=PC_Hry_SpellCast_04b spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-29.09, 5.29, -39.83) -> (-0.90, -0.36, 0.25)
+MECH CMD peeves pos=(-32.00, 2.71, -39.00)
+MECH PEEVES phase=Patrol hits=0 elapsed=1.203 yaw=125.924 target=125.924 clip=Flying position=(-35.495, 3.480, -36.468)
+MECH PEEVES RAIL target=(-35.889, 3.480, -36.044) entrance=(-30.875, 3.480, -41.433)
+MECH CMD peevesaudio pos=(-32.00, 2.71, -39.00)
+MECH CMD wait .24 pos=(-32.00, 2.71, -39.00)
+MECH CMD peeves pos=(-32.00, 2.71, -39.00)
+MECH PEEVES phase=Prepare hits=0 elapsed=0.167 yaw=127.048 target=127.048 clip=prefly position=(-35.827, 3.480, -36.111)
+MECH PEEVES RAIL target=(-35.889, 3.480, -36.044) entrance=(-30.875, 3.480, -41.433)
+MECH CMD peevesaudio pos=(-32.00, 2.71, -39.00)
+MECH CMD shot rail-impact pos=(-32.00, 2.71, -39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-9cn8n34b\rail-impact.png
+MECH CMD wait .34 pos=(-32.00, 2.71, -39.00)
+ACTOR TALK source=-32794 cue=AllDialog.peeves_ow02 played replacing=False spatial=True
+ACTOR TALK source=-32794 cue=AllDialog.peeves_ow_long played replacing=True spatial=True
+MECH CMD peeves pos=(-32.00, 2.71, -39.00)
+MECH PEEVES phase=Hit hits=1 elapsed=0.367 yaw=307.048 target=127.048 clip=prefly position=(-34.653, 6.012, -36.998)
+MECH PEEVES RAIL target=(-35.889, 3.480, -36.044) entrance=(-30.875, 3.480, -41.433)
+MECH CMD peevesaudio pos=(-32.00, 2.71, -39.00)
+MECH PEEVES AUDIO cue=peeves_ow_long source=-32794 owner=BossRailMove0 spatial=1.000 pitch=1.03779 minUU=175.00 maxUU=700.00 position=(-34.50125, 5.98956, -37.11187) bossPosition=(-34.50125, 5.98956, -37.11187)
+MECH CMD wandstate pos=(-32.00, 2.71, -39.00)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-35.040, 3.480, -36.957) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.117 motion=Idle
+MECH WAND TIP emits=False live=42 origin=(-31.551, 3.468, -39.536)
+MECH CMD save pos=(-32.00, 2.71, -39.00)
+Campaign checkpoint Ch2Skurge.unr GState050
+MECH CMD wait .10 pos=(-32.00, 2.71, -39.00)
+MECH WAIT health=82 pos=(-32.00, 2.71, -39.00)
+MECH CMD stop pos=(-32.00, 2.71, -39.00)
+Snail orangesnail0 trail disabled; cause=disabled cleared=8
+Snail orangesnail1 trail disabled; cause=disabled cleared=1
+Snail orangesnail2 trail disabled; cause=disabled cleared=4
+Snail orangesnail3 trail disabled; cause=disabled cleared=6
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

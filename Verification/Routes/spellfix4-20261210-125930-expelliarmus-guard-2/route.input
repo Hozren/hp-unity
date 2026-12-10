@@ -1,0 +1,24 @@
+wait .8
+trigger DuelTrigger
+wait .3
+duelselect 3
+duelstate
+shot selected
+aimhold
+wait .28
+duelselect 1
+duelstate
+duelselect 3
+aimrelease
+duelstate
+shot empty-guard
+wait .18
+duelselect 1
+aimhold
+wait .10
+aimrelease
+duelstate
+wait .85
+duelstate
+shot guard-ended
+stop

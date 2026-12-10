@@ -20,6 +20,7 @@ namespace Hp2.Models
         {
             public bool Hidden, PawnStateGate, Pawn, WizardCard, UseAuthoredMeshPivot;
             public float DrawScale, CollisionRadius;
+            internal float? EyeHeight;
             public string AnimSequence;
             public float? AnimFrame, AnimRate;
             public bool AnimLoop;
@@ -135,6 +136,7 @@ namespace Hp2.Models
             if (TaggedDefaults.TryName(package, cls, "EventName", out var alarmEvent)) parent.AlarmEvent = alarmEvent;
             const float unit = .0254f;
             if (TaggedDefaults.TryFloat(package, cls, "CollisionRadius", out float radius)) parent.CollisionRadius = radius * unit;
+            if (TaggedDefaults.TryFloat(package, cls, "EyeHeight", out float eyeHeight)) parent.EyeHeight = eyeHeight * unit;
             if (TaggedDefaults.TryFloat(package, cls, "CollisionHeight", out float halfHeight))
                 parent.CollisionHeight = halfHeight * unit;
             if (TaggedDefaults.TryFloat(package, cls, "SavedPrePivotZ", out float stairOffset))

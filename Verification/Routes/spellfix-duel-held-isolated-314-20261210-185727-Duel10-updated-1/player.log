@@ -1,0 +1,403 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/duel314-held-test-20261210-185710/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/duel314-held-test-20261210-185710/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/duel314-held-test-20261210-185710/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.076 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.348200 ms
+Campaign build 2026-12-10 18:57:27 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90 dollyZoom=False
+BSP lighting: 245 mapped surfaces, 256x256 atlas, 34688 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Duel10.unr in GState000
+MECH MAP Duel10.unr state=GState000
+MECH CMD wait .72 pos=(-21.05, -8.37, 45.13)
+MECH CMD trigger DuelTrigger pos=(-21.05, -8.67, 45.13)
+Duel camera started, horizontal FOV 50, distance 5.08
+Duel started: intellect=1, charge=1, speeds=12.7/10.16, saved health=100, Harry=(-21.05, -8.67, 45.13), opponent=(-21.21, -8.53, 57.94)
+MECH TRIGGER DuelTrigger
+Duel selection glow: spell=1 frame=46 instance=-26298
+MECH CMD tp -21.0974 -7.0358 39.0127 pos=(-21.05, -8.67, 45.13)
+MECH CMD lookat -21.2068 -8.5344 57.9426 pos=(-21.10, -7.04, 39.01)
+MECH LOOKAT (-21.21, -8.53, 57.94) yaw=-0.3 pitch=-7.9
+MECH CMD wait .20 pos=(-21.10, -7.04, 39.01)
+MECH CMD duelstate pos=(-21.10, -7.04, 39.01)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.097, -7.041, 39.013)
+MECH CMD shot before pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\before.png
+MECH CMD shot mim-down pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\mim-down.png
+MECH CMD duelkeys 2 pos=(-21.10, -7.04, 39.01)
+MECH DUEL INPUT mask=2 previous=0 frame=65 focused=True
+Duel spell selection: spell=2 direct=True frame=65 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=65 instance=-26358
+MECH CMD wait .36 pos=(-21.10, -7.04, 39.01)
+Duel spell selection: spell=2 direct=True frame=66 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=66 instance=-26366
+Duel spell selection: spell=2 direct=True frame=67 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=67 instance=-26374
+Duel spell selection: spell=2 direct=True frame=68 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=68 instance=-26382
+Duel spell selection: spell=2 direct=True frame=69 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=69 instance=-26390
+Duel spell selection: spell=2 direct=True frame=70 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=70 instance=-26398
+Duel spell selection: spell=2 direct=True frame=71 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=71 instance=-26406
+Duel spell selection: spell=2 direct=True frame=72 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=72 instance=-26414
+Duel spell selection: spell=2 direct=True frame=73 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=73 instance=-26422
+Duel spell selection: spell=2 direct=True frame=74 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=74 instance=-26430
+Duel spell selection: spell=2 direct=True frame=75 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=75 instance=-26438
+Duel spell selection: spell=2 direct=True frame=76 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=76 instance=-26446
+Duel spell selection: spell=2 direct=True frame=77 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=77 instance=-26454
+Duel spell selection: spell=2 direct=True frame=78 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=78 instance=-26462
+Duel spell selection: spell=2 direct=True frame=79 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=79 instance=-26470
+Duel spell selection: spell=2 direct=True frame=80 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=80 instance=-26478
+Duel spell selection: spell=2 direct=True frame=81 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=81 instance=-26486
+Duel spell selection: spell=2 direct=True frame=82 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=82 instance=-26494
+Duel spell selection: spell=2 direct=True frame=83 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=83 instance=-26502
+Duel spell selection: spell=2 direct=True frame=84 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=84 instance=-26510
+Duel spell selection: spell=2 direct=True frame=85 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=85 instance=-26518
+Duel spell selection: spell=2 direct=True frame=86 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=86 instance=-26526
+Duel spell selection: spell=2 direct=True frame=87 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=87 instance=-26534
+Duel spell selection: spell=2 direct=True frame=88 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=88 instance=-26542
+MECH CMD duelstate pos=(-21.10, -7.04, 39.01)
+MECH DUEL spell=2 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.097, -7.041, 39.013)
+Duel spell selection: spell=2 direct=True frame=89 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=89 instance=-26550
+MECH CMD shot mim-stable pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\mim-stable.png
+Duel spell selection: spell=2 direct=True frame=90 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=90 instance=-26558
+MECH CMD duelkeys 0 pos=(-21.10, -7.04, 39.01)
+MECH DUEL INPUT mask=0 previous=2 frame=91 focused=True
+MECH CMD wait .13 pos=(-21.10, -7.04, 39.01)
+MECH CMD aimhold pos=(-21.10, -7.04, 39.01)
+Duel selection glow: spell=2 frame=101 instance=-26570
+MECH CMD wait .32 pos=(-21.10, -7.04, 39.01)
+MECH WAIT health=100 pos=(-21.10, -7.04, 39.01)
+MECH CMD duelstate pos=(-21.10, -7.04, 39.01)
+MECH DUEL spell=2 charge=0.367 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=False charging=True castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.097, -7.041, 39.013)
+MECH CMD shot charged-before-key pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\charged-before-key.png
+MECH CMD shot ric-down pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\ric-down.png
+MECH CMD duelkeys 1 pos=(-21.10, -7.04, 39.01)
+MECH DUEL INPUT mask=1 previous=0 frame=126 focused=True
+MECH CMD wait .29 pos=(-21.10, -7.04, 39.01)
+MECH CMD duelstate pos=(-21.10, -7.04, 39.01)
+MECH DUEL spell=2 charge=0.750 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=False charging=True castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.097, -7.041, 39.013)
+MECH CMD shot charged-with-key pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\charged-with-key.png
+MECH CMD shot charge-release-boundary pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\charge-release-boundary.png
+MECH CMD aimrelease pos=(-21.10, -7.04, 39.01)
+Duel shot Harry 26 charge=0.80
+Duel spell selection: spell=1 direct=True frame=149 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=149 instance=-26588
+MECH CMD wait .32 pos=(-21.10, -7.04, 39.01)
+Duel spell selection: spell=1 direct=True frame=150 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=150 instance=-26596
+Duel spell selection: spell=1 direct=True frame=151 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=151 instance=-26618
+Duel spell selection: spell=1 direct=True frame=152 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=152 instance=-26626
+Duel spell selection: spell=1 direct=True frame=153 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=153 instance=-26634
+Duel spell selection: spell=1 direct=True frame=154 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=154 instance=-26642
+Duel spell selection: spell=1 direct=True frame=155 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=155 instance=-26650
+Duel spell selection: spell=1 direct=True frame=156 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=156 instance=-26658
+Duel spell selection: spell=1 direct=True frame=157 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=157 instance=-26666
+Duel spell selection: spell=1 direct=True frame=158 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=158 instance=-26674
+Duel spell selection: spell=1 direct=True frame=159 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=159 instance=-26682
+Duel spell selection: spell=1 direct=True frame=160 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=160 instance=-26690
+Duel spell selection: spell=1 direct=True frame=161 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=161 instance=-26698
+Duel spell selection: spell=1 direct=True frame=162 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=162 instance=-26706
+Duel spell selection: spell=1 direct=True frame=163 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=163 instance=-26714
+Duel spell selection: spell=1 direct=True frame=164 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=164 instance=-26722
+Duel spell selection: spell=1 direct=True frame=165 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=165 instance=-26730
+Duel spell selection: spell=1 direct=True frame=166 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=166 instance=-26738
+Duel spell selection: spell=1 direct=True frame=167 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=167 instance=-26746
+Duel spell selection: spell=1 direct=True frame=168 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=168 instance=-26754
+Duel spell selection: spell=1 direct=True frame=169 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=169 instance=-26762
+Duel spell selection: spell=1 direct=True frame=170 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=170 instance=-26770
+MECH CMD duelstate pos=(-21.10, -7.04, 39.01)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=True charging=False castHeld=False launches=1 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.097, -7.041, 39.013)
+Duel spell selection: spell=1 direct=True frame=171 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=171 instance=-26778
+MECH CMD shot released-with-key pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\released-with-key.png
+Duel spell selection: spell=1 direct=True frame=172 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=172 instance=-26786
+MECH CMD duelkeys 0 pos=(-21.10, -7.04, 39.01)
+MECH DUEL INPUT mask=0 previous=1 frame=173 focused=True
+MECH CMD wait .12 pos=(-21.10, -7.04, 39.01)
+MECH CMD shot priority-down pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\priority-down.png
+MECH CMD duelkeys 6 pos=(-21.10, -7.04, 39.01)
+MECH DUEL INPUT mask=6 previous=0 frame=184 focused=True
+Duel spell selection: spell=2 direct=True frame=184 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=184 instance=-26794
+MECH CMD wait .30 pos=(-21.10, -7.04, 39.01)
+Duel spell selection: spell=2 direct=True frame=185 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=185 instance=-26802
+Duel spell selection: spell=2 direct=True frame=186 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=186 instance=-26810
+Duel spell selection: spell=2 direct=True frame=187 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=187 instance=-26818
+Duel spell selection: spell=2 direct=True frame=188 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=188 instance=-26826
+Duel spell selection: spell=2 direct=True frame=189 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=189 instance=-26834
+Duel spell selection: spell=2 direct=True frame=190 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=190 instance=-26842
+Duel spell selection: spell=2 direct=True frame=191 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=191 instance=-26850
+Duel spell selection: spell=2 direct=True frame=192 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=192 instance=-26858
+Duel spell selection: spell=2 direct=True frame=193 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=193 instance=-26866
+Duel spell selection: spell=2 direct=True frame=194 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=194 instance=-26874
+Duel spell selection: spell=2 direct=True frame=195 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=195 instance=-26882
+Duel spell selection: spell=2 direct=True frame=196 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=196 instance=-26890
+Duel spell selection: spell=2 direct=True frame=197 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=197 instance=-26898
+Duel spell selection: spell=2 direct=True frame=198 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=198 instance=-26906
+Duel spell selection: spell=2 direct=True frame=199 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=199 instance=-26914
+Duel spell selection: spell=2 direct=True frame=200 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=200 instance=-26922
+Duel spell selection: spell=2 direct=True frame=201 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=201 instance=-26930
+Duel spell selection: spell=2 direct=True frame=202 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=202 instance=-26938
+Duel spell selection: spell=2 direct=True frame=203 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=203 instance=-26946
+MECH CMD duelstate pos=(-21.10, -7.04, 39.01)
+MECH DUEL spell=2 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=True charging=False castHeld=False launches=1 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.097, -7.041, 39.013)
+Duel spell selection: spell=2 direct=True frame=204 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=204 instance=-26954
+MECH CMD shot priority-stable pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\priority-stable.png
+Duel spell selection: spell=2 direct=True frame=205 cue=Dueling_switch2MIM played=True
+Duel selection glow: spell=2 frame=205 instance=-26962
+MECH CMD duelkeys 0 pos=(-21.10, -7.04, 39.01)
+MECH DUEL INPUT mask=0 previous=6 frame=206 focused=True
+MECH CMD wait .11 pos=(-21.10, -7.04, 39.01)
+MECH CMD shot cycle-down pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\cycle-down.png
+MECH CMD duelkeys 9 pos=(-21.10, -7.04, 39.01)
+MECH DUEL INPUT mask=9 previous=0 frame=216 focused=True
+MECH CMD wait .31 pos=(-21.10, -7.04, 39.01)
+MECH CMD duelstate pos=(-21.10, -7.04, 39.01)
+MECH DUEL spell=2 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=False charging=False castHeld=False launches=1 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=True waiting=False moving=True rival=(-21.207, -8.534, 56.925) harry=(-21.097, -7.041, 39.013)
+MECH CMD shot cycle-held pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\cycle-held.png
+MECH CMD shot cycle-up pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\cycle-up.png
+MECH CMD duelkeys 1 pos=(-21.10, -7.04, 39.01)
+MECH DUEL INPUT mask=1 previous=9 frame=240 focused=True
+Duel spell selection: spell=3 direct=False frame=240 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=240 instance=-26972
+MECH CMD wait .30 pos=(-21.10, -7.04, 39.01)
+MECH WAIT health=100 pos=(-21.10, -7.04, 39.01)
+Duel spell selection: spell=1 direct=True frame=241 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=241 instance=-26982
+Duel spell selection: spell=1 direct=True frame=242 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=242 instance=-26994
+Duel spell selection: spell=1 direct=True frame=243 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=243 instance=-27002
+Duel spell selection: spell=1 direct=True frame=244 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=244 instance=-27010
+Duel spell selection: spell=1 direct=True frame=245 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=245 instance=-27018
+Duel spell selection: spell=1 direct=True frame=246 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=246 instance=-27026
+Duel spell selection: spell=1 direct=True frame=247 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=247 instance=-27034
+Duel spell selection: spell=1 direct=True frame=248 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=248 instance=-27042
+Duel spell reflected by opponent: spell=26, charge=1.220, speed=13.970, direction=(0.012, 0.021, -1.000), lifetime=8.000
+Duel spell selection: spell=1 direct=True frame=249 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=249 instance=-27066
+Duel spell selection: spell=1 direct=True frame=250 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=250 instance=-27074
+Duel spell selection: spell=1 direct=True frame=251 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=251 instance=-27082
+Duel spell selection: spell=1 direct=True frame=252 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=252 instance=-27090
+Duel spell selection: spell=1 direct=True frame=253 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=253 instance=-27098
+Duel spell selection: spell=1 direct=True frame=254 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=254 instance=-27106
+Duel spell selection: spell=1 direct=True frame=255 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=255 instance=-27114
+Duel spell selection: spell=1 direct=True frame=256 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=256 instance=-27122
+Duel spell selection: spell=1 direct=True frame=257 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=257 instance=-27130
+Duel spell selection: spell=1 direct=True frame=258 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=258 instance=-27138
+Duel spell selection: spell=1 direct=True frame=259 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=259 instance=-27146
+MECH CMD duelstate pos=(-21.10, -7.04, 39.01)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Reflect rivalFlash=True casting=False charging=False castHeld=False launches=1 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=True waiting=False moving=False rival=(-21.207, -8.534, 56.588) harry=(-21.097, -7.041, 39.013)
+Duel spell selection: spell=1 direct=True frame=260 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=260 instance=-27154
+MECH CMD shot cycle-released pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\cycle-released.png
+Duel spell selection: spell=1 direct=True frame=261 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=261 instance=-27162
+MECH CMD duelkeys 0 pos=(-21.10, -7.04, 39.01)
+MECH DUEL INPUT mask=0 previous=1 frame=262 focused=True
+MECH CMD wait .10 pos=(-21.10, -7.04, 39.01)
+MECH CMD shot exp-down pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\exp-down.png
+MECH CMD duelkeys 4 pos=(-21.10, -7.04, 39.01)
+MECH DUEL INPUT mask=4 previous=0 frame=271 focused=True
+Duel spell selection: spell=3 direct=True frame=271 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=271 instance=-27170
+MECH CMD wait .25 pos=(-21.10, -7.04, 39.01)
+Duel spell selection: spell=3 direct=True frame=272 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=272 instance=-27180
+Duel spell selection: spell=3 direct=True frame=273 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=273 instance=-27190
+Duel spell selection: spell=3 direct=True frame=274 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=274 instance=-27200
+Duel spell selection: spell=3 direct=True frame=275 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=275 instance=-27210
+Duel spell selection: spell=3 direct=True frame=276 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=276 instance=-27220
+Duel spell selection: spell=3 direct=True frame=277 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=277 instance=-27230
+Duel spell selection: spell=3 direct=True frame=278 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=278 instance=-27240
+Duel spell selection: spell=3 direct=True frame=279 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=279 instance=-27250
+Duel spell selection: spell=3 direct=True frame=280 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=280 instance=-27260
+Duel spell selection: spell=3 direct=True frame=281 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=281 instance=-27270
+Duel spell selection: spell=3 direct=True frame=282 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=282 instance=-27280
+Duel spell selection: spell=3 direct=True frame=283 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=283 instance=-27290
+Duel spell selection: spell=3 direct=True frame=284 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=284 instance=-27300
+Duel spell selection: spell=3 direct=True frame=285 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=285 instance=-27310
+Duel spell selection: spell=3 direct=True frame=286 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=286 instance=-27320
+Duel spell selection: spell=3 direct=True frame=287 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=287 instance=-27330
+MECH CMD duelstate pos=(-21.10, -7.04, 39.01)
+MECH DUEL spell=3 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Reflect rivalFlash=True casting=False charging=False castHeld=False launches=1 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=True waiting=False moving=False rival=(-21.207, -8.534, 56.588) harry=(-21.097, -7.041, 39.013)
+Duel spell selection: spell=3 direct=True frame=288 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=288 instance=-27340
+MECH CMD shot exp-stable pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\exp-stable.png
+Duel spell selection: spell=3 direct=True frame=289 cue=Dueling_switch2EXP played=True
+Duel selection glow: spell=3 frame=289 instance=-27350
+MECH CMD duelkeys 0 pos=(-21.10, -7.04, 39.01)
+MECH DUEL INPUT mask=0 previous=4 frame=290 focused=True
+MECH CMD wait .12 pos=(-21.10, -7.04, 39.01)
+MECH CMD shot right-down pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\right-down.png
+MECH CMD duelkeys 16 pos=(-21.10, -7.04, 39.01)
+MECH DUEL INPUT mask=16 previous=0 frame=301 focused=True
+MECH CMD wait .24 pos=(-21.10, -7.04, 39.01)
+MECH CMD duelstate pos=(-21.10, -7.04, 39.01)
+MECH DUEL spell=3 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Reflect rivalFlash=False casting=False charging=False castHeld=False launches=1 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=True waiting=False moving=False rival=(-21.207, -8.534, 56.588) harry=(-21.097, -7.041, 39.013)
+MECH CMD shot right-held pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\right-held.png
+MECH CMD shot right-up pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\right-up.png
+MECH CMD duelkeys 0 pos=(-21.10, -7.04, 39.01)
+MECH DUEL INPUT mask=0 previous=16 frame=321 focused=True
+Duel spell selection: spell=1 direct=False frame=321 cue=Dueling_switch2RIC played=True
+Duel selection glow: spell=1 frame=321 instance=-27360
+MECH CMD wait .19 pos=(-21.10, -7.04, 39.01)
+Duel Mimblewimble outcome target=Harry charge=1.220 cue=Dueling_MIM_self_damage
+Duel impact 26: Harry=94, opponent=100, damage=6
+MECH CMD duelstate pos=(-21.10, -7.04, 39.01)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=True flash=0.000 trackedShields=0 rivalAction=Reflect rivalFlash=False casting=False charging=False castHeld=False launches=1 stunRemaining=3.800 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=False clear=True waiting=False moving=False rival=(-21.207, -8.534, 56.588) harry=(-21.097, -7.041, 39.013)
+MECH CMD shot right-released pos=(-21.10, -7.04, 39.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ljidny73\right-released.png
+MECH CMD wait .12 pos=(-21.10, -7.04, 39.01)
+MECH CMD stop pos=(-21.10, -7.04, 39.01)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

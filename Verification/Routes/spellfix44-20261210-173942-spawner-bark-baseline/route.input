@@ -1,0 +1,26 @@
+wait .70
+targets BarkSpawn4
+tp -71.5312 -11.4548 -17.8830
+wait .50
+pos
+lookat -76.5311 -12.5120 -17.8830
+wait .25
+shot bark-before
+aimhold
+wait .45
+wandstate
+shot bark-locked
+aimrelease
+wait .15
+shot bark-cast
+wait .18
+shot bark-break
+wait .14
+shot bark-release
+wait .25
+shot bark-followthrough
+wait 1.30
+wandstate
+save
+wait .25
+stop

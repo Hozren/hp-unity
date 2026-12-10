@@ -1,0 +1,24 @@
+wait .7
+learn 13
+tp -26.3787 -.9525 -21.1853
+wait .4
+lookat -22.3147 -.3023 -21.1853
+aimhold
+wait .35
+wandstate
+shot before-enable
+aimrelease
+wait .8
+wandstate
+trigger SBTrigger1
+tp -26.3787 -.9525 -21.1853
+wait .4
+lookat -22.3147 -.3023 -21.1853
+aimhold
+wait .35
+wandstate
+shot after-enable
+aimrelease
+wait 1
+wandstate
+stop

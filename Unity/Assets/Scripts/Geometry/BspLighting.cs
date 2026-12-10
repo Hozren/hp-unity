@@ -13,9 +13,21 @@ namespace Hp2.Geometry
         private readonly BspWorld world;
         private readonly RectInt[] tiles;
         private readonly Texture2D atlas;
+        private readonly Texture2D directAtlas;
+        private readonly Color[] zoneAmbient;
+        private readonly Dictionary<int, MapTriggerLights.Light> triggerLights = new Dictionary<int, MapTriggerLights.Light>();
+        private readonly Dictionary<int, byte> triggerBrightness = new Dictionary<int, byte>();
+        private readonly Dictionary<int, List<int>> triggerTiles = new Dictionary<int, List<int>>();
+        private readonly HashSet<int> dirtyTiles = new HashSet<int>();
+        private Action<int> updateTile;
+        private Color32[] updatePixels;
+        private Color32[] updateDirectPixels;
         internal Texture2D Atlas => atlas;
 
         public BspLighting(UnrealPackage package, BspWorld bsp, int disabledLight = 0)
+            : this(package, bsp, null, disabledLight) { }
+
+        internal BspLighting(UnrealPackage package, BspWorld bsp, MapTriggerLights eventLights, int disabledLight = 0)
         {
             world = bsp;
             var maps = world.LightMaps;
@@ -23,15 +35,24 @@ namespace Hp2.Geometry
             var settings = new MapLightSettings(package);
             var actors = new Dictionary<int, ActorProperties>();
             foreach (int reference in world.LightActors.Concat(world.ZoneActors).Distinct())
-                if (reference > 0 && reference != disabledLight) actors.Add(reference, settings.Read(package.Exports[reference - 1]));
+            {
+                if (reference <= 0 || reference == disabledLight) continue;
+                var actor = package.Exports[reference - 1];
+                actors.Add(reference, settings.Read(actor));
+                var trigger = eventLights ? eventLights.Find(actor) : null;
+                if (trigger == null) continue;
+                triggerLights.Add(reference, trigger);
+                triggerBrightness.Add(reference, trigger.Brightness);
+                triggerTiles.Add(reference, new List<int>());
+            }
             var level = Array.Find(package.Exports, e => package.ClassName(e) == "LevelInfo");
             var levelProperties = level != null ? settings.Read(level) : new ActorProperties();
-            var ambient = new Color[world.ZoneActors.Length];
-            for (int i = 0; i < ambient.Length; i++)
+            zoneAmbient = new Color[world.ZoneActors.Length];
+            for (int i = 0; i < zoneAmbient.Length; i++)
             {
                 ActorProperties zone;
                 if (!actors.TryGetValue(world.ZoneActors[i], out zone)) zone = levelProperties;
-                ambient[i] = LightPalette.Color(zone.AmbientHue, zone.AmbientSaturation, zone.AmbientBrightness) * .5f;
+                zoneAmbient[i] = LightPalette.Color(zone.AmbientHue, zone.AmbientSaturation, zone.AmbientBrightness);
             }
 
             int area = 4, widest = 2;
@@ -58,6 +79,9 @@ namespace Hp2.Geometry
             foreach (int i in ordered)
             {
                 var map = maps[i];
+                if (triggerTiles.Count > 0)
+                    for (int j = map.FirstLight; j >= 0 && j < world.LightActors.Length && world.LightActors[j] != 0; j++)
+                        if (triggerTiles.TryGetValue(world.LightActors[j], out var affected)) affected.Add(i);
                 if (x + map.Width + 2 > width) { x = 0; y += row; row = 0; }
                 tiles[i] = new RectInt(x + 1, y + 1, map.Width, map.Height);
                 x += map.Width + 2;
@@ -66,28 +90,78 @@ namespace Hp2.Geometry
             int height = Mathf.NextPowerOfTwo(y + row);
             var pixels = new Color32[width * height];
             pixels[0] = new Color32(128, 128, 128, 255);
+            // Keep the existing combined atlas for brush seams. BSP draw surfaces
+            // sample the separate packed direct lightmap and submit zone ambient per node.
+            var directPixels = ordered.Length > 0 ? new Color32[pixels.Length] : null;
             void BakeTile(int index)
             {
                 int zone = zones[index];
-                Bake(index, bsp.Surfaces[surfaces[index]], (uint)zone < ambient.Length ? ambient[zone] : Color.black,
-                     actors, levelProperties.LevelBrightness, pixels, width);
+                Bake(index, bsp.Surfaces[surfaces[index]], Ambient(zone) * .5f,
+                     actors, levelProperties.LevelBrightness, pixels, directPixels, width);
             }
 #if UNITY_WEBGL && !UNITY_EDITOR
             foreach (int index in ordered) BakeTile(index);
 #else
             Parallel.ForEach(ordered, BakeTile);
 #endif
-            atlas = new Texture2D(width, height, TextureFormat.RGBA32, false, true)
-                { name = "BSP lightmap", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
-            atlas.SetPixels32(pixels);
-            atlas.Apply(false, true);
+            bool animated = triggerTiles.Values.Any(indices => indices.Count > 0);
+            atlas = CreateAtlas("BSP lightmap", width, height, pixels, animated);
+            if (directPixels != null)
+                directAtlas = CreateAtlas("BSP direct lightmap", width, height, directPixels, animated);
+            if (animated)
+            {
+                updateTile = BakeTile;
+                updatePixels = pixels;
+                updateDirectPixels = directPixels;
+            }
             Debug.Log($"BSP lighting: {ordered.Length} mapped surfaces, {width}x{height} atlas, {world.LightBits.Length} shadow bytes");
         }
+
+        private static Texture2D CreateAtlas(string name, int width, int height, Color32[] pixels, bool animated)
+        {
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false, true)
+                { name = name, filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            texture.SetPixels32(pixels);
+            texture.Apply(false, !animated);
+            return texture;
+        }
+
+        internal void RefreshTriggerLights()
+        {
+            if (updateTile == null) return;
+            foreach (var pair in triggerLights)
+            {
+                byte brightness = pair.Value.Brightness;
+                if (triggerBrightness[pair.Key] == brightness) continue;
+                triggerBrightness[pair.Key] = brightness;
+                dirtyTiles.UnionWith(triggerTiles[pair.Key]);
+            }
+            if (dirtyTiles.Count == 0) return;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            foreach (int index in dirtyTiles) updateTile(index);
+#else
+            Parallel.ForEach(dirtyTiles, updateTile);
+#endif
+            dirtyTiles.Clear();
+            atlas.SetPixels32(updatePixels);
+            atlas.Apply(false, false);
+            if (directAtlas)
+            {
+                directAtlas.SetPixels32(updateDirectPixels);
+                directAtlas.Apply(false, false);
+            }
+        }
+
+        internal Color Ambient(int zone) =>
+            (uint)zone < zoneAmbient.Length ? zoneAmbient[zone] : Color.black;
+
+        internal bool HasMappedTile(int index) =>
+            (uint)index < tiles.Length && tiles[index].width > 0;
 
         private static Vector3 Axis(BspVector v) => new Vector3(v.Y, v.Z, v.X);
 
         private void Bake(int index, BspSurface surface, Color ambient, Dictionary<int, ActorProperties> actors,
-            float levelBrightness, Color32[] pixels, int atlasWidth)
+            float levelBrightness, Color32[] pixels, Color32[] directPixels, int atlasWidth)
         {
             var map = world.LightMaps[index];
             var normal = Axis(world.Vectors[surface.Normal]).normalized;
@@ -102,23 +176,28 @@ namespace Hp2.Geometry
             du *= map.ScaleU;
             dv *= map.ScaleV;
             var samples = new Color[map.Width * map.Height];
+            var directSamples = directPixels != null && ambient.maxColorComponent > 0f ? new Color[samples.Length] : null;
             for (int i = 0; i < samples.Length; i++) samples[i] = ambient;
             int stride = (map.Width + 7) / 8;
             for (int i = map.FirstLight, offset = map.Offset; i >= 0 && i < world.LightActors.Length && world.LightActors[i] != 0;
                 i++, offset += stride * map.Height)
             {
-                ActorProperties light;
-                if (!actors.TryGetValue(world.LightActors[i], out light) || light.LightType == 0 || light.Brightness == 0 || light.Radius == 0) continue;
+                int reference = world.LightActors[i];
+                if (!actors.TryGetValue(reference, out var light) || light.LightType == 0 || light.Radius == 0) continue;
+                bool isTrigger = triggerBrightness.TryGetValue(reference, out byte currentBrightness);
+                byte brightness = isTrigger ? currentBrightness : light.Brightness;
+                if (brightness == 0) continue;
                 if (offset < 0 || offset + stride * map.Height > world.LightBits.Length) break;
                 float radius = light.Radius * 25f;
                 Vector3 pos = light.Position / .0254f;
                 int source = light.LightEffect == 13 ? 2 : light.LightSource;
                 float incidence = source == 0 ? Mathf.Abs(Vector3.Dot(pos - basePoint, normal)) / radius
                     : source == 1 ? Mathf.Max(0, -Vector3.Dot(light.Rotation * Vector3.forward, normal)) : 1f;
-                float factor = incidence / Mathf.Max(1f / 256f, 1f - light.LightRadiusInner / 256f);
+                float radiusInner = isTrigger ? triggerLights[reference].RadiusInner : light.LightRadiusInner;
+                float factor = incidence / Mathf.Max(1f / 256f, 1f - radiusInner / 256f);
                 bool spot = light.LightEffect == 8 || light.LightEffect == 12;
                 var direction = light.Rotation * Vector3.forward;
-                var color = LightPalette.Color(light.Hue, light.Saturation, 255) * (light.Brightness / 255f * levelBrightness);
+                var color = LightPalette.Color(light.Hue, light.Saturation, 255) * (brightness / 255f * levelBrightness);
                 for (int y = 0; y < map.Height; y++)
                 {
                     Vector3 delta = origin + y * dv - pos;
@@ -138,15 +217,33 @@ namespace Hp2.Geometry
                         }
                         amount *= Shadow(offset, stride, map.Width, map.Height, x, y);
                         int sample = x + y * map.Width;
-                        var total = samples[sample] + color * (light.DarkLight ? -amount : amount);
-                        samples[sample] = new Color(Mathf.Clamp01(total.r), Mathf.Clamp01(total.g), Mathf.Clamp01(total.b));
+                        var contribution = color * (light.DarkLight ? -amount : amount);
+                        samples[sample] = AddLight(samples[sample], contribution);
+                        if (directSamples != null) directSamples[sample] = AddLight(directSamples[sample], contribution);
                     }
                 }
             }
             var rect = tiles[index];
             for (int y = -1; y <= map.Height; y++)
                 for (int x = -1; x <= map.Width; x++)
-                    pixels[(rect.y + y) * atlasWidth + rect.x + x] = samples[Mathf.Clamp(y, 0, map.Height - 1) * map.Width + Mathf.Clamp(x, 0, map.Width - 1)];
+                {
+                    int texel = (rect.y + y) * atlasWidth + rect.x + x;
+                    int sample = Mathf.Clamp(y, 0, map.Height - 1) * map.Width + Mathf.Clamp(x, 0, map.Width - 1);
+                    pixels[texel] = samples[sample];
+                    if (directPixels != null)
+                    {
+                        Color32 direct = directSamples == null ? pixels[texel] : (Color32)directSamples[sample];
+                        directPixels[texel] = new Color32(PackDirect(direct.r), PackDirect(direct.g), PackDirect(direct.b), 255);
+                    }
+                }
+        }
+
+        private static byte PackDirect(byte value) => (byte)Math.Min(127, (value + 1) >> 1);
+
+        private static Color AddLight(Color previous, Color contribution)
+        {
+            var total = previous + contribution;
+            return new Color(Mathf.Clamp01(total.r), Mathf.Clamp01(total.g), Mathf.Clamp01(total.b));
         }
 
         private float Shadow(int offset, int stride, int width, int height, int x, int y)
@@ -193,8 +290,17 @@ namespace Hp2.Geometry
         public void Apply(Material[] materials)
         {
             foreach (var material in materials)
-                if (material.shader.name == "HP2/Baked BSP") material.SetTexture("_BspLight", atlas);
+            {
+                if (material.shader.name != "HP2/Baked BSP") continue;
+                material.SetTexture("_BspLight", atlas);
+                material.SetTexture("_BspDirectLight", directAtlas ? directAtlas : atlas);
+            }
         }
-        public void Dispose() { UnityEngine.Object.Destroy(atlas); }
+
+        public void Dispose()
+        {
+            UnityEngine.Object.Destroy(atlas);
+            if (directAtlas) UnityEngine.Object.Destroy(directAtlas);
+        }
     }
 }

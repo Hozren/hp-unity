@@ -1,0 +1,53 @@
+wait 1
+learn 19
+tp 10.0 -0.3 33.2
+wait .60
+pos
+lookat 8.00 -2.42 31.64
+wait .35
+lookat 8.00 -2.42 31.64
+wait .25
+health
+shot spikyplant5-before
+aimhold
+wait .24
+wandstate
+shot spikyplant5-lock
+aimrelease
+wandstate
+wait 1.55
+wandstate
+health
+tp 12.90 -.30 36.50
+wait .6
+pos
+lookat 15.06 -2.59 37.84
+wait 4.10
+lookat 15.06 -2.59 37.84
+shot plant-before-bump
+npc SpikyPlant6 1.4
+wait .13
+shot spike-react-1
+wait .13
+shot spike-react-2
+wait .13
+shot spike-react-3
+wait .13
+shot spike-react-4
+wait .13
+shot spike-react-5
+wait .13
+shot spike-react-6
+wait .13
+shot spike-react-7
+wait .13
+shot spike-react-8
+wait .13
+shot spike-react-9
+wait .90
+wandstate
+health
+shot spike-recovered
+save
+wait .25
+stop

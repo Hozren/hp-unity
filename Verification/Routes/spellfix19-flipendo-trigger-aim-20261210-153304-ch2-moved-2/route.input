@@ -1,0 +1,30 @@
+wait .60
+pos
+learn 13
+targets spellTrigger2
+lookat -22.3147 -.3023 -21.1853
+aimhold
+wait .35
+wandstate
+shot ch2-before-enable
+aimrelease
+wait 1.10
+wandstate
+trigger SBTrigger1
+tp -16.3949 -2.5781 -7.9739
+wait .60
+pos
+targets spellTrigger2
+lookat -20.7637 -.3023 -8.0755
+aimhold
+wait .42
+wandstate
+shot ch2-after-enable-moved
+aimrelease
+wait 1.25
+shot ch2-after-release
+wait 8
+wandstate
+save
+wait .30
+stop

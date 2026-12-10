@@ -18,20 +18,27 @@ namespace Hp2.Spells
     internal sealed class PeevesEncounter : MonoBehaviour, IMapCheckpoint
     {
         private const float Unit = .0254f;
+        private const float ThrowRadius = 95000f * Unit;
+        private const float ImpactRadius = 2000f * Unit;
+        private const float RailVoiceRadius = 700f * Unit;
+        private static readonly Quaternion HarryImpactRotation = Quaternion.Euler(-16464f * (360f / 65536f), 0f, 0f);
+        private enum ShotContact { None, Wall, GridMover, Harry, Blob, Spawner }
         private enum Phase { Idle, Patrol, Pause, Prepare, Throw, Recover, Hit, Defeated,
             AnnoyanceTaunt, AnnoyanceAim, AnnoyanceThrow, AnnoyanceRecover, AnnoyanceHit, AnnoyanceLeave, AnnoyanceFade }
         [Serializable] private sealed class Shot
         {
             public Vector3 position, direction, emissionDirection;
-            public float remaining;
+            public Quaternion launchRotation;
+            public float remaining, speed;
             public bool firstStep;
+            public OriginalParticleEmitter.PlacedState trailState;
             [NonSerialized] public OriginalParticleEmitter trail;
         }
         [Serializable] private sealed class State
         {
             public Phase phase;
             public int hits, throwsLeft;
-            public bool firstThrow, canPause, triggered;
+            public bool firstThrow, canPause, triggered, chestEjectionEnded;
             public Vector3 target, hitOrigin;
             public Quaternion hitRotation;
             public float elapsed, desiredYaw, desiredPitch, moveLimit;
@@ -43,9 +50,12 @@ namespace Hp2.Spells
         private ActorProperties boss, trigger;
         private Vector3 railA, railB;
         private Vector3 railEntrance;
-        private bool hasRailEntrance, checkRestoredRail;
+        private bool hasRailEntrance, checkRestoredRail, railTouchingHarry;
         private CharacterModel model;
         private CharacterController harry;
+        private PreviewMovement railHarryMovement;
+        internal static readonly bool TraceRailTouch =
+            Array.IndexOf(Environment.GetCommandLineArgs(), "--verify-peeves-rail-touch") >= 0;
         private SpellInteraction spells;
         private MapSoundEffects sounds;
         private AudioSource source;
@@ -57,17 +67,24 @@ namespace Hp2.Spells
         private bool annoyance;
         private CutsceneDirector director;
         private OriginalParticleEmitter ghostTrail;
+        private Rigidbody chestBody;
+        private Action unregisterChestTarget;
+        private Vector3 chestDeathPoint;
         private const float AnnoyanceAirSpeed = 190f * Unit;
         private float shotSpeed, shotLifetime, shotRadius, shotHalfHeight;
         private string trailClass, harryImpactClass, wallImpactClass;
-        private readonly RaycastHit[] shotContacts = new RaycastHit[16];
+        private readonly RaycastHit[] movementContacts = new RaycastHit[16];
+        private readonly HashSet<Transform> mapPawns = new HashSet<Transform>();
+        private readonly List<EctoplasmTargets> ectoplasm = new List<EctoplasmTargets>();
+        private readonly List<GenericSpellSpawner> spawners = new List<GenericSpellSpawner>();
         private readonly BossHealthDisplay display = new BossHealthDisplay();
         private Func<string,bool> dispatch;
 
         internal static void Install(UnrealPackage package, Transform root, SpellInteraction spells, MapLightSettings settings,
             string stateAtLoad, Func<string,bool> dispatch)
         {
-            foreach (var item in LevelActors.InLevel(package))
+            var actors = LevelActors.InLevel(package);
+            foreach (var item in actors)
             {
                 string actorClass = package.ClassName(item);
                 bool annoyance = actorClass == "Peeves";
@@ -80,7 +97,7 @@ namespace Hp2.Spells
                 if (!model) continue;
                 ActorProperties trigger = null;
                 var rail = new List<Vector3>();
-                foreach (var other in LevelActors.InLevel(package))
+                foreach (var other in actors)
                 {
                     var markerClass = package.ClassName(other);
                     if (markerClass != "NavigationPoint" && markerClass != "BossEncounterTrigger") continue;
@@ -91,10 +108,7 @@ namespace Hp2.Spells
                 if (!annoyance && (trigger == null || rail.Count < 2 || boss.BossHits <= 0)) continue;
                 var encounter = placed.gameObject.AddComponent<PeevesEncounter>();
                 root.GetComponent<MapSceneContents>().Peeves = encounter;
-                encounter.root = root;
-                encounter.boss = boss;
                 encounter.trigger = trigger;
-                encounter.annoyance = annoyance;
                 if (!annoyance)
                 {
                     encounter.railA = rail[0];
@@ -102,34 +116,86 @@ namespace Hp2.Spells
                     var marks = new CutsceneMarks(package, root.GetComponent<MapMoverAttachments>());
                     encounter.hasRailEntrance = marks.TryPosition("PeevesTarget01", out encounter.railEntrance);
                 }
-                encounter.model = model;
-                encounter.harry = root.GetComponentInChildren<CharacterController>(true);
-                encounter.spells = spells;
-                encounter.dispatch = dispatch;
-                encounter.particles = root.GetComponent<MapParticleEffects>();
-                encounter.sounds = root.GetComponent<MapSoundEffects>();
-                encounter.source = placed.gameObject.AddComponent<AudioSource>();
-                encounter.source.playOnAwake = false;
-                encounter.source.spatialBlend = 1;
-                encounter.gameData = Directory.GetParent(Path.GetDirectoryName(package.Path)).FullName;
-                string system = Path.Combine(encounter.gameData,"System");
-                encounter.difficulty = SpellLesson.ReadDifficulty(Path.Combine(system,"DefUser.ini"));
-                var game = UnrealPackage.Open(Path.Combine(system,"hgame.u"));
-                var railBoss = Array.Find(game.Exports, e => e.ClassIndex == 0 && e.Name == "BossRailMove");
-                if (railBoss != null && TaggedDefaults.TryName(game, railBoss, "StartAnim", out var idle))
-                {
-                    encounter.idleAnimation = idle;
-                    model.SetIdle(idle);
-                }
-                var spell = Array.Find(game.Exports,e => e.ClassIndex == 0 && string.Equals(e.Name,"spellEcto",StringComparison.OrdinalIgnoreCase));
-                encounter.LoadShotDefaults(game, spell);
-                boss.CollideActors = boss.ProjTarget = true;
+                encounter.Initialize(package, root, spells, settings, boss, model, annoyance, dispatch);
                 spells.Register(item,boss,encounter.Hit,() => placed.position,() => encounter.Active);
                 if (annoyance)
                     Debug.Log($"Peeves {item.Name} loaded in Annoyance mode");
                 else
                     Debug.Log("Peeves rail loaded: " + boss.BossHits + " hits, projectile speed " + encounter.shotSpeed);
             }
+        }
+
+        internal static void InstallSpawned(UnrealPackage package, UnrealPackage game, Transform root,
+            SpellInteraction spells, MapLightSettings settings, string stateAtLoad, ActorProperties boss,
+            Rigidbody body, CharacterModel model)
+        {
+            if (!model) return;
+            var encounter = body.gameObject.AddComponent<PeevesEncounter>();
+            encounter.chestBody = body;
+            body.detectCollisions = false;
+            body.useGravity = false;
+            body.linearDamping = 0f;
+            body.maxLinearVelocity = float.MaxValue;
+            encounter.Initialize(package, root, spells, settings, boss, model, annoyance: true,
+                dispatch: null, game);
+            // FindClosestDeathPoint runs before the chest adds its ejection velocity.
+            float nearest = float.PositiveInfinity;
+            string deathPoint = null;
+            foreach (var item in LevelActors.InLevel(package))
+            {
+                if (!settings.IsSubclassOf(package, item.ClassIndex, "PatrolPoint")) continue;
+                var point = settings.Read(item);
+                if (!string.Equals(point.Tag, "DeathPatrolPoint", StringComparison.OrdinalIgnoreCase) ||
+                    !point.PresentIn(stateAtLoad)) continue;
+                float distance = (point.Position - body.position).sqrMagnitude;
+                if (distance >= nearest) continue;
+                nearest = distance;
+                encounter.chestDeathPoint = point.Position;
+                deathPoint = item.Name;
+            }
+            encounter.unregisterChestTarget = spells.RegisterSpawned(body.name, boss, encounter.Hit,
+                () => body.position, () => encounter && encounter.Active);
+            Debug.Log($"Peeves {body.name} spawned in Annoyance mode exit={deathPoint ?? "-"} at={encounter.chestDeathPoint:F3}");
+        }
+
+        private void Initialize(UnrealPackage package, Transform root, SpellInteraction spells, MapLightSettings settings,
+            ActorProperties boss, CharacterModel model, bool annoyance, Func<string, bool> dispatch, UnrealPackage game = null)
+        {
+            this.root = root;
+            this.boss = boss;
+            this.model = model;
+            this.annoyance = annoyance;
+            this.spells = spells;
+            this.dispatch = dispatch;
+            harry = root.GetComponentInChildren<CharacterController>(true);
+            if (!annoyance && harry && harry.TryGetComponent(out railHarryMovement))
+                railHarryMovement.RailPeeves = this;
+            particles = root.GetComponent<MapParticleEffects>();
+            sounds = root.GetComponent<MapSoundEffects>();
+            source = gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 1;
+            source.rolloffMode = AudioRolloffMode.Linear;
+            source.maxDistance = ThrowRadius;
+            foreach (var actor in LevelActors.InLevel(package))
+                if (settings.IsSubclassOf(package, actor.ClassIndex, "HPawn"))
+                {
+                    var pawn = root.Find(actor.Name);
+                    if (pawn) mapPawns.Add(pawn);
+                }
+            gameData = Directory.GetParent(Path.GetDirectoryName(package.Path)).FullName;
+            string system = Path.Combine(gameData, "System");
+            difficulty = PlayerSettings.Difficulty;
+            game ??= UnrealPackage.Open(Path.Combine(system, "hgame.u"));
+            var railBoss = Array.Find(game.Exports, e => e.ClassIndex == 0 && e.Name == "BossRailMove");
+            if (railBoss != null && TaggedDefaults.TryName(game, railBoss, "StartAnim", out var idle))
+            {
+                idleAnimation = idle;
+                model.SetIdle(idle);
+            }
+            var spell = Array.Find(game.Exports, e => e.ClassIndex == 0 && string.Equals(e.Name, "spellEcto", StringComparison.OrdinalIgnoreCase));
+            LoadShotDefaults(game, spell);
+            boss.CollideActors = boss.ProjTarget = true;
         }
 
         private void LoadShotDefaults(UnrealPackage game, PackageExport spell)
@@ -159,6 +225,7 @@ namespace Hp2.Spells
         }
 
         private bool Active => state.phase != Phase.Idle && state.phase != Phase.Defeated;
+        internal bool DefeatedRail => !annoyance && state.phase == Phase.Defeated;
         internal bool Trigger(string tag)
         {
             if (annoyance) return false;
@@ -202,23 +269,27 @@ namespace Hp2.Spells
             if (!Active) return false;
             if (annoyance)
             {
-                if (state.phase == Phase.AnnoyanceHit || state.phase == Phase.AnnoyanceFade) return false;
                 ChangeAnnoyancePhase(Phase.AnnoyanceHit);
                 model.PlaySequence("prefly", holdAtEnd: true);
                 return true;
             }
             state.hits++;
-            var dialogue = DialoguePlayback.GetOrCreate(root.gameObject,gameData);
-            dialogue.TryStart("peeves_ow0" + (2 + (state.hits-1)%2), out _);
-            dialogue.TryStart("peeves_ow_long",out _);
+            if (sounds)
+            {
+                string ouch = "AllDialog.peeves_ow0" + (2 + (state.hits - 1) % 2);
+                // Both retail PlayDialogLoud calls use the actor's Talk slot.
+                sounds.PlayActorTalk(gameObject, ouch, 1f, this, spatial: true, radius: RailVoiceRadius);
+                sounds.PlayActorTalk(gameObject, "AllDialog.peeves_ow_long", 1f, this, spatial: true,
+                    pitch: Random.Range(.8f, 1.2f), radius: RailVoiceRadius);
+            }
             if (state.hits >= boss.BossHits)
             {
                 state.phase = Phase.Defeated;
-                model.SetIdle(idleAnimation);
+                dispatch(boss.BossDefeatedEvent);
                 spells.ExtendedSight = false;
                 ClearShots();
-                dispatch(boss.BossDefeatedEvent);
                 foreach (var ecto in root.GetComponentsInChildren<EctoplasmTargets>()) ecto.RestoreBehindPeeves();
+                model.SetIdle(idleAnimation);
                 Debug.Log("Peeves defeated: " + boss.BossDefeatedEvent);
             }
             else if (state.phase != Phase.Hit)
@@ -230,6 +301,13 @@ namespace Hp2.Spells
                 model.PlaySequence("prefly", false, 1f, .3f, holdAtEnd: true);
             }
             return true;
+        }
+
+        private void FixedUpdate()
+        {
+            if (!chestBody || chestBody.isKinematic) return;
+            var gravity = particles?.MotionWorld?.GravityAt(chestBody.position) ?? Vector3.down * (512f * Unit);
+            chestBody.AddForce(gravity, ForceMode.Acceleration);
         }
 
         private void Update()
@@ -259,8 +337,7 @@ namespace Hp2.Spells
                 Trigger(trigger.Tag);
             if (!Active) return;
             float dt = Time.deltaTime;
-            AdvanceShots(dt);
-            if (!isActiveAndEnabled) return;
+            if (!AdvanceShots(dt)) return;
             state.elapsed += dt;
             if (state.phase == Phase.Hit)
             {
@@ -281,7 +358,13 @@ namespace Hp2.Spells
                 float speed = Mathf.Lerp(boss.GroundSpeed.GetValueOrDefault(),boss.EndSpeed,(float)state.hits/boss.BossHits)*Unit;
                 if (state.hits > 0) speed *= difficulty == 2 ? 1.8f : difficulty == 1 ? 1.3f : 1f;
                 float gap = Vector3.Distance(transform.position,state.target);
+                Vector3 previous = transform.position;
                 transform.position = Vector3.MoveTowards(transform.position,state.target,speed*dt*Mathf.Clamp01((gap+50*Unit)/(100*Unit)));
+                if (harry.enabled)
+                {
+                    Vector3 center = harry.transform.TransformPoint(harry.center);
+                    TrackRailTouch(center - previous, center - transform.position, bossMoved: true);
+                }
                 FaceHarry();
                 Turn(dt);
                 if (Vector3.Distance(transform.position, state.target) >= speed * dt) return;
@@ -316,7 +399,8 @@ namespace Hp2.Spells
             else if (state.phase == Phase.Throw && state.elapsed >= 17f/30f)
             {
                 FaceHarry();
-                LaunchShot(Quaternion.Euler(0f, state.desiredYaw, 0f) * Vector3.forward);
+                LaunchShot(WithRailYaw(state.desiredYaw));
+                PlayThrowCue();
                 state.throwsLeft--;
                 state.phase = Phase.Recover;
                 state.elapsed = 0;
@@ -330,6 +414,33 @@ namespace Hp2.Spells
                     Patrol();
                 }
             }
+        }
+
+        internal void CheckHarryRailTouch(Vector3 start)
+        {
+            if (!harry.enabled) return;
+            Vector3 end = harry.transform.TransformPoint(harry.center);
+            TrackRailTouch(start - transform.position, end - transform.position, bossMoved: false);
+        }
+
+        private void TrackRailTouch(Vector3 start, Vector3 end, bool bossMoved)
+        {
+            // The stock rail pawn has a touching cylinder with no player blocking.
+            float radius = boss.CollisionRadius + harry.radius;
+            float height = boss.CollisionHeight + harry.height * .5f;
+            bool wasTouching = railTouchingHarry;
+            railTouchingHarry = Mathf.Abs(end.y) <= height && end.x * end.x + end.z * end.z <= radius * radius;
+            if (wasTouching || state.phase != Phase.Patrol || !railHarryMovement) return;
+            Vector3 travel = end - start;
+            if (!railTouchingHarry && (travel.sqrMagnitude == 0f ||
+                !ActorCollision.IntersectsCylinder(new Ray(start, travel.normalized), Vector3.zero,
+                    radius, height, travel.magnitude, out _))) return;
+
+            // ProcessAccel adds the PatrolForHarry Touch value once, before movement limits.
+            Vector3 value = Vector3.Cross(railB - railA, Vector3.up) * 400f;
+            railHarryMovement.QueueRailAcceleration(value);
+            if (TraceRailTouch)
+                Debug.Log(FormattableString.Invariant($"PEEVES RAIL TOUCH frame={Time.frameCount} bossMoved={bossMoved} accel={value:F5} center={transform.position:F5}"));
         }
 
         private void ChangeAnnoyancePhase(Phase phase)
@@ -360,15 +471,24 @@ namespace Hp2.Spells
         {
             ChangeAnnoyancePhase(Phase.AnnoyanceLeave);
             model.SetIdle("Flying");
-            // The stock placement has no DeathPatrolPoint. The original MoveTo receives the zero vector.
-            state.target = Vector3.zero;
+            // The stock placement has no DeathPatrolPoint. Its native MoveTo receives the zero vector.
+            state.target = chestDeathPoint;
+            EndChestEjection();
             state.moveLimit = 1f + 1.3f * Vector3.Distance(transform.position, state.target) / AnnoyanceAirSpeed;
         }
 
         private void UpdateAnnoyance(float dt)
         {
-            AdvanceShots(dt);
-            if (!isActiveAndEnabled || state.phase == Phase.Defeated) return;
+            if (!AdvanceShots(dt)) return;
+            if (state.phase == Phase.Defeated)
+            {
+                if (chestBody && state.shots.Count == 0)
+                {
+                    if (root.TryGetComponent<WorldLights>(out var lights)) lights.UnregisterRenderer(model.Renderer);
+                    Destroy(gameObject);
+                }
+                return;
+            }
             if (!director) director = root.GetComponent<CutsceneDirector>();
             if (state.phase == Phase.Idle)
                 CreateGhostTrail();
@@ -392,6 +512,7 @@ namespace Hp2.Spells
             switch (state.phase)
             {
                 case Phase.AnnoyanceTaunt when state.elapsed >= 1f:
+                    EndChestEjection();
                     ChangeAnnoyancePhase(Phase.AnnoyanceAim);
                     break;
                 case Phase.AnnoyanceAim when state.elapsed >= .5f:
@@ -401,7 +522,8 @@ namespace Hp2.Spells
                 case Phase.AnnoyanceThrow:
                     TurnAnnoyance(dt);
                     if (state.elapsed < .68f) break;
-                    LaunchShot(transform.forward);
+                    PlayThrowCue();
+                    LaunchShot(transform.rotation);
                     state.throwsLeft--;
                     ChangeAnnoyancePhase(Phase.AnnoyanceRecover);
                     break;
@@ -419,9 +541,13 @@ namespace Hp2.Spells
                     float distance = step.magnitude;
                     if (distance > 0f)
                     {
-                        var ray = new Ray(transform.position, step / distance);
-                        FindWall(ray, boss.CollisionRadius, ref distance, out _);
-                        transform.position = ray.GetPoint(distance);
+                        if (chestBody) transform.position += step;
+                        else
+                        {
+                            var ray = new Ray(transform.position, step / distance);
+                            FindWall(ray, boss.CollisionRadius, ref distance, out _);
+                            transform.position = ray.GetPoint(distance);
+                        }
                         AimAnnoyance(step);
                         TurnAnnoyance(dt);
                     }
@@ -434,6 +560,13 @@ namespace Hp2.Spells
                     ChangeAnnoyancePhase(Phase.Defeated);
                     break;
             }
+        }
+
+        private void EndChestEjection()
+        {
+            if (!chestBody || chestBody.isKinematic) return;
+            state.chestEjectionEnded = true;
+            chestBody.isKinematic = true;
         }
 
         private void StartAnnoyanceThrow()
@@ -459,15 +592,27 @@ namespace Hp2.Spells
                 ActorProperties.StepYaw(oldAngles.y, state.desiredYaw, boss.YawRate, dt), 0f);
         }
 
-        private void LaunchShot(Vector3 direction)
+        private float EncounterShotSpeed => shotSpeed * (annoyance ? 1 + difficulty : 1);
+
+        private void LaunchShot(Quaternion rotation)
         {
-            var shot = new Shot { position = transform.position, direction = direction, emissionDirection = direction,
-                remaining = shotLifetime, firstStep = true };
+            Vector3 direction = rotation * Vector3.forward;
+            var shot = new Shot
+            {
+                position = transform.position, direction = direction, emissionDirection = direction, launchRotation = rotation,
+                speed = EncounterShotSpeed, remaining = shotLifetime, firstStep = true
+            };
             CreateTrail(shot);
             state.shots.Add(shot);
-            Debug.Log($"Peeves cast spellEcto speed={shotSpeed:F3} m/s trail={shot.trail?.name}");
-            sounds.PlayAt(source, Random.value < .5f ? "Critters_sfx.peeves_throw" : "Critters_sfx.peeves_throw2",
-                Random.Range(.6f, 1f), Random.Range(.8f, 1.2f));
+            Debug.Log($"Peeves cast spellEcto speed={shot.speed:F3} m/s trail={shot.trail?.name}");
+        }
+
+        private void PlayThrowCue()
+        {
+            string cue = Random.value < .5f ? "Critters_sfx.peeves_throw" : "Critters_sfx.peeves_throw2";
+            float gain = Random.Range(.6f, 1f), pitch = Random.Range(.8f, 1.2f);
+            if (sounds && (harry.transform.position - transform.position).sqrMagnitude < ThrowRadius * ThrowRadius)
+                sounds.PlayAt(source, cue, gain, pitch);
         }
 
         private void FaceHarry()
@@ -477,10 +622,13 @@ namespace Hp2.Spells
                 state.desiredYaw = Mathf.Atan2(facing.x, facing.z) * Mathf.Rad2Deg;
         }
 
+        private Quaternion WithRailYaw(float yaw) =>
+            Quaternion.AngleAxis(Mathf.DeltaAngle(transform.eulerAngles.y, yaw), Vector3.up) * transform.rotation;
+
         private void Turn(float dt)
         {
             float yaw = ActorProperties.StepYaw(transform.eulerAngles.y, state.desiredYaw, boss.YawRate, dt);
-            transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            transform.rotation = WithRailYaw(yaw);
         }
 
         private void StartThrow()
@@ -498,17 +646,22 @@ namespace Hp2.Spells
                 particles.transform.InverseTransformPoint(shot.position), true);
             if (!node) return;
             Vector3 emissionDirection = shot.emissionDirection == Vector3.zero ? shot.direction : shot.emissionDirection;
-            node.rotation = Quaternion.LookRotation(emissionDirection);
+            node.rotation = Quaternion.Dot(shot.launchRotation, shot.launchRotation) > .5f
+                ? shot.launchRotation : Quaternion.LookRotation(emissionDirection);
             shot.trail = node.GetComponent<OriginalParticleEmitter>();
             if (!annoyance) shot.trail.ScaleEmissionRateBase(4f);
+            if (shot.trailState != null) shot.trail.RestorePlaced(shot.trailState);
         }
 
-        private void AdvanceShots(float dt)
+        private bool AdvanceShots(float dt)
         {
-            if (dt <= 0f) return;
-            for (int i = state.shots.Count - 1; i >= 0; i--)
+            if (dt <= 0f || state.shots.Count == 0) return true;
+            root.GetComponentsInChildren(false, ectoplasm);
+            root.GetComponentsInChildren(false, spawners);
+            var currentState = state;
+            for (int i = currentState.shots.Count - 1; i >= 0; i--)
             {
-                var shot = state.shots[i];
+                var shot = currentState.shots[i];
                 shot.remaining -= dt;
                 if (shot.remaining < 0f)
                 {
@@ -516,7 +669,7 @@ namespace Hp2.Spells
                     continue;
                 }
 
-                // The first StateFlying step uses the launch direction at full class speed.
+                // StateFlying starts at full speed. The rail's transient .35 velocity precedes this state.
                 if (!shot.firstStep)
                 {
                     Vector3 target = (harry.transform.position - shot.position).normalized;
@@ -524,40 +677,102 @@ namespace Hp2.Spells
                 }
                 shot.firstStep = false;
                 if (shot.trail) shot.trail.transform.position = shot.position;
-                var ray = new Ray(shot.position, shot.direction);
-                float distance = shotSpeed * dt;
-                bool wall = FindWall(ray, shotRadius, ref distance, out var contact);
-                float hitDistance = 0f;
-                bool player = harry.enabled && ActorCollision.IntersectsCylinder(ray, harry.transform.TransformPoint(harry.center),
-                    harry.radius + shotRadius, harry.height * .5f + shotHalfHeight, distance, out hitDistance);
-                shot.position = ray.GetPoint(player ? hitDistance : distance);
-                if (!player && !wall) continue;
 
+                var ray = new Ray(shot.position, shot.direction);
+                float distance = shot.speed * dt;
+                var kind = FindShotContact(ray, ref distance, out var targetComponent, out var contactName);
+                shot.position = ray.GetPoint(distance);
+                if (kind == ShotContact.None) continue;
+
+                // A damage/event callback can restore the map and replace the encounter's shot list.
+                if (kind == ShotContact.Harry)
+                    root.GetComponent<MapSavePoints>()?.HurtByProjectile(15);
+                else if (kind == ShotContact.GridMover)
+                    ((GridSpellMovers)targetComponent).Bump(new Ray(shot.position, shot.direction));
+                else if (kind == ShotContact.Blob)
+                    ((EctoplasmTargets)targetComponent).ReceiveEcto();
+                else if (kind == ShotContact.Spawner)
+                    ((GenericSpellSpawner)targetComponent).ReceiveEcto();
+                if (!isActiveAndEnabled || state != currentState || i >= state.shots.Count || state.shots[i] != shot)
+                    return false;
+
+                string effect = kind == ShotContact.Harry ? harryImpactClass :
+                    kind == ShotContact.Wall ? wallImpactClass : null;
+                Quaternion pose = kind == ShotContact.Harry ? HarryImpactRotation : Quaternion.LookRotation(shot.direction);
+                if (!SpawnShotImpact(effect, shot.position, pose)) effect = "none";
+                if (kind != ShotContact.Wall) sounds?.PlayAt(shot.position, "Magic_sfx.spell_hit", ImpactRadius);
+                Debug.Log($"Peeves spellEcto hit {contactName}, effect={effect}");
                 EndShot(i, shot);
-                if (player)
-                {
-                    bool effect = SpawnShotImpact(harryImpactClass, shot.position);
-                    sounds?.PlayAt(shot.position, "Magic_sfx.spell_hit", 2000f * Unit);
-                    root.GetComponent<MapSavePoints>()?.Hurt(15);
-                    Debug.Log($"Peeves spellEcto hit Harry, effect={(effect ? harryImpactClass : "none")}");
-                    if (!isActiveAndEnabled) return;
-                }
-                else
-                {
-                    bool effect = SpawnShotImpact(wallImpactClass, shot.position);
-                    Debug.Log($"Peeves spellEcto hit {contact.collider.name}, effect={(effect ? wallImpactClass : "none")}");
-                }
             }
+            return true;
+        }
+
+        private ShotContact FindShotContact(Ray ray, ref float distance, out MonoBehaviour target, out string contactName)
+        {
+            ShotContact result = ShotContact.None;
+            target = null;
+            contactName = null;
+            foreach (var hit in Physics.SphereCastAll(ray, shotRadius, distance, Physics.DefaultRaycastLayers,
+                         QueryTriggerInteraction.Ignore))
+            {
+                var collider = hit.collider;
+                if (!collider || hit.distance > distance || !collider.transform.IsChildOf(root) ||
+                    collider.transform.IsChildOf(transform) || IsPawnCollider(collider) ||
+                    collider.GetComponent<PlayerOnlyBlocker>()) continue;
+                distance = hit.distance;
+                target = collider.GetComponentInParent<GridSpellMovers>();
+                result = target ? ShotContact.GridMover : ShotContact.Wall;
+                contactName = collider.name;
+            }
+
+            if (harry.enabled && ActorCollision.IntersectsCylinder(ray, harry.transform.TransformPoint(harry.center),
+                    harry.radius + shotRadius, harry.height * .5f + shotHalfHeight, distance, out float playerContact))
+            {
+                distance = playerContact;
+                result = ShotContact.Harry;
+                contactName = "Harry";
+                target = null;
+            }
+
+            foreach (var blob in ectoplasm)
+            {
+                if (!blob || !blob.EctoContact(ray, shotRadius, shotHalfHeight, distance, out float enter) ||
+                    result != ShotContact.None && enter >= distance) continue;
+                distance = enter;
+                result = ShotContact.Blob;
+                contactName = blob.name;
+                target = blob;
+            }
+
+            foreach (var spawner in spawners)
+            {
+                if (!spawner || !spawner.EctoContact(ray, shotRadius, shotHalfHeight, distance, out float enter) ||
+                    result != ShotContact.None && enter >= distance) continue;
+                distance = enter;
+                result = ShotContact.Spawner;
+                contactName = spawner.name;
+                target = spawner;
+            }
+            return result;
+        }
+
+        private bool IsPawnCollider(Collider collider)
+        {
+            if (collider is CharacterController || collider.GetComponentInParent<GenericSpellSpawner>() ||
+                collider.GetComponentInParent<GnomeAI>()) return true;
+            for (var owner = collider.transform; owner && owner != root; owner = owner.parent)
+                if (mapPawns.Contains(owner)) return true;
+            return false;
         }
 
         private bool FindWall(Ray ray, float radius, ref float distance, out RaycastHit nearest)
         {
             nearest = default;
-            int count = Physics.SphereCastNonAlloc(ray, radius, shotContacts, distance,
+            int count = Physics.SphereCastNonAlloc(ray, radius, movementContacts, distance,
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
             {
-                var contact = shotContacts[i];
+                var contact = movementContacts[i];
                 if (contact.collider == harry || contact.transform.IsChildOf(transform) ||
                     !contact.transform.IsChildOf(root) || contact.distance > distance) continue;
                 distance = contact.distance;
@@ -566,8 +781,16 @@ namespace Hp2.Spells
             return nearest.collider;
         }
 
-        private bool SpawnShotImpact(string effect, Vector3 position) => particles && !string.IsNullOrEmpty(effect) &&
-            particles.SpawnAt(effect, particles.transform.InverseTransformPoint(position));
+        private bool SpawnShotImpact(string effect, Vector3 position, Quaternion rotation)
+        {
+            if (!particles || string.IsNullOrEmpty(effect)) return false;
+            // Skurge_hitHarry inherits the PreBeginPlay override to DesiredRotation. Wall dust retains the projectile angle.
+            var node = particles.CreateEmitter(effect, particles.transform, particles.transform.InverseTransformPoint(position),
+                placedEmitter: true, inheritRotation: true);
+            if (!node) return false;
+            node.rotation = rotation;
+            return true;
+        }
 
         private void EndShot(int index, Shot shot)
         {
@@ -582,7 +805,12 @@ namespace Hp2.Spells
             state.shots.Clear();
         }
 
-        public string CaptureCheckpoint() => JsonUtility.ToJson(state);
+        public string CaptureCheckpoint()
+        {
+            foreach (var shot in state.shots)
+                if (shot.trail) shot.trailState = shot.trail.CapturePlaced();
+            return JsonUtility.ToJson(state);
+        }
         public void RestoreCheckpoint(string data)
         {
             ClearShots();
@@ -594,7 +822,13 @@ namespace Hp2.Spells
             }
             else if (Active && state.phase != Phase.AnnoyanceFade) CreateGhostTrail();
             else StopGhostTrail();
-            foreach (var shot in state.shots) CreateTrail(shot);
+            if (state.chestEjectionEnded)
+                EndChestEjection();
+            foreach (var shot in state.shots)
+            {
+                if (shot.speed <= 0f) shot.speed = EncounterShotSpeed;
+                CreateTrail(shot);
+            }
         }
 
         internal void ReportForVerification()
@@ -606,7 +840,7 @@ namespace Hp2.Spells
                 Debug.Log($"MECH PEEVES RAIL target={state.target:F3} entrance={railEntrance:F3}");
             foreach (var shot in state.shots)
                 Debug.Log($"MECH PEEVES SHOT remain={shot.remaining:F4} pos={shot.position:F5}" +
-                          $" dir={shot.direction:F5} trail={shot.trail?.LiveCount ?? 0}");
+                          $" dir={shot.direction:F5} trail={(shot.trail ? shot.trail.LiveCount : 0)} speed={shot.speed:F3}");
         }
 
         private void OnGUI()
@@ -616,6 +850,7 @@ namespace Hp2.Spells
 
         private void OnDestroy()
         {
+            unregisterChestTarget?.Invoke();
             StopGhostTrail();
             ClearShots();
             display.Dispose();

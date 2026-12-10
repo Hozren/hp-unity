@@ -1,0 +1,21 @@
+wait .6
+lookat -116.02 -1.91 24.90
+wait .26
+aimhold
+wait .25
+wandstate
+shot voice-first
+capturestep .18 12
+aimrelease
+wait 1.00
+wandstate
+aimhold
+wait .15
+wandstate
+shot voice-second
+capturestep .18 12
+aimrelease
+wait 1.15
+wandstate
+shot voice-completed
+stop

@@ -1,0 +1,77 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave52-wall-candidate-20261210-184000/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave52-wall-candidate-20261210-184000/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave52-wall-candidate-20261210-184000/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.517900 ms
+Campaign build 2026-12-10 18:40:08 +01:00
+User settings: Crosshair=0 MyAutoAim=0 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90 dollyZoom=False
+BSP lighting: 6035 mapped surfaces, 1024x512 atlas, 245555 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+HOUSEPNTS Grifpnt house=0 center=(-25.603, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS SlythPnt house=3 center=(-30.074, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS HuffPnt house=2 center=(-21.133, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS RavePnt house=1 center=(-34.544, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+Opened campaign map Entryhall_hub.unr in GState000
+Diffindo obstacles loaded: 4
+MECH MAP Entryhall_hub.unr state=GState000
+MECH CMD wait .75 pos=(-17.64, -6.50, -19.01)
+MECH CMD learn 20 pos=(-17.64, -7.04, -19.01)
+MECH LEARN 20
+MECH CMD tp -61.83139 -15.15110 -60.67231 pos=(-17.64, -7.04, -19.01)
+MECH CMD wait .55 pos=(-61.83, -15.15, -60.67)
+MECH CMD pos pos=(-61.83, -15.17, -60.67)
+MECH POS (-61.831, -15.169, -60.672) ground=True
+MECH CMD targets EctoplasmaBIG0 pos=(-61.83, -15.17, -60.67)
+MECH TARGET EctoplasmaBIG0 (-48.78, -14.44, -51.19)
+MECH CMD wallaimpose EctoplasmaBIG0 -61.83139 -13.75410 -60.67231 -64.13239 -13.70747 -60.54504 -49.50086 -14.12487 -53.47385 pos=(-61.83, -15.17, -60.67)
+MECH WALL GEOMETRY actor=EctoplasmaBIG0 observerUU=640.000 cameraBlocked=False actorBlocked=True wallUU=558.668 segmentUU=562.313 entryUU=561.214 hitActor=True collider=Map geometry
+MECH CMD wandstate pos=(-61.83, -15.17, -60.67)
+MECH WAND phase=Idle lock=- launches=0
+MECH CURSOR mode=idle live=0 origin=(-17.644, -6.502, -19.008) start=000000 end=000000 aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP absent
+MECH CMD aimhold pos=(-61.83, -15.17, -60.67)
+CURSORFX lock at (-49.70, -14.12, -53.59) rate=60
+CURSOR locked EctoplasmaBIG0 at (-64.13, -13.71, -60.55) -> (0.90, -0.03, 0.43)
+MECH CMD wait .25 pos=(-61.83, -15.17, -60.67)
+MECH CMD wandstate pos=(-61.83, -15.17, -60.67)
+MECH WAND phase=Aiming lock=EctoplasmaBIG0 launches=0
+MECH CURSOR mode=lock live=17 origin=(-48.783, -14.443, -51.192) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=25 origin=(-61.268, -13.847, -60.551)
+MECH CMD wallaimcursor pos=(-61.83, -15.17, -60.67)
+MECH WALL CURSOR (-48.78276, -14.44326, -51.19192)
+MECH CMD shot wall-boundary pos=(-61.83, -15.17, -60.67)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-zzgvjp41\wall-boundary.png
+MECH CMD stop pos=(-61.83, -15.17, -60.67)
+CURSORFX hidden
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

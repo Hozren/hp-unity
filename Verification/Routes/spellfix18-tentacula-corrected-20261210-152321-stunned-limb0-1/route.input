@@ -1,0 +1,41 @@
+wait 1.05
+pos
+targets Tentacula1
+lookat -28.410 -9.430 42.860
+wait .15
+aimhold
+wait .23
+targets Tentacula1
+wandstate
+mapfx DustCloud02_small
+shot stunned-locked
+capturestep .022 12
+aimrelease
+wait .05
+shot stunned-flight-1
+wait .04
+shot stunned-flight-2
+capturestep .022 12
+wait .04
+shot stunned-flight-3
+wait .04
+shot stunned-flight-4
+wait .04
+shot stunned-flight-5
+fxtrajectory DustCloud02_small
+capturestep .022 12
+wait .04
+shot stunned-flight-6
+wait .04
+shot stunned-flight-7
+wait .04
+shot stunned-flight-8
+fxtrajectory DustCloud02_small
+wait .14
+fxtrajectory DustCloud02_small
+fxtrajectory Diffindo_hit
+wandstate
+targets Tentacula1
+save
+wait .30
+stop

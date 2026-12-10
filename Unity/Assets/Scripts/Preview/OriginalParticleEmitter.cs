@@ -16,10 +16,13 @@ namespace Hp2.Preview
         private Dictionary<uint, float> chaosTimers;
         private Vector2 rate, width, height, depth, life, speed, size, spin, spreadX, spreadY;
         private Vector2 endScale, length, dripTime;
+        private (float rate, float width, float height, float depth, float size, float length,
+            float spreadX, float spreadY, float spin)? swordBases;
         private int remaining;
         private float credit;
         private Color32 colorBase, colorRange;
         private Transform pawn, emissionOwner;
+        private Func<Vector3?> wandTip;
         private Rigidbody ownerBody;
         private CharacterController ownerController;
         private Vector3 pawnOffset;
@@ -29,7 +32,8 @@ namespace Hp2.Preview
         private float alphaDelay, colorDelay, sizeDelay, alphaGrow, sizeGrow;
         private Vector2 alphaFrom, alphaTo;
         private Color32 colorEndBase, colorEndRange;
-        private bool timedColor, timedSize;
+        private bool timedColor, timedSize, campaignSpell, manualSimulation;
+        private System.Random campaignRandom;
         private uint nextParticleSeed;
         private ParticleSystem.Particle[] particleBuffer;
         internal bool ToggleOnTrigger { get; private set; }
@@ -54,9 +58,10 @@ namespace Hp2.Preview
 
         public void Configure(UnrealPackage p, PackageExport cls, int limit, Material material, UnrealPackage engine = null,
             PackageExport defaults = null, bool inheritRotation = false, UnrealPackage map = null, PackageExport actor = null,
-            bool proceduralTexture = false)
+            bool proceduralTexture = false, bool campaignSpell = false, bool bitmapCutout = false)
         {
             placed = actor != null;
+            this.campaignSpell = campaignSpell;
             IEnumerable<(UnrealPackage package, PackageExport entry)> Sources()
             {
                 if (placed) yield return (map, actor);
@@ -124,7 +129,8 @@ namespace Hp2.Preview
             speed = Param("Speed");
             size = Param("SizeWidth");
             byte primitive = Option("RenderPrimitive", 1);
-            length = placed || primitive == 2 ? Param("SizeLength", size.x) : size;
+            length = placed || campaignSpell || primitive == 2 || cls.Name == "SwordFireball" || cls.Name == "SwordBlade2FX"
+                ? Param("SizeLength", size.x) : size;
             endScale = Param("SizeEndScale", 1);
             spin = Param("SpinRate");
             spreadX = Param("AngularSpreadWidth", 5);
@@ -136,13 +142,22 @@ namespace Hp2.Preview
                 limit = Integer("ParticlesMax", 0);
                 emitting = Flag("bEmit", true) && !Flag("bStartDisabled");
                 ToggleOnTrigger = Flag("bEnableTrigger");
+            }
+            if (campaignSpell)
+            {
+                credit = Number("EmissionResidue");
+                campaignRandom = new System.Random(GetInstanceID());
+                nextParticleSeed = unchecked((uint)GetInstanceID());
+            }
+            if (placed || campaignSpell)
+            {
                 alphaDelay = Mathf.Max(0, Number("AlphaDelay"));
                 colorDelay = Mathf.Max(0, Number("ColorDelay"));
                 sizeDelay = Mathf.Max(0, Number("SizeDelay"));
                 alphaGrow = Mathf.Clamp01(Number("AlphaGrowPeriod"));
                 sizeGrow = Mathf.Clamp01(Number("SizeGrowPeriod"));
-                timedColor = alphaDelay > 0 || colorDelay > 0 || alphaGrow > 0;
-                timedSize = sizeDelay > 0 || sizeGrow > 0;
+                timedColor = campaignSpell || alphaDelay > 0 || colorDelay > 0 || alphaGrow > 0;
+                timedSize = campaignSpell || sizeDelay > 0 || sizeGrow > 0;
             }
             remaining = limit > 0 ? limit : -1;
             var start = Struct("ColorStart", "ColorParams", 8);
@@ -152,19 +167,22 @@ namespace Hp2.Preview
             colorRange = start == null ? default : ColorPart(start, 4);
             colorEndBase = end == null ? uncolored : ColorPart(end, 0);
             colorEndRange = end == null ? default : ColorPart(end, 4);
-            alphaFrom = placed || proceduralTexture ? Param("AlphaStart", 1f) : new Vector2(1f, 0f);
-            alphaTo = placed || proceduralTexture ? Param("AlphaEnd") : Vector2.zero;
-            timedColor |= proceduralTexture;
+            bool authoredAlpha = placed || proceduralTexture || campaignSpell || bitmapCutout;
+            alphaFrom = authoredAlpha ? Param("AlphaStart", 1f) : new Vector2(1f, 0f);
+            alphaTo = authoredAlpha ? Param("AlphaEnd") : Vector2.zero;
+            timedColor |= proceduralTexture || bitmapCutout;
             int alive = Integer("ParticlesAlive", 0);
-            angles = Rotation("Rotation", placed || inheritRotation, placed || inheritRotation);
+            bool readFullRotation = placed || inheritRotation || campaignSpell;
+            angles = Rotation("Rotation", readFullRotation, readFullRotation);
             transform.localRotation = Quaternion.Euler(angles);
-            if (placed && Option("Physics", 0) == 5 && Flag("bFixedRotationDir"))
+            if ((placed || campaignSpell) && Option("Physics", 0) == 5 && Flag("bFixedRotationDir"))
                 rotationRate = Rotation("RotationRate", true, true);
             var world = GetComponentInParent<MapParticleEffects>(true).MotionWorld;
             motion = new ParticleMotion(world, Vector("Gravity") * Unit, Vector("Attraction"), Number("GravityModifier"),
                 Number("Damping"), Number("Elasticity"), Number("Chaos"), Number("ChaosDelay"), Number("ChaosTargetFPS"),
                 unchecked((uint)(actor?.SerialOffset ?? GetInstanceID())));
             if (!motion.HasForces && primitive != 2) motion = null;
+            manualSimulation = campaignSpell || motion != null;
             motion?.BeginStep(transform.position);
             if (primitive == 2)
             {
@@ -177,12 +195,12 @@ namespace Hp2.Preview
             systemFx.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = systemFx.main;
             main.playOnAwake = false;
-            main.startSize3D = placed;
-            if (motion != null)
+            main.startSize3D = placed || campaignSpell;
+            if (manualSimulation)
             {
-                // Unity supplies rendering and lifetime curves. Unreal's motion is integrated below.
+                // Unity renders these particles while the emitter advances their motion and lifetimes.
                 main.simulationSpeed = 0;
-                if (motion.Chaos != 0 && motion.ChaosDelay > 0) chaosTimers = new Dictionary<uint, float>();
+                if (motion != null && motion.Chaos != 0 && motion.ChaosDelay > 0) chaosTimers = new Dictionary<uint, float>();
                 float peakRate = Mathf.Max(rate.x, rate.x + rate.y);
                 float longestLife = Mathf.Max(life.x, life.x + life.y);
                 main.maxParticles = Mathf.Max(main.maxParticles, Mathf.CeilToInt(peakRate * longestLife) + 8);
@@ -245,6 +263,51 @@ namespace Hp2.Preview
 
         internal void ScaleEmissionRateBase(float factor) => rate.x *= factor;
 
+        internal void SetEmissionRateBase(float value) => rate.x = value;
+
+        private (float rate, float width, float height, float depth, float size, float length)? eyeGlowBases;
+
+        internal void SetBasiliskEyeGlow(float scale)
+        {
+            eyeGlowBases ??= (rate.x, width.x, height.x, depth.x, size.x, length.x);
+            var authored = eyeGlowBases.Value;
+            rate.x = authored.rate * scale / 10f;
+            width.x = authored.width * scale / 4f;
+            height.x = authored.height * scale / 4f;
+            depth.x = authored.depth * scale / 4f;
+            size.x = authored.size * scale;
+            length.x = authored.length * scale;
+        }
+
+        internal void SetDuelImpact(float lifetime, float scale)
+        {
+            life.x = lifetime;
+            if (scale != 1f) ScaleParticleBases(scale, affectMotion: true);
+        }
+
+        internal void SetSwordScale(float scale, bool charge) => ScaleParticleBases(scale, charge);
+
+        private void ScaleParticleBases(float scale, bool affectMotion)
+        {
+            swordBases ??= (rate.x, width.x, height.x, depth.x, size.x, length.x, spreadX.x, spreadY.x, spin.x);
+            var authored = swordBases.Value;
+            rate.x = authored.rate * scale;
+            width.x = authored.width * scale;
+            height.x = authored.height * scale;
+            depth.x = authored.depth * scale;
+            size.x = authored.size * scale;
+            length.x = authored.length * scale;
+            if (systemFx)
+            {
+                var main = systemFx.main;
+                main.startSize3D = true;
+            }
+            if (!affectMotion) return;
+            spreadX.x = authored.spreadX * scale;
+            spreadY.x = authored.spreadY * scale;
+            spin.x = authored.spin * scale;
+        }
+
         internal void Shutdown() { remaining=0; }
 
         internal void SetEmission(bool value)
@@ -278,6 +341,13 @@ namespace Hp2.Preview
             credit = state.credit;
         }
 
+        internal void FollowWandTip(Func<Vector3?> endpoint)
+        {
+            // Override the base dimensions only, as BaseWand does for its default charge effect.
+            size.x = length.x = 8f;
+            wandTip = endpoint;
+        }
+
         internal void FollowPawn(Transform owner, Vector3 offset, bool clearOnHide)
         {
             pawn = owner;
@@ -296,7 +366,12 @@ namespace Hp2.Preview
             ownerController = owner ? owner.GetComponent<CharacterController>() : null;
         }
 
-        private static float Sample(Vector2 value) => value.x + Random.value * value.y;
+        private float Sample(Vector2 value) =>
+            value.x + (campaignRandom == null ? Random.value : (float)campaignRandom.NextDouble()) * value.y;
+
+        private float Range(float minimum, float maximum) => campaignRandom == null
+            ? Random.Range(minimum, maximum)
+            : Mathf.Lerp(minimum, maximum, (float)campaignRandom.NextDouble());
 
         private static float SeedSample(uint seed, uint channel)
         {
@@ -342,8 +417,8 @@ namespace Hp2.Preview
 
         private Vector3 AppearanceSize(uint seed, float age, float lifetime)
         {
-            // Size keeps its full-lifetime slope even when the delay or growth holds the initial dimensions.
-            float progress = lifetime > .01f ? Transition(age, Mathf.Max(sizeDelay, lifetime * sizeGrow), lifetime) : 0;
+            float progress = campaignSpell ? Transition(age, sizeDelay, lifetime - sizeDelay) :
+                lifetime > .01f ? Transition(age, Mathf.Max(sizeDelay, lifetime * sizeGrow), lifetime) : 0;
             float scale = Mathf.Lerp(1, Sample(endScale, seed, 11), progress);
             return new Vector3(Sample(size, seed, 9), Sample(length, seed, 9), size.x) *
                 (Unit * scale * Growth(age, lifetime, sizeGrow));
@@ -351,7 +426,7 @@ namespace Hp2.Preview
 
         private void UpdateParticles(float elapsed = 0)
         {
-            if (!(timedColor || timedSize || motion != null) || systemFx.particleCount == 0) return;
+            if (!(timedColor || timedSize || manualSimulation) || systemFx.particleCount == 0) return;
             if (particleBuffer == null || particleBuffer.Length < systemFx.particleCount)
                 particleBuffer = new ParticleSystem.Particle[Mathf.NextPowerOfTwo(systemFx.particleCount)];
             int count = systemFx.GetParticles(particleBuffer);
@@ -360,7 +435,7 @@ namespace Hp2.Preview
             for (int i = 0; i < count; i++)
             {
                 var particle = particleBuffer[i];
-                if (motion != null)
+                if (manualSimulation)
                 {
                     particle.remainingLifetime -= elapsed;
                     if (particle.remainingLifetime <= 0)
@@ -368,20 +443,35 @@ namespace Hp2.Preview
                         chaosTimers?.Remove(particle.randomSeed);
                         continue;
                     }
-                    float timer = 0;
-                    chaosTimers?.TryGetValue(particle.randomSeed, out timer);
-                    Vector3 position = systemRelative ? transform.TransformPoint(particle.position) : particle.position;
-                    Vector3 velocity = systemRelative ? transform.TransformDirection(particle.velocity) : particle.velocity;
-                    motion.Step(ref position, ref velocity, ref timer, elapsed, Time.unscaledDeltaTime);
-                    if (chaosTimers != null) chaosTimers[particle.randomSeed] = timer;
-                    particle.position = systemRelative ? transform.InverseTransformPoint(position) : position;
-                    particle.velocity = systemRelative ? transform.InverseTransformDirection(velocity) : velocity;
-                    particle.rotation += particle.angularVelocity * elapsed;
+                    if (motion == null) particle.position += particle.velocity * elapsed;
+                    else
+                    {
+                        float timer = 0;
+                        chaosTimers?.TryGetValue(particle.randomSeed, out timer);
+                        Vector3 position = systemRelative ? transform.TransformPoint(particle.position) : particle.position;
+                        Vector3 velocity = systemRelative ? transform.TransformDirection(particle.velocity) : particle.velocity;
+                        motion.Step(ref position, ref velocity, ref timer, elapsed, Time.unscaledDeltaTime);
+                        if (chaosTimers != null) chaosTimers[particle.randomSeed] = timer;
+                        particle.position = systemRelative ? transform.InverseTransformPoint(position) : position;
+                        particle.velocity = systemRelative ? transform.InverseTransformDirection(velocity) : velocity;
+                    }
+                    if (!campaignSpell) particle.rotation += particle.angularVelocity * elapsed;
                 }
                 float lifetime = particle.startLifetime;
                 float age = lifetime - particle.remainingLifetime;
                 if (timedColor) particle.startColor = AppearanceColor(particle.randomSeed, age, lifetime);
-                if (timedSize) particle.startSize3D = AppearanceSize(particle.randomSeed, age, lifetime);
+                if (timedSize)
+                {
+                    var dimensions = AppearanceSize(particle.randomSeed, age, lifetime);
+                    if (campaignSpell)
+                    {
+                        // A shared negative scale flips both native billboard axes.
+                        bool inverted = dimensions.x < 0f;
+                        if (inverted) dimensions = -dimensions;
+                        particle.rotation = particle.angularVelocity * age + (inverted ? 180f : 0f);
+                    }
+                    particle.startSize3D = dimensions;
+                }
                 particleBuffer[live++] = particle;
             }
             systemFx.SetParticles(particleBuffer, live);
@@ -402,6 +492,12 @@ namespace Hp2.Preview
 
         private void LateUpdate()
         {
+            if (wandTip != null && Emitting)
+            {
+                // The wand's animated socket has been updated by CutsceneBoneAnimation.
+                if (wandTip() is Vector3 endpoint) transform.position = endpoint;
+                else Shutdown();
+            }
             bool canEmit = true;
             if (followsPawn)
             {
@@ -425,7 +521,7 @@ namespace Hp2.Preview
                 }
             }
             if (liquid) liquid.Step(Time.deltaTime, Time.unscaledDeltaTime);
-            else if (motion == null) UpdateParticles();
+            else if (!manualSimulation) UpdateParticles();
             else if (Time.deltaTime > 0) UpdateParticles(Time.deltaTime);
             if (canEmit) Emit();
         }
@@ -446,10 +542,10 @@ namespace Hp2.Preview
             Vector3 inheritedInSpace = systemRelative ? transform.InverseTransformDirection(inherited) : inherited;
             for (int i = 0; i < count; i++)
             {
-                var offset = new Vector3(Random.Range(-.5f, .5f) * Sample(width),
-                    Random.Range(-.5f, .5f) * Sample(height), Random.Range(-.5f, .5f) * Sample(depth));
-                var rotation = Quaternion.Euler(Random.Range(-1f, 1f) * Sample(spreadY),
-                    Random.Range(-1f, 1f) * Sample(spreadX), 0);
+                var offset = new Vector3(Range(-.5f, .5f) * Sample(width),
+                    Range(-.5f, .5f) * Sample(height), Range(-.5f, .5f) * Sample(depth));
+                var rotation = Quaternion.Euler(Range(-1f, 1f) * Sample(spreadY),
+                    Range(-1f, 1f) * Sample(spreadX), 0);
                 if (liquid)
                 {
                     uint seed = NextSeed();
@@ -463,18 +559,19 @@ namespace Hp2.Preview
                     velocity = (systemRelative ? rotation * Vector3.forward : transform.TransformDirection(rotation * Vector3.forward)) *
                         (Sample(speed) * Unit) + inheritedInSpace,
                     startLifetime = Sample(life),
-                    angularVelocity = Sample(spin) * Mathf.Rad2Deg,
-                    startColor = new Color32((byte)Mathf.Min(255, colorBase.r + Random.value * colorRange.r),
-                        (byte)Mathf.Min(255, colorBase.g + Random.value * colorRange.g),
-                        (byte)Mathf.Min(255, colorBase.b + Random.value * colorRange.b), 255)
+                    angularVelocity = Sample(spin) * Mathf.Rad2Deg
                 };
+                if (!campaignSpell)
+                    settings.startColor = new Color32((byte)Mathf.Min(255, colorBase.r + Random.value * colorRange.r),
+                        (byte)Mathf.Min(255, colorBase.g + Random.value * colorRange.g),
+                        (byte)Mathf.Min(255, colorBase.b + Random.value * colorRange.b), 255);
                 if (timedColor || timedSize || motion != null)
                 {
                     settings.randomSeed = NextSeed();
                     if (timedColor) settings.startColor = AppearanceColor(nextParticleSeed, 0, settings.startLifetime);
                 }
                 if (timedSize) settings.startSize3D = AppearanceSize(nextParticleSeed, 0, settings.startLifetime);
-                else if (placed) settings.startSize3D = new Vector3(Sample(size), Sample(length), size.x) * Unit;
+                else if (placed || swordBases.HasValue) settings.startSize3D = new Vector3(Sample(size), Sample(length), size.x) * Unit;
                 else settings.startSize = Sample(size) * Unit;
                 systemFx.Emit(settings, 1);
             }

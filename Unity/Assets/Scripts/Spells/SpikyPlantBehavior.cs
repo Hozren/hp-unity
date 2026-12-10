@@ -47,6 +47,7 @@ namespace Hp2.Spells
         private CharacterController harry;
         private CutsceneDirector cutscene;
         private MapSavePoints health;
+        private Action reactToSpike;
         private MapSoundEffects sounds;
         private MapParticleEffects particles;
         private WorldLights lights;
@@ -85,6 +86,7 @@ namespace Hp2.Spells
                 bush.cutName = string.IsNullOrEmpty(data.CutName) ? actor.Name : data.CutName;
                 bush.harry = root.GetComponentInChildren<CharacterController>(true);
                 bush.health = root.GetComponent<MapSavePoints>();
+                bush.reactToSpike = spells.ReactToPlantSpike;
                 bush.sounds = root.GetComponent<MapSoundEffects>();
                 bush.particles = root.GetComponent<MapParticleEffects>();
                 bush.lights = root.GetComponent<WorldLights>();
@@ -260,13 +262,10 @@ namespace Hp2.Spells
                         wallHit ? wall.distance : distance, out _);
                 if (wallHit || playerHit || spike.remaining <= 0f)
                 {
-                    RemoveSpike(spike);
                     state.spikes.RemoveAt(i);
-                    if (playerHit && harry.enabled)
-                    {
-                        health?.Hurt(data.SpikeDamage);
-                        if (!isActiveAndEnabled) return; // A lethal hit can replace the entire map.
-                    }
+                    if (playerHit && harry.enabled) health?.Hurt(data.SpikeDamage, reactToSpike);
+                    if (root && root.gameObject.activeInHierarchy) RemoveSpike(spike);
+                    if (!isActiveAndEnabled) return; // A lethal hit can replace the entire map.
                     continue;
                 }
                 spike.position += step;

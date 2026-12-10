@@ -1,0 +1,23 @@
+wait .55
+learn 1
+tp -44.196 9.240 75.438
+wait .30
+lookat -43.696 9.400 77.428
+wait .25
+lookat -43.696 9.400 77.428
+wait .10
+pos
+targets ChestIron4
+card255frame before-open
+aimhold
+wait .30
+wandstate
+aimrelease
+wait 2.75
+card255frame initial-flight
+wait .35
+card255frame wall-view
+wait 1.90
+card255frame after-floor
+wandstate
+stop

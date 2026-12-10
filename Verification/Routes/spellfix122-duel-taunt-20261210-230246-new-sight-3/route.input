@@ -1,0 +1,15 @@
+wait .8
+trigger DuelTrigger
+lookat -21.2068 -8.5344 57.9426
+tauntwait 14
+duelstate
+tauntshot taunt-begin
+wait .30
+tp -30.0382 -7.0358 37.0090
+wait .18
+duelstate
+tauntshot taunt-hidden
+wait .40
+duelstate
+tauntshot taunt-hidden-still
+stop

@@ -1,0 +1,42 @@
+wait 1.5
+tp -100.48 -0.1 5.8
+wait .7
+pos
+targets Ectoblob
+lookat -100.06 -2.38 3.95
+wait .4
+shot corridor-before
+aimhold
+wait .40
+wandstate
+shot corridor-lock-1
+aimrelease
+wait .93
+wandstate
+shot corridor-after-first
+lookat -100.09 -2.38 .81
+wait .4
+aimhold
+wait .40
+wandstate
+shot corridor-lock-0
+aimrelease
+wait .93
+wandstate
+shot corridor-after-second
+lookat -100.03 -2.38 -2.26
+wait .4
+aimhold
+wait .40
+wandstate
+shot corridor-lock-2
+aimrelease
+wait 1.20
+wandstate
+shot corridor-after-third
+save
+wait .3
+trigger RopeCount1
+wait .3
+shot normal-message-control
+stop

@@ -1,0 +1,105 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.310800 ms
+Campaign build 2026-12-10 16:53:59 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 1325 mapped surfaces, 512x512 atlas, 70698 shadow bytes
+MOUNT limit=2.4511
+Forest spiders loaded: placed=3 spawners=0 vuln=22
+Opened campaign map Adv4Greenhouse.unr in GState090
+Diffindo obstacles loaded: 12
+MECH MAP Adv4Greenhouse.unr state=GState090
+MECH CMD wait 1 pos=(-38.99, -8.38, 76.46)
+Scene check Adv4Greenhouse #1 start Adv4Greenhouse.unr.CutScene3 frame=3 time=0.35 state=GState090 playerCaptures=0
+Level-start cutscene Adv4Greenhouse.unr.CutScene3
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 10, cues 
+Gnome collected bean, held=1
+Mover Mover4 (EntryBars) reached key 1 at (-39.22, -8.94, 81.08)
+Mover Mover10 (EntryBars) reached key 1 at (-38.81, -7.32, 80.87)
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 12, cues 
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 15, cues HarryDoneIntro
+Scene check Adv4Greenhouse #1 finish Adv4Greenhouse.unr.CutScene3 frame=252 time=4.57 state=GState090 playerCaptures=0
+MECH CMD learn 22 pos=(-39.01, -8.69, 69.93)
+MECH LEARN 22
+MECH CMD tp -11.80 -1.80 -9.72 pos=(-39.01, -8.69, 69.93)
+MECH CMD wait .60 pos=(-11.80, -1.80, -9.72)
+MECH WAIT health=100 pos=(-11.80, -1.80, -9.72)
+MECH CMD pos pos=(-11.80, -2.16, -9.72)
+MECH POS (-11.800, -2.164, -9.720) ground=True
+MECH CMD targets SpiderLarge0 pos=(-11.80, -2.16, -9.72)
+MECH TARGET SpiderLarge0 (-12.79, -2.49, -9.72)
+MECH CMD lookat -12.7947 -2.4867 -9.7219 pos=(-11.80, -2.16, -9.72)
+MECH LOOKAT (-12.79, -2.49, -9.72) yaw=-90.1 pitch=-59.9
+MECH CMD wait .30 pos=(-11.80, -2.16, -9.72)
+MECH CMD lookat -12.7947 -2.4867 -9.7219 pos=(-11.80, -2.16, -9.72)
+MECH LOOKAT (-12.79, -2.49, -9.72) yaw=-90.1 pitch=-59.9
+MECH CMD wait .25 pos=(-11.80, -2.16, -9.72)
+MECH CMD wandstate pos=(-11.80, -2.16, -9.72)
+MECH WAND phase=Idle lock=- launches=0
+MECH CURSOR mode=idle live=0 origin=(-38.995, -8.383, 76.463) start=000000 end=000000 aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP absent
+MECH CMD shot bite-center-before pos=(-11.80, -2.16, -9.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wcnhom2v\bite-center-before.png
+MECH CMD capturestep .010 12 pos=(-11.80, -2.16, -9.72)
+MECH CMD trigger Spider1 pos=(-11.80, -2.16, -9.72)
+Forest spider SpiderLarge0 woke (group Spider1, tag Spider1)
+MECH TRIGGER Spider1
+MECH CMD wait .025 pos=(-11.80, -2.16, -9.72)
+MECH CMD aimhold pos=(-11.80, -2.16, -9.72)
+CURSORFX lock at (-12.69, -2.31, -9.72) rate=60
+CURSOR locked SpiderLarge0 at (-10.17, 2.05, -9.72) -> (-0.50, -0.87, 0.00)
+MECH CMD wait .025 pos=(-11.80, -2.16, -9.72)
+MECH CMD wandstate pos=(-11.80, -2.16, -9.72)
+MECH WAND phase=Aiming lock=SpiderLarge0 launches=0
+MECH CURSOR mode=lock live=2 origin=(-12.635, -3.251, -9.722) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=4 origin=(-12.082, -1.463, -9.013)
+MECH CMD shot bite-center-aim pos=(-11.80, -2.16, -9.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wcnhom2v\bite-center-aim.png
+MECH CMD aimrelease pos=(-11.80, -2.16, -9.72)
+MECH CMD wait 1.20 pos=(-11.80, -2.16, -9.72)
+CURSORFX hidden
+Forest spider SpiderLarge0 Rictusempra hit 1/2
+CURSOR free at (-10.17, 2.05, -9.72) -> (-0.50, -0.87, 0.00)
+MECH WAIT health=100 pos=(-11.80, -2.16, -9.72)
+MECH CMD wandstate pos=(-11.80, -2.16, -9.72)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=16 origin=(-12.404, -3.251, -9.722) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=21 origin=(-11.221, -1.409, -10.112)
+MECH CMD shot bite-center-hit pos=(-11.80, -2.16, -9.72)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wcnhom2v\bite-center-hit.png
+MECH CMD health pos=(-11.80, -2.16, -9.72)
+MECH HEALTH 100
+MECH CMD stop pos=(-11.80, -2.16, -9.72)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

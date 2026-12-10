@@ -1,0 +1,114 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave68-wand-render-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave68-wand-render-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave68-wand-render-player/Campaign_Data/UnitySubsystems
+Forcing GfxDevice: Direct3D 11
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.365 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.361200 ms
+Campaign build 2026-12-10 20:39:14 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 6588 mapped surfaces, 1024x1024 atlas, 770498 shadow bytes
+SmartStart SmartStart0 from Entryhall_hub at (-50.16, -8.31, -22.81)
+MOUNT limit=2.4511
+Small spiders loaded: 18 placed, 0 spawners
+Loaded campaign slot 6: Adv6Goyle.unr
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail1 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail4 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Diffindo obstacles loaded: 22
+MECH MAP Adv6Goyle.unr state=GState115
+MECH CMD wait .6 pos=(-117.01, -2.10, 28.97)
+Snail orangesnail0 trail started
+Snail orangesnail1 trail started
+Snail orangesnail2 trail started
+Snail orangesnail3 trail started
+Snail orangesnail4 trail started
+MECH CMD lookat -116.02 -1.91 24.90 pos=(-117.01, -2.16, 28.97)
+MECH LOOKAT (-116.02, -1.91, 24.90) yaw=166.3 pitch=-15.3
+MECH CMD wait .2 pos=(-117.01, -2.16, 28.97)
+MECH CMD aimhold pos=(-117.01, -2.16, 28.97)
+CURSOR BIRTH targetRotation=0.000000,-0.683965,0.000000,0.729514
+CURSORFX lock at (-116.37, -1.51, 26.32) rate=60
+CURSOR locked gargoyle6 at (-117.39, -0.33, 30.54) -> (0.23, -0.26, -0.94)
+MECH CMD wait .82 pos=(-117.01, -2.16, 28.97)
+MECH CMD wandstate pos=(-117.01, -2.16, 28.97)
+MECH WAND phase=Aiming lock=gargoyle6 launches=0
+MECH CURSOR mode=lock live=30 origin=(-116.016, -1.905, 24.901) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+CURSOR PARTICLE t=1.734950 age=0.485543 life=2.000000 size=0.120205 width=0.076431 height=0.076431 spin=827.357100 rotation=401.717500
+CURSOR POSE actor=gargoyle6 target=-116.015800,-1.905000,24.901150 rotation=0.000000,-0.683965,0.000000,0.729514 emitter=-116.015800,-1.905000,24.901150 birthRotation=0.000000,-0.683965,0.000000,0.729514
+GLYPH SAMPLER spell=4 name=LumosWet1 api=Direct3D11 shader=HP2/Wand Glyph active=True size=64x64 mips=1 uv=Clamp/Clamp filter=Bilinear aniso=16 global=ForceEnable span=139.3842,139.3830
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=73 origin=(-117.468, -0.889, 29.563)
+MECH CMD shot held pos=(-117.01, -2.16, 28.97)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ao3qqm71\held.png
+MECH CMD aimrelease pos=(-117.01, -2.16, 28.97)
+MECH CMD wait .74 pos=(-117.01, -2.16, 28.97)
+CURSORFX hidden
+ACTOR TALK source=-38250 cue=AllDialog.PC_Hry_SpellCast_03b played replacing=False spatial=True
+WAND AUDIO type=4 effect=Magic_sfx.cast_Lumos played=True talk=PC_Hry_SpellCast_03b spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-117.39, -0.33, 30.54) -> (0.23, -0.26, -0.94)
+Fire crab firecrabSmall2 launched fire at (-116.732, -2.164, 27.729) origin=(-115.162, -2.743, 33.514) flight=0.486
+MECH WAIT health=41 pos=(-117.01, -2.16, 28.97)
+MECH CMD wandstate pos=(-117.01, -2.16, 28.97)
+MECH WAND phase=Recovering lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-116.016, -1.905, 24.901) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+CURSOR PARTICLE t=2.555692 age=1.080833 life=2.000000 size=0.075378 width=0.014275 height=0.014275 spin=1108.632000 rotation=1198.246000
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=91 origin=(-116.770, -1.408, 29.622)
+MECH CMD shot tail-young pos=(-117.01, -2.16, 28.97)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ao3qqm71\tail-young.png
+MECH CMD wait .5 pos=(-117.01, -2.16, 28.97)
+Fire crab firecrabSmall2 fire impact=Wall at (-117.399, -2.850, 25.270)
+MECH CMD wandstate pos=(-117.01, -2.16, 28.97)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-116.016, -1.905, 24.901) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+CURSOR PARTICLE t=3.121792 age=1.646931 life=2.000000 size=0.075378 width=0.017729 height=0.017729 spin=1108.632000 rotation=2005.841000
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=91 origin=(-116.770, -1.408, 29.622)
+MECH CMD shot tail-old pos=(-117.01, -2.16, 28.97)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ao3qqm71\tail-old.png
+MECH CMD wait 1.24 pos=(-117.01, -2.16, 28.97)
+Fire crab firecrabSmall2 launched fire at (-116.276, -2.164, 28.229) origin=(-115.162, -2.743, 33.514) flight=0.486
+SpikyPlant18 fired 10 spikes (Regrowing)
+MECH WAIT health=41 pos=(-117.01, -2.16, 28.97)
+Fire crab firecrabSmall2 fire impact=Pawn at (-116.745, -2.842, 26.002)
+MECH CMD wandstate pos=(-117.01, -2.16, 28.97)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=0 origin=(-116.016, -1.905, 24.901) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=45 origin=(-116.770, -1.408, 29.622)
+MECH CMD shot expired pos=(-117.01, -2.16, 28.97)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ao3qqm71\expired.png
+MECH CMD stop pos=(-117.01, -2.16, 28.97)
+Snail orangesnail0 trail disabled; cause=disabled cleared=23
+Snail orangesnail1 trail disabled; cause=disabled cleared=23
+Snail orangesnail2 trail disabled; cause=disabled cleared=1
+Snail orangesnail3 trail disabled; cause=disabled cleared=1
+Snail orangesnail4 trail disabled; cause=disabled cleared=23
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

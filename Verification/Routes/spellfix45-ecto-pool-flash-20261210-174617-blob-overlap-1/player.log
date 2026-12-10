@@ -1,0 +1,105 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave45-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave45-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave45-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.071 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.392500 ms
+Campaign build 2026-12-10 17:44:19 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 4248 mapped surfaces, 1024x512 atlas, 323881 shadow bytes
+SmartStart SmartStart2 from Entryhall_hub at (-26.18, -1.29, 0.82)
+MOUNT limit=2.4511
+Small spiders loaded: 0 placed, 7 spawners
+Forest spiders loaded: placed=2 spawners=0 vuln=22
+Loaded campaign slot 6: Adv7SlythComRoom.unr
+Diffindo obstacles loaded: 9
+MECH MAP Adv7SlythComRoom.unr state=GState130
+MECH CMD wait .14 pos=(-96.50, 8.87, 0.82)
+MECH CMD lookat -98.935 10.0435 2.7931 pos=(-96.50, 8.83, 0.82)
+MECH LOOKAT (-98.94, 10.04, 2.79) yaw=-51.0 pitch=-3.4
+MECH CMD tp -97.78 8.87 1.43 pos=(-96.50, 8.81, 0.82)
+ECTO CONTACT count=1
+MECH CMD wait .45 pos=(-97.78, 8.87, 1.43)
+Harry damaged 12 (raw 10), health 88
+ECTO FLASH contacts=1 scale=-0.600 source=blob
+ACTOR TALK source=-34548 cue=Har_Emotes.PC_AsG_Emote_15b played replacing=False spatial=False
+ECTO HURT EMOTE contacts=1 cue=Har_Emotes.PC_AsG_Emote_15b
+MECH CMD shot ecto-single-entry pos=(-97.78, 8.81, 1.43)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-a_b4zq4k\ecto-single-entry.png
+MECH CMD tp -97.78 8.87 .77 pos=(-97.78, 8.81, 1.43)
+ECTO CONTACT count=2
+MECH CMD wait .37 pos=(-97.78, 8.87, 0.77)
+Harry damaged 12 (raw 10), health 76
+Harry damaged 12 (raw 10), health 64
+MECH CMD shot ecto-overlap pos=(-97.78, 8.81, 0.77)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-a_b4zq4k\ecto-overlap.png
+MECH CMD health pos=(-97.78, 8.81, 0.77)
+MECH HEALTH 64
+MECH CMD tp -97.87 8.87 -.05 pos=(-97.78, 8.81, 0.77)
+ECTO CONTACT count=1
+MECH CMD wait .27 pos=(-97.87, 8.87, -0.05)
+Harry damaged 12 (raw 10), health 52
+MECH CMD shot ecto-single-left pos=(-97.87, 8.81, -0.05)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-a_b4zq4k\ecto-single-left.png
+MECH CMD health pos=(-97.87, 8.81, -0.05)
+MECH HEALTH 52
+MECH CMD tp -96.50 8.87 .82 pos=(-97.87, 8.81, -0.05)
+ECTO CONTACT count=0
+MECH CMD wait .16 pos=(-96.50, 8.87, 0.82)
+MECH CMD tp -97.78 8.87 1.43 pos=(-96.50, 8.61, 0.82)
+ECTO CONTACT count=1
+MECH CMD wait .48 pos=(-97.78, 8.87, 1.43)
+Harry damaged 12 (raw 10), health 40
+ECTO FLASH contacts=1 scale=-0.600 source=blob
+ACTOR TALK source=-34548 cue=Har_Emotes.PC_AsG_Adv7aSlyth_25b played replacing=False spatial=False
+ECTO HURT EMOTE contacts=1 cue=Har_Emotes.PC_AsG_Adv7aSlyth_25b
+MECH WAIT health=40 pos=(-97.78, 8.81, 1.43)
+MECH CMD shot ecto-reentry pos=(-97.78, 8.81, 1.43)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-a_b4zq4k\ecto-reentry.png
+MECH CMD health pos=(-97.78, 8.81, 1.43)
+MECH HEALTH 40
+MECH CMD learn 20 pos=(-97.78, 8.81, 1.43)
+MECH LEARN 20
+Harry damaged 12 (raw 10), health 28
+MECH CMD lookat -98.935 10.0435 2.7931 pos=(-97.78, 8.81, 1.43)
+MECH LOOKAT (-98.94, 10.04, 2.79) yaw=-40.3 pitch=-5.2
+MECH CMD aim EctoplasmaBIG0 pos=(-97.78, 8.81, 1.43)
+Scripted spell 20 aimed at EctoplasmaBIG0
+MECH AIM EctoplasmaBIG0 hit=True
+MECH CMD wait .85 pos=(-97.78, 8.81, 1.43)
+ECTO CONTACT count=0
+Skurge cleared EctoplasmaBIG0, event=EctoMachine2
+MECH CMD shot ecto-clear-last pos=(-97.78, 8.81, 1.43)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-a_b4zq4k\ecto-clear-last.png
+MECH CMD health pos=(-97.78, 8.81, 1.43)
+MECH HEALTH 28
+MECH CMD save pos=(-97.78, 8.81, 1.43)
+Campaign checkpoint Adv7SlythComRoom.unr GState130
+MECH CMD stop pos=(-97.78, 8.81, 1.43)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

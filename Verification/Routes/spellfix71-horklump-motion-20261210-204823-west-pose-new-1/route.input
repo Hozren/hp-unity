@@ -1,0 +1,43 @@
+wait 1.2
+learn 19
+tp -34.8654 -8.6236 27.6710
+wait .6
+pos
+targets Horklumps6
+lookat -30.8654 -8.9010 27.6710
+wait .25
+lookat -30.8654 -8.9010 27.6710
+wait .35
+horkobserve Horklumps6 whole
+shot 01-whole
+aimhold
+wait .32
+wandstate
+aimrelease
+wait .86
+horkpose Horklumps6 cut
+horkobserve Horklumps6 cut
+shot 02-cut
+wait 1.62
+horkpose Horklumps6 settled
+horkobserve Horklumps6 wilted
+shot 03-wilted
+horkapproach Horklumps6 270
+wait .2
+pos
+horkobserve Horklumps6 ready
+move 0 1 .37
+wait .55
+horkobserve Horklumps6 held
+shot 04-held
+horklook 90 -20
+wait .24
+horklook 90 -20
+health
+aimhold
+wait 1.65
+horkobserve Horklumps6 landed
+shot 05-landed
+health
+wait .3
+stop

@@ -29,6 +29,7 @@ namespace Hp2.Preview
         private MapMoverTouches moverTouches;
         private List<MapTransition> transitions;
         private List<MapTransitionRelay> relays;
+        private List<ActorProperties> spellBookBypasses;
         private sealed class CreatureContact
         {
             internal PlacedSpellTargets Actor;
@@ -100,16 +101,21 @@ namespace Hp2.Preview
                 var nextDispatchers = MapDispatchers.Install(package,next.transform,stateAtLoad,SendTrigger);
                 var exits = MapTransitions.Read(package, stateAtLoad);
                 var touchRelays = MapTransitions.ReadRelays(package, stateAtLoad);
-                var nextParticles = MapParticleEffects.Install(package, next.transform, State.Current);
+                var nextSpellBookBypasses = MapTransitions.ReadSpellBookBypasses(package, stateAtLoad);
+                var snakeTraps = SnakeHeadFireTraps.Install(package, next.transform, scene.Player, stateAtLoad);
+                var nextParticles = MapParticleEffects.Install(package, next.transform, State.Current, snakeTraps?.ConsumedMarkers);
                 var nextSounds = MapSoundEffects.Install(package, next.transform, State.Current);
+                MapSecretMarkers.Install(package, next.transform, stateAtLoad, scene.Player, nextSounds);
+                MapDestructionFeedback.Install(package, next.transform, stateAtLoad, nextParticles, nextSounds);
+                snakeTraps?.Bind(nextParticles, nextSounds);
                 var nextTransformation = HarryTransformation.Install(package, next.transform, State, nextParticles);
                 var nextElevators = MapElevators.Install(package, next.transform, stateAtLoad, SendTrigger);
                 var nextAttachments = MapMoverAttachments.Prepare(package, next.transform);
                 PicturePuzzleTriggers.Install(package,next.transform,stateAtLoad,nextElevators,SendTrigger);
                 var nextMusic = MapMusic.Install(package, next.transform, tag => SendTrigger(tag), stateAtLoad);
                 if (playCampaign) SleepingGoyle.Install(package, next.transform, stateAtLoad, nextMusic, exit => Request(exit));
-                var nextSpells = SpellInteraction.Install(package, next.transform, SendTrigger, State, stateAtLoad);
-                DuelEncounter.Install(package, next.transform, State, SendTrigger);
+                var nextSpells = SpellInteraction.Install(package, next.transform, SendTrigger, SendTriggerWithoutInstigator, State, stateAtLoad);
+                DuelEncounter.Install(package, next.transform, State, SendTriggerWithoutInstigator);
                 var nextLessons = SpellLesson.Install(package, next.transform, State, stateAtLoad, SendTrigger);
                 var nextDirector = CutsceneDirector.Install(package, next.transform, SendTrigger, State);
                 VendorInteractions.Install(package, next.transform, State, nextDirector, Request);
@@ -139,6 +145,8 @@ namespace Hp2.Preview
                 transformation = nextTransformation;
                 transitions = exits;
                 relays = touchRelays;
+                spellBookBypasses = nextSpellBookBypasses;
+                State.SpellBookCheckBypassed = false;
                 patrolTriggers = MapPatrolTriggers.Install(package,next.transform,stateAtLoad,SendTrigger);
                 boulderChase = MapBoulderChase.Install(package,next.transform,stateAtLoad);
                 moverTouches = new MapMoverTouches(package,next.transform,relays);
@@ -196,13 +204,18 @@ namespace Hp2.Preview
 
         public bool SendTrigger(string tag) => Dispatch(tag, null);
 
+        private bool SendTriggerWithoutInstigator(string tag) => Dispatch(tag, null, hasInstigator: false);
+
         internal Hp2.Player.MapBookSnapshot CaptureWorld() =>
             Hp2.Player.MapBookSnapshot.Take(this, current.transform, current.Player);
 
         internal void SaveBook() => SaveAtBook(0);
 
-        internal void SaveAtBook(int minimumSavedHealth) =>
+        internal void SaveAtBook(int minimumSavedHealth)
+        {
+            spells?.ClearDestroyedPadlockAimsForSave();
             Hp2.Player.CampaignSaves.Book(this, CaptureWorld(), minimumSavedHealth);
+        }
 
         internal Camera CheckpointCamera(bool entering)
         {
@@ -252,10 +265,15 @@ namespace Hp2.Preview
         {
             public List<TouchState> triggers = new List<TouchState>();
             public string counters, blockers;
+            public bool spellBookCheckBypassed;
         }
         public string CaptureCheckpoint()
         {
-            var saved = new SavedWorld { counters = counters.Capture(), blockers = current.Blockers.Capture() };
+            var saved = new SavedWorld
+            {
+                counters = counters.Capture(), blockers = current.Blockers.Capture(),
+                spellBookCheckBypassed = State.SpellBookCheckBypassed
+            };
             foreach (var r in relays) saved.triggers.Add(new TouchState {name = r.Name, active = activeRelays.Contains(r),
                 movers = moverTouches.Capture(r), used = consumed.Contains(r), inside = overlapping.Contains(r), delay = nextTouch.TryGetValue(r,out float t) ? Mathf.Max(0,t-Time.time) : -1,
                 repeat = nextRepeat.TryGetValue(r,out float s) ? Mathf.Max(0,s-Time.time) : -1});
@@ -266,17 +284,25 @@ namespace Hp2.Preview
             var saved = JsonUtility.FromJson<SavedWorld>(data);
             counters.Restore(saved.counters);
             current.Blockers.Restore(saved.blockers);
+            State.SpellBookCheckBypassed = spellBookBypasses.Count != 0 && saved.spellBookCheckBypassed;
+            var snakeTraps = current.GetComponent<SnakeHeadFireTraps>();
+            var completedTrapEvents = snakeTraps ? new List<string>() : null;
             foreach (var row in saved.triggers)
             {
                 var relay = relays.Find(r => r.Name == row.name);
                 if (relay == null) continue;
                 if (row.active) activeRelays.Add(relay); else activeRelays.Remove(relay);
                 moverTouches.Restore(relay,row.movers);
-                if (row.used) consumed.Add(relay);
+                if (row.used)
+                {
+                    consumed.Add(relay);
+                    completedTrapEvents?.Add(relay.Event);
+                }
                 if (row.inside) overlapping.Add(relay);
                 if (row.delay >= 0) nextTouch[relay] = Time.time + row.delay;
                 if (row.repeat >= 0) nextRepeat[relay] = Time.time + row.repeat;
             }
+            snakeTraps?.RestoreTriggerHistory(completedTrapEvents);
         }
 
         internal bool HasConsumedTriggerEvent(string tag)
@@ -286,7 +312,7 @@ namespace Hp2.Preview
             return false;
         }
 
-        private bool Dispatch(string tag, MapTransitionRelay sender, string touchSource = null)
+        private bool Dispatch(string tag, MapTransitionRelay sender, string touchSource = null, bool hasInstigator = true)
         {
             if (string.IsNullOrWhiteSpace(tag) || string.Equals(tag, "None", StringComparison.OrdinalIgnoreCase))
                 return false;
@@ -297,10 +323,17 @@ namespace Hp2.Preview
                 if (current)
                 {
                     foreach (var pot in current.GetComponentsInChildren<MixingCauldrons>()) handled |= pot.Receive(tag);
+                    if (current.TryGetComponent<SnakeHeadFireTraps>(out var snakeTraps))
+                        handled |= snakeTraps.Receive(tag);
                     handled |= current.StartDuelCamera(tag);
                     if (current.Peeves) handled |= current.Peeves.Trigger(tag);
                     foreach (var ecto in current.GetComponentsInChildren<EctoplasmTargets>()) handled |= ecto.Trigger(tag);
                     handled |= current.TriggerMovers(tag, touchSource);
+                    if (current.TryGetComponent<MapTriggerLights>(out var triggerLights)) handled |= triggerLights.Receive(tag);
+                    if (current.TryGetComponent<MapSecretMarkers>(out var secretMarkers))
+                        handled |= secretMarkers.Receive(tag);
+                    if (current.TryGetComponent<MapDestructionFeedback>(out var destruction))
+                        handled |= destruction.Receive(tag);
                     handled |= current.Blockers.Trigger(tag);
                     foreach (var tree in current.GetComponentsInChildren<Hp2.Models.WillowTree>())
                         handled |= tree.ReceiveTrigger(tag);
@@ -311,7 +344,9 @@ namespace Hp2.Preview
                 if (current && current.TryGetComponent<Hp2.Models.AmbientCreatureGenerators>(out var generators))
                     handled |= generators.Receive(tag);
                 if (boulderChase) handled |= boulderChase.Receive(tag);
-                if (counters != null) handled |= counters.Receive(tag, SendTrigger, director.ShowMessage);
+                if (counters != null)
+                    handled |= counters.Receive(tag, hasInstigator ? SendTrigger : SendTriggerWithoutInstigator,
+                        hasInstigator ? director.ShowMessage : null);
                 if (spells) handled |= spells.ReceiveTrigger(tag);
                 if (current && current.TryGetComponent<TriggeredItemSpawns>(out var itemSpawns))
                     handled |= itemSpawns.Receive(tag);
@@ -324,21 +359,38 @@ namespace Hp2.Preview
                 {
                     if (!string.Equals(tag, relay.Tag, StringComparison.OrdinalIgnoreCase)) continue;
                     bool active = activeRelays.Contains(relay);
+                    bool recheckContacts = false;
                     switch ((relay.InitialState ?? "").ToLowerInvariant())
                     {
-                        case "othertriggertoggles": active = !active; break;
-                        case "othertriggerturnson": active = true; break;
-                        case "othertriggerturnsoff": active = false; break;
+                        case "othertriggertoggles":
+                            active = !active;
+                            recheckContacts = active;
+                            break;
+                        case "othertriggerturnson":
+                            recheckContacts = !active;
+                            active = true;
+                            break;
+                        case "othertriggerturnsoff":
+                            active = false;
+                            break;
                         case "othertriggerdetermines":
                             if (sender != null && sender.TellOtherTrigger <= 1)
+                            {
                                 active = sender.TellOtherTrigger == 0;
+                                recheckContacts = active;
+                            }
                             break;
                     }
                     if (active)
                     {
                         if (activeRelays.Add(relay)) overlapping.Remove(relay);
-                        if (relay.DoActionWhenTriggered) FireRelay(relay);
-                        else if (relay.SendEventOnEvent) Dispatch(relay.Event, relay);
+                        // The original Trigger runs Touch before its global event handler.
+                        if (recheckContacts && current) CheckRelayTouch(relay, recheck: true);
+                        if (activeRelays.Contains(relay))
+                        {
+                            if (relay.DoActionWhenTriggered) FireRelay(relay);
+                            else if (relay.SendEventOnEvent) Dispatch(relay.Event, relay);
+                        }
                     }
                     else
                     {
@@ -347,6 +399,12 @@ namespace Hp2.Preview
                     }
                     handled = true;
                 }
+                foreach (var bypass in spellBookBypasses)
+                    if (string.Equals(tag, bypass.Tag, StringComparison.OrdinalIgnoreCase))
+                    {
+                        EnableSpellBookBypass(bypass.Tag);
+                        handled = true;
+                    }
                 return RouteExit(tag) || handled;
             }
             finally { dispatching.Remove(tag); }
@@ -421,8 +479,25 @@ namespace Hp2.Preview
             }
         }
 
+        private void EnableSpellBookBypass(string tag)
+        {
+            // TriggerTurnOnAllSpells changes the current Harry for this level only.
+            const string message = "<*> Turning on ALL spells for this level!! <*>";
+            if (director) director.ShowMessage(message);
+            Debug.Log($"ClientMessage {tag}: {message}");
+            State.SpellBookCheckBypassed = true;
+        }
+
         private void CheckTouch()
         {
+            var player = current.Player;
+            bool playerCollides = player && player.enabled && player.gameObject.activeInHierarchy;
+            foreach (var bypass in spellBookBypasses)
+            {
+                if (!playerCollides || !bypass.CollideActors) overlapping.Remove(bypass);
+                else if (Entered(bypass, bypass)) EnableSpellBookBypass(bypass.Tag);
+            }
+
             foreach (var exit in transitions)
             {
                 if (exit.DirectTouch && Entered(exit, exit.TouchVolume))
@@ -433,34 +508,49 @@ namespace Hp2.Preview
             }
             foreach (var relay in relays)
             {
-                if (!activeRelays.Contains(relay) || consumed.Contains(relay)) continue;
-                bool entered = relay.DirectTouch && Entered(relay, relay.TouchVolume);
-                bool touching = overlapping.Contains(relay);
-                if (creatureContacts.TryGetValue(relay,out var contacts))
-                    foreach (var contact in contacts)
+                CheckRelayTouch(relay);
+                if (pending != null) return;
+            }
+        }
+
+        private void CheckRelayTouch(MapTransitionRelay relay, bool recheck = false)
+        {
+            if (!activeRelays.Contains(relay) || consumed.Contains(relay)) return;
+            bool entered = false;
+            if (relay.DirectTouch)
+            {
+                var player = current.Player;
+                if (recheck && (!player || !player.enabled || !player.gameObject.activeInHierarchy))
+                    overlapping.Remove(relay);
+                else entered = Entered(relay, relay.TouchVolume);
+            }
+            bool touching = overlapping.Contains(relay);
+            if (creatureContacts.TryGetValue(relay, out var contacts))
+                foreach (var contact in contacts)
+                {
+                    bool inside = contact.Actor && contact.Actor.Inside(relay.TouchVolume);
+                    if (inside && !contact.Inside)
                     {
-                        bool inside = contact.Actor && contact.Actor.Inside(relay.TouchVolume);
-                        if (inside && !contact.Inside)
-                        {
-                            entered = true;
-                            Debug.Log($"Creature {contact.Actor.name} entered {relay.Name} ({relay.Event})");
-                        }
-                        contact.Inside = inside;
-                        touching |= inside;
+                        entered = true;
+                        Debug.Log($"Creature {contact.Actor.name} entered {relay.Name} ({relay.Event})");
                     }
-                moverTouches.Check(relay,ref entered,ref touching);
-                if (!touching)
+                    contact.Inside = inside;
+                    touching |= inside;
+                }
+            moverTouches.Check(relay, ref entered, ref touching);
+            if (!touching)
+            {
+                if (!recheck)
                 {
                     current.ReleaseMovers(relay.Event, relay.Name);
                     nextRepeat.Remove(relay);
-                    continue;
                 }
-                bool repeating = nextRepeat.TryGetValue(relay, out float due) && Time.time >= due;
-                if (!entered && !repeating) continue;
-                if (nextTouch.TryGetValue(relay, out float next) && Time.time < next) continue;
-                FireRelay(relay, true);
-                if (pending != null) return;
+                return;
             }
+            bool repeating = nextRepeat.TryGetValue(relay, out float due) && Time.time >= due;
+            if (!recheck && !entered && !repeating) return;
+            if (nextTouch.TryGetValue(relay, out float next) && Time.time < next) return;
+            FireRelay(relay, true);
         }
 
         private void FireRelay(MapTransitionRelay relay, bool touched = false)
@@ -481,4 +571,3 @@ namespace Hp2.Preview
         }
     }
 }
-

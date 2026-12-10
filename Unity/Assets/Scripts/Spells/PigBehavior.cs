@@ -151,7 +151,7 @@ namespace Hp2.Spells
 
         private bool OnRictusempra()
         {
-            if (reaction != Reaction.Stunned) PlayReaction(Reaction.Stunned, "React");
+            PlayReaction(Reaction.Stunned, "React");
             return true;
         }
 

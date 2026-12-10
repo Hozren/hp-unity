@@ -1,0 +1,29 @@
+wait .8
+pos
+trigger DuelTrigger
+wait .12
+duelselect 1
+aimhold
+wait .37
+duelstate
+shot charged
+aimrelease
+wait 1.07
+duelstate
+shot first-guard
+tp -21.24 -8.55 56.60
+wait .12
+pos
+duelselect 1
+aimhold
+wait .38
+duelstate
+shot close-armed
+aimrelease
+wait .16
+duelstate
+shot close-flight
+wait .48
+duelstate
+shot close-after
+stop

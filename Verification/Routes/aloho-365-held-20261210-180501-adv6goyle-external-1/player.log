@@ -1,0 +1,128 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave46-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave46-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave46-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.071 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.414000 ms
+Campaign build 2026-12-10 17:50:45 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 6588 mapped surfaces, 1024x1024 atlas, 770498 shadow bytes
+MOUNT limit=2.4511
+Small spiders loaded: 18 placed, 0 spawners
+Loaded campaign slot 6: Adv6Goyle.unr
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail1 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Diffindo obstacles loaded: 22
+MECH MAP Adv6Goyle.unr state=GState110
+MECH CMD wait .75 pos=(-50.02, -8.36, -22.70)
+Snail orangesnail0 trail started
+Snail orangesnail1 trail started
+Snail orangesnail4 trail started
+Snail orangesnail4 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail3 trail started
+Snail orangesnail2 trail started
+MECH CMD targets ChestIron0 pos=(-50.02, -8.67, -22.70)
+MECH TARGET ChestIron0 (-77.18, 16.94, -45.20)
+MECH CMD tp -73.1771 17.3560 -45.1963 pos=(-50.02, -8.67, -22.70)
+MECH CMD wait .65 pos=(-73.18, 17.36, -45.20)
+MECH CMD pos pos=(-73.18, 17.34, -45.20)
+MECH POS (-73.177, 17.343, -45.196) ground=True
+MECH CMD lookat -77.1771 17.2394 -45.1963 pos=(-73.18, 17.34, -45.20)
+MECH LOOKAT (-77.18, 17.24, -45.20) yaw=-90.0 pitch=-20.6
+MECH CMD wait .35 pos=(-73.18, 17.34, -45.20)
+MECH CMD shot chest-with-closed-lid pos=(-73.18, 17.34, -45.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kietuc6l\chest-with-closed-lid.png
+MECH CMD aim ChestIron0 pos=(-73.18, 17.34, -45.20)
+Scripted spell 1 aimed at ChestIron0
+MECH AIM ChestIron0 hit=True
+MECH CMD aimhold pos=(-73.18, 17.34, -45.20)
+CURSORFX lock at (-76.38, 17.54, -45.20) rate=60
+CURSOR locked ChestIron0 at (-70.95, 19.57, -45.20) -> (-0.94, -0.35, 0.00)
+MECH CMD wait .065 pos=(-73.18, 17.34, -45.20)
+MECH WAIT health=100 pos=(-73.18, 17.34, -45.20)
+MECH CMD wandstate pos=(-73.18, 17.34, -45.20)
+MECH WAND phase=Aiming lock=ChestIron0 launches=0
+MECH CURSOR mode=lock live=7 origin=(-77.177, 16.939, -45.196) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=11 origin=(-73.238, 18.526, -44.672)
+MECH CMD shot held-before-impact pos=(-73.18, 17.34, -45.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kietuc6l\held-before-impact.png
+MECH CMD wait .48 pos=(-73.18, 17.34, -45.20)
+Spell 1 hit ChestIron0 (Chest)
+MECH CMD wandstate pos=(-73.18, 17.34, -45.20)
+MECH WAND phase=Aiming lock=ChestIron0 launches=0
+MECH CURSOR mode=lock live=30 origin=(-77.177, 16.939, -45.196) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=57 origin=(-73.159, 18.747, -44.713)
+MECH CMD shot held-after-impact pos=(-73.18, 17.34, -45.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kietuc6l\held-after-impact.png
+MECH CMD lookat -69.1771 17.2394 -45.1963 pos=(-73.18, 17.34, -45.20)
+MECH LOOKAT (-69.18, 17.24, -45.20) yaw=90.0 pitch=-20.6
+CURSORFX seek at (-70.78, 17.84, -45.20) rate=20
+CURSOR free at (-76.22, 19.88, -45.20) -> (0.94, -0.35, 0.00)
+MECH CMD wait .28 pos=(-73.18, 17.34, -45.20)
+MECH CMD wandstate pos=(-73.18, 17.34, -45.20)
+MECH WAND phase=Aiming lock=- launches=0
+MECH CURSOR mode=seek live=10 origin=(-70.785, 17.843, -45.196) start=FFEB04 end=FFEB04 aimLoop=True lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=86 origin=(-73.685, 18.316, -46.136)
+MECH CMD shot away-from-opened-chest pos=(-73.18, 17.34, -45.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kietuc6l\away-from-opened-chest.png
+MECH CMD lookat -77.1771 17.2394 -45.1963 pos=(-73.18, 17.34, -45.20)
+MECH LOOKAT (-77.18, 17.24, -45.20) yaw=-90.0 pitch=-20.6
+MECH CMD wait .28 pos=(-73.18, 17.34, -45.20)
+MECH CMD wandstate pos=(-73.18, 17.34, -45.20)
+MECH WAND phase=Aiming lock=- launches=0
+MECH CURSOR mode=seek live=10 origin=(-79.727, 16.283, -45.196) start=FFEB04 end=FFEB04 aimLoop=True lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=116 origin=(-72.799, 18.703, -45.123)
+MECH CMD shot back-facing-opened-chest pos=(-73.18, 17.34, -45.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kietuc6l\back-facing-opened-chest.png
+MECH CMD aimrelease pos=(-73.18, 17.34, -45.20)
+CURSORFX hidden
+MECH CMD wait .95 pos=(-73.18, 17.34, -45.20)
+MECH WAIT health=100 pos=(-73.18, 17.34, -45.20)
+MECH CMD wandstate pos=(-73.18, 17.34, -45.20)
+MECH WAND phase=Idle lock=- launches=0
+MECH CURSOR mode=idle live=10 origin=(-79.727, 16.283, -45.196) start=FFEB04 end=FFEB04 aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=119 origin=(-72.614, 18.665, -45.056)
+MECH CMD shot finished-open-chest pos=(-73.18, 17.34, -45.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kietuc6l\finished-open-chest.png
+MECH CMD save pos=(-73.18, 17.34, -45.20)
+Campaign checkpoint Adv6Goyle.unr GState110
+MECH CMD wait .15 pos=(-73.18, 17.34, -45.20)
+MECH CMD stop pos=(-73.18, 17.34, -45.20)
+Snail orangesnail0 trail disabled; cause=disabled cleared=21
+Snail orangesnail1 trail disabled; cause=disabled cleared=23
+Snail orangesnail2 trail disabled; cause=disabled cleared=1
+Snail orangesnail3 trail disabled; cause=disabled cleared=1
+Snail orangesnail4 trail disabled; cause=disabled cleared=22
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

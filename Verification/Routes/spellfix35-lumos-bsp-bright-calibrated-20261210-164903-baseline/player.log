@@ -1,0 +1,130 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave34-reviewed-player/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave34-reviewed-player/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave34-reviewed-player/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.078 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.326300 ms
+Campaign build 2026-12-10 16:42:09 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 3125 mapped surfaces, 1024x512 atlas, 702544 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+Loaded campaign slot 6: Grounds_hub.unr
+Diffindo obstacles loaded: 7
+MECH MAP Grounds_hub.unr state=GState020
+MECH CMD wait .85 pos=(-58.70, 1.78, 1.96)
+Scene check Grounds_hub #1 start LevelStart_GroundsHub_GState020.int frame=3 time=0.35 state=GState020 playerCaptures=0
+Level-start cutscene LevelStart_GroundsHub_GState020.int
+Scene check Grounds_hub #2 start HagridFrontEntrance.int frame=3 time=0.35 state=GState020 playerCaptures=0
+Level-start cutscene HagridFrontEntrance.int
+Scene LevelStart_GroundsHub_GState020.int waiting at line 10, cues 
+Scene HagridFrontEntrance.int waiting at line 4, cues 
+Pig Pig2 played Critters_sfx.Pig_snort08
+Pig Pig3 played Critters_sfx.Pig_snort08
+Scene LevelStart_GroundsHub_GState020.int waiting at line 18, cues 
+Pig Pig1 played Critters_sfx.Pig_snort08
+Mover Mover30 (CloseHerbology) reached key 0 at (0.00, 0.81, -28.85)
+Mover Mover32 (CloseHerbology) reached key 0 at (0.00, 1.63, -29.26)
+Mover Mover23 (CloseHerbology) reached key 0 at (-1.63, 0.00, -30.07)
+Scene HagridFrontEntrance.int waiting at line 6, cues 
+Scene check Grounds_hub #1 finish LevelStart_GroundsHub_GState020.int frame=85 time=1.85 state=GState020 playerCaptures=1
+Hedwig Hedwig0 follows HedwigSpline: InterpolationPoint0 -> InterpolationPoint1
+Music playing sm_scl_daywander_01.ogg (loop=True, volume=0.00, isPlaying=True)
+Scene HagridFrontEntrance.int waiting at line 7, cues 
+Scene HagridFrontEntrance.int waiting at line 8, cues 
+Scene HagridFrontEntrance.int waiting at line 11, cues 
+Scene HagridFrontEntrance.int waiting at line 13, cues 
+Scene check Grounds_hub #2 finish HagridFrontEntrance.int frame=679 time=11.87 state=GState020 playerCaptures=0
+MECH CMD learn 4 pos=(-48.61, 1.07, -4.51)
+MECH LEARN 4
+MECH CMD tp -33.60 .45 -29.60 pos=(-48.61, 1.07, -4.51)
+MECH CMD wait .70 pos=(-33.60, 0.45, -29.60)
+MECH WAIT health=100 pos=(-33.60, 1.09, -29.60)
+MECH CMD pos pos=(-33.60, 1.09, -29.60)
+MECH POS (-33.600, 1.087, -29.600) ground=True
+MECH CMD lookat -33.8445 0 -30.4392 pos=(-33.60, 1.09, -29.60)
+MECH LOOKAT (-33.84, 0.00, -30.44) yaw=-163.8 pitch=-70.6
+MECH CMD wait .3 pos=(-33.60, 1.09, -29.60)
+MECH CMD lookat -33.8445 0 -30.4392 pos=(-33.60, 1.09, -29.60)
+MECH LOOKAT (-33.84, 0.00, -30.44) yaw=-163.8 pitch=-70.6
+MECH CMD wait .70 pos=(-33.60, 1.09, -29.60)
+MECH CMD shot grounds-grass-before pos=(-33.60, 1.09, -29.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-i2l3svt6\grounds-grass-before.png
+MECH CMD tp -37.00 -3.76 -31.50 pos=(-33.60, 1.09, -29.60)
+MECH CMD wait .60 pos=(-37.00, -3.76, -31.50)
+MECH WAIT health=100 pos=(-37.00, -3.79, -31.50)
+MECH CMD pos pos=(-37.00, -3.79, -31.50)
+MECH POS (-37.000, -3.790, -31.500) ground=True
+MECH CMD targets gargoyle0 pos=(-37.00, -3.79, -31.50)
+MECH TARGET gargoyle0 (-36.11, -3.53, -30.88)
+MECH CMD lookat -36.1066 -3.5291 -30.8797 pos=(-37.00, -3.79, -31.50)
+MECH LOOKAT (-36.11, -3.53, -30.88) yaw=55.2 pitch=-46.2
+MECH CMD wait .30 pos=(-37.00, -3.79, -31.50)
+MECH CMD lookat -36.1066 -3.5291 -30.8797 pos=(-37.00, -3.79, -31.50)
+MECH LOOKAT (-36.11, -3.53, -30.88) yaw=55.2 pitch=-46.2
+MECH CMD wait .35 pos=(-37.00, -3.79, -31.50)
+MECH CMD aimhold pos=(-37.00, -3.79, -31.50)
+CURSORFX lock at (-37.12, -2.25, -31.58) rate=60
+CURSOR locked gargoyle0 at (-37.00, -2.39, -31.50) -> (0.57, -0.72, 0.39)
+MECH CMD wait .45 pos=(-37.00, -3.79, -31.50)
+MECH CMD wandstate pos=(-37.00, -3.79, -31.50)
+MECH WAND phase=Aiming lock=gargoyle0 launches=0
+MECH CURSOR mode=lock live=30 origin=(-36.107, -3.529, -30.880) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=42 origin=(-36.835, -2.768, -32.516)
+MECH CMD shot grounds-gargoyle-lock pos=(-37.00, -3.79, -31.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-i2l3svt6\grounds-gargoyle-lock.png
+MECH CMD aimrelease pos=(-37.00, -3.79, -31.50)
+MECH CMD wait 1.10 pos=(-37.00, -3.79, -31.50)
+CURSORFX hidden
+CURSOR free at (-37.00, -2.39, -31.50) -> (0.57, -0.72, 0.39)
+MECH WAIT health=100 pos=(-37.00, -3.79, -31.50)
+MECH CMD wandstate pos=(-37.00, -3.79, -31.50)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-36.107, -3.529, -30.880) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.050 motion=Idle
+MECH WAND TIP emits=False live=61 origin=(-37.698, -3.034, -31.510)
+MECH CMD tp -33.60 .45 -29.60 pos=(-37.00, -3.79, -31.50)
+MECH CMD wait .70 pos=(-33.60, 0.45, -29.60)
+MECH CMD pos pos=(-33.60, 1.09, -29.60)
+MECH POS (-33.600, 1.087, -29.600) ground=True
+MECH CMD lookat -33.8445 0 -30.4392 pos=(-33.60, 1.09, -29.60)
+MECH LOOKAT (-33.84, 0.00, -30.44) yaw=-163.8 pitch=-70.6
+MECH CMD wait .3 pos=(-33.60, 1.09, -29.60)
+MECH CMD lookat -33.8445 0 -30.4392 pos=(-33.60, 1.09, -29.60)
+MECH LOOKAT (-33.84, 0.00, -30.44) yaw=-163.8 pitch=-70.6
+MECH CMD wait .70 pos=(-33.60, 1.09, -29.60)
+MECH WAIT health=100 pos=(-33.60, 1.09, -29.60)
+MECH CMD shot grounds-grass-lumos pos=(-33.60, 1.09, -29.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-i2l3svt6\grounds-grass-lumos.png
+MECH CMD save pos=(-33.60, 1.09, -29.60)
+Campaign checkpoint Grounds_hub.unr GState020
+MECH CMD wait .40 pos=(-33.60, 1.09, -29.60)
+MECH CMD stop pos=(-33.60, 1.09, -29.60)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

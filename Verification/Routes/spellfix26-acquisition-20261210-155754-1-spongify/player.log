@@ -1,0 +1,101 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.064 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.443000 ms
+Campaign build 2026-12-10 15:57:42 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 2827 mapped surfaces, 512x1024 atlas, 154264 shadow bytes
+SmartStart SmartStart3 from Grounds_Night at (-160.98, -18.94, -174.88)
+MOUNT limit=2.4511
+Spongify pads loaded: 12, destinations 12
+Imps loaded: 3
+Small spiders loaded: 0 placed, 5 spawners
+Forest spiders loaded: placed=10 spawners=0 vuln=22
+Loaded campaign slot 6: Adv8Forest.unr
+Diffindo obstacles loaded: 29
+MECH MAP Adv8Forest.unr state=GState150
+MECH CMD wait .7 pos=(-125.05, -21.61, -141.00)
+MECH CMD learn 21 pos=(-125.05, -21.67, -141.00)
+MECH LEARN 21
+MECH CMD tp -153.366 -32.1253 24.8413 pos=(-125.05, -21.67, -141.00)
+MECH CMD wait .5 pos=(-153.37, -32.13, 24.84)
+MECH CMD pos pos=(-153.37, -32.24, 24.84)
+MECH POS (-153.366, -32.238, 24.841) ground=True
+MECH CMD targets SpongifyPad0 pos=(-153.37, -32.24, 24.84)
+MECH TARGET SpongifyPad0 (-159.77, -35.11, 24.84)
+MECH CMD trigger StalagA pos=(-153.37, -32.24, 24.84)
+Spawned map particles StalagA (DustCloud05_lrg)
+Spawned map particles StalagA (DustCloud05_lrg)
+Played map sound StalagA (BasiliskDead-SpellAtmos002o)
+MECH TRIGGER StalagA
+MECH CMD wait .45 pos=(-153.37, -32.24, 24.84)
+Mover Mover19 (StalagA) reached key 1 at (-159.11, -35.26, 22.96)
+MECH CMD lookat -160.1355 -34.4943 24.8413 pos=(-153.37, -32.24, 24.84)
+MECH LOOKAT (-160.14, -34.49, 24.84) yaw=-90.0 pitch=-28.4
+MECH CMD wait .35 pos=(-153.37, -32.24, 24.84)
+MECH WAIT health=100 pos=(-153.37, -32.24, 24.84)
+MECH CMD aimhold pos=(-153.37, -32.24, 24.84)
+CURSORFX seek at (-161.48, -35.22, 24.84) rate=20
+CURSOR free at (-150.81, -29.46, 24.84) -> (-0.88, -0.47, 0.00)
+MECH CMD wait .42 pos=(-153.37, -32.24, 24.84)
+MECH CMD wandstate pos=(-153.37, -32.24, 24.84)
+MECH WAND phase=Aiming lock=- launches=0
+MECH CURSOR mode=seek live=9 origin=(-161.478, -35.219, 24.841) start=FFEB04 end=FFEB04 aimLoop=True lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=39 origin=(-152.801, -31.302, 25.747)
+MECH CMD shot off-ray-fresh pos=(-153.37, -32.24, 24.84)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-zf1shkev\off-ray-fresh.png
+MECH CMD lookat -159.766 -35.1096 24.8413 pos=(-153.37, -32.24, 24.84)
+MECH LOOKAT (-159.77, -35.11, 24.84) yaw=-90.0 pitch=-33.7
+CURSORFX lock at (-159.44, -34.90, 24.84) rate=60
+CURSOR locked SpongifyPad0 at (-151.21, -29.40, 24.84) -> (-0.83, -0.55, 0.00)
+MECH CMD wait .42 pos=(-153.37, -32.24, 24.84)
+MECH CMD wandstate pos=(-153.37, -32.24, 24.84)
+MECH WAND phase=Aiming lock=SpongifyPad0 launches=0
+MECH CURSOR mode=lock live=30 origin=(-159.766, -35.110, 24.841) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=82 origin=(-152.714, -31.334, 25.712)
+MECH CMD shot direct-first-lock pos=(-153.37, -32.24, 24.84)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-zf1shkev\direct-first-lock.png
+MECH CMD lookat -160.1355 -34.4943 24.8413 pos=(-153.37, -32.24, 24.84)
+MECH LOOKAT (-160.14, -34.49, 24.84) yaw=-90.0 pitch=-28.4
+MECH CMD wait .42 pos=(-153.37, -32.24, 24.84)
+MECH CMD wandstate pos=(-153.37, -32.24, 24.84)
+MECH WAND phase=Aiming lock=SpongifyPad0 launches=0
+MECH CURSOR mode=lock live=30 origin=(-159.766, -35.110, 24.841) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=124 origin=(-152.626, -31.057, 25.393)
+MECH CMD shot same-off-ray-retained pos=(-153.37, -32.24, 24.84)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-zf1shkev\same-off-ray-retained.png
+MECH CMD stop pos=(-153.37, -32.24, 24.84)
+CURSORFX hidden
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

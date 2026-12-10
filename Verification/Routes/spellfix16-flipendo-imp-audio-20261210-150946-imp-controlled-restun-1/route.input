@@ -1,0 +1,18 @@
+wait .7
+learn 13
+tp .20 1.2 5.48
+wait .55
+lookat .088 .95 6.021
+trigger Imps1
+shot imp-before-repeat
+wait 1.9
+tp .20 1.25 2.80
+cut Imp1
+wait .05
+cut Imp1
+wait .12
+shot imp-repeat-knockback
+wait .75
+shot imp-restunned
+save
+stop

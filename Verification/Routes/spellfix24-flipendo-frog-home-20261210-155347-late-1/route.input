@@ -1,0 +1,21 @@
+wait .60
+tp -66.3060 -11.9380 -12.5283
+wait .35
+pos
+targets bronzecauldron0
+lookat -63.4612 -11.6649 -15.0175
+wait .20
+aimhold
+wait .25
+wandstate
+shot before-flipendo
+aimrelease
+wait 2.30
+wandstate
+shot frog-early-after-eject
+wait 6.0
+lookat -67.5 -12.1 -14
+shot frog-after-routine-hop
+save
+wait .25
+stop

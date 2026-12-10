@@ -1,0 +1,109 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave76-lumos-mesh-new-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave76-lumos-mesh-new-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave76-lumos-mesh-new-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.329100 ms
+Campaign build 2026-12-10 21:12:01 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 2112 mapped surfaces, 512x1024 atlas, 271800 shadow bytes
+MOUNT limit=2.4511
+TriggerLight TriggerLight5 brightness=64 alpha=1.000
+Loaded campaign slot 6: Adv1Willow.unr
+MECH MAP Adv1Willow.unr state=GState010
+MECH CMD wait .80 pos=(45.52, -11.92, -24.79)
+MECH CMD tp 45.5220 -11.9180 -24.7940 pos=(45.52, -11.92, -24.79)
+MECH CMD wait .65 pos=(45.52, -11.92, -24.79)
+MECH CMD lookat 45.5220 -10.00725 -27.99448 pos=(45.52, -11.92, -24.79)
+MECH LOOKAT (45.52, -10.01, -27.99) yaw=180.0 pitch=9.1
+MECH CMD wait .24 pos=(45.52, -11.92, -24.79)
+MECH CMD lookat 45.5220 -10.00725 -27.99448 pos=(45.52, -11.92, -24.79)
+MECH LOOKAT (45.52, -10.01, -27.99) yaw=180.0 pitch=9.1
+MECH CMD wait .40 pos=(45.52, -11.92, -24.79)
+MECH WAIT health=100 pos=(45.52, -11.92, -24.79)
+MECH CMD pos pos=(45.52, -11.92, -24.79)
+MECH POS (45.522, -11.918, -24.794) ground=True
+MECH CMD lumosmesh gargoyle4 mesh-unlit pos=(45.52, -11.92, -24.79)
+LUMOS MESH sample=mesh-unlit actor=gargoyle4 enabled=True hierarchy=True sphere=0.00000 distance=54.36981 blocked=False eligibility=-1.00000 front=234 away=0 peak=0.00000 statics=1 origin=(45.52187, -10.00725, -27.99448) wand=(0.00000, 0.00000, 0.00000) viewport=(0.49493, 0.55185, 6.29644) camera=(45.52200, -10.95075, -22.11682) byte=0 remembered=False previous=0 history=False step=0 score=0 minimum=0 boundary=0 frame=0 raw=0
+MECH CMD shot mesh-unlit pos=(45.52, -11.92, -24.79)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-5g6qmuys\mesh-unlit.png
+MECH CMD tp 45.5220 -11.9180 -24.7940 pos=(45.52, -11.92, -24.79)
+MECH CMD wait .7 pos=(45.52, -11.92, -24.79)
+MECH CMD pos pos=(45.52, -11.92, -24.79)
+MECH POS (45.522, -11.918, -24.794) ground=True
+MECH CMD targets gargoyle4 pos=(45.52, -11.92, -24.79)
+MECH TARGET gargoyle4 (45.52, -10.01, -27.99)
+MECH CMD lookat 45.5220 -10.00725 -27.99448 pos=(45.52, -11.92, -24.79)
+MECH LOOKAT (45.52, -10.01, -27.99) yaw=180.0 pitch=9.1
+MECH CMD wait .28 pos=(45.52, -11.92, -24.79)
+MECH CMD lookat 45.5220 -10.00725 -27.99448 pos=(45.52, -11.92, -24.79)
+MECH LOOKAT (45.52, -10.01, -27.99) yaw=180.0 pitch=9.1
+MECH CMD wait .30 pos=(45.52, -11.92, -24.79)
+MECH CMD aimhold pos=(45.52, -11.92, -24.79)
+CURSORFX lock at (45.52, -10.24, -26.52) rate=60
+CURSOR locked gargoyle4 at (45.52, -10.95, -22.12) -> (0.00, 0.16, -0.99)
+MECH CMD wait .42 pos=(45.52, -11.92, -24.79)
+MECH WAIT health=100 pos=(45.52, -11.92, -24.79)
+MECH CMD wandstate pos=(45.52, -11.92, -24.79)
+MECH WAND phase=Aiming lock=gargoyle4 launches=0
+MECH CURSOR mode=lock live=28 origin=(45.522, -10.007, -27.994) start=FFEB04 end=FF00FF aimLoop=True lockLoop=True
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=True live=39 origin=(44.598, -10.982, -24.229)
+MECH CMD aimrelease pos=(45.52, -11.92, -24.79)
+MECH CMD wait .45 pos=(45.52, -11.92, -24.79)
+CURSORFX hidden
+ACTOR TALK source=-11248 cue=AllDialog.PC_Hry_SpellCast_03c played replacing=False spatial=True
+WAND AUDIO type=4 effect=Magic_sfx.cast_Lumos played=True talk=PC_Hry_SpellCast_03c spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (45.52, -10.95, -22.12) -> (0.00, 0.16, -0.99)
+TriggerLight TriggerLight5 (LumosLight3) direction=1 alpha=1.000
+MECH CMD wandstate pos=(45.52, -11.92, -24.79)
+MECH WAND phase=Recovering lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(45.522, -10.007, -27.994) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.000 motion=Idle
+MECH WAND TIP emits=False live=56 origin=(45.896, -11.162, -24.215)
+MECH CMD pos pos=(45.52, -11.92, -24.79)
+MECH POS (45.522, -11.918, -24.794) ground=True
+MECH CMD lumosmesh gargoyle4 mesh-early pos=(45.52, -11.92, -24.79)
+LUMOS MESH sample=mesh-early actor=gargoyle4 enabled=True hierarchy=True sphere=10.13177 distance=2.54170 blocked=False eligibility=1.48235 front=215 away=19 peak=0.81862 statics=1 origin=(45.52187, -10.00725, -27.99448) wand=(45.33854, -11.27149, -25.79714) viewport=(0.49493, 0.55185, 6.29644) camera=(45.52200, -10.95075, -22.11682) byte=123 remembered=True previous=109 history=True step=13 score=110465 minimum=52 boundary=-2147483648 frame=284 raw=1
+MECH CMD shot mesh-early pos=(45.52, -11.92, -24.79)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-5g6qmuys\mesh-early.png
+MECH CMD wait .12 pos=(45.52, -11.92, -24.79)
+MECH CMD lumosmesh gargoyle4 mesh-mid pos=(45.52, -11.92, -24.79)
+LUMOS MESH sample=mesh-mid actor=gargoyle4 enabled=True hierarchy=True sphere=10.09297 distance=2.59026 blocked=False eligibility=2.00000 front=218 away=16 peak=0.80638 statics=1 origin=(45.52187, -10.00725, -27.99448) wand=(45.58556, -11.22065, -25.70690) viewport=(0.49493, 0.55185, 6.29644) camera=(45.52200, -10.95075, -22.11682) byte=255 remembered=True previous=255 history=True step=13 score=109613 minimum=52 boundary=-2147483648 frame=295 raw=1
+MECH CMD shot mesh-mid pos=(45.52, -11.92, -24.79)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-5g6qmuys\mesh-mid.png
+MECH CMD wait .31 pos=(45.52, -11.92, -24.79)
+MECH CMD lumosmesh gargoyle4 mesh-settled pos=(45.52, -11.92, -24.79)
+LUMOS MESH sample=mesh-settled actor=gargoyle4 enabled=True hierarchy=True sphere=10.01535 distance=3.09589 blocked=False eligibility=2.00000 front=218 away=20 peak=0.74420 statics=1 origin=(45.52187, -10.00725, -27.99448) wand=(45.02755, -11.51710, -25.33732) viewport=(0.49493, 0.55185, 6.29644) camera=(45.52200, -10.95075, -22.11682) byte=255 remembered=True previous=255 history=True step=13 score=101875 minimum=52 boundary=-2147483648 frame=317 raw=1
+MECH CMD shot mesh-settled pos=(45.52, -11.92, -24.79)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-5g6qmuys\mesh-settled.png
+MECH CMD wait .20 pos=(45.52, -11.92, -24.79)
+MECH CMD stop pos=(45.52, -11.92, -24.79)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

@@ -1,0 +1,25 @@
+wait .8
+trigger DuelTrigger
+wait .3
+tp -21.29 -8.61 55.3
+lookat -21.21 -8.53 57.94
+duelselect 2
+aimhold
+wait .48
+duelstate
+aimrelease
+wait .20
+duelstate
+impact62frame mimble-charged-hit
+wait .65
+duelstate
+impact62frame mimble-charged-reaction
+wait .98
+duelstate
+impact62frame mimble-charged-retreat
+wait 1.80
+duelstate
+impact62frame mimble-charged-recovered
+wait 1.1
+impact62frame impact-expired
+stop

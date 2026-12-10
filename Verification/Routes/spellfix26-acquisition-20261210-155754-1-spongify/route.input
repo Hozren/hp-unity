@@ -1,0 +1,23 @@
+wait .7
+learn 21
+tp -153.366 -32.1253 24.8413
+wait .5
+pos
+targets SpongifyPad0
+trigger StalagA
+wait .45
+lookat -160.1355 -34.4943 24.8413
+wait .35
+aimhold
+wait .42
+wandstate
+shot off-ray-fresh
+lookat -159.766 -35.1096 24.8413
+wait .42
+wandstate
+shot direct-first-lock
+lookat -160.1355 -34.4943 24.8413
+wait .42
+wandstate
+shot same-off-ray-retained
+stop

@@ -1,0 +1,85 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.067 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.407900 ms
+Campaign build 2026-12-10 15:02:16 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 2827 mapped surfaces, 512x1024 atlas, 154264 shadow bytes
+SmartStart SmartStart3 from Grounds_Night at (-160.98, -18.94, -174.88)
+MOUNT limit=2.4511
+Spongify pads loaded: 12, destinations 12
+Imps loaded: 3
+Small spiders loaded: 0 placed, 5 spawners
+Forest spiders loaded: placed=10 spawners=0 vuln=22
+Loaded campaign slot 6: Adv8Forest.unr
+Diffindo obstacles loaded: 29
+MECH MAP Adv8Forest.unr state=GState150
+MECH CMD wait .74 pos=(-104.08, -11.86, -124.35)
+MECH CMD learn 21 pos=(-104.08, -11.92, -124.35)
+MECH LEARN 21
+MECH CMD tp -100.70 -11.75 -124.50 pos=(-104.08, -11.92, -124.35)
+MECH CMD wait .15 pos=(-100.70, -11.75, -124.50)
+MECH CMD lookat -99.03 -12.90 -126.61 pos=(-100.70, -11.92, -124.50)
+MECH LOOKAT (-99.03, -12.90, -126.61) yaw=141.6 pitch=-41.5
+MECH CMD aim SpongifyPad10 pos=(-100.70, -11.92, -124.50)
+Scripted spell 21 aimed at SpongifyPad10
+MECH AIM SpongifyPad10 hit=True
+MECH CMD wait 1.20 pos=(-100.70, -11.92, -124.50)
+Spongify enabled SpongifyPad10 for 30.00s at (-99.03, -12.65, -126.61)
+MECH WAIT health=100 pos=(-100.70, -11.92, -124.50)
+MECH CMD spongifypads SpongifyPad10 pos=(-100.70, -11.92, -124.50)
+MECH SPONGIFY SpongifyPad10 phase=Enabled waiting=False yaw=162.421 target=162.421 remaining=29.567 y=-12.649 sheet=True previousYaw=162.421 sheetY=-12.6492 raisedY=-12.6492
+MECH CMD lookat -70.89 -11.2 -218.60 pos=(-100.70, -11.92, -124.50)
+MECH LOOKAT (-70.89, -11.20, -218.60) yaw=162.4 pitch=-0.4
+MECH CMD tp -99.03 -11.32 -126.61 pos=(-100.70, -11.92, -124.50)
+MECH CMD wait .45 pos=(-99.03, -11.32, -126.61)
+Spongify bounce SpongifyPad10 toward AbyssJumpB in 2.00s, velocity=(2.981, 14.657, -9.410), gravity=-13.005
+MECH CMD pos pos=(-98.24, -8.47, -129.12)
+MECH POS (-98.235, -8.472, -129.119) ground=False
+MECH CMD shot abyss-before-steer pos=(-98.24, -8.47, -129.12)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mxngg01c\abyss-before-steer.png
+MECH CMD move 0 1 .63 pos=(-98.24, -8.47, -129.12)
+MECH MOVE start pos=(-98.235, -8.472, -129.119) axes=(0.00, 1.00)
+Spongify steering control=0.25 speed=9.871 acceleration=6.502 bound=9.871 position=(-98.235, -8.472, -129.119)
+MECH MOVE end pos=(-96.297, -3.946, -135.236)
+MECH CMD pos pos=(-96.30, -3.95, -135.24)
+MECH POS (-96.297, -3.946, -135.236) ground=False
+MECH CMD shot abyss-after-steer pos=(-96.30, -3.95, -135.24)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mxngg01c\abyss-after-steer.png
+MECH CMD wait 1.20 pos=(-96.30, -3.95, -135.24)
+Mover Mover13 (SpongifyCoverC) reached key 1 at (-92.25, -13.82, -145.29)
+MECH WAIT health=100 pos=(-94.61, -4.48, -140.57)
+MECH CMD pos pos=(-92.89, -8.67, -145.99)
+MECH POS (-92.891, -8.667, -145.987) ground=True
+MECH CMD shot abyss-after-flight pos=(-92.89, -8.67, -145.99)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mxngg01c\abyss-after-flight.png
+MECH CMD stop pos=(-92.89, -8.67, -145.99)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

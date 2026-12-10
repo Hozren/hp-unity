@@ -1,0 +1,21 @@
+wait .7
+learn 22
+tp -2.1486 -19.1205 95.6508
+wait .5
+pos
+targets firecrabSmall25
+lookat -5.8056 -19.7316 91.954
+wait .35
+aimhold
+wait .42
+wandstate
+shot off-ray-fresh
+lookat -5.445 -19.7316 91.6291
+wait .42
+wandstate
+shot direct-first-lock
+lookat -5.8056 -19.7316 91.954
+wait .42
+wandstate
+shot same-off-ray-retained
+stop

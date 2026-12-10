@@ -1,0 +1,18 @@
+wait .60
+lookat -116.02 -1.91 24.90
+wait .20
+wandstate
+shot tip-before-aim
+aimhold
+wait .62
+wandstate
+shot tip-holding-lock
+aimrelease
+wandstate
+wait .62
+wandstate
+shot tip-after-cast
+wait 3.05
+wandstate
+shot tip-expired
+stop

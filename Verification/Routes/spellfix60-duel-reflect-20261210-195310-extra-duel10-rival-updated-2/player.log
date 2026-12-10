@@ -1,0 +1,140 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave60-duel-reflect-candidate/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave60-duel-reflect-candidate/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave60-duel-reflect-candidate/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.362300 ms
+Campaign build 2026-12-10 19:53:09 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 245 mapped surfaces, 256x256 atlas, 34688 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Duel10.unr in GState000
+MECH MAP Duel10.unr state=GState000
+MECH CMD wait .8 pos=(-21.05, -8.37, 45.13)
+MECH CMD trigger DuelTrigger pos=(-21.05, -8.67, 45.13)
+Duel camera started, horizontal FOV 50, distance 5.08
+Duel started: intellect=1, charge=1, speeds=12.7/10.16, saved health=100, Harry=(-21.05, -8.67, 45.13), opponent=(-21.21, -8.53, 57.94)
+MECH TRIGGER DuelTrigger
+MECH CMD wait .3 pos=(-21.05, -8.67, 45.13)
+MECH CMD duelselect 3 pos=(-21.05, -8.67, 45.13)
+MECH CMD aimhold pos=(-21.05, -8.67, 45.13)
+MECH CMD wait .12 pos=(-21.05, -8.67, 45.13)
+MECH CMD aimrelease pos=(-21.05, -8.67, 45.13)
+MECH CMD duelstate pos=(-21.05, -8.67, 45.13)
+MECH DUEL spell=3 charge=0.000 defending=True shield=True stunned=False flash=0.000 trackedShields=1 rivalAction=Patrol rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.049, -8.667, 45.134)
+MECH CMD wait .64 pos=(-21.05, -8.67, 45.13)
+MECH WAIT health=100 pos=(-21.05, -8.67, 45.13)
+MECH CMD duelstate pos=(-21.05, -8.67, 45.13)
+MECH DUEL spell=3 charge=0.000 defending=True shield=True stunned=False flash=0.000 trackedShields=1 rivalAction=Patrol rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.049, -8.667, 45.134)
+MECH CMD shot guard-late pos=(-21.05, -8.67, 45.13)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-xr15i9e4\guard-late.png
+MECH CMD wait .46 pos=(-21.05, -8.67, 45.13)
+MECH CMD duelstate pos=(-21.05, -8.67, 45.13)
+MECH DUEL spell=3 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.049, -8.667, 45.134)
+MECH CMD aimhold pos=(-21.05, -8.67, 45.13)
+MECH CMD wait .10 pos=(-21.05, -8.67, 45.13)
+Duel rival Cast begin phase=0.0000 elapsed=0.0000s
+MECH CMD aimrelease pos=(-21.05, -8.67, 45.13)
+MECH CMD wait .42 pos=(-21.05, -8.67, 45.13)
+MECH CMD duelstate pos=(-21.05, -8.67, 45.13)
+MECH DUEL spell=3 charge=0.000 defending=True shield=True stunned=False flash=0.000 trackedShields=1 rivalAction=Cast rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.049, -8.667, 45.134)
+MECH CMD shot rebound-window-a pos=(-21.05, -8.67, 45.13)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-xr15i9e4\rebound-window-a.png
+MECH CMD wait .76 pos=(-21.05, -8.67, 45.13)
+Duel rival Cast release phase=0.6203 elapsed=0.9657s
+DuelFlight174 launch id=1 spell=25 ownerHarry=False speed=12.7000000 dir=(0.0000000,-0.0364894,-0.9993340) pos=(-21.2067900,-8.1991180,57.9425500)
+Duel rival cast sound spell=25 cue=Magic_sfx.cast_Rictusempra played=True frame=222 attached=True origin=(-21.207, -8.534, 57.943) spatial=1.00 pitch=1.00 radiusUU=1600
+Duel shot opponent 25 charge=1.00
+DuelFlight174 step id=1 leg=0 frame=223 dt=0.03087570 speed=12.7000000 dir=(0.0000000,-0.0364894,-0.9993340) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,-0.4777234,-13.0834000) from=(-21.2067900,-8.1991180,57.9425500) to=(-21.2067900,-8.2138680,57.5385900) contact=False wall=False
+DuelFlight174 step id=1 leg=0 frame=224 dt=0.01665000 speed=12.7000000 dir=(0.0000000,-0.0364894,-0.9993340) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,-0.4711310,-12.9028600) from=(-21.2067900,-8.2138680,57.5385900) to=(-21.2067900,-8.2217120,57.3237600) contact=False wall=False
+DuelFlight174 step id=1 leg=0 frame=225 dt=0.01665000 speed=12.7000000 dir=(0.0000000,-0.0364894,-0.9993340) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,-0.4711310,-12.9028600) from=(-21.2067900,-8.2217120,57.3237600) to=(-21.2067900,-8.2295560,57.1089300) contact=False wall=False
+DuelFlight174 step id=1 leg=0 frame=226 dt=0.01665000 speed=12.7000000 dir=(0.0000000,-0.0364894,-0.9993340) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,-0.4711310,-12.9028600) from=(-21.2067900,-8.2295560,57.1089300) to=(-21.2067900,-8.2374000,56.8941000) contact=False wall=False
+MECH WAIT health=100 pos=(-21.05, -8.67, 45.13)
+MECH CMD aimhold pos=(-21.05, -8.67, 45.13)
+MECH CMD wait .10 pos=(-21.05, -8.67, 45.13)
+Duel rival Cast finish phase=0.9697 elapsed=1.3629s
+MECH CMD aimrelease pos=(-21.05, -8.67, 45.13)
+MECH CMD wait .42 pos=(-21.05, -8.67, 45.13)
+Duel rival Cast begin phase=0.0000 elapsed=0.0000s
+MECH CMD duelstate pos=(-21.05, -8.67, 45.13)
+MECH DUEL spell=3 charge=0.000 defending=True shield=True stunned=False flash=0.000 trackedShields=1 rivalAction=Cast rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.049, -8.667, 45.134)
+MECH CMD shot rebound-window-b pos=(-21.05, -8.67, 45.13)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-xr15i9e4\rebound-window-b.png
+MECH CMD wait .76 pos=(-21.05, -8.67, 45.13)
+DuelFlight174 rebound id=1 leg=1 ownerHarry=True speed=15.8750000 dir=(0.0000000,0.0096063,0.9999539) pos=(-21.2067900,-8.6541120,45.4811200) immediate=False
+Duel spell reflected by Harry: spell=25, charge=1.400, speed=15.875, direction=(0.000, 0.010, 1.000), lifetime=8.000
+DuelFlight174 step id=1 leg=1 frame=281 dt=0.01665000 speed=15.8750000 dir=(0.0000000,0.0096063,0.9999539) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,0.1447842,15.6629500) from=(-21.2067900,-8.6541120,45.4811200) to=(-21.2067900,-8.6517010,45.7419100) contact=False wall=False
+DuelFlight174 step id=1 leg=1 frame=282 dt=0.01665000 speed=15.8750000 dir=(0.0000000,0.0096063,0.9999539) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,0.1447842,15.6629500) from=(-21.2067900,-8.6517010,45.7419100) to=(-21.2067900,-8.6492900,46.0027000) contact=False wall=False
+DuelFlight174 step id=1 leg=1 frame=283 dt=0.01667040 speed=15.8750000 dir=(0.0000000,0.0096063,0.9999539) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,0.1447747,15.6627000) from=(-21.2067900,-8.6492900,46.0027000) to=(-21.2067900,-8.6468760,46.2638000) contact=False wall=False
+DuelFlight174 step id=1 leg=1 frame=284 dt=0.01665000 speed=15.8750000 dir=(0.0000000,0.0096063,0.9999539) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,0.1447842,15.6629500) from=(-21.2067900,-8.6468760,46.2638000) to=(-21.2067900,-8.6444650,46.5245900) contact=False wall=False
+Duel rival Cast release phase=0.6210 elapsed=0.9664s
+DuelFlight174 launch id=2 spell=25 ownerHarry=False speed=12.7000000 dir=(0.0000000,-0.0364894,-0.9993340) pos=(-21.2067900,-8.1991180,57.9425500)
+Duel rival cast sound spell=25 cue=Magic_sfx.cast_Rictusempra played=True frame=325 attached=True origin=(-21.207, -8.534, 57.943) spatial=1.00 pitch=1.00 radiusUU=1600
+Duel shot opponent 25 charge=1.00
+DuelFlight174 step id=2 leg=0 frame=326 dt=0.01665000 speed=12.7000000 dir=(0.0000000,-0.0364894,-0.9993340) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,-0.4711310,-12.9028600) from=(-21.2067900,-8.1991180,57.9425500) to=(-21.2067900,-8.2069620,57.7277200) contact=False wall=False
+MECH CMD aimhold pos=(-21.05, -8.67, 45.13)
+DuelFlight174 step id=2 leg=0 frame=327 dt=0.01668120 speed=12.7000000 dir=(0.0000000,-0.0364894,-0.9993340) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,-0.4711455,-12.9032500) from=(-21.2067900,-8.2069620,57.7277200) to=(-21.2067900,-8.2148210,57.5124800) contact=False wall=False
+DuelFlight174 end id=1 leg=1 ownerHarry=True contact=True wall=False pos=(-21.2067900,-8.5424400,57.5615500)
+Duel impact 25: Harry=100, opponent=83, damage=17
+MECH CMD wait .10 pos=(-21.05, -8.67, 45.13)
+DuelFlight174 step id=2 leg=0 frame=328 dt=0.01665000 speed=12.7000000 dir=(0.0000000,-0.0364894,-0.9993340) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,-0.4711310,-12.9028600) from=(-21.2067900,-8.2148210,57.5124800) to=(-21.2067900,-8.2226650,57.2976500) contact=False wall=False
+DuelFlight174 step id=2 leg=0 frame=329 dt=0.01668540 speed=12.7000000 dir=(0.0000000,-0.0364894,-0.9993340) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,-0.4711474,-12.9033100) from=(-21.2067900,-8.2226650,57.2976500) to=(-21.2067900,-8.2305260,57.0823500) contact=False wall=False
+MECH CMD aimrelease pos=(-21.05, -8.67, 45.13)
+MECH CMD wait .42 pos=(-21.05, -8.67, 45.13)
+MECH WAIT health=100 pos=(-21.05, -8.67, 45.13)
+MECH CMD duelstate pos=(-21.05, -8.67, 45.13)
+MECH DUEL spell=3 charge=0.000 defending=True shield=True stunned=False flash=0.000 trackedShields=1 rivalAction=Hit rivalFlash=False casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=True playerHurtCue=- rivalHurtCue=Q_mseeker_ouch04
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.049, -8.667, 45.134)
+MECH CMD shot rebound-window-c pos=(-21.05, -8.67, 45.13)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-xr15i9e4\rebound-window-c.png
+MECH CMD wait 1.20 pos=(-21.05, -8.67, 45.13)
+DuelFlight174 rebound id=2 leg=1 ownerHarry=True speed=15.8750000 dir=(0.0000000,0.0096071,0.9999539) pos=(-21.2067900,-8.6541220,45.4811200) immediate=False
+Duel spell reflected by Harry: spell=25, charge=1.400, speed=15.875, direction=(0.000, 0.010, 1.000), lifetime=8.000
+DuelFlight174 step id=2 leg=1 frame=384 dt=0.01667900 speed=15.8750000 dir=(0.0000000,0.0096071,0.9999539) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,0.1447841,15.6625900) from=(-21.2067900,-8.6541220,45.4811200) to=(-21.2067900,-8.6517080,45.7423600) contact=False wall=False
+DuelFlight174 step id=2 leg=1 frame=385 dt=0.01666760 speed=15.8750000 dir=(0.0000000,0.0096071,0.9999539) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,0.1447894,15.6627300) from=(-21.2067900,-8.6517080,45.7423600) to=(-21.2067900,-8.6492940,46.0034100) contact=False wall=False
+DuelFlight174 step id=2 leg=1 frame=386 dt=0.01665000 speed=15.8750000 dir=(0.0000000,0.0096071,0.9999539) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,0.1447975,15.6629500) from=(-21.2067900,-8.6492940,46.0034100) to=(-21.2067900,-8.6468830,46.2642000) contact=False wall=False
+DuelFlight174 step id=2 leg=1 frame=387 dt=0.01667440 speed=15.8750000 dir=(0.0000000,0.0096071,0.9999539) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.0000000,0.1447862,15.6626400) from=(-21.2067900,-8.6468830,46.2642000) to=(-21.2067900,-8.6444690,46.5253700) contact=False wall=False
+DuelFlight174 rebound id=2 leg=2 ownerHarry=False speed=18.2562500 dir=(0.0126596,-0.0100052,-0.9998698) pos=(-21.2067900,-8.5424450,57.5615500) immediate=False
+Duel spell reflected by opponent: spell=25, charge=1.760, speed=18.256, direction=(0.013, -0.010, -1.000), lifetime=8.000
+DuelFlight174 step id=2 leg=2 frame=431 dt=0.01665000 speed=18.2562500 dir=(0.0126596,-0.0100052,-0.9998698) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.2311169,-0.1903737,-18.4651900) from=(-21.2067900,-8.5424450,57.5615500) to=(-21.2029400,-8.5456150,57.2541000) contact=False wall=False
+DuelFlight174 step id=2 leg=2 frame=432 dt=0.01665000 speed=18.2562500 dir=(0.0126596,-0.0100052,-0.9998698) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.2311169,-0.1903737,-18.4651900) from=(-21.2029400,-8.5456150,57.2541000) to=(-21.1990900,-8.5487850,56.9466600) contact=False wall=False
+DuelFlight174 step id=2 leg=2 frame=433 dt=0.01665000 speed=18.2562500 dir=(0.0126596,-0.0100052,-0.9998698) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.2311169,-0.1903737,-18.4651900) from=(-21.1990900,-8.5487850,56.9466600) to=(-21.1952500,-8.5519550,56.6392100) contact=False wall=False
+DuelFlight174 step id=2 leg=2 frame=434 dt=0.01665000 speed=18.2562500 dir=(0.0126596,-0.0100052,-0.9998698) accel=(0.0000000,-0.4634151,-12.6915400) velocity=(0.2311169,-0.1903737,-18.4651900) from=(-21.1952500,-8.5519550,56.6392100) to=(-21.1914000,-8.5551250,56.3317700) contact=False wall=False
+MECH CMD duelstate pos=(-21.05, -8.67, 45.13)
+MECH DUEL spell=3 charge=0.000 defending=False shield=False stunned=False flash=0.083 trackedShields=0 rivalAction=Reflect rivalFlash=True casting=False charging=False castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.534, 57.943) harry=(-21.049, -8.667, 45.134)
+MECH CMD shot rebound-expired pos=(-21.05, -8.67, 45.13)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-xr15i9e4\rebound-expired.png
+MECH CMD stop pos=(-21.05, -8.67, 45.13)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

@@ -1,0 +1,27 @@
+wait .75
+learn 1
+tp -90.66 2.77 10.56
+wait .50
+lookat -89.466 2.24 8.134
+wait .30
+aimhold
+wait .25
+wandstate
+capturestep .004 12
+aimrelease
+wandstate
+tp -91.5 3.2 10.56
+wait .02
+wandstate
+shot brew-contact-pending
+move -1 0 .13
+pos
+wait .38
+wandstate
+shot brew-committed-cast
+wait 2.50
+wandstate
+stop
+
+
+

@@ -69,7 +69,8 @@ namespace Hp2.Cutscenes
         private int nextFade;
         private float shakeMagnitude, shakeSeconds;
         private double shakeStart;
-        private Quaternion shakeRotation = Quaternion.identity;
+        private Quaternion shakeRotation = Quaternion.identity, eventShakeRotation = Quaternion.identity;
+        private Hp2.Preview.StandardFollowCamera standardCamera;
         private Signal shake;
         private double clock;
         private Color glow, glowFrom, glowTo;
@@ -200,7 +201,7 @@ namespace Hp2.Cutscenes
         }
 
         internal Pose SavePose() => Captured ? new Pose { position=shot.transform.position,
-            rotation=shot.transform.rotation, target=lookAt, fov=shot.fieldOfView,
+            rotation=shot.transform.rotation * Quaternion.Inverse(eventShakeRotation), target=lookAt, fov=shot.fieldOfView,
             crane=craneMove?.Snapshot(clock), look=targetMove?.Snapshot(clock),
             home=home?.Snapshot(clock), homeTightness=homeTightness,
             zoom=zooming || zoomCues.Count > 0 ? new Zoom {
@@ -227,6 +228,7 @@ namespace Hp2.Cutscenes
             clock = now;
             if (pose != null && pose.fov > 0f)
             {
+                eventShakeRotation = Quaternion.identity;
                 shot.transform.SetPositionAndRotation(pose.position, pose.rotation);
                 shot.fieldOfView=pose.fov;
                 lookAt=pose.target;
@@ -342,7 +344,10 @@ namespace Hp2.Cutscenes
                 if (!shot.TryGetComponent<Skybox>(out var background)) background = shot.gameObject.AddComponent<Skybox>();
                 background.material = sky.material;
             }
-            shot.transform.SetPositionAndRotation(gameplay.transform.position, gameplay.transform.rotation);
+            eventShakeRotation = Quaternion.identity;
+            standardCamera = gameplay.GetComponent<Hp2.Preview.StandardFollowCamera>();
+            var fromGameplay = standardCamera ? standardCamera.AppliedEventShake : Quaternion.identity;
+            shot.transform.SetPositionAndRotation(gameplay.transform.position, gameplay.transform.rotation * Quaternion.Inverse(fromGameplay));
             lookAt = shot.transform.position + shot.transform.forward;
             wasCameraEnabled = gameplay.enabled;
             gameplayListener = gameplay.GetComponent<AudioListener>();
@@ -380,7 +385,7 @@ namespace Hp2.Cutscenes
             var shaking = shake;
             shake = null;
             shaking?.done?.Invoke();
-            shakeRotation = Quaternion.identity;
+            shakeRotation = eventShakeRotation = Quaternion.identity;
 
         }
 
@@ -741,7 +746,8 @@ namespace Hp2.Cutscenes
                 fadeWaits.RemoveAll(wait => now >= wait.due);
             }
             if (!Captured) return;
-            shot.transform.rotation *= Quaternion.Inverse(shakeRotation);
+            shot.transform.rotation *= Quaternion.Inverse(shakeRotation * eventShakeRotation);
+            eventShakeRotation = Quaternion.identity;
             shakeRotation = Quaternion.identity;
             if (craneMove != null) shot.transform.position = Sample(ref craneMove, now);
             if (targetMove != null) lookAt = Sample(ref targetMove, now);
@@ -785,7 +791,11 @@ namespace Hp2.Cutscenes
                     complete.done?.Invoke();
                 }
             }
-
+            if (Captured && standardCamera)
+            {
+                eventShakeRotation = standardCamera.SampleEventShake();
+                shot.transform.rotation *= eventShakeRotation;
+            }
         }
 
         private Vector3 Sample(ref Move move, double now)

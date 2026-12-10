@@ -1,0 +1,105 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave72-duel-geometry-new-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave72-duel-geometry-new-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave72-duel-geometry-new-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.072 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.409100 ms
+Campaign build 2026-12-10 20:57:36 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 252 mapped surfaces, 256x256 atlas, 35540 shadow bytes
+MOUNT limit=2.4511
+Loaded campaign slot 6: Duel08.unr
+MECH MAP Duel08.unr state=GState000
+MECH CMD wait .8 pos=(-21.56, -8.55, 46.35)
+MECH CMD pos pos=(-21.56, -8.67, 46.35)
+MECH POS (-21.560, -8.667, 46.350) ground=True
+MECH CMD trigger DuelTrigger pos=(-21.56, -8.67, 46.35)
+Duel camera started, horizontal FOV 50, distance 5.08
+Duel started: intellect=0.8, charge=1, speeds=12.7/10.16, saved health=100, Harry=(-21.56, -8.67, 46.35), opponent=(-21.21, -8.44, 58.01)
+MECH TRIGGER DuelTrigger
+MECH CMD wait .12 pos=(-21.56, -8.67, 46.35)
+MECH CMD duelselect 1 pos=(-21.56, -8.67, 46.35)
+MECH CMD aimhold pos=(-21.56, -8.67, 46.35)
+MECH CMD wait .37 pos=(-21.56, -8.67, 46.35)
+MECH CMD duelstate pos=(-21.56, -8.67, 46.35)
+MECH DUEL spell=1 charge=0.417 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Patrol rivalFlash=False casting=False charging=True castHeld=False launches=0 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.442, 58.010) harry=(-21.560, -8.667, 46.350)
+MECH CMD shot charged pos=(-21.56, -8.67, 46.35)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-w_ocnfcr\charged.png
+MECH CMD aimrelease pos=(-21.56, -8.67, 46.35)
+DUEL RELEASE cursor id=1 eye=(-21.560000, -6.009845, 41.526420) look=(-21.560000, -7.523800, 46.350000) uncut=(-21.560000, -8.666800, 59.354800) capDistance=18.025270 segmentDistance=13.054930 actorLimit=13.054930 actor=Duellist0 hit=(-21.560000, -8.536018, 57.866790) retreat=(0.000000, -0.087553, 0.996160) cursor=(-21.560000, -8.518228, 57.664370)
+DUEL RELEASE placement id=1 branch=muzzle requested=(-20.994210, -7.667006, 46.850300) adjusted=(-20.994210, -7.667006, 46.850300)
+DUEL RELEASE spawn id=1 type=25 harry=True frame=65 attachment=True blocked=False phase=0.14665 wand=(-21.175440, -8.120136, 46.991350) up=(0.356747, 0.891990, -0.277644) proposal=(-20.994210, -7.667006, 46.850300) fallback=(-21.560000, -7.631751, 46.350000) legacy=(-21.002360, -7.642919, 46.972060) center=(-21.206790, -8.442307, 58.009650) pawn=(-21.560000, -8.666800, 46.350000) forward=(0.000000, 0.000000, 1.000000) origin=(-20.994210, -7.667006, 46.850300) heading=(0.000000, -0.329296, 0.944227)
+Duel shot Harry 25 charge=0.45
+DUEL RELEASE aimed id=1 owner=True point=(-20.994210, -7.667006, 46.850300) cursor=(-21.560000, -8.518228, 57.664370) heading=(-0.052088, -0.078365, 0.995563)
+DUEL RELEASE flight id=1 owner=True position=(-20.994210, -7.667006, 46.850300) heading=(-0.052088, -0.078365, 0.995563) accel=(-0.661511, -0.995236, 12.643650)
+MECH CMD wait 1.07 pos=(-21.56, -8.67, 46.35)
+MECH WAIT health=100 pos=(-21.56, -8.67, 46.35)
+DUEL RELEASE reflection id=1 immediate=False owner=False point=(-21.572480, -8.536985, 57.902700) heading=(0.001080, -0.011236, -0.999936) remaining=8.000000
+Duel spell reflected by opponent: spell=25, charge=0.905, speed=15.875, direction=(0.001, -0.011, -1.000), lifetime=8.000
+MECH CMD duelstate pos=(-21.56, -8.67, 46.35)
+MECH DUEL spell=1 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Reflect rivalFlash=True casting=True charging=False castHeld=False launches=1 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.442, 58.010) harry=(-21.560, -8.667, 46.350)
+MECH CMD shot first-guard pos=(-21.56, -8.67, 46.35)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-w_ocnfcr\first-guard.png
+MECH CMD tp -21.24 -8.55 56.60 pos=(-21.56, -8.67, 46.35)
+MECH CMD wait .12 pos=(-21.24, -8.55, 56.60)
+MECH CMD pos pos=(-21.24, -8.67, 56.60)
+MECH POS (-21.240, -8.667, 56.600) ground=True
+MECH CMD duelselect 2 pos=(-21.24, -8.67, 56.60)
+MECH CMD aimhold pos=(-21.24, -8.67, 56.60)
+MECH CMD wait .38 pos=(-21.24, -8.67, 56.60)
+MECH CMD duelstate pos=(-21.24, -8.67, 56.60)
+MECH DUEL spell=2 charge=0.417 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Reflect rivalFlash=True casting=False charging=True castHeld=False launches=1 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.442, 58.010) harry=(-21.240, -8.667, 56.600)
+MECH CMD shot close-armed pos=(-21.24, -8.67, 56.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-w_ocnfcr\close-armed.png
+MECH CMD aimrelease pos=(-21.24, -8.67, 56.60)
+DUEL RELEASE cursor id=2 eye=(-21.240000, -5.851215, 51.803290) look=(-21.240000, -7.523800, 56.600000) uncut=(-21.240000, -8.666800, 69.604800) capDistance=14.573890 segmentDistance=9.744194 actorLimit=9.695114 actor=Duellist0 hit=(-21.240000, -7.588978, 57.630100) retreat=(0.000000, -0.087553, 0.996160) cursor=(-21.240000, -7.571187, 57.427680)
+DUEL RELEASE placement id=2 branch=muzzle requested=(-20.674210, -7.665610, 57.100300) adjusted=(-20.674210, -7.665610, 57.100300)
+DUEL RELEASE spawn id=2 type=26 harry=True frame=172 attachment=True blocked=False phase=0.86667 wand=(-20.855440, -8.118741, 57.241350) up=(0.356747, 0.891990, -0.277644) proposal=(-20.674210, -7.665610, 57.100300) fallback=(-21.240000, -7.631751, 56.600000) legacy=(-20.682360, -7.641523, 57.222060) center=(-21.206790, -8.442307, 58.009650) pawn=(-21.240000, -8.666800, 56.600000) forward=(0.000000, 0.000000, 1.000000) origin=(-20.674210, -7.665610, 57.100300) heading=(0.000000, -0.329296, 0.944227)
+Duel shot Harry 26 charge=0.45
+DUEL RELEASE reflection id=2 immediate=True owner=False point=(-20.674210, -7.665610, 57.100300) heading=(-0.451146, -0.798324, -0.398931) remaining=8.000000
+Duel spell reflected by opponent: spell=26, charge=0.905, speed=13.970, direction=(-0.451, -0.798, -0.399), lifetime=8.000
+DUEL RELEASE aimed id=2 owner=False point=(-20.674210, -7.665610, 57.100300) cursor=(-21.240000, -7.571187, 57.427680) heading=(-0.856660, 0.142966, 0.495676)
+DUEL RELEASE flight id=2 owner=False position=(-20.674210, -7.665610, 57.100300) heading=(-0.856660, 0.142966, 0.495676) accel=(-11.967540, 1.997229, 6.924595)
+MECH CMD wait .16 pos=(-21.24, -8.67, 56.60)
+MECH CMD duelstate pos=(-21.24, -8.67, 56.60)
+MECH DUEL spell=2 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Reflect rivalFlash=True casting=True charging=False castHeld=False launches=2 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.442, 58.010) harry=(-21.240, -8.667, 56.600)
+MECH CMD shot close-flight pos=(-21.24, -8.67, 56.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-w_ocnfcr\close-flight.png
+MECH CMD wait .48 pos=(-21.24, -8.67, 56.60)
+MECH CMD duelstate pos=(-21.24, -8.67, 56.60)
+MECH DUEL spell=2 charge=0.000 defending=False shield=False stunned=False flash=0.000 trackedShields=0 rivalAction=Reflect rivalFlash=True casting=True charging=False castHeld=False launches=2 stunRemaining=0.000 playerRictus=False rivalRictus=False playerHurtCue=- rivalHurtCue=-
+MECH DUEL SIGHT centerClear=True clear=True waiting=False moving=False rival=(-21.207, -8.442, 58.010) harry=(-21.240, -8.667, 56.600)
+MECH CMD shot close-after pos=(-21.24, -8.67, 56.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-w_ocnfcr\close-after.png
+MECH CMD stop pos=(-21.24, -8.67, 56.60)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

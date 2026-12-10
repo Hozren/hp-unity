@@ -48,7 +48,7 @@ Workflow [Build campaign](.github/workflows/build.yml) запускается н
 - Скачайте артефакт `Campaign-Windows-x64`, извлеките `Campaign-Windows-x64.7z` целиком и запустите `Campaign.exe`. Архив LZMA2 содержит игровые данные.
 - WebGL публикуется [на GitHub Pages](https://hozren.github.io/hp-unity/) напрямую из артефакта `github-pages`. Плеер сжат Brotli, игровые пакеты сжаты в ZIP и распаковываются в браузере при запуске. Музыка кодируется в MP3 и загружается по мере воспроизведения.
 
-Для облачных сборок настройте секреты Unity по инструкции [GameCI](https://game.ci/docs/github/activation/). Ручной запуск с `local_runner` использует Windows-раннер с меткой `hp2-unity`, активированной Unity, Windows и Web Build Support, PowerShell 7, 7-Zip и FFmpeg. Для запуска на таком раннере после каждого пуша добавьте переменную репозитория `USE_SELF_HOSTED_UNITY` со значением `true`.
+Для облачных сборок настройте секреты Unity по инструкции [GameCI](https://game.ci/docs/github/activation/). Ручной запуск с `local_runner` использует Windows-раннер с меткой `hp2-unity`, активированной Unity, Windows и Web Build Support, PowerShell 7, Python 3.12 или новее, 7-Zip и FFmpeg. Для запуска на таком раннере после каждого пуша добавьте переменную репозитория `USE_SELF_HOSTED_UNITY` со значением `true`.
 
 ## Последняя сборка и состояние прохождений
 

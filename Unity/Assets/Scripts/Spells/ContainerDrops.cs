@@ -205,7 +205,7 @@ namespace Hp2.Spells
             if (spawner && root.TryGetComponent<SpellInteraction>(out var spells))
                 GenericSpellSpawner.InstallSpawned(item.transform, spells, this, spec.CloneLighting(), dispatch, id);
             if (gnome)
-                GnomeAI.Install(item.transform, model, player ? player.transform : null, spec.GroundSpeed.GetValueOrDefault(), spec.CollisionHeight);
+                GnomeAI.Install(item.transform, model, player ? player.transform : null, spec);
             card = spec.WizardCard;
             var motion = ChocolateFrogMotion.IsFrog(type)
                 ? ChocolateFrogMotion.Install(item.transform, model, spec,

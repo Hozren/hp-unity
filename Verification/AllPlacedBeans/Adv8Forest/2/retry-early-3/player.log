@@ -1,0 +1,118 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.076 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+UnloadTime: 0.344800 ms
+Campaign build 2026-12-09 01:39:15 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 2827 mapped surfaces, 512x1024 atlas, 154264 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 12, destinations 12
+Imps loaded: 3
+Small spiders loaded: 0 placed, 5 spawners
+Forest spiders loaded: placed=10 spawners=0 vuln=22
+Loaded campaign slot 6: Adv8Forest.unr
+Diffindo obstacles loaded: 29
+MECH MAP Adv8Forest.unr state=GState000
+MECH CMD wait .65 pos=(-102.79, -36.61, 13.21)
+MECH CMD beans pos=(-102.79, -36.24, 13.21)
+MECH BEANS 0
+MECH CMD lookat -100.78720 -37.10940 13.20800 pos=(-102.79, -36.24, 13.21)
+MECH LOOKAT (-100.79, -37.11, 13.21) yaw=90.0 pitch=-48.5
+MECH CMD shot first-before pos=(-102.79, -36.24, 13.21)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-placed-beans-izx2illd\first-before.png
+MECH CMD tp -100.787200 -36.929400 13.208000 pos=(-102.79, -36.24, 13.21)
+Forest spider SpiderLarge2 woke (group DFA_B_GRP, tag DFA_B)
+Forest spider SpiderLarge3 woke (group DFA_B_GRP, tag DFA_B)
+MECH CMD wait .135 pos=(-100.79, -36.93, 13.21)
+Forest spider SpiderLarge3 started webattack
+MECH CMD shot first-flight pos=(-100.79, -36.24, 13.21)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-placed-beans-izx2illd\first-flight.png
+MECH CMD tp -101.193600 -36.929400 19.100800 pos=(-100.79, -36.24, 13.21)
+Forest spider SpiderLarge2 started walk2jump
+MECH CMD wait .135 pos=(-101.19, -36.93, 19.10)
+Pickup HUD wall handoff BlueJellyBean22
+Pickup flight Adv8Forest/BlueJellyBean22 destination=2 elapsed=0.267 displacement=4.283
+Collected Adv8Forest/BlueJellyBean22, beans=1
+Pickup HUD wall handoff BlueJellyBean23
+MECH CMD tp -105.054400 -36.929400 24.180800 pos=(-101.19, -36.24, 19.10)
+MECH CMD wait .135 pos=(-105.05, -36.93, 24.18)
+Pickup flight Adv8Forest/BlueJellyBean23 destination=2 elapsed=0.267 displacement=4.157
+Collected Adv8Forest/BlueJellyBean23, beans=2
+Pickup HUD wall handoff BlueJellyBean24
+MECH CMD tp -129.653742 -41.552200 -51.025964 pos=(-105.05, -36.24, 24.18)
+MECH CMD wait .135 pos=(-129.65, -41.55, -51.03)
+Pickup flight Adv8Forest/BlueJellyBean24 destination=2 elapsed=0.267 displacement=4.166
+Collected Adv8Forest/BlueJellyBean24, beans=3
+MECH CMD tp -127.432036 -41.552200 -50.932414 pos=(-129.65, -41.12, -51.03)
+MECH CMD wait .135 pos=(-127.43, -41.55, -50.93)
+Pickup HUD wall handoff Jellybean1
+Pickup flight Adv8Forest/Jellybean0 destination=2 elapsed=0.250 displacement=4.182
+Collected Adv8Forest/Jellybean0, beans=4
+MECH CMD tp -127.481397 -41.552200 -49.117203 pos=(-127.43, -41.12, -50.93)
+MECH CMD wait .135 pos=(-127.48, -41.55, -49.12)
+Pickup flight Adv8Forest/Jellybean1 destination=2 elapsed=0.267 displacement=4.917
+Collected Adv8Forest/Jellybean1, beans=5
+Pickup HUD wall handoff Jellybean2
+MECH CMD tp -156.413200 -46.556000 -56.540400 pos=(-127.48, -41.12, -49.12)
+MECH CMD wait .135 pos=(-156.41, -46.56, -56.54)
+Pickup flight Adv8Forest/Jellybean2 destination=2 elapsed=0.250 displacement=4.252
+Collected Adv8Forest/Jellybean2, beans=6
+MECH WAIT health=100 pos=(-156.41, -46.00, -56.54)
+MECH CMD tp -154.432000 -46.556000 -56.896000 pos=(-156.41, -46.00, -56.54)
+MECH CMD wait .135 pos=(-154.43, -46.56, -56.90)
+Pickup flight Adv8Forest/BlueJellyBean16 destination=2 elapsed=0.250 displacement=4.156
+Collected Adv8Forest/BlueJellyBean16, beans=7
+MECH CMD tp -156.362400 -46.556000 -54.356000 pos=(-154.43, -46.00, -56.90)
+MECH CMD wait .135 pos=(-156.36, -46.56, -54.36)
+Pickup HUD wall handoff BlueJellyBean25
+Pickup flight Adv8Forest/BlueJellyBean25 destination=2 elapsed=0.250 displacement=4.165
+Collected Adv8Forest/BlueJellyBean25, beans=8
+Pixie AI distance 40.25661 at (-135.38, -19.93, -76.73)
+Pixie AI distance 45.10438 at (-131.02, -19.89, -81.01)
+MECH CMD tp -154.432000 -46.556000 -54.051200 pos=(-156.36, -46.00, -54.36)
+MECH CMD wait .135 pos=(-154.43, -46.56, -54.05)
+Pickup HUD wall handoff BlueJellyBean26
+Pickup flight Adv8Forest/BlueJellyBean26 destination=2 elapsed=0.267 displacement=4.182
+Collected Adv8Forest/BlueJellyBean26, beans=9
+Pickup HUD wall handoff BlueJellyBean27
+MECH CMD tp -153.619200 -46.556000 -55.321200 pos=(-154.43, -46.00, -54.05)
+MECH CMD wait .135 pos=(-153.62, -46.56, -55.32)
+Pickup flight Adv8Forest/BlueJellyBean27 destination=2 elapsed=0.267 displacement=4.191
+Collected Adv8Forest/BlueJellyBean27, beans=10
+Pickup HUD wall handoff BlueJellyBean28
+MECH CMD wait .6 pos=(-153.62, -46.00, -55.32)
+Pickup flight Adv8Forest/BlueJellyBean28 destination=2 elapsed=0.250 displacement=4.197
+Collected Adv8Forest/BlueJellyBean28, beans=11
+MECH CMD beans pos=(-153.62, -46.00, -55.32)
+MECH BEANS 11
+MECH CMD stop pos=(-153.62, -46.00, -55.32)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

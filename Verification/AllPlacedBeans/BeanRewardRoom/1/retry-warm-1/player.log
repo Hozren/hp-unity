@@ -1,0 +1,89 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-013915/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-013915/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-013915/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.094 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+UnloadTime: 0.546700 ms
+Campaign build 2026-12-09 01:39:15 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 1145 mapped surfaces, 512x512 atlas, 52233 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 6, destinations 6
+Loaded campaign slot 6: BeanRewardRoom.unr
+Diffindo obstacles loaded: 3
+MECH MAP BeanRewardRoom.unr state=GState000
+MECH CMD wait .65 pos=(20.04, -10.77, 0.09)
+Bean room countdown started for 10 seconds
+MECH CMD beans pos=(20.04, -9.71, 0.09)
+MECH BEANS 0
+MECH CMD lookat 18.03944 -11.26592 0.09405 pos=(20.04, -9.71, 0.09)
+MECH LOOKAT (18.04, -11.27, 0.09) yaw=-90.0 pitch=-55.9
+MECH CMD shot first-before pos=(20.04, -9.71, 0.09)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-placed-beans-2wzgwd75\first-before.png
+MECH CMD tp 18.039437 -11.085918 0.094052 pos=(20.04, -9.71, 0.09)
+MECH CMD wait .135 pos=(18.04, -11.09, 0.09)
+MECH WAIT health=100 pos=(18.04, -11.09, 0.09)
+MECH CMD shot first-flight pos=(18.04, -11.31, 0.09)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-placed-beans-2wzgwd75\first-flight.png
+MECH CMD tp -4.152529 -18.573066 3.783395 pos=(18.04, -11.31, 0.09)
+MECH CMD wait .135 pos=(-4.15, -18.57, 3.78)
+Pickup HUD wall handoff Jellybean39
+Pickup HUD wall handoff Jellybean40
+Pickup flight BeanRewardRoom/Jellybean137 destination=2 elapsed=0.250 displacement=5.485
+Collected BeanRewardRoom/Jellybean137, beans=1
+Pickup flight BeanRewardRoom/Jellybean138 destination=2 elapsed=0.250 displacement=4.138
+Collected BeanRewardRoom/Jellybean138, beans=2
+Pickup flight BeanRewardRoom/Jellybean139 destination=2 elapsed=0.250 displacement=3.495
+Collected BeanRewardRoom/Jellybean139, beans=3
+MECH CMD tp 26.920577 -24.887803 5.253468 pos=(-4.15, -18.36, 3.79)
+MECH CMD wait .135 pos=(26.92, -24.89, 5.25)
+Pickup flight BeanRewardRoom/Jellybean39 destination=2 elapsed=0.250 displacement=3.843
+Collected BeanRewardRoom/Jellybean39, beans=4
+Pickup flight BeanRewardRoom/Jellybean40 destination=2 elapsed=0.250 displacement=4.138
+Collected BeanRewardRoom/Jellybean40, beans=5
+Pickup HUD wall handoff Jellybean297
+MECH CMD tp 6.544225 -18.559104 21.106955 pos=(26.92, -24.89, 5.25)
+MECH CMD wait .135 pos=(6.54, -18.56, 21.11)
+Pickup flight BeanRewardRoom/Jellybean297 destination=2 elapsed=0.250 displacement=4.138
+Collected BeanRewardRoom/Jellybean297, beans=6
+Pickup HUD wall handoff Jellybean367
+MECH CMD tp 26.097830 -18.486602 -39.033959 pos=(6.54, -18.36, 21.11)
+MECH CMD wait .135 pos=(26.10, -18.49, -39.03)
+Pickup flight BeanRewardRoom/Jellybean367 destination=2 elapsed=0.250 displacement=4.138
+Collected BeanRewardRoom/Jellybean367, beans=7
+Pickup HUD wall handoff Jellybean439
+MECH CMD wait .6 pos=(26.10, -18.36, -39.03)
+Pickup flight BeanRewardRoom/Jellybean439 destination=2 elapsed=0.250 displacement=4.071
+Collected BeanRewardRoom/Jellybean439, beans=8
+Mover Mover1 (towerdoor) reached key 2 at (-11.18, -28.45, 0.00)
+MECH CMD beans pos=(26.10, -18.36, -39.03)
+MECH BEANS 8
+MECH CMD stop pos=(26.10, -18.36, -39.03)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

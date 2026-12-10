@@ -153,8 +153,8 @@ namespace Hp2.Cutscenes
             actorPaths?.Restore(saved.actorPaths, name =>
                 characters && characters.TryFind(name, out var model) && model ? model.transform.parent : null,
                 now);
-            walking?.Restore(saved.walking, now);
             facing?.Restore(saved.facing, now);
+            walking?.Restore(saved.walking, now);
             lead?.Restore(saved.patrols, cameraMap, characters, walking);
             cameraRig?.RestoreFade(saved.fade, now);
         }

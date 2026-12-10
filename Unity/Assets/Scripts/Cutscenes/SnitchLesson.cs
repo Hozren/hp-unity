@@ -17,6 +17,13 @@ namespace Hp2.Cutscenes
     internal sealed partial class SnitchLesson : MonoBehaviour, Hp2.Player.IMapCheckpoint
     {
         private enum Phase { Idle, Pursuit, Caught, Whistle, TrenchIntro }
+        internal bool DebugFlightActive => league != null && phase == Phase.Pursuit;
+        internal int DebugFlightHealth
+        {
+            get => flyingHealth;
+            set => flyingHealth = value;
+        }
+        internal void DebugLoseFlight() => HurtInFlight(flyingHealth, debugDeath: true);
         private const float Metres = .0254f;
         private Phase phase;
         private ActorProperties rules;
@@ -238,6 +245,7 @@ namespace Hp2.Cutscenes
 
         private void Update()
         {
+            if (Hp2.Player.CampaignPauseMenu.BlocksDebugInput) return;
             if (phase == Phase.Pursuit && autoFinal)
             {
                 if (league != null && Time.time >= nextPenalty && flyingHealth < 60 &&

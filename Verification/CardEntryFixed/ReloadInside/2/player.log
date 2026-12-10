@@ -1,0 +1,78 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.064 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+UnloadTime: 0.314300 ms
+Campaign build 2026-12-09 01:28:35 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 8488 mapped surfaces, 1024x512 atlas, 499874 shadow bytes
+SmartStart SmartStart2 from Grandstaircase_hub at (64.52, 17.93, -33.44)
+MOUNT limit=2.4511
+Spongify pads loaded: 8, destinations 8
+Loaded campaign slot 6: Ch6WizardCard.unr
+Diffindo obstacles loaded: 14
+Hedwig Hedwig1 loop: owl_wing_flap
+MECH MAP Ch6WizardCard.unr state=GState145
+MECH CMD wait .75 pos=(64.52, 17.93, -33.44)
+MECH CMD pos pos=(64.52, 17.40, -33.44)
+MECH POS (64.519, 17.403, -33.442) ground=True
+MECH CMD shot restored-inside pos=(64.52, 17.40, -33.44)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-card-entry-fixed-x8pxkxqm\restored-inside.png
+MECH CMD tp 68.85 18.72 -33.44 pos=(64.52, 17.40, -33.44)
+MECH CMD wait .30 pos=(68.85, 18.72, -33.44)
+MECH CMD pos pos=(68.85, 17.43, -33.44)
+MECH POS (68.850, 17.435, -33.440) ground=False
+MECH CMD shot clear pos=(68.85, 17.43, -33.44)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-card-entry-fixed-x8pxkxqm\clear.png
+MECH CMD tp 64.98 18.30 -35.97 pos=(68.85, 17.43, -33.44)
+BSP lighting: 4954 mapped surfaces, 1024x512 atlas, 268949 shadow bytes
+SmartStart SmartStart1 from Ch6WizardCard at (-138.02, 23.77, -53.81)
+MOUNT limit=2.4511
+Can not play a disabled audio source
+Peeves Peeves1 loaded in Annoyance mode
+Spongify pads loaded: 9, destinations 9
+Diffindo obstacles loaded: 1
+Campaign checkpoint Grandstaircase_hub.unr GState145
+MECH CMD wait .55 pos=(-138.02, 23.77, -53.81)
+Peeves Peeves1 AnnoyanceTaunt pos=(-9.191, 7.162, -9.990)
+Scene check Grandstaircase_hub #1 start levelStart_GrandStairHub_GState145.int frame=56 time=1.60 state=GState145 playerCaptures=0
+Level-start cutscene levelStart_GrandStairHub_GState145.int
+Scene check Grandstaircase_hub #2 start SetRonUpGStairs_GState145.int frame=56 time=1.60 state=GState145 playerCaptures=0
+Level-start cutscene SetRonUpGStairs_GState145.int
+Scene check Grandstaircase_hub #2 finish SetRonUpGStairs_GState145.int frame=56 time=1.60 state=GState145 playerCaptures=0
+Scene check Grandstaircase_hub #1 finish levelStart_GrandStairHub_GState145.int frame=56 time=1.60 state=GState145 playerCaptures=0
+Music playing sm_wwa_willowLevel1p_01_part1.ogg (loop=True, volume=0.00, isPlaying=True)
+MECH CMD pos pos=(-138.02, 23.91, -53.81)
+MECH POS (-138.021, 23.905, -53.815) ground=True
+MECH CMD shot returned pos=(-138.02, 23.91, -53.81)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-card-entry-fixed-x8pxkxqm\returned.png
+MECH CMD stop pos=(-138.02, 23.91, -53.81)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

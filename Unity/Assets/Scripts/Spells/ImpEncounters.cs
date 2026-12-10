@@ -59,6 +59,8 @@ namespace Hp2.Spells
         private MapSoundEffects sounds;
         private MapSavePoints health;
         private Imp held;
+        private SpellInteraction spells;
+        internal bool IsCarrying => held != null;
         private bool restoredCheckpoint;
 
         internal static ImpEncounters Install(UnrealPackage map, Transform root, SpellInteraction spells,
@@ -74,6 +76,7 @@ namespace Hp2.Spells
             }
             if (!hasImps) return null;
             var group = root.gameObject.AddComponent<ImpEncounters>();
+            group.spells = spells;
             group.dispatch = dispatch;
             group.player = root.GetComponentInChildren<CharacterController>(true);
             group.cameraView = group.player.GetComponentInChildren<Camera>(true);
@@ -227,7 +230,7 @@ namespace Hp2.Spells
                     case Mode.Stunned:
                         if (state.time<=0) { Play(imp,"Stunned",true); state.time=float.MaxValue; }
                         if ((state.stun-=dt)<=0) { state.mode=Mode.Retreat; state.time=1.2f; Play(imp,"wakingup2run"); }
-                        else if (held==null && player.isGrounded && toward.magnitude<=player.radius+imp.data.CollisionRadius && height<player.height*.5f+imp.data.CollisionHeight)
+                        else if (held==null && !spells.CarryingGnome && player.isGrounded && toward.magnitude<=player.radius+imp.data.CollisionRadius && height<player.height*.5f+imp.data.CollisionHeight)
                         {
                             held=imp; state.mode=Mode.Pickup; state.time=.2f;
                             PlayCarryAnimation("Pickup", false, 1f, .15f);

@@ -10,23 +10,26 @@ using UnityEngine.Networking;
 
 namespace Hp2.Player
 {
+    [DefaultExecutionOrder(-90)]
     public sealed class CampaignPlayer : MonoBehaviour
     {
         private string folder;
         private string[] maps = Array.Empty<string>();
         private string message;
         private string[] states = Array.Empty<string>();
-        private int stateIndex;
-        private Vector2 scroll;
         private MapPreview active;
         private Camera menuCamera;
         private CampaignFrontEnd frontEnd;
         private AudioListener menuListener;
         private AudioSource menuMusic;
-        private bool browser;
-        private bool playSelectedMap = true;
         private string buildTime;
         private CampaignPauseMenu pauseMenu;
+        private CampaignDebugPanel debugPanel;
+        private bool debugOpen;
+        internal string[] DebugMaps => maps;
+        internal string[] DebugStates => states;
+        internal string Message => message;
+        internal string BuildTime => buildTime;
         internal string GameDataFolder => folder;
         internal MapPreview Active => active;
         internal CampaignFrontEnd FrontEnd => frontEnd;
@@ -59,6 +62,7 @@ namespace Hp2.Player
                 frontEnd.Initialize(folder, StartSlot, LoadSlot);
                 pauseMenu = gameObject.AddComponent<CampaignPauseMenu>();
                 pauseMenu.Initialize(this);
+                debugPanel = new CampaignDebugPanel(this);
                 string requested = Option("--map");
                 string capture = Option("--capture-frame");
                 bool captureDisplay = Array.IndexOf(Environment.GetCommandLineArgs(), "--capture-display") >= 0;
@@ -239,7 +243,6 @@ namespace Hp2.Player
                 Array.Sort(maps, StringComparer.OrdinalIgnoreCase);
                 states = new CampaignState(Path.Combine(folder, "System", "FrontEnd.ini")).ValidStates
                     .OrderBy(value => value, StringComparer.OrdinalIgnoreCase).ToArray();
-                stateIndex = 0;
                 if (maps.Length == 0) message = "No .unr maps found.";
             }
             catch (Exception exception) { Report(exception); }
@@ -330,11 +333,12 @@ namespace Hp2.Player
         public void ReturnFromCredits()
         {
             Debug.Log("Returning from credits to menu");
-            CloseMap(false);
+            CloseMap();
         }
 
-        private void CloseMap(bool showBrowser)
+        private void CloseMap()
         {
+            CloseDebug();
             pauseMenu?.Close();
             CampaignSaves.FinishEntry(active);
             active.gameObject.SetActive(false);
@@ -344,66 +348,64 @@ namespace Hp2.Player
             menuListener.enabled = true;
             if (menuMusic && menuMusic.clip) menuMusic.Play();
             else if (!menuMusic) StartCoroutine(LoadMenuMusic());
-            browser = showBrowser;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             frontEnd?.ResetPage();
+        }
+
+        internal void ScanDebugFolder(string dataFolder)
+        {
+            folder = dataFolder;
+            Scan();
+        }
+
+        internal void OpenDebugMap(string path, bool playCampaign, string state, string selectedStart)
+        {
+            var next = MapPreview.Open(UnrealPackage.Open(path), playCampaign, state, selectedStart: selectedStart);
+            CloseDebug();
+            if (active)
+            {
+                CampaignSaves.FinishEntry(active);
+                active.gameObject.SetActive(false);
+                Destroy(active.gameObject);
+            }
+            Activate(next);
+        }
+
+        internal void CloseDebug()
+        {
+            if (!debugOpen) return;
+            debugOpen = false;
+            pauseMenu.CloseDebug();
+            debugPanel.Close();
         }
 
         private void Update()
         {
             if (!active && menuMusic) menuMusic.volume = CampaignFrontEnd.MusicGain;
-            if (!Input.GetKeyDown(KeyCode.F1)) return;
-            if (active)
+            if (debugPanel == null) return;
+            if (Input.GetKeyDown(KeyCode.F1))
             {
-                CloseMap(true);
-                return;
+                if (debugOpen) CloseDebug();
+                else
+                {
+                    debugOpen = true;
+                    if (active)
+                    {
+                        pauseMenu.OpenDebug();
+                        active.DebugSceneComponent<Hp2.Spells.SpellInteraction>()?.CancelPlayerAim();
+                    }
+                    debugPanel.Open();
+                }
             }
-            else browser = !browser;
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            frontEnd?.ResetPage();
+            else if (debugOpen && Input.GetKeyDown(KeyCode.Escape)) CloseDebug();
+            if (debugOpen) debugPanel.Update();
         }
 
         private void OnGUI()
         {
-            if (active != null) return;
-            if (!browser && frontEnd)
-            {
-                frontEnd.Draw(message);
-                return;
-            }
-            GUILayout.BeginArea(new Rect(16, 16, Mathf.Min(Screen.width - 32, 600), Screen.height - 32));
-            if (!string.IsNullOrEmpty(buildTime)) GUILayout.Label("Сборка " + buildTime);
-            GUILayout.Label("Game data folder");
-            folder = GUILayout.TextField(folder ?? "");
-            if (GUILayout.Button("Read maps")) Scan();
-            if (!string.IsNullOrEmpty(message)) GUILayout.Label(message);
-            if (maps.Length > 0 && GUILayout.Button("New game")) BeginCampaign();
-            playSelectedMap = GUILayout.Toggle(playSelectedMap, "Запускать сюжет карты");
-            if (states.Length > 0)
-            {
-                GUILayout.BeginHorizontal();
-                GUILayout.Label("Map preview state");
-                if (GUILayout.Button("<", GUILayout.Width(32))) stateIndex = (stateIndex + states.Length - 1) % states.Length;
-                GUILayout.Label(states[stateIndex]);
-                if (GUILayout.Button(">", GUILayout.Width(32))) stateIndex = (stateIndex + 1) % states.Length;
-                GUILayout.EndHorizontal();
-            }
-            scroll = GUILayout.BeginScrollView(scroll);
-            foreach (string path in maps)
-            {
-                if (GUILayout.Button(Path.GetFileNameWithoutExtension(path)))
-                    Open(path, playSelectedMap, initialState: states.Length > 0 ? states[stateIndex] : "GState000");
-            }
-            GUILayout.EndScrollView();
-            if (GUILayout.Button("Главное меню")) browser = false;
-            if (GUILayout.Button("Quit")) Application.Quit();
-            GUILayout.EndArea();
+            if (debugOpen) debugPanel.Draw();
+            else if (!active && frontEnd) frontEnd.Draw(message);
         }
     }
 }
-
-
-
-

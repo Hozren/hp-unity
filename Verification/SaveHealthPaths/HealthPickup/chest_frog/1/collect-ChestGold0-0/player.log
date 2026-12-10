@@ -1,0 +1,65 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-015329/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-015329/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-015329/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.068 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.362000 ms
+Campaign build 2026-12-09 01:53:29 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 3067 mapped surfaces, 512x512 atlas, 96069 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 9, destinations 9
+Imps loaded: 3
+Forest spiders loaded: placed=5 spawners=0 vuln=22
+Loaded campaign slot 6: Adv11aCorridor.unr
+Diffindo obstacles loaded: 6
+MECH MAP Adv11aCorridor.unr state=GState000
+MECH CMD health pos=(-57.00, -31.55, 0.20)
+MECH HEALTH 35
+MECH CMD tp -47.25 2.76 0 pos=(-57.00, -31.55, 0.20)
+MECH CMD lookat -49.0 2.25 -.02 pos=(-47.25, 2.76, 0.00)
+MECH LOOKAT (-49.00, 2.25, -0.02) yaw=-90.7 pitch=-47.5
+MECH CMD wait .64 pos=(-47.25, 3.18, 0.00)
+MECH CMD shot before pos=(-47.25, 3.18, 0.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-drop-pickup-1ba3ehb9\before.png
+MECH CMD tp -49.0 2.43 -.02 pos=(-47.25, 3.18, 0.00)
+MECH CMD wait .065 pos=(-49.00, 2.43, -0.02)
+MECH CMD shot flight pos=(-49.23, 3.18, -0.02)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-drop-pickup-1ba3ehb9\flight.png
+MECH CMD wait .43 pos=(-49.23, 3.18, -0.02)
+MECH CMD health pos=(-49.23, 3.18, -0.02)
+MECH HEALTH 35
+MECH CMD beans pos=(-49.23, 3.18, -0.02)
+MECH BEANS 0
+MECH CMD save pos=(-49.23, 3.18, -0.02)
+Campaign checkpoint Adv11aCorridor.unr GState000
+MECH CMD stop pos=(-49.23, 3.18, -0.02)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

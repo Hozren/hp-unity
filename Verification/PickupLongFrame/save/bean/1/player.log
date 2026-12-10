@@ -1,0 +1,58 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-014533/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-014533/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-014533/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.067 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+UnloadTime: 0.278100 ms
+Campaign build 2026-12-09 01:45:33 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 4962 mapped surfaces, 512x1024 atlas, 183657 shadow bytes
+MOUNT limit=2.4511
+Loaded campaign slot 6: Ch1Rictusempra.unr
+MECH MAP Ch1Rictusempra.unr state=GState000
+MECH CMD wait .50 pos=(-36.58, 0.77, 88.97)
+MECH CMD tp -36.57622 0.76816 88.97139 pos=(-36.58, 1.15, 88.97)
+MECH CMD lookat -38.57622 0.26816 88.97139 pos=(-36.58, 0.77, 88.97)
+MECH LOOKAT (-38.58, 0.27, 88.97) yaw=-90.0 pitch=-43.5
+MECH CMD shot before pos=(-36.58, 1.15, 88.97)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-long-0teninfg\before.png
+MECH CMD health pos=(-36.58, 1.15, 88.97)
+MECH HEALTH 35
+MECH CMD beans pos=(-36.58, 1.15, 88.97)
+MECH BEANS 0
+MECH CMD capturestep .333 2 pos=(-36.58, 1.15, 88.97)
+MECH CMD tp -38.57622 0.44816 88.97139 pos=(-36.58, 1.15, 88.97)
+MECH CMD shot flight-first pos=(-38.58, 0.45, 88.97)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-pickup-long-0teninfg\flight-first.png
+Pickup flight recovered after a long frame Ch1Rictusempra/BlueJellyBean1
+MECH CMD save pos=(-38.58, 0.45, 88.97)
+Campaign checkpoint Ch1Rictusempra.unr GState000
+MECH CMD stop pos=(-38.58, 0.45, 88.97)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

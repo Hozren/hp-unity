@@ -1,0 +1,58 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-015329/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-015329/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Verification/Campaign-015329/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  2.355 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.417100 ms
+Campaign build 2026-12-09 01:53:29 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 3067 mapped surfaces, 512x512 atlas, 96069 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 9, destinations 9
+Imps loaded: 3
+Forest spiders loaded: placed=5 spawners=0 vuln=22
+Loaded campaign slot 6: Adv11aCorridor.unr
+Diffindo obstacles loaded: 6
+MECH MAP Adv11aCorridor.unr state=GState000
+MECH CMD cut ChestGold0 pos=(-57.00, 4.00, 0.20)
+Spell 1 hit ChestGold0 (Chest)
+MECH CUT ChestGold0 count=1
+MECH CMD wait 3.0 pos=(-57.00, 4.00, 0.20)
+Pixie AI distance 58.16043 at (-107.06, -47.61, -13.78)
+Pixie AI distance 67.8917 at (-118.08, -47.61, -13.84)
+MECH WAIT health=35 pos=(-57.00, -22.38, 0.20)
+Dropped item ChestGold0/0 (ChocolateFrog) requested=(-53.758, 3.559, -0.010) placed=(-53.758, 3.559, -0.010)
+MECH CMD shot released pos=(-57.00, -31.84, 0.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-drop-pickup-_rwcevc9\released.png
+MECH CMD save pos=(-57.00, -31.84, 0.20)
+Campaign checkpoint Adv11aCorridor.unr GState000
+MECH CMD stop pos=(-57.00, -31.84, 0.20)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

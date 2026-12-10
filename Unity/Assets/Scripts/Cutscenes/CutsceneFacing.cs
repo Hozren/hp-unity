@@ -56,6 +56,10 @@ namespace Hp2.Cutscenes
 
         internal void Stop(Transform actor) => turns.RemoveAll(turn => turn.Actor == actor);
 
+        internal void BeginNpcWalk(Transform actor) => turns.RemoveAll(turn => turn.Actor == actor && !turn.Permanent);
+
+        internal bool HasTurn(Transform actor) => turns.Exists(turn => turn.Actor == actor);
+
         internal bool IsActive(int id) => turns.Exists(turn => turn.Id == id);
 
         public bool Start(string[] args, out int id, out bool wait)

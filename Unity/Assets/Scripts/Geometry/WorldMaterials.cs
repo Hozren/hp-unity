@@ -137,6 +137,8 @@ namespace Hp2.Geometry
             {
                 var image = source.Read(textureRef, masked);
                 if (image == null) return slot;
+                if (Environment.GetEnvironmentVariable("HP2_UV_PROBE") != null)
+                    Debug.Log($"UVTEX {image.Name} {image.Width}x{image.Height} masked={masked} slot={slot}");
                 var texture = new Texture2D(image.Width, image.Height, TextureFormat.RGBA32, true);
                 textures.Add(texture);
                 texture.name = image.Name;

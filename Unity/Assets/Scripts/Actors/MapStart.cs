@@ -18,8 +18,21 @@ namespace Hp2.Actors
         }
 
         public static bool TryFind(UnrealPackage package, string incomingPortal, string previousLevel,
-            out Vector3 position, out Quaternion rotation)
+            out Vector3 position, out Quaternion rotation, string selectedActor = null)
         {
+            if (!string.IsNullOrEmpty(selectedActor))
+            {
+                foreach (var actor in LevelActors.InLevel(package))
+                {
+                    if (!IsDebugStart(package, actor) || !actor.Name.Equals(selectedActor, StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    var start = ActorProperties.Read(package, actor);
+                    position = start.Position;
+                    rotation = start.Rotation;
+                    return true;
+                }
+                throw new InvalidDataException("Player start not found: " + selectedActor);
+            }
             if (!string.IsNullOrEmpty(previousLevel))
             {
                 PackageExport selectedStart = null;
@@ -73,6 +86,12 @@ namespace Hp2.Actors
             position = selected.Position;
             rotation = selected.Rotation;
             return true;
+        }
+
+        internal static bool IsDebugStart(UnrealPackage package, PackageExport actor)
+        {
+            string type = package.ClassName(actor);
+            return type == "SmartStart" || (type == "PlayerStart" && ActorProperties.Read(package, actor).SinglePlayerStart);
         }
     }
 }

@@ -20,9 +20,10 @@ namespace Hp2.Cutscenes
             public string ActorName;
             public int Id;
             public List<Vector3> Waypoints = new List<Vector3>();
-            public float Speed, SegmentTime, PendingDistance;
+            public float Speed, SegmentTime, PendingDistance, LandingWait;
             public int Next;
             public string Idle;
+            public bool WalkFacingInitialized;
         }
 
         [Serializable]
@@ -35,25 +36,31 @@ namespace Hp2.Cutscenes
         private readonly UnrealPackage map;
         private readonly CutsceneMarks marks;
         private readonly CutActorRegistry actors;
+        private readonly CutsceneActorPaths actorPaths;
+        private readonly CutsceneFacing facing;
         private readonly Transform root;
         private readonly List<Motion> moving = new List<Motion>();
         private readonly Dictionary<string, UnrealPackage> packages = new Dictionary<string, UnrealPackage>(StringComparer.OrdinalIgnoreCase);
         private double previous = double.NaN;
         private int nextId;
 
-        public CutsceneWalking(UnrealPackage map, CutsceneMarks marks, CutActorRegistry actors, Transform root)
+        public CutsceneWalking(UnrealPackage map, CutsceneMarks marks, CutActorRegistry actors,
+            CutsceneActorPaths actorPaths, CutsceneFacing facing, Transform root)
         {
             this.map = map;
             this.marks = marks;
             this.actors = actors;
+            this.actorPaths = actorPaths;
+            this.facing = facing;
             this.root = root;
         }
 
-        public void Stop(CharacterModel model)
+        public void Stop(CharacterModel model, bool resumeIdle = true)
         {
-            foreach (var motion in moving)
-                if (motion.Model == model && !string.IsNullOrEmpty(motion.Idle))
-                    model.PlaySequence(motion.Idle,true);
+            if (resumeIdle)
+                foreach (var motion in moving)
+                    if (motion.Model == model && !string.IsNullOrEmpty(motion.Idle))
+                        model.PlaySequence(motion.Idle,true);
             moving.RemoveAll(m => m.Model == model);
         }
 
@@ -67,7 +74,8 @@ namespace Hp2.Cutscenes
             if (!run && !words[1].Equals("WalkTo", StringComparison.OrdinalIgnoreCase)) return false;
             if (!actors || !actors.TryFind(words[0], out var model)) return false;
             var move = new Motion { Model = model, Actor = model.transform.parent, ActorName = words[0] };
-            if (actors.IsPlayer(words[0]))
+            bool playerActor = actors.IsPlayer(words[0]);
+            if (playerActor)
                 move.Player = root.GetComponentInChildren<CharacterController>();
             float requestedSpeed = 0f;
             for (int i = 2; i < words.Length; i++)
@@ -87,6 +95,10 @@ namespace Hp2.Cutscenes
             if (move.Waypoints.Count == 0 || !ReadSettings(move, run, requestedSpeed, out var clip, out float rate))
                 return false;
             moving.RemoveAll(old => old.Actor == move.Actor);
+            // Pawn.DoMoveTo replaces stateTurningTo. A permanent turn uses a separate controller.
+            if (!playerActor) facing.BeginNpcWalk(move.Actor);
+            move.WalkFacingInitialized = true;
+            if (model.UsesGroundMotion) actorPaths.Stop(move.Actor);
             model.SetSurfaceContact(true);
             if (!string.IsNullOrEmpty(clip)) model.PlaySequence(clip, true, rate, 1f);
             if (move.Player)
@@ -173,9 +185,9 @@ namespace Hp2.Cutscenes
         private static void StartSegment(Motion move)
         {
             Vector3 raw = move.Waypoints[move.Next];
-            if (!move.Player)
+            if (!move.Player && !move.Model.UsesGroundMotion)
                 move.Waypoints[move.Next] = move.Model.WalkingDestination(move.Waypoints[move.Next]);
-            else if (ResolveFloor(raw, out float floorY))
+            else if (move.Player && ResolveFloor(raw, out float floorY))
             {
                 float standing = move.Model.StandingHeight;
                 if (standing <= .01f) standing = move.Player.height * .5f + 2.5f * .0254f;
@@ -185,8 +197,11 @@ namespace Hp2.Cutscenes
             if (traceDetail)
                 Debug.Log($"WALKMARK {move.Actor.name} raw={raw.ToString("F3")} " +
                     $"adjusted={move.Waypoints[move.Next].ToString("F3")} from={move.Actor.position.ToString("F3")}");
-            move.SegmentTime = Vector3.Distance(move.Actor.position, move.Waypoints[move.Next]) / move.Speed;
+            var displacement = move.Waypoints[move.Next] - move.Actor.position;
+            if (!move.Player && move.Model.UsesGroundMotion) displacement.y = 0f;
+            move.SegmentTime = displacement.magnitude / move.Speed;
             move.PendingDistance = 0;
+            move.LandingWait = 0;
         }
 
         public void Advance(double now)
@@ -224,12 +239,19 @@ namespace Hp2.Cutscenes
                     move.Player = root.GetComponentInChildren<CharacterController>();
                     if (move.Player) model.UseWalkingPlayerCylinder(move.Player.height * .5f);
                 }
+                else if (!move.WalkFacingInitialized)
+                {
+                    // Checkpoints written before the walking handoff may retain the old turn.
+                    facing.BeginNpcWalk(move.Actor);
+                    move.WalkFacingInitialized = true;
+                }
                 moving.Add(move);
             }
         }
 
-        private static bool Step(Motion move, float remaining)
+        private bool Step(Motion move, float remaining)
         {
+            bool faceTravel = move.Player || !facing.HasTurn(move.Actor);
             while (move.Next < move.Waypoints.Count)
             {
                 Vector3 point = move.Waypoints[move.Next];
@@ -238,7 +260,8 @@ namespace Hp2.Cutscenes
                 move.PendingDistance += elapsed * move.Speed;
                 Vector3 step = Vector3.ClampMagnitude(offset, move.PendingDistance);
                 var direction = Vector3.ProjectOnPlane(offset, Vector3.up);
-                if (direction.sqrMagnitude > .000001f) move.Actor.rotation = Quaternion.LookRotation(direction);
+                if (faceTravel && (move.Player || !move.Model.UsesGroundMotion) && direction.sqrMagnitude > .000001f)
+                    move.Actor.rotation = Quaternion.LookRotation(direction);
                 if (move.Player)
                 {
                     move.Player.transform.rotation = move.Actor.rotation;
@@ -251,6 +274,11 @@ namespace Hp2.Cutscenes
                     }
                     move.Actor.position = move.Player.transform.position;
                 }
+                else if (move.Model.UsesGroundMotion)
+                {
+                    move.Model.AdvanceNpcOnGround(point, move.PendingDistance, faceTravel);
+                    move.PendingDistance = 0;
+                }
                 else
                 {
                     move.Actor.position += step;
@@ -259,9 +287,16 @@ namespace Hp2.Cutscenes
                 move.SegmentTime -= elapsed;
                 if (move.SegmentTime > .00001f) return false;
                 // Pawn.stateMovingToLoc corrects a missed waypoint when the planar gap exceeds 16 UU.
-                if (Vector3.ProjectOnPlane(point - move.Actor.position, Vector3.up).magnitude > 16f * .0254f)
+                float planarGap = Vector3.ProjectOnPlane(point - move.Actor.position, Vector3.up).magnitude;
+                if (planarGap > 16f * .0254f)
                 {
-                    move.Actor.position = point;
+                    if (!move.Player && move.Model.UsesGroundMotion)
+                    {
+                        bool resolved = move.Model.FinishNpcGroundMove(point);
+                        move.Model.ReportNpcGround(resolved ? "waypoint-snap" : "waypoint-unresolved");
+                    }
+                    else
+                        move.Actor.position = point;
                     if (move.Player)
                     {
                         move.Player.enabled = false;
@@ -269,6 +304,13 @@ namespace Hp2.Cutscenes
                         move.Player.enabled = true;
                     }
                 }
+                else if (!move.Player && move.Model.NpcFalling)
+                {
+                    move.LandingWait += remaining - elapsed;
+                    if (move.LandingWait < 3f) return false;
+                    move.Model.FinishNpcGroundMove(point);
+                }
+                if (!move.Player && move.Model.UsesGroundMotion) move.Model.ReportNpcGround("waypoint");
                 remaining -= elapsed;
                 if (++move.Next == move.Waypoints.Count)
                 {

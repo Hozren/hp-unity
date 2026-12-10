@@ -31,17 +31,32 @@ namespace Hp2.Spells
         private float knockAt;
         private int lives = 2;
         private float dropHalfHeight;
+        private ActorProperties data;
+        private SpellInteraction spells;
+        private GnomeHabitat habitat;
+        private CharacterController playerBody;
+        private PlayableHarryVisual visual;
+        private Transform hand;
+        private const string CarryBone = "bip01 Spine1";
+        private string carrySequence;
+        private CutsceneBoneAnimation.SavedChannel savedCarryAnimation;
+        private enum Motion { Grounded, Flipendo, Pickup, Held, Release, Thrown, Gone, Settle }
+        private Motion motion;
+        private Vector3 velocity;
+        private float motionAt, canDespawnUntil;
+        private bool checkSupport = true;
+        private const float Unit = GnomeHabitat.Unit;
 
-        internal static void Install(Transform host, CharacterModel skin, Transform harry, float groundSpeed,
-            float collisionHeight)
+        internal static void Install(Transform host, CharacterModel skin, Transform harry, ActorProperties data)
         {
             var gnome = host.gameObject.AddComponent<GnomeAI>();
             gnome.model = skin;
             gnome.player = harry;
             gnome.home = host.position;
             gnome.wander = host.position;
-            gnome.speed = (groundSpeed > 0 ? groundSpeed : 150f) * .0254f;
-            gnome.dropHalfHeight = collisionHeight;
+            gnome.data = data;
+            gnome.speed = (data.GroundSpeed ?? 150f) * Unit;
+            gnome.dropHalfHeight = data.CollisionHeight > 0f ? data.CollisionHeight : 20f * Unit;
             skin?.SetIdle(MovementClip(false, false));
         }
 
@@ -52,18 +67,35 @@ namespace Hp2.Spells
             if (state == null) state = MapSavePoints.Current != null ? MapSavePoints.Current.State : null;
             if (pickups == null) pickups = GetComponentInParent<MapBeanPickups>();
 
-            if (unregisterSpell == null && state != null)
+            if (!spells)
             {
-                var spells = GetComponentInParent<SpellInteraction>();
-                if (spells != null)
-                {
-                    unregisterSpell = spells.RegisterSpawned(name,
-                        new ActorProperties { CollideActors = true, ProjTarget = true, VulnerableToSpell = 13 },
-                        time => { KnockDown(); return true; },
-                        () => transform.position, () => this && isActiveAndEnabled);
-                }
+                spells = GetComponentInParent<SpellInteraction>();
+                if (!spells) return;
+                habitat = spells.Gnomes;
+                playerBody = player.GetComponent<CharacterController>();
+                visual = player.GetComponent<PlayableHarryVisual>();
+                hand = visual ? PlayableHarryVisual.FindWeaponSocket(visual.Model) : null;
+                var target = new ActorProperties { CollideActors = true, ProjTarget = true, VulnerableToSpell = 13,
+                    CollisionRadius = Radius, CollisionHeight = dropHalfHeight };
+                unregisterSpell = spells.RegisterSpawned(name, target, KnockDown, () => transform.position,
+                    () => isActiveAndEnabled && (motion == Motion.Grounded || motion == Motion.Flipendo));
             }
-            if (knocked) { UpdateKnocked(); return; }
+            if (habitat == null || motion == Motion.Gone) return;
+            if (motion != Motion.Grounded) { UpdateMotion(); return; }
+            if (checkSupport)
+            {
+                checkSupport = false;
+                if (TryFloor(transform.position, out var supported)) transform.position = supported;
+                else if (TryFloor(home, out supported)) transform.position = supported;
+                else { motion = Motion.Settle; return; }
+            }
+            if (knocked)
+            {
+                UpdateKnocked();
+                if (knocked && knockStage != KnockStage.Falling && knockStage != KnockStage.Rising)
+                    TryPickup();
+                return;
+            }
             if (state == null) return;
             UpdateCarry();
 
@@ -82,6 +114,7 @@ namespace Hp2.Spells
                 beanTarget = null;
             if (!beanTarget && pickups != null)
                 pickups.TryFindNearest(position, 6.1f, out beanTarget, verticalReach: verticalReach);
+            if (beanTarget && !habitat.CanSee(position, beanTarget.position)) beanTarget = null;
             if (beanTarget)
             {
                 Vector3 at = beanTarget.position;
@@ -101,10 +134,13 @@ namespace Hp2.Spells
                 return;
             }
 
-            float distance = Vector3.Distance(position, player.position);
-            if (state.BeanCount > 0 && distance < 12f)
+            Vector3 playerCenter = PlayerCenter;
+            float distance = Vector3.Distance(position, playerCenter);
+            if (state.BeanCount > 0 && distance < 12f &&
+                Mathf.Abs(position.y - playerCenter.y) <= (playerBody ? playerBody.height * .5f : .7f) + dropHalfHeight &&
+                habitat.CanSee(position, playerCenter))
             {
-                Move(player.position);
+                Move(playerCenter);
                 if (distance < 1.1f && Time.time >= nextSteal)
                 {
                     nextSteal = Time.time + 2f;
@@ -133,7 +169,16 @@ namespace Hp2.Spells
             Vector3 delta = target - transform.position;
             delta.y = 0f;
             if (delta.sqrMagnitude < .01f) { Idle(); return; }
-            transform.position += delta.normalized * speed * Time.deltaTime;
+            var direction = delta.normalized;
+            float step = Mathf.Min(delta.magnitude, speed * Time.deltaTime);
+            if (habitat.CastWorld(transform.position, direction, step, Radius * .85f, out _) ||
+                !TryFloor(transform.position + direction * step, out var destination))
+            {
+                nextWander = 0f;
+                Idle();
+                return;
+            }
+            transform.position = destination;
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(delta), 8f * Time.deltaTime);
             bool carrying = held > 0;
             if ((!running || runningWithCargo != carrying) && model?.ActiveOneShot == null)
@@ -154,7 +199,21 @@ namespace Hp2.Spells
             model?.PlaySequence(MovementClip(false, held > 0), true);
         }
 
-        private void KnockDown()
+        private float Radius => data.CollisionRadius > 0f ? data.CollisionRadius : 12f * Unit;
+        private Vector3 PlayerCenter => playerBody ? playerBody.transform.TransformPoint(playerBody.center) : player.position;
+
+        private bool TryFloor(Vector3 at, out Vector3 destination)
+        {
+            const float stepHeight = 25f * Unit;
+            destination = at;
+            var feet = at - Vector3.up * dropHalfHeight;
+            if (!habitat.CastWorld(feet + Vector3.up * stepHeight, Vector3.down, stepHeight * 2f, 0f, out var floor) ||
+                floor.normal.y < .65f) return false;
+            destination.y = floor.point.y + dropHalfHeight;
+            return true;
+        }
+
+        private bool KnockDown(double time)
         {
             beanTarget = null;
             DropHeld();
@@ -162,9 +221,152 @@ namespace Hp2.Spells
             if (lives > 0) lives--;
             knocked = true;
             knockStage = KnockStage.Falling;
-            knockAt = Time.time + (model ? model.SequenceDuration("KnockBack") + .1f : 1.9f);
+            motion = Motion.Flipendo;
+            var away = (transform.position - PlayerCenter).normalized;
+            velocity = away * (data.FlipPushXY * Unit);
+            velocity.y = data.FlipPushZ * Unit;
+            canDespawnUntil = Time.time + 2f;
+            var face = Vector3.ProjectOnPlane(-away, Vector3.up);
+            if (face.sqrMagnitude > .001f) transform.rotation = Quaternion.LookRotation(face);
+            model?.SetSurfaceContact(false);
             model?.PlaySequence("KnockBack", tween: .1f, holdAtEnd: true);
             Debug.Log($"Gnome Flipendo knockdown {name}, lives={lives}");
+            return true;
+        }
+
+        private void TryPickup()
+        {
+            if (state == null || !playerBody || !playerBody.enabled || !playerBody.isGrounded) return;
+            var offset = PlayerCenter - transform.position;
+            float reach = playerBody.radius + Radius;
+            if (Vector3.ProjectOnPlane(offset, Vector3.up).sqrMagnitude > reach * reach ||
+                Mathf.Abs(offset.y) > playerBody.height * .5f + dropHalfHeight ||
+                !habitat.CanSee(transform.position, PlayerCenter) || !spells.TryCarryGnome(this)) return;
+            motion = Motion.Pickup;
+            motionAt = Time.time + .2f;
+            PlayCarryAnimation("Pickup", false, 1f, .15f);
+        }
+
+        internal bool CarryInput(bool press)
+        {
+            if (press && motion == Motion.Held)
+            {
+                motion = Motion.Release;
+                motionAt = Time.time + .225f;
+                PlayCarryAnimation("throw", false, 1.5f, 0f);
+            }
+            return true;
+        }
+
+        private void PlayCarryAnimation(string clip, bool loop, float rate, float tween)
+        {
+            if (visual && visual.Model && visual.Model.PlayBoneSequence(CarryBone, clip, loop, rate, tween, null))
+                carrySequence = clip;
+        }
+
+        private void ReleaseCarry()
+        {
+            if (!spells || !spells.ReleaseGnome(this)) return;
+            visual?.SetWeaponVisible(true);
+            if (carrySequence != null && visual && visual.Model)
+                visual.Model.GetComponent<CutsceneBoneAnimation>()?.StopOwnedChannel(CarryBone, carrySequence);
+            carrySequence = null;
+        }
+
+        private void UpdateMotion()
+        {
+            if (motion == Motion.Pickup || motion == Motion.Held || motion == Motion.Release)
+            {
+                if (!spells.TryCarryGnome(this))
+                {
+                    Land();
+                    return;
+                }
+                if (savedCarryAnimation != null)
+                {
+                    if (visual && visual.Model && visual.Model.RestoreOwnedBoneSequence(savedCarryAnimation, null))
+                        carrySequence = savedCarryAnimation.sequence;
+                    savedCarryAnimation = null;
+                }
+                if (motion == Motion.Pickup)
+                {
+                    if (Time.time < motionAt) return;
+                    motion = Motion.Held;
+                    model?.SetSurfaceContact(false);
+                    model?.PlaySequence("Pickup", true, 1.5f);
+                    PlayCarryAnimation("throwhold", true, 1f, .1f);
+                    Debug.Log("Harry picked up gnome " + name);
+                }
+                visual?.SetWeaponVisible(false);
+                transform.SetPositionAndRotation(hand ? hand.position : PlayerCenter + player.forward * .4f,
+                    player.rotation);
+                if (motion != Motion.Release || Time.time < motionAt) return;
+                Vector3 facing = habitat.View ? habitat.View.transform.forward : player.forward;
+                velocity = habitat.ThrowVelocity(transform.position, PlayerCenter, facing);
+                motion = Motion.Thrown;
+                lives = 2;
+                ReleaseCarry();
+                model?.PlaySequence("KnockBack", playbackRate: 1.5f, holdAtEnd: true);
+                Debug.Log($"Harry threw gnome {name} from {transform.position:F3} velocity={velocity:F3}");
+                return;
+            }
+            AdvanceFlight(Time.deltaTime);
+        }
+
+        private void AdvanceFlight(float dt)
+        {
+            var from = transform.position;
+            var delta = velocity * dt + GnomeHabitat.Gravity * (.5f * dt * dt);
+            velocity += GnomeHabitat.Gravity * dt;
+            float distance = delta.magnitude;
+            if (distance <= 0f) return;
+            var direction = delta / distance;
+            float radius = motion == Motion.Thrown ? 10f * Unit : Radius;
+            float height = motion == Motion.Thrown ? 13f * Unit : dropHalfHeight;
+            bool hit = habitat.CastBody(from, direction, distance, radius, height, out var contact);
+            float travel = hit ? Mathf.Max(0f, contact.distance - .006f) : distance;
+            var destination = from + direction * travel;
+            // The shorter thrown cylinder can touch the burrow volume before the wall or floor.
+            if (motion == Motion.Thrown || (motion == Motion.Flipendo && Time.time <= canDespawnUntil))
+            {
+                var hole = habitat.FindHole(from, destination, radius, height, out var touch);
+                if (hole != null)
+                {
+                    transform.position = touch;
+                    motion = Motion.Gone;
+                    gameObject.SetActive(false);
+                    habitat.Reward(hole, touch, PlayerCenter, pickups);
+                    return;
+                }
+            }
+            if (hit && direction.y < 0f && contact.normal.y >= .65f)
+            {
+                transform.position = destination;
+                if (TryFloor(destination, out var supported)) transform.position = supported;
+                Land();
+                return;
+            }
+            transform.position = destination;
+            if (hit && Vector3.Dot(velocity, contact.normal) < 0f)
+                velocity = Vector3.ProjectOnPlane(velocity, contact.normal);
+            if (transform.position.y < home.y - 25f)
+            {
+                transform.position = home;
+                Land();
+                checkSupport = true;
+            }
+        }
+
+        private void Land()
+        {
+            bool settle = motion == Motion.Settle;
+            motion = Motion.Grounded;
+            velocity = Vector3.zero;
+            model?.SetSurfaceContact(true);
+            if (settle) return;
+            knocked = true;
+            BeginKnockStage(KnockStage.FirstRest, "downbreath", 3f, true);
+            Debug.Log("Gnome downbreath " + name);
         }
 
         // HGame GNOME stateGettingUp: downbreath 3 s, downdizzy, downbreath 2 s,
@@ -216,7 +418,11 @@ namespace Hp2.Spells
             Debug.Log("Gnome dropped held beans");
         }
 
-        private void OnDestroy() => unregisterSpell?.Invoke();
+        private void OnDestroy()
+        {
+            ReleaseCarry();
+            unregisterSpell?.Invoke();
+        }
 
         private void UpdateCarry()
         {
@@ -245,19 +451,28 @@ namespace Hp2.Spells
             public int lives, held;
             public bool running, runningWithCargo, knocked;
             public KnockStage stage;
-            public float knockWait, wanderWait, stealWait;
+            public float knockWait, wanderWait, stealWait, motionWait, despawnWait;
+            public Motion motion;
+            public Vector3 velocity;
+            public CutsceneBoneAnimation.SavedChannel carryAnimation;
         }
 
         public string CaptureCheckpoint() => JsonUtility.ToJson(new Snapshot {
             wander = wander,
             lives = lives, held = held, running = running, runningWithCargo = runningWithCargo,
             knocked = knocked, stage = knockStage, knockWait = Mathf.Max(0f, knockAt - Time.time),
-            wanderWait = Mathf.Max(0f, nextWander - Time.time), stealWait = Mathf.Max(0f, nextSteal - Time.time)
+            wanderWait = Mathf.Max(0f, nextWander - Time.time), stealWait = Mathf.Max(0f, nextSteal - Time.time),
+            motion = motion, velocity = velocity, motionWait = Mathf.Max(0f, motionAt - Time.time),
+            despawnWait = Mathf.Max(0f, canDespawnUntil - Time.time),
+            carryAnimation = carrySequence != null && visual && visual.Model
+                ? visual.Model.GetComponent<CutsceneBoneAnimation>()?.CaptureOwnedChannel(CarryBone, carrySequence)
+                : savedCarryAnimation
         });
 
         public void RestoreCheckpoint(string json)
         {
             var saved = JsonUtility.FromJson<Snapshot>(json);
+            ReleaseCarry();
             StopAllCoroutines();
             wander = saved.wander;
             beanTarget = null;
@@ -266,6 +481,12 @@ namespace Hp2.Spells
             running = saved.running;
             runningWithCargo = saved.runningWithCargo;
             knocked = saved.knocked;
+            motion = saved.motion;
+            velocity = saved.velocity;
+            motionAt = Time.time + saved.motionWait;
+            canDespawnUntil = Time.time + saved.despawnWait;
+            savedCarryAnimation = saved.carryAnimation;
+            checkSupport = motion == Motion.Grounded;
             knockStage = saved.stage;
             knockAt = Time.time + saved.knockWait;
             nextWander = Time.time + saved.wanderWait;
@@ -280,5 +501,9 @@ namespace Hp2.Spells
             if (!knocked && model && !model.OnSequenceFinished("Pickup", Idle, completeIfHeld: true))
                 model.OnSequenceFinished("runattack", Idle, completeIfHeld: true);
         }
+
+        internal void ReportForVerification() =>
+            Debug.Log($"MECH GNOME {name} pos={transform.position:F3} motion={motion} knocked={knocked} " +
+                $"stage={knockStage} velocity={velocity:F3} active={gameObject.activeInHierarchy}");
     }
 }

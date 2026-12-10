@@ -45,6 +45,7 @@ namespace Hp2.Spells
 
         private void ApplySwordInput(bool press, bool release)
         {
+            if (!state.CanPlayerCast(SwordEffect, true)) return;
             if (press)
             {
                 if (!swordSound) LoadSwordSettings();

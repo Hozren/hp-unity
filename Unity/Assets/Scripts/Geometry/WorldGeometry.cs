@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Hp2.Packages;
@@ -10,6 +11,9 @@ namespace Hp2.Geometry
     {
         private static readonly ConditionalWeakTable<Mesh, bool[]> MountableTriangles =
             new ConditionalWeakTable<Mesh, bool[]>();
+
+        internal static bool IsWorldCollision(Collider collider) =>
+            collider is MeshCollider mesh && mesh.sharedMesh && MountableTriangles.TryGetValue(mesh.sharedMesh, out _);
 
         internal static bool IsMountable(RaycastHit hit)
         {
@@ -54,6 +58,7 @@ namespace Hp2.Geometry
             bool movingBrush = false, BspBrushSeams.Projection projection = null)
         {
             if (lighting != null) materials.EnableBspLighting();
+            bool uvProbe = Environment.GetEnvironmentVariable("HP2_UV_PROBE") != null;
             var vertices = new List<Vector3>();
             var normals = new List<Vector3>();
             var uv = new List<Vector2>();
@@ -82,6 +87,7 @@ namespace Hp2.Geometry
                 var origin = Axis(frame.Origin);
                 var textureU = Axis(frame.U);
                 var textureV = Axis(frame.V);
+                Vector2 uvMin = new Vector2(float.PositiveInfinity, float.PositiveInfinity), uvMax = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
                 int first = vertices.Count;
                 for (int i = 0; i < node.VertexCount; i++)
                 {
@@ -94,7 +100,12 @@ namespace Hp2.Geometry
                         var relative = position - origin;
                         float u = Vector3.Dot(relative, textureU) + surface.PanU;
                         float v = Vector3.Dot(relative, textureV) + surface.PanV;
-                        uv.Add(new Vector2(u / size.x, v / size.y));
+                        var texUv = new Vector2(u / size.x, v / size.y);
+                        uv.Add(texUv);
+                        if (texUv.x < uvMin.x) uvMin.x = texUv.x;
+                        if (texUv.y < uvMin.y) uvMin.y = texUv.y;
+                        if (texUv.x > uvMax.x) uvMax.x = texUv.x;
+                        if (texUv.y > uvMax.y) uvMax.y = texUv.y;
                         if (lighting != null) lightUv.Add(lighting.Uv(surface.LightMap, u - surface.PanU, v - surface.PanV));
                         if (projection != null)
                         {
@@ -114,6 +125,8 @@ namespace Hp2.Geometry
                     triangles.Add(side > 0 ? i + 1 : i);
                     mountable?.Add(surface.IsMountable);
                 }
+                if (uvProbe && materials != null)
+                    Debug.Log($"UVRANGE {name} surf={node.Surface} size={size.x}x{size.y} u=[{uvMin.x:F3}..{uvMax.x:F3}] v=[{uvMin.y:F3}..{uvMax.y:F3}]");
             }
             var mesh = new Mesh { name = name };
             if (vertices.Count > 65535) mesh.indexFormat = IndexFormat.UInt32;

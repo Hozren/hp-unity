@@ -47,7 +47,13 @@ namespace Hp2.Preview
                 string mapName = Path.GetFileNameWithoutExtension(map.Path);
                 trace = trace == "1" || string.Equals(trace, mapName, StringComparison.OrdinalIgnoreCase)
                     ? $"{mapName} {actor.Name} ref={Array.IndexOf(map.Exports, actor) + 1} key=0" : null;
-                projection = scene.BrushSeams.Find(bsp, brush.materials, reference, trace);
+                // Moving brushes render with dynamic lighting in all poses, like the original
+                // engine (their FBspSurf surfaces carry no lightmaps). Borrowing the matched
+                // wall's lightmap only matches its own tile and smears beyond it, which showed
+                // as rotated/stretched bands on the grand-staircase handrails; the matcher is
+                // kept for seam diagnostics and for static brush architecture.
+                var found = scene.BrushSeams.Find(bsp, brush.materials, reference, trace);
+                if (!moving) projection = found;
             }
             brush.visible = WorldGeometry.LoadBrush(bsp, actor.Name, brush.materials, projection, moving);
             brush.gameObject.AddComponent<MeshFilter>().sharedMesh = brush.visible;

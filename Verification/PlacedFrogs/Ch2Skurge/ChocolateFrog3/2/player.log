@@ -1,0 +1,65 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.077 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+UnloadTime: 0.410200 ms
+Campaign build 2026-12-09 01:28:35 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6628 mapped surfaces, 1024x512 atlas, 217504 shadow bytes
+MOUNT limit=2.4511
+Peeves rail loaded: 5 hits, projectile speed 10.16
+Loaded campaign slot 6: Ch2Skurge.unr
+MECH MAP Ch2Skurge.unr state=GState000
+MECH CMD health pos=(46.77, -23.34, 16.26)
+MECH HEALTH 35
+Mover LoopMover3 entered Trigger35 (SwingSFX2)
+Played map sound SwingSFX2 (pendulum_hit)
+Mover LoopMover2 entered Trigger36 (SwingSFX3)
+Played map sound SwingSFX3 (pendulum_swing2)
+MECH CMD tp 46.768000 -23.337900 16.256000 pos=(46.77, -23.34, 16.26)
+MECH CMD lookat 48.768000 -23.837900 16.256000 pos=(46.77, -23.34, 16.26)
+MECH LOOKAT (48.77, -23.84, 16.26) yaw=90.0 pitch=-43.5
+MECH CMD shot before pos=(46.77, -23.34, 16.26)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-frog-coverage-powlgz2b\before.png
+MECH CMD tp 48.768000 -23.657900 16.256000 pos=(46.77, -23.34, 16.26)
+MECH CMD wait .06 pos=(48.77, -23.66, 16.26)
+Pickup HUD wall handoff ChocolateFrog3
+MECH CMD shot flight pos=(48.80, -23.25, 16.26)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-frog-coverage-powlgz2b\flight.png
+MECH CMD health pos=(48.80, -23.25, 16.26)
+MECH HEALTH 35
+MECH CMD wait .42 pos=(48.80, -23.25, 16.26)
+MECH CMD health pos=(48.80, -23.25, 16.26)
+MECH HEALTH 75
+MECH CMD save pos=(48.80, -23.25, 16.26)
+Campaign checkpoint Ch2Skurge.unr GState000
+MECH CMD stop pos=(48.80, -23.25, 16.26)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

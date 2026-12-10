@@ -14,6 +14,32 @@ namespace Hp2.Cutscenes
         public void LearnSpell(byte type) { if (type != 0) spells.Add(type); }
         public byte[] LearnedSpells => new List<byte>(spells).ToArray();
 
+        internal enum SpellOverride { Story, Enabled, Disabled }
+        private Dictionary<byte, SpellOverride> debugSpells;
+        internal bool DebugInvulnerable { get; set; }
+
+        internal SpellOverride GetSpellOverride(byte type) =>
+            debugSpells != null && debugSpells.TryGetValue(type, out var value) ? value : SpellOverride.Story;
+
+        internal void SetSpellOverride(byte type, SpellOverride value)
+        {
+            if (value == SpellOverride.Story) debugSpells?.Remove(type);
+            else (debugSpells ??= new Dictionary<byte, SpellOverride>())[type] = value;
+        }
+
+        internal bool CanPlayerCast(byte type, bool availableInStory) => GetSpellOverride(type) switch
+        {
+            SpellOverride.Enabled => true,
+            SpellOverride.Disabled => false,
+            _ => availableInStory
+        };
+
+        internal void CarryDebugOverridesFrom(CampaignState previous)
+        {
+            debugSpells = previous.debugSpells;
+            DebugInvulnerable = previous.DebugInvulnerable;
+        }
+
         private readonly HashSet<string> pickedBeans = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public int QuidditchMatchIndex { get; set; }
         [Serializable] public struct QuidditchResult
@@ -50,6 +76,18 @@ namespace Hp2.Cutscenes
         {
             for (int i = 0; i < count; i++)
                 while (!pickedBeans.Add("__script_bean_" + scriptBeans++)) { }
+        }
+
+        internal void SetDebugBeanCount(int count)
+        {
+            int difference = count - BeanCount;
+            if (difference < 0) RemoveBeans(-difference);
+            else if (difference > 0)
+            {
+                int refund = Math.Min(difference, spentBeans);
+                spentBeans -= refund;
+                AddBeans(difference - refund);
+            }
         }
 
         [Serializable]
@@ -232,10 +270,15 @@ namespace Hp2.Cutscenes
 
         public void RestorePotions(string[] pickups, int bark, int mucus, int potions, int horns = 0, int skins = 0)
         {
-            BoomslangSkins = Math.Max(0, skins);
-            BicornHorns = Math.Max(0, horns);
             ingredientPickups.Clear();
             if (pickups != null) ingredientPickups.UnionWith(pickups);
+            SetPotionCounts(bark, mucus, potions, horns, skins);
+        }
+
+        internal void SetPotionCounts(int bark, int mucus, int potions, int horns, int skins)
+        {
+            BoomslangSkins = Math.Max(0, skins);
+            BicornHorns = Math.Max(0, horns);
             WiggenBark = Math.Max(0, bark);
             FlobberMucus = Math.Max(0, mucus);
             WiggenwellPotions = Math.Max(0, potions);
@@ -252,6 +295,12 @@ namespace Hp2.Cutscenes
             if (id <= 0 || !wizardCards.Add(id)) return false;
             wizardCardOrder.Add(id);
             return true;
+        }
+
+        internal void SetDebugWizardCard(int id, bool owned)
+        {
+            if (owned) PickUpWizardCard(id);
+            else if (wizardCards.Remove(id)) wizardCardOrder.Remove(id);
         }
 
         public void RestoreInventory(byte[] learned, string objective, string[] beans = null, int[] cards = null)
@@ -317,7 +366,12 @@ namespace Hp2.Cutscenes
         internal int ChallengeBest(string level) => records.TryGetValue(level, out var record) ? record.score : 0;
         internal void RecordChallenge(string level, int score)
         {
-            if (score > ChallengeBest(level)) records[level] = new ChallengeRecord { level = level, score = score };
+            if (score > ChallengeBest(level)) SetChallengeBest(level, score);
+        }
+        internal void SetChallengeBest(string level, int score)
+        {
+            if (score > 0) records[level] = new ChallengeRecord { level = level, score = score };
+            else records.Remove(level);
         }
         public void RestoreChallenges(ChallengeRecord[] saved)
         {

@@ -1,0 +1,204 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.077 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.555600 ms
+Campaign build 2026-12-09 23:52:03 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 2112 mapped surfaces, 512x1024 atlas, 271800 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Adv1Willow.unr in GState010
+MECH MAP Adv1Willow.unr state=GState010
+MECH CMD wait .5 pos=(6.65, -11.54, 23.93)
+MECH CMD tp -4.2 -11.86 10 pos=(6.65, -11.92, 23.93)
+Scene check Adv1Willow #1 start 00049PreWhompFree.int frame=33 time=0.53 state=GState010 playerCaptures=0
+Scene 00049PreWhompFree.int waiting at line 7, cues 
+Scene 00049PreWhompFree.int waiting at line 10, cues 
+Scene 00049PreWhompFree.int waiting at line 11, cues HarryDone1
+Scene 00049PreWhompFree.int waiting at line 13, cues HarryDone1
+Scene 00049PreWhompFree.int waiting at line 15, cues HarryDone1,CameraDone1
+Scene 00049PreWhompFree.int waiting at line 18, cues HarryDone1,CameraDone1,RonDone1
+Scene 00049PreWhompFree.int waiting at line 20, cues HarryDone1,CameraDone1,RonDone1
+Scene 00049PreWhompFree.int waiting at line 22, cues HarryDone1,CameraDone1,RonDone1,RonDone2
+Scene check Adv1Willow #1 finish 00049PreWhompFree.int frame=580 time=9.91 state=GState010 playerCaptures=0
+MECH CMD wait .4 pos=(-8.78, -11.94, 18.74)
+MECH WAIT health=100 pos=(-8.78, -11.92, 18.74)
+MECH CMD learn 13 pos=(-8.78, -11.92, 18.74)
+MECH LEARN 13
+MECH CMD trigger SaveRon pos=(-8.78, -11.92, 18.74)
+MECH TRIGGER SaveRon
+MECH CMD lookat -3.854 -7.313 4.599 pos=(-8.78, -11.92, 18.74)
+MECH LOOKAT (-3.85, -7.31, 4.60) yaw=160.8 pitch=12.1
+MECH CMD aimhold pos=(-8.78, -11.92, 18.74)
+CURSOR locked spellTrigger2 at (-9.60, -11.05, 21.08) -> (0.32, 0.21, -0.92)
+CURSORFX lock at (-3.85, -7.31, 4.60) rate=60
+MECH CMD wait .5 pos=(-8.78, -11.92, 18.74)
+MECH CMD aimrelease pos=(-8.78, -11.92, 18.74)
+CURSORFX hidden
+MECH CMD wait 1.5 pos=(-8.78, -11.92, 18.74)
+MECH WAIT health=100 pos=(-8.78, -11.92, 18.74)
+Scene check Adv1Willow #2 start 00050WhompFree.int frame=702 time=11.96 state=GState010 playerCaptures=0
+Played map sound RootCreakSound (Root_up_creak1)
+Scene 00050WhompFree.int waiting at line 9, cues RonReleased
+Campaign objective 
+Scene 00050WhompFree.int waiting at line 15, cues RonReleased
+Scene 00050WhompFree.int waiting at line 19, cues RonReleased
+Scene 00050WhompFree.int waiting at line 22, cues RonReleased,RonDoneBuns
+Played map sound WillowReleaseAngliaSound (WWillow_releases_Anglia)
+Scene 00050WhompFree.int waiting at line 24, cues RonReleased,RonDoneBuns
+Played map sound CarLeavingSound (Anglia_gets_away)
+Scene 00050WhompFree.int waiting at line 28, cues RonReleased,RonDoneBuns
+Scene 00050WhompFree.int waiting at line 32, cues RonReleased,RonDoneBuns
+NPCGROUND ron0 fly root=(-8.894, -11.732, 11.256) sole=-12.812 support=Map geometry@-13.005 fall=0.000
+Scene 00050WhompFree.int waiting at line 36, cues RonReleased,RonDoneBuns,RonDoneBlabbing
+Scene 00050WhompFree.int waiting at line 38, cues RonReleased,RonDoneBuns,RonDoneBlabbing
+NPCGROUND ron0 step root=(-8.893, -11.925, 11.349) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-8.871, -11.925, 12.746) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-8.849, -11.925, 14.143) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-8.825, -11.925, 15.633) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-8.801, -11.925, 17.123) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-8.778, -11.925, 18.613) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-8.756, -11.925, 20.010) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-8.732, -11.925, 21.500) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-8.710, -11.925, 22.897) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-8.686, -11.925, 24.387) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+Scene 00050WhompFree.int waiting at line 40, cues RonReleased,RonDoneBuns,RonDoneBlabbing
+NPCGROUND ron0 step root=(-8.664, -11.925, 25.783) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 waypoint root=(-8.645, -11.925, 26.994) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+Scene 00050WhompFree.int waiting at line 48, cues RonReleased,RonDoneBuns,RonDoneBlabbing,RonDone2
+Scene 00050WhompFree.int waiting at line 51, cues RonReleased,RonDoneBuns,RonDoneBlabbing,RonDone2
+Music playing sm_wwa_willowLevel1Stab_01 (loop=True, volume=0.52, isPlaying=True)
+Scene 00050WhompFree.int waiting at line 53, cues RonReleased,RonDoneBuns,RonDoneBlabbing,RonDone2,RonDoneFun
+Scene 00050WhompFree.int waiting at line 55, cues RonReleased,RonDoneBuns,RonDoneBlabbing,RonDone2,RonDoneFun
+Scene 00050WhompFree.int waiting at line 57, cues RonReleased,RonDoneBuns,RonDoneBlabbing,RonDone2,RonDoneFun
+Played map sound Thunder (thunder2)
+Scene 00050WhompFree.int waiting at line 63, cues RonReleased,RonDoneBuns,RonDoneBlabbing,RonDone2,RonDoneFun
+Music playing sm_wwa_willowLevel3_02 (loop=True, volume=0.52, isPlaying=True)
+Scene 00050WhompFree.int waiting at line 67, cues RonReleased,RonDoneBuns,RonDoneBlabbing,RonDone2,RonDoneFun,RonDone3,RonRunOff
+Scene 00050WhompFree.int waiting at line 3, cues RonReleased,RonDoneBuns,RonDoneBlabbing,RonDone2,RonDoneFun,RonDone3,RonRunOff
+NPCGROUND ron0 step root=(-8.645, -11.925, 27.087) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-8.650, -11.925, 28.577) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-8.654, -11.925, 30.067) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+Mover Mover17 (RonGate) reached key 1 at (-8.13, -14.63, 34.14)
+NPCGROUND ron0 step root=(-8.658, -11.925, 31.464) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-8.662, -11.925, 32.861) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 ledge root=(-8.665, -11.925, 33.886) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 ledge root=(-8.665, -11.925, 33.886) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 waypoint-snap root=(-8.672, -11.925, 36.359) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 waypoint root=(-8.672, -11.925, 36.359) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-9.235, -11.925, 36.909) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-10.300, -11.925, 37.950) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 step root=(-11.293, -11.925, 38.921) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 waypoint root=(-11.293, -11.925, 38.921) sole=-13.005 support=Map geometry@-13.005 fall=0.000
+NPCGROUND ron0 fly root=(-18.473, -8.153, 39.041) sole=-9.233 support=Map geometry@-8.941 fall=0.000
+Scene check Adv1Willow #2 finish 00050WhompFree.int frame=2484 time=41.76 state=GState010 playerCaptures=0
+MECH CMD shot after-rescue pos=(-6.95, -11.94, 26.01)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-swy97rss\after-rescue.png
+NPCGROUND ron0 waypoint root=(-18.473, -7.861, 39.041) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+MECH CMD tp -8.1 -11.86 39 pos=(-6.95, -11.94, 26.01)
+MECH CMD wait .4 pos=(-8.10, -11.86, 39.00)
+MECH WAIT health=100 pos=(-8.10, -11.90, 39.00)
+Mover Mover36 (Block04) reached key 1 at (-8.33, -12.19, 35.36)
+Mover Mover37 (Block04) reached key 1 at (-7.92, -10.57, 35.36)
+MECH CMD learn 4 pos=(-8.10, -11.92, 39.00)
+MECH LEARN 4
+MECH CMD lookat -8.154 -9.9 44.703 pos=(-8.10, -11.92, 39.00)
+MECH LOOKAT (-8.15, -9.90, 44.70) yaw=-0.5 pitch=6.2
+MECH CMD aimhold pos=(-8.10, -11.92, 39.00)
+CURSOR locked gargoyle3 at (-8.07, -10.83, 36.13) -> (-0.01, 0.11, 0.99)
+CURSORFX lock at (-8.14, -10.01, 43.69) rate=60
+MECH CMD wait .4 pos=(-8.10, -11.92, 39.00)
+MECH CMD aimrelease pos=(-8.10, -11.92, 39.00)
+CURSORFX hidden
+MECH CMD wait 1.5 pos=(-8.10, -11.92, 39.00)
+Scene check Adv1Willow #3 start Adv1Willow.unr.CutScene16 frame=2568 time=43.16 state=GState010 playerCaptures=0
+Scene Adv1Willow.unr.CutScene16 waiting at line 4, cues 
+Mover Mover24 (LumosLedge) reached key 1 at (-17.07, -12.19, 39.01)
+MECH WAIT health=100 pos=(-8.10, -11.92, 39.00)
+Scene Adv1Willow.unr.CutScene16 waiting at line 7, cues 
+Scene check Adv1Willow #3 finish Adv1Willow.unr.CutScene16 frame=2808 time=47.16 state=GState010 playerCaptures=0
+MECH CMD shot raised-stairs pos=(-8.10, -11.94, 39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-swy97rss\raised-stairs.png
+MECH CMD tp -16.64 -10.26 39 pos=(-8.10, -11.94, 39.00)
+MECH CMD lookat -24.86 -7.8 38.99 pos=(-16.64, -10.26, 39.00)
+MECH LOOKAT (-24.86, -7.80, 38.99) yaw=-90.1 pitch=7.4
+NPCGROUND ron0 step root=(-18.507, -7.861, 39.041) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+MECH CMD wait 5 pos=(-16.64, -10.29, 39.00)
+MECH WAIT health=100 pos=(-16.64, -10.29, 39.00)
+NPCGROUND ron0 step root=(-19.049, -7.861, 39.036) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 step root=(-19.557, -7.861, 39.032) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 step root=(-20.065, -7.861, 39.027) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 step root=(-20.573, -7.861, 39.023) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 step root=(-21.115, -7.861, 39.018) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 step root=(-21.623, -7.861, 39.014) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 step root=(-22.131, -7.861, 39.009) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+MECH WAIT health=100 pos=(-16.64, -10.29, 39.00)
+NPCGROUND ron0 step root=(-22.673, -7.861, 39.004) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 step root=(-23.214, -7.861, 38.999) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 step root=(-23.722, -7.861, 38.995) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 step root=(-24.265, -7.861, 38.990) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 step root=(-24.806, -7.861, 38.985) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 waypoint root=(-24.863, -7.861, 38.985) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+MECH WAIT health=100 pos=(-16.64, -10.29, 39.00)
+MECH CMD shot ron-before-corner pos=(-16.64, -10.29, 39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-swy97rss\ron-before-corner.png
+MECH CMD move 0 1 1.2 pos=(-16.64, -10.29, 39.00)
+MECH MOVE start pos=(-16.640, -10.292, 39.000) axes=(0.00, 1.00)
+MOUNT begin clip=climb96start height=2.418 start=(-17.481, -10.292, 38.999) dest=(-18.313, -7.823, 38.999)
+MECH MOVE end pos=(-17.481, -7.879, 38.999)
+MECH CMD wait .4 pos=(-17.48, -7.88, 39.00)
+MECH WAIT health=100 pos=(-17.48, -7.86, 39.00)
+MECH CMD wait 1.1 pos=(-17.97, -7.82, 39.00)
+MECH CMD move 0 1 .9 pos=(-18.31, -7.85, 39.00)
+MECH MOVE start pos=(-18.313, -7.854, 38.999) axes=(0.00, 1.00)
+SavePoint SavePoint1 saved at (-18.966, -7.854, 38.999)
+Scene check Adv1Willow #4 start Adv1Willow.unr.CutScene10 frame=3296 time=55.30 state=GState010 playerCaptures=0
+Scene Adv1Willow.unr.CutScene10 waiting at line 1, cues 
+NPCGROUND ron0 step root=(-24.908, -7.861, 39.066) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 step root=(-25.576, -7.861, 40.293) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 step root=(-26.289, -7.861, 41.602) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 waypoint root=(-26.646, -7.861, 42.256) sole=-8.941 support=Map geometry@-8.941 fall=0.000
+NPCGROUND ron0 fly root=(-36.364, -7.719, 52.215) sole=-8.799 support=Map geometry@-8.941 fall=0.000
+Scene check Adv1Willow #4 finish Adv1Willow.unr.CutScene10 frame=3339 time=56.01 state=GState010 playerCaptures=0
+MECH MOVE end pos=(-19.743, -7.854, 38.999)
+MECH CMD shot ron-after-corner pos=(-19.74, -7.85, 39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-swy97rss\ron-after-corner.png
+MECH CMD wait 14 pos=(-19.74, -7.85, 39.00)
+MECH WAIT health=100 pos=(-19.74, -7.85, 39.00)
+MECH WAIT health=100 pos=(-19.74, -7.85, 39.00)
+MECH WAIT health=100 pos=(-19.74, -7.85, 39.00)
+MECH WAIT health=100 pos=(-19.74, -7.85, 39.00)
+MECH WAIT health=100 pos=(-19.74, -7.85, 39.00)
+MECH WAIT health=100 pos=(-19.74, -7.85, 39.00)
+MECH WAIT health=100 pos=(-19.74, -7.85, 39.00)
+MECH WAIT health=100 pos=(-19.74, -7.85, 39.00)
+MECH CMD stop pos=(-19.74, -7.85, 39.00)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

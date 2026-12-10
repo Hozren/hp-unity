@@ -267,9 +267,9 @@ namespace Hp2.Cutscenes
                 HousePointPlaques.Install(map, scene.Bsp, root, state);
             host.characters = root.GetComponent<CutActorRegistry>();
             host.beanPickups = root.GetComponent<Hp2.Spells.MapBeanPickups>();
-            host.walking = new CutsceneWalking(map, host.marks, host.characters, root);
-            host.lead = root.gameObject.AddComponent<CutsceneLeadActor>();
             host.facing = new CutsceneFacing(map, host.marks, host.characters);
+            host.walking = new CutsceneWalking(map, host.marks, host.characters, host.actorPaths, host.facing, root);
+            host.lead = root.gameObject.AddComponent<CutsceneLeadActor>();
             MapLightSettings blockerSettings = null;
             foreach (var item in LevelActors.InLevel(map))
             {
@@ -414,6 +414,7 @@ namespace Hp2.Cutscenes
 
         private void Update()
         {
+            if (Hp2.Player.CampaignPauseMenu.DebugOpen) return;
             TickChallenge();
             Advance(UpdateFastForward(Time.timeAsDouble));
             // Only cutscene speech keeps the letterbox after Release <player>; ordinary
@@ -816,6 +817,7 @@ namespace Hp2.Cutscenes
                 actorPaths.FlyTo(flyer.transform.parent, landing, landingRotation,
                     actorArgs, out int flight))
             {
+                StopNpcGroundMotion(words[0], flyer);
                 flyer.SetSurfaceContact(false);
                 return AwaitMotion(instance, track, flight, turnCue);
             }
@@ -865,9 +867,23 @@ namespace Hp2.Cutscenes
                  words[1].Equals("Teleport", StringComparison.OrdinalIgnoreCase)) &&
                 marks.TryPosition(words[2], out var marker))
             {
-                movingActor.transform.parent.position = marker;
-                movingActor.SetSurfaceContact(words[1].Equals("Teleport", StringComparison.OrdinalIgnoreCase));
-                movingActor.SnapSoleToFloor(.35f, 2.5f);
+                bool teleport = words[1].Equals("Teleport", StringComparison.OrdinalIgnoreCase);
+                if (movingActor.UsesGroundMotion)
+                {
+                    StopNpcGroundMotion(words[0], movingActor);
+                    actorPaths.Stop(movingActor.transform.parent);
+                    // CutMark154 places Flitwick on the Charms desk, whose top is above the room BSP.
+                    bool onCharmsDesk = teleport && movingActor.transform.parent.name == "ProfFlitwick1" &&
+                        words[2].Equals("CutMark154", StringComparison.OrdinalIgnoreCase) &&
+                        Path.GetFileNameWithoutExtension(cameraMap.Path).Equals("Grandstaircase_hub", StringComparison.OrdinalIgnoreCase);
+                    movingActor.SetNpcGroundMark(marker, teleport, preserveHeight: onCharmsDesk);
+                }
+                else
+                {
+                    movingActor.transform.parent.position = marker;
+                    movingActor.SetSurfaceContact(teleport);
+                    movingActor.SnapSoleToFloor(.35f, 2.5f);
+                }
                 if (!string.IsNullOrEmpty(turnCue)) instance.Cues.Add(turnCue);
                 return true;
             }
@@ -892,6 +908,7 @@ namespace Hp2.Cutscenes
                 characters && characters.TryFind(words[0], out var rider) &&
                 actorPaths.Start(rider, actorArgs, out int spline, out bool waitsForDestination))
             {
+                StopNpcGroundMotion(words[0], rider);
                 rider.SetSurfaceContact(false);
                 if (waitsForDestination) return AwaitMotion(instance, track, spline, turnCue);
                 if (!string.IsNullOrEmpty(turnCue)) instance.Cues.Add(turnCue);
@@ -1324,6 +1341,13 @@ namespace Hp2.Cutscenes
                     instance.Tracks[pending.track].AnimationComplete = true;
                 instance.PendingMotions.RemoveAt(i);
             }
+        }
+
+        private void StopNpcGroundMotion(string actorName, CharacterModel model)
+        {
+            if (!model.UsesGroundMotion) return;
+            lead.LeavePatrol(actorName, false);
+            walking.Stop(model, resumeIdle: false);
         }
 
         private bool AttachToBone(BoneAttachment attachment, bool restoring = false)

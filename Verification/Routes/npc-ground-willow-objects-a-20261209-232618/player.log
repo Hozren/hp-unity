@@ -1,0 +1,83 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.081 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.699500 ms
+Campaign build 2026-12-09 23:26:26 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100
+BSP lighting: 2112 mapped surfaces, 512x1024 atlas, 271800 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Adv1Willow.unr in GState010
+MECH MAP Adv1Willow.unr state=GState010
+MECH CMD wait 1 pos=(6.65, -11.54, 23.93)
+MECH CMD tp 45.5 -11.86 -22.8 pos=(6.65, -11.86, 23.93)
+MECH CMD wait .3 pos=(45.50, -11.86, -22.80)
+MECH CMD lookat 45.521 -9.9 -27.994 pos=(45.50, -11.86, -22.80)
+MECH LOOKAT (45.52, -9.90, -27.99) yaw=179.8 pitch=6.2
+MECH CMD shot gargoyle4-from-courtyard pos=(45.50, -11.86, -22.80)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-yg6osi4j\gargoyle4-from-courtyard.png
+MECH CMD tp -8.1 -11.86 39 pos=(45.50, -11.86, -22.80)
+MECH CMD wait .3 pos=(-8.10, -11.86, 39.00)
+Mover Mover36 (Block04) reached key 1 at (-8.33, -12.19, 35.36)
+Mover Mover37 (Block04) reached key 1 at (-7.92, -10.57, 35.36)
+MECH CMD lookat -8.154 -9.9 44.703 pos=(-8.10, -11.86, 39.00)
+MECH LOOKAT (-8.15, -9.90, 44.70) yaw=-0.5 pitch=5.6
+MECH CMD shot gargoyle3-from-route pos=(-8.10, -11.86, 39.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-yg6osi4j\gargoyle3-from-route.png
+MECH CMD tp -39 -11.86 64 pos=(-8.10, -11.86, 39.00)
+MECH CMD wait .3 pos=(-39.00, -11.86, 64.00)
+MECH WAIT health=100 pos=(-39.00, -11.86, 64.00)
+MECH CMD lookat -45.473 -9.9 64.294 pos=(-39.00, -11.86, 64.00)
+MECH LOOKAT (-45.47, -9.90, 64.29) yaw=-87.4 pitch=5.0
+MECH CMD shot gargoyle2-from-route pos=(-39.00, -11.86, 64.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-yg6osi4j\gargoyle2-from-route.png
+MECH CMD tp -39 -11.86 33.5 pos=(-39.00, -11.86, 64.00)
+MECH CMD wait .3 pos=(-39.00, -11.86, 33.50)
+MECH CMD lookat -39.014 -11.0 39.014 pos=(-39.00, -12.26, 33.50)
+MECH LOOKAT (-39.01, -11.00, 39.01) yaw=-0.1 pitch=-1.4
+MECH CMD shot case-before pos=(-39.00, -12.26, 33.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-yg6osi4j\case-before.png
+MECH CMD learn 13 pos=(-39.00, -12.26, 33.50)
+MECH LEARN 13
+MECH CMD aimhold pos=(-39.00, -12.26, 33.50)
+CURSOR locked GridMover1 at (-38.99, -10.79, 30.25) -> (0.00, -0.02, 1.00)
+CURSORFX lock at (-39.01, -11.79, 39.01) rate=60
+MECH CMD wait .3 pos=(-39.00, -12.26, 33.50)
+MECH CMD aimrelease pos=(-39.00, -12.26, 33.50)
+CURSORFX hidden
+MECH CMD wait 1.5 pos=(-39.00, -12.26, 33.50)
+MECH WAIT health=100 pos=(-39.00, -12.26, 33.50)
+GridMover GridMover1 reached (-39.01, -11.79, 45.52)
+MECH CMD shot case-after pos=(-39.00, -12.26, 33.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-yg6osi4j\case-after.png
+MECH CMD wait .3 pos=(-39.00, -12.26, 33.50)
+MECH CMD stop pos=(-39.00, -12.26, 33.50)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

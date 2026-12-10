@@ -68,6 +68,7 @@ namespace Hp2.Spells
 
         private void Update()
         {
+            if (Hp2.Player.CampaignPauseMenu.DebugOpen) return;
             bool canCollect = harry && harry.enabled;
             var center = canCollect ? harry.transform.TransformPoint(harry.center) : Vector3.zero;
             for (int i = available.Count - 1; i >= 0; i--)

@@ -194,6 +194,7 @@ namespace Hp2.Spells
 
         private void Update()
         {
+            if (Hp2.Player.CampaignPauseMenu.DebugOpen) return;
             if (!player || !player.enabled || (movement && !movement.enabled)) return;
             Vector3 harry = player.transform.TransformPoint(player.center);
             for (int i = beans.Count - 1; i >= 0; i--)

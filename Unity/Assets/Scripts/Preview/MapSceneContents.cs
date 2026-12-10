@@ -57,7 +57,7 @@ namespace Hp2.Preview
         internal BspWorld Bsp { get; private set; }
         internal BspBrushSeams BrushSeams => brushSeams ??= new BspBrushSeams(Bsp, worldMaterials, lighting);
 
-        public void Build(UnrealPackage package, string stateAtLoad, string previousLevel = null)
+        public void Build(UnrealPackage package, string stateAtLoad, string previousLevel = null, string selectedStart = null)
         {
             foreach (var actor in LevelActors.InLevel(package))
                 if (package.ClassName(actor) == "DuelTrigger")
@@ -168,7 +168,7 @@ namespace Hp2.Preview
                 }
             }
 
-            if (!MapStart.TryFind(package, null, previousLevel, out var position, out var rotation))
+            if (!MapStart.TryFind(package, null, previousLevel, out var position, out var rotation, selectedStart))
                 throw new InvalidOperationException("This map has no supported player start.");
 
             var player = new GameObject("Player");

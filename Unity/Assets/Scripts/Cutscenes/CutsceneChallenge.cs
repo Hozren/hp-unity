@@ -44,6 +44,21 @@ namespace Hp2.Cutscenes
         private GUIStyle scoreStyle;
         private GUIStyle starCountStyle;
         private const float StarFadeIn = .5f, StarHold = 3f, StarFadeOut = .2f;
+        internal int DebugStarCount => collectedStars;
+        internal int DebugStarTotal => challengeStarCount;
+        internal int DebugChallengeScore => challengeScore;
+        internal bool DebugChallengeRunning => challengeActive;
+
+        internal void SetDebugChallenge(int stars, int score)
+        {
+            if (stars != collectedStars)
+            {
+                collectedStars = stars;
+                starCounterSince = Time.time;
+                starCounterUntil = Time.time + StarFadeIn + StarHold + StarFadeOut;
+            }
+            challengeScore = score;
+        }
         private float starCounterSince, starCounterUntil;
 
         internal bool ChallengeTallyInProgress => tallyPhase != TallyPhase.Idle;

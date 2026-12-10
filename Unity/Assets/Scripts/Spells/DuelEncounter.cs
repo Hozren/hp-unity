@@ -160,6 +160,11 @@ namespace Hp2.Spells
         internal void ApplyInput(bool press,bool release)
         {
             if (!Active) return;
+            if (!PlayerSpellEnabled(SelectedSpell))
+            {
+                CancelPlayerCharge();
+                return;
+            }
             if (press && Time.time >= playerStun)
             {
                 if(SelectedSpell!=2) Sound(SelectedSpell==1 ? "Dueling_MIM_buildup" : "spell_aim");
@@ -203,21 +208,39 @@ namespace Hp2.Spells
 
         internal void SelectSpell(int index)
         {
-            if (!Active || Charge>0 || (uint)index>=3 || index==SelectedSpell) return;
+            if (!Active || Charge>0 || (uint)index>=3 || index==SelectedSpell || !PlayerSpellEnabled(index)) return;
             SelectedSpell=index;
             Sound(index==0 ? "Dueling_switch2RIC" : index==1 ? "Dueling_switch2MIM" : "Dueling_switch2EXP");
         }
 
+        internal void CancelPlayerCharge() => charging = false;
+        private bool PlayerSpellEnabled(int index) => campaign.CanPlayerCast((byte)(25 + index), true);
+
+        private void CyclePlayerSpell()
+        {
+            for (int offset = 1; offset < 3; offset++)
+            {
+                int next = (SelectedSpell + offset) % 3;
+                if (!PlayerSpellEnabled(next)) continue;
+                SelectSpell(next);
+                return;
+            }
+        }
+
+        internal int PlayerMaxHealth => maxHealth;
+        internal void DebugLose() => Finish(false);
+
         private void Update()
         {
-            if (!Active) return;
-            if (Input.GetMouseButtonUp(1) || Input.GetKeyUp(KeyCode.Space)) SelectSpell((SelectedSpell+1)%3);
+            if (!Active || Hp2.Player.CampaignPauseMenu.BlocksGameplayInput) return;
+            if (!PlayerSpellEnabled(SelectedSpell) || Input.GetMouseButtonUp(1) || Input.GetKeyUp(KeyCode.Space))
+                CyclePlayerSpell();
             if (Input.GetKeyDown(KeyCode.Alpha1)) SelectSpell(0);
             if (Input.GetKeyDown(KeyCode.Alpha2)) SelectSpell(1);
             if (Input.GetKeyDown(KeyCode.Alpha3)) SelectSpell(2);
             Vector3 hand = visual && visual.TryWandTip(out var wandTip) ? wandTip : HarryCenter;
             Vector3 rivalHand = rivalWand ? rivalWand.position-rivalWand.up*(20f*Unit) : rival.position+rival.forward*radius;
-            SetGlow(ref playerGlow,ref glowChoice,SelectedSpell,hand,Charge);
+            SetGlow(ref playerGlow,ref glowChoice,PlayerSpellEnabled(SelectedSpell) ? SelectedSpell : -1,hand,Charge);
             SetGlow(ref opponentGlow,ref opponentGlowChoice,action==OpponentAction.Hit || action==OpponentAction.Reflect ? -1 : rivalSpell,
                 rivalHand,Mathf.Clamp01((Time.time-rivalStarted)/chargeTime));
             if (playerShieldFx)
@@ -396,6 +419,7 @@ namespace Hp2.Spells
             }
             if(targetHarry)
             {
+                if (campaign.DebugInvulnerable) return;
                 if(difficulty>(ric ? 0 : 1)) delta*=difficulty+1;
                 campaign.Health=Mathf.Max(0,campaign.Health-delta);
                 playerStun=Time.time+(ric ? 1+intellect : 2+2*intellect);

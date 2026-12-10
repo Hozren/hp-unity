@@ -59,16 +59,16 @@ namespace Hp2.Player
         private FullScreenMode screenMode;
         private Display previousDisplay;
         private float confirmUntil;
-        private float soundGain;
-        public static float MusicGain { get; private set; } = 1f;
-        public static float MouseGain { get; private set; } = 1f;
-        public static bool InvertMouse { get; private set; }
+        public static float MusicGain => PlayerSettings.MusicGain;
+        public static float MouseGain => PlayerSettings.MouseGain;
+        public static bool InvertMouse => PlayerSettings.InvertMouse;
 
         public void Initialize(string data, Action<int> start, Action<int> load)
         {
             startGame = start;
             loadGame = load;
             PlayerSettings.Load(data);
+            ApplyStartupDisplay();
             ReadText(Path.Combine(data, "System", "HPMenu.rus"));
             ReadText(Path.Combine(data, "System", "Startup.rus"));
             Texture2D Image(string name) => Resources.Load<Texture2D>("FrontEnd/" + name);
@@ -85,12 +85,21 @@ namespace Hp2.Player
             speaker = gameObject.AddComponent<AudioSource>();
             speaker.playOnAwake = false;
             speaker.ignoreListenerPause = true;
-            soundGain = PlayerPrefs.GetFloat("HP2.Sound", 1f);
-            MusicGain = PlayerPrefs.GetFloat("HP2.Music", 1f);
-            MouseGain = PlayerPrefs.GetFloat("HP2.MouseGain", 1f);
-            InvertMouse = PlayerPrefs.GetInt("HP2.InvertMouse", 0) != 0;
-            AudioListener.volume = soundGain;
+            AudioListener.volume = PlayerSettings.SoundGain;
             ResetPage();
+        }
+
+        private static void ApplyStartupDisplay()
+        {
+            if (Application.isEditor || Application.isBatchMode) return;
+            string[] args = Environment.GetCommandLineArgs();
+            var current = Display.Current;
+            var mode = Array.IndexOf(args, "-screen-fullscreen") >= 0 || Array.IndexOf(args, "-window-mode") >= 0
+                ? current.Mode : PlayerSettings.LoadDisplayMode();
+            var size = PlayerSettings.LoadDisplaySize(mode, current.Size);
+            if (Array.IndexOf(args, "-screen-width") >= 0) size.x = current.Size.x;
+            if (Array.IndexOf(args, "-screen-height") >= 0) size.y = current.Size.y;
+            if (size != current.Size || mode != current.Mode) new Display { Size = size, Mode = mode }.Apply();
         }
 
         private void ReadText(string file)
@@ -269,6 +278,13 @@ namespace Hp2.Player
             Go(Page.Video, "screen-mode");
         }
 
+        private void KeepVideo()
+        {
+            var applied = Display.Current;
+            if (PlayerSettings.SaveDisplay(applied.Size, applied.Mode)) ShowVideo("screen-mode");
+            else CancelVideo();
+        }
+
         private void Update()
         {
             if (page == Page.ConfirmVideo && Time.realtimeSinceStartup >= confirmUntil) CancelVideo();
@@ -435,7 +451,7 @@ namespace Hp2.Player
         {
             Heading(Windows("ConfigVideo", "Title"));
             GUI.Label(new Rect(82, 226, 190, 40), "Режим экрана", label);
-            DisplayMode(new Rect(267, 226, 158, 40), "screen-mode", "Полноэкранный", FullScreenMode.FullScreenWindow);
+            DisplayMode(new Rect(267, 226, 158, 40), "screen-mode", "Полноэкранный", PlayerSettings.FullscreenMode);
             DisplayMode(new Rect(433, 226, 97, 40), "window-mode", "Оконный", FullScreenMode.Windowed);
             GUI.Label(new Rect(82, 285, 206, 40), Windows("ConfigVideo", "Resolution"), label);
             Button(new Rect(293, 285, 41, 40), "previous-size", "‹",
@@ -463,24 +479,20 @@ namespace Hp2.Player
             Heading("Сохранить параметры экрана?");
             int seconds = Mathf.Max(0, Mathf.CeilToInt(confirmUntil - Time.realtimeSinceStartup));
             GUI.Label(new Rect(125, 227, 350, 54), $"Возврат к прежним параметрам через {seconds} с", centered);
-            Row(310, "keep", "Сохранить", () => ShowVideo("screen-mode"));
+            Row(310, "keep", "Сохранить", KeepVideo);
             Back(CancelVideo);
         }
 
         private void DrawSound()
         {
             Heading(Windows("ConfigSound", "Title"));
-            Slider(238, "sound", Windows("ConfigSound", "SoundVolume"), soundGain, 0f, 1f, .01f, Percent, value =>
+            Slider(238, "sound", Windows("ConfigSound", "SoundVolume"), PlayerSettings.SoundGain, 0f, 1f, .01f, Percent, value =>
             {
-                soundGain = value;
-                AudioListener.volume = value;
-                Store("Sound", value);
+                PlayerSettings.SetSoundGain(value);
+                AudioListener.volume = PlayerSettings.SoundGain;
             });
-            Slider(307, "music", Windows("ConfigSound", "MusicVolume"), MusicGain, 0f, 1f, .01f, Percent, value =>
-            {
-                MusicGain = value;
-                Store("Music", value);
-            });
+            Slider(307, "music", Windows("ConfigSound", "MusicVolume"), MusicGain, 0f, 1f, .01f, Percent,
+                PlayerSettings.SetMusicGain);
             Back(() => Go(Page.Options));
         }
 
@@ -488,9 +500,8 @@ namespace Hp2.Player
         {
             Heading(T("Options_0012"));
             Slider(216, "sensitivity", T("Options_0013"), MouseGain, .2f, 2f, .1f,
-                value => value.ToString("0.0", Russian) + "×",
-                value => SetMouseOptions(value, InvertMouse));
-            Toggle(275, "invert", T("Options_0035"), InvertMouse, value => SetMouseOptions(MouseGain, value));
+                value => value.ToString("0.0", Russian) + "×", PlayerSettings.SetMouseGain);
+            Toggle(275, "invert", T("Options_0035"), InvertMouse, PlayerSettings.SetInvertMouse);
             Toggle(329, "crosshair", "Прицел", PlayerSettings.Crosshair, PlayerSettings.SetCrosshair);
             Toggle(383, "auto-aim", "Автоприцеливание", PlayerSettings.AutoAim, PlayerSettings.SetAutoAim);
             Back(() => BackFromSettings(Page.Options));
@@ -591,7 +602,8 @@ namespace Hp2.Player
                     Back(ResetPage);
                     break;
             }
-            if (!string.IsNullOrEmpty(error)) GUI.Box(new Rect(197, 542, 363, 42), error);
+            string notice = string.IsNullOrEmpty(error) ? PlayerSettings.SaveError : error;
+            if (!string.IsNullOrEmpty(notice)) GUI.Box(new Rect(197, 542, 363, 42), notice);
             GUI.matrix = previous;
 
             int selected = controls.FindIndex(c => c.Id == focus);
@@ -654,22 +666,6 @@ namespace Hp2.Player
                 best = cost;
                 focus = candidate.Id;
             }
-        }
-
-        internal static void SetMouseOptions(float gain, bool invert)
-        {
-            if (gain == MouseGain && invert == InvertMouse) return;
-            MouseGain = gain;
-            InvertMouse = invert;
-            PlayerPrefs.SetFloat("HP2.MouseGain", gain);
-            PlayerPrefs.SetInt("HP2.InvertMouse", invert ? 1 : 0);
-            PlayerPrefs.Save();
-        }
-
-        private static void Store(string key, float value)
-        {
-            PlayerPrefs.SetFloat("HP2." + key, value);
-            PlayerPrefs.Save();
         }
     }
 }

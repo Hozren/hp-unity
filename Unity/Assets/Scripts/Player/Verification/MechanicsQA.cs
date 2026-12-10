@@ -25,6 +25,8 @@ public class MechanicsQA : MonoBehaviour
     private static string cmd;
     private static float since, lastHealthLog;
     private static bool savedChallengeTally;
+    private static int fixedTimeFrames;
+    private static float previousCaptureStep;
     private static BindingFlags bf = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
     private static string castPrefix;
     private static List<string> castNames = new List<string>();
@@ -48,7 +50,11 @@ public class MechanicsQA : MonoBehaviour
         }
     }
 
-    private void Update() => Tick();
+    private void Update()
+    {
+        if (fixedTimeFrames > 0 && --fixedTimeFrames == 0) Time.captureDeltaTime = previousCaptureStep;
+        Tick();
+    }
 
     private static void Attach()
     {
@@ -121,6 +127,17 @@ public class MechanicsQA : MonoBehaviour
         var words = text.Split(' ');
         switch (words[0])
         {
+            case "capturestep":
+            {
+                float step = float.Parse(words[1]);
+                int frames = int.Parse(words[2]);
+                if (!float.IsFinite(step)) throw new ArgumentException("capturestep requires a finite frame duration");
+                if (fixedTimeFrames == 0) previousCaptureStep = Time.captureDeltaTime;
+                Time.captureDeltaTime = Mathf.Clamp(step, .001f, .5f);
+                fixedTimeFrames = Mathf.Clamp(frames, 1, 12);
+                cmd = null;
+                return false;
+            }
             case "tp":
                 body.enabled = false;
                 h.transform.position = new Vector3(float.Parse(words[1]), float.Parse(words[2]), float.Parse(words[3]));
@@ -160,6 +177,10 @@ public class MechanicsQA : MonoBehaviour
                 return false;
             case "health":
                 Debug.Log("MECH HEALTH " + m.State.Health);
+                cmd = null;
+                return false;
+            case "hurt":
+                MapSavePoints.Current?.Hurt(int.Parse(words[1]));
                 cmd = null;
                 return false;
             case "save":
@@ -315,8 +336,13 @@ public class MechanicsQA : MonoBehaviour
                 return false;
             case "gnomes":
                 foreach (var gnome in FindObjectsByType<GnomeAI>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-                    Debug.Log("MECH GNOME " + gnome.name + " pos=" + gnome.transform.position.ToString("F2") +
-                        " dist=" + Vector3.Distance(gnome.transform.position, h.transform.position).ToString("F2"));
+                    gnome.ReportForVerification();
+                cmd = null;
+                return false;
+            case "gnomeview":
+                var subject = FindObjectsByType<GnomeAI>(FindObjectsSortMode.None)
+                    .FirstOrDefault(gnome => gnome.name.Equals(words[1], StringComparison.OrdinalIgnoreCase));
+                if (subject) LookAt(subject.transform.position);
                 cmd = null;
                 return false;
             case "pixies":

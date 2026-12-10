@@ -71,6 +71,7 @@ namespace Hp2.Spells
 
         private void Update()
         {
+            if (Hp2.Player.CampaignPauseMenu.DebugOpen) return;
             if (flight && flight.Busy) return;
             if (idleYawRate != 0f) transform.Rotate(Vector3.up, idleYawRate * Time.deltaTime, Space.World);
             if (!player || !player.enabled) return;

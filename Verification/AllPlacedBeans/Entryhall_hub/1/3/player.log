@@ -1,0 +1,102 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.076 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+UnloadTime: 0.484200 ms
+Campaign build 2026-12-09 01:39:15 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+BSP lighting: 6035 mapped surfaces, 1024x512 atlas, 245555 shadow bytes
+MOUNT limit=2.4511
+Spongify pads loaded: 2, destinations 2
+HOUSEPNTS Grifpnt house=0 center=(-25.603, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS SlythPnt house=3 center=(-30.074, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS HuffPnt house=2 center=(-21.133, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+HOUSEPNTS RavePnt house=1 center=(-34.544, -0.610, -65.837) normal=(0.000, 0.000, 1.000) height=1.626
+Loaded campaign slot 6: Entryhall_hub.unr
+Diffindo obstacles loaded: 4
+MECH MAP Entryhall_hub.unr state=GState000
+MECH CMD beans pos=(-6.88, 0.52, -58.54)
+MECH BEANS 0
+MECH CMD lookat -8.88245 0.01520 -58.53743 pos=(-6.88, 0.52, -58.54)
+MECH LOOKAT (-8.88, 0.02, -58.54) yaw=-90.0 pitch=-43.5
+MECH CMD shot first-before pos=(-6.88, 0.51, -58.54)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-placed-beans-lmtgu197\first-before.png
+MECH CMD tp -8.882449 0.195199 -58.537425 pos=(-6.88, 0.51, -58.54)
+MECH CMD wait .075 pos=(-8.88, 0.20, -58.54)
+Pickup flight Entryhall_hub/Jellybean70 destination=2 elapsed=0.333 displacement=0.000
+Collected Entryhall_hub/Jellybean70, beans=1
+MECH CMD shot first-flight pos=(-8.88, 0.04, -58.54)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-all-placed-beans-lmtgu197\first-flight.png
+MECH CMD tp -8.884526 -1.451761 -58.559266 pos=(-8.88, 0.04, -58.54)
+MECH CMD wait .075 pos=(-8.88, -1.45, -58.56)
+MECH CMD tp -8.880231 -3.056656 -58.528409 pos=(-8.88, -1.72, -58.56)
+MECH CMD wait .075 pos=(-8.88, -3.06, -58.53)
+Pickup HUD wall handoff Jellybean71
+MECH CMD tp -8.882309 -4.703615 -58.550249 pos=(-8.88, -3.45, -58.53)
+MECH CMD wait .075 pos=(-8.88, -4.70, -58.55)
+Pickup flight Entryhall_hub/Jellybean71 destination=2 elapsed=0.250 displacement=4.244
+Collected Entryhall_hub/Jellybean71, beans=2
+Pickup HUD wall handoff Jellybean72
+MECH CMD tp -8.863046 -6.331930 -58.515455 pos=(-8.88, -5.23, -58.55)
+MECH CMD wait .075 pos=(-8.86, -6.33, -58.52)
+Pickup flight Entryhall_hub/Jellybean72 destination=2 elapsed=0.250 displacement=4.244
+Collected Entryhall_hub/Jellybean72, beans=3
+Pickup HUD wall handoff Jellybean73
+MECH CMD tp -8.865123 -7.978884 -58.537295 pos=(-8.86, -6.99, -58.52)
+MECH CMD wait .075 pos=(-8.87, -7.98, -58.54)
+Pickup flight Entryhall_hub/Jellybean73 destination=2 elapsed=0.250 displacement=4.244
+Collected Entryhall_hub/Jellybean73, beans=4
+Pickup HUD wall handoff Jellybean74
+MECH CMD tp -18.694400 -1.039200 -34.950400 pos=(-8.87, -8.77, -58.54)
+MECH CMD wait .075 pos=(-18.69, -1.04, -34.95)
+Pickup flight Entryhall_hub/Jellybean74 destination=2 elapsed=0.267 displacement=4.911
+Collected Entryhall_hub/Jellybean74, beans=5
+Pickup HUD wall handoff Jellybean75
+Pickup flight Entryhall_hub/Jellybean75 destination=2 elapsed=0.250 displacement=4.869
+Collected Entryhall_hub/Jellybean75, beans=6
+MECH CMD tp -21.151205 -1.039200 -37.371936 pos=(-18.69, -0.48, -34.95)
+MECH CMD wait .075 pos=(-21.15, -1.04, -37.37)
+Pickup HUD wall handoff Jellybean79
+MECH CMD tp -18.636724 -1.039200 -40.115303 pos=(-21.15, -0.48, -37.37)
+MECH CMD wait .075 pos=(-18.64, -1.04, -40.12)
+Pickup flight Entryhall_hub/Jellybean78 destination=2 elapsed=0.250 displacement=4.244
+Collected Entryhall_hub/Jellybean78, beans=7
+Pickup HUD wall handoff Jellybean80
+MECH CMD wait .6 pos=(-18.64, -0.48, -40.12)
+Pickup flight Entryhall_hub/Jellybean79 destination=2 elapsed=0.267 displacement=4.229
+Collected Entryhall_hub/Jellybean79, beans=8
+Pickup flight Entryhall_hub/Jellybean80 destination=2 elapsed=0.267 displacement=4.234
+Collected Entryhall_hub/Jellybean80, beans=9
+MECH WAIT health=100 pos=(-18.64, -0.48, -40.12)
+MECH CMD beans pos=(-18.64, -0.48, -40.12)
+MECH BEANS 9
+MECH CMD stop pos=(-18.64, -0.48, -40.12)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

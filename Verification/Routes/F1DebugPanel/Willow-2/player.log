@@ -1,0 +1,77 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.066 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+
+<RI> Input initialized.
+
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.421300 ms
+Campaign build 2026-12-10 01:03:43 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90
+BSP lighting: 2112 mapped surfaces, 512x1024 atlas, 271800 shadow bytes
+MOUNT limit=2.4511
+Opened campaign map Adv1Willow.unr in GState010
+MECH MAP Adv1Willow.unr state=GState010
+MECH CMD wait .5 pos=(6.65, -11.92, 23.93)
+MECH WAIT health=100 pos=(6.65, -11.92, 23.93)
+MECH CMD tp -4.2 -11.86 10 pos=(6.65, -11.92, 23.93)
+MECH CMD wait .4 pos=(-8.78, -11.94, 18.74)
+MECH WAIT health=100 pos=(-8.78, -11.94, 18.74)
+MECH CMD trigger SaveRon pos=(-8.78, -11.94, 18.74)
+MECH TRIGGER SaveRon
+MECH CMD lookat -3.854 -7.313 4.599 pos=(-8.78, -11.94, 18.74)
+MECH LOOKAT (-3.85, -7.31, 4.60) yaw=160.8 pitch=12.2
+Campaign debug applied 1 changes on Adv1Willow
+MECH CMD aimhold pos=(-8.78, -11.94, 18.74)
+CURSOR free at (-9.60, -11.07, 21.08) -> (0.32, 0.21, -0.92)
+CURSORFX seek at (-3.85, -7.31, 4.60) rate=20
+MECH CMD wait .4 pos=(-8.78, -11.94, 18.74)
+MECH CMD shot no-lock pos=(-8.78, -11.94, 18.74)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\Routes\F1DebugPanel\Willow-2\no-lock.png
+MECH CMD aimrelease pos=(-8.78, -11.94, 18.74)
+CURSORFX hidden
+MECH CMD wait .6 pos=(-8.78, -11.94, 18.74)
+MECH CMD health pos=(-8.78, -11.94, 18.74)
+MECH HEALTH 100
+Campaign debug applied 1 changes on Adv1Willow
+MECH CMD aimhold pos=(-8.78, -11.94, 18.74)
+CURSOR locked spellTrigger2 at (-9.60, -11.07, 21.08) -> (0.32, 0.21, -0.92)
+CURSORFX lock at (-3.85, -7.31, 4.60) rate=60
+MECH CMD wait .35 pos=(-8.78, -11.94, 18.74)
+MECH WAIT health=100 pos=(-8.78, -11.94, 18.74)
+MECH CMD shot lock pos=(-8.78, -11.94, 18.74)
+MECH SHOT D:\repos\hp_claude\hp2_campaign\Verification\Routes\F1DebugPanel\Willow-2\lock.png
+MECH CMD aimrelease pos=(-8.78, -11.94, 18.74)
+CURSORFX hidden
+MECH CMD wait 1.5 pos=(-8.78, -11.94, 18.74)
+Played map sound RootCreakSound (Root_up_creak1)
+Campaign objective
+Played map sound WillowReleaseAngliaSound (WWillow_releases_Anglia)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

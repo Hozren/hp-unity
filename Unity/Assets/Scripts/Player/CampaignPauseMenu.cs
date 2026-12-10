@@ -71,12 +71,12 @@ namespace Hp2.Player
                 sky = BeanRoomTimer.ReadIcon(game, gameTextures, "FEBack", masked: false);
                 if (SystemInfo.SupportsTextureFormat(TextureFormat.DXT5))
                 {
-                    header = ReadFrame(game, gameTextures, "FETop");
-                    headerLeft = ReadFrame(game, gameTextures, "FETLeft");
-                    headerRight = ReadFrame(game, gameTextures, "FETRight");
-                    footer = ReadFrame(game, gameTextures, "FEBottom");
-                    footerLeft = ReadFrame(game, gameTextures, "FEBLeft");
-                    footerRight = ReadFrame(game, gameTextures, "FEBRight");
+                    header = BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FETop");
+                    headerLeft = BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FETLeft");
+                    headerRight = BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FETRight");
+                    footer = BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FEBottom");
+                    footerLeft = BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FEBLeft");
+                    footerRight = BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FEBRight");
                 }
                 if (!sky)
                 {
@@ -97,22 +97,6 @@ namespace Hp2.Player
                 challengeScore = Icon("HP2ChallengeScore");
             }
             catch (System.Exception error) { Debug.LogWarning("Pause menu textures: " + error.Message); }
-        }
-
-        private static Texture2D ReadFrame(UnrealPackage game, SurfaceTextures decoder, string name)
-        {
-            int index = System.Array.FindIndex(game.Exports, export =>
-                export.Name == name && game.ClassName(export) == "Texture");
-            if (index < 0) return null;
-            var (width, height, blocks) = decoder.ReadDxt5(index + 1);
-            var texture = new Texture2D(width, height, TextureFormat.DXT5, false)
-            {
-                name = name,
-                wrapMode = TextureWrapMode.Clamp
-            };
-            texture.LoadRawTextureData(blocks);
-            texture.Apply(false, true);
-            return texture;
         }
 
         private void Update()

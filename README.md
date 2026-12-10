@@ -46,9 +46,9 @@ WASD перемещает контроллер, пробел отвечает з
 Workflow [Build campaign](.github/workflows/build.yml) запускается на `main` и вручную. Он собирает Windows x64 и WebGL с версией Unity из `Unity/ProjectSettings/ProjectVersion.txt`.
 
 - Скачайте артефакт `Campaign-Windows-x64`, извлеките `Campaign-Windows-x64.7z` целиком и запустите `Campaign.exe`. Архив LZMA2 содержит игровые данные.
-- WebGL публикуется [на GitHub Pages](https://hozren.github.io/hp-unity/) напрямую из артефакта `github-pages`. Плеер сжат Brotli, игровые пакеты сжаты в ZIP и распаковываются в браузере при запуске. Музыка загружается по мере воспроизведения.
+- WebGL публикуется [на GitHub Pages](https://hozren.github.io/hp-unity/) напрямую из артефакта `github-pages`. Плеер сжат Brotli, игровые пакеты сжаты в ZIP и распаковываются в браузере при запуске. Музыка кодируется в MP3 и загружается по мере воспроизведения.
 
-Для облачных сборок добавьте секреты `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD` или настройте активацию через `UNITY_SERIAL` по инструкции [GameCI](https://game.ci/docs/github/activation/). Ручной запуск с `local_runner` использует Windows-раннер с меткой `hp2-unity`, активированной Unity, Windows и Web Build Support, PowerShell 7 и 7-Zip.
+Для облачных сборок настройте секреты Unity по инструкции [GameCI](https://game.ci/docs/github/activation/). Ручной запуск с `local_runner` использует Windows-раннер с меткой `hp2-unity`, активированной Unity, Windows и Web Build Support, PowerShell 7, 7-Zip и FFmpeg.
 
 ## Последняя сборка и состояние прохождений
 

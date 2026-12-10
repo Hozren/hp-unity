@@ -195,12 +195,13 @@ namespace Hp2.Player
             Application.streamingAssetsPath + "/CampaignData/" + relative;
 #endif
 
-        internal static string MusicUrl(string file)
+        internal static UnityWebRequest RequestMusic(string file)
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
-            return WebDataUrl("Music/" + Uri.EscapeDataString(Path.GetFileName(file)));
+            string name = Path.GetFileNameWithoutExtension(file) + ".mp3";
+            return UnityWebRequestMultimedia.GetAudioClip(WebDataUrl("Music/" + Uri.EscapeDataString(name)), AudioType.MPEG);
 #else
-            return new Uri(Path.GetFullPath(file)).AbsoluteUri;
+            return UnityWebRequestMultimedia.GetAudioClip(new Uri(Path.GetFullPath(file)).AbsoluteUri, AudioType.OGGVORBIS);
 #endif
         }
 
@@ -388,7 +389,7 @@ namespace Hp2.Player
             menuMusic.playOnAwake = false;
             menuMusic.loop = true;
             menuMusic.ignoreListenerVolume = true;
-            using (var request = UnityWebRequestMultimedia.GetAudioClip(MusicUrl(file), AudioType.OGGVORBIS))
+            using (var request = RequestMusic(file))
             {
                 yield return request.SendWebRequest();
                 if (request.result != UnityWebRequest.Result.Success)

@@ -30,9 +30,7 @@ namespace Hp2.Player
         internal static void Load(string gameData)
         {
             if (Loaded) return;
-            string config = CampaignPlayer.Option("--config-dir") ?? Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Harry Potter II");
-            config = Path.GetFullPath(config);
+            string config = ConfigDirectory();
             string system = Path.Combine(gameData ?? "", "System");
             game = new GameIni(Path.Combine(config, "Game.ini"), Path.Combine(system, "Default.ini"));
             user = new GameIni(Path.Combine(config, "User.ini"), Path.Combine(system, "DefUser.ini"));
@@ -53,6 +51,16 @@ namespace Hp2.Player
                 $"bMoveWhileCasting={MoveWhileCasting}");
             Debug.Log(FormattableString.Invariant(
                 $"INI settings: sound={SoundGain:0.##} music={MusicGain:0.##} sensitivity={MouseGain:0.##} invert={InvertMouse} fov={FieldOfView:0.##}"));
+        }
+
+        internal static string ConfigDirectory()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return Application.persistentDataPath;
+#else
+            return Path.GetFullPath(CampaignPlayer.Option("--config-dir") ?? Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Harry Potter II"));
+#endif
         }
 
         internal static FullScreenMode FullscreenMode => Flag(game, WindowsClient, "BorderlessFullscreen", true)

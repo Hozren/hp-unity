@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.IO.Compression;
 using System.Collections;
 using Hp2.Packages;
 using Hp2.Cutscenes;
@@ -53,9 +54,20 @@ namespace Hp2.Player
             menuCamera = gameObject.AddComponent<Camera>();
             menuCamera.clearFlags = CameraClearFlags.SolidColor;
             menuCamera.backgroundColor = Color.black;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            StartCoroutine(StartWeb());
+#else
+            Initialize();
+#endif
+        }
+
+        private void Initialize()
+        {
             try
             {
+#if !UNITY_WEBGL || UNITY_EDITOR
                 folder = Option("--game-data") ?? FindGameData();
+#endif
                 Scan();
                 menuListener = gameObject.AddComponent<AudioListener>();
                 frontEnd = gameObject.AddComponent<CampaignFrontEnd>();
@@ -121,6 +133,75 @@ namespace Hp2.Player
                 if (Array.IndexOf(Environment.GetCommandLineArgs(), "--capture-frame") >= 0)
                     Application.Quit(1);
             }
+        }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        private IEnumerator StartWeb()
+        {
+            folder = "/hp2/GameData";
+            yield return LoadWebData();
+            if (message == null) Initialize();
+        }
+
+        private IEnumerator LoadWebData()
+        {
+            message = "Загрузка данных игры…";
+            string[] archives;
+            using (var manifest = UnityWebRequest.Get(WebDataUrl("archives.txt")))
+            {
+                yield return manifest.SendWebRequest();
+                if (manifest.result != UnityWebRequest.Result.Success)
+                {
+                    Report(new IOException(manifest.error));
+                    yield break;
+                }
+                archives = manifest.downloadHandler.text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            }
+            for (int i = 0; i < archives.Length; i++)
+            {
+                message = $"Загрузка данных игры… {i + 1}/{archives.Length}";
+                using var request = UnityWebRequest.Get(WebDataUrl(archives[i]));
+                yield return request.SendWebRequest();
+                if (request.result != UnityWebRequest.Result.Success)
+                {
+                    Report(new IOException(archives[i] + ": " + request.error));
+                    yield break;
+                }
+                try
+                {
+                    using var contents = new MemoryStream(request.downloadHandler.data, false);
+                    using var archive = new ZipArchive(contents, ZipArchiveMode.Read);
+                    foreach (var entry in archive.Entries)
+                    {
+                        string path = Path.GetFullPath(Path.Combine(folder, entry.FullName));
+                        if (!path.StartsWith(folder + "/", StringComparison.Ordinal))
+                            throw new InvalidDataException("Invalid campaign data path: " + entry.FullName);
+                        Directory.CreateDirectory(Path.GetDirectoryName(path));
+                        using var input = entry.Open();
+                        using var output = File.Open(path, FileMode.Append);
+                        input.CopyTo(output);
+                    }
+                }
+                catch (Exception exception)
+                {
+                    Report(exception);
+                    yield break;
+                }
+            }
+            message = null;
+        }
+
+        private static string WebDataUrl(string relative) =>
+            Application.streamingAssetsPath + "/CampaignData/" + relative;
+#endif
+
+        internal static string MusicUrl(string file)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return WebDataUrl("Music/" + Uri.EscapeDataString(Path.GetFileName(file)));
+#else
+            return new Uri(Path.GetFullPath(file)).AbsoluteUri;
+#endif
         }
 
         private static float OpeningCaptureDelay()
@@ -307,7 +388,7 @@ namespace Hp2.Player
             menuMusic.playOnAwake = false;
             menuMusic.loop = true;
             menuMusic.ignoreListenerVolume = true;
-            using (var request = UnityWebRequestMultimedia.GetAudioClip(new Uri(Path.GetFullPath(file)).AbsoluteUri, AudioType.OGGVORBIS))
+            using (var request = UnityWebRequestMultimedia.GetAudioClip(MusicUrl(file), AudioType.OGGVORBIS))
             {
                 yield return request.SendWebRequest();
                 if (request.result != UnityWebRequest.Result.Success)
@@ -404,6 +485,10 @@ namespace Hp2.Player
 
         private void OnGUI()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (!frontEnd && !string.IsNullOrEmpty(message))
+                GUI.Label(new Rect(20, 20, Screen.width - 40, 40), message);
+#endif
             if (debugOpen) debugPanel.Draw();
             else if (!active && frontEnd) frontEnd.Draw(message);
         }

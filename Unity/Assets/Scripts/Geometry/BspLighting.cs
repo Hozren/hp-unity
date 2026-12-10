@@ -66,12 +66,17 @@ namespace Hp2.Geometry
             int height = Mathf.NextPowerOfTwo(y + row);
             var pixels = new Color32[width * height];
             pixels[0] = new Color32(128, 128, 128, 255);
-            Parallel.ForEach(ordered, index =>
+            void BakeTile(int index)
             {
                 int zone = zones[index];
                 Bake(index, bsp.Surfaces[surfaces[index]], (uint)zone < ambient.Length ? ambient[zone] : Color.black,
                      actors, levelProperties.LevelBrightness, pixels, width);
-            });
+            }
+#if UNITY_WEBGL && !UNITY_EDITOR
+            foreach (int index in ordered) BakeTile(index);
+#else
+            Parallel.ForEach(ordered, BakeTile);
+#endif
             atlas = new Texture2D(width, height, TextureFormat.RGBA32, false, true)
                 { name = "BSP lightmap", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
             atlas.SetPixels32(pixels);

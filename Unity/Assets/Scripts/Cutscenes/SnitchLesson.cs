@@ -272,13 +272,15 @@ namespace Hp2.Cutscenes
             }
             else if (phase == Phase.Pursuit && !walking.ReplayInput)
             {
-                if (Cursor.lockState == CursorLockMode.Locked)
+                if (Hp2.Player.CampaignPauseMenu.BlocksGameplayInput) return;
+                if (PreviewMovement.UpdateMouseCapture())
                 {
                     float gain = Hp2.Player.CampaignFrontEnd.MouseGain;
                     offset.x += Input.GetAxisRaw("Mouse X") * gain * horizontalRange;
                     offset.y += Input.GetAxisRaw("Mouse Y") * gain * verticalRange * (Hp2.Player.CampaignFrontEnd.InvertMouse ? -1 : 1);
                 }
-                if (league != null && Time.time >= nextPenalty && Input.GetKeyDown(KeyCode.Q) &&
+                if (league != null && Time.time >= nextPenalty &&
+                    (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Q)) &&
                     league.DrinkWiggenwell(flyingHealth, out int restored))
                 {
                     flyingHealth = restored;
@@ -286,7 +288,8 @@ namespace Hp2.Cutscenes
                     Debug.Log($"Wiggenwell restored flight health to {restored}, {league.WiggenwellPotions} potions left");
                 }
                 ApplyFlight(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")),
-                    Input.GetKeyDown(KeyCode.LeftControl) || Input.GetKeyDown(KeyCode.RightControl) || Input.GetMouseButtonDown(0), Time.deltaTime);
+                    Input.GetKeyDown(KeyCode.LeftControl) || Input.GetKeyDown(KeyCode.RightControl) ||
+                    Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1), Time.deltaTime);
             }
             else if (phase == Phase.Caught)
             {
@@ -566,6 +569,7 @@ namespace Hp2.Cutscenes
                 catcher = null;
                 catchingHand = null;
             }
+            if (phase != Phase.Idle) Cursor.lockState = CursorLockMode.None;
             phase = Phase.Idle;
             resultPending = false;
             if (snitch != null)
@@ -582,6 +586,7 @@ namespace Hp2.Cutscenes
             string completed = league != null ? (finalMatch ? rules.LeagueFinalEnd : rules.MockEndEvent) : EndEvent;
             Debug.Log((league == null ? "Snitch lesson finished: " : "Quidditch match finished: ") + completed);
             phase = Phase.Idle;
+            Cursor.lockState = CursorLockMode.None;
             snitch.Renderer.enabled = false;
             snitch.transform.localScale = snitchScale;
             if (pendingCues != null) pendingCues.Add(endCue);
@@ -620,6 +625,7 @@ namespace Hp2.Cutscenes
 
         private void OnDestroy()
         {
+            if (phase != Phase.Idle) Cursor.lockState = CursorLockMode.None;
             if (emptyHud) Destroy(emptyHud);
             if (fullHud) Destroy(fullHud);
             if (barHud) Destroy(barHud);

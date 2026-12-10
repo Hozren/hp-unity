@@ -89,6 +89,7 @@ jobs:
           if ($player.ExitCode -ne 0) { exit $player.ExitCode }
 
       - uses: actions/setup-python@v6
+        if: ${{ !inputs.local_runner && vars.USE_SELF_HOSTED_UNITY != 'true' }}
         with:
           python-version: '3.12'
 

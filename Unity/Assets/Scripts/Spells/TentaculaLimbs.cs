@@ -48,7 +48,7 @@ namespace Hp2.Spells
             public LimbAssets(UnrealPackage map, MapLightSettings settings)
             {
                 string system = Path.Combine(Path.GetDirectoryName(map.Path), "..", "System");
-                var game = UnrealPackage.Open(Path.Combine(system, "HGame.u"));
+                var game = UnrealPackage.Open(Path.Combine(system, "hgame.u"));
                 Models = UnrealPackage.Open(Path.Combine(system, "HPModels.u"));
                 new ClassModelCatalog(game, Models).TryFind("TentaculaLimb", out Mesh);
                 int target = Array.FindIndex(game.Exports, export => export.ClassIndex == 0 &&

@@ -11,10 +11,52 @@ namespace Hp2.Player.Editor
         [MenuItem("Tools/HP2/Build Windows Player")]
         public static void Windows()
         {
+            string output = Build(BuildTarget.StandaloneWindows64, "Windows", "Campaign.exe");
+            var builtAt = DateTimeOffset.Now;
+            string stamp = builtAt.ToString("yyyy-MM-dd HH:mm:ss zzz", System.Globalization.CultureInfo.InvariantCulture);
+            string data = Path.Combine(Path.GetDirectoryName(output), Path.GetFileNameWithoutExtension(output) + "_Data");
+            File.WriteAllText(Path.Combine(data, "build-time.txt"), stamp);
+            try
+            {
+                File.SetLastWriteTimeUtc(output, builtAt.UtcDateTime);
+            }
+            catch (IOException error) when ((error.HResult & 0xffff) == 32)
+            {
+                Debug.LogWarning("The running player locked the executable timestamp. The build time is recorded in build-time.txt.");
+            }
+            Debug.Log("Built Windows player " + output + " at " + stamp);
+        }
+
+        [MenuItem("Tools/HP2/Build WebGL Player")]
+        public static void Web()
+        {
+            var compression = PlayerSettings.WebGL.compressionFormat;
+            bool fallback = PlayerSettings.WebGL.decompressionFallback;
+            try
+            {
+                PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
+                PlayerSettings.WebGL.decompressionFallback = true;
+                string output = Build(BuildTarget.WebGL, "WebGL", "");
+                string index = Path.Combine(output, "index.html");
+                string html = File.ReadAllText(index);
+                const string config = "streamingAssetsUrl:";
+                if (!html.Contains(config)) throw new InvalidOperationException("WebGL template has no player configuration");
+                File.WriteAllText(index, html.Replace(config, "autoSyncPersistentDataPath: true,\n        " + config));
+            }
+            finally
+            {
+                PlayerSettings.WebGL.compressionFormat = compression;
+                PlayerSettings.WebGL.decompressionFallback = fallback;
+            }
+        }
+
+        private static string Build(BuildTarget target, string platform, string fileName)
+        {
             string campaign = Path.GetFullPath(Path.Combine(Application.dataPath, "../.."));
-            string output = Path.Combine(campaign, "Builds", "Windows", "Campaign.exe");
+            string output = Path.Combine(campaign, "Builds", platform, fileName);
             string[] args = Environment.GetCommandLineArgs();
             int index = Array.IndexOf(args, "-campaignBuildPath");
+            if (index < 0) index = Array.IndexOf(args, "-customBuildPath");
             if (index >= 0) output = Path.GetFullPath(args[index + 1]);
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             const string assets = "Assets/Scripts/Player/Resources";
@@ -32,24 +74,12 @@ namespace Hp2.Player.Editor
                 scenes = new[] { "Assets/Scripts/Preview/MapPreview.unity" },
                 locationPathName = output,
                 options = Array.IndexOf(args, "-cleanCampaignBuild") >= 0 ? BuildOptions.CleanBuildCache : BuildOptions.None,
-                target = BuildTarget.StandaloneWindows64
+                target = target
             };
             var report = BuildPipeline.BuildPlayer(options);
             if (report.summary.result != BuildResult.Succeeded)
                 throw new InvalidOperationException("Build failed: " + report.summary.result);
-            var builtAt = DateTimeOffset.Now;
-            string stamp = builtAt.ToString("yyyy-MM-dd HH:mm:ss zzz", System.Globalization.CultureInfo.InvariantCulture);
-            string data = Path.Combine(Path.GetDirectoryName(output), Path.GetFileNameWithoutExtension(output) + "_Data");
-            File.WriteAllText(Path.Combine(data, "build-time.txt"), stamp);
-            try
-            {
-                File.SetLastWriteTimeUtc(output, builtAt.UtcDateTime);
-            }
-            catch (IOException error) when ((error.HResult & 0xffff) == 32)
-            {
-                Debug.LogWarning("The running player locked the executable timestamp. The build time is recorded in build-time.txt.");
-            }
-            Debug.Log("Built Windows player " + output + " at " + stamp);
+            return output;
         }
     }
 }

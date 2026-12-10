@@ -41,6 +41,15 @@ Windows-сборка находится в `Builds/Windows/Campaign.exe`. На �
 
 WASD перемещает контроллер, пробел отвечает за прыжок. Щелчок мыши включает обзор, Escape освобождает курсор, F1 возвращает к выбору уровня. В Unity 6000.0.73f1 тот же уровень можно открыть через **Tools → HP2 → Campaign Maps → Play map preview**. Сборка вызывается через **Tools → HP2 → Build Windows Player**.
 
+## Сборки в GitHub Actions
+
+Workflow [Build campaign](.github/workflows/build.yml) запускается на `main` и вручную. Он собирает Windows x64 и WebGL с версией Unity из `Unity/ProjectSettings/ProjectVersion.txt`.
+
+- Скачайте артефакт `Campaign-Windows-x64`, извлеките `Campaign-Windows-x64.7z` целиком и запустите `Campaign.exe`. Архив LZMA2 содержит игровые данные.
+- WebGL публикуется [на GitHub Pages](https://hozren.github.io/hp-unity/) напрямую из артефакта `github-pages`. Плеер сжат Brotli, игровые пакеты сжаты в ZIP и распаковываются в браузере при запуске. Музыка загружается по мере воспроизведения.
+
+Для облачных сборок добавьте секреты `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD` или настройте активацию через `UNITY_SERIAL` по инструкции [GameCI](https://game.ci/docs/github/activation/). Ручной запуск с `local_runner` использует Windows-раннер с меткой `hp2-unity`, активированной Unity, Windows и Web Build Support, PowerShell 7 и 7-Zip.
+
 ## Последняя сборка и состояние прохождений
 
 Опубликованная Windows-сборка датирована **7 декабря 2026, 00:51:20**. Два сквозных прохождения от «Новой игры» дошли до испытания Диффиндо; переход `GState095 → GState100` подтверждён дважды на этой сборке (`confirm-Q/R`). Очки домов стоят на исходных BSP-панелях под гербами и привязаны к миру, а не к экрану; разбор оригинальных `ScriptedTexture` и шрифта — в [заметке](Builds/Verification/Notes/house-point-plaques.md). Баджи подбора перенесены в оригинальные группы HUD (`StatusGroupJellybeans`, `PotionIngr`, `PolyIngr`, `Potions`, `WizardCards`); разбор — в [заметке](Builds/Verification/Notes/pickup-badge-layout.md). Подробности по этапам, известные ограничения и ссылки на журналы собраны в [статусе проекта](STATUS.md), порядок дальнейших работ и отметки о выполнении — в [плане](PLAN.md). [Campaign.exe](Builds/Windows/Campaign.exe)

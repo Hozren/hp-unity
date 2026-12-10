@@ -1,0 +1,137 @@
+name: Build campaign
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      local_runner:
+        description: Build with an activated Unity editor on a Windows runner labeled hp2-unity
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: campaign-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build ${{ matrix.name }}
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ inputs.local_runner && 'hp2-unity' || 'ubuntu-22.04' }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            target: StandaloneWindows64
+            method: Windows
+            output: Builds/StandaloneWindows64
+          - name: WebGL
+            target: WebGL
+            method: Web
+            output: Builds/WebGL/Campaign
+    steps:
+      - uses: actions/checkout@v5
+        env:
+          GIT_LFS_SKIP_SMUDGE: '1'
+
+      - name: Fetch runtime assets from Git LFS
+        shell: pwsh
+        run: git lfs pull --include='GameData/System/HPModels.u,GameData/System/HPSounds.u' --exclude=''
+
+      - uses: game-ci/unity-builder@v4
+        if: '!inputs.local_runner'
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          projectPath: Unity
+          targetPlatform: ${{ matrix.target }}
+          buildsPath: Builds
+          buildName: Campaign
+          buildMethod: Hp2.Player.Editor.CampaignBuild.${{ matrix.method }}
+          versioning: None
+
+      - name: Build with the installed Unity editor
+        if: inputs.local_runner
+        shell: pwsh
+        env:
+          UNITY_EDITOR_PATH: ${{ vars.UNITY_EDITOR_PATH }}
+          BUILD_TARGET: ${{ matrix.target }}
+          BUILD_METHOD: Hp2.Player.Editor.CampaignBuild.${{ matrix.method }}
+          BUILD_OUTPUT: ${{ matrix.output }}
+        run: |
+          $editor = $env:UNITY_EDITOR_PATH
+          if (!$editor) {
+            $version = (Get-Content Unity/ProjectSettings/ProjectVersion.txt -TotalCount 1).Split(' ')[1]
+            $editor = Join-Path $env:ProgramFiles "Unity/Hub/Editor/$version/Editor/Unity.exe"
+          }
+          $project = (Resolve-Path Unity).Path
+          $output = Join-Path $env:GITHUB_WORKSPACE $env:BUILD_OUTPUT
+          if ($env:BUILD_TARGET -eq 'StandaloneWindows64') { $output = Join-Path $output 'Campaign.exe' }
+          $log = Join-Path $env:RUNNER_TEMP "hp2-$env:BUILD_TARGET.log"
+          $arguments = @('-batchmode', '-nographics', '-quit', '-projectPath', "`"$project`"",
+            '-buildTarget', $env:BUILD_TARGET, '-executeMethod', $env:BUILD_METHOD,
+            '-campaignBuildPath', "`"$output`"", '-logFile', "`"$log`"")
+          $player = Start-Process -FilePath $editor -ArgumentList $arguments -WindowStyle Hidden -Wait -PassThru
+          Get-Content $log -Tail 80
+          if ($player.ExitCode -ne 0) { exit $player.ExitCode }
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Package Windows player with LZMA2
+        if: matrix.target == 'StandaloneWindows64'
+        shell: pwsh
+        run: |
+          python tools/package_campaign.py windows Builds/StandaloneWindows64
+          $archiver = '7z'
+          if ($IsWindows) { $archiver = Join-Path $env:ProgramFiles '7-Zip/7z.exe' }
+          else { chmod -R u+rwX Builds/StandaloneWindows64 }
+          $archive = Join-Path $env:GITHUB_WORKSPACE 'Builds/Campaign-Windows-x64.7z'
+          Push-Location Builds/StandaloneWindows64
+          try {
+            & $archiver a -t7z -mx=9 -m0=lzma2 -mmt=2 -ms=128m $archive '*'
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            & $archiver t $archive
+          } finally { Pop-Location }
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.target == 'StandaloneWindows64'
+        with:
+          name: Campaign-Windows-x64
+          path: Builds/Campaign-Windows-x64.7z
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Package WebGL campaign data
+        if: matrix.target == 'WebGL'
+        shell: pwsh
+        run: python tools/package_campaign.py web Builds/WebGL/Campaign
+
+      - uses: actions/upload-pages-artifact@v4
+        if: matrix.target == 'WebGL'
+        with:
+          path: Builds/WebGL/Campaign
+
+  deploy:
+    name: Deploy WebGL to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: pages

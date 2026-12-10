@@ -103,7 +103,7 @@ namespace Hp2.Music
         private IEnumerator Play(Trigger target, string file, int generation)
         {
             AudioClip clip;
-            using (var request = UnityWebRequestMultimedia.GetAudioClip(new Uri(file).AbsoluteUri, AudioType.OGGVORBIS))
+            using (var request = UnityWebRequestMultimedia.GetAudioClip(Hp2.Player.CampaignPlayer.MusicUrl(file), AudioType.OGGVORBIS))
             {
                 yield return request.SendWebRequest();
                 if (target.Generation != generation) yield break;

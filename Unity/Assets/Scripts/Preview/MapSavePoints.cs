@@ -81,7 +81,7 @@ namespace Hp2.Preview
             var harry=Array.Find(game.Exports, e=>e.ClassIndex==0 && e.Name.Equals("harry",StringComparison.OrdinalIgnoreCase));
             TaggedDefaults.TryInt(game,harry,"iMinHealthAfterDeath",out node.minAfterDeath);
             string config = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(system), "DefUser.ini");
-            string documents = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Harry Potter II", "User.ini");
+            string documents = System.IO.Path.Combine(Hp2.Player.PlayerSettings.ConfigDirectory(), "User.ini");
             string userConfig = System.IO.File.Exists(documents) ? documents : config;
             string multiplier = "fDamageMultiplier_" + new[]{"Easy","Medium","Hard"}[Hp2.Spells.SpellLesson.ReadDifficulty(userConfig)];
             TaggedDefaults.TryFloat(game, harry, multiplier, out node.damageMultiplier);

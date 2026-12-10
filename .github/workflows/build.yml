@@ -21,7 +21,7 @@ jobs:
   build:
     name: Build ${{ matrix.name }}
     if: github.ref == 'refs/heads/main'
-    runs-on: ${{ inputs.local_runner && 'hp2-unity' || 'ubuntu-22.04' }}
+    runs-on: ${{ (inputs.local_runner || vars.USE_SELF_HOSTED_UNITY == 'true') && 'hp2-unity' || 'ubuntu-22.04' }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -48,7 +48,7 @@ jobs:
         run: git lfs pull --include='GameData/System/HPModels.u,GameData/System/HPSounds.u' --exclude=''
 
       - uses: game-ci/unity-builder@v4
-        if: '!inputs.local_runner'
+        if: ${{ !inputs.local_runner && vars.USE_SELF_HOSTED_UNITY != 'true' }}
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -63,7 +63,7 @@ jobs:
           versioning: None
 
       - name: Build with the installed Unity editor
-        if: inputs.local_runner
+        if: inputs.local_runner || vars.USE_SELF_HOSTED_UNITY == 'true'
         shell: pwsh
         env:
           UNITY_EDITOR_PATH: ${{ vars.UNITY_EDITOR_PATH }}
@@ -92,7 +92,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install packaging dependency
-        if: '!inputs.local_runner'
+        if: ${{ !inputs.local_runner && vars.USE_SELF_HOSTED_UNITY != 'true' }}
         env:
           PACKAGING_PACKAGE: ${{ matrix.package }}
         run: |

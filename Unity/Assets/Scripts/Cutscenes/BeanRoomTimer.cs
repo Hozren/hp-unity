@@ -131,6 +131,22 @@ namespace Hp2.Cutscenes
         internal static void DrawIcon(Rect bounds, Texture2D icon) =>
             GUI.DrawTextureWithTexCoords(bounds, icon, new Rect(0f, 1f, 1f, -1f));
 
+        internal static Texture2D ReadDxt5Icon(UnrealPackage package, SurfaceTextures decoder, string name)
+        {
+            int index = System.Array.FindIndex(package.Exports, export =>
+                export.Name == name && package.ClassName(export) == "Texture");
+            if (index < 0) return null;
+            var (width, height, blocks) = decoder.ReadDxt5(index + 1);
+            var texture = new Texture2D(width, height, TextureFormat.DXT5, false)
+            {
+                name = name,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            texture.LoadRawTextureData(blocks);
+            texture.Apply(false, true);
+            return texture;
+        }
+
         internal static Texture2D ReadIcon(UnrealPackage menu, SurfaceTextures decoder, string key,
             bool trimPadding = false, bool masked = true, string textureClass = "Texture", bool luminous = false)
         {

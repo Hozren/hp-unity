@@ -137,9 +137,9 @@ namespace Hp2.Preview
                 if (type != "Mover" && type != "LoopMover") continue;
                 var props = ActorProperties.Read(package, actor);
                 bool validKeys = props.NumKeys >= 2 && props.NumKeys <= 8 && props.KeyNum < props.NumKeys;
-                // The escape-route buttons inherit Engine.Mover's BumpOpenTimed state and dispatch their authored event.
+                // Engine.Mover defaults to BumpOpenTimed. A moving brush can activate a
+                // class-proximity trigger by entering it, even with no outgoing Event.
                 if (type == "Mover" && validKeys && string.IsNullOrEmpty(props.InitialState) &&
-                    !string.IsNullOrEmpty(props.Event) && !props.Event.Equals("None", StringComparison.OrdinalIgnoreCase) &&
                     HasKeyTravel(props))
                     props.InitialState = "BumpOpenTimed";
                 bool bump = string.Equals(props.InitialState, "BumpOpenTimed", StringComparison.OrdinalIgnoreCase);

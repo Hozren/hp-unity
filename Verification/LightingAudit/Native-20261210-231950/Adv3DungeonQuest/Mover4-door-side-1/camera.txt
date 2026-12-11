@@ -1,0 +1,22 @@
+setgstate GState060
+ghost
+behindview 0
+cam_mode 10
+set HGame.BaseCam CameraMode CM_Free
+cam_distance 0
+cam_xoffset 0
+cam_yoffset 0
+cam_zoffset 0
+cam_yaw 0
+cam_pitch 0
+set HGame.BaseCam Location (X=-2600.001,Y=-4256.001,Z=80.000)
+set HGame.BaseCam Rotation (Pitch=0,Yaw=0,Roll=0)
+set HGame.Harry bHidden true
+set HGame.Harry DrawScale 0
+set HGame.Harry BaseEyeHeight 0
+set HGame.Harry EyeHeight 0
+set HGame.Harry Location (X=-2600.001,Y=-4256.001,Z=80.000)
+set HGame.Harry Rotation (Pitch=0,Yaw=0,Roll=0)
+set HGame.Harry ViewRotation (Pitch=0,Yaw=0,Roll=0)
+set input F9 exec lighting-Adv3DungeonQuest-Mover4-s1-pose.txt
+set input F10 shot

@@ -1,0 +1,101 @@
+{
+  "map": "Adv6Goyle",
+  "attempt": 2,
+  "state": "GState115",
+  "exit": 0,
+  "folder": "D:\\repos\\hp_claude\\hp2_campaign\\Verification\\LightingAudit\\Doors-20261210-231950\\Side-1\\Adv6Goyle\\GState115\\pass-2",
+  "planned_panels": 2,
+  "planned_attachments": 0,
+  "planned_unresolved": 0,
+  "build": "2026-12-10 23:19:50 +01:00",
+  "attachments": [],
+  "panels": [
+    {
+      "mover": "Mover14",
+      "review": "door_leaf_contact",
+      "status": "mesh_observed_only",
+      "screenshot": "Mover14-closed.png",
+      "openScreenshot": "Mover14-open.png",
+      "sightCollider": "Mover14",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "TBdoor",
+        "Bubing_Wood_3"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "1903",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    },
+    {
+      "mover": "Mover15",
+      "review": "door_leaf_contact",
+      "status": "mesh_observed_only",
+      "screenshot": "Mover15-closed.png",
+      "openScreenshot": "Mover15-open.png",
+      "sightCollider": "Mover15",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "brownExterior_BG",
+        "OldWoodBeam",
+        "wooddoor_3_BG"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "2195",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

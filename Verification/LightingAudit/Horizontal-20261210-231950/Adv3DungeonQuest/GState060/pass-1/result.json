@@ -1,0 +1,159 @@
+{
+  "map": "Adv3DungeonQuest",
+  "attempt": 1,
+  "state": "GState060",
+  "exit": 0,
+  "folder": "D:\\repos\\hp_claude\\hp2_campaign\\Verification\\LightingAudit\\Horizontal-20261210-231950\\Adv3DungeonQuest\\GState060\\pass-1",
+  "planned_panels": 2,
+  "planned_attachments": 0,
+  "planned_unresolved": 0,
+  "build": "2026-12-10 23:19:50 +01:00",
+  "attachments": [],
+  "panels": [
+    {
+      "mover": "Mover55",
+      "review": "horizontal_same_texture",
+      "status": "mesh_observed_only",
+      "screenshot": "Mover55-closed.png",
+      "openScreenshot": "Mover55-open.png",
+      "sightCollider": "Adv3DungeonQuest",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "StainWoodFloor_DQ",
+        "HHut_Inside_Floor",
+        "RustMetal_DQ"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3246",
+          "key": "0",
+          "mover_node": "21",
+          "source_node": "21",
+          "wall_node": "7466",
+          "mover_texture": "-16",
+          "wall_texture": "-16",
+          "overlap_uu": "160",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4420",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3246",
+          "key": "0",
+          "mover_node": "26",
+          "source_node": "26",
+          "wall_node": "7468",
+          "mover_texture": "-16",
+          "wall_texture": "-16",
+          "overlap_uu": "160",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4422",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "3246",
+          "key": "0",
+          "mover_node": "21",
+          "source_node": "21",
+          "wall_node": "7466",
+          "mover_texture": "-16",
+          "wall_texture": "-16",
+          "overlap_uu": "160",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4420",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3246",
+          "key": "0",
+          "mover_node": "26",
+          "source_node": "26",
+          "wall_node": "7468",
+          "mover_texture": "-16",
+          "wall_texture": "-16",
+          "overlap_uu": "160",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4422",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "3246",
+          "key": "0",
+          "projected_faces": "2"
+        }
+      ]
+    },
+    {
+      "mover": "Mover72",
+      "review": "horizontal_same_texture",
+      "status": "mesh_observed_only",
+      "screenshot": "Mover72-closed.png",
+      "openScreenshot": "Mover72-open.png",
+      "sightCollider": "Adv3DungeonQuest",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "woodmover_Rc",
+        "flagstone_DQ",
+        "PotionWall_DQ"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3263",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

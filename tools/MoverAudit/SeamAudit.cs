@@ -6,6 +6,8 @@ sealed record Seam(int Key, int MoverNode, int WallNode, string MoverTexture, st
     float Overlap, float LateralGap, float PlaneGap, int? WallLightmap, int MoverLightmap, int? Width, int? Height,
     float UGradient, float VGradient, float UOffset, float VOffset, string UvResult, Vector3 UnityPoint);
 
+sealed record LeafSeam(Actor First, Actor Second, int FirstKey, int SecondKey, Seam Edge, Vector3 Normal);
+
 sealed class SeamAudit
 {
     private const float MaxPlaneGap = 4f;
@@ -18,13 +20,16 @@ sealed class SeamAudit
     private readonly Face[] walls;
     private readonly Dictionary<int, (int Width, int Height)?> sizes = new();
 
-    internal SeamAudit(UnrealPackage map, BspWorld world)
+    internal SeamAudit(UnrealPackage map, BspWorld world, bool horizontal = false)
     {
         this.map = map;
         this.world = world;
         textures = new SurfaceTextures(map);
-        walls = Faces(world, Quaternion.Identity, Vector3.Zero).ToArray();
+        Horizontal = horizontal;
+        walls = Faces(world, Quaternion.Identity, Vector3.Zero, horizontal).ToArray();
     }
+
+    private bool Horizontal { get; }
 
     internal (Seam[] Matches, int FaceCount) Find(BspWorld brush, Actor mover, int[] keys)
     {
@@ -34,7 +39,7 @@ sealed class SeamAudit
         {
             var (position, rotation) = mover.Pose(key);
             var offset = position - Actor.Rotate(mover.PrePivot, rotation);
-            foreach (var face in Faces(brush, rotation, offset))
+            foreach (var face in Faces(brush, rotation, offset, Horizontal))
             {
                 faceCount++;
                 foreach (var wall in walls)
@@ -46,21 +51,62 @@ sealed class SeamAudit
                     if (Math.Abs(Vector3.Dot(face.Normal, wall.Center - face.Center)) > MaxPlaneGap) continue;
                     var contact = FindContact(face, wall);
                     if (contact == null) continue;
-                    matches.Add(Describe(key, face, wall, contact.Value));
+                    matches.Add(Describe(key, face, wall, contact.Value, world));
                 }
             }
         }
         return (matches.ToArray(), faceCount);
     }
 
-    private Seam Describe(int key, Face face, Face wall, Contact contact)
+    internal IEnumerable<LeafSeam> FindLeafSeams(IEnumerable<(Actor Actor, BspWorld Brush)> movers)
+    {
+        var leaves = movers.Where(item => item.Actor.HasTravel && !item.Actor.Flag("bhidden"))
+            .SelectMany(item => item.Actor.TestedKeys().Select(key =>
+            {
+                var (position, rotation) = item.Actor.Pose(key);
+                var offset = position - Actor.Rotate(item.Actor.PrePivot, rotation);
+                var faces = Faces(item.Brush, rotation, offset)
+                    .Where(face => face.Max.Z - face.Min.Z >= 48f).ToArray();
+                return (item.Actor, Key: key, Faces: faces);
+            })).ToArray();
+
+        for (int i = 0; i < leaves.Length; i++)
+        for (int j = i + 1; j < leaves.Length; j++)
+        {
+            var first = leaves[i];
+            var second = leaves[j];
+            if (first.Actor.Reference == second.Actor.Reference) continue;
+            var bestBySide = new List<LeafSeam>();
+            foreach (var a in first.Faces)
+            foreach (var b in second.Faces)
+            {
+                var gap = Vector3.Max(a.Min - b.Max, b.Min - a.Max);
+                if (gap.X > 8f || gap.Y > 8f || gap.Z > 8f) continue;
+                if (Vector3.Dot(a.Normal, b.Normal) < MinNormalDot) continue;
+                if (Math.Abs(Vector3.Dot(a.Normal, b.Center - a.Center)) > MaxPlaneGap) continue;
+                if (FindContact(a, b, verticalEdge: true) is not { } contact || contact.Overlap < 32f) continue;
+
+                var normal = Actor.ToUnityAxes(a.Normal);
+                var match = new LeafSeam(first.Actor, second.Actor, first.Key, second.Key,
+                    Describe(first.Key, a, b, contact, null), normal);
+                int side = bestBySide.FindIndex(seam => Vector3.Dot(seam.Normal, normal) >= MinNormalDot);
+                if (side < 0) bestBySide.Add(match);
+                else if (bestBySide[side].Edge.Overlap < match.Edge.Overlap) bestBySide[side] = match;
+            }
+
+            foreach (var seam in bestBySide) yield return seam;
+        }
+    }
+
+    private Seam Describe(int key, Face face, Face wall, Contact contact, BspWorld lightingWorld)
     {
         var a = face.Surface;
         var b = wall.Surface;
         bool same = a.Texture == b.Texture;
         int? lightmap = null;
-        if (((b.Flags | textures.Flags(b.Texture)) & 0x00400000) == 0 && (uint)b.LightMap < world.LightMaps.Length &&
-            world.LightMaps[b.LightMap].Width > 0 && world.LightMaps[b.LightMap].Height > 0)
+        if (lightingWorld != null && ((b.Flags | textures.Flags(b.Texture)) & 0x00400000) == 0 &&
+            (uint)b.LightMap < lightingWorld.LightMaps.Length && lightingWorld.LightMaps[b.LightMap].Width > 0 &&
+            lightingWorld.LightMaps[b.LightMap].Height > 0)
             lightmap = b.LightMap;
         float du = Vector3.Dot(contact.Point - face.Origin, face.U) + a.PanU -
             Vector3.Dot(contact.Point - wall.Origin, wall.U) - b.PanU;
@@ -99,7 +145,7 @@ sealed class SeamAudit
         return size;
     }
 
-    private static Contact? FindContact(Face face, Face wall)
+    private static Contact? FindContact(Face face, Face wall, bool verticalEdge = false)
     {
         Contact? best = null;
         for (int i = 0; i < face.Points.Length; i++)
@@ -108,6 +154,7 @@ sealed class SeamAudit
             float length = v.Length();
             if (length < MinEdgeOverlap) continue;
             v /= length;
+            if (verticalEdge && Math.Abs(v.Z) < .95f) continue;
             var side = Vector3.Normalize(Vector3.Cross(face.Normal, v));
             if (Vector3.Dot(face.Center - a, side) < 0f) side = -side;
             for (int j = 0; j < wall.Points.Length; j++)
@@ -136,7 +183,7 @@ sealed class SeamAudit
     private static Vector3 Tangential(Vector3 value, Vector3 normal) => value - Vector3.Dot(value, normal) * normal;
     private static Vector3 V(BspVector value) => new(value.X, value.Y, value.Z);
 
-    private static IEnumerable<Face> Faces(BspWorld bsp, Quaternion rotation, Vector3 offset)
+    private static IEnumerable<Face> Faces(BspWorld bsp, Quaternion rotation, Vector3 offset, bool horizontal = false)
     {
         Vector3 Direction(BspVector value) => Actor.Rotate(V(value), rotation);
         Vector3 Point(int index) => Direction(bsp.Points[index]) + offset;
@@ -147,7 +194,7 @@ sealed class SeamAudit
             var surface = bsp.Surfaces[node.Surface];
             if (!surface.IsVisible || surface.IsMirror || surface.Texture == 0) continue;
             var normal = Vector3.Normalize(Direction(node.PlaneNormal));
-            if (!float.IsFinite(normal.Z) || Math.Abs(normal.Z) > .2f) continue;
+            if (!float.IsFinite(normal.Z) || (horizontal ? Math.Abs(normal.Z) < .95f : Math.Abs(normal.Z) > .2f)) continue;
             var points = new Vector3[node.VertexCount];
             for (int i = 0; i < points.Length; i++) points[i] = Point(bsp.VertexPool[node.FirstVertex + i]);
             var center = points.Aggregate(Vector3.Zero, (sum, point) => sum + point) / points.Length;

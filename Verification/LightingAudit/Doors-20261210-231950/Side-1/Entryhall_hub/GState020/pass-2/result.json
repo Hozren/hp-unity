@@ -1,0 +1,239 @@
+{
+  "map": "Entryhall_hub",
+  "attempt": 2,
+  "state": "GState020",
+  "exit": 0,
+  "folder": "D:\\repos\\hp_claude\\hp2_campaign\\Verification\\LightingAudit\\Doors-20261210-231950\\Side-1\\Entryhall_hub\\GState020\\pass-2",
+  "planned_panels": 4,
+  "planned_attachments": 0,
+  "planned_unresolved": 0,
+  "build": "2026-12-10 23:19:50 +01:00",
+  "attachments": [],
+  "panels": [
+    {
+      "mover": "Mover11",
+      "review": "door_leaf_contact",
+      "status": "mesh_observed_only",
+      "screenshot": "Mover11-closed.png",
+      "openScreenshot": "Mover11-open.png",
+      "sightCollider": "",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "E_door1_1",
+        ""
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "4487",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "2",
+          "wall_node": "8641",
+          "mover_texture": "-108",
+          "wall_texture": "-60",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4067",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "4487",
+          "key": "0",
+          "mover_node": "2",
+          "source_node": "2",
+          "wall_node": "8641",
+          "mover_texture": "-108",
+          "wall_texture": "-60",
+          "overlap_uu": "16",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "4067",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "4487",
+          "key": "0",
+          "projected_faces": "1"
+        }
+      ]
+    },
+    {
+      "mover": "Mover27",
+      "review": "door_leaf_contact",
+      "status": "mesh_observed_only",
+      "screenshot": "Mover27-closed.png",
+      "openScreenshot": "Mover27-open.png",
+      "sightCollider": "Mover27",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "E_door1_1",
+        ""
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3296",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    },
+    {
+      "mover": "Mover37",
+      "review": "door_leaf_contact",
+      "status": "mesh_observed_only",
+      "screenshot": "Mover37-closed.png",
+      "openScreenshot": "Mover37-open.png",
+      "sightCollider": "Mover37",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "Bubing_Wood_GH1",
+        "sidedoor3_B"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "2444",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "1098",
+          "mover_texture": "-316",
+          "wall_texture": "-9",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "558",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "2444",
+          "key": "0",
+          "mover_node": "3",
+          "source_node": "3",
+          "wall_node": "1098",
+          "mover_texture": "-316",
+          "wall_texture": "-9",
+          "overlap_uu": "128",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "558",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "2444",
+          "key": "0",
+          "projected_faces": "1"
+        }
+      ]
+    },
+    {
+      "mover": "Mover38",
+      "review": "door_leaf_contact",
+      "status": "mesh_observed_only",
+      "screenshot": "Mover38-closed.png",
+      "openScreenshot": "Mover38-open.png",
+      "sightCollider": "Mover38",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "E_door1_1",
+        ""
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "3314",
+          "key": "0",
+          "projected_faces": "0"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

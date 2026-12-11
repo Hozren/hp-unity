@@ -27,7 +27,8 @@ namespace Hp2.Geometry
         public BspLighting(UnrealPackage package, BspWorld bsp, int disabledLight = 0)
             : this(package, bsp, null, disabledLight) { }
 
-        internal BspLighting(UnrealPackage package, BspWorld bsp, MapTriggerLights eventLights, int disabledLight = 0)
+        internal BspLighting(UnrealPackage package, BspWorld bsp, MapTriggerLights eventLights, int disabledLight = 0,
+            Matrix4x4? brushToMap = null)
         {
             world = bsp;
             var maps = world.LightMaps;
@@ -36,7 +37,7 @@ namespace Hp2.Geometry
             var actors = new Dictionary<int, ActorProperties>();
             foreach (int reference in world.LightActors.Concat(world.ZoneActors).Distinct())
             {
-                if (reference <= 0 || reference == disabledLight) continue;
+                if ((uint)(reference - 1) >= package.Exports.Length || reference == disabledLight) continue;
                 var actor = package.Exports[reference - 1];
                 actors.Add(reference, settings.Read(actor));
                 var trigger = eventLights ? eventLights.Find(actor) : null;
@@ -97,7 +98,7 @@ namespace Hp2.Geometry
             {
                 int zone = zones[index];
                 Bake(index, bsp.Surfaces[surfaces[index]], Ambient(zone) * .5f,
-                     actors, levelProperties.LevelBrightness, pixels, directPixels, width);
+                     actors, levelProperties.LevelBrightness, pixels, directPixels, width, brushToMap);
             }
 #if UNITY_WEBGL && !UNITY_EDITOR
             foreach (int index in ordered) BakeTile(index);
@@ -161,7 +162,7 @@ namespace Hp2.Geometry
         private static Vector3 Axis(BspVector v) => new Vector3(v.Y, v.Z, v.X);
 
         private void Bake(int index, BspSurface surface, Color ambient, Dictionary<int, ActorProperties> actors,
-            float levelBrightness, Color32[] pixels, Color32[] directPixels, int atlasWidth)
+            float levelBrightness, Color32[] pixels, Color32[] directPixels, int atlasWidth, Matrix4x4? brushToMap)
         {
             var map = world.LightMaps[index];
             var normal = Axis(world.Vectors[surface.Normal]).normalized;
@@ -175,6 +176,14 @@ namespace Hp2.Geometry
             var origin = basePoint + du * map.PanU + dv * map.PanV;
             du *= map.ScaleU;
             dv *= map.ScaleV;
+            if (brushToMap is Matrix4x4 matrix)
+            {
+                basePoint = matrix.MultiplyPoint3x4(basePoint * .0254f) / .0254f;
+                origin = matrix.MultiplyPoint3x4(origin * .0254f) / .0254f;
+                normal = matrix.MultiplyVector(normal).normalized;
+                du = matrix.MultiplyVector(du);
+                dv = matrix.MultiplyVector(dv);
+            }
             var samples = new Color[map.Width * map.Height];
             var directSamples = directPixels != null && ambient.maxColorComponent > 0f ? new Color[samples.Length] : null;
             for (int i = 0; i < samples.Length; i++) samples[i] = ambient;

@@ -36,7 +36,7 @@ namespace Hp2.Geometry
         public bool IsSolid { get { return (Flags & 0x00000008u) == 0; } }
     }
 
-    public sealed class BspWorld
+    public sealed partial class BspWorld
     {
         internal readonly struct TextureFrame
         {
@@ -57,6 +57,7 @@ namespace Hp2.Geometry
         }
 
         public LightMapIndex[] LightMaps;
+        private int editorPolys;
         public int[] LightActors, ZoneActors;
         private int[] leafLightStarts;
         public byte[] LightBits;
@@ -67,10 +68,8 @@ namespace Hp2.Geometry
         private bool rootOutside;
         private int[] leafHulls;
 
-        // The engine renders UModel from FBspSurf, and the lightmap UV basis lives on the same
-        // record. FPoly is the editor's CSG source list and can hold a stale or re-authored
-        // projection; using it rotated/mirrored brush textures by up to 90 degrees versus the
-        // original (Verification/TextureAudit surfaces with uv_source "FPoly differs").
+        // Level and cached brush BSP use the FBspSurf texture frame. Moving brushes built
+        // from native FPolys populate the same fields with their authored projection.
         internal TextureFrame TextureProjection(BspSurface surface) =>
             new TextureFrame(Points[surface.BasePoint], Vectors[surface.U], Vectors[surface.V]);
 
@@ -101,7 +100,8 @@ namespace Hp2.Geometry
                 Skip(r, 12);
                 if (stateNode != 0) Index(r);
             }
-            if (p.Names[Index(r)] != "None")
+            int name = Index(r);
+            if ((uint)name >= p.Names.Length || p.Names[name] != "None")
                 throw new InvalidDataException("Unexpected tagged world properties in " + e.Name);
             return r;
         }
@@ -189,8 +189,7 @@ namespace Hp2.Geometry
                     Index(r); // shared side
                 }
                 if (readLighting) world.ReadLighting(r);
-                // Brush models end with zone data and the FPoly CSG list. Neither is rendered
-                // (see TextureProjection), so the trailing payload is not consumed.
+                // Cached BSP rendering and collision only need the arrays above.
                 return world;
             }
         }
@@ -206,7 +205,7 @@ namespace Hp2.Geometry
                 ZoneActors[i] = Index(r);
                 Skip(r, 16); // connectivity and visibility masks
             }
-            Index(r); // editor polygons
+            editorPolys = Index(r);
             LightMaps = new LightMapIndex[Count(r, 30)];
             for (int i = 0; i < LightMaps.Length; i++)
             {

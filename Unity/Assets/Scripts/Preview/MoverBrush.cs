@@ -12,6 +12,7 @@ namespace Hp2.Preview
         private Mesh visible, solid;
         private MeshCollider collision;
         private WorldMaterials materials;
+        private BspLighting nativeLighting;
         private ActorProperties modelLighting;
         private MapSceneContents scene;
         private MeshRenderer meshRenderer;
@@ -30,36 +31,40 @@ namespace Hp2.Preview
             Pose? closedPose = null, bool moving = true)
         {
             var model = map.Exports[props.Brush - 1];
-            var bsp = BspWorld.LoadModel(map, model);
+            var scene = parent.GetComponentInParent<MapSceneContents>(true);
+            bool useNativeLighting = scene && moving && props.Elevator is { DynamicLight: false };
+            var bsp = BspWorld.LoadModel(map, model, readLighting: useNativeLighting);
             var brush = new GameObject(model.Name).AddComponent<MoverBrush>();
             brush.transform.SetParent(parent, false);
             brush.transform.localPosition = -props.PrePivot;
             brush.materials = new WorldMaterials(map);
             if (!moving) brush.materials.EnableBspLighting();
             brush.modelLighting = new MapLightSettings(map).Read(actor);
-            var scene = parent.GetComponentInParent<MapSceneContents>(true);
             var reference = Matrix4x4.identity;
             BspBrushSeams.Projection projection = null;
             string trace = null;
-            if (scene)
+            if (useNativeLighting && bsp.ReadLitMoverPolys(map, scene.Bsp) is { } litPolys)
             {
-                var pose = closedPose ?? new Pose(parent.localPosition, parent.localRotation);
-                var parentToMap = scene.transform.worldToLocalMatrix * parent.parent.localToWorldMatrix;
-                reference = parentToMap * Matrix4x4.TRS(pose.position, pose.rotation, parent.localScale) *
-                    Matrix4x4.Translate(-props.PrePivot);
-                trace = Environment.GetEnvironmentVariable("HP2_MOVER_SEAMS");
-                string mapName = Path.GetFileNameWithoutExtension(map.Path);
-                trace = trace == "1" || string.Equals(trace, mapName, StringComparison.OrdinalIgnoreCase)
-                    ? $"{mapName} {actor.Name} ref={Array.IndexOf(map.Exports, actor) + 1} key=0" : null;
-                // Moving brushes render with dynamic lighting in all poses, like the original
-                // engine (their FBspSurf surfaces carry no lightmaps). Borrowing the matched
-                // wall's lightmap only matches its own tile and smears beyond it, which showed
-                // as rotated/stretched bands on the grand-staircase handrails; the matcher is
-                // kept for seam diagnostics and for static brush architecture.
-                var found = scene.BrushSeams.Find(bsp, brush.materials, reference, trace);
-                if (!moving) projection = found;
+                var raytrace = RaytracePose(props, closedPose ?? new Pose(parent.localPosition, parent.localRotation));
+                var toMap = ToMap(scene, parent, raytrace, props.PrePivot);
+                SetPolyZones(litPolys, scene.Bsp, toMap);
+                brush.nativeLighting = new BspLighting(map, litPolys, scene.GetComponent<MapTriggerLights>(), brushToMap: toMap);
+                brush.visible = WorldGeometry.Load(litPolys, actor.Name, brush.materials, brush.nativeLighting);
             }
-            brush.visible = WorldGeometry.LoadBrush(bsp, actor.Name, brush.materials, projection, moving);
+            else
+            {
+                if (scene && !moving)
+                {
+                    var pose = closedPose ?? new Pose(parent.localPosition, parent.localRotation);
+                    reference = ToMap(scene, parent, pose, props.PrePivot);
+                    trace = Environment.GetEnvironmentVariable("HP2_MOVER_SEAMS");
+                    string mapName = Path.GetFileNameWithoutExtension(map.Path);
+                    trace = trace == "1" || string.Equals(trace, mapName, StringComparison.OrdinalIgnoreCase)
+                        ? $"{mapName} {actor.Name} ref={Array.IndexOf(map.Exports, actor) + 1} key=0" : null;
+                    projection = scene.BrushSeams.Find(bsp, brush.materials, reference, trace);
+                }
+                brush.visible = WorldGeometry.LoadBrush(bsp, actor.Name, brush.materials, projection, moving);
+            }
             brush.gameObject.AddComponent<MeshFilter>().sharedMesh = brush.visible;
             brush.meshRenderer = brush.gameObject.AddComponent<MeshRenderer>();
             if (projection != null)
@@ -73,6 +78,7 @@ namespace Hp2.Preview
                 brush.radius = brush.visible.bounds.extents.magnitude;
             }
             brush.meshRenderer.sharedMaterials = brush.materials.Materials;
+            brush.nativeLighting?.Apply(brush.meshRenderer.sharedMaterials);
             brush.UpdateSeamWeight();
             if (!props.CollideActors) return null;
             brush.solid = WorldGeometry.LoadCollision(bsp, actor.Name);
@@ -82,13 +88,50 @@ namespace Hp2.Preview
             return brush.collision;
         }
 
+        private static Matrix4x4 ToMap(MapSceneContents scene, Transform parent, Pose pose, Vector3 prePivot) =>
+            scene.transform.worldToLocalMatrix * parent.parent.localToWorldMatrix *
+            Matrix4x4.TRS(pose.position, pose.rotation, parent.localScale) * Matrix4x4.Translate(-prePivot);
+
+        private static Pose RaytracePose(ActorProperties props, Pose closed)
+        {
+            var keys = props.Elevator;
+            int key = keys.BrushRaytraceKey;
+            if (key == 0 || key >= props.NumKeys || key >= keys.Positions.Length) return closed;
+            if (key == props.KeyNum) return new Pose(props.Position, props.Rotation);
+            if ((uint)props.KeyNum >= keys.Positions.Length) return closed;
+            Vector3 position = keys.BasePosition ?? props.Position - keys.Positions[props.KeyNum];
+            Vector3 rotation = keys.BaseRotation ?? (keys.PlacedRotation ?? props.Rotation.eulerAngles) - keys.Rotations[props.KeyNum];
+            return new Pose(position + keys.Positions[key], Quaternion.Euler(rotation + keys.Rotations[key]));
+        }
+
+        private static void SetPolyZones(BspWorld polys, BspWorld level, Matrix4x4 toMap)
+        {
+            for (int i = 0; i < polys.Nodes.Length; i++)
+            {
+                ref var node = ref polys.Nodes[i];
+                Vector3 center = Vector3.zero;
+                for (int v = 0; v < node.VertexCount; v++)
+                    center += BspBrushSeams.Axis(polys.Points[polys.VertexPool[node.FirstVertex + v]]);
+                center = toMap.MultiplyPoint3x4(center * (.0254f / node.VertexCount)) / .0254f;
+                var normal = toMap.MultiplyVector(BspBrushSeams.Axis(node.PlaneNormal)).normalized;
+                var front = center + 2f * normal;
+                var back = center - 2f * normal;
+                node.FrontZone = level.FindZone(front.z, front.x, front.y);
+                node.BackZone = level.FindZone(back.z, back.x, back.y);
+            }
+        }
+
         private void Start()
         {
             var lighting = GetComponentInParent<WorldLights>();
-            if (lighting) lighting.RegisterRenderer(meshRenderer, transform.parent, modelLighting);
+            if (lighting && nativeLighting == null) lighting.RegisterRenderer(meshRenderer, transform.parent, modelLighting);
         }
 
-        private void LateUpdate() => UpdateSeamWeight();
+        private void LateUpdate()
+        {
+            nativeLighting?.RefreshTriggerLights();
+            UpdateSeamWeight();
+        }
 
         internal void UseBspAtlas(Texture2D atlas)
         {
@@ -118,6 +161,7 @@ namespace Hp2.Preview
             if (visible) Destroy(visible);
             if (solid) Destroy(solid);
             materials?.Dispose();
+            nativeLighting?.Dispose();
         }
     }
 }

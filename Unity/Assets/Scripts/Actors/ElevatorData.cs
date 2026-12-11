@@ -11,10 +11,10 @@ namespace Hp2.Actors
         internal Vector3? BasePosition, BaseRotation, PlacedRotation;
         internal int GotoKey, ClosingSound, OpenedSound, ClosedSound, AmbientMove, FailSound;
         internal float MoverRadius = 1024f;
-        internal byte Encroachment = 1, MoverVolume = 192, MoverPitch = 64;
+        internal byte Encroachment = 1, MoverVolume = 192, MoverPitch = 64, BrushRaytraceKey;
         internal bool? Straight, TriggerTime, KeepDirection;
         internal byte? Glide;
-        internal bool AuthoredTime;
+        internal bool AuthoredTime, DynamicLight;
 
         internal void ReadFlag(string name, bool value)
         {
@@ -23,6 +23,7 @@ namespace Hp2.Actors
                 case "bGoStraight": Straight = value; break;
                 case "bUseTriggerMoveTime": TriggerTime = value; break;
                 case "bKeepRotationDirection": KeepDirection = value; break;
+                case "bDynamicLightMover": DynamicLight = value; break;
             }
         }
 
@@ -40,6 +41,7 @@ namespace Hp2.Actors
                     case "MoverEncroachType": Encroachment = r.ReadByte(); break;
                     case "MoverVolume": MoverVolume = r.ReadByte(); break;
                     case "MoverPitch": MoverPitch = r.ReadByte(); break;
+                    case "BrushRaytraceKey": BrushRaytraceKey = r.ReadByte(); break;
                 }
             }
             if (type == 10 && (uint)index < Positions.Length)

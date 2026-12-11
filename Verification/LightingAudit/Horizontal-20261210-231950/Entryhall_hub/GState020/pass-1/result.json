@@ -1,0 +1,85 @@
+{
+  "map": "Entryhall_hub",
+  "attempt": 1,
+  "state": "GState020",
+  "exit": 0,
+  "folder": "D:\\repos\\hp_claude\\hp2_campaign\\Verification\\LightingAudit\\Horizontal-20261210-231950\\Entryhall_hub\\GState020\\pass-1",
+  "planned_panels": 1,
+  "planned_attachments": 0,
+  "planned_unresolved": 0,
+  "build": "2026-12-10 23:19:50 +01:00",
+  "attachments": [],
+  "panels": [
+    {
+      "mover": "Mover72",
+      "review": "horizontal_same_texture",
+      "status": "mesh_observed_only",
+      "screenshot": "Mover72-closed.png",
+      "openScreenshot": "Mover72-open.png",
+      "sightCollider": "Entryhall_hub",
+      "openPose": "authored_open_key",
+      "otherStates": [],
+      "rendering": true,
+      "bakedAtlas": false,
+      "uv2": false,
+      "hasBrushCollider": true,
+      "openingObserved": true,
+      "closedSeamWeight": 0.0,
+      "openSeamWeight": 0.0,
+      "spellOrigin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "spellDisplacement": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "textures": [
+        "graystone",
+        "flagstone_SL"
+      ],
+      "shaders": [
+        "HP2/MeshLighting",
+        "HP2/MeshLighting"
+      ],
+      "runtime_seams": [
+        {
+          "ref": "5145",
+          "key": "0",
+          "mover_node": "11",
+          "source_node": "11",
+          "wall_node": "7707",
+          "mover_texture": "-104",
+          "wall_texture": "-133",
+          "overlap_uu": "64",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3583",
+          "treatment": "eligible_contact"
+        },
+        {
+          "ref": "5145",
+          "key": "0",
+          "mover_node": "11",
+          "source_node": "11",
+          "wall_node": "7707",
+          "mover_texture": "-104",
+          "wall_texture": "-133",
+          "overlap_uu": "64",
+          "normal_gap_uu": "0",
+          "lateral_gap_uu": "0",
+          "wall_lightmap": "3583",
+          "treatment": "preserve_texture_project_light"
+        },
+        {
+          "ref": "5145",
+          "key": "0",
+          "projected_faces": "1"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

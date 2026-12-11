@@ -7,17 +7,21 @@ using System.Numerics;
 if (args.Length == 3 && args[0] == "--npc-ground")
     return NpcGroundAudit.Run(args[1], args[2]);
 
-if (args.Length != 2)
+bool auditLighting = args.Length == 3 && args[2] == "--lighting";
+if (args.Length != 2 && !auditLighting)
 {
-    Console.Error.WriteLine("Usage: MoverAudit <GameData/Maps> <output directory>");
+    Console.Error.WriteLine("Usage: MoverAudit <GameData/Maps> <output directory> [--lighting]");
     return 2;
 }
 
 Directory.CreateDirectory(args[1]);
 using var panels = new Csv(args[1], "panels.csv",
     "map,mover,export_ref,class,tag,state,brush,motion,unity_brush_path,secret_evidence,incoming_events,visibility,placed_key,tested_keys,wall_faces,edge_pairs,matching_material_edges,different_material_edges,matching_material_uv_flags,baked_wall_edges,plane_gap_edges,lateral_gap_edges,best_key,best_mover_node,best_wall_node,best_x_m,best_y_m,best_z_m,review");
-using var seams = new Csv(args[1], "seams.csv",
-    "map,mover,export_ref,key,mover_node,wall_node,mover_texture,wall_texture,same_texture,edge_overlap_uu,edge_lateral_gap_uu,plane_gap_uu,wall_baked_lightmap,mover_lightmap,uv_width,uv_height,u_gradient_delta,v_gradient_delta,u_offset_texels,v_offset_texels,uv_result,x_m,y_m,z_m");
+const string seamHeader = "map,mover,export_ref,key,mover_node,wall_node,mover_texture,wall_texture,same_texture,edge_overlap_uu,edge_lateral_gap_uu,plane_gap_uu,wall_baked_lightmap,mover_lightmap,uv_width,uv_height,u_gradient_delta,v_gradient_delta,u_offset_texels,v_offset_texels,uv_result,x_m,y_m,z_m";
+using var seams = new Csv(args[1], "seams.csv", seamHeader);
+using var horizontal = auditLighting ? new Csv(args[1], "horizontal-seams.csv", seamHeader) : null;
+using var leaves = auditLighting ? new Csv(args[1], "leaf-seams.csv",
+    "map,first,first_ref,first_tag,first_key,first_node,first_texture,second,second_ref,second_tag,second_key,second_node,second_texture,same_texture,uv_result,edge_overlap_uu,edge_lateral_gap_uu,plane_gap_uu,x_m,y_m,z_m,nx,ny,nz") : null;
 using var attachments = new Csv(args[1], "attachments.csv",
     "map,mover,mover_ref,mover_class,mover_tag,state,motion,unity_mover_path,child,child_ref,child_class,child_tag,child_attach_tag,mover_attach_tag,base,child_slave,evidence,parent_candidates,child_mesh,unity_child_path,status,key01_dx_m,key01_dy_m,key01_dz_m,key01_pitch_deg,key01_yaw_deg,key01_roll_deg,child_x_m,child_y_m,child_z_m");
 using var unresolved = new Csv(args[1], "unresolved_attachments.csv",
@@ -92,6 +96,8 @@ foreach (var path in Directory.EnumerateFiles(args[0], "*.unr", SearchOption.All
 
     var world = BspWorld.Load(map);
     var matcher = new SeamAudit(map, world);
+    var floorMatcher = auditLighting ? new SeamAudit(map, world, horizontal: true) : null;
+    var moverBrushes = new List<(Actor Actor, BspWorld Brush)>();
     int withBrush = 0, missing = 0, labelled = 0, withEdges = 0, neutral = 0;
     foreach (var mover in movers)
     {
@@ -105,7 +111,14 @@ foreach (var path in Directory.EnumerateFiles(args[0], "*.unr", SearchOption.All
         if (Actor.Present(model) && brushes.TryGetValue(model, out var export))
         {
             withBrush++;
-            (matches, wallFaces) = matcher.Find(BspWorld.LoadModel(map, export), mover, keys);
+            var brush = BspWorld.LoadModel(map, export);
+            (matches, wallFaces) = matcher.Find(brush, mover, keys);
+            if (floorMatcher != null)
+            {
+                moverBrushes.Add((mover, brush));
+                foreach (var edge in floorMatcher.Find(brush, mover, keys).Matches)
+                    WriteSeam(horizontal, mover, edge);
+            }
         }
         else
         {
@@ -131,16 +144,32 @@ foreach (var path in Directory.EnumerateFiles(args[0], "*.unr", SearchOption.All
             mover.InitialKey, string.Join("|", keys), wallFaces, matches.Length, same, matches.Length - same, uv, lighting, planeGaps,
             lateralGaps, best?.Key, best?.MoverNode, best?.WallNode, best?.UnityPoint.X, best?.UnityPoint.Y, best?.UnityPoint.Z, review);
         foreach (var edge in matches)
-            seams.Write(name, mover.Name, mover.Reference, edge.Key, edge.MoverNode, edge.WallNode, edge.MoverTexture,
-                edge.WallTexture, edge.SameTexture, edge.Overlap, edge.LateralGap, edge.PlaneGap, edge.WallLightmap, edge.MoverLightmap,
-                edge.Width, edge.Height, edge.UGradient, edge.VGradient, edge.UOffset, edge.VOffset, edge.UvResult,
-                edge.UnityPoint.X, edge.UnityPoint.Y, edge.UnityPoint.Z);
+            WriteSeam(seams, mover, edge);
+    }
+
+    void WriteSeam(Csv output, Actor mover, Seam edge) =>
+        output.Write(name, mover.Name, mover.Reference, edge.Key, edge.MoverNode, edge.WallNode, edge.MoverTexture,
+            edge.WallTexture, edge.SameTexture, edge.Overlap, edge.LateralGap, edge.PlaneGap, edge.WallLightmap, edge.MoverLightmap,
+            edge.Width, edge.Height, edge.UGradient, edge.VGradient, edge.UOffset, edge.VOffset, edge.UvResult,
+            edge.UnityPoint.X, edge.UnityPoint.Y, edge.UnityPoint.Z);
+
+    if (leaves != null)
+    {
+        foreach (var seam in matcher.FindLeafSeams(moverBrushes))
+        {
+            var (first, second, firstKey, secondKey, edge, normal) = seam;
+            leaves.Write(name, first.Name, first.Reference, first.Tag, firstKey, edge.MoverNode, edge.MoverTexture,
+                second.Name, second.Reference, second.Tag, secondKey, edge.WallNode, edge.WallTexture,
+                edge.SameTexture, edge.UvResult, edge.Overlap, edge.LateralGap, edge.PlaneGap,
+                edge.UnityPoint.X, edge.UnityPoint.Y, edge.UnityPoint.Z, normal.X, normal.Y, normal.Z);
+        }
     }
     coverage.Write(name, actors.Length, movers.Length, withBrush, missing, labelled, withEdges, neutral, seams.Count - seamsBefore,
         pairs.Length, unresolved.Count - unresolvedBefore);
 }
 
 Console.WriteLine($"{coverage.Count} maps, {panels.Count} movers, {seams.Count} wall edges, {attachments.Count} attachment pairs, {unresolved.Count} unresolved signals.");
+if (auditLighting) Console.WriteLine($"{horizontal.Count} floor and ceiling edges, {leaves.Count} vertical contacts between moving brushes.");
 return 0;
 
 string ResolveMesh(UnrealPackage map, Actor actor)

@@ -137,8 +137,8 @@ namespace Hp2.Cutscenes
                     if (Path.GetFileName(owner) != owner) return false;
                     if (!packages.TryGetValue(owner, out p))
                     {
-                        string path = Path.Combine(Path.GetDirectoryName(map.Path), "../System", owner + ".u");
-                        if (!File.Exists(path)) break;
+                        string path = UnrealPackage.FindFile(Path.Combine(Path.GetDirectoryName(map.Path), "../System", owner + ".u"));
+                        if (path == null) break;
                         packages.Add(owner, p = UnrealPackage.Open(path));
                     }
                     cls = Array.Find(p.Exports, e => e.ClassIndex == 0 && e.Name.Equals(import.Name, StringComparison.OrdinalIgnoreCase));

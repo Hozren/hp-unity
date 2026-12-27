@@ -1,0 +1,57 @@
+"""Check that the rendered root bone does not jump upwards when a ledge mount ends.
+
+The QA driver emits MTRACE lines only when HP2_MOUNT_TRACE is set.  The rendered
+root bone is the last root= (x, y, z) component in each trace line.
+"""
+import re
+import sys
+
+TRACE = re.compile(
+    r"f=(\d+).*body=\(([-\d.]+), ([-\d.]+), ([-\d.]+)\) grounded=(\w+) mount=(\w+) "
+    r"model=\(([-\d.]+), ([-\d.]+), ([-\d.]+)\) root=\(([-\d.]+), ([-\d.]+), ([-\d.]+)\) "
+    r"motion=(\w+) feet=\(([-\d.]+), ([-\d.]+), ([-\d.]+)\)")
+BEGIN = re.compile(r"^MOUNT begin clip=(\S+) height=([-\d.]+) start=\(([-\d.]+), ([-\d.]+), ([-\d.]+)\) dest=\(([-\d.]+), ([-\d.]+), ([-\d.]+)\)")
+MAX_RISE = .2  # metres per rendered frame
+
+
+def check(path):
+    lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
+    begin_index = next((i for i, line in enumerate(lines) if BEGIN.match(line)), None)
+    if begin_index is None:
+        raise SystemExit(f"{path}: no MOUNT begin")
+    match = BEGIN.match(lines[begin_index])
+    clip = match.group(1)
+    dest_y = float(match.group(7))
+    traces = []
+    for line in lines[begin_index:]:
+        if line.startswith("MTRACE"):
+            parsed = TRACE.search(line)
+            if parsed:
+                traces.append(parsed.groups())
+    if not traces:
+        raise SystemExit(f"{path}: no MTRACE lines (set HP2_MOUNT_TRACE=1 before launching)")
+    last_true = max(i for i, trace in enumerate(traces) if trace[5] == "True")
+    first = max(0, last_true - 25)
+    window = traces[first:last_true + 15]
+    root_rises = [float(window[i][10]) - float(window[i - 1][10]) for i in range(1, len(window))]
+    model_rises = [float(window[i][7]) - float(window[i - 1][7]) for i in range(1, len(window))]
+    body_rises = [float(window[i][2]) - float(window[i - 1][2]) for i in range(1, len(window))]
+    final_root = traces[-1][10]
+    final_body = traces[-1][2]
+    print(f"{path}")
+    print(f"  clip={clip} dest_y={dest_y:.3f} final_body_y={final_body} final_root_y={final_root}")
+    print(f"  max_root_rise={max(root_rises):.4f} max_model_rise={max(model_rises):.4f} max_body_rise={max(body_rises):.4f}")
+    for trace in window:
+        print("  f=%s mount=%s bodyY=%s modelY=%s rootY=%s feetY=%s motion=%s" %
+              (trace[0], trace[5], trace[2], trace[7], trace[10], trace[14], trace[12]))
+    # modelY includes the internal feet compensation (it slides during the
+    # settle); the skinned mesh follows the root bone, which is the check.
+    if max(root_rises) > MAX_RISE:
+        raise SystemExit(f"FAIL {path}: rendered character jumps at mount end")
+    if abs(float(final_body) - dest_y) > .1:
+        raise SystemExit(f"FAIL {path}: player did not finish at the ledge destination")
+    print("  PASS")
+
+
+for arg in sys.argv[1:]:
+    check(arg)

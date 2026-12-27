@@ -37,6 +37,7 @@ namespace Hp2.Models
         private CharacterModel potionBottle;
         private float timeInAir;
         private bool groundedLast, landing, airborne;
+        internal const float MountSettleTween = .1f;
 
         public CharacterModel Model => model;
         internal bool GoyleAppearance { get; private set; }
@@ -219,7 +220,7 @@ namespace Hp2.Models
             airborne = landing = false;
             groundedLast = true;
             timeInAir = 0f;
-            Select(Motion.Idle, true, .8f, .1f);
+            Select(Motion.Idle, true, .8f, MountSettleTween);
         }
 
         public void Move(Vector2 localInput, bool grounded, bool jumped, bool runningJump,
@@ -318,4 +319,3 @@ namespace Hp2.Models
         }
     }
 }
-

@@ -1,0 +1,33 @@
+﻿Fixed build: 2026-12-27 19:58:37 +01:00
+D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-low-01\player.log
+  clip=climb32 dest_y=1.930 final_body_y=1.900 final_root_y=1.846
+  max_root_rise=0.0640 max_model_rise=0.1360 max_body_rise=0.0270
+  PASS
+D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-low-02\player.log
+  clip=climb32 dest_y=1.930 final_body_y=1.900 final_root_y=1.846
+  max_root_rise=0.0640 max_model_rise=0.1360 max_body_rise=0.0270
+  PASS
+D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-medium-01\player.log
+  clip=climb64 dest_y=5.994 final_body_y=5.994 final_root_y=5.870
+  max_root_rise=0.0140 max_model_rise=0.0010 max_body_rise=0.0000
+  PASS
+D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-medium-02\player.log
+  clip=climb64 dest_y=5.994 final_body_y=5.994 final_root_y=5.870
+  max_root_rise=0.0140 max_model_rise=0.0010 max_body_rise=0.0000
+  PASS
+D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-tall-01\player.log
+  clip=climb96end dest_y=-2.134 final_body_y=-2.164 final_root_y=-2.168
+  max_root_rise=0.0470 max_model_rise=0.3470 max_body_rise=0.0000
+  PASS
+D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-tall-02\player.log
+  clip=climb96end dest_y=-2.134 final_body_y=-2.164 final_root_y=-2.168
+  max_root_rise=0.0470 max_model_rise=0.3470 max_body_rise=0.0000
+  PASS
+
+Pre-fix controls (same route driver, diagnostic build 19:55, old LedgeMount):
+D:\repos\hp_claude\hp2_campaign\Verification\Routes\trace-low-02\player.log
+  max_root_rise=0.8120 max_model_rise=0.8120 max_body_rise=0.0420
+FAIL D:\repos\hp_claude\hp2_campaign\Verification\Routes\trace-low-02\player.log: rendered character jumps at mount end
+D:\repos\hp_claude\hp2_campaign\Verification\Routes\trace-tall-01\player.log
+  max_root_rise=2.0920 max_model_rise=2.0870 max_body_rise=0.0000
+FAIL D:\repos\hp_claude\hp2_campaign\Verification\Routes\trace-tall-01\player.log: rendered character jumps at mount end

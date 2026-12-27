@@ -12,6 +12,8 @@ namespace Hp2.Preview
         private const float LandingClearance = 2f * MetresPerUnit;
         private Vector3 start, destination, feetOffset, animationCorrection;
         private float elapsed, duration, startClipDuration;
+        private float settleElapsed, settleDuration;
+        private Vector3 settleFeet;
         private Collider support;
         private Transform feet;
         private CharacterModel model;
@@ -121,9 +123,17 @@ namespace Hp2.Preview
 
         public void Advance(float dt)
         {
+            if (settleDuration > 0f)
+            {
+                settleElapsed += dt;
+                float settle = Mathf.Clamp01(settleElapsed / settleDuration);
+                feet.localPosition = Vector3.Lerp(settleFeet, feetOffset, settle);
+                if (settle >= 1f) FinishSettle();
+                return;
+            }
             if (!support || !support.enabled)
             {
-                End();
+                BeginSettle();
                 return;
             }
             elapsed += dt;
@@ -141,21 +151,36 @@ namespace Hp2.Preview
             var collision = body.Move(next - body.transform.position);
             feet.localPosition = feetOffset + animationCorrection * t -
                 body.transform.InverseTransformVector(body.transform.position - from);
-            if ((collision & CollisionFlags.Above) != 0 || t >= 1f) End();
+            if ((collision & CollisionFlags.Above) != 0 || t >= 1f) BeginSettle();
         }
 
-        private void End()
+        // The climb clip leaves the Move bone at the top of the ledge. Idle is
+        // entered with a short pose tween from that held frame, so releasing the
+        // feet correction immediately would fling the mesh upwards for the length
+        // of the tween. Fade the correction in step with the pose instead: the
+        // rendered character stays put while the skeleton settles into Idle.
+        private void BeginSettle()
+        {
+            if (settleDuration > 0f) return;
+            settleFeet = feet.localPosition;
+            settleElapsed = 0f;
+            settleDuration = PlayableHarryVisual.MountSettleTween;
+            player.ResumeAfterMount();
+        }
+
+        private void FinishSettle()
         {
             if (!Active) return;
+            settleDuration = 0f;
             Active = false;
             feet.localPosition = feetOffset;
-            player.ResumeAfterMount();
         }
 
         public void Cancel()
         {
             if (!Active) return;
             Active = false;
+            settleDuration = 0f;
             if (feet) feet.localPosition = feetOffset;
         }
     }

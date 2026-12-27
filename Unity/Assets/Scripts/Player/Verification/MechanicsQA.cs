@@ -38,6 +38,7 @@ public class MechanicsQA : MonoBehaviour
     private static string jumpClip;
     private static bool jumpSent;
     private static Transform approachedNpc;
+    private static readonly bool traceMount = Environment.GetEnvironmentVariable("HP2_MOUNT_TRACE") != null;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Install()
@@ -111,9 +112,11 @@ public class MechanicsQA : MonoBehaviour
             if (cmd == null)
             {
                 h.ApplyInput(Vector2.zero, false, 0, 0, Mathf.Min(Time.deltaTime, .035f));
+                TraceMount();
                 return;
             }
             Run(cmd);
+            TraceMount();
         }
         catch (Exception error)
         {
@@ -575,4 +578,16 @@ public class MechanicsQA : MonoBehaviour
 
     private static string TargetName(object target) => (string)target.GetType().GetField("Name", bf).GetValue(target);
     private static Vector3 TargetPosition(object target) => (Vector3)target.GetType().GetProperty("Position", bf).GetValue(target);
+
+    private static void TraceMount()
+    {
+        if (!traceMount || !h || !body) return;
+        var visual = h.GetComponent<Hp2.Models.PlayableHarryVisual>();
+        var model = visual ? visual.Model : null;
+        var root = model && model.Bones != null && model.Bones.Length > 0 ? model.Bones[0] : null;
+        Debug.Log($"MTRACE f={Time.frameCount} body={h.transform.position:F3} grounded={body.isGrounded} " +
+            $"mount={h.IsMounting} model={(model ? model.transform.position : Vector3.zero):F3} " +
+            $"root={(root ? root.position : Vector3.zero):F3} motion={visual?.ActiveMotion} " +
+            $"feet={(model && model.transform.parent ? model.transform.parent.position : Vector3.zero):F3}");
+    }
 }

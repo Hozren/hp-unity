@@ -37,6 +37,7 @@ namespace Hp2.Models
         private CharacterModel potionBottle;
         private float timeInAir;
         private bool groundedLast, landing, airborne;
+        private float postMountLocomotionTween;
         internal const float MountSettleTween = .1f;
 
         public CharacterModel Model => model;
@@ -220,6 +221,7 @@ namespace Hp2.Models
             airborne = landing = false;
             groundedLast = true;
             timeInAir = 0f;
+            postMountLocomotionTween = MountSettleTween;
             Select(Motion.Idle, true, .8f, MountSettleTween);
         }
 
@@ -227,6 +229,8 @@ namespace Hp2.Models
             bool ectoplasmJump, float delta)
         {
             if(!model) return;
+            float locomotionTween = postMountLocomotionTween;
+            postMountLocomotionTween = 0f;
             model.SetSurfaceContact(grounded && !jumped);
             if (EctoplasmJumpActive) return;
             if (ectoplasmJump)
@@ -260,9 +264,9 @@ namespace Hp2.Models
             {
                 landing=false;
                 if(localInput.sqrMagnitude<.001f) Select(Motion.Idle,true,.8f,.25f);
-                else if(localInput.normalized.y>=.75f) Select(Motion.Run,true,.9f,0);
-                else if(localInput.normalized.y<-.75f) Select(Motion.WalkBack,true,.9f,0);
-                else Select(localInput.x>0 ? Motion.StrafeRight : Motion.StrafeLeft,true,.9f,0);
+                else if(localInput.normalized.y>=.75f) Select(Motion.Run,true,.9f,locomotionTween);
+                else if(localInput.normalized.y<-.75f) Select(Motion.WalkBack,true,.9f,locomotionTween);
+                else Select(localInput.x>0 ? Motion.StrafeRight : Motion.StrafeLeft,true,.9f,locomotionTween);
             }
             groundedLast=grounded;
         }

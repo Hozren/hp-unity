@@ -1,4 +1,4 @@
-"""Check that the rendered root bone does not jump upwards when a ledge mount ends.
+"""Check that the rendered root bone does not jump when a ledge mount ends.
 
 The QA driver emits MTRACE lines only when HP2_MOUNT_TRACE is set.  The rendered
 root bone is the last root= (x, y, z) component in each trace line.
@@ -47,6 +47,10 @@ def check(path):
     post = traces[first_false:first_false + 15]
     post_root_rises = [float(post[i][10]) - float(post[i - 1][10]) for i in range(1, len(post))]
     print(f"  post_mount_root_rise={max(post_root_rises) if post_root_rises else 0.0:.4f}")
+    locomotion = any(trace[12] != "Idle" for trace in post)
+    if locomotion and len(post) > 1:
+        print(f"  post_mount_root_step={float(post[1][10]) - float(post[0][10]):.4f} " +
+              f"post_mount_max_down={min(post_root_rises):.4f}")
     # The settle frames are the mount frames already playing the Idle pose.
     settle = [trace for trace in traces[:first_false] if trace[5] == "True" and trace[12] == "Idle"]
     settle_change = float(traces[first_false][10]) - float(settle[0][10]) if settle else 0.0
@@ -66,11 +70,18 @@ def check(path):
     # settle); the skinned mesh follows the root bone, which is the check.
     if max(root_rises) > MAX_RISE:
         raise SystemExit(f"FAIL {path}: rendered character jumps at mount end")
-    if post_root_rises and max(post_root_rises) > .02:
+    if locomotion:
+        # The player kept walking/running after the mount. The first locomotion
+        # pose must blend in rather than replace Idle in a single frame.
+        if len(post) > 1 and float(post[1][10]) - float(post[0][10]) < -.02:
+            raise SystemExit(f"FAIL {path}: locomotion starts with a downward snap")
+        if post_root_rises and min(post_root_rises) < -.06:
+            raise SystemExit(f"FAIL {path}: rendered character snaps down after the mount")
+    elif post_root_rises and max(post_root_rises) > .02:
         raise SystemExit(f"FAIL {path}: rendered character twitches after the mount")
     if abs(settle_change) > .05:
         raise SystemExit(f"FAIL {path}: rendered character snaps vertically while settling into Idle")
-    if abs(float(final_body) - dest_y) > .1:
+    if not locomotion and abs(float(final_body) - dest_y) > .1:
         raise SystemExit(f"FAIL {path}: player did not finish at the ledge destination")
     print("  PASS")
 

@@ -14,8 +14,8 @@ Direct3D:
     VRAM:     7956 MB
     Driver:   32.0.16.2114
 Begin MonoManager ReloadAssembly
-- Loaded All Assemblies, in  0.063 seconds
-- Finished resetting the current domain, in  0.001 seconds
+- Loaded All Assemblies, in  0.072 seconds
+- Finished resetting the current domain, in  0.002 seconds
 [Physics::Module] Selected backend.
 [Physics::Module] Name: PhysX
 [Physics::Module] Id: 0xf2b8ea05
@@ -24,8 +24,8 @@ Begin MonoManager ReloadAssembly
 [Physics::Module] Threading Mode: Multi-Threaded
 <RI> Initializing input.
 <RI> Input initialized.
-UnloadTime: 0.353700 ms
-Campaign build 2026-12-27 20:24:18 +01:00
+UnloadTime: 0.444900 ms
+Campaign build 2026-12-27 20:39:04 +01:00
 User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
 INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
 BSP lighting: 5439 mapped surfaces, 1024x1024 atlas, 651818 shadow bytes
@@ -33,6 +33,7 @@ BSP lighting: 6 mapped surfaces, 32x32 atlas, 400 shadow bytes
 BSP lighting: 14 mapped surfaces, 32x32 atlas, 147 shadow bytes
 BSP lighting: 13 mapped surfaces, 32x16 atlas, 24 shadow bytes
 BSP lighting: 11 mapped surfaces, 32x64 atlas, 819 shadow bytes
+BSP lighting: 4 mapped surfaces, 16x16 atlas, 0 shadow bytes
 BSP lighting: 34 mapped surfaces, 32x32 atlas, 136 shadow bytes
 BSP lighting: 1 mapped surfaces, 8x8 atlas, 32 shadow bytes
 BSP lighting: 10 mapped surfaces, 32x16 atlas, 59 shadow bytes
@@ -44,6 +45,8 @@ BSP lighting: 13 mapped surfaces, 32x16 atlas, 12 shadow bytes
 BSP lighting: 13 mapped surfaces, 32x16 atlas, 42 shadow bytes
 BSP lighting: 13 mapped surfaces, 32x16 atlas, 30 shadow bytes
 BSP lighting: 10 mapped surfaces, 32x16 atlas, 208 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 4 mapped surfaces, 16x16 atlas, 0 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x32 atlas, 15 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x32 atlas, 8 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x16 atlas, 32 shadow bytes
@@ -51,9 +54,11 @@ BSP lighting: 1 mapped surfaces, 8x8 atlas, 10 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x32 atlas, 13 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x32 atlas, 31 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x16 atlas, 56 shadow bytes
+BSP lighting: 4 mapped surfaces, 16x16 atlas, 0 shadow bytes
 BSP lighting: 11 mapped surfaces, 32x32 atlas, 232 shadow bytes
 BSP lighting: 11 mapped surfaces, 32x32 atlas, 196 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x32 atlas, 17 shadow bytes
+BSP lighting: 2 mapped surfaces, 8x8 atlas, 0 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x16 atlas, 8 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x16 atlas, 16 shadow bytes
 BSP lighting: 13 mapped surfaces, 32x16 atlas, 36 shadow bytes
@@ -61,6 +66,7 @@ BSP lighting: 6 mapped surfaces, 16x32 atlas, 56 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x32 atlas, 58 shadow bytes
 BSP lighting: 10 mapped surfaces, 32x16 atlas, 46 shadow bytes
 BSP lighting: 12 mapped surfaces, 32x16 atlas, 22 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x16 atlas, 14 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x16 atlas, 14 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x16 atlas, 12 shadow bytes
@@ -97,6 +103,7 @@ Ignoring invalid pickup position for BlueJellyBean6: (0.00, 0.00, 0.00)
 Ignoring invalid pickup position for GreenJellyBean6: (-2.98, 0.00, -30.84)
 Ignoring invalid pickup position for SpottedJellyBean5: (-15353720000000000000000.00, 0.00, 0.00)
 BSP lighting: 112 mapped surfaces, 64x64 atlas, 678 shadow bytes
+BSP lighting: 2 mapped surfaces, 16x32 atlas, 0 shadow bytes
 BSP lighting: 100 mapped surfaces, 64x64 atlas, 448 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x32 atlas, 26 shadow bytes
 BSP lighting: 6 mapped surfaces, 16x32 atlas, 22 shadow bytes
@@ -110,6 +117,8 @@ BSP lighting: 5 mapped surfaces, 16x32 atlas, 12 shadow bytes
 BSP lighting: 6 mapped surfaces, 32x32 atlas, 78 shadow bytes
 BSP lighting: 34 mapped surfaces, 64x32 atlas, 552 shadow bytes
 BSP lighting: 6 mapped surfaces, 32x16 atlas, 132 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 0 shadow bytes
 Small spiders loaded: 28 placed, 0 spawners
 Loaded campaign slot 6: Ch3Diffindo.unr
 Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
@@ -255,7 +264,7 @@ MTRACE f=105 body=(-9.353, 1.571, 54.729) grounded=False mount=True model=(-9.37
 MTRACE f=106 body=(-9.353, 1.616, 54.729) grounded=False mount=True model=(-9.380, -0.033, 54.729) root=(-9.284, 0.902, 54.729) motion=run feet=(-9.380, 1.099, 54.729)
 MTRACE f=107 body=(-9.353, 1.661, 54.729) grounded=False mount=True model=(-9.381, -0.033, 54.729) root=(-9.313, 0.947, 54.736) motion=run feet=(-9.381, 1.099, 54.729)
 MTRACE f=108 body=(-9.353, 1.703, 54.729) grounded=False mount=True model=(-9.383, -0.032, 54.729) root=(-9.341, 0.992, 54.743) motion=run feet=(-9.383, 1.100, 54.729)
-MTRACE f=109 body=(-9.353, 1.744, 54.729) grounded=False mount=True model=(-9.385, -0.031, 54.729) root=(-9.377, 1.051, 54.754) motion=run feet=(-9.385, 1.101, 54.729)
+MTRACE f=109 body=(-9.353, 1.744, 54.729) grounded=False mount=True model=(-9.385, -0.031, 54.729) root=(-9.377, 1.050, 54.754) motion=run feet=(-9.385, 1.101, 54.729)
 MTRACE f=110 body=(-9.353, 1.782, 54.729) grounded=False mount=True model=(-9.386, -0.031, 54.729) root=(-9.413, 1.109, 54.765) motion=run feet=(-9.386, 1.101, 54.729)
 MTRACE f=111 body=(-9.353, 1.816, 54.729) grounded=False mount=True model=(-9.388, -0.030, 54.729) root=(-9.454, 1.174, 54.776) motion=run feet=(-9.388, 1.102, 54.729)
 MTRACE f=112 body=(-9.353, 1.847, 54.729) grounded=False mount=True model=(-9.390, -0.029, 54.729) root=(-9.494, 1.239, 54.788) motion=run feet=(-9.390, 1.103, 54.729)

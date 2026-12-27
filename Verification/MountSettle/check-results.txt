@@ -1,4 +1,4 @@
-﻿Fixed build: 2026-12-27 20:24:18 +01:00
+﻿Fixed build: 2026-12-27 20:39:04 +01:00
 D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-low-01\player.log
   clip=climb32 dest_y=1.930 final_body_y=1.900 final_root_y=1.818
   max_root_rise=0.0640 max_model_rise=0.1380 max_body_rise=0.0270
@@ -8,38 +8,70 @@ D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-low-01\player.lo
   PASS
 D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-low-02\player.log
   clip=climb32 dest_y=1.930 final_body_y=1.900 final_root_y=1.818
-  max_root_rise=0.0640 max_model_rise=0.1380 max_body_rise=0.0270
+  max_root_rise=0.0630 max_model_rise=0.1380 max_body_rise=0.0220
   post_mount_root_rise=0.0000
   settle_root_shift=0.0150
-  grounded_after_mount=139 motion=Idle body_y=1.900 root_y=1.818
+  grounded_after_mount=141 motion=Idle body_y=1.900 root_y=1.818
   PASS
 D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-medium-01\player.log
   clip=climb64 dest_y=5.994 final_body_y=5.964 final_root_y=5.882
-  max_root_rise=0.0100 max_model_rise=0.2730 max_body_rise=0.0000
+  max_root_rise=0.0100 max_model_rise=0.2740 max_body_rise=0.0000
   post_mount_root_rise=0.0000
   settle_root_shift=0.0110
-  grounded_after_mount=177 motion=Idle body_y=5.964 root_y=5.882
+  grounded_after_mount=197 motion=Idle body_y=5.964 root_y=5.882
   PASS
 D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-medium-02\player.log
   clip=climb64 dest_y=5.994 final_body_y=5.964 final_root_y=5.882
-  max_root_rise=0.0100 max_model_rise=0.2730 max_body_rise=0.0000
+  max_root_rise=0.0100 max_model_rise=0.2740 max_body_rise=0.0000
   post_mount_root_rise=0.0000
   settle_root_shift=0.0110
-  grounded_after_mount=177 motion=Idle body_y=5.964 root_y=5.882
+  grounded_after_mount=197 motion=Idle body_y=5.964 root_y=5.882
   PASS
 D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-tall-01\player.log
   clip=climb96end dest_y=-2.134 final_body_y=-2.164 final_root_y=-2.246
-  max_root_rise=0.0190 max_model_rise=0.4090 max_body_rise=0.0000
+  max_root_rise=0.0190 max_model_rise=0.4120 max_body_rise=0.0000
   post_mount_root_rise=0.0000
   settle_root_shift=0.0090
-  grounded_after_mount=226 motion=Idle body_y=-2.164 root_y=-2.246
+  grounded_after_mount=245 motion=Idle body_y=-2.164 root_y=-2.246
   PASS
 D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-tall-02\player.log
   clip=climb96end dest_y=-2.134 final_body_y=-2.164 final_root_y=-2.246
-  max_root_rise=0.0190 max_model_rise=0.4090 max_body_rise=0.0000
+  max_root_rise=0.0190 max_model_rise=0.4110 max_body_rise=0.0000
   post_mount_root_rise=0.0000
   settle_root_shift=0.0090
-  grounded_after_mount=225 motion=Idle body_y=-2.164 root_y=-2.246
+  grounded_after_mount=245 motion=Idle body_y=-2.164 root_y=-2.246
+  PASS
+D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-low-hold-01\player.log
+  clip=climb32 dest_y=1.930 final_body_y=1.900 final_root_y=1.818
+  max_root_rise=0.0540 max_model_rise=0.1380 max_body_rise=0.0170
+  post_mount_root_rise=0.0490
+  post_mount_root_step=0.0000 post_mount_max_down=-0.0350
+  settle_root_shift=0.0150
+  grounded_after_mount=161 motion=run body_y=1.900 root_y=1.818
+  PASS
+D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-low-hold-02\player.log
+  clip=climb32 dest_y=1.930 final_body_y=1.900 final_root_y=1.818
+  max_root_rise=0.0550 max_model_rise=0.1380 max_body_rise=0.0170
+  post_mount_root_rise=0.0490
+  post_mount_root_step=0.0000 post_mount_max_down=-0.0350
+  settle_root_shift=0.0150
+  grounded_after_mount=140 motion=run body_y=1.900 root_y=1.818
+  PASS
+D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-high-walk-01\player.log
+  clip=climb96start dest_y=6.523 final_body_y=6.419 final_root_y=6.335
+  max_root_rise=0.0530 max_model_rise=0.4140 max_body_rise=0.0050
+  post_mount_root_rise=0.0530
+  post_mount_root_step=-0.0110 post_mount_max_down=-0.0320
+  settle_root_shift=0.0200
+  grounded_after_mount=188 motion=Idle body_y=6.504 root_y=6.422
+  PASS
+D:\repos\hp_claude\hp2_campaign\Verification\Routes\mountsettle-high-walk-02\player.log
+  clip=climb96start dest_y=6.523 final_body_y=6.415 final_root_y=6.331
+  max_root_rise=0.0530 max_model_rise=0.4140 max_body_rise=0.0050
+  post_mount_root_rise=0.0530
+  post_mount_root_step=-0.0110 post_mount_max_down=-0.0320
+  settle_root_shift=0.0200
+  grounded_after_mount=188 motion=Idle body_y=6.504 root_y=6.422
   PASS
 
 Pre-fix controls (same route driver, diagnostic build 19:55, old LedgeMount):

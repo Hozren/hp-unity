@@ -655,18 +655,29 @@ namespace Hp2.Models
             var actor = transform.parent;
             if (actor.position == lastPlacement) return;
             lastPlacement = actor.position;
-            transform.localPosition = placementOffset;
+            transform.localPosition = AlignedLocalPositionAt(actor.position);
+        }
+
+        // Local placement that puts the sole on the supporting floor at the
+        // supplied actor position. FollowSupportingFloor uses it for the live
+        // actor; LedgeMount uses it to pre-compute the grounded pose while the
+        // mount's own feet compensation is still active.
+        internal Vector3 AlignedLocalPositionAt(Vector3 actorPosition)
+        {
+            var parent = transform.parent;
+            Vector3 world = parent.TransformPoint(placementOffset);
             // Scripted walking marks specify cylinder centres. Resolve the missing walking
             // physics within a step of the expected sole, leaving authored airborne poses free.
             const float step = 24f * .0254f;
-            var sole = actor.position - Vector3.up * standingHeight;
+            var sole = actorPosition - Vector3.up * standingHeight;
             var ray = new Ray(sole + Vector3.up * step, Vector3.down);
             int count = Physics.RaycastNonAlloc(ray, floorHits, 2f * step, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
             float nearest = float.PositiveInfinity;
             for (int i = 0; i < count; i++)
                 if (floorHits[i].collider is MeshCollider && floorHits[i].normal.y >= .7f)
                     nearest = Mathf.Min(nearest, floorHits[i].distance);
-            if (nearest < float.PositiveInfinity) transform.position += Vector3.up * (step - nearest);
+            if (nearest < float.PositiveInfinity) world += Vector3.up * (step - nearest);
+            return parent.InverseTransformPoint(world);
         }
         public bool SetIdle(string sequence)
         {
@@ -1520,5 +1531,3 @@ namespace Hp2.Models
         }
     }
 }
-
-

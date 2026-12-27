@@ -24,8 +24,8 @@ Begin MonoManager ReloadAssembly
 [Physics::Module] Threading Mode: Multi-Threaded
 <RI> Initializing input.
 <RI> Input initialized.
-UnloadTime: 0.319800 ms
-Campaign build 2026-12-27 19:58:37 +01:00
+UnloadTime: 0.423600 ms
+Campaign build 2026-12-27 20:09:53 +01:00
 User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
 INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
 BSP lighting: 5439 mapped surfaces, 1024x1024 atlas, 651818 shadow bytes
@@ -237,10 +237,10 @@ MTRACE f=92 body=(-41.778, 4.345, -9.353) grounded=False mount=True model=(-41.7
 MTRACE f=93 body=(-41.778, 4.354, -9.353) grounded=False mount=True model=(-41.778, 3.207, -9.355) root=(-41.916, 4.536, -9.378) motion=run feet=(-41.778, 4.339, -9.355)
 MECH MOVE end pos=(-41.778, 4.366, -9.353)
 MTRACE f=94 body=(-41.778, 4.366, -9.353) grounded=False mount=True model=(-41.778, 3.208, -9.356) root=(-41.962, 4.633, -9.384) motion=run feet=(-41.778, 4.340, -9.356)
-MECH CMD wait 1.2 pos=(-41.78, 4.37, -9.35)
+MECH CMD wait 2.5 pos=(-41.78, 4.37, -9.35)
 MTRACE f=95 body=(-41.778, 4.381, -9.353) grounded=False mount=True model=(-41.778, 3.208, -9.357) root=(-41.967, 4.676, -9.418) motion=run feet=(-41.778, 4.340, -9.357)
 MTRACE f=96 body=(-41.778, 4.399, -9.353) grounded=False mount=True model=(-41.778, 3.208, -9.358) root=(-41.973, 4.719, -9.451) motion=run feet=(-41.778, 4.340, -9.358)
-MTRACE f=97 body=(-41.778, 4.420, -9.353) grounded=False mount=True model=(-41.778, 3.209, -9.359) root=(-41.966, 4.744, -9.495) motion=run feet=(-41.778, 4.341, -9.359)
+MTRACE f=97 body=(-41.778, 4.420, -9.353) grounded=False mount=True model=(-41.778, 3.209, -9.359) root=(-41.966, 4.744, -9.494) motion=run feet=(-41.778, 4.341, -9.359)
 MTRACE f=98 body=(-41.778, 4.444, -9.353) grounded=False mount=True model=(-41.778, 3.209, -9.360) root=(-41.959, 4.768, -9.538) motion=run feet=(-41.778, 4.341, -9.360)
 MTRACE f=99 body=(-41.778, 4.470, -9.353) grounded=False mount=True model=(-41.778, 3.209, -9.361) root=(-41.960, 4.789, -9.572) motion=run feet=(-41.778, 4.341, -9.361)
 MTRACE f=100 body=(-41.778, 4.498, -9.353) grounded=False mount=True model=(-41.778, 3.210, -9.361) root=(-41.962, 4.811, -9.606) motion=run feet=(-41.778, 4.342, -9.361)
@@ -257,7 +257,7 @@ MTRACE f=109 body=(-41.778, 4.840, -9.353) grounded=False mount=True model=(-41.
 MTRACE f=110 body=(-41.778, 4.885, -9.353) grounded=False mount=True model=(-41.778, 3.214, -9.370) root=(-42.153, 5.040, -9.788) motion=run feet=(-41.778, 4.346, -9.370)
 MTRACE f=111 body=(-41.778, 4.930, -9.353) grounded=False mount=True model=(-41.778, 3.214, -9.371) root=(-42.170, 5.066, -9.797) motion=run feet=(-41.778, 4.346, -9.371)
 MTRACE f=112 body=(-41.778, 4.977, -9.353) grounded=False mount=True model=(-41.778, 3.214, -9.372) root=(-42.186, 5.092, -9.807) motion=run feet=(-41.778, 4.346, -9.372)
-MTRACE f=113 body=(-41.778, 5.024, -9.353) grounded=False mount=True model=(-41.778, 3.215, -9.373) root=(-42.202, 5.122, -9.813) motion=run feet=(-41.778, 4.347, -9.373)
+MTRACE f=113 body=(-41.778, 5.023, -9.353) grounded=False mount=True model=(-41.778, 3.215, -9.373) root=(-42.202, 5.122, -9.813) motion=run feet=(-41.778, 4.347, -9.373)
 MTRACE f=114 body=(-41.778, 5.071, -9.353) grounded=False mount=True model=(-41.778, 3.215, -9.374) root=(-42.217, 5.152, -9.819) motion=run feet=(-41.778, 4.347, -9.374)
 MTRACE f=115 body=(-41.778, 5.118, -9.353) grounded=False mount=True model=(-41.778, 3.216, -9.375) root=(-42.233, 5.185, -9.821) motion=run feet=(-41.778, 4.348, -9.375)
 MTRACE f=116 body=(-41.778, 5.166, -9.353) grounded=False mount=True model=(-41.778, 3.216, -9.376) root=(-42.249, 5.218, -9.824) motion=run feet=(-41.778, 4.348, -9.376)
@@ -266,7 +266,7 @@ MTRACE f=118 body=(-41.778, 5.262, -9.353) grounded=False mount=True model=(-41.
 MTRACE f=119 body=(-41.778, 5.309, -9.353) grounded=False mount=True model=(-41.778, 3.217, -9.378) root=(-42.296, 5.323, -9.824) motion=run feet=(-41.778, 4.349, -9.378)
 MTRACE f=120 body=(-41.778, 5.356, -9.353) grounded=False mount=True model=(-41.778, 3.218, -9.379) root=(-42.311, 5.358, -9.823) motion=run feet=(-41.778, 4.350, -9.379)
 MTRACE f=121 body=(-41.778, 5.402, -9.353) grounded=False mount=True model=(-41.778, 3.218, -9.380) root=(-42.324, 5.392, -9.821) motion=run feet=(-41.778, 4.350, -9.380)
-MTRACE f=122 body=(-41.778, 5.448, -9.353) grounded=False mount=True model=(-41.778, 3.218, -9.381) root=(-42.337, 5.426, -9.819) motion=run feet=(-41.778, 4.350, -9.381)
+MTRACE f=122 body=(-41.778, 5.448, -9.353) grounded=False mount=True model=(-41.778, 3.218, -9.381) root=(-42.337, 5.425, -9.819) motion=run feet=(-41.778, 4.350, -9.381)
 MTRACE f=123 body=(-41.778, 5.493, -9.353) grounded=False mount=True model=(-41.778, 3.219, -9.382) root=(-42.347, 5.456, -9.818) motion=run feet=(-41.778, 4.351, -9.382)
 MTRACE f=124 body=(-41.778, 5.536, -9.353) grounded=False mount=True model=(-41.778, 3.219, -9.383) root=(-42.357, 5.487, -9.817) motion=run feet=(-41.778, 4.351, -9.383)
 MTRACE f=125 body=(-41.778, 5.579, -9.353) grounded=False mount=True model=(-41.778, 3.219, -9.384) root=(-42.363, 5.514, -9.817) motion=run feet=(-41.778, 4.351, -9.384)
@@ -314,17 +314,100 @@ MTRACE f=164 body=(-41.778, 5.994, -10.087) grounded=False mount=True model=(-41
 MTRACE f=165 body=(-41.778, 5.994, -10.115) grounded=False mount=True model=(-41.778, 3.235, -9.419) root=(-41.772, 5.869, -10.292) motion=run feet=(-41.778, 4.367, -9.419)
 MTRACE f=166 body=(-41.778, 5.994, -10.139) grounded=False mount=True model=(-41.778, 3.235, -9.420) root=(-41.774, 5.869, -10.292) motion=run feet=(-41.778, 4.367, -9.420)
 MTRACE f=167 body=(-41.778, 5.994, -10.159) grounded=False mount=True model=(-41.778, 3.236, -9.421) root=(-41.775, 5.870, -10.283) motion=run feet=(-41.778, 4.368, -9.421)
-MECH CMD stop pos=(-41.78, 5.99, -10.16)
-MTRACE f=168 body=(-41.778, 5.994, -10.159) grounded=False mount=True model=(-41.778, 3.236, -9.421) root=(-41.777, 5.870, -10.274) motion=run feet=(-41.778, 4.368, -9.421)
-Snail orangesnail0 trail disabled; cause=disabled cleared=14
-Snail orangesnail2 trail disabled; cause=disabled cleared=15
-Snail orangesnail3 trail disabled; cause=disabled cleared=15
-Snail orangesnail5 trail disabled; cause=disabled cleared=14
+MTRACE f=168 body=(-41.778, 5.994, -10.173) grounded=False mount=True model=(-41.778, 3.236, -9.422) root=(-41.777, 5.870, -10.275) motion=run feet=(-41.778, 4.368, -9.422)
+MTRACE f=169 body=(-41.778, 5.994, -10.182) grounded=False mount=True model=(-41.778, 3.236, -9.423) root=(-41.777, 5.870, -10.256) motion=run feet=(-41.778, 4.368, -9.423)
+MTRACE f=170 body=(-41.778, 5.994, -10.185) grounded=False mount=True model=(-41.778, 3.237, -9.423) root=(-41.778, 5.871, -10.237) motion=Idle feet=(-41.778, 4.369, -9.423)
+MTRACE f=171 body=(-41.778, 5.989, -10.185) grounded=False mount=True model=(-41.778, 3.510, -9.550) root=(-41.778, 5.873, -10.218) motion=Idle feet=(-41.778, 4.635, -9.550)
+MTRACE f=172 body=(-41.778, 5.984, -10.185) grounded=False mount=True model=(-41.778, 3.783, -9.677) root=(-41.778, 5.875, -10.199) motion=Idle feet=(-41.778, 4.900, -9.677)
+MTRACE f=173 body=(-41.778, 5.979, -10.185) grounded=False mount=True model=(-41.778, 4.056, -9.804) root=(-41.778, 5.877, -10.180) motion=Idle feet=(-41.778, 5.166, -9.804)
+MTRACE f=174 body=(-41.778, 5.974, -10.185) grounded=False mount=True model=(-41.778, 4.329, -9.931) root=(-41.778, 5.878, -10.161) motion=Idle feet=(-41.778, 5.432, -9.931)
+MTRACE f=175 body=(-41.778, 5.969, -10.185) grounded=False mount=True model=(-41.778, 4.602, -10.058) root=(-41.778, 5.880, -10.141) motion=Idle feet=(-41.778, 5.698, -10.058)
+MTRACE f=176 body=(-41.778, 5.964, -10.185) grounded=False mount=False model=(-41.778, 4.875, -10.185) root=(-41.778, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=177 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.778, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=178 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.778, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=179 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.778, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=180 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.777, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=181 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.777, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=182 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.777, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=183 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.777, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=184 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.777, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=185 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.777, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=186 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.776, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=187 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.776, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=188 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.776, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=189 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.776, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=190 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.776, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+Mover LoopMover0 entered Trigger0 (SFX01)
+Played map sound SFX01 (pendulum_swing1)
+MTRACE f=191 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.775, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=192 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.775, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=193 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.775, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=194 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.775, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=195 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.775, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=196 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.774, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=197 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.774, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=198 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.774, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=199 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.774, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=200 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.774, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=201 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.773, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=202 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.773, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=203 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.773, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=204 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.773, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=205 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.772, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=206 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.772, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=207 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.772, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=208 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.772, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=209 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.772, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=210 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.771, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=211 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.771, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=212 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.771, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=213 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.771, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=214 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.771, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=215 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.770, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=216 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.770, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=217 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.770, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=218 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.770, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=219 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.770, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=220 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.769, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+Harry damaged 24 (raw 20), health 57
+Pixie attacked for 20
+MTRACE f=221 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.769, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MECH WAIT health=57 pos=(-41.78, 5.96, -10.19)
+MTRACE f=222 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.769, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=223 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.769, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=224 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.769, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=225 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.768, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=226 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.768, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=227 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.768, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=228 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.768, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=229 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.768, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=230 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.768, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=231 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.768, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=232 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.767, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=233 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.767, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=234 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.767, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=235 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.767, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=236 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.767, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=237 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.767, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=238 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.767, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=239 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.767, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=240 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.766, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=241 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.766, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=242 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.766, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=243 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.766, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=244 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.766, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MTRACE f=245 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.766, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+MECH CMD stop pos=(-41.78, 5.96, -10.19)
+MTRACE f=246 body=(-41.778, 5.964, -10.185) grounded=True mount=False model=(-41.778, 4.875, -10.185) root=(-41.766, 5.882, -10.122) motion=Idle feet=(-41.778, 5.964, -10.185)
+Snail orangesnail0 trail disabled; cause=disabled cleared=20
+Snail orangesnail2 trail disabled; cause=disabled cleared=22
+Snail orangesnail3 trail disabled; cause=disabled cleared=22
+Snail orangesnail5 trail disabled; cause=disabled cleared=20
 Snail orangesnail8 trail disabled; cause=disabled cleared=1
-Snail orangesnail6 trail disabled; cause=disabled cleared=14
-Snail orangesnail9 trail disabled; cause=disabled cleared=14
-Snail orangesnail11 trail disabled; cause=disabled cleared=14
-Snail orangesnail10 trail disabled; cause=disabled cleared=14
+Snail orangesnail6 trail disabled; cause=disabled cleared=20
+Snail orangesnail9 trail disabled; cause=disabled cleared=20
+Snail orangesnail11 trail disabled; cause=disabled cleared=20
+Snail orangesnail10 trail disabled; cause=disabled cleared=20
 [Physics::Module] Cleanup current backned.
 [Physics::Module] Id: 0xf2b8ea05
 Input System module state changed to: ShutdownInProgress.

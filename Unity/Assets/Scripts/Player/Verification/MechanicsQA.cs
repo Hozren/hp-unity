@@ -36,7 +36,7 @@ public class MechanicsQA : MonoBehaviour
     private static Vector3 jumpStart;
     private static float jumpApex, jumpSpeed;
     private static string jumpClip;
-    private static bool jumpSent;
+    private static bool jumpSent, jumpMounted;
     private static Transform approachedNpc;
     private static readonly bool traceMount = Environment.GetEnvironmentVariable("HP2_MOUNT_TRACE") != null;
 
@@ -444,6 +444,7 @@ public class MechanicsQA : MonoBehaviour
                 jumpStart = h.transform.position;
                 jumpApex = jumpStart.y;
                 jumpSent = false;
+                jumpMounted = false;
                 return true;
             case "pos":
                 Debug.Log("MECH POS " + h.transform.position.ToString("F3") + " ground=" + body.isGrounded);
@@ -477,7 +478,11 @@ public class MechanicsQA : MonoBehaviour
         if (words[0] == "jump")
         {
             float delta = Mathf.Min(Time.deltaTime, .035f);
-            h.ApplyInput(moveAxes, !jumpSent, 0f, 0f, delta);
+            // Once the jump turns into a ledge mount, stop holding the approach
+            // direction, otherwise the first grounded frame runs the landing
+            // check with walk input still applied and starts a new run cycle.
+            if (h.IsMounting) jumpMounted = true;
+            h.ApplyInput(jumpMounted ? Vector2.zero : moveAxes, !jumpSent, 0f, 0f, delta);
             if (!jumpSent)
             {
                 jumpClip = h.GetComponent<Hp2.Models.PlayableHarryVisual>()?.ActiveMotion;

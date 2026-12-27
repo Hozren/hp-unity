@@ -13,7 +13,8 @@ namespace Hp2.Preview
         private Vector3 start, destination, feetOffset, animationCorrection;
         private float elapsed, duration, startClipDuration;
         private float settleElapsed, settleDuration;
-        private Vector3 settleFeet;
+        private Vector3 settleFeet, settleModelStart, settleModelTarget;
+        private float settleDrop;
         private Collider support;
         private Transform feet;
         private CharacterModel model;
@@ -125,15 +126,22 @@ namespace Hp2.Preview
         {
             if (settleDuration > 0f)
             {
-                settleElapsed += dt;
+                float previous = settleElapsed;
+                settleElapsed = Mathf.Min(settleDuration, previous + dt);
                 float settle = Mathf.Clamp01(settleElapsed / settleDuration);
+                float advance = (settleElapsed - previous) / settleDuration;
+                // The capsule finished the pull-up just above the ledge. Seat it
+                // during the same transition instead of falling onto the floor,
+                // which would trigger the landing animation right after the climb.
+                if (settleDrop > 0f) body.Move(Vector3.down * (settleDrop * advance));
                 feet.localPosition = Vector3.Lerp(settleFeet, feetOffset, settle);
+                model.transform.localPosition = Vector3.Lerp(settleModelStart, settleModelTarget, settle);
                 if (settle >= 1f) FinishSettle();
                 return;
             }
             if (!support || !support.enabled)
             {
-                BeginSettle();
+                BeginSettle(body.transform.position);
                 return;
             }
             elapsed += dt;
@@ -151,7 +159,8 @@ namespace Hp2.Preview
             var collision = body.Move(next - body.transform.position);
             feet.localPosition = feetOffset + animationCorrection * t -
                 body.transform.InverseTransformVector(body.transform.position - from);
-            if ((collision & CollisionFlags.Above) != 0 || t >= 1f) BeginSettle();
+            if ((collision & CollisionFlags.Above) != 0 || t >= 1f)
+                BeginSettle(t >= 1f ? to - Vector3.up * (LandingClearance - body.skinWidth) : body.transform.position);
         }
 
         // The climb clip leaves the Move bone at the top of the ledge. Idle is
@@ -159,10 +168,19 @@ namespace Hp2.Preview
         // feet correction immediately would fling the mesh upwards for the length
         // of the tween. Fade the correction in step with the pose instead: the
         // rendered character stays put while the skeleton settles into Idle.
-        private void BeginSettle()
+        private void BeginSettle(Vector3 targetActor)
         {
             if (settleDuration > 0f) return;
             settleFeet = feet.localPosition;
+            settleDrop = Mathf.Max(0f, body.transform.position.y - targetActor.y);
+            settleModelStart = model.transform.localPosition;
+            // Keep floor following disabled while the mount's feet offset is
+            // active: Harry's model uses that helper transform as its floor
+            // reference, so enabling it mid-climb would align against the
+            // compensated pose. Compute the final grounded placement instead and
+            // fade the model into it together with the feet correction.
+            Vector3 finalFeet = targetActor + body.transform.TransformPoint(feetOffset) - body.transform.position;
+            settleModelTarget = model.AlignedLocalPositionAt(finalFeet);
             settleElapsed = 0f;
             settleDuration = PlayableHarryVisual.MountSettleTween;
             player.ResumeAfterMount();
@@ -174,6 +192,8 @@ namespace Hp2.Preview
             settleDuration = 0f;
             Active = false;
             feet.localPosition = feetOffset;
+            model.transform.localPosition = settleModelTarget;
+            model.SetSurfaceContact(true);
         }
 
         public void Cancel()

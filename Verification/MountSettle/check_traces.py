@@ -47,6 +47,10 @@ def check(path):
     post = traces[first_false:first_false + 15]
     post_root_rises = [float(post[i][10]) - float(post[i - 1][10]) for i in range(1, len(post))]
     print(f"  post_mount_root_rise={max(post_root_rises) if post_root_rises else 0.0:.4f}")
+    # The settle frames are the mount frames already playing the Idle pose.
+    settle = [trace for trace in traces[:first_false] if trace[5] == "True" and trace[12] == "Idle"]
+    settle_change = float(traces[first_false][10]) - float(settle[0][10]) if settle else 0.0
+    print(f"  settle_root_shift={settle_change:.4f}")
     grounded_after = next((trace for trace in traces[first_false:] if trace[4] == "True"), None)
     if grounded_after is None:
         raise SystemExit(f"FAIL {path}: player never grounded after the mount")
@@ -64,6 +68,8 @@ def check(path):
         raise SystemExit(f"FAIL {path}: rendered character jumps at mount end")
     if post_root_rises and max(post_root_rises) > .02:
         raise SystemExit(f"FAIL {path}: rendered character twitches after the mount")
+    if abs(settle_change) > .05:
+        raise SystemExit(f"FAIL {path}: rendered character snaps vertically while settling into Idle")
     if abs(float(final_body) - dest_y) > .1:
         raise SystemExit(f"FAIL {path}: player did not finish at the ledge destination")
     print("  PASS")

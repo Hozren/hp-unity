@@ -99,7 +99,7 @@ namespace Hp2.Preview
             float uu = lift.y / MetresPerUnit;
             bool twoClips = uu >= 80f && !falling;
             string clip = uu < 48f ? "climb32" : uu < 80f ? "climb64" : twoClips ? "climb96start" : "climb96end";
-            float animatedHeight = uu < 48f ? 32f : uu < 80f ? 64f : twoClips ? 96f : 82f;
+            float animatedHeight = uu < 48f ? 32f : uu < 80f ? 64f : 96f;
             float tween = clip == "climb96end" ? .2f : 0f;
             // The Move bone supplies the authored displacement. Correct its nominal
             // rise and advance to match the ledge found by the collision probes.

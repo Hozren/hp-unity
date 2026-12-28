@@ -29,10 +29,11 @@ namespace Hp2.Player
         private Texture2D header, headerLeft, headerRight, footer, footerLeft, footerRight;
         private Texture2D crestGryf, crestHuff, crestRave, crestSlyth;
         private Texture2D map, challengeScore, controls;
+        private Texture2D confirmBackground, confirmButton, confirmButtonHover;
         private Texture2D wandCursor, cursorSpark;
         private CursorFireTexture cursorFire;
         private bool cursorLoaded;
-        private GUIStyle countStyle, headingStyle, footerStyle;
+        private GUIStyle countStyle, headingStyle, footerStyle, confirmMessageStyle, confirmButtonStyle;
         private WizardCardFolio cardFolio;
         private bool debugOpen;
         private int debugClosedFrame = -1;
@@ -99,6 +100,9 @@ namespace Hp2.Player
                 crestSlyth = Icon("HP2SlytherinCrestSM");
                 map = Icon("HP2Maps");
                 challengeScore = Icon("HP2ChallengeScore");
+                confirmBackground = Tile("HP2confirmload");
+                confirmButton = Tile("HP2confirmYes");
+                confirmButtonHover = Tile("HP2confirmYes_HighLight");
             }
             catch (System.Exception error) { Debug.LogWarning("Pause menu textures: " + error.Message); }
         }
@@ -206,7 +210,10 @@ namespace Hp2.Player
             {
                 case 1: HousePoints(state, sideSpace); break;
                 case 2: Folio(sideSpace); break;
-                case 4: QuitPage(); break;
+                case 4:
+                    Main(state, sideSpace, false);
+                    QuitPage();
+                    break;
                 case 5: ChallengesPage(state); break;
                 case 6: DuelPage(state); break;
                 case 7: QuidditchPage(state); break;
@@ -284,7 +291,7 @@ namespace Hp2.Player
                 new Rect(0f, 1f, bounds.width / texture.width, -bounds.height / texture.height));
         }
 
-        private void Main(CampaignState state, float sideSpace)
+        private void Main(CampaignState state, float sideSpace, bool interactive = true)
         {
             const float center = 320f, actionStep = 146f;
             const float status = 48f, upper = 146f, lower = 280f, footerY = 362f;
@@ -294,25 +301,25 @@ namespace Hp2.Player
             var footerBounds = new Rect(left + 3f, 383f, right - left - 6f, 94f);
             DrawPanel(footerBounds, footer, footerLeft, footerRight, true);
 
-            Status(potion, left + 64f, status, state.WiggenwellPotions, "Рябиновый отвар");
-            Status(mucus, left + 144f, status, state.FlobberMucus, "Слизь книжных червей");
-            Status(bark, left + 224f, status, state.WiggenBark, "Кора рябины");
-            Status(beans, right - 176f, status, state.BeanCount, "Конфетки-драже «Берти Боттс»");
-            Status(secrets, right - 64f, status, null, "Тайники");
-            IconButton(crest, Slot(center, 50f, 84f), () => page = 1, "Очки факультетов");
+            Status(potion, left + 64f, status, state.WiggenwellPotions, "Рябиновый отвар", interactive);
+            Status(mucus, left + 144f, status, state.FlobberMucus, "Слизь книжных червей", interactive);
+            Status(bark, left + 224f, status, state.WiggenBark, "Кора рябины", interactive);
+            Status(beans, right - 176f, status, state.BeanCount, "Конфетки-драже «Берти Боттс»", interactive);
+            Status(secrets, right - 64f, status, null, "Тайники", interactive);
+            IconButton(crest, Slot(center, 50f, 84f), () => page = 1, "Очки факультетов", interactive);
             GUI.Label(new Rect(center - 48f, 92f, 96f, 24f), state.HousePoints[0].ToString(), countStyle);
 
-            IconButton(challenges, Slot(center - actionStep, upper, 64f), () => page = 5, "Испытания");
-            IconButton(map, Slot(center + actionStep, upper, 64f), () => page = 8, "Карта");
-            IconButton(duel, Slot(center - actionStep, lower, 64f), () => page = 6, "Дуэльный клуб");
-            IconButton(quidditch, Slot(center + actionStep, lower, 64f), () => page = 7, "Квиддич");
+            IconButton(challenges, Slot(center - actionStep, upper, 64f), () => page = 5, "Испытания", interactive);
+            IconButton(map, Slot(center + actionStep, upper, 64f), () => page = 8, "Карта", interactive);
+            IconButton(duel, Slot(center - actionStep, lower, 64f), () => page = 6, "Дуэльный клуб", interactive);
+            IconButton(quidditch, Slot(center + actionStep, lower, 64f), () => page = 7, "Квиддич", interactive);
             IconButton(folio, new Rect(center - 68f, 134f, 136f, 168f), () => OpenFolio(state),
-                "Карточки волшебников: " + state.WizardCards.Length);
+                "Карточки волшебников: " + state.WizardCards.Length, interactive);
 
-            IconButton(quit, Slot(left + 42f, footerY, 46f), () => page = 4, "Выход");
-            IconButton(controls, Slot(left + 100f, footerY, 46f), () => ShowSettings(true), "Управление");
-            IconButton(sound, Slot(right - 100f, footerY, 46f), () => ShowSettings(false), "Звук и видео");
-            IconButton(back, Slot(right - 42f, footerY, 46f), Close, "Продолжить игру");
+            IconButton(quit, Slot(left + 42f, footerY, 46f), () => page = 4, "Выход", interactive);
+            IconButton(controls, Slot(left + 100f, footerY, 46f), () => ShowSettings(true), "Управление", interactive);
+            IconButton(sound, Slot(right - 100f, footerY, 46f), () => ShowSettings(false), "Звук и видео", interactive);
+            IconButton(back, Slot(right - 42f, footerY, 46f), Close, "Продолжить игру", interactive);
             DrawFooter(state, new Rect(44f, footerBounds.y + 16f, 552f, footerBounds.height - 32f));
         }
 
@@ -505,13 +512,57 @@ namespace Hp2.Player
 
         private void QuitPage()
         {
-            // HP2confirmYes/No turned out to be unlabelled button plates (a plain bar and a red
-            // disc, meant to have text painted on top by the original's own font renderer) rather
-            // than self-explanatory art — drawing them bare was less clear than plain buttons, so
-            // this keeps the simple text buttons instead of guessing at the original composition.
-            GUI.Label(new Rect(0f, 150f, 640f, 50f), "Выйти из игры?", countStyle);
-            if (GUI.Button(new Rect(230f, 230f, 80f, 40f), "Да")) Application.Quit();
-            if (GUI.Button(new Rect(330f, 230f, 80f, 40f), "Нет")) page = 0;
+            // Original HPMessageBox (FEInGamePage.ConfirmQuit): 246x150 modal at
+            // ((640-246)/2, (480-102)/2), HP2confirmload background, the message in
+            // RGB(215,0,215), and two 92x25 Hp2ConfirmYes plates (highlight on hover).
+            const float x = 197f, y = 189f;
+            const float width = 246f;
+            if (confirmBackground)
+                BeanRoomTimer.DrawIcon(new Rect(x, y, confirmBackground.width, confirmBackground.height),
+                    confirmBackground);
+            else
+                DrawPanel(new Rect(x, y, width, 150f), null, null, null, false);
+
+            confirmMessageStyle ??= new GUIStyle(GUI.skin.label)
+            {
+                alignment = TextAnchor.MiddleCenter,
+                wordWrap = true,
+                fontSize = 14
+            };
+            confirmMessageStyle.fontSize = 14;
+            confirmMessageStyle.normal.textColor = new Color(215f / 255f, 0f, 215f / 255f);
+            GUI.Label(new Rect(x + 26f, y + 27f, 194f, 48f),
+                "Вы действительно хотите выйти из игры?", confirmMessageStyle);
+
+            confirmButtonStyle ??= new GUIStyle(GUI.skin.label)
+            {
+                alignment = TextAnchor.MiddleCenter,
+                fontStyle = FontStyle.Bold,
+                fontSize = 14
+            };
+            confirmButtonStyle.fontSize = 14;
+            ConfirmButton(new Rect(x + 18f, y + 78f, 92f, 25f), "Да", true);
+            ConfirmButton(new Rect(x + 138f, y + 78f, 92f, 25f), "Нет", false);
+            hoverText = null;
+        }
+
+        private void ConfirmButton(Rect hit, string caption, bool quit)
+        {
+            bool hover = hit.Contains(Event.current.mousePosition);
+            var texture = hover && confirmButtonHover ? confirmButtonHover : confirmButton;
+            if (texture)
+                BeanRoomTimer.DrawIcon(new Rect(hit.x, hit.y, texture.width, texture.height), texture);
+            else
+                DrawPanel(new Rect(hit.x, hit.y, hit.width, hit.height), null, null, null, false);
+            confirmButtonStyle.normal.textColor = Color.black;
+            GUI.Label(new Rect(hit.x + 1f, hit.y + 1f, hit.width, hit.height), caption, confirmButtonStyle);
+            confirmButtonStyle.normal.textColor = Color.white;
+            GUI.Label(hit, caption, confirmButtonStyle);
+            if (GUI.Button(hit, GUIContent.none, GUIStyle.none))
+            {
+                if (quit) Application.Quit();
+                else page = 0;
+            }
         }
 
         private void Back(float sideSpace = 0f)
@@ -523,11 +574,11 @@ namespace Hp2.Player
 
         private static Rect Slot(float x, float y, float size) => new Rect(x - size * .5f, y - size * .5f, size, size);
 
-        private void Status(Texture2D texture, float x, float y, int? count, string tooltip)
+        private void Status(Texture2D texture, float x, float y, int? count, string tooltip, bool interactive = true)
         {
             var slot = Slot(x, y, 56f);
             DrawCenteredIcon(texture, slot);
-            if (slot.Contains(Event.current.mousePosition)) hoverText = tooltip;
+            if (interactive && slot.Contains(Event.current.mousePosition)) hoverText = tooltip;
             if (count.HasValue) GUI.Label(new Rect(x - 32f, y + 27f, 64f, 22f), count.ToString(), countStyle);
         }
 
@@ -539,9 +590,11 @@ namespace Hp2.Player
             BeanRoomTimer.DrawIcon(new Rect(slot.center - size * .5f, size), texture);
         }
 
-        private void IconButton(Texture2D texture, Rect slot, System.Action action, string tooltip = null)
+        private void IconButton(Texture2D texture, Rect slot, System.Action action, string tooltip = null,
+            bool interactive = true)
         {
             DrawCenteredIcon(texture, slot);
+            if (!interactive) return;
             if (tooltip != null && slot.Contains(Event.current.mousePosition)) hoverText = tooltip;
             if (GUI.Button(slot, GUIContent.none, GUIStyle.none)) action();
         }

@@ -27,6 +27,7 @@ namespace Hp2.Cutscenes
         private static readonly string[] TextureNames = { "Grifpnt", "SlythPnt", "HuffPnt", "RavePnt" };
         private static readonly int[] Houses = { 0, 3, 2, 1 };
         private static Font scoreFont;
+        private Material plaqueMaterial;
         private CampaignState state;
         private Label[] labels;
         private int[] lastPoints;
@@ -42,6 +43,15 @@ namespace Hp2.Cutscenes
             plaques.lastPoints = new int[4];
 
             var font = ScoreFont();
+            var shader = Resources.Load<Shader>("Hp2PlaqueText");
+            if (shader)
+            {
+                // TextMesh's default GUI/Text Shader has ZTest Always. ScriptedTexture
+                // scores in the original are ordinary wall surfaces, so a depth-tested
+                // material is required to keep them hidden outside the chamber.
+                plaques.plaqueMaterial = new Material(shader) { mainTexture = font.material.mainTexture };
+            }
+            else Debug.LogWarning("House point plaque shader Hp2PlaqueText is missing");
             for (int i = 0; i < TextureNames.Length; i++)
             {
                 if (!FindSurface(map, bsp, TextureNames[i], out var center, out var normal, out var height)) continue;
@@ -64,6 +74,7 @@ namespace Hp2.Cutscenes
                 {
                     renderer.shadowCastingMode = ShadowCastingMode.Off;
                     renderer.receiveShadows = false;
+                    if (plaques.plaqueMaterial) renderer.sharedMaterial = plaques.plaqueMaterial;
                 }
                 plaques.labels[i] = new Label
                 {
@@ -128,6 +139,8 @@ namespace Hp2.Cutscenes
         private void LateUpdate()
         {
             if (state == null || labels == null) return;
+            if (plaqueMaterial && scoreFont && scoreFont.material)
+                plaqueMaterial.mainTexture = scoreFont.material.mainTexture;
             var points = state.HousePoints;
             for (int i = 0; i < labels.Length; i++)
             {
@@ -146,6 +159,11 @@ namespace Hp2.Cutscenes
                 label.Mesh.transform.localScale = Vector3.one * scale;
                 label.Scaled = true;
             }
+        }
+
+        private void OnDestroy()
+        {
+            if (plaqueMaterial) Destroy(plaqueMaterial);
         }
     }
 }

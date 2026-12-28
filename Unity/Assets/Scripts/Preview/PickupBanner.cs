@@ -47,6 +47,7 @@ namespace Hp2.Preview
                 Add(Kind.Boomslang, "HP2boomslang");
                 Add(Kind.Potion, "HP2WiggenwellPotion");
                 Add(Kind.Card, "HP2CardFolio");
+                Add(Kind.Star, "HP2StarCounter");
             }
             catch (System.Exception error) { Debug.LogWarning("Pickup banner textures: " + error.Message); }
         }
@@ -76,9 +77,8 @@ namespace Hp2.Preview
             // ingredients top-right, potions bottom-right, cards at 416,4.
             float sx = Screen.width / 640f;
             float sy = Screen.height / 480f;
-            float size = 64f * sy;
             float border = Screen.height / 8f;
-            float x, y;
+            float x, y, width = 64f, height = 64f;
             switch (kind)
             {
                 case Kind.Beans:
@@ -90,6 +90,9 @@ namespace Hp2.Preview
                 case Kind.Card:
                     x = 416f * sx;
                     y = 4f * sy;
+                    // HP2CardFolio is a 128x128 source texture whose 52x64 card art
+                    // sits in its top-left corner (StatusItemWizardCards XScale/YScale).
+                    width = height = 128f;
                     break;
                 case Kind.Star:
                     x = 490f * sx;
@@ -103,14 +106,24 @@ namespace Hp2.Preview
                 case Kind.Bark:
                 case Kind.Mucus:
                     x = 4f * sx;
-                    y = Screen.height - size - border;
+                    y = Screen.height - height * sy - border;
                     break;
                 default: // potion
                     x = Screen.width - 64f * sx - 4f * sx;
-                    y = Screen.height - size - border;
+                    y = Screen.height - height * sy - border;
                     break;
             }
-            return new Rect(x, y, size, size);
+            return new Rect(x, y, width * sy, height * sy);
+        }
+
+        internal static Vector2 FlyTarget(Kind kind)
+        {
+            Rect icon = IconRect(kind);
+            if (kind != Kind.Card) return icon.center;
+            // StatusItemWizardCards.nActualIconW/H: the card art is 52x64 inside
+            // the 128x128 tile, so the pickup targets the top-left artwork.
+            float sy = Screen.height / 480f;
+            return new Vector2(icon.x + 26f * sy, icon.y + 32f * sy);
         }
 
         private void OnGUI()
@@ -133,7 +146,9 @@ namespace Hp2.Preview
             var old = GUI.color;
             GUI.color = new Color(1f, 1f, 1f, alpha);
             BeanRoomTimer.DrawIcon(icon, texture);
-            // StatusItem.DrawCount anchors the number at (50,58) in the 64x64 icon.
+            // StatusItem.DrawCount anchors the number at (50,58) from the icon's
+            // top-left. The card tile is 128x128, but its count still uses this
+            // same unscaled anchor because the card art occupies its top-left 52x64.
             style ??= new GUIStyle(GUI.skin.label)
             {
                 fontStyle = FontStyle.Bold,

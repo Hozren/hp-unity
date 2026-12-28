@@ -69,6 +69,8 @@ def main():
     parser.add_argument("--output", type=Path, default=VERIFICATION / "Routes",
                         help="Parent directory for per-run evidence")
     parser.add_argument("--timeout", type=int, default=600)
+    parser.add_argument("--width", type=int, default=960, help="player window width")
+    parser.add_argument("--height", type=int, default=540, help="player window height")
     parser.add_argument("--slot-number", type=int, default=6)
     parser.add_argument("--flag", action="append", default=[], help="extra player flag, repeatable")
     parser.add_argument("--assert-regex", action="append", default=[], help="required regex in player log, repeatable")
@@ -133,8 +135,8 @@ def main():
         "--trace-cutscene-lines",
         *args.flag,
         "-screen-fullscreen", "0",
-        "-screen-width", "960",
-        "-screen-height", "540",
+        "-screen-width", str(args.width),
+        "-screen-height", str(args.height),
         "-logFile", str(log),
     ]
     print("launch:", " ".join(cmd), flush=True)

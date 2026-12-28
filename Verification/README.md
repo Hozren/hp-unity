@@ -19,6 +19,9 @@
 Текущий отчёт по исправлению подъёма на уступ и лестницы в `Grounds_hub`:
 [MountSettle](MountSettle/README.md).
 Текущий отчёт по спуску по лестницам и прыжку на бегу: [StairsTraversal](StairsTraversal/README.md).
+Текущий отчёт по исправлению меню выхода, значков подбора и видимости чисел очков факультетов: [InterfacePolish](InterfacePolish/README.md).
+Инвентаризация локализаций оригинала: [LocalizationInventory](LocalizationInventory/README.md).
+Анализ enhanced-текстур из HP2 Extended Mod: [EnhancedTextureAnalysis](EnhancedTextureAnalysis/README.md).
 
 ## Повторяемый прогон
 

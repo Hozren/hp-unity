@@ -97,7 +97,7 @@ namespace Hp2.Spells
 
         private void SetHudTarget()
         {
-            var pixel = PickupBanner.IconRect(icon).center;
+            var pixel = PickupBanner.FlyTarget(icon);
             float depth = Mathf.Max(artwork ? HudDepth : .25f, view.nearClipPlane + .1f);
             flight.target = view.ScreenToWorldPoint(new Vector3(pixel.x, Screen.height - pixel.y, depth));
             flight.hasTarget = true;

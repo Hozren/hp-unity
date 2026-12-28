@@ -1,0 +1,99 @@
+log: You can reduce startup time if you configure your web server to add "Content-Encoding: br" response header when serving "Build/WebCompatProbe.framework.js.unityweb" file.
+log: You can reduce startup time if you configure your web server to add "Content-Encoding: br" response header when serving "Build/WebCompatProbe.wasm.unityweb" file.
+log: You can reduce startup time if you configure your web server to add "Content-Encoding: br" response header when serving "Build/WebCompatProbe.data.unityweb" file.
+log: [UnityCache] 'http://127.0.0.1:18531/Build/WebCompatProbe.data.unityweb' successfully downloaded and stored in the browser cache
+log: [UnityMemory] Configuration Parameters - Can be set up in boot.config
+log: "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+log: "memorysetup-allocator-temp-initial-block-size-main=262144"
+log: "memorysetup-allocator-temp-initial-block-size-worker=262144"
+log: "memorysetup-temp-allocator-size-audio-worker=65536"
+log: "memorysetup-temp-allocator-size-cloud-worker=32768"
+log: "memorysetup-temp-allocator-size-background-worker=32768"
+log: "memorysetup-bucket-allocator-granularity=16"
+log: "memorysetup-bucket-allocator-bucket-count=8"
+log: "memorysetup-bucket-allocator-block-size=4194304"
+log: "memorysetup-bucket-allocator-block-count=1"
+log: "memorysetup-main-allocator-block-size=16777216"
+log: "memorysetup-thread-allocator-block-size=16777216"
+log: "memorysetup-gfx-main-allocator-block-size=16777216"
+log: "memorysetup-gfx-thread-allocator-block-size=16777216"
+log: "memorysetup-cache-allocator-block-size=4194304"
+log: "memorysetup-typetree-allocator-block-size=2097152"
+log: "memorysetup-profiler-bucket-allocator-granularity=16"
+log: "memorysetup-profiler-bucket-allocator-bucket-count=8"
+log: "memorysetup-profiler-bucket-allocator-block-size=4194304"
+log: "memorysetup-profiler-bucket-allocator-block-count=1"
+log: "memorysetup-profiler-allocator-block-size=16777216"
+log: "memorysetup-profiler-editor-allocator-block-size=1048576"
+log: "memorysetup-temp-allocator-size-main=4194304"
+log: "memorysetup-job-temp-allocator-block-size=2097152"
+log: "memorysetup-job-temp-allocator-block-size-background=1048576"
+log: "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+log: Input System module state changed to: Initialized.
+log: [Physics::Module] Initialized fallback backend.
+log: [Physics::Module] Id: 0xdecafbad
+log: Loading player data from data.unity3d
+log: Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+log: [Subsystems] Discovering subsystems at path UnitySubsystems
+log: Creating WebGL 2.0 context.
+log: Renderer: WebKit WebGL
+log: Vendor:   WebKit
+log: Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))
+log: GLES:     3
+log: EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge NV_shader_noperspective_interpolation OES_draw_buffers_indexed OES_sample_variables OES_shader_multisample_interpolation OES_texture_float_linear OVR_multiview2 WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode WEBGL_shader_pixel_local_storage WEBGL_stencil_texturing GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_texture_com
+log: pression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_mirror_clamp_to_edge GL_NV_shader_noperspective_interpolation GL_OES_draw_buffers_indexed GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_texture_float_linear GL_OVR_multiview2 GL_WEBGL_clip_cull_distance GL_WEBGL_compressed_texture_astc GL_WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode GL_WEBGL_shader_pixel_local_storage GL_WEBGL_stencil_texturing
+log: OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1
+log: [Physics::Module] Selected backend.
+log: [Physics::Module] Name: PhysX
+log: [Physics::Module] Id: 0xf2b8ea05
+log: [Physics::Module] SDK Version: 4.1.2
+log: [Physics::Module] Integration Version: 1.0.0
+log: [Physics::Module] Threading Mode: Single-Threaded
+log: Input Manager initialize...
+log: UnloadTime: 0.500000 ms
+warning: [.WebGL-0x30f400d66600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x30f400d66600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x30f400d66600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x30f400d66600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+log: User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+log: INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90
+warning: The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+log: Trying to get length of sound which is not loaded yet.
+log: Playing Front_End_Music
+AUDIT slot written /idbfs/836af49a0780552ed191bbce02076f44
+log: AUDIT INPUT focus null
+log: Trying to get length of sound which is not loaded yet.
+log: Audio context resumed after 6.646 seconds.
+log: BSP lighting: 5363 mapped surfaces, 1024x512 atlas, 278243 shadow bytes
+log: MOUNT limit=2.4511
+log: Small spiders loaded: 7 placed, 0 spawners
+log: Loaded campaign slot 1: Adv3DungeonQuest.unr
+log: CURSOR free at (-14.37, -47.33, -50.90) -> (0.68, -0.74, 0.00)
+log: CURSORFX seek at (-10.07, -52.02, -50.90) rate=20
+log: CURSORFX hidden
+log: AUDIT RAY ChestIron3 origin=(-13.9998, -47.3315, -52.0623) forward=(0.5403, -0.7443, 0.3925) lookAt=(-12.4000, -49.5354, -50.9000) picked=(none) physics=Map geometry 6.298
+log: AUDIT TARGET ABSENT ChestIron3
+log: CURSOR free at (-13.98, -47.35, -50.97) -> (0.58, -0.81, 0.03)
+log: CURSORFX seek at (-10.61, -52.02, -50.82) rate=20
+log: AUDIT INPUT pointerlockchange unity-canvas
+log: AUDIT INPUT pointerlockchange unity-canvas
+log: AUDIT RAY ChestIron3 origin=(-13.9476, -47.3497, -50.9000) forward=(0.5779, -0.8161, 0.0000) lookAt=(-12.4000, -49.5354, -50.9000) picked=(none) physics=Map geometry 5.721
+log: AUDIT TARGET ABSENT ChestIron3
+AUDIT held click pointer-lock unity-canvas
+log: CURSORFX hidden
+AUDIT target expected ChestIron3

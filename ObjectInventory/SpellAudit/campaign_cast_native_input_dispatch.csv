@@ -1,0 +1,5 @@
+source,range_or_binding,observation
+DefUser.ini,Aliases[1] and LeftMouse,AltFire expands to Button bAltFire followed by plain AltFire. The default alternative inputs use AltFire as well.
+Engine.dll e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,UInput::ExecInputCommands RVA 0xA303D-0xA3085,Action 1 uses the actor command path. Action 3 uses it only with the OnRelease prefix at UTF-16 RVA 0x1BF168. Other states use the input command path. The ordinary AltFire binding has no OnRelease prefix.
+Engine.dll e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,UInput::Exec button handling RVA 0xA33D3-0xA3401,The ordinary press stores the button value. Action 3 clears it. This handles bAltFire independently of the actor command.
+hgame.Harry and hgame.SpellCursor,"AltFire, PlayerWalking.StartAiming and PlayerTick, stateIdle.TurnTargetingOn and stateSeeking.Tick",AltFire starts aim once. TurnTargetingOn switches to seeking without choosing a target. PlayerTick resolves release against the current lock. The first actual opportunity to acquire is the cursor tick.

@@ -1,0 +1,5 @@
+case,condition,original_nominal_min_s,original_nominal_max_s,unity_nominal_min_s,unity_nominal_max_s,calculation
+first_growth_to_diffindo,initially hidden slot reaches scale 1,0.05,0.075,0.25,0.25,native .25 times a .20 to .30 multiplier; Unity shows full size at launch and delays targeting
+uncut_lifetime_timer,live Aragog0 web carries 1.5 second lifetime,1.2,1.8,1.2,1.8,native clock begins after growth; Unity starts at landing
+first_shrink_after_visible_cut,fully grown web reaches scale zero,1.36,2.04,0,0,native 1.7 times a .80 to 1.20 multiplier; Unity removes it on its next update
+illustrative_cut_at_0.40,Unity prior repeat is due at 1.00 and lifetime is 1.50,,,,,setting elapsed to 1.50 makes the repeat eligible before the removal check

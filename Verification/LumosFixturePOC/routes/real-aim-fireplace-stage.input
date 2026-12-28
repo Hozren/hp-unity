@@ -1,0 +1,21 @@
+﻿wait 1.2
+learn 4
+stage WoodFireplaceLogs0
+wait .6
+pos
+lumosfixtures WoodFireplaceLogs0
+shot fire-before
+aimhold
+wait .2
+aimrelease
+wait 2
+pos
+lumosfixtures WoodFireplaceLogs0
+shot fire-on
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures WoodFireplaceLogs0
+shot fire-off
+stop

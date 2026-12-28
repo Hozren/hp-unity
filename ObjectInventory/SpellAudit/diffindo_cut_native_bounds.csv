@@ -1,0 +1,8 @@
+kind,location,offset_or_line,evidence
+file,hp2_orig/System/Engine.dll,sha256,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+script,hgame.HDiffindo PreBeginPlay,22-28,Caches bbArea from GetWorldCollisionBox(True). Every cut pass samples opposite faces of that box.
+entry,AActor::execGetWorldCollisionBox,RVA 0xFC580,Optional bVisual selects actor primitive fields at +0x400 or +0x420; otherwise virtual GetPrimitive uses actor vtable offset +0x180.
+virtual dispatch,AActor::execGetWorldCollisionBox,RVA 0xFC5FD-0xFC60E,"Calls vtable offset +0x118 with the selected primitive, actor and true."
+mesh vtable,USkeletalMesh,RVA 0x1A4090 + slot 0x118,Points to USkeletalMesh::GetCollisionBoundingBox at 0x10DEC0.
+mesh bounds,USkeletalMesh::GetCollisionBoundingBox,RVA 0x10DECD-0x10DF20,"True branch selects the stored primitive bound at mesh +0x80, calls mesh vtable +0x1D0 (GetMeshCoords at 0x10D410) and transforms the box into world coordinates."
+port,Spells/DiffindoObstacles.cs,144-155,"Uses the world bounds of obj.block. MapBlockers.Create builds the box from the placed collision width, height and radius for type 2."

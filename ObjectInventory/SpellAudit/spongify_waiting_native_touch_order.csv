@@ -1,0 +1,9 @@
+stage,source,range,observation
+identity,Engine.dll,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,Installed original PC engine.
+falling sweep,AActor::physFalling,0xE4245-0xE42BA,"Calls ULevel vtable +0x150, which is MoveActor 0xA7FA0."
+nonblocking contact,ULevel::MoveActor,0xA8AA1-0xA8AF0,Can call BeginTouch for a nonblocking actor along the sweep and calls CheckTouchList before returning.
+contact storage,AActor::BeginTouch worker,0x77510 and 0x775F1-0x7765A,Appends the actor into the touching array before invoking Touch.
+landing dispatch,AActor::physFalling and processLanded,"0xE448A, 0xE475F, 0xE4AA5 and 0xE2C7B-0xE2C9C",Falling can enter processLanded after the movement call returns. Its event branch resolves ENGINE_Landed at 0x297768.
+script iteration,AActor::execTouchingActors,0x100741-0x1007A6,Enumerates the touching array at +0x2C0 and filters by class. No new sweep.
+authored support,Ch7Gryffindor Mover3 and SpongifyPad0,exports 1564 and 961,Key 0 floor Z=1024 under all 49 sampled columns. Pad occupies Z=1025.046631 to 1033.046631. Native overlap at a live landing is unobserved.
+archived port,SpongifyPads/Gated-exploratory/Adv8Forest/1/player.log,"44-46, 55-64, 76","Pre-event scripted aim fails. Gate then releases, scripted cast succeeds and bounce follows the cast. Pre-event landing remains unobserved."

@@ -1,0 +1,7 @@
+package,sha256,class,function,finding
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,SpellLessonTrigger,PlayGame.PlayerInput,Processes arrow inputs and the missed-arrow check before writing vectLastWandLoc = GameWand.Location.
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,SpellLessonTrigger,DoArrowKeyPressed,Hit range is 14 + distance between current and prior wand location + 0.01 UU. A first accepted event needs valid GameWand.SplineManager and a live arrow.
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,SpellLessonTrigger,ResetForNextLevel and ResetForNextLoop,Moves the wand to the start and resets hit points. Neither writes the previous-location vector.
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,Harry,spell lesson input state PlayerInput,Calls Super.PlayerInput and forwards to CurrSpellLesson.PlayerInput.
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,SpellLessonInterpolationPoint,OnPlayerHit and OnPlayerMissed,The four direction-hit sounds explicitly set Disable3D true. OnPlayerMissed selects soundMissed and SLOT_None without Disable3D or Radius overrides.
+Engine.u,3b64d78986481b68771d661eb4a7713543cb487e575a066e535cad7bbdb20191,Actor,PlaySound native declaration,Seventh argument Disable3D is optional. The omission in OnPlayerMissed uses ordinary positional playback.

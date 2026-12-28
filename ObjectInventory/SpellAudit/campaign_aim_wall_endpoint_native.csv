@@ -1,0 +1,5 @@
+module,sha256,function,rva,finding
+Engine.dll,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,AActor::execTraceActors,0x100986–0x1009DB,Supplies the actor LevelInfo from +0x198 to ULevel::MultiLineCheck and passes the actor trace flag 1.
+Engine.dll,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,ULevel::MultiLineCheck,0xA9BB7–0xA9C59,With non-null LevelInfo runs the UModel line check along the given actor segment.
+Engine.dll,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,ULevel::MultiLineCheck,0xA9CF5–0xA9DB3,"With a world hit, computes Hit.Time × (distance to hit + 5) / (distance to hit + 0.0001), capped to one, and adjusts the input endpoint using that fraction."
+Engine.dll,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,ULevel::MultiLineCheck,0xA9E33–0xA9EB5,Calls the actor collision hash line query with that endpoint. Actor contacts therefore cannot extend past the incoming segment endpoint.

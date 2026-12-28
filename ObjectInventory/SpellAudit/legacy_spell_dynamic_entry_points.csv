@@ -1,0 +1,26 @@
+package,source_export,source_owner,method,example,reference_type
+Engine.u,7167,WayBeacon,"DynamicLoadObject( ""Unreali.Lamp4"", class'Class'","NewClass = class<actor>( DynamicLoadObject( ""Unreali.Lamp4"", class'Class' ) );",dynamic class-loading or console entry
+Engine.u,7524,PlayerPawn,"DynamicLoadObject( ClassName, class'Class'","aMenuClass = class<menu>( DynamicLoadObject( ClassName, class'Class' ) );",dynamic class-loading or console entry
+Engine.u,7524,PlayerPawn,exec function Summon,exec function Summon( string ClassName ),dynamic class-loading or console entry
+Engine.u,7524,PlayerPawn,"DynamicLoadObject( ClassName, class'Class'","NewClass = class<actor>( DynamicLoadObject( ClassName, class'Class' ) );",dynamic class-loading or console entry
+Engine.u,7596,Mutator,"DynamicLoadObject(aClassName, class'Class'","aClass = class<Actor>(DynamicLoadObject(aClassName, class'Class'));",dynamic class-loading or console entry
+Engine.u,7748,GameInfo,"DynamicLoadObject(LeftOpt, class'Class'","MClass = class<Mutator>(DynamicLoadObject(LeftOpt, class'Class'));",dynamic class-loading or console entry
+hgame.u,10864,Basilisk,CastEyeSpell,function CastEyeSpell (bool bMissHarry),exact legacy symbol
+hgame.u,10864,Basilisk,BasiliskSpell,local BasiliskSpell spell;,exact legacy symbol
+hgame.u,10864,Basilisk,BasiliskSpell,"spell = Spawn(Class'BasiliskSpell',,,[SpawnLocation]BonePos('Bone144'));",exact legacy symbol
+hgame.u,10864,Basilisk,BasiliskSpell,"spell = Spawn(Class'BasiliskSpell', [SpawnLocation]BonePos('Bone118') );",exact legacy symbol
+hgame.u,15677,harry,exec function Summon,exec function Summon (string ClassName),dynamic class-loading or console entry
+hgame.u,16554,spellWeb,spellWeb,class spellWeb extends baseSpell;,exact legacy symbol
+hgame.u,16554,spellWeb,spellWeb,if (  !Other.IsA('SpiderMarker') &&  !Other.IsA('largeSpider') &&  !Other.IsA('spellWeb') ),exact legacy symbol
+hgame.u,16572,spellFire,spellFire,class spellFire extends baseSpell;,exact legacy symbol
+hgame.u,16603,AragogSpellWeb,AragogSpellWeb,class AragogSpellWeb extends baseSpell;,exact legacy symbol
+hgame.u,16605,AragogSpellAttack,spellWeb,if (  !Other.IsA('SpiderMarker') &&  !Other.IsA('largeSpider') &&  !Other.IsA('spellWeb') ),exact legacy symbol
+hgame.u,17572,BasiliskSpell,BasiliskSpell,class BasiliskSpell extends HPawn;,exact legacy symbol
+hgame.u,17572,BasiliskSpell,BasiliskSpell,"PlayerHarry.TakeDamage(Damage,self,Location,vect(0.00,0.00,0.00),'BasiliskSpell');",exact legacy symbol
+hgame.u,17681,FEBook,"DynamicLoadObject(CustomPageClasses[i], Class'Class'","PageTemp = CreatePage(Class<baseFEPage>(DynamicLoadObject(CustomPageClasses[i], Class'Class', True)));",dynamic class-loading or console entry
+hgame.u,18440,Aragog,AragogSpellWeb,var AragogSpellWeb webSpell;,exact legacy symbol
+UWeb.u,115,WebServer,"DynamicLoadObject(Applications[i], class'Class'","ApplicationClass = class<WebApplication>(DynamicLoadObject(Applications[i], class'Class'));",dynamic class-loading or console entry
+UWindow.u,3123,WindowConsole,"DynamicLoadObject(RootWindow, class'Class'","Root = New(None) class<UWindowRootWindow>(DynamicLoadObject(RootWindow, class'Class'));",dynamic class-loading or console entry
+UWindow.u,3275,UWindowRootWindow,"DynamicLoadObject(LFClassName, class'Class'","LFClass = class<UWindowLookAndFeel>(DynamicLoadObject(LFClassName, class'Class'));",dynamic class-loading or console entry
+UWindow.u,3275,UWindowRootWindow,"DynamicLoadObject(LookAndFeelClassDefault, class'Class'","LFClass = class<UWindowLookAndFeel>(DynamicLoadObject(LookAndFeelClassDefault, class'Class'));",dynamic class-loading or console entry
+UWindow.u,3633,UWindowBase,"DynamicLoadObject(ObjectClass, class'Class'","C = class<Object>(DynamicLoadObject(ObjectClass, class'Class'));",dynamic class-loading or console entry

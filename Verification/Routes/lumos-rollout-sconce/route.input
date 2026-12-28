@@ -1,0 +1,20 @@
+﻿wait 1.2
+learn 4
+stage wallsconceCh0
+wait .6
+pos
+lumosfixtures wallsconceCh0
+shot sconce-before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures wallsconceCh0
+shot sconce-off
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures wallsconceCh0
+shot sconce-on
+stop

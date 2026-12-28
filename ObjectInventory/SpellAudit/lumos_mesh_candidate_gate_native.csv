@@ -1,0 +1,5 @@
+module,sha256,rva_or_reference,observation
+Render.dll,18475a2cdb2710ab4d0fb616e7a29ffdb9b5c9b8c8cfc184bf63899cf722cbe5,0x124f8 and 0x127c6-0x127ef and 0x135fe-0x13678,Reads the drawn actor. The bUnlit test on display byte +0x4B8 mask 2 returns before candidate collection. The Engine.Actor display declaration puts bUnlit after bParticles in the packed display flags.
+Render.dll,18475a2cdb2710ab4d0fb616e7a29ffdb9b5c9b8c8cfc184bf63899cf722cbe5,0x12a1e and 0x12b13 and 0x12b53,All three candidate call sites pass the stored subject actor to the collector.
+Render.dll,18475a2cdb2710ab4d0fb616e7a29ffdb9b5c9b8c8cfc184bf63899cf722cbe5,0x1230c-0x1237b and 0x123ab-0x123cd,"For effect 13, computes squared 3D distance between light and actor origins. Requires it to be at most R squared times (1 minus inner byte divided by 256)."
+Engine.dll,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,AActor virtual table 0x1AD828 + 0x118 and WorldLightRadius 0x18570-0x1859C,"World radius uses 25 times (radius field plus 1) times max(DrawScale,1). The Lumos slot stores the inner scalar separately."

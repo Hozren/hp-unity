@@ -1,0 +1,5 @@
+package,sha256,export,function,bytecode_or_source,observation
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,10526,SpellCursor.IsHarryFacingTarget,7A 14 00 6F 50 16 19 01 63 01,Reads the camera vForward name 7592 (6F 50) and dots it with the target X axis. False at dot greater than or equal to zero.
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,10533,SpellCursor.UpdateCursor,script and package function export,"The first trace starts at the camera. The actor trace starts at CamTarget.Location, and IsHarryFacingTarget is called separately for a front-only spellTrigger."
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,10519,SpellCursor.CanCameraSeeYouInFOV,1B 5E 16 01 70 02 16,Retention also calls the facing helper for this trigger type.
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,14991 / 14980,spellTrigger.IsRelevant and Touch,script,"On an already active trigger, validates baseSpell identity and SpellType without reapplying the cursor facing test."

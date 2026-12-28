@@ -1,0 +1,43 @@
+launch: C:\Users\Hozren\AppData\Local\Temp\hp2-spell-fix-coordination\wave79-spongify-old-qa\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir C:\Users\Hozren\AppData\Local\Temp\hp2-spongify-sound-g6k94ezy --spongify-verify-listener-metres 36.0 -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\spellfix79-spongify-audio-20261210-212309-outside-old-1\player.log
+151.21, -29.40, 24.84) -> (-0.83, -0.55, 0.00)
+SPONGIFY 311 listener probe distance=36.0000 bspBlocked=True
+SPONGIFY 311 audio Magic_sfx.SPN_activate pad=SpongifyPad0 played=True pose=(-159.7661, -35.1096, 24.8413) listener=(-153.3660, -32.2380, 24.8413) source=0 reference=1.0000 radius=40.6400 gain=2.0000 output=0.2500 mix=False previous=False actorSource=False
+Spongify enabled SpongifyPad0 for 30.00s at (-159.77, -34.86, 24.84)
+MECH CMD wandstate pos=(-153.37, -32.24, 24.84)
+MECH WAND phase=Idle lock=- launches=1
+MECH CURSOR mode=idle live=30 origin=(-159.766, -35.110, 24.841) start=FFEB04 end=FF00FF aimLoop=False lockLoop=False
+MECH WAND IDLE BLEND remaining=0.017 motion=Idle
+MECH WAND TIP emits=False live=49 origin=(-152.787, -31.482, 24.451)
+MECH CMD spongifypads SpongifyPad0 pos=(-153.37, -32.24, 24.84)
+MECH SPONGIFY SpongifyPad0 phase=Enabled waiting=False yaw=101.258 target=101.258 remaining=29.800 y=-34.856 sheet=True previousYaw=101.258339 sheetY=-34.8556252 raisedY=-34.8556252
+MECH CMD shot pad-raised pos=(-153.37, -32.24, 24.84)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-g1gfokl7\pad-raised.png
+MECH CMD tp -159.76605 -33.95963 24.84128 pos=(-153.37, -32.24, 24.84)
+MECH CMD wait .45 pos=(-159.77, -33.96, 24.84)
+Spongify landing cue=FootSteps.HAR_landing_stone texture=None gain=0.010 played=True position=(-159.766, -34.067, 24.841)
+SPONGIFY 281 voice shared=False cue=Har_Emotes.landing2 played=True radiusUU=1200
+SPONGIFY 281 queue grounded=True eligible=True goyle=False default=- ecto=0
+SPONGIFY 311 listener probe distance=36.0000 bspBlocked=True
+SPONGIFY 311 audio Magic_sfx.SPN_bounce_on pad=SpongifyPad0 played=True pose=(-159.7661, -34.8556, 24.8413) listener=(-159.7661, -34.0668, 24.8413) source=0 reference=1.0000 radius=40.6400 gain=2.0000 output=0.2500 mix=False previous=False actorSource=False
+Spongify bounce SpongifyPad0 toward Skylight in 2.00s, velocity=(1.711, 17.982, -0.341), gravity=-13.005
+MECH WAIT health=100 pos=(-159.48, -31.25, 24.78)
+MECH CMD shot pad-automatic-bounce pos=(-159.05, -27.70, 24.70)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-g1gfokl7\pad-automatic-bounce.png
+MECH CMD wait 1.4 pos=(-159.05, -27.70, 24.70)
+MECH CMD pos pos=(-156.63, -22.96, 24.22)
+MECH POS (-156.630, -22.955, 24.217) ground=False
+MECH CMD shot pad-flight pos=(-156.63, -22.96, 24.22)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-g1gfokl7\pad-flight.png
+MECH CMD wait 1.6 pos=(-156.63, -22.96, 24.22)
+Spongify landing cue=FootSteps.HAR_landing_rug texture=FF_Forestgrass gain=1.840 played=True position=(-156.173, -24.923, 24.126)
+SPONGIFY 281 voice shared=False cue=Har_Emotes.landing5 played=True radiusUU=1200
+MECH WAIT health=100 pos=(-156.15, -24.92, 24.12)
+MECH CMD stop pos=(-156.13, -24.92, 24.12)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\spellfix79-spongify-audio-20261210-212309-outside-old-1
+

@@ -288,6 +288,12 @@ namespace Hp2.Spells
             caster.visuals = new SpellVisuals(map, root, caster.spellParticles);
             PlacedSpellTargets.Install(map, root, caster, dispatch, dispatchWithoutInstigator, stateAtLoad, state, attachments);
             GridSpellMovers.Install(map, root, caster, stateAtLoad);
+            var lightFixtures = root.GetComponent<LumosLightFixtures>();
+            if (lightFixtures)
+            {
+                lightFixtures.BindVisuals(root, caster.spellParticles);
+                lightFixtures.RegisterTargets(caster);
+            }
             SpellObjectLumos.Install(map, root, caster, dispatch, stateAtLoad);
             caster.lumos = root.GetComponent<SpellObjectLumos>();
             caster.spongify = SpongifyPads.Install(map, root, caster, stateAtLoad);
@@ -1678,7 +1684,6 @@ namespace Hp2.Spells
 
     }
 }
-
 
 
 

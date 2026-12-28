@@ -1,0 +1,7 @@
+surface,input_or_state,original_ground_speed_cap_uu_s,unity_ground_speed_cap_uu_s,conditions
+ordinary_ground_mouse_aim,button held before release,210,210,steady forward input on dry level ground
+ordinary_ground_mouse_aim,cast or empty release,210,210,no special speed state or collision
+ectoplasm,first touch before release,50,50,at least one live ectoplasm contact
+ectoplasm,cast at another target,210,50,original TurnOffSpellCursor runs and the same blob contact stays registered
+ectoplasm,empty aim release,210,50,StopAiming runs with empty hands while the same blob contact stays registered
+ectoplasm,all contacts end and a fresh contact starts,50,50,original EctoRefCount crosses zero and EctoRefAdd reapplies GroundEctoSpeed

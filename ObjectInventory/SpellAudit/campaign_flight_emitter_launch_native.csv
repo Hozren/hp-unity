@@ -1,0 +1,5 @@
+source,location,finding,file_sha256
+hgame.u,baseSpell.InitSpell,"After Spawn and SetLocation, calls fxFlyParticleEffect.SetRotation(Rotation).",415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594
+Engine.dll,AParticleFX::EmitParticles RVA 0xBEDE5–0xBEDFC,Passes Actor.Rotation at +0x310 to basis construction at 0xA9B0. The output is at rsp+0x2B0.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,AParticleFX::EmitParticles RVA 0xBF6BB–0xBF9C8,In the angular-spread path builds a local velocity vector at rsp+0x1A0 and applies the basis via 0xBA10. The result feeds the particle velocity path at 0xBFC80.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,AParticleFX::EmitParticles RVA 0xBFA0C–0xBFADE,"Samples the three source dimensions, transforms the offset through the same basis via 0xBA10, then adds it to the particle origin.",e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391

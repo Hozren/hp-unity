@@ -1,0 +1,5 @@
+case,update_hz,step_units,goal_rotator_units,unchanged_current_yaw,original_gate_update_or_result,unity_gate_update_or_result,difference_ms,scope
+continuous half turn,30,1667,32768,,22,21,33.333,paired yaw samples at start of each update; original previous yaw initialized to goal; original sheet at raised Z
+continuous half turn,60,833,32768,,42,41,16.667,paired yaw samples at start of each update; original previous yaw initialized to goal; original sheet at raised Z
+continuous half turn,120,417,32768,,81,80,8.333,paired yaw samples at start of each update; original previous yaw initialized to goal; original sheet at raised Z
+unchanged yaw short of goal,,0,32768,8192,yes,no,,previous and current yaw both 8192; native sheet at raised Z; tests only the phase predicates

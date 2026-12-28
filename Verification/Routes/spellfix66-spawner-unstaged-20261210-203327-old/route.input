@@ -1,0 +1,36 @@
+wait .60
+learn 13
+tp 19.5155 1.1400 -61.4958
+wait .55
+pos
+targets PlantPotSpawn2
+targets OilCanSpawn1
+gswatch PlantPotSpawn2 pot-fresh
+gswatch OilCanSpawn1 oil-fresh
+lookat 21.5013 0.4064 -66.3144
+wait .45
+lookat 21.5013 0.4064 -66.3144
+wait .25
+aimhold
+wait .40
+wandstate
+shot stock-pot-lock
+aimrelease
+wait 6.25
+gswatch PlantPotSpawn2 pot-exhausted
+lookat 21.8906 0.3161 -67.9279
+wait .45
+lookat 21.8906 0.3161 -67.9279
+wait .28
+aimhold
+wait .40
+wandstate
+shot stock-oil-lock
+aimrelease
+wait 6.25
+gswatch PlantPotSpawn2 pot-finished
+gswatch OilCanSpawn1 oil-finished
+shot stock-finished
+save
+wait .20
+stop

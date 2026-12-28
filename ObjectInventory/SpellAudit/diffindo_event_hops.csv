@@ -1,0 +1,388 @@
+map,cut_actor,cut_export,cut_event,preceding_chain,receiver,receiver_export,receiver_class,output_tag,output_slot,relative_delay_s,count_limit,show_count_message,count_message,complete_message,begin_state,outcome
+Adv11aCorridor,DiffindoRope0,2320,Grate01,,Mover41,1207,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv11bSecrets,DiffindoRope0,1689,CageDropCounter,,Counter0,2035,Counter,CageDrop,,,2,,Only %i more to go...,Completed!,,declared relay output
+Adv11bSecrets,DiffindoRope0,1689,CageDropCounter,2035,Mover18,1761,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv11bSecrets,DiffindoRope0,1689,CageDropCounter,2035,CutScene1,1624,CutScene,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope0,1689,CageDropCounter,2035,Dispatcher8,1055,Dispatcher,DropCage,0,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope0,1689,CageDropCounter,2035>1055,,,,DropCage,,,,,,,,no same-map receiver
+Adv11bSecrets,DiffindoRope0,1689,CageDropCounter,2035,Dispatcher8,1055,Dispatcher,CrackFloor,1,2.5,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope0,1689,CageDropCounter,2035>1055,Mover28,1567,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv11bSecrets,DiffindoRope0,1689,CageDropCounter,2035>1055,TriggerShakeCamera0,877,TriggerShakeCamera,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope0,1689,CageDropCounter,2035>1055,SpawnThingy0,992,SpawnThingy,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope0,1689,CageDropCounter,2035>1055,Sound_FX0,1553,Sound_FX,,,,,,,,PlaySoundEffect,receiver reached
+Adv11bSecrets,DiffindoRope0,1689,CageDropCounter,2035>1055,SpawnThingy1,989,SpawnThingy,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope0,1689,CageDropCounter,2035>1055,SpawnThingy2,986,SpawnThingy,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope1,1935,CageDropCounter,,Counter0,2035,Counter,CageDrop,,,2,,Only %i more to go...,Completed!,,declared relay output
+Adv11bSecrets,DiffindoRope1,1935,CageDropCounter,2035,Mover18,1761,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv11bSecrets,DiffindoRope1,1935,CageDropCounter,2035,CutScene1,1624,CutScene,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope1,1935,CageDropCounter,2035,Dispatcher8,1055,Dispatcher,DropCage,0,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope1,1935,CageDropCounter,2035>1055,,,,DropCage,,,,,,,,no same-map receiver
+Adv11bSecrets,DiffindoRope1,1935,CageDropCounter,2035,Dispatcher8,1055,Dispatcher,CrackFloor,1,2.5,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope1,1935,CageDropCounter,2035>1055,Mover28,1567,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv11bSecrets,DiffindoRope1,1935,CageDropCounter,2035>1055,TriggerShakeCamera0,877,TriggerShakeCamera,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope1,1935,CageDropCounter,2035>1055,SpawnThingy0,992,SpawnThingy,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope1,1935,CageDropCounter,2035>1055,Sound_FX0,1553,Sound_FX,,,,,,,,PlaySoundEffect,receiver reached
+Adv11bSecrets,DiffindoRope1,1935,CageDropCounter,2035>1055,SpawnThingy1,989,SpawnThingy,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope1,1935,CageDropCounter,2035>1055,SpawnThingy2,986,SpawnThingy,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope2,1238,Shaft01Dis,,Dispatcher12,2150,Dispatcher,DropBeam01RR,0,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope2,1238,Shaft01Dis,2150,RoundRobin0,1948,RoundRobin,DropBeam01ET1,0,,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope2,1238,Shaft01Dis,2150>1948,ElevatorTrigger6,988,ElevatorTrigger,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope2,1238,Shaft01Dis,2150,RoundRobin0,1948,RoundRobin,DropBeam01Dis,1,,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope2,1238,Shaft01Dis,2150>1948,Dispatcher25,2220,Dispatcher,Shaft01,0,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope2,1238,Shaft01Dis,2150>1948>2220,Trigger4,1777,Trigger,,,,,,,,OtherTriggerTurnsOff,receiver reached
+Adv11bSecrets,DiffindoRope2,1238,Shaft01Dis,2150>1948,Dispatcher25,2220,Dispatcher,DropBeam01ET2,1,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope2,1238,Shaft01Dis,2150>1948>2220,ElevatorTrigger8,1505,ElevatorTrigger,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope2,1238,Shaft01Dis,2150>1948,Dispatcher25,2220,Dispatcher,DropLight01,2,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope2,1238,Shaft01Dis,2150>1948>2220,Mover82,960,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv11bSecrets,DiffindoRope2,1238,Shaft01Dis,,Dispatcher12,2150,Dispatcher,ShaftCS,1,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope2,1238,Shaft01Dis,2150,CutScene4,1653,CutScene,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope4,1121,Shaft03Dis,,Dispatcher16,2091,Dispatcher,DropBeam02RR,0,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope4,1121,Shaft03Dis,2091,RoundRobin1,1947,RoundRobin,DropBeam02ET1,0,,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope4,1121,Shaft03Dis,2091>1947,ElevatorTrigger0,978,ElevatorTrigger,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope4,1121,Shaft03Dis,2091,RoundRobin1,1947,RoundRobin,DropBeam02Dis,1,,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope4,1121,Shaft03Dis,2091>1947,Dispatcher26,2219,Dispatcher,Shaft02,0,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope4,1121,Shaft03Dis,2091>1947>2219,Trigger18,1669,Trigger,,,,,,,,OtherTriggerTurnsOff,receiver reached
+Adv11bSecrets,DiffindoRope4,1121,Shaft03Dis,2091>1947,Dispatcher26,2219,Dispatcher,DropBeam02ET2,1,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope4,1121,Shaft03Dis,2091>1947>2219,ElevatorTrigger7,975,ElevatorTrigger,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope4,1121,Shaft03Dis,2091>1947,Dispatcher26,2219,Dispatcher,DropLight02,2,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope4,1121,Shaft03Dis,2091>1947>2219,LightRay4,2160,LightRay,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope4,1121,Shaft03Dis,2091>1947>2219,Mover83,811,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv11bSecrets,DiffindoRope4,1121,Shaft03Dis,,Dispatcher16,2091,Dispatcher,ShaftCS,1,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope4,1121,Shaft03Dis,2091,CutScene4,1653,CutScene,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope5,1162,Shaft06Dis,,Dispatcher23,2063,Dispatcher,DropBeam01RR,0,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope5,1162,Shaft06Dis,2063,RoundRobin0,1948,RoundRobin,DropBeam01ET1,0,,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope5,1162,Shaft06Dis,2063>1948,ElevatorTrigger6,988,ElevatorTrigger,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope5,1162,Shaft06Dis,2063,RoundRobin0,1948,RoundRobin,DropBeam01Dis,1,,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope5,1162,Shaft06Dis,2063>1948,Dispatcher25,2220,Dispatcher,Shaft01,0,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope5,1162,Shaft06Dis,2063>1948>2220,Trigger4,1777,Trigger,,,,,,,,OtherTriggerTurnsOff,receiver reached
+Adv11bSecrets,DiffindoRope5,1162,Shaft06Dis,2063>1948,Dispatcher25,2220,Dispatcher,DropBeam01ET2,1,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope5,1162,Shaft06Dis,2063>1948>2220,ElevatorTrigger8,1505,ElevatorTrigger,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope5,1162,Shaft06Dis,2063>1948,Dispatcher25,2220,Dispatcher,DropLight01,2,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope5,1162,Shaft06Dis,2063>1948>2220,Mover82,960,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv11bSecrets,DiffindoRope5,1162,Shaft06Dis,,Dispatcher23,2063,Dispatcher,ShaftCS,1,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope5,1162,Shaft06Dis,2063,CutScene4,1653,CutScene,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope6,1260,Shaft04Dis,,Dispatcher24,2066,Dispatcher,DropBeam02RR,0,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope6,1260,Shaft04Dis,2066,RoundRobin1,1947,RoundRobin,DropBeam02ET1,0,,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope6,1260,Shaft04Dis,2066>1947,ElevatorTrigger0,978,ElevatorTrigger,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope6,1260,Shaft04Dis,2066,RoundRobin1,1947,RoundRobin,DropBeam02Dis,1,,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope6,1260,Shaft04Dis,2066>1947,Dispatcher26,2219,Dispatcher,Shaft02,0,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope6,1260,Shaft04Dis,2066>1947>2219,Trigger18,1669,Trigger,,,,,,,,OtherTriggerTurnsOff,receiver reached
+Adv11bSecrets,DiffindoRope6,1260,Shaft04Dis,2066>1947,Dispatcher26,2219,Dispatcher,DropBeam02ET2,1,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope6,1260,Shaft04Dis,2066>1947>2219,ElevatorTrigger7,975,ElevatorTrigger,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope6,1260,Shaft04Dis,2066>1947,Dispatcher26,2219,Dispatcher,DropLight02,2,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope6,1260,Shaft04Dis,2066>1947>2219,LightRay4,2160,LightRay,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope6,1260,Shaft04Dis,2066>1947>2219,Mover83,811,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv11bSecrets,DiffindoRope6,1260,Shaft04Dis,,Dispatcher24,2066,Dispatcher,ShaftCS,1,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope6,1260,Shaft04Dis,2066,CutScene4,1653,CutScene,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope9,2303,PendulumSequence,,Dispatcher7,999,Dispatcher,StartSwing,0,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope9,2303,PendulumSequence,999,Dispatcher10,2154,Dispatcher,Pendulum,0,0,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope9,2303,PendulumSequence,999>2154,LoopMover6,2228,LoopMover,,,,,,,,LoopMove,receiver reached
+Adv11bSecrets,DiffindoRope9,2303,PendulumSequence,999>2154,LoopMover8,2298,LoopMover,,,,,,,,LoopMove,receiver reached
+Adv11bSecrets,DiffindoRope9,2303,PendulumSequence,,Dispatcher7,999,Dispatcher,BreakWall,1,4,,,,,,declared relay output
+Adv11bSecrets,DiffindoRope9,2303,PendulumSequence,999,Mover75,1960,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv11bSecrets,DiffindoRope9,2303,PendulumSequence,999,Mover76,2183,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv11bSecrets,DiffindoRope9,2303,PendulumSequence,999,Mover77,947,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv11bSecrets,DiffindoRope9,2303,PendulumSequence,999,Mover78,959,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv11bSecrets,DiffindoRope9,2303,PendulumSequence,999,TriggerShakeCamera4,853,TriggerShakeCamera,,,,,,,,,receiver reached
+Adv11bSecrets,DiffindoRope9,2303,PendulumSequence,999,DebrisGenerator1,854,DebrisGenerator,,,,,,,,TriggerOpenTimed,receiver reached
+Adv4Greenhouse,DiffindoRope0,1474,Wheel01Counter,,Counter0,1098,Counter,Bridge1Dis,,,2,,Only %i more to go...,Completed!,,declared relay output
+Adv4Greenhouse,DiffindoRope0,1474,Wheel01Counter,1098,Dispatcher0,1192,Dispatcher,Wheel01,0,0,,,,,,declared relay output
+Adv4Greenhouse,DiffindoRope0,1474,Wheel01Counter,1098>1192,Mover62,1210,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv4Greenhouse,DiffindoRope0,1474,Wheel01Counter,1098,Dispatcher0,1192,Dispatcher,BridgeCS,1,0.25,,,,,,declared relay output
+Adv4Greenhouse,DiffindoRope0,1474,Wheel01Counter,1098>1192,CutScene0,948,CutScene,,,,,,,,,receiver reached
+Adv4Greenhouse,DiffindoRope0,1474,Wheel01Counter,1098,Dispatcher0,1192,Dispatcher,BridgeET1,2,0.5,,,,,,declared relay output
+Adv4Greenhouse,DiffindoRope0,1474,Wheel01Counter,1098>1192,ElevatorTrigger1,1325,ElevatorTrigger,,,,,,,,,receiver reached
+Adv4Greenhouse,DiffindoRope1,1150,Wheel01Counter,,Counter0,1098,Counter,Bridge1Dis,,,2,,Only %i more to go...,Completed!,,declared relay output
+Adv4Greenhouse,DiffindoRope1,1150,Wheel01Counter,1098,Dispatcher0,1192,Dispatcher,Wheel01,0,0,,,,,,declared relay output
+Adv4Greenhouse,DiffindoRope1,1150,Wheel01Counter,1098>1192,Mover62,1210,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv4Greenhouse,DiffindoRope1,1150,Wheel01Counter,1098,Dispatcher0,1192,Dispatcher,BridgeCS,1,0.25,,,,,,declared relay output
+Adv4Greenhouse,DiffindoRope1,1150,Wheel01Counter,1098>1192,CutScene0,948,CutScene,,,,,,,,,receiver reached
+Adv4Greenhouse,DiffindoRope1,1150,Wheel01Counter,1098,Dispatcher0,1192,Dispatcher,BridgeET1,2,0.5,,,,,,declared relay output
+Adv4Greenhouse,DiffindoRope1,1150,Wheel01Counter,1098>1192,ElevatorTrigger1,1325,ElevatorTrigger,,,,,,,,,receiver reached
+Adv4Greenhouse,DiffindoRope2,1206,Wheel02Counter,,Counter1,1159,Counter,Wheel02Dis,,,2,,Only %i more to go...,Completed!,,declared relay output
+Adv4Greenhouse,DiffindoRope2,1206,Wheel02Counter,1159,Dispatcher1,1193,Dispatcher,Wheel02,0,0,,,,,,declared relay output
+Adv4Greenhouse,DiffindoRope2,1206,Wheel02Counter,1159>1193,Mover0,617,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv4Greenhouse,DiffindoRope2,1206,Wheel02Counter,1159,Dispatcher1,1193,Dispatcher,BridgeCS,1,0.25,,,,,,declared relay output
+Adv4Greenhouse,DiffindoRope2,1206,Wheel02Counter,1159>1193,CutScene0,948,CutScene,,,,,,,,,receiver reached
+Adv4Greenhouse,DiffindoRope2,1206,Wheel02Counter,1159,Dispatcher1,1193,Dispatcher,BridgeET2,2,0.5,,,,,,declared relay output
+Adv4Greenhouse,DiffindoRope2,1206,Wheel02Counter,1159>1193,ElevatorTrigger0,1180,ElevatorTrigger,,,,,,,,,receiver reached
+Adv4Greenhouse,DiffindoRope3,1553,Wheel02Counter,,Counter1,1159,Counter,Wheel02Dis,,,2,,Only %i more to go...,Completed!,,declared relay output
+Adv4Greenhouse,DiffindoRope3,1553,Wheel02Counter,1159,Dispatcher1,1193,Dispatcher,Wheel02,0,0,,,,,,declared relay output
+Adv4Greenhouse,DiffindoRope3,1553,Wheel02Counter,1159>1193,Mover0,617,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv4Greenhouse,DiffindoRope3,1553,Wheel02Counter,1159,Dispatcher1,1193,Dispatcher,BridgeCS,1,0.25,,,,,,declared relay output
+Adv4Greenhouse,DiffindoRope3,1553,Wheel02Counter,1159>1193,CutScene0,948,CutScene,,,,,,,,,receiver reached
+Adv4Greenhouse,DiffindoRope3,1553,Wheel02Counter,1159,Dispatcher1,1193,Dispatcher,BridgeET2,2,0.5,,,,,,declared relay output
+Adv4Greenhouse,DiffindoRope3,1553,Wheel02Counter,1159>1193,ElevatorTrigger0,1180,ElevatorTrigger,,,,,,,,,receiver reached
+Adv4Greenhouse,DiffindoWeb0,1034,SpiderCS,,CutScene2,611,CutScene,,,,,,,,,receiver reached
+Adv4Greenhouse,DiffindoWeb1,1469,Spider2,,SpiderLarge2,888,SpiderLarge,,,,,,,,,receiver reached
+Adv4Greenhouse,DiffindoWeb2,1096,Spider3,,SpiderLarge1,955,SpiderLarge,,,,,,,,,receiver reached
+Adv6Goyle,DiffindoVines2,2514,WoodBeam1,,Mover2,1893,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv6Goyle,DiffindoWeb4,4188,WindowToLibrary2,,Mover20,1957,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv6Goyle,DiffindoWeb6,4191,GargoyleBookshelf,,Mover25,1538,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv6Goyle,DiffindoWeb5,3981,SlidingBookshelf,,Mover28,1816,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv6Goyle,DiffindoRope0,4183,Haybail,,Mover13,1887,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv6Goyle,DiffindoRope2,4154,Drawbridge,,Mover32,1868,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv6Goyle,DiffindoRope4,3433,SilverCardPlatform,,Mover34,2469,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv6Goyle,DiffindoWeb1,4425,CourtyardDoor1,,Mover12,1910,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv6Goyle,DiffindoWeb0,3266,WindowToLibrary,,Mover9,1927,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv6Goyle,DiffindoWeb0,3266,WindowToLibrary,,Mover41,2466,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,,Counter1,2796,Counter,TurnArrow1Dis,,,2,True,Only %i more to go...,Completed!,,declared relay output
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796,Dispatcher23,3293,Dispatcher,TurnWheel1,0,0,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796>3293,Mover34,2355,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796,Dispatcher23,3293,Dispatcher,TurnRoom_WEST,1,1,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796>3293,ElevatorTrigger21,2699,ElevatorTrigger,,,,,,,,,receiver reached
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796,Dispatcher23,3293,Dispatcher,OpenGates,2,1,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796>3293,Mover47,2589,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796>3293,Mover48,3648,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796,Dispatcher23,3293,Dispatcher,TriggerPress1Swap_OFF,3,0,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796>3293,Trigger22,1849,Trigger,,,,,,,,NormalTrigger,receiver reached
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796,Dispatcher23,3293,Dispatcher,TriggerPress3Swap_ON,4,0,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796>3293,Trigger26,3500,Trigger,,,,,,,,NormalTrigger,receiver reached
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796,Dispatcher23,3293,Dispatcher,PointArrow_NORTH,5,0.2,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796>3293,ElevatorTrigger18,2701,ElevatorTrigger,,,,,,,,,receiver reached
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796,Dispatcher23,3293,Dispatcher,AppearBlocks,6,0,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796>3293,LoopMover5,2561,LoopMover,,,,,,,,LoopMove,receiver reached
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796>3293,LoopMover6,2242,LoopMover,,,,,,,,LoopMove,receiver reached
+Adv7SlythComRoom,DiffindoRope4,3455,RopeCount1,2796>3293,LoopMover7,2880,LoopMover,,,,,,,,LoopMove,receiver reached
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,,Counter1,2796,Counter,TurnArrow1Dis,,,2,True,Only %i more to go...,Completed!,,declared relay output
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796,Dispatcher23,3293,Dispatcher,TurnWheel1,0,0,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796>3293,Mover34,2355,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796,Dispatcher23,3293,Dispatcher,TurnRoom_WEST,1,1,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796>3293,ElevatorTrigger21,2699,ElevatorTrigger,,,,,,,,,receiver reached
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796,Dispatcher23,3293,Dispatcher,OpenGates,2,1,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796>3293,Mover47,2589,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796>3293,Mover48,3648,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796,Dispatcher23,3293,Dispatcher,TriggerPress1Swap_OFF,3,0,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796>3293,Trigger22,1849,Trigger,,,,,,,,NormalTrigger,receiver reached
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796,Dispatcher23,3293,Dispatcher,TriggerPress3Swap_ON,4,0,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796>3293,Trigger26,3500,Trigger,,,,,,,,NormalTrigger,receiver reached
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796,Dispatcher23,3293,Dispatcher,PointArrow_NORTH,5,0.2,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796>3293,ElevatorTrigger18,2701,ElevatorTrigger,,,,,,,,,receiver reached
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796,Dispatcher23,3293,Dispatcher,AppearBlocks,6,0,,,,,,declared relay output
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796>3293,LoopMover5,2561,LoopMover,,,,,,,,LoopMove,receiver reached
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796>3293,LoopMover6,2242,LoopMover,,,,,,,,LoopMove,receiver reached
+Adv7SlythComRoom,DiffindoRope5,3454,RopeCount1,2796>3293,LoopMover7,2880,LoopMover,,,,,,,,LoopMove,receiver reached
+Adv8Forest,DiffindoWeb1,1363,HoHum,,SpiderLarge0,1508,SpiderLarge,,,,,,,,,receiver reached
+Adv8Forest,DiffindoRope0,1628,DispTreesplit,,Dispatcher7,1240,Dispatcher,Treesplit,0,0,,,,,,declared relay output
+Adv8Forest,DiffindoRope0,1628,DispTreesplit,1240,Mover4,1391,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv8Forest,DiffindoRope0,1628,DispTreesplit,,Dispatcher7,1240,Dispatcher,treesplit1,1,1,,,,,,declared relay output
+Adv8Forest,DiffindoRope0,1628,DispTreesplit,1240,Mover3,2089,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv8Forest,DiffindoRope0,1628,DispTreesplit,,Dispatcher7,1240,Dispatcher,treesplit2,2,1,,,,,,declared relay output
+Adv8Forest,DiffindoRope0,1628,DispTreesplit,1240,Mover2,1099,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv8Forest,DiffindoRope0,1628,DispTreesplit,,Dispatcher7,1240,Dispatcher,treesplit3,3,1,,,,,,declared relay output
+Adv8Forest,DiffindoRope0,1628,DispTreesplit,1240,Mover60,1162,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv8Forest,DiffindoRope0,1628,DispTreesplit,,Dispatcher7,1240,Dispatcher,treesplit4,4,1,,,,,,declared relay output
+Adv8Forest,DiffindoRope0,1628,DispTreesplit,1240,Mover50,1256,Mover,,,,,,,,TriggerToggle,receiver reached
+Adv8Forest,DiffindoRope0,1628,DispTreesplit,,Dispatcher7,1240,Dispatcher,TreeStairs,5,0,,,,,,declared relay output
+Adv8Forest,DiffindoRope0,1628,DispTreesplit,1240,,,,TreeStairs,,,,,,,,no same-map receiver
+Adv8Forest,DiffindoRoots4,1769,PixiePower,,,,,PixiePower,,,,,,,,no same-map receiver
+Adv8Forest,DiffindoWeb9,1595,Yikes,,SpiderSpawner3,2189,SpiderSpawner,,,,,,,,,receiver reached
+Adv8Forest,DiffindoWeb9,1595,Yikes,,SpiderSpawner4,1779,SpiderSpawner,,,,,,,,,receiver reached
+Adv8Forest,DiffindoWeb9,1595,Yikes,,SpiderSpawner5,1273,SpiderSpawner,,,,,,,,,receiver reached
+Adv8Forest,DiffindoWeb9,1595,Yikes,,SpiderSpawner6,1154,SpiderSpawner,,,,,,,,,receiver reached
+Adv8Forest,DiffindoWeb15,2114,Bunch2,,SpiderSpawner8,2138,SpiderSpawner,,,,,,,,,receiver reached
+Adv8Forest,DiffindoRoots0,1869,FakeExit02,,,,,FakeExit02,,,,,,,,no same-map receiver
+Adv8Forest,DiffindoWeb19,1720,TrunkRoll01Disp,,Dispatcher0,802,Dispatcher,TrunkRoll01ELV,0,0,,,,,,declared relay output
+Adv8Forest,DiffindoWeb19,1720,TrunkRoll01Disp,802,ElevatorTrigger4,2129,ElevatorTrigger,,,,,,,,,receiver reached
+Adv8Forest,DiffindoWeb19,1720,TrunkRoll01Disp,,Dispatcher0,802,Dispatcher,TrunkRoll01CUT,1,0,,,,,,declared relay output
+Adv8Forest,DiffindoWeb19,1720,TrunkRoll01Disp,802,CutScene0,2055,CutScene,,,,,,,,,receiver reached
+Adv8Forest,DiffindoWeb20,1708,TrunkRoll02Disp,,Dispatcher11,1241,Dispatcher,TrunkRoll02ELV,0,0,,,,,,declared relay output
+Adv8Forest,DiffindoWeb20,1708,TrunkRoll02Disp,1241,ElevatorTrigger5,1466,ElevatorTrigger,,,,,,,,,receiver reached
+Adv8Forest,DiffindoWeb20,1708,TrunkRoll02Disp,,Dispatcher11,1241,Dispatcher,TrunkRoll02CUT,1,0,,,,,,declared relay output
+Adv8Forest,DiffindoWeb20,1708,TrunkRoll02Disp,1241,CutScene2,823,CutScene,,,,,,,,,receiver reached
+Adv8Forest,DiffindoRoots7,2013,LastSecret,,SecretAreaMarker0,1003,SecretAreaMarker,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope2,5658,DrawBridge,,CutScene9,2474,CutScene,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope2,5658,DrawBridge,,Mover31,2910,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope4,3675,PenDispatch,,Dispatcher0,3637,Dispatcher,Pendulum,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope4,3675,PenDispatch,3637,LoopMover2,3426,LoopMover,,,,,,,,LoopMove,receiver reached
+Ch3Diffindo,DiffindoRope4,3675,PenDispatch,3637,LoopMover0,2522,LoopMover,,,,,,,,LoopMove,receiver reached
+Ch3Diffindo,DiffindoRope4,3675,PenDispatch,,Dispatcher0,3637,Dispatcher,penrope,1,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope4,3675,PenDispatch,3637,,,,penrope,,,,,,,,no same-map receiver
+Ch3Diffindo,DiffindoRope5,5806,PlankDis,,Dispatcher13,3104,Dispatcher,MusicHit01,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope5,5806,PlankDis,3104,Sound_FX6,5100,Sound_FX,,,,,,,,PlaySoundEffect,receiver reached
+Ch3Diffindo,DiffindoRope5,5806,PlankDis,,Dispatcher13,3104,Dispatcher,plank,1,0.2,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope5,5806,PlankDis,3104,Mover2,2324,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoVines2,4477,GnomeExit,,,,,GnomeExit,,,,,,,,no same-map receiver
+Ch3Diffindo,DiffindoRope8,3561,SP2Dis02,,Dispatcher18,5256,Dispatcher,SP2ET02,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope8,3561,SP2Dis02,5256,ElevatorTrigger15,6176,ElevatorTrigger,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope8,3561,SP2Dis02,,Dispatcher18,5256,Dispatcher,SP2Counter,1,1,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope8,3561,SP2Dis02,5256,Counter2,2369,Counter,SP2ET03,,,2,,Only %i more to go...,Completed!,,declared relay output
+Ch3Diffindo,DiffindoRope8,3561,SP2Dis02,5256>2369,ElevatorTrigger16,6264,ElevatorTrigger,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope9,4624,SP2Dis01,,Dispatcher17,5362,Dispatcher,SP2ET01,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope9,4624,SP2Dis01,5362,ElevatorTrigger14,6167,ElevatorTrigger,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope9,4624,SP2Dis01,,Dispatcher17,5362,Dispatcher,SP2Counter,1,1,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope9,4624,SP2Dis01,5362,Counter2,2369,Counter,SP2ET03,,,2,,Only %i more to go...,Completed!,,declared relay output
+Ch3Diffindo,DiffindoRope9,4624,SP2Dis01,5362>2369,ElevatorTrigger16,6264,ElevatorTrigger,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope10,4633,SP1Dis02,,Dispatcher16,4478,Dispatcher,SP1ET02,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope10,4633,SP1Dis02,4478,ElevatorTrigger12,4458,ElevatorTrigger,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope10,4633,SP1Dis02,,Dispatcher16,4478,Dispatcher,SP1Counter,1,1,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope10,4633,SP1Dis02,4478,Counter1,2453,Counter,SP1ET03,,,2,,Only %i more to go...,Completed!,,declared relay output
+Ch3Diffindo,DiffindoRope10,4633,SP1Dis02,4478>2453,ElevatorTrigger13,4459,ElevatorTrigger,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope11,4635,SP1Dis01,,Dispatcher15,4475,Dispatcher,SP1ET01,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope11,4635,SP1Dis01,4475,ElevatorTrigger11,3446,ElevatorTrigger,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope11,4635,SP1Dis01,,Dispatcher15,4475,Dispatcher,SP1Counter,1,1,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope11,4635,SP1Dis01,4475,Counter1,2453,Counter,SP1ET03,,,2,,Only %i more to go...,Completed!,,declared relay output
+Ch3Diffindo,DiffindoRope11,4635,SP1Dis01,4475>2453,ElevatorTrigger13,4459,ElevatorTrigger,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope12,4638,RopeDispatch1,,Dispatcher6,3603,Dispatcher,WheelCount,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope12,4638,RopeDispatch1,3603,Counter0,2739,Counter,WheelDispatch,,,2,,Only %i more to go...,Completed!,,declared relay output
+Ch3Diffindo,DiffindoRope12,4638,RopeDispatch1,3603>2739,Dispatcher3,6309,Dispatcher,Wheel,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope12,4638,RopeDispatch1,3603>2739>6309,Mover62,2849,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope12,4638,RopeDispatch1,3603>2739,Dispatcher3,6309,Dispatcher,Bridge,1,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope12,4638,RopeDispatch1,3603>2739>6309,Mover63,3280,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope12,4638,RopeDispatch1,3603>2739>6309,Mover64,6265,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope12,4638,RopeDispatch1,,Dispatcher6,3603,Dispatcher,WheelRope1,1,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope12,4638,RopeDispatch1,3603,,,,WheelRope1,,,,,,,,no same-map receiver
+Ch3Diffindo,DiffindoRope13,4639,RopeDispatch2,,Dispatcher5,3308,Dispatcher,WheelCount,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope13,4639,RopeDispatch2,3308,Counter0,2739,Counter,WheelDispatch,,,2,,Only %i more to go...,Completed!,,declared relay output
+Ch3Diffindo,DiffindoRope13,4639,RopeDispatch2,3308>2739,Dispatcher3,6309,Dispatcher,Wheel,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope13,4639,RopeDispatch2,3308>2739>6309,Mover62,2849,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope13,4639,RopeDispatch2,3308>2739,Dispatcher3,6309,Dispatcher,Bridge,1,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope13,4639,RopeDispatch2,3308>2739>6309,Mover63,3280,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope13,4639,RopeDispatch2,3308>2739>6309,Mover64,6265,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope13,4639,RopeDispatch2,,Dispatcher5,3308,Dispatcher,WheelRope2,1,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope13,4639,RopeDispatch2,3308,,,,WheelRope2,,,,,,,,no same-map receiver
+Ch3Diffindo,DiffindoWeb2,3891,SpiderGroup7,,SpiderSmall28,5472,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb2,3891,SpiderGroup7,,SpiderSmall29,5468,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb2,3891,SpiderGroup7,,SpiderSmall30,5473,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb2,3891,SpiderGroup7,,SpiderSmall31,5474,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb2,3891,SpiderGroup7,,SpiderSmall32,5475,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope0,4675,Drop,,Dispatcher4,3339,Dispatcher,DropPlat,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope0,4675,Drop,3339,Mover73,2749,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope0,4675,Drop,3339,CutScene15,3333,CutScene,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope14,4788,Drawbridge01,,Mover4,3566,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope14,4788,Drawbridge01,,CutScene18,3586,CutScene,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope1,4843,StartUpDown,,Dispatcher10,4435,Dispatcher,Platform01,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope1,4843,StartUpDown,4435,LoopMover1,2579,LoopMover,,,,,,,,LoopMove,receiver reached
+Ch3Diffindo,DiffindoRope15,4681,PulleyDoorDis,,Dispatcher8,5530,Dispatcher,PulleyDoorCS,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope15,4681,PulleyDoorDis,5530,CutScene0,2242,CutScene,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope15,4681,PulleyDoorDis,,Dispatcher8,5530,Dispatcher,PulleyDoorET3,1,1,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope15,4681,PulleyDoorDis,5530,ElevatorTrigger2,3483,ElevatorTrigger,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,,Dispatcher11,4420,Dispatcher,CollapseET1,0,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,ElevatorTrigger21,4017,ElevatorTrigger,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,,Dispatcher11,4420,Dispatcher,CollapseCS,1,0.25,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,CutScene10,2916,CutScene,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,,Dispatcher11,4420,Dispatcher,CollapseDust,2,0.5,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,SpawnThingy21,3509,SpawnThingy,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,SpawnThingy22,3508,SpawnThingy,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,SpawnThingy23,3541,SpawnThingy,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,Sound_FX11,3003,Sound_FX,,,,,,,,PlaySoundEffect,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,Sound_FX21,5800,Sound_FX,,,,,,,,PlaySoundEffect,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,,Dispatcher11,4420,Dispatcher,CollapseFloor,3,1,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,Mover8,2871,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,Mover53,2390,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,Mover84,2822,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,Mover85,2821,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,,Dispatcher11,4420,Dispatcher,CollapseET2,4,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,ElevatorTrigger22,4014,ElevatorTrigger,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,,Dispatcher11,4420,Dispatcher,CollapseDust,5,0,,,,,,declared relay output
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,SpawnThingy21,3509,SpawnThingy,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,SpawnThingy22,3508,SpawnThingy,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,SpawnThingy23,3541,SpawnThingy,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,Sound_FX11,3003,Sound_FX,,,,,,,,PlaySoundEffect,receiver reached
+Ch3Diffindo,DiffindoRope3,6010,Collapse,4420,Sound_FX21,5800,Sound_FX,,,,,,,,PlaySoundEffect,receiver reached
+Ch3Diffindo,DiffindoRope16,5490,FloorMover02,,Mover19,2688,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope17,5491,FloorMover01,,Mover47,2354,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoWeb3,3562,SpiderGroup1,,SpiderSmall0,2868,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb3,3562,SpiderGroup1,,SpiderSmall1,5793,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb3,3562,SpiderGroup1,,SpiderSmall2,5788,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb3,3562,SpiderGroup1,,SpiderSmall3,2800,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb3,3562,SpiderGroup1,,SpiderSmall4,5792,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoRope18,5569,ScaleCount,,Counter5,3142,Counter,RopeTie,,,2,,Only %i more to go...,Completed!,,declared relay output
+Ch3Diffindo,DiffindoRope18,5569,ScaleCount,3142,Mover39,3479,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoRope20,4565,ScaleCount,,Counter5,3142,Counter,RopeTie,,,2,,Only %i more to go...,Completed!,,declared relay output
+Ch3Diffindo,DiffindoRope20,4565,ScaleCount,3142,Mover39,3479,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch3Diffindo,DiffindoVines9,5565,GnomeExit,,,,,GnomeExit,,,,,,,,no same-map receiver
+Ch3Diffindo,DiffindoVines10,5592,GnomeExit,,,,,GnomeExit,,,,,,,,no same-map receiver
+Ch3Diffindo,DiffindoWeb7,5594,SpiderGroup5,,SpiderSmall20,5465,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb7,5594,SpiderGroup5,,SpiderSmall21,5466,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb7,5594,SpiderGroup5,,SpiderSmall22,5467,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb8,4060,SpiderGroup4,,SpiderSmall15,5460,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb8,4060,SpiderGroup4,,SpiderSmall16,5461,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb8,4060,SpiderGroup4,,SpiderSmall17,5458,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb8,4060,SpiderGroup4,,SpiderSmall18,5463,SpiderSmall,,,,,,,,,receiver reached
+Ch3Diffindo,DiffindoWeb8,4060,SpiderGroup4,,SpiderSmall19,5464,SpiderSmall,,,,,,,,,receiver reached
+Ch4Spongify,DiffindoRope2,4497,FlipPlankDis,,Dispatcher9,3645,Dispatcher,FlipPlankWheel,0,0.5,,,,,,declared relay output
+Ch4Spongify,DiffindoRope2,4497,FlipPlankDis,3645,Mover62,2340,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch4Spongify,DiffindoRope2,4497,FlipPlankDis,,Dispatcher9,3645,Dispatcher,FlipPlankCS,1,0.5,,,,,,declared relay output
+Ch4Spongify,DiffindoRope2,4497,FlipPlankDis,3645,CutScene4,3646,CutScene,,,,,,,,,receiver reached
+Ch4Spongify,DiffindoRope2,4497,FlipPlankDis,,Dispatcher9,3645,Dispatcher,FlipPlank,2,0.5,,,,,,declared relay output
+Ch4Spongify,DiffindoRope2,4497,FlipPlankDis,3645,Mover0,1883,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch4Spongify,DiffindoRope2,4497,FlipPlankDis,,Dispatcher9,3645,Dispatcher,FlipPlankGateET,3,0.5,,,,,,declared relay output
+Ch4Spongify,DiffindoRope2,4497,FlipPlankDis,3645,ElevatorTrigger4,2821,ElevatorTrigger,,,,,,,,,receiver reached
+Ch4Spongify,DiffindoWeb0,3093,EndSecretLS,,SpiderLarge4,3890,SpiderLarge,,,,,,,,,receiver reached
+Ch6WizardCard,DiffindoRope0,3552,Dropbridge,,Counter1,4738,Counter,Flatbridge,,,2,,Only %i more to go...,Completed!,,declared relay output
+Ch6WizardCard,DiffindoRope0,3552,Dropbridge,4738,Mover0,2748,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch6WizardCard,DiffindoRope1,3999,Dropbridge,,Counter1,4738,Counter,Flatbridge,,,2,,Only %i more to go...,Completed!,,declared relay output
+Ch6WizardCard,DiffindoRope1,3999,Dropbridge,4738,Mover0,2748,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch6WizardCard,DiffindoRope2,5920,wheelDis,,Dispatcher6,3532,Dispatcher,W1,0,0,,,,,,declared relay output
+Ch6WizardCard,DiffindoRope2,5920,wheelDis,3532,Mover62,3841,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch6WizardCard,DiffindoRope2,5920,wheelDis,,Dispatcher6,3532,Dispatcher,platfromW,1,1,,,,,,declared relay output
+Ch6WizardCard,DiffindoRope2,5920,wheelDis,3532,LoopMover4,6232,LoopMover,,,,,,,,LoopMove,receiver reached
+Ch6WizardCard,DiffindoRope3,5839,Hall3Dis,,Dispatcher11,6587,Dispatcher,Hall3Wheel,0,0,,,,,,declared relay output
+Ch6WizardCard,DiffindoRope3,5839,Hall3Dis,6587,Mover51,3810,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch6WizardCard,DiffindoRope3,5839,Hall3Dis,,Dispatcher11,6587,Dispatcher,hall3Doors,1,0,,,,,,declared relay output
+Ch6WizardCard,DiffindoRope3,5839,Hall3Dis,6587,Mover53,4371,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch6WizardCard,DiffindoRope3,5839,Hall3Dis,6587,Mover54,6577,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch6WizardCard,DiffindoRope3,5839,Hall3Dis,,Dispatcher11,6587,Dispatcher,Hall3Pad,2,0,,,,,,declared relay output
+Ch6WizardCard,DiffindoRope3,5839,Hall3Dis,6587,Mover52,3854,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch6WizardCard,DiffindoRope3,5839,Hall3Dis,,Dispatcher11,6587,Dispatcher,movespad1,3,0,,,,,,declared relay output
+Ch6WizardCard,DiffindoRope3,5839,Hall3Dis,6587,,,,movespad1,,,,,,,,no same-map receiver
+Ch6WizardCard,DiffindoRope3,5839,Hall3Dis,,Dispatcher11,6587,Dispatcher,spongeBoco,4,0,,,,,,declared relay output
+Ch6WizardCard,DiffindoRope3,5839,Hall3Dis,6587,SpongifyPad3,4257,SpongifyPad,,,,,,,,,receiver reached
+Ch6WizardCard,DiffindoRope4,4512,Port1,,Mover18,3578,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch6WizardCard,DiffindoRope4,4512,Port1,,Mover19,4173,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch6WizardCard,DiffindoRope5,4749,Ropedoor1,,Mover30,3616,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch6WizardCard,DiffindoRope5,4749,Ropedoor1,,Mover31,3560,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch6WizardCard,DiffindoRope7,4966,OutStain,,Mover33,4919,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch6WizardCard,DiffindoRope7,4966,OutStain,,Mover34,3812,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch6WizardCard,DiffindoRope6,3824,Finalwheel,,Mover49,3770,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch6WizardCard,DiffindoRope6,3824,Finalwheel,,Mover50,4073,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch7Gryffindor,DiffindoRope4,2689,Rope1,,Mover0,1327,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch7Gryffindor,DiffindoRope4,2689,Rope1,,Mover1,1009,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch7Gryffindor,DiffindoRope4,2689,Rope1,,Mover2,988,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch7Gryffindor,DiffindoRope0,2732,dis1,,Dispatcher0,2575,Dispatcher,wheelA,0,0,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope0,2732,dis1,2575,Mover10,1699,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch7Gryffindor,DiffindoRope0,2732,dis1,,Dispatcher0,2575,Dispatcher,reveal1,1,0,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope0,2732,dis1,2575,Mover3,1564,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch7Gryffindor,DiffindoRope0,2732,dis1,,Dispatcher0,2575,Dispatcher,Turnmeon,2,0,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope0,2732,dis1,2575,SpongifyPad0,961,SpongifyPad,,,,,,,,,receiver reached
+Ch7Gryffindor,DiffindoRope2,1935,dismove2,,Mover4,1629,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch7Gryffindor,DiffindoRope3,2134,dismove1,,Mover5,1458,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch7Gryffindor,DiffindoRope5,1831,Secret1,,Mover7,1719,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch7Gryffindor,DiffindoRope5,1831,Secret1,,Mover8,1805,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Ch7Gryffindor,DiffindoRope6,2638,DoorA,,Mover12,1067,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch7Gryffindor,DiffindoRope6,2638,DoorA,,Mover13,1048,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch7Gryffindor,DiffindoRope8,2267,Sec5Dispatch,,Dispatcher6,2607,Dispatcher,Quickcut2,0,0,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope8,2267,Sec5Dispatch,2607,CutScene1,1710,CutScene,,,,,,,,,receiver reached
+Ch7Gryffindor,DiffindoRope8,2267,Sec5Dispatch,,Dispatcher6,2607,Dispatcher,Secret5,1,0.5,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope8,2267,Sec5Dispatch,2607,Mover18,1714,Mover,,,,,,,,TriggerToggle,receiver reached
+Ch7Gryffindor,DiffindoRope1,2369,Sec7Robin,,RoundRobin2,2724,RoundRobin,BookcaseDis1,0,,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope1,2369,Sec7Robin,2724,Dispatcher8,2600,Dispatcher,CaseCut1,0,0,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope1,2369,Sec7Robin,2724>2600,CutScene2,1080,CutScene,,,,,,,,,receiver reached
+Ch7Gryffindor,DiffindoRope1,2369,Sec7Robin,2724,Dispatcher8,2600,Dispatcher,Movecase1,1,1,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope1,2369,Sec7Robin,2724>2600,ElevatorTrigger3,1707,ElevatorTrigger,,,,,,,,,receiver reached
+Ch7Gryffindor,DiffindoRope1,2369,Sec7Robin,,RoundRobin2,2724,RoundRobin,BookcaseDis2,1,,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope1,2369,Sec7Robin,2724,Dispatcher9,2606,Dispatcher,CaseCut1,0,0,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope1,2369,Sec7Robin,2724>2606,CutScene2,1080,CutScene,,,,,,,,,receiver reached
+Ch7Gryffindor,DiffindoRope1,2369,Sec7Robin,2724,Dispatcher9,2606,Dispatcher,Movecase2,1,1,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope1,2369,Sec7Robin,2724>2606,ElevatorTrigger2,1718,ElevatorTrigger,,,,,,,,,receiver reached
+Ch7Gryffindor,DiffindoRope7,2370,Sec7Robin,,RoundRobin2,2724,RoundRobin,BookcaseDis1,0,,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope7,2370,Sec7Robin,2724,Dispatcher8,2600,Dispatcher,CaseCut1,0,0,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope7,2370,Sec7Robin,2724>2600,CutScene2,1080,CutScene,,,,,,,,,receiver reached
+Ch7Gryffindor,DiffindoRope7,2370,Sec7Robin,2724,Dispatcher8,2600,Dispatcher,Movecase1,1,1,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope7,2370,Sec7Robin,2724>2600,ElevatorTrigger3,1707,ElevatorTrigger,,,,,,,,,receiver reached
+Ch7Gryffindor,DiffindoRope7,2370,Sec7Robin,,RoundRobin2,2724,RoundRobin,BookcaseDis2,1,,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope7,2370,Sec7Robin,2724,Dispatcher9,2606,Dispatcher,CaseCut1,0,0,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope7,2370,Sec7Robin,2724>2606,CutScene2,1080,CutScene,,,,,,,,,receiver reached
+Ch7Gryffindor,DiffindoRope7,2370,Sec7Robin,2724,Dispatcher9,2606,Dispatcher,Movecase2,1,1,,,,,,declared relay output
+Ch7Gryffindor,DiffindoRope7,2370,Sec7Robin,2724>2606,ElevatorTrigger2,1718,ElevatorTrigger,,,,,,,,,receiver reached
+Entryhall_hub,DiffindoRope0,4116,GSecretDrop,,Mover69,3046,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Entryhall_hub,DiffindoRope0,4116,GSecretDrop,,CutScene25,5078,CutScene,,,,,,,,,receiver reached
+Entryhall_hub,DiffindoRope1,2931,LowerFloor,,Mover71,5143,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Entryhall_hub,DiffindoRope1,2931,LowerFloor,,Mover72,5144,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Entryhall_hub,DiffindoWeb0,3203,Mirror02,,Mover50,3127,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Entryhall_hub,DiffindoWeb1,4893,HPSecret02,,Mover20,4408,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Grandstaircase_hub,DiffindoRope0,3434,GSSecret01,,Mover12,2900,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Grandstaircase_hub,DiffindoRope0,3434,GSSecret01,,Mover13,2675,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Grandstaircase_hub,DiffindoRope0,3434,GSSecret01,,Mover43,3704,Mover,,,,,,,,TriggerOpenTimed,receiver reached
+Grandstaircase_hub,DiffindoRope0,3434,GSSecret01,,CutScene39,4356,CutScene,,,,,,,,,receiver reached

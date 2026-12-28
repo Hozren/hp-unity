@@ -1,0 +1,33 @@
+﻿wait 1.5
+learn 4
+# Leave the torch extinguished.
+tp -182.11 30.45 40.61
+wait 1
+lookat -179.666 33.924 36.387
+wait .6
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures NorrisTorch1
+# Light the genuine unlit plain candle (the nearby double candle is the staging anchor).
+stage CandlesTableDoubleCandle0
+wait .6
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures CandlesPlainCandle0
+# Light the fireplace.
+stage WoodFireplaceLogs0
+wait .6
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures WoodFireplaceLogs0
+save
+lumosfixtures NorrisTorch1
+lumosfixtures CandlesPlainCandle0
+lumosfixtures WoodFireplaceLogs0
+stop

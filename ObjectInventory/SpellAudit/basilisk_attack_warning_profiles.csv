@@ -1,0 +1,11 @@
+route,boss_health,original_taunt_rate,original_taunt_last_sample_s,unity_taunt_rate,unity_taunt_last_sample_s,original_camera_shake_request
+first phase warning Taunt,100,3,0.5,1,1.5,1.5 s at 50 roll and vertical after the 0.2 s roar delay
+first phase warning Taunt,50,1.75,0.857143,1,1.5,same shake request when the regular warning completes its delay
+first phase warning Taunt,20,1,1.5,1,1.5,clip rates meet at 20 percent health
+first phase warning Taunt,1,0.525,2.857143,1,1.5,modeled clip duration excludes the original 2 s requested tween
+first phase lunge,,,,,,0.5 s at 50 roll and vertical
+blind phase warning Hiss,,,,,,1.5 s at 50 roll and vertical
+blind phase lunge,,,,,,0.5 s at 100 roll and vertical
+blind phase rattle,,,,,,0.5 s at 50 roll and vertical
+blind phase emerging with grate,,,,,,1.5 s at 150 roll and vertical
+blind phase emerging without grate,,,,,,0.75 s at 50 roll and vertical

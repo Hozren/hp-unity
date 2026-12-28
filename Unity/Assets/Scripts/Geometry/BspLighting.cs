@@ -19,18 +19,22 @@ namespace Hp2.Geometry
         private readonly Dictionary<int, byte> triggerBrightness = new Dictionary<int, byte>();
         private readonly Dictionary<int, List<int>> triggerTiles = new Dictionary<int, List<int>>();
         private readonly HashSet<int> dirtyTiles = new HashSet<int>();
+        private readonly IReadOnlyList<IBspDynamicLight> dynamicLights;
+        private readonly byte[] dynamicBrightness;
+        private readonly List<int>[] dynamicTiles;
         private Action<int> updateTile;
         private Color32[] updatePixels;
         private Color32[] updateDirectPixels;
         internal Texture2D Atlas => atlas;
 
         public BspLighting(UnrealPackage package, BspWorld bsp, int disabledLight = 0)
-            : this(package, bsp, null, disabledLight) { }
+            : this(package, bsp, null, disabledLight, null, null) { }
 
         internal BspLighting(UnrealPackage package, BspWorld bsp, MapTriggerLights eventLights, int disabledLight = 0,
-            Matrix4x4? brushToMap = null)
+            Matrix4x4? brushToMap = null, IReadOnlyList<IBspDynamicLight> dynamicLights = null)
         {
             world = bsp;
+            this.dynamicLights = dynamicLights;
             var maps = world.LightMaps;
             tiles = new RectInt[maps.Length];
             var settings = new MapLightSettings(package);
@@ -59,7 +63,25 @@ namespace Hp2.Geometry
             int area = 4, widest = 2;
             var surfaces = new int[maps.Length];
             var zones = new int[maps.Length];
+            var tileBounds = new Bounds[maps.Length];
+            var hasTileBounds = new bool[maps.Length];
             for (int i = 0; i < surfaces.Length; i++) surfaces[i] = -1;
+            foreach (var node in bsp.Nodes)
+            {
+                if (node.VertexCount < 3) continue;
+                int index = bsp.Surfaces[node.Surface].LightMap;
+                if ((uint)index >= maps.Length) continue;
+                for (int v = 0; v < node.VertexCount; v++)
+                {
+                    Vector3 point = Axis(bsp.Points[bsp.VertexPool[node.FirstVertex + v]]);
+                    if (!hasTileBounds[index])
+                    {
+                        tileBounds[index] = new Bounds(point, Vector3.zero);
+                        hasTileBounds[index] = true;
+                    }
+                    else tileBounds[index].Encapsulate(point);
+                }
+            }
             foreach (var node in bsp.Nodes)
             {
                 if (node.VertexCount < 3) continue;
@@ -89,6 +111,24 @@ namespace Hp2.Geometry
                 row = Math.Max(row, map.Height + 2);
             }
             int height = Mathf.NextPowerOfTwo(y + row);
+            int dynamicCount = dynamicLights?.Count ?? 0;
+            dynamicBrightness = new byte[dynamicCount];
+            dynamicTiles = new List<int>[dynamicCount];
+            for (int i = 0; i < dynamicCount; i++)
+            {
+                var light = dynamicLights[i];
+                dynamicBrightness[i] = light.Brightness;
+                var affected = dynamicTiles[i] = new List<int>();
+                Vector3 position = light.Position / .0254f;
+                float radius = light.Radius * 25f;
+                float radiusSquared = radius * radius;
+                if (radius <= 0f) continue;
+                for (int tile = 0; tile < maps.Length; tile++)
+                {
+                    if (hasTileBounds[tile] && tileBounds[tile].SqrDistance(position) <= radiusSquared)
+                        affected.Add(tile);
+                }
+            }
             var pixels = new Color32[width * height];
             pixels[0] = new Color32(128, 128, 128, 255);
             // Keep the existing combined atlas for brush seams. BSP draw surfaces
@@ -98,14 +138,15 @@ namespace Hp2.Geometry
             {
                 int zone = zones[index];
                 Bake(index, bsp.Surfaces[surfaces[index]], Ambient(zone) * .5f,
-                     actors, levelProperties.LevelBrightness, pixels, directPixels, width, brushToMap);
+                     actors, levelProperties.LevelBrightness, pixels, directPixels, width, brushToMap, dynamicLights);
             }
 #if UNITY_WEBGL && !UNITY_EDITOR
             foreach (int index in ordered) BakeTile(index);
 #else
             Parallel.ForEach(ordered, BakeTile);
 #endif
-            bool animated = triggerTiles.Values.Any(indices => indices.Count > 0);
+            bool animated = triggerTiles.Values.Any(indices => indices.Count > 0) ||
+                (dynamicTiles != null && dynamicTiles.Any(indices => indices.Count > 0));
             atlas = CreateAtlas("BSP lightmap", width, height, pixels, animated);
             if (directPixels != null)
                 directAtlas = CreateAtlas("BSP direct lightmap", width, height, directPixels, animated);
@@ -130,6 +171,16 @@ namespace Hp2.Geometry
         internal void RefreshTriggerLights()
         {
             if (updateTile == null) return;
+            if (dynamicLights != null)
+            {
+                for (int i = 0; i < dynamicLights.Count; i++)
+                {
+                    byte brightness = dynamicLights[i].Brightness;
+                    if (dynamicBrightness[i] == brightness) continue;
+                    dynamicBrightness[i] = brightness;
+                    dirtyTiles.UnionWith(dynamicTiles[i]);
+                }
+            }
             foreach (var pair in triggerLights)
             {
                 byte brightness = pair.Value.Brightness;
@@ -162,7 +213,8 @@ namespace Hp2.Geometry
         private static Vector3 Axis(BspVector v) => new Vector3(v.Y, v.Z, v.X);
 
         private void Bake(int index, BspSurface surface, Color ambient, Dictionary<int, ActorProperties> actors,
-            float levelBrightness, Color32[] pixels, Color32[] directPixels, int atlasWidth, Matrix4x4? brushToMap)
+            float levelBrightness, Color32[] pixels, Color32[] directPixels, int atlasWidth, Matrix4x4? brushToMap,
+            IReadOnlyList<IBspDynamicLight> dynamicLights = null)
         {
             var map = world.LightMaps[index];
             var normal = Axis(world.Vectors[surface.Normal]).normalized;
@@ -229,6 +281,36 @@ namespace Hp2.Geometry
                         var contribution = color * (light.DarkLight ? -amount : amount);
                         samples[sample] = AddLight(samples[sample], contribution);
                         if (directSamples != null) directSamples[sample] = AddLight(directSamples[sample], contribution);
+                    }
+                }
+            }
+            if (dynamicLights != null)
+            {
+                for (int lightIndex = 0; lightIndex < dynamicLights.Count; lightIndex++)
+                {
+                    var light = dynamicLights[lightIndex];
+                    if (light.Brightness == 0) continue;
+                    float radius = light.Radius * 25f;
+                    if (radius <= 0f) continue;
+                    Vector3 pos = light.Position / .0254f;
+                    float incidence = Mathf.Abs(Vector3.Dot(pos - basePoint, normal)) / radius;
+                    float factor = incidence / Mathf.Max(1f / 256f, 1f - light.LightRadiusInner / 256f);
+                    var color = LightPalette.Color(light.Hue, light.Saturation, 255) *
+                        (light.Brightness / 255f * levelBrightness);
+                    for (int y = 0; y < map.Height; y++)
+                    {
+                        Vector3 delta = origin + y * dv - pos;
+                        for (int x = 0; x < map.Width; x++, delta += du)
+                        {
+                            float dsq = delta.sqrMagnitude / (radius * radius);
+                            if (dsq >= 1f) continue;
+                            float distance = Mathf.Sqrt(Mathf.Max(dsq, 1f / 4096f));
+                            float attenuation = (1f - distance) * (1f - distance) * (1f + 2f * distance) / distance;
+                            float amount = Mathf.Min(1f, factor * attenuation);
+                            int sample = x + y * map.Width;
+                            samples[sample] = AddLight(samples[sample], color * amount);
+                            if (directSamples != null) directSamples[sample] = AddLight(directSamples[sample], color * amount);
+                        }
                     }
                 }
             }

@@ -1,0 +1,7 @@
+module,function,rva,finding,file_sha256
+Engine.dll,AParticleFX::UpdateParticles,0xBE7F3–0xBE85B,Calculates appExp(−damping × step) and passes the decay factor to UParticle::Update.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,UParticle::Update,0xBC86A–0xBC999,Positive damping integrates velocity and position under exponential decay toward terminal velocity. With zero acceleration the speed multiplier is exp(−damping × step).,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,AParticleFX::UpdateParticles,0xBE64D–0xBE6D7,Reads current zone or level fallback and passes zone gravity × GravityModifier plus authored gravity as an acceleration vector.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,UParticle::Update,0xBC99F–0xBCA07,Undamped integration adds a × step to velocity and (v + 0.5 × a × step) × step to position.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,UParticle::Update,0xBCBEE–0xBCC7A,Adds step × Attraction × (emitter position − particle position) component by component to velocity.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,UParticle::Update,0xBCC7F–0xBCE21,"Decrements chaos timer, samples random vector components via appFastFrand, adds a chaos-scaled velocity perturbation and resets the timer from ChaosDelay.",e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391

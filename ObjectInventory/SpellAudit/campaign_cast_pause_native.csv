@@ -1,0 +1,6 @@
+package,sha256,export,function,bytecode_sample,finding
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,15388,HPConsole.TogglePauseMenu,1B 52 11 16,Calls the FEBook TogglePauseMenu function after its lock check.
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,16533,FEBook.TogglePauseMenu,1B 4A 02 27 16 1B 63 02 1F 49 4E 47 41 4D 45 00 16,"Closed-book path calls LaunchUWindow(true) and then OpenBook(""INGAME"")."
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,16483,FEBook.OpenBook,1B 45 04 16,Calls virtual StopAiming name 261 on the current Harry before opening the in-game page.
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,13548,harry.StopAiming,71 21 24 16 0F 01 52 01 24 00 1B 65 0D 16 1B 7E 02 16,Moves the animation channel to stateIdle before clearing aim variables and turning off the spell cursor/weapon charge.
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,14416,cHarryAnimChannel.stateCast.EndState,07 11 00 81 2D 01 42 31 16 1B 6B 03 16 14 2D 01 42 31 28,"If an already committed cast is interrupted by StopAiming before its Cast notification, EndState can still call Cast before the cursor is cleared. This is outside the held-aim samples."

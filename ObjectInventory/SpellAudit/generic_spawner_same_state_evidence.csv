@@ -1,0 +1,6 @@
+package,sha256,function_or_export,location,payload_hex,observation
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,GenericSpawner.HandleSpellAlohomora export 9779,payload 0x24-0x2B,16 71 21 6f 01 16 04,Native GotoState call names stateHitBySpell and omits the optional label. The handler then returns true.
+hgame.u,415d678e2ae7af8e763aab3253e45381313a8f94382353b1517146346881f594,GenericSpawner.stateHitBySpell export 9804,payload 0x1a2,0c 08 00 00 00 00 00 ff ff,The label table carries the Begin name (package name 8) and the offset zero into the state code.
+Core.dll,40281c82e47e8e76828cb64736136cf1deafd5bd51ad42cb88c06078db687e27,UObject::execGotoState,0x8062C-0x806B3,,"Equal state names skip GotoState itself, preserve the successful result and proceed to the GotoLabel call at vtable +0x88. The omitted label uses FName table index 100."
+Core.dll,40281c82e47e8e76828cb64736136cf1deafd5bd51ad42cb88c06078db687e27,FName hardcoded names,0x9C8FD-0x9C917,,The wide string Begin at RVA 0x3AF238 is registered with id 100.
+Core.dll,40281c82e47e8e76828cb64736136cf1deafd5bd51ad42cb88c06078db687e27,UObject vtable and GotoLabel,vtable 0x3B1198 + 0x88; 0x73797-0x73829,,"Vtable entry +0x88 points to GotoLabel. The function clears the latent action, matches the label name and installs its state instruction pointer."

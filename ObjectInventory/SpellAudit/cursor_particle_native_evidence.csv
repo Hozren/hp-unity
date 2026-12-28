@@ -1,0 +1,7 @@
+module,sha256,region,rva_or_source,observation
+Engine.u,,ParticleFX script text export 7549,EnableEmission / ParticlesAlive,The off path sets bEmit only. ParticlesAlive is documented as a live cap with replacement of older particles to make room.
+Engine.dll,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,AParticleFX::Update,0xC0552-0xC05EB,Calls UpdateParticles before the separate emission flag check and EmitParticles call.
+Render.dll,18475a2cdb2710ab4d0fb616e7a29ffdb9b5c9b8c8cfc184bf63899cf722cbe5,URender::DrawParticleSystem,0x26160-0x26304,Dispatches by the particle primitive and invokes the particle draw handler at RVA 0x21530.
+Render.dll,18475a2cdb2710ab4d0fb616e7a29ffdb9b5c9b8c8cfc184bf63899cf722cbe5,Particle draw handler,0x21530-0x21569,The early-out checks the particle list pointer and count before drawing.
+Render.dll,18475a2cdb2710ab4d0fb616e7a29ffdb9b5c9b8c8cfc184bf63899cf722cbe5,Particle blend selection,0x216E1-0x21726,Reads actor Style at +0x3E1 and maps value 3 to flags OR 0x4.
+ICBINDx11Drv.dll,aea8aaf653fbd4b58202b6b7dab030c2d55863ccdc113999d32a458a8c12be05,Translucent blend descriptor,0x3D44A-0x3D7C5,Flag 0x4 selects RGB ONE and INV_SRC_COLOR with addition for the installed DX11 path.

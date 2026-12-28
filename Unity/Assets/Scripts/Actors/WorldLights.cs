@@ -18,7 +18,9 @@ namespace Hp2.Actors
         {
             public ActorProperties Data;
             public MapTriggerLights.Light Trigger;
-            public byte Brightness => Trigger == null ? Data.Brightness : Trigger.Brightness;
+            public Func<byte> CurrentBrightness;
+            public byte Brightness => CurrentBrightness != null ? CurrentBrightness() :
+                Trigger == null ? Data.Brightness : Trigger.Brightness;
             public Vector3 Position, Direction;
             public float Radius, InvFalloff;
             public Color Color;
@@ -96,6 +98,7 @@ namespace Hp2.Actors
                     Color = LightPalette.Color(p.Hue, p.Saturation, 255) * (levelData.LevelBrightness * p.Brightness / 255f)
                 });
             }
+            lighting.AddFixtureLights(parent, levelData.LevelBrightness);
             lighting.ReadMeshStaticLights(map, settings, stateAtLoad);
             lighting.meshShader = Resources.Load<Shader>("Hp2MeshLighting");
             if (!lighting.meshShader) throw new InvalidOperationException("Missing HP2 mesh lighting shader");
@@ -133,6 +136,31 @@ namespace Hp2.Actors
                     data.Radius <= 0f || data.LightEffect is 19 or 20 or 23 || !data.PresentIn(stateAtLoad) ||
                     settings.IsSubclassOf(map, actor.ClassIndex, "TriggerLight")) continue;
                 meshStaticLights.Add(reference, data);
+            }
+        }
+
+        private void AddFixtureLights(Transform parent, float levelBrightness)
+        {
+            var fixtures = parent.GetComponent<Hp2.Spells.LumosLightFixtures>();
+            if (!fixtures) return;
+            foreach (var current in fixtures.VirtualLights)
+            {
+                var light = current;
+                float radius = light.Radius * 25f * .0254f;
+                var data = new ActorProperties
+                {
+                    LightType = 1, LightSource = 0, LightEffect = 0, Brightness = light.FullBrightness,
+                    Radius = light.Radius, LightRadiusInner = light.LightRadiusInner,
+                    Hue = light.Hue, Saturation = light.Saturation
+                };
+                emitters.Add(new Emitter
+                {
+                    Data = data, CurrentBrightness = () => light.Brightness,
+                    Position = light.Position, Direction = Vector3.forward, Radius = radius,
+                    InvFalloff = 1f / Mathf.Max(.0254f, radius * (1f - light.LightRadiusInner / 256f)),
+                    Color = LightPalette.Color(light.Hue, light.Saturation, 255) *
+                        (levelBrightness * light.FullBrightness / 255f)
+                });
             }
         }
 

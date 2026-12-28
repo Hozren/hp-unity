@@ -73,6 +73,32 @@ namespace Hp2.Actors
 
         internal Light Find(PackageExport actor) => lights.TryGetValue(actor, out var state) ? state : null;
 
+        internal Light Control(PackageExport actor, byte fullBrightness, bool initiallyOn, float radiusInner)
+        {
+            if (lights.TryGetValue(actor, out var existing)) return existing;
+            var added = new Light
+            {
+                Name = actor.Name, Full = fullBrightness, RadiusInner = radiusInner,
+                Alpha = initiallyOn ? 1f : 0f, Onward = initiallyOn,
+                Brightness = initiallyOn ? fullBrightness : (byte)0, Present = true
+            };
+            lights.Add(actor, added);
+            return added;
+        }
+
+        internal void SetControlled(Light light, bool on)
+        {
+            byte brightness = on ? light.Full : (byte)0;
+            if (light.Brightness == brightness && light.Onward == on) return;
+            light.Onward = on;
+            light.Alpha = on ? 1f : 0f;
+            light.Moving = false;
+            light.DelayFullOn = false;
+            UpdateBrightness(light);
+        }
+
+        internal void NotifyChanged() => Revision++;
+
         internal bool Receive(string tag)
         {
             bool handled = false;

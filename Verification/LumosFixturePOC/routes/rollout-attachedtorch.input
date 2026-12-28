@@ -1,0 +1,22 @@
+﻿wait 1.5
+learn 4
+tp -39 -11.86 64
+wait 1
+pos
+lookat -36.686 -4.191 58.503
+wait .6
+lumosfixtures HogFrontTorch_WithFlame2
+shot attachedtorch-before
+aimhold
+wait .2
+aimrelease
+wait 5
+lumosfixtures HogFrontTorch_WithFlame2
+shot attachedtorch-off
+aimhold
+wait .2
+aimrelease
+wait 3
+lumosfixtures HogFrontTorch_WithFlame2
+shot attachedtorch-on
+stop

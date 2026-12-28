@@ -1,0 +1,24 @@
+case,input_health_percent_or_distance_uu_or_fps,original_low,original_high,unity,unit,condition
+first_phase_recurrent_wait,100,1.166667,2.333333,1.750000,s,native random wait range; Unity schedules a deterministic wait
+first_phase_recurrent_wait,75,1.041667,2.083333,1.562500,s,native random wait range; Unity schedules a deterministic wait
+first_phase_recurrent_wait,50,0.916667,1.833333,1.375000,s,native random wait range; Unity schedules a deterministic wait
+first_phase_recurrent_wait,25,0.791667,1.583333,1.187500,s,native random wait range; Unity schedules a deterministic wait
+first_phase_recurrent_wait,1,0.671667,1.343333,1.007500,s,native random wait range; Unity schedules a deterministic wait
+first_phase_lunge,192,1,1,1,clip suffix,conditional on entering the lunge and using the same horizontal distance
+first_phase_lunge,204,1,1,1,clip suffix,conditional on entering the lunge and using the same horizontal distance
+first_phase_lunge,205,2,2,1,clip suffix,conditional on entering the lunge and using the same horizontal distance
+first_phase_lunge,213,2,2,1,clip suffix,conditional on entering the lunge and using the same horizontal distance
+first_phase_lunge,224,2,2,1,clip suffix,conditional on entering the lunge and using the same horizontal distance
+first_phase_lunge,256,2,2,2,clip suffix,conditional on entering the lunge and using the same horizontal distance
+first_phase_lunge,280,3,3,2,clip suffix,conditional on entering the lunge and using the same horizontal distance
+first_phase_lunge,289,3,3,3,clip suffix,conditional on entering the lunge and using the same horizontal distance
+first_phase_lunge,511,6,6,6,clip suffix,conditional on entering the lunge and using the same horizontal distance
+aimed_acid_spray_steady_rate,20,20.000000,20.000000,20.000000,shots/s,ideal fixed timestep inside the open animation window; excludes first and last frame and float ties
+aimed_acid_spray_steady_rate,24,20.000000,20.000000,12.000000,shots/s,ideal fixed timestep inside the open animation window; excludes first and last frame and float ties
+aimed_acid_spray_steady_rate,30,20.000000,20.000000,15.000000,shots/s,ideal fixed timestep inside the open animation window; excludes first and last frame and float ties
+aimed_acid_spray_steady_rate,60,20.000000,20.000000,20.000000,shots/s,ideal fixed timestep inside the open animation window; excludes first and last frame and float ties
+aimed_acid_spray_steady_rate,72,20.000000,20.000000,18.000000,shots/s,ideal fixed timestep inside the open animation window; excludes first and last frame and float ties
+aimed_acid_spray_steady_rate,90,20.000000,20.000000,18.000000,shots/s,ideal fixed timestep inside the open animation window; excludes first and last frame and float ties
+aimed_acid_spray_steady_rate,120,20.000000,20.000000,20.000000,shots/s,ideal fixed timestep inside the open animation window; excludes first and last frame and float ties
+aimed_acid_spray_steady_rate,144,20.000000,20.000000,18.000000,shots/s,ideal fixed timestep inside the open animation window; excludes first and last frame and float ties
+aimed_acid_spray_steady_rate,240,20.000000,20.000000,20.000000,shots/s,ideal fixed timestep inside the open animation window; excludes first and last frame and float ties

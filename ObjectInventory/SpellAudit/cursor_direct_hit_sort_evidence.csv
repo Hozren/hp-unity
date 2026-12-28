@@ -1,0 +1,4 @@
+module,sha256,function,start_rva,end_rva,observation
+Engine.dll,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,AActor::execTraceActors,0x1009C4,0x100A16,"Calls ULevel vtable +0x1D0 with actor trace flag 1. ULevel vtable 0x1AB0E0 resolves the slot to MultiLineCheck. Iterates actor, hit location and normal from the returned chain."
+Engine.dll,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,ULevel::MultiLineCheck,0xA9EE4,0xAA22D,Collects at most 64 hit entries in this path and sorts those records through appQsort before building the linked list.
+Engine.dll,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,FCheckResult time comparator,0x60B00,0x60B1D,Compares hit Time at +0x38. Equal Time yields zero without comparing actor identity or registration priority.

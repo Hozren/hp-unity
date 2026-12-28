@@ -1,0 +1,22 @@
+﻿wait 1
+learn 4
+tp -57.9 34.5 -5.816
+wait 1
+pos
+lumosfixtures CandlesFloorTrippleCandle3
+lookat -59.978 36.992 -5.816
+wait .5
+shot candle3-before
+aimhold
+wait .12
+aimrelease
+wait 1.3
+lumosfixtures CandlesFloorTrippleCandle3
+shot candle3-after-first
+aimhold
+wait .12
+aimrelease
+wait 1.3
+lumosfixtures CandlesFloorTrippleCandle3
+shot candle3-after-second
+stop

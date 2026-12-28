@@ -1,0 +1,11 @@
+wait .8
+trigger DuelTrigger
+wait .12
+duelresultsetup loss
+duelselect 1
+aimhold
+duelresultgate loss
+aimrelease
+duelresultgate contact
+wait 2.5
+duelresultstop

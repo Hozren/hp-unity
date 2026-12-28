@@ -1,4 +1,4 @@
-﻿using Hp2.Actors;
+using Hp2.Actors;
 using Hp2.Geometry;
 using Hp2.Packages;
 using UnityEngine;
@@ -32,18 +32,39 @@ namespace Hp2.Preview
         {
             var model = map.Exports[props.Brush - 1];
             var scene = parent.GetComponentInParent<MapSceneContents>(true);
-            bool useNativeLighting = scene && moving && props.Elevator is { DynamicLight: false };
+            // Non-dynamic movers use their own authored brush lightmap in the
+            // original renderer, whether they move or stay still. Static movers
+            // previously fell through to the baked shader without any atlas,
+            // which showed texture colours at roughly double brightness.
+            bool useNativeLighting = scene && props.Elevator is { DynamicLight: false };
             var bsp = BspWorld.LoadModel(map, model, readLighting: useNativeLighting);
             var brush = new GameObject(model.Name).AddComponent<MoverBrush>();
             brush.transform.SetParent(parent, false);
             brush.transform.localPosition = -props.PrePivot;
             brush.materials = new WorldMaterials(map);
-            if (!moving) brush.materials.EnableBspLighting();
             brush.modelLighting = new MapLightSettings(map).Read(actor);
             var reference = Matrix4x4.identity;
             BspBrushSeams.Projection projection = null;
             string trace = null;
-            if (useNativeLighting && bsp.ReadLitMoverPolys(map, scene.Bsp) is { } litPolys)
+            if (scene && !moving)
+            {
+                // Static movers with a flush wall contact keep the wall lightmap
+                // projection that was validated earlier. Only movers without such
+                // a contact need their own native brush lightmap (or the dynamic
+                // fallback when no native data exists).
+                var pose = closedPose ?? new Pose(parent.localPosition, parent.localRotation);
+                reference = ToMap(scene, parent, pose, props.PrePivot);
+                trace = Environment.GetEnvironmentVariable("HP2_MOVER_SEAMS");
+                string mapName = Path.GetFileNameWithoutExtension(map.Path);
+                trace = trace == "1" || string.Equals(trace, mapName, StringComparison.OrdinalIgnoreCase)
+                    ? $"{mapName} {actor.Name} ref={Array.IndexOf(map.Exports, actor) + 1} key=0" : null;
+                projection = scene.BrushSeams.Find(bsp, brush.materials, reference, trace);
+            }
+            if (!moving && projection != null)
+            {
+                brush.visible = WorldGeometry.LoadBrush(bsp, actor.Name, brush.materials, projection, true);
+            }
+            else if (useNativeLighting && bsp.ReadLitMoverPolys(map, scene.Bsp) is { } litPolys)
             {
                 var raytrace = RaytracePose(props, closedPose ?? new Pose(parent.localPosition, parent.localRotation));
                 var toMap = ToMap(scene, parent, raytrace, props.PrePivot);
@@ -53,17 +74,10 @@ namespace Hp2.Preview
             }
             else
             {
-                if (scene && !moving)
-                {
-                    var pose = closedPose ?? new Pose(parent.localPosition, parent.localRotation);
-                    reference = ToMap(scene, parent, pose, props.PrePivot);
-                    trace = Environment.GetEnvironmentVariable("HP2_MOVER_SEAMS");
-                    string mapName = Path.GetFileNameWithoutExtension(map.Path);
-                    trace = trace == "1" || string.Equals(trace, mapName, StringComparison.OrdinalIgnoreCase)
-                        ? $"{mapName} {actor.Name} ref={Array.IndexOf(map.Exports, actor) + 1} key=0" : null;
-                    projection = scene.BrushSeams.Find(bsp, brush.materials, reference, trace);
-                }
-                brush.visible = WorldGeometry.LoadBrush(bsp, actor.Name, brush.materials, projection, moving);
+                // The fallback path (dynamic movable brushes, or brushes without
+                // native lightmap data) must use HP2/MeshLighting for every face.
+                // A partial seam match uses the seam blend only on matched faces.
+                brush.visible = WorldGeometry.LoadBrush(bsp, actor.Name, brush.materials, projection, true);
             }
             brush.gameObject.AddComponent<MeshFilter>().sharedMesh = brush.visible;
             brush.meshRenderer = brush.gameObject.AddComponent<MeshRenderer>();

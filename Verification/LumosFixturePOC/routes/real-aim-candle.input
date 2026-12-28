@@ -1,0 +1,23 @@
+﻿wait 1.2
+learn 4
+tp -164.6 37.75 -23.1
+wait 1
+pos
+lumosfixtures CandlesWallTripleCandle17
+lookat -165.57 40.22 -19.91
+wait .6
+shot candle-before
+aimhold
+wait .2
+aimrelease
+wait 2
+pos
+lumosfixtures CandlesWallTripleCandle17
+shot candle-off
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures CandlesWallTripleCandle17
+shot candle-on
+stop

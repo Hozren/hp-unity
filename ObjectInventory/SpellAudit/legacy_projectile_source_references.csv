@@ -1,0 +1,19 @@
+symbol,package,class,source_line,package_byte_offset,source
+AragogSpellWeb,hgame.u,Aragog,57,0x2353c73,var AragogSpellWeb webSpell;
+AragogSpellWeb,hgame.u,AragogSpellWeb,5,0x1e3c6dc,class AragogSpellWeb extends baseSpell;
+spellWeb,hgame.u,AragogSpellAttack,90,0x1e3d142,if (  !Other.IsA('SpiderMarker') &&  !Other.IsA('largeSpider') &&  !Other.IsA('spellWeb') )
+spellWeb,hgame.u,spellWeb,5,0x1e3291c,class spellWeb extends baseSpell;
+spellWeb,hgame.u,spellWeb,131,0x1e334c4,if (  !Other.IsA('SpiderMarker') &&  !Other.IsA('largeSpider') &&  !Other.IsA('spellWeb') )
+spellFire,hgame.u,spellFire,7,0x1e391d0,class spellFire extends baseSpell;
+SnakeBeam,hgame.u,SnakeBeam,5,0x224e1bc,class SnakeBeam extends HProp;
+SnakeBeam,hgame.u,Basilisk,41,0xd4bdb,var SnakeBeam EyeBeam1;
+SnakeBeam,hgame.u,Basilisk,42,0xd4bf4,var SnakeBeam EyeBeam2;
+SnakeBeam,hgame.u,Basilisk,1609,0xddc99,"EyeBeam1 = Spawn(Class'SnakeBeam',self,,[SpawnLocation]BonePos('Bone144'));"
+SnakeBeam,hgame.u,Basilisk,1611,0xddd05,"EyeBeam2 = Spawn(Class'SnakeBeam',self,,[SpawnLocation]BonePos('Bone118'));"
+BasiliskSpell,hgame.u,BasiliskSpell,5,0x226cb98,class BasiliskSpell extends HPawn;
+BasiliskSpell,hgame.u,BasiliskSpell,106,0x226d810,"PlayerHarry.TakeDamage(Damage,self,Location,vect(0.00,0.00,0.00),'BasiliskSpell');"
+BasiliskSpell,hgame.u,Basilisk,2017,0xe00a3,local BasiliskSpell spell;
+BasiliskSpell,hgame.u,Basilisk,2039,0xe031c,"spell = Spawn(Class'BasiliskSpell',,,[SpawnLocation]BonePos('Bone144'));"
+BasiliskSpell,hgame.u,Basilisk,2044,0xe0495,"spell = Spawn(Class'BasiliskSpell', [SpawnLocation]BonePos('Bone118') );"
+CastEyeSpell,hgame.u,Basilisk,2015,0xe0078,function CastEyeSpell (bool bMissHarry)
+EyeBeam,hgame.u,Basilisk,2350,0xe2323,"if ( Command ~= ""EyeBeam"" )"

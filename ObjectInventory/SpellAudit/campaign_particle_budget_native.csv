@@ -1,0 +1,6 @@
+source,location,finding,file_sha256
+Engine.dll,AParticleFX::EmitParticles RVA 0xBEC99–0xBECDF,A positive ParticlesMax at +0x3044 caps this update against the remaining cumulative budget after subtracting ParticlesEmitted at +0x30C8.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,AParticleFX::EmitParticles RVA 0xBEE01–0xBEE72,Separately gates live-list occupancy on a positive ParticlesAlive at +0x3040.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,AParticleFX::EmitParticles RVA 0xC00D2,Adds births to ParticlesEmitted.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,AParticleFX::Update RVA 0xC0552–0xC05EB,Updates live particles before checking the total budget. A positive exhausted ParticlesMax prevents more births and in gameplay destroys the emitter when the live list is empty.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.u,"ParticleFX script text export 7549, Shutdown",An emitter with zero born particles is destroyed immediately by Shutdown. Otherwise it sets ParticlesMax to ParticlesEmitted to let surviving particles finish.,3b64d78986481b68771d661eb4a7713543cb487e575a066e535cad7bbdb20191

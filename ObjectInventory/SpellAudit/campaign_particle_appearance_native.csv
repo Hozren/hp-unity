@@ -1,0 +1,6 @@
+source,location,finding,file_sha256
+Engine.dll,AParticleFX::GetParams RVA 0xC1285–0xC12AA,Samples the width and length pairs separately and stores them in the particle parameters used at spawn.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,AParticleFX::EmitParticles RVA 0xBFB42–0xBFC30,"Initializes both dimensions. For the no-grow path when life exceeds SizeDelay, stores delta (start dimension × sampled SizeEndScale − start dimension) / (lifetime − SizeDelay). For a delay of at least the lifetime the corresponding deltas are zero.",e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,UParticle::Update RVA 0xBD03A–0xBD0D0,Billboard path advances both dimensions by their stored deltas after SizeDelay. SizeGrowPeriod is a separate branch and is zero for these 14 profiles.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,AParticleFX::EmitParticles RVA 0xBFD72–0xBFDA5,Stores sampled AlphaStart and sets current alpha to zero when AlphaGrowPeriod is positive.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,UParticle::Update RVA 0xBCE4F–0xBCE9C,"Updates alpha toward AlphaStart during particle lifetime × AlphaGrowPeriod, then advances the ordinary alpha delta once age exceeds AlphaDelay.",e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Unity/Assets/Scripts/Packages/UnrealPackage.cs" />
+    <Compile Include="../../Unity/Assets/Scripts/Packages/TaggedDefaults.cs" />
+    <Compile Include="../../Unity/Assets/Scripts/Geometry/BspWorld.cs" />
+    <Compile Include="../../Unity/Assets/Scripts/Geometry/BspMoverPolys.cs" />
+    <Compile Include="../../Unity/Assets/Scripts/Geometry/SurfaceTextures.cs" />
+    <Compile Include="../../Unity/Assets/Scripts/Models/ClassModelCatalog.cs" />
+    <Compile Include="../../Unity/Assets/Scripts/Actors/LevelActors.cs" />
+    <Compile Include="../MoverAudit/Actor.cs" />
+    <Compile Include="../MoverAudit/Reader.cs" />
+  </ItemGroup>
+</Project>

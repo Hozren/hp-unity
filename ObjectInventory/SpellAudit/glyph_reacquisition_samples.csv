@@ -1,0 +1,10 @@
+case,update,assumption,native_logical_result,unity_logical_result
+reacquire nonhorizontal after unlock,acquisition update,direct eligible ray hit,retained with glyph hidden,lock and glyph submitted that update
+reacquire nonhorizontal after unlock,next update,same direct eligible ray hit,shows glyph at hit point,lock and glyph continue
+reacquire nonhorizontal after unlock,next update alternate,"ray fully obstructed, retention cone and range still pass",retains lock but glyph stays hidden until a qualifying trace,no lock and no glyph if obstruction excludes all picks
+reacquire horizontal after unlock,acquisition update,direct eligible ray hit,retained with glyph hidden,lock and glyph submitted that update
+reacquire horizontal after unlock,next update,retention still passes,"shows glyph through horizontal branch, subject to depth",lock and glyph continue if pick still succeeds
+first nonhorizontal lock after spawning GestureSprite,acquisition update,direct eligible ray hit,logical lock; new GestureSprite remains hidden,lock and glyph submitted that update
+first nonhorizontal lock after spawning GestureSprite,next update,same direct eligible ray hit,visible sprite eligible for the first texture draw,lock and glyph continue
+first horizontal lock after spawning GestureSprite,acquisition update,direct eligible ray hit,logical lock; new GestureSprite remains hidden,lock and glyph submitted that update
+first horizontal lock after spawning GestureSprite,next update,same direct eligible ray hit,visible sprite eligible for the first texture draw,lock and glyph continue

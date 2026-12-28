@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import csv, re, subprocess, struct
 from collections import Counter, defaultdict
 work = Path(__file__).resolve().parent
@@ -54,7 +54,7 @@ with (work/"CAMPAIGN.md").open("w",encoding="utf-8") as f:
             name=Path(path).stem
             print(f"| {family(name)} | {name} | {count} | {sum(m[0]==name for m in maps)} |",file=f)
 with (work/"GAMEPLAY.md").open("w",encoding="utf-8") as f:
-    print("# Игровые классы\n\nТематический указатель по именам. В группы попадают также эффекты, триггеры и варианты одного героя. Полный перечень классов находится в classes.csv. Пустая привязка означает, что в экспортах карт отсутствует экземпляр с этим точным именем типа. Класс также может создаваться во время игры.",file=f)
+    print("# Игровые классы\n\nТематический указатель по именам. В группы попадают также эффекты, триггеры и варианты одного героя. Полный перечень классов находится в classes.csv. Пустая привязка означает, что в экспортах карт отсутствует экземпляр с этим точным именем типа. Класс также может создаваться во время игры. Реакции порта на Люмос для светильников открытого огня (свечи, факелы, бра, люстры, камины) описаны в [отчёте о расширении](Verification/LumosFixtureRollout/README.md): это перенос поведения, а не новые классы карт.",file=f)
     for label,pattern in groups.items():
         print(f"\n## {label}\n\n| Класс | Карты с экземплярами |\n|---|---|",file=f)
         for path,n in sorted(classes,key=lambda r:r[1].lower()):

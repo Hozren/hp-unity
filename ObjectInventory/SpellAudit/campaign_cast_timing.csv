@@ -1,0 +1,10 @@
+phase,mesh_export,bank_export,clip,frames,fps,playback_multiplier,entry_tween_s,loop,notify,notify_phase,nominal_notify_from_playback_s,nominal_last_sample_s,nominal_cycle_s,release_path
+ordinary aim,1207,7,CastAim,33,30,1,0.2,True,,,,1.066667,1.100000,none
+ordinary locked release,1207,7,cast,51,30,2,0.1,False,cast,0.100000,0.085000,0.833333,0.850000,Cast notify; EndState fallback
+sword aim,1207,7,swordaim,31,30,1,0.2,True,,,,1.000000,1.033333,none
+sword charged release,1207,7,SwordCast,33,30,1.5,0.1,False,cast,0.100000,0.073333,0.711111,0.733333,Cast notify; EndState fallback
+duel charge,1207,7,duel_charge,61,30,1,0.2,True,,,,2.000000,2.033333,none
+duel attack,1207,7,duel_cast,33,30,1,0.3,False,,,,1.066667,1.100000,state begins with Cast
+duel defense,1207,7,cast_Expelliarmus,24,30,1,0.3,False,,,,0.766667,0.800000,state begins with Cast
+ordinary cancel idle candidate,1207,7,Idle,121,30,1,0.25,False,,,,4.000000,4.033333,authored fallback state only; normal input clears state during release
+ordinary cancel idle candidate,1207,7,idle_1,121,30,1,0.25,False,,,,4.000000,4.033333,authored fallback state only; normal input clears state during release

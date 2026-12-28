@@ -1,0 +1,21 @@
+sequence,step,time_after_first_release_s,press,release,lock_available,unity_aiming_after,unity_launches_at_step,unity_launch_count,native_source_path
+quick second tap,1,-0.200,True,False,True,True,0,0,start aim
+quick second tap,2,0.000,False,True,True,False,1,1,enter stateCast and await notify
+quick second tap,3,0.150,True,False,True,True,0,1,ignore press while bIsAiming
+quick second tap,4,0.200,False,True,True,False,1,2,no second stateCast
+second held beyond recovery,1,-0.200,True,False,True,True,0,0,start aim
+second held beyond recovery,2,0.000,False,True,True,False,1,1,enter stateCast and await notify
+second held beyond recovery,3,0.150,True,False,True,True,0,1,ignore press while bIsAiming
+second held beyond recovery,4,1.100,False,True,True,False,1,2,no second stateCast if no new AltFire command after FinishAnim
+new tap after recovery,1,-0.200,True,False,True,True,0,0,start aim
+new tap after recovery,2,0.000,False,True,True,False,1,1,enter stateCast and await notify
+new tap after recovery,3,1.250,True,False,True,True,0,1,start aim if FinishAnim has returned
+new tap after recovery,4,1.350,False,True,True,False,1,2,enter second stateCast and await notify
+unlocked first release,1,-0.200,True,False,False,True,0,0,start aim
+unlocked first release,2,0.000,False,True,False,False,0,0,cancel and clear aim
+unlocked first release,3,0.150,True,False,True,True,0,0,start aim
+unlocked first release,4,0.200,False,True,True,False,1,1,enter stateCast and await notify
+same callback press and release with visible target,1,0.000,True,True,True,False,1,1,"if the first PlayerTick sees bAltFire=0 before stateSeeking acquires, enter stateCancelCasting without a launch"
+same callback press and release without a visible target,1,0.000,True,True,False,False,0,0,enter stateCancelCasting if there is no locked target
+release after one successful aim frame,1,-0.017,True,False,True,True,0,0,"start aim, then let a stateSeeking Tick acquire the clear target"
+release after one successful aim frame,2,0.000,False,True,True,False,1,1,enter stateCast and wait for its notify

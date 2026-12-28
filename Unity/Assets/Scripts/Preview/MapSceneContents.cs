@@ -65,8 +65,16 @@ namespace Hp2.Preview
             var bsp = BspWorld.Load(package);
             Bsp = bsp;
             string name = System.IO.Path.GetFileNameWithoutExtension(package.Path);
+            if (string.Equals(name, "Grandstaircase_hub", StringComparison.OrdinalIgnoreCase))
+                GrandStaircasePortraitOverrides.PrepareWalls(bsp, package);
             worldMaterials = new WorldMaterials(package);
             var triggerLights = MapTriggerLights.Install(package, transform, stateAtLoad);
+            Hp2.Spells.LumosLightFixtures fixtures = null;
+            if (Hp2.Spells.LumosLightFixtures.CanInstall(package))
+            {
+                if (!triggerLights) triggerLights = transform.gameObject.AddComponent<MapTriggerLights>();
+                fixtures = Hp2.Spells.LumosLightFixtures.Prepare(package, transform, triggerLights, stateAtLoad);
+            }
             foreach (var actor in LevelActors.InLevel(package))
             {
                 if (package.ClassName(actor) != "SkyZoneInfo") continue;
@@ -88,7 +96,7 @@ namespace Hp2.Preview
                     break;
                 }
             }
-            lighting = new BspLighting(package, bsp, triggerLights);
+            lighting = new BspLighting(package, bsp, triggerLights, 0, null, fixtures?.VirtualLights);
             worldMesh = WorldGeometry.Load(bsp, name, worldMaterials, lighting, separateMirrors: true, separateLumosPanels: true);
             ProbeBspNear(package, bsp);
             if (System.Environment.GetEnvironmentVariable("HP2_BSP_PROBE") != null)
@@ -125,6 +133,8 @@ namespace Hp2.Preview
             geometry.AddComponent<MeshRenderer>().sharedMaterials = worldMaterials.Materials;
             Hp2.Spells.LumosBspPanels.Install(bsp, geometry.transform, worldMaterials, lighting);
             lighting.Apply(worldMaterials.Materials);
+            if (string.Equals(name, "Grandstaircase_hub", StringComparison.OrdinalIgnoreCase))
+                GrandStaircasePortraitOverrides.Install(transform, bsp, lighting);
             BspMirror.Create(bsp, geometry.transform);
             collisionMesh = WorldGeometry.LoadCollision(bsp, name);
             var worldCollider=geometry.AddComponent<MeshCollider>();
@@ -331,5 +341,3 @@ namespace Hp2.Preview
         }
     }
 }
-
-

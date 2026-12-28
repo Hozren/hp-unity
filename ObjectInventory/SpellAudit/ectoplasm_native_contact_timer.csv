@@ -1,0 +1,6 @@
+source,location,evidence
+Engine.dll,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,Original PC binary SHA-256
+Engine.dll AActor::execSetTimer,RVA 0xFF6DE-0xFF70A,"Unnamed timer writes the requested interval at actor +0x118, zeros actor +0x11C and saves the repeat bit"
+Engine.dll AActor::Tick,RVA 0xB0202-0xB0299; alternate RVA 0xB054F-0xB05E6,"Adds frame delta to TimerCounter, tests TimerRate, subtracts whole interval count and dispatches one event. Engine_Timer symbol at RVA 0x2957E8"
+Engine.dll AActor::BeginTouch,RVA 0x776A0-0x776CF; worker RVA 0x77510,Worker checks the actor touching list at +0x2C0. An entry already in the list bypasses another ENGINE_Touch event at RVA 0x77639
+hgame.Ectoplasma,PreBeginPlay; stateShowing; stateHiding,Actor contact stays enabled. Entering hiding clears aSlimedHPawn and its Touch override is empty. Showing assigns aSlimedHPawn only from Touch

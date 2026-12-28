@@ -1,0 +1,5 @@
+case,second_press_s,second_release_s,original_second_charge_start,unity_second_charge_start,original_second_attack_release,unity_second_attack_release,conditions
+quick double tap,0.2,0.35,none,0.2,none,0.35,"First offensive cast commits at 0. No hit, stun or new direction. Both new input edges precede native FinishAnim."
+press during cast and hold past its finish,0.2,1.6,native FinishAnim,0.2,1.6,1.6,The held button starts the next native aim after the prior clip. Unity has charged from the earlier press. Exact native film timing is scheduler-dependent.
+press after the first clip,1.5,1.8,1.5,1.5,1.8,1.8,"Assumes native FinishAnim returned before 1.5 s. Compares the input-state gate, excluding frame quantization."
+controlled close shielded target,,0,native direct ProcessTouch before cursor aim,unity direct contact inside AdvanceShot after direction is initialized,native Reflect turns the bolt back toward Harry; Harry.Cast then overwrites rotation toward the cursor,unity keeps the resulting reflected direction toward Harry,"A delivered close hit, opponent rebounding, cursor toward rival, and the native actor has yet to enter StateFlying."

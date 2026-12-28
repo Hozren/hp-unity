@@ -1,0 +1,22 @@
+unity_call,actor_or_projectile,slot,effect,export,object_found,texture_reference_resolves,has_direct_limit,direct_limit,map_loader_result,call_site_note
+DiffindoObstacles,HDiffindo map targets,disappear,WebFx,558,True,True,True,100,passes lookup guards,
+DiffindoObstacles,HDiffindo map targets,disappear,WebDust,550,True,True,True,32,passes lookup guards,
+DiffindoObstacles,HDiffindo map targets,disappear,Diffindo_hit,617,True,True,True,100,passes lookup guards,
+DiffindoObstacles,HDiffindo map targets,disappear,Diffindo_LeavesFx,615,True,True,True,32,passes lookup guards,
+DiffindoObstacles,HDiffindo map targets,disappear,DustCloud03_med,356,True,True,True,50,passes lookup guards,
+DiffindoObstacles,HDiffindo map targets,disappear,DustCloud04_med,310,True,True,True,50,passes lookup guards,
+DiffindoObstacles,HDiffindo map targets,disappear,Sticks1,489,True,True,True,8,passes lookup guards,
+DiffindoObstacles,HDiffindo map targets,disappear,Sticks2,491,True,True,True,8,passes lookup guards,
+DiffindoObstacles,HDiffindo map targets,disappear,Sticks3,493,True,True,True,8,passes lookup guards,
+AragogEncounter,AragogWebAnchor,fxHitParticleEffectClass,WebFxBase,562,True,True,True,100,passes lookup guards,
+AragogEncounter,AragogWebAnchor,fxReactParticleEffectClass,WebDustBase,554,True,True,True,64,passes lookup guards,
+AragogEncounter,AragogWeb,fxReactParticleEffectClass,WebDustBig,556,True,True,True,64,passes lookup guards,
+AragogEncounter,AragogSpellAttack,fxFlyParticleEffectClass,AragogAttackFx,882,True,True,False,,rejected by limit guard,
+AragogEncounter,AragogStickyWeb,fxReactClass,Skurge_react,416,True,True,False,,rejected by limit guard,Unity references this field. Original AragogStickyWeb declares the class separately from its mesh and does not spawn it in the inspected state code
+PeevesEncounter,spellEcto,fxFlyParticleEffectClass,Ecto_fly,166,True,True,False,,placedEmitter bypasses limit guard,CreateTrail supplies true as the placedEmitter argument
+PeevesEncounter,spellEcto,fxHitHarryParticleEffectClass,Skurge_hitHarry,414,True,True,True,20,passes lookup guards,
+PeevesEncounter,spellEcto,fxHitWallParticleEffectClass,DustCloud02_small,404,True,True,True,50,passes lookup guards,
+BasiliskEncounter,spellAcidSpit,flight,SnakeVenomFX,433,True,True,False,,rejected by limit guard,
+FireCrabVolley,spellFireSmall,wall impact,SmokeExplo_01,17,True,True,True,80,passes lookup guards,
+SpellLesson,four SpellLessonTrigger lessons,correct input,SpellLessonHit,459,True,True,True,50,passes lookup guards,
+SpellLesson,four SpellLessonTrigger lessons,incorrect or late input,SpellLessonMiss,461,True,True,True,25,passes lookup guards,

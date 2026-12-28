@@ -1,0 +1,38 @@
+﻿wait 1.2
+learn 4
+lumosfixtures
+tp -177.9 40.72 -41.15
+wait 1
+lookat -175.163 38.108 -43.909
+wait .6
+lumosfixtures CandlesTableSingleCandle2
+shot dup-before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures CandlesTableSingleCandle2
+shot dup-off
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures CandlesTableSingleCandle2
+shot dup-on
+stage CandlesTableDoubleCandle0
+wait .6
+lumosfixtures CandlesTableDoubleCandle0
+shot unlit2-before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures CandlesTableDoubleCandle0
+shot unlit2-on
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures CandlesTableDoubleCandle0
+shot unlit2-off
+stop

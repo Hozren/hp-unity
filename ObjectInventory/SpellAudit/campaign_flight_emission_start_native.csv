@@ -1,0 +1,7 @@
+source,location,finding,file_sha256
+Engine.dll,AParticleFX constructor RVA 0xBD467–0xBD499,Initializes ParticleFX list and sets LOD field +0x2FD0 to 1.0. Runtime LOD value in a matched recording has not been observed.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,AParticleFX::Tick RVA 0xC023C–0xC0269; Update RVA 0xC03EC–0xC040D and 0xC0552–0xC05EB,"Tick accumulates elapsed time. Update can consume that accumulated time and calls EmitParticles after UpdateParticles, subject to flags.",e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,AParticleFX::EmitParticles RVA 0xBEA2F–0xBEA37 and 0xBEA9B–0xBEABF,Adds the update delta to EmitDelay and samples the ParticlesPerSec Base and Rand pair.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,"AParticleFX::EmitParticles RVA 0xBEB14–0xBEB67; constants RVA 0x1D0390, 0x1D01C0, 0x1D0230","For the non-uniform distribution branch multiplies rate by clamp(LOD × 3 × 0.1, 0.1, 1) and by EmitDelay.",e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,AParticleFX::EmitParticles RVA 0xBEC61 and 0xBED35–0xBED5E,"Adds EmissionResidue, truncates the number of births, stores the remainder, and returns without births when the integer count is zero.",e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.u,ParticleFX script text export 7549,"Declares bPrime, EmitDelay, EmissionResidue, and DIST_Random as distribution ordinal zero.",3b64d78986481b68771d661eb4a7713543cb487e575a066e535cad7bbdb20191

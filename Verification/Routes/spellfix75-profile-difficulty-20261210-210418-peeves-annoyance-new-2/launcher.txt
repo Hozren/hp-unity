@@ -1,0 +1,57 @@
+launch: C:\Users\Hozren\AppData\Local\Temp\hp2-spell-fix-coordination\wave75-difficulty-new-qa\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --trace-profile-difficulty --config-dir C:\Users\Hozren\AppData\Local\Temp\hp2-difficulty-profile-s2f6ag66 -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\spellfix75-profile-difficulty-20261210-210418-peeves-annoyance-new-2\player.log
+en\AppData\Local\Temp\hp2-mech-ezy8xw_4\push.png
+MECH CMD wait .52 pos=(-152.20, 30.35, -49.10)
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+Pig Pig0 played Critters_sfx.Pig_snort02
+MECH CMD gnomes pos=(-152.20, 30.35, -49.10)
+MECH GNOME GNOME1 pos=(-150.205, 29.769, -52.197) motion=Grounded knocked=False stage=Falling velocity=(0.000, 0.000, 0.000) active=True
+MECH CMD shot down pos=(-152.20, 30.35, -49.10)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ezy8xw_4\down.png
+MECH CMD npc GNOME1 1.0 pos=(-152.20, 30.35, -49.10)
+MECH NPC target GNOME1 at=(-150.139, 29.769, -52.305)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+Peeves cast spellEcto speed=30.480 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+MECH NPC finish GNOME1 player=(-150.194, 30.348, -49.996) grounded=True
+MECH CMD wait .3 pos=(-150.19, 30.35, -50.00)
+MECH WAIT health=100 pos=(-150.18, 30.35, -50.00)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+MECH CMD pos pos=(-150.10, 30.35, -50.00)
+MECH POS (-150.098, 30.348, -49.996) ground=True
+MECH CMD gnomes pos=(-150.10, 30.35, -50.00)
+MECH GNOME GNOME1 pos=(-150.060, 29.769, -50.693) motion=Grounded knocked=False stage=Falling velocity=(0.000, 0.000, 0.000) active=True
+MECH CMD gnomeview GNOME1 pos=(-150.10, 30.35, -50.00)
+MECH LOOKAT (-150.07, 29.77, -50.63) yaw=177.6 pitch=-72.2
+MECH CMD shot carry pos=(-150.10, 30.35, -50.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ezy8xw_4\carry.png
+MECH CMD lookat -150.26387 29.972 -52.077782 pos=(-150.10, 30.35, -50.00)
+MECH LOOKAT (-150.26, 29.97, -52.08) yaw=-175.4 pitch=-40.3
+MECH CMD aimhold pos=(-150.10, 30.35, -50.00)
+CURSORFX seek at (-150.13, 31.46, -50.34) rate=20
+CURSOR free at (-149.90, 33.85, -47.52) -> (-0.06, -0.65, -0.76)
+MECH CMD wait .32 pos=(-150.10, 30.35, -50.00)
+Peeves cast spellEcto speed=30.480 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+MECH CMD aimrelease pos=(-150.10, 30.35, -50.00)
+CURSORFX hidden
+MECH CMD shot throw pos=(-150.10, 30.35, -50.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ezy8xw_4\throw.png
+MECH CMD wait .7 pos=(-150.10, 30.35, -50.00)
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+Peeves Peeves1 AnnoyanceLeave pos=(-9.191, 7.162, -9.990)
+MECH CMD gnomes pos=(-150.10, 30.35, -50.00)
+MECH GNOME GNOME1 pos=(-147.816, 29.769, -48.636) motion=Grounded knocked=False stage=Falling velocity=(0.000, 0.000, 0.000) active=True
+MECH CMD shot reward pos=(-150.10, 30.35, -50.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ezy8xw_4\reward.png
+MECH CMD beans pos=(-150.10, 30.35, -50.00)
+MECH BEANS 0
+MECH CMD stop pos=(-150.10, 30.35, -50.00)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\spellfix75-profile-difficulty-20261210-210418-peeves-annoyance-new-2
+

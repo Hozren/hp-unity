@@ -1,0 +1,94 @@
+﻿wait 1.2
+learn 4
+# Duplicate HProp regression: 2 and 4 (and 3 and 5) share one candle mesh each.
+tp -177.9 40.72 -41.15
+wait 1
+lookat -175.163 38.108 -43.909
+wait .6
+lumosfixtures CandlesTableSingleCandle4
+shot dup-before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures CandlesTableSingleCandle4
+shot dup-off
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures CandlesTableSingleCandle4
+shot dup-on
+# Lit wall candelabra: three flames and the associated Torch_light.
+tp -164.6 37.75 -23.1
+wait 1
+lookat -165.574 40.217 -19.905
+wait .6
+lumosfixtures CandlesWallTripleCandle17
+shot wallcandle-before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures CandlesWallTripleCandle17
+shot wallcandle-off
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures CandlesWallTripleCandle17
+shot wallcandle-on
+# Lit torch with one authored Torch_light.
+tp -182.11 30.45 40.61
+wait 1
+lookat -179.666 33.924 36.387
+wait .6
+lumosfixtures NorrisTorch1
+shot torch-before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures NorrisTorch1
+shot torch-off
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures NorrisTorch1
+shot torch-on
+# Genuine unlit candle: no flame and no light actor existed in the map.
+stage CandlesPlainCandle0
+wait .6
+lumosfixtures CandlesPlainCandle0
+shot plaincandle-before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures CandlesPlainCandle0
+shot plaincandle-on
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures CandlesPlainCandle0
+shot plaincandle-off
+# Initially unlit fireplace.
+stage WoodFireplaceLogs0
+wait .6
+lumosfixtures WoodFireplaceLogs0
+shot fireplace-before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures WoodFireplaceLogs0
+shot fireplace-on
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures WoodFireplaceLogs0
+shot fireplace-off
+stop

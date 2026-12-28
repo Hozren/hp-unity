@@ -1,0 +1,7 @@
+source,location,finding,file_sha256
+Engine.dll,AParticleFX::GetParams RVA 0xC1070–0xC109B,Samples SpinRate Base and Rand into FParams +0x44.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,AParticleFX::EmitParticles RVA 0xBFDA5–0xBFDDB,"Copies FParams +0x44 to the particle spin field. The extra initial random-angle branch requires particle primitive 3, not the billboard primitive 1 in these fourteen cases.",e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,UParticle::Update RVA 0xBC838–0xBC85C,In the ordinary update path adds the product of elapsed time and particle spin (+0x98) to the current angle (+0x94).,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Render.dll,billboard rotation RVA 0x236CA–0x237E7,Takes the rotated-billboard path when the sampled spin is nonzero and uses the particle angle for its angular basis.,18475a2cdb2710ab4d0fb616e7a29ffdb9b5c9b8c8cfc184bf63899cf722cbe5
+Engine.dll,AParticleFX::GetParams RVA 0xC10D0–0xC11A3,"The start color path uses one sampled factor to scale the packed random addend, then adds the base and caps each channel at 255. A zero addend uses the base directly.",e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391
+Engine.dll,packed color scaling RVA 0xBE8C0–0xBE97A,Rounds scaled channel values to integers with CVTSS2SI and clamps each channel.,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391

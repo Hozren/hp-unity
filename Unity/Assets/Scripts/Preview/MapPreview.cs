@@ -122,6 +122,7 @@ namespace Hp2.Preview
                 var animalSettings = new MapLightSettings(package);
                 PigBehavior.Install(package, next.transform, nextSpells, animalSettings, nextDirector, stateAtLoad);
                 HedwigBehavior.Install(package, next.transform, animalSettings, nextDirector, stateAtLoad);
+                GhostBehavior.Install(package, next.transform, animalSettings, nextDirector, stateAtLoad);
                 FawkesAudio.Install(package, next.transform, animalSettings, stateAtLoad);
                 MixingCauldrons.Install(package, next.transform, State, SendTrigger);
                 ChallengeStarPickups.Install(package, next.transform, stateAtLoad, nextDirector, SendTrigger);

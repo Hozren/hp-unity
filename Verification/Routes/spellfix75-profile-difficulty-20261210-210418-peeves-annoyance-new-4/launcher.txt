@@ -1,0 +1,55 @@
+launch: C:\Users\Hozren\AppData\Local\Temp\hp2-spell-fix-coordination\wave75-difficulty-new-qa\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --trace-profile-difficulty --config-dir C:\Users\Hozren\AppData\Local\Temp\hp2-difficulty-profile-oie718wd -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\spellfix75-profile-difficulty-20261210-210418-peeves-annoyance-new-4\player.log
+.983, 31.001, -48.255) motion=Flipendo knocked=True stage=Falling velocity=(2.604, -2.877, 2.604) active=True
+MECH CMD shot down pos=(-152.20, 30.35, -49.10)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-9fqck797\down.png
+MECH CMD npc GNOME1 1.0 pos=(-152.20, 30.35, -49.10)
+MECH NPC target GNOME1 at=(-146.896, 30.898, -48.168)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+Gnome downbreath GNOME1
+Peeves cast spellEcto speed=20.320 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+MECH NPC finish GNOME1 player=(-147.375, 30.348, -47.782) grounded=True
+MECH CMD wait .3 pos=(-147.38, 30.35, -47.78)
+MECH WAIT health=100 pos=(-147.30, 30.35, -47.76)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+Harry picked up gnome GNOME1
+MECH CMD pos pos=(-146.89, 30.35, -47.65)
+MECH POS (-146.891, 30.348, -47.646) ground=True
+MECH CMD gnomes pos=(-146.89, 30.35, -47.65)
+MECH GNOME GNOME1 pos=(-146.798, 30.719, -48.368) motion=Held knocked=True stage=FirstRest velocity=(0.000, 0.000, 0.000) active=True
+MECH CMD gnomeview GNOME1 pos=(-146.89, 30.35, -47.65)
+MECH LOOKAT (-146.80, 30.72, -48.37) yaw=172.7 pitch=-54.7
+MECH CMD shot carry pos=(-146.89, 30.35, -47.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-9fqck797\carry.png
+MECH CMD lookat -150.26387 29.972 -52.077782 pos=(-146.89, 30.35, -47.65)
+MECH LOOKAT (-150.26, 29.97, -52.08) yaw=-142.7 pitch=-17.7
+MECH CMD aimhold pos=(-146.89, 30.35, -47.65)
+MECH CMD wait .32 pos=(-146.89, 30.35, -47.65)
+Harry threw gnome GNOME1 from (-146.452, 30.655, -48.129) velocity=(-7.624, 1.885, -7.897)
+Gnome downbreath GNOME1
+MECH CMD aimrelease pos=(-146.89, 30.35, -47.65)
+MECH CMD shot throw pos=(-146.89, 30.35, -47.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-9fqck797\throw.png
+MECH CMD wait .7 pos=(-146.89, 30.35, -47.65)
+Peeves cast spellEcto speed=20.320 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+Harry picked up gnome GNOME1
+Peeves Peeves1 AnnoyanceLeave pos=(-9.191, 7.162, -9.990)
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+MECH CMD gnomes pos=(-146.89, 30.35, -47.65)
+MECH GNOME GNOME1 pos=(-147.388, 30.679, -47.154) motion=Held knocked=True stage=FirstRest velocity=(0.000, 0.000, 0.000) active=True
+MECH CMD shot reward pos=(-146.89, 30.35, -47.65)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-9fqck797\reward.png
+MECH CMD beans pos=(-146.89, 30.35, -47.65)
+MECH BEANS 0
+MECH CMD stop pos=(-146.89, 30.35, -47.65)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\spellfix75-profile-difficulty-20261210-210418-peeves-annoyance-new-4
+

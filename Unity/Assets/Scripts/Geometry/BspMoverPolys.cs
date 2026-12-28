@@ -29,7 +29,7 @@ namespace Hp2.Geometry
             var points = new List<BspVector>();
             var vectors = new List<BspVector>();
             var vertexPool = new List<int>();
-            bool hasMappedLight = false;
+            bool hasMappedSurface = false;
             for (int i = 0; i < count; i++)
             {
                 int vertices = Index(reader);
@@ -61,7 +61,7 @@ namespace Hp2.Geometry
                     if (map.Width > 0 && map.Height > 0 && map.ScaleU > 0f && map.ScaleV > 0f)
                     {
                         surface.LightMap = brushPoly;
-                        hasMappedLight |= (uint)map.FirstLight < LightActors.Length && LightActors[map.FirstLight] != 0;
+                        hasMappedSurface = true;
                     }
                 }
                 result.Surfaces[i] = surface;
@@ -70,7 +70,11 @@ namespace Hp2.Geometry
                     PlaneNormal = vectors[normal], FirstVertex = firstVertex, VertexCount = vertices, Surface = i,
                 };
             }
-            if (!hasMappedLight) return null;
+            // A brush lightmap without authored lights is valid native data: the
+            // original renderer shows its surface with zone ambient only. Falling
+            // back to dynamic mesh lighting multiplied that ambient and lit doors
+            // in dark scenes far brighter than the walls around them.
+            if (!hasMappedSurface) return null;
             result.Points = points.ToArray();
             result.Vectors = vectors.ToArray();
             result.VertexPool = vertexPool.ToArray();

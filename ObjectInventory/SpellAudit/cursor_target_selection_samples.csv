@@ -1,0 +1,6 @@
+case,registration_order,nearer_range_uu,nearer_angle_deg,farther_range_uu,farther_angle_deg,original,unity,preconditions
+first acquisition between two actors,A then B,256,5,400,3,no lock,A,Both collision radii are 10 UU. Both targets are eligible and fully visible. The exact ray misses them. Unity AutoAim is on.
+first acquisition between two actors,B then A,256,5,400,3,no lock,B,Both collision radii are 10 UU. Both targets are eligible and fully visible. The exact ray misses them. Unity AutoAim is on.
+new target enters ray before cast notify,,,,,,casts at B,casts at A,A is selected on release. The original cursor ticks again before Cast with B now intersecting the ray as first eligible actor. Both spells are learned.
+target leaves retention before cast notify,,,,,,no projectile,casts at A,A is selected on release and leaves the retention test by the last cursor tick before Cast. There is no new target.
+cover crosses ray after lock,,,,,,keeps A,clears A,A is initially acquired. A stays at 0 degrees yaw and 400 UU from the camera. A new wall across both aim rays stops the trace before A and outside the 5 UU tolerance. No other eligible actor appears.

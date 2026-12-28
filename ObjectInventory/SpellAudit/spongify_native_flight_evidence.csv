@@ -1,0 +1,8 @@
+source,addresses_or_lines,evidence
+Engine.dll,e7bd8f53aa1bce2386ba8943fdfc4d4c54c0a27948f49bc0de53dee22cc82391,Original PC binary SHA-256
+Engine.dll AActor::physFalling,RVA 0xE2F7B-0xE3355,Reads pawn air control and acceleration parameters. Falling uses acceleration and horizontal speed checks.
+Engine.dll AActor::physFalling,RVA 0xE44C4-0xE47E8,"Handles mount or wall contact, makes a slide step and uses TwoWallAdjust in the two-wall branch."
+Engine.dll AActor::physFalling,RVA 0xE4B56-0xE4C9D,Common nonteleport post-step branch recomputes velocity from the realized position change and old velocity terms.
+hgame.Harry PlayerWalking,Landed and PlayerTick,Ordinary landing plays the ground cue and visible-pawn emote and requests the land animation. Stores an enabled touching pad. PlayerTick rechecks it before invoking OnBounce.
+hgame.Harry PlayerWalking,PlayerMove and ProcessMove,Builds NewAccel from input and actor/camera axes and assigns Acceleration. Spongify sets falling animation and launch velocity in the standard falling mode.
+hgame.SpongifyPad,OnBounce and UpdateSpecialFX,Sheet starts with twice its 1.0 draw scale. When already above baseline it subtracts 4*dt without clamping until the next update.

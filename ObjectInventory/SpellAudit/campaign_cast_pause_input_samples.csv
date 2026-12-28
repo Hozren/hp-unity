@@ -1,0 +1,19 @@
+sequence,step,menu_open,menu_toggled_this_frame,press,release,unity_update_blocked,unity_aiming,unity_locked,unity_launches_at_step,unity_launches_total,native_modeled_aiming_after_step,native_modeled_accepted_releases_at_step
+release while paused,press to aim,False,False,True,False,False,True,True,0,0,True,0
+release while paused,open,True,True,False,False,True,True,True,0,0,False,0
+release while paused,release in menu,True,False,False,True,True,True,True,0,0,False,0
+release while paused,close,False,True,False,False,True,True,True,0,0,False,0
+release while paused,resume,False,False,False,False,False,True,True,0,0,False,0
+release while paused,fresh press,False,False,True,False,False,True,True,0,0,True,0
+release while paused,fresh release,False,False,False,True,False,False,False,1,1,False,1
+hold through pause,press to aim,False,False,True,False,False,True,True,0,0,True,0
+hold through pause,open,True,True,False,False,True,True,True,0,0,False,0
+hold through pause,close,False,True,False,False,True,True,True,0,0,False,0
+hold through pause,resume still held,False,False,False,False,False,True,True,0,0,False,0
+hold through pause,release after resume,False,False,False,True,False,False,False,1,1,False,0
+release on closing frame,press to aim,False,False,True,False,False,True,True,0,0,True,0
+release on closing frame,open,True,True,False,False,True,True,True,0,0,False,0
+release on closing frame,close and release,False,True,False,True,True,True,True,0,0,False,0
+release on closing frame,resume,False,False,False,False,False,True,True,0,0,False,0
+no pause control,press to aim,False,False,True,False,False,True,True,0,0,True,0
+no pause control,release,False,False,False,True,False,False,False,1,1,False,1

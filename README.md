@@ -11,6 +11,10 @@
 | [Экспорты](exports.csv) | Поиск отдельного объекта, анимации, модели, звука или текстуры по пакету, типу и имени |
 | [Пакеты](packages.csv) | Проверка покрытия по ожидаемому и прочитанному числу экспортов |
 | [Файлы](files.csv) | Все пути и размеры, включая музыку, локализации, 214 сценариев кат-сцен и резервные копии |
+| [Источники света](LIGHT_SOURCES.md) | Инвентаризация светильников, дублей, огней и фонарей; актуальные счётчики и границы |
+| [Люмос на светильниках](Verification/LumosFixtureRollout/README.md) | Реализация и проверка Люмоса для свечей, факелов, бра, люстр и каминов на 22 не-дуэльных картах |
+
+**Люмос на светильниках (28.12.2026).** В порте реализовано переключение огня и связанного света для 1 278 уникальных светильников открытого огня (1 283 имени-цели, из них 1 182 изначально горят) на 22 не-дуэльных картах; проверенная сборка — `2026-12-28 00:54:16 +01:00`. Фонари всех типов, `Arena` и `Duel01`–`Duel10` исключены. Синие факелы `Ch2Skurge` переключаются синим `DeathTorch`. Актуальные охват, журналы и ограничения — в [отчёте о расширении](Verification/LumosFixtureRollout/README.md), числа по картам — в [coverage.csv](Verification/LumosFixtureRollout/coverage.csv), исторический односоставный POC — в [отчёте POC](Verification/LumosFixturePOC/README.md).
 
 ## Переходы между картами
 
@@ -53,6 +57,12 @@ Workflow [Build campaign](.github/workflows/build.yml) запускается н
 ## Последняя сборка и состояние прохождений
 
 Опубликованная Windows-сборка датирована **7 декабря 2026, 00:51:20**. Два сквозных прохождения от «Новой игры» дошли до испытания Диффиндо; переход `GState095 → GState100` подтверждён дважды на этой сборке (`confirm-Q/R`). Очки домов стоят на исходных BSP-панелях под гербами и привязаны к миру, а не к экрану; разбор оригинальных `ScriptedTexture` и шрифта — в [заметке](Builds/Verification/Notes/house-point-plaques.md). Баджи подбора перенесены в оригинальные группы HUD (`StatusGroupJellybeans`, `PotionIngr`, `PolyIngr`, `Potions`, `WizardCards`); разбор — в [заметке](Builds/Verification/Notes/pickup-badge-layout.md). Подробности по этапам, известные ограничения и ссылки на журналы собраны в [статусе проекта](STATUS.md), порядок дальнейших работ и отметки о выполнении — в [плане](PLAN.md). [Campaign.exe](Builds/Windows/Campaign.exe)
+
+**Переделка декоративных картин зала (28.12.2026).** В `Grandstaircase_hub` переделаны 67 панелей: 196 уникальных работ, чистые изображения без старых рамок, исправленные кропы и BSP-освещение накладок. Последняя проверенная для этой переделки сборка — `2026-12-28 00:40:49 +01:00`, `Assembly-CSharp.dll` — SHA-256 `8696005F1C888EB20E11161C44003118472985DA57243D365E81556AF6BA8653`. Проверки и ограничения: [PortraitOverhaul](Verification/PortraitOverhaul/README.md), [PortraitUpscale](Verification/PortraitUpscale/README.md), [PortraitCropFix](Verification/PortraitCropFix/README.md), [PortraitLighting](Verification/PortraitLighting/README.md). Актуальные метку и хеш локального `Builds/Windows/Campaign.exe` всегда сверяйте с `Builds/Windows/Campaign_Data/build-time.txt`: сборка может быть пересобрана позже, в том числе параллельными работами.
+
+**Поведение привидений (28.12.2026).** 15 призраков (`BloodyBaron`, `fatfriar`, `NHNick`, `NHNickPetrified`, `MoaningMyrtle`) получили исходные `HPawn`-маршруты: `BloodyBaron`/`fatfriar` летают по `SplinePathName` с `SplineSpeed` и анимацией `Fly`, `MoaningMyrtle` ходит по 4 точкам `PatrolPoint`, `NHNick`/`NHNickPetrified` остаются статичными/сценарными. `Peeves` по-прежнему обслуживается отдельным `PeevesEncounter`. Проверенная локальная сборка — `2026-12-28 00:54:16 +01:00`, `Assembly-CSharp.dll` — SHA-256 `BA2549531B737A4B31A7C9027E8F5CD0A4E6FACCA14CDC52BD76553B23452A1E`; прогоны и кадры — в [отчёте](Verification/GhostBehavior-20261228-004500/README.md).
+
+**Пересвет дверей и статических `Mover`-брашей (28.12.2026).** Исправлены два общих дефекта освещения: 141 браш без прямых источников в собственной карте света получал удвоенный ambient зоны и динамические источники в `HP2/MeshLighting`, а 97 статических брашей без проекции на стену рисовались через `HP2/Baked BSP` без атласа. Теперь используются собственная запечённая карта света, проверенная проекция на стену или корректный динамический fallback. Текущая локальная сборка — `2026-12-28 00:54:16 +01:00`, `Assembly-CSharp.dll` — SHA-256 `BA2549531B737A4B31A7C9027E8F5CD0A4E6FACCA14CDC52BD76553B23452A1E`, `Campaign.exe` — `0E1B64A3C0EBA3482F4C7B57F36CF8811997C0CE3BBED914C116CB9D4799FC7C`. Отчёт, реестр 235 затронутых брашей и сравнение кадров: [LightingOverbright-20261227](Verification/LightingOverbright-20261227/README.md).
 
 ## Ранние проверки и устройство проекта
 

@@ -412,6 +412,14 @@ public class MechanicsQA : MonoBehaviour
                 LookAt(new Vector3(float.Parse(words[1]), float.Parse(words[2]), float.Parse(words[3])));
                 cmd = null;
                 return false;
+            case "lumosfixtures":
+                m.GetComponentInChildren<LumosLightFixtures>()?.ReportForVerification(words.Length > 1 ? words[1] : null);
+                cmd = null;
+                return false;
+            case "stage":
+                StageFixture(words[1]);
+                cmd = null;
+                return false;
             case "cut":
                 int cut = 0;
                 foreach (var target in Targets())
@@ -572,6 +580,54 @@ public class MechanicsQA : MonoBehaviour
         h.ApplyInput(Vector2.zero, false, Mathf.DeltaAngle(follow.OrbitYaw, yaw) / gain, (pitch - desired) / gain, .018f);
         follow.MoveCamera(1);
         Debug.Log("MECH LOOKAT " + point.ToString("F2") + " yaw=" + yaw.ToString("F1") + " pitch=" + pitch.ToString("F1"));
+    }
+
+    // Test-only staging: find a real BSP standing position with line of sight to a
+    // registered target, so a Windows run can cast through the ordinary wand input.
+    private static void StageFixture(string name)
+    {
+        object chosen = null;
+        foreach (var target in Targets())
+        {
+            string targetName = TargetName(target);
+            if (targetName != null && targetName.Equals(name, StringComparison.OrdinalIgnoreCase))
+            {
+                chosen = target;
+                break;
+            }
+        }
+        if (chosen == null) { Debug.Log("MECH STAGE missing " + name); return; }
+        Vector3 center = TargetPosition(chosen);
+        var world = m.transform.Find(Path.GetFileNameWithoutExtension(m.MapPath))?.Find("Map geometry")?.GetComponent<MeshCollider>();
+        if (!world) { Debug.Log("MECH STAGE no world collider"); return; }
+        foreach (float radius in new[] { 1.8f, 2.2f, 2.6f, 3.1f, 3.7f })
+        {
+            for (int step = 0; step < 24; step++)
+            {
+                float yaw = step * 15f * Mathf.Deg2Rad;
+                var horizontal = new Vector3(Mathf.Sin(yaw), 0f, Mathf.Cos(yaw));
+                Vector3 start = center + horizontal * radius + Vector3.up * .5f;
+                if (!world.Raycast(new Ray(start, Vector3.down), out var floor, 20f)) continue;
+                if (floor.normal.y < .5f) continue; // underside of a ceiling, not a walkable floor
+                Vector3 eye = floor.point + Vector3.up * 1.5f;
+                Vector3 toTarget = center - eye;
+                float distance = toTarget.magnitude;
+                if (distance < .6f || distance > 12f) continue;
+                if (world.Raycast(new Ray(eye, toTarget / distance), out _, distance - .18f)) continue;
+                body.enabled = false;
+                h.transform.position = floor.point + Vector3.up * .08f;
+                body.enabled = true;
+                Physics.SyncTransforms();
+                body.Move(Vector3.down * .08f);
+                if (!body.isGrounded) continue;
+                follow.Snap();
+                LookAt(center);
+                Debug.Log($"MECH STAGE {name} pos={h.transform.position:F3} floor={floor.point:F3} " +
+                    $"center={center:F3} radius={radius:F1} step={step}");
+                return;
+            }
+        }
+        Debug.Log("MECH STAGE failed " + name + " center=" + center.ToString("F3"));
     }
 
     private static IEnumerable<object> Targets()

@@ -1,0 +1,191 @@
+Mono path[0] = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave87-sticky-web-new-qa/Campaign_Data/Managed'
+Mono config path = 'C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave87-sticky-web-new-qa/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Users/Hozren/AppData/Local/Temp/hp2-spell-fix-coordination/wave87-sticky-web-new-qa/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.360 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.349300 ms
+Campaign build 2026-12-10 21:49:15 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 328 mapped surfaces, 512x512 atlas, 84270 shadow bytes
+SmartStart SmartStart4 from Adv8Forest at (-103.35, -41.05, 116.97)
+MOUNT limit=2.4511
+Aragog encounter loaded: 8 anchors, home (-71.49, -46.74, 116.86)
+Loaded campaign slot 6: Adv9Aragog.unr
+MECH MAP Adv9Aragog.unr state=GState150
+MECH CMD wait .7 pos=(-85.69, -46.00, 108.47)
+MECH CMD pos pos=(-85.69, -46.06, 108.47)
+MECH POS (-85.689, -46.056, 108.471) ground=True
+MECH CMD lookat -71.49 -46.74 116.86 pos=(-85.69, -46.06, 108.47)
+MECH LOOKAT (-71.49, -46.74, 116.86) yaw=59.4 pitch=-7.2
+MECH CMD shot before-web pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-vcxj29mk\before-web.png
+MECH CMD webwait 6 Grown 15 pos=(-85.69, -46.06, 108.47)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-80.879, -46.183, 103.300) velocity=(-8.004, 0.196, -15.412)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-84.340, -46.183, 106.522) velocity=(-12.619, 0.196, -11.117)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-86.745, -46.183, 110.593) velocity=(-15.826, 0.196, -5.689)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-87.897, -46.183, 115.179) velocity=(-17.361, 0.196, 0.426)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-87.700, -46.183, 119.903) velocity=(-17.099, 0.196, 6.725)
+ARAGOGSTICKY event=show slot=6 frame=500 at=8.31331 phase=Growing point=(-88.26955, -46.50795, 120.12720) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.05512 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=6 reused=False at=(-88.270, -46.508, 120.127)
+Aragog spit landed: oldLocation=(-88.270, -46.508, 120.127) wall=Map geometry traveled=15.322 time=0.800
+ARAGOGSTICKY event=show slot=5 frame=500 at=8.31331 phase=Growing point=(-88.47495, -46.50795, 115.19310) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.06934 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=5 reused=False at=(-88.475, -46.508, 115.193)
+Aragog spit landed: oldLocation=(-88.475, -46.508, 115.193) wall=Map geometry traveled=14.558 time=0.800
+ARAGOGSTICKY event=show slot=4 frame=500 at=8.31331 phase=Growing point=(-87.27225, -46.50795, 110.40350) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.07409 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=4 reused=False at=(-87.272, -46.508, 110.404)
+Aragog spit landed: oldLocation=(-87.272, -46.508, 110.404) wall=Map geometry traveled=14.142 time=0.800
+ARAGOGSTICKY event=show slot=3 frame=500 at=8.31331 phase=Growing point=(-84.76028, -46.50795, 106.15180) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.07282 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=3 reused=False at=(-84.760, -46.508, 106.152)
+Aragog spit landed: oldLocation=(-84.760, -46.508, 106.152) wall=Map geometry traveled=14.142 time=0.800
+ARAGOGSTICKY event=show slot=2 frame=500 at=8.31331 phase=Growing point=(-81.14537, -46.50795, 102.78730) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.05845 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=2 reused=False at=(-81.145, -46.508, 102.787)
+Aragog spit landed: oldLocation=(-81.145, -46.508, 102.787) wall=Map geometry traveled=14.558 time=0.800
+ARAGOGSTICKY event=grown slot=2 frame=503 at=8.36329 phase=Grown point=(-81.14537, -46.50795, 102.78730) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.05845 life=1.68419 cooldown=-0.06671 speed=0.00000
+ARAGOGSTICKY event=grown slot=6 frame=503 at=8.36329 phase=Grown point=(-88.26955, -46.50795, 120.12720) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.05512 life=1.72598 cooldown=-0.06671 speed=0.00000
+ARAGOGSTICKY event=witness-Grown slot=6 frame=504 at=8.37997 phase=Grown point=(-88.26955, -46.50795, 120.12720) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.05512 life=1.72598 cooldown=-0.06671 speed=0.00000
+ARAGOGSTICKY event=grown slot=3 frame=504 at=8.37997 phase=Grown point=(-84.76028, -46.50795, 106.15180) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.07282 life=1.23352 cooldown=-0.08339 speed=0.00000
+ARAGOGSTICKY event=grown slot=4 frame=504 at=8.37997 phase=Grown point=(-87.27225, -46.50795, 110.40350) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.07409 life=1.64947 cooldown=-0.08339 speed=0.00000
+ARAGOGSTICKY event=grown slot=5 frame=504 at=8.37997 phase=Grown point=(-88.47495, -46.50795, 115.19310) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.06934 life=1.24013 cooldown=-0.08339 speed=0.00000
+MECH CMD shot grown-web pos=(-85.69, -46.06, 108.47)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-vcxj29mk\grown-web.png
+MECH CMD move 0 .38 .25 pos=(-85.69, -46.06, 108.47)
+MECH MOVE start pos=(-85.689, -46.056, 108.471) axes=(0.00, 0.38)
+MECH MOVE end pos=(-85.160, -46.056, 108.784)
+MECH CMD webwait 6 touch .65 pos=(-85.16, -46.06, 108.78)
+InvalidOperationException: No Aragog sticky witness webwait 6 touch .65
+  at MechanicsQA.Run (System.String text) [0x0013f] in <d716ce346e5b42b4b7403b05838bf607>:0 
+  at MechanicsQA.Tick () [0x00200] in <d716ce346e5b42b4b7403b05838bf607>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+MechanicsQA:Tick()
+MechanicsQA:Update()
+
+ARAGOGSTICKY event=timeout slot=3 frame=579 at=9.63003 phase=Grown point=(-84.76028, -46.50795, 106.15180) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.07282 life=-0.01654 cooldown=-2.55009 speed=0.00000
+ARAGOGSTICKY event=shrink slot=3 frame=579 at=9.63003 phase=Grown point=(-84.76028, -46.50795, 106.15180) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.07282 life=-0.01654 cooldown=-2.55009 speed=0.00000
+ARAGOGSTICKY event=timeout slot=5 frame=579 at=9.63003 phase=Grown point=(-88.47495, -46.50795, 115.19310) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.06934 life=-0.00992 cooldown=-2.55009 speed=0.00000
+ARAGOGSTICKY event=shrink slot=5 frame=579 at=9.63003 phase=Grown point=(-88.47495, -46.50795, 115.19310) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.06934 life=-0.00992 cooldown=-2.55009 speed=0.00000
+ARAGOGSTICKY event=timeout slot=4 frame=603 at=10.03005 phase=Grown point=(-87.27225, -46.50795, 110.40350) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.07409 life=-0.00061 cooldown=-3.35005 speed=0.00000
+ARAGOGSTICKY event=shrink slot=4 frame=603 at=10.03005 phase=Grown point=(-87.27225, -46.50795, 110.40350) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.07409 life=-0.00061 cooldown=-3.35005 speed=0.00000
+ARAGOGSTICKY event=timeout slot=2 frame=605 at=10.06330 phase=Grown point=(-81.14537, -46.50795, 102.78730) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.05845 life=-0.01582 cooldown=-3.43346 speed=0.00000
+ARAGOGSTICKY event=shrink slot=2 frame=605 at=10.06330 phase=Grown point=(-81.14537, -46.50795, 102.78730) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.05845 life=-0.01582 cooldown=-3.43346 speed=0.00000
+ARAGOGSTICKY event=timeout slot=6 frame=607 at=10.09663 phase=Grown point=(-88.26955, -46.50795, 120.12720) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.05512 life=-0.00737 cooldown=-3.50010 speed=0.00000
+ARAGOGSTICKY event=shrink slot=6 frame=607 at=10.09663 phase=Grown point=(-88.26955, -46.50795, 120.12720) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.05512 life=-0.00737 cooldown=-3.50010 speed=0.00000
+ARAGOGSTICKY event=hidden slot=3 frame=664 at=11.04674 phase=Hidden point=(-84.76028, -46.50795, 106.15180) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.07282 life=-0.01654 cooldown=-2.55009 speed=0.00000
+ARAGOGSTICKY event=hidden slot=4 frame=689 at=11.46346 phase=Hidden point=(-87.27225, -46.50795, 110.40350) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.07409 life=-0.00061 cooldown=-3.35005 speed=0.00000
+ARAGOGSTICKY event=hidden slot=5 frame=689 at=11.46346 phase=Hidden point=(-88.47495, -46.50795, 115.19310) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.06934 life=-0.00992 cooldown=-2.55009 speed=0.00000
+ARAGOGSTICKY event=hidden slot=6 frame=706 at=11.74674 phase=Hidden point=(-88.26955, -46.50795, 120.12720) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.05512 life=-0.00737 cooldown=-3.50010 speed=0.00000
+ARAGOGSTICKY event=hidden slot=2 frame=718 at=11.94682 phase=Hidden point=(-81.14537, -46.50795, 102.78730) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.05845 life=-0.01582 cooldown=-3.43346 speed=0.00000
+Harry damaged 60 (raw 50), health 40
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-80.470, -46.183, 103.891) velocity=(-7.459, 0.196, -14.625)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-83.781, -46.183, 106.972) velocity=(-11.873, 0.196, -10.517)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-86.081, -46.183, 110.866) velocity=(-14.940, 0.196, -5.325)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-87.183, -46.183, 115.252) velocity=(-16.409, 0.196, 0.524)
+Aragog attack spit pattern=1 from=(-74.876, -42.672, 114.859) target=(-86.995, -46.183, 119.771) velocity=(-16.158, 0.196, 6.549)
+ARAGOGSTICKY event=show slot=6 frame=1908 at=31.78049 phase=Growing point=(-87.53329, -46.50843, 119.98930) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.01259 life=-0.00737 cooldown=-3.50010 speed=0.00000
+Aragog sticky web slot=6 reused=False at=(-87.533, -46.508, 119.989)
+Aragog spit landed: oldLocation=(-87.533, -46.508, 119.989) wall=Map geometry traveled=14.609 time=0.800
+ARAGOGSTICKY event=show slot=5 frame=1908 at=31.78049 phase=Growing point=(-87.72978, -46.50843, 115.26970) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.01899 life=-0.00992 cooldown=-2.55009 speed=0.00000
+Aragog sticky web slot=5 reused=False at=(-87.730, -46.508, 115.270)
+Aragog spit landed: oldLocation=(-87.730, -46.508, 115.270) wall=Map geometry traveled=13.841 time=0.800
+ARAGOGSTICKY event=show slot=4 frame=1908 at=31.78049 phase=Growing point=(-86.57934, -46.50843, 110.68820) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.01808 life=-0.00061 cooldown=-3.35005 speed=0.00000
+Aragog sticky web slot=4 reused=False at=(-86.579, -46.508, 110.688)
+Aragog spit landed: oldLocation=(-86.579, -46.508, 110.688) wall=Map geometry traveled=13.423 time=0.800
+ARAGOGSTICKY event=show slot=3 frame=1908 at=31.78049 phase=Growing point=(-84.17657, -46.50843, 106.62130) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.01991 life=-0.01654 cooldown=-2.55009 speed=0.00000
+Aragog sticky web slot=3 reused=False at=(-84.177, -46.508, 106.621)
+Aragog spit landed: oldLocation=(-84.177, -46.508, 106.621) wall=Map geometry traveled=13.423 time=0.800
+ARAGOGSTICKY event=show slot=2 frame=1908 at=31.78049 phase=Growing point=(-80.71880, -46.50843, 103.40310) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.01495 life=-0.01582 cooldown=-3.43346 speed=0.00000
+Aragog sticky web slot=2 reused=False at=(-80.719, -46.508, 103.403)
+Aragog spit landed: oldLocation=(-80.719, -46.508, 103.403) wall=Map geometry traveled=13.841 time=0.800
+ARAGOGSTICKY event=grown slot=2 frame=1908 at=31.78049 phase=Grown point=(-80.71880, -46.50843, 103.40310) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01495 life=1.42365 cooldown=-3.45013 speed=0.00000
+ARAGOGSTICKY event=grown slot=6 frame=1908 at=31.78049 phase=Grown point=(-87.53329, -46.50843, 119.98930) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01259 life=1.28530 cooldown=-3.51676 speed=0.00000
+ARAGOGSTICKY event=grown slot=3 frame=1909 at=31.79716 phase=Grown point=(-84.17657, -46.50843, 106.62130) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01991 life=1.68480 cooldown=-2.58343 speed=0.00000
+ARAGOGSTICKY event=grown slot=4 frame=1909 at=31.79716 phase=Grown point=(-86.57934, -46.50843, 110.68820) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01808 life=1.56972 cooldown=-3.38339 speed=0.00000
+ARAGOGSTICKY event=grown slot=5 frame=1909 at=31.79716 phase=Grown point=(-87.72978, -46.50843, 115.26970) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01899 life=1.71008 cooldown=-2.58343 speed=0.00000
+ARAGOGSTICKY event=timeout slot=6 frame=1986 at=33.08062 phase=Grown point=(-87.53329, -46.50843, 119.98930) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01259 life=-0.01482 cooldown=-6.08361 speed=0.00000
+ARAGOGSTICKY event=shrink slot=6 frame=1986 at=33.08062 phase=Grown point=(-87.53329, -46.50843, 119.98930) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01259 life=-0.01482 cooldown=-6.08361 speed=0.00000
+ARAGOGSTICKY event=timeout slot=2 frame=1994 at=33.21395 phase=Grown point=(-80.71880, -46.50843, 103.40310) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01495 life=-0.00982 cooldown=-6.28366 speed=0.00000
+ARAGOGSTICKY event=shrink slot=2 frame=1994 at=33.21395 phase=Grown point=(-80.71880, -46.50843, 103.40310) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01495 life=-0.00982 cooldown=-6.28366 speed=0.00000
+ARAGOGSTICKY event=timeout slot=4 frame=2004 at=33.38055 phase=Grown point=(-86.57934, -46.50843, 110.68820) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01808 life=-0.01367 cooldown=-6.51699 speed=0.00000
+ARAGOGSTICKY event=shrink slot=4 frame=2004 at=33.38055 phase=Grown point=(-86.57934, -46.50843, 110.68820) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01808 life=-0.01367 cooldown=-6.51699 speed=0.00000
+ARAGOGSTICKY event=timeout slot=3 frame=2011 at=33.49723 phase=Grown point=(-84.17657, -46.50843, 106.62130) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01991 life=-0.01527 cooldown=-5.95022 speed=0.00000
+ARAGOGSTICKY event=shrink slot=3 frame=2011 at=33.49723 phase=Grown point=(-84.17657, -46.50843, 106.62130) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01991 life=-0.01527 cooldown=-5.95022 speed=0.00000
+ARAGOGSTICKY event=timeout slot=5 frame=2012 at=33.51389 phase=Grown point=(-87.72978, -46.50843, 115.26970) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01899 life=-0.00665 cooldown=-5.98356 speed=0.00000
+ARAGOGSTICKY event=shrink slot=5 frame=2012 at=33.51389 phase=Grown point=(-87.72978, -46.50843, 115.26970) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=1.00000 grow=0.01899 life=-0.00665 cooldown=-5.98356 speed=0.00000
+ARAGOGSTICKY event=hidden slot=6 frame=2076 at=34.58063 phase=Hidden point=(-87.53329, -46.50843, 119.98930) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.01259 life=-0.01482 cooldown=-6.08361 speed=0.00000
+ARAGOGSTICKY event=hidden slot=4 frame=2079 at=34.63060 phase=Hidden point=(-86.57934, -46.50843, 110.68820) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.01808 life=-0.01367 cooldown=-6.51699 speed=0.00000
+ARAGOGSTICKY event=hidden slot=3 frame=2098 at=34.94735 phase=Hidden point=(-84.17657, -46.50843, 106.62130) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.01991 life=-0.01527 cooldown=-5.95022 speed=0.00000
+ARAGOGSTICKY event=hidden slot=5 frame=2103 at=35.03059 phase=Hidden point=(-87.72978, -46.50843, 115.26970) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.01899 life=-0.00665 cooldown=-5.98356 speed=0.00000
+ARAGOGSTICKY event=hidden slot=2 frame=2126 at=35.41393 phase=Hidden point=(-80.71880, -46.50843, 103.40310) player=(-85.07127, -46.05560, 108.83590) ground=True touching=False contacts=0 scale=0.00000 grow=0.01495 life=-0.00982 cooldown=-6.28366 speed=0.00000
+Harry damaged 60 (raw 50), health 0
+BSP lighting: 328 mapped surfaces, 512x512 atlas, 84270 shadow bytes
+SmartStart SmartStart4 from Adv8Forest at (-103.35, -41.05, 116.97)
+MOUNT limit=2.4511
+Aragog encounter loaded: 8 anchors, home (-71.49, -46.74, 116.86)
+Aragog attack spit pattern=0 from=(-74.876, -42.672, 114.859) target=(-78.838, -46.183, 102.094) velocity=(-5.283, 0.196, -17.020)
+Aragog attack spit pattern=0 from=(-74.876, -42.672, 114.859) target=(-82.726, -46.183, 104.786) velocity=(-10.466, 0.196, -13.431)
+Aragog attack spit pattern=0 from=(-74.876, -42.672, 114.859) target=(-85.689, -46.183, 108.471) velocity=(-14.418, 0.196, -8.518)
+Aragog attack spit pattern=0 from=(-74.876, -42.672, 114.859) target=(-87.486, -46.183, 112.844) velocity=(-16.814, 0.196, -2.687)
+Aragog attack spit pattern=0 from=(-74.876, -42.672, 114.859) target=(-87.969, -46.183, 117.548) velocity=(-17.457, 0.196, 3.585)
+ARAGOGSTICKY event=show slot=6 frame=3009 at=50.49632 phase=Growing point=(-84.72782, -45.57405, 109.03890) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.05506 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=6 reused=False at=(-84.728, -45.574, 109.039)
+Harry damaged 30 (raw 25), health 70
+Aragog spit touched Harry: oldLocation=(-84.728, -45.574, 109.039) raw=25 traveled=12.184 time=0.700
+ARAGOGSTICKY event=grown slot=6 frame=3012 at=50.54640 phase=Grown point=(-84.72782, -45.60301, 109.03890) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.05506 life=1.70490 cooldown=-0.06673 speed=0.00000
+ARAGOGSTICKY event=show slot=5 frame=3015 at=50.59632 phase=Growing point=(-88.55006, -46.50801, 117.66760) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.05895 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=5 reused=False at=(-88.550, -46.508, 117.668)
+Aragog spit landed: oldLocation=(-88.550, -46.508, 117.668) wall=Map geometry traveled=14.902 time=0.800
+ARAGOGSTICKY event=show slot=4 frame=3015 at=50.59632 phase=Growing point=(-88.04620, -46.50801, 112.75500) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.07074 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=4 reused=False at=(-88.046, -46.508, 112.755)
+Aragog spit landed: oldLocation=(-88.046, -46.508, 112.755) wall=Map geometry traveled=14.301 time=0.800
+ARAGOGSTICKY event=show slot=3 frame=3015 at=50.59632 phase=Growing point=(-83.07408, -46.50801, 104.33930) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.07009 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=3 reused=False at=(-83.074, -46.508, 104.339)
+Aragog spit landed: oldLocation=(-83.074, -46.508, 104.339) wall=Map geometry traveled=14.301 time=0.800
+ARAGOGSTICKY event=show slot=2 frame=3015 at=50.59632 phase=Growing point=(-79.01431, -46.50801, 101.52750) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.05920 life=0.00000 cooldown=0.00000 speed=0.00000
+Aragog sticky web slot=2 reused=False at=(-79.014, -46.508, 101.528)
+Aragog spit landed: oldLocation=(-79.014, -46.508, 101.528) wall=Map geometry traveled=14.902 time=0.800
+ARAGOGSTICKY event=grown slot=2 frame=3018 at=50.64640 phase=Grown point=(-79.01431, -46.50801, 101.52750) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.05920 life=1.49355 cooldown=-0.06674 speed=0.00000
+ARAGOGSTICKY event=grown slot=5 frame=3018 at=50.64640 phase=Grown point=(-88.55006, -46.50801, 117.66760) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.05895 life=1.46032 cooldown=-0.06674 speed=0.00000
+ARAGOGSTICKY event=grown slot=3 frame=3019 at=50.66311 phase=Grown point=(-83.07408, -46.50801, 104.33930) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.07009 life=1.53085 cooldown=-0.08345 speed=0.00000
+ARAGOGSTICKY event=grown slot=4 frame=3019 at=50.66311 phase=Grown point=(-88.04620, -46.50801, 112.75500) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.07074 life=1.54954 cooldown=-0.08345 speed=0.00000
+ARAGOGSTICKY event=timeout slot=5 frame=3106 at=52.11315 phase=Grown point=(-88.55006, -46.50801, 117.66760) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.05895 life=-0.00642 cooldown=-2.96681 speed=0.00000
+ARAGOGSTICKY event=shrink slot=5 frame=3106 at=52.11315 phase=Grown point=(-88.55006, -46.50801, 117.66760) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.05895 life=-0.00642 cooldown=-2.96681 speed=0.00000
+ARAGOGSTICKY event=timeout slot=2 frame=3108 at=52.14643 phase=Grown point=(-79.01431, -46.50801, 101.52750) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.05920 life=-0.00647 cooldown=-3.03341 speed=0.00000
+ARAGOGSTICKY event=shrink slot=2 frame=3108 at=52.14643 phase=Grown point=(-79.01431, -46.50801, 101.52750) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.05920 life=-0.00647 cooldown=-3.03341 speed=0.00000
+ARAGOGSTICKY event=timeout slot=3 frame=3111 at=52.19650 phase=Grown point=(-83.07408, -46.50801, 104.33930) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.07009 life=-0.00254 cooldown=-3.11687 speed=0.00000
+ARAGOGSTICKY event=shrink slot=3 frame=3111 at=52.19650 phase=Grown point=(-83.07408, -46.50801, 104.33930) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.07009 life=-0.00254 cooldown=-3.11687 speed=0.00000
+ARAGOGSTICKY event=timeout slot=4 frame=3112 at=52.21313 phase=Grown point=(-88.04620, -46.50801, 112.75500) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.07074 life=-0.00049 cooldown=-3.15023 speed=0.00000
+ARAGOGSTICKY event=shrink slot=4 frame=3112 at=52.21313 phase=Grown point=(-88.04620, -46.50801, 112.75500) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.07074 life=-0.00049 cooldown=-3.15023 speed=0.00000
+ARAGOGSTICKY event=timeout slot=6 frame=3115 at=52.26313 phase=Grown point=(-84.72782, -46.88740, 109.03890) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.05506 life=-0.01183 cooldown=-3.46693 speed=0.00000
+ARAGOGSTICKY event=shrink slot=6 frame=3115 at=52.26313 phase=Grown point=(-84.72782, -46.88740, 109.03890) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=1.00000 grow=0.05506 life=-0.01183 cooldown=-3.46693 speed=0.00000
+ARAGOGSTICKY event=hidden slot=2 frame=3197 at=53.62981 phase=Hidden point=(-79.01431, -46.50801, 101.52750) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.05920 life=-0.00647 cooldown=-3.03341 speed=0.00000
+ARAGOGSTICKY event=hidden slot=3 frame=3208 at=53.81306 phase=Hidden point=(-83.07408, -46.50801, 104.33930) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.07009 life=-0.00254 cooldown=-3.11687 speed=0.00000
+ARAGOGSTICKY event=hidden slot=5 frame=3218 at=53.97986 phase=Hidden point=(-88.55006, -46.50801, 117.66760) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.05895 life=-0.00642 cooldown=-2.96681 speed=0.00000
+ARAGOGSTICKY event=hidden slot=6 frame=3222 at=54.04649 phase=Hidden point=(-84.72782, -46.88740, 109.03890) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.05506 life=-0.01183 cooldown=-3.46693 speed=0.00000
+ARAGOGSTICKY event=hidden slot=4 frame=3233 at=54.22984 phase=Hidden point=(-88.04620, -46.50801, 112.75500) player=(-85.68945, -46.05560, 108.47070) ground=True touching=False contacts=0 scale=0.00000 grow=0.07074 life=-0.00049 cooldown=-3.15023 speed=0.00000
+Harry damaged 60 (raw 50), health 10

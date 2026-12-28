@@ -1,0 +1,4 @@
+controlled_case,shared_hit_coordinate_uu,native_end_adjustment_uu,native_emitter_camera_coordinate_uu,unity_emitter_camera_coordinate_uu,native_minus_unity_uu,assumption
+wall only,320,5,317,320,-3,coincident trace direction; no Pawn or spell target rewrites vLOS_End; MoveSmooth succeeds
+ineligible visible actor first hit,320,0,312,320,-8,both queries see the same actor; original selects vFirstHitPos; MoveSmooth succeeds
+clear straight aim,,0,504,157.48031496062993,346.5196850393701,both traces miss; camera-forward endpoint chosen at 512 UU for the original; MoveSmooth succeeds

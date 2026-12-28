@@ -816,6 +816,7 @@ namespace Hp2.Cutscenes
                 characters.TryFind(words[0], out var idleActor))
             {
                 lead.StopPatrol(idleActor);
+                idleActor.GetComponentInParent<GhostBehavior>()?.EnterIdle();
                 return true;
             }
             if (words.Length == 2 &&

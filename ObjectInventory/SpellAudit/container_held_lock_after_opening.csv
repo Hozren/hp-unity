@@ -1,0 +1,7 @@
+spell,placed_eligible_containers,sequence,preconditions,original_lock,unity_lock
+Alohomora,212,new aim after an earlier shot opened the container,turnover has cleared vulnerability and no replacement target is available,cannot acquire,cannot acquire
+Alohomora,212,earlier shot opens container during an existing aim,"first ray no longer returns an eligible container, target remains alive and passes native yaw/range retention",retains original target and previous glyph texture,next aim update excludes opened container
+Alohomora,212,earlier shot opens container during an existing aim and player turns away,target rejected by native yaw/range retention and no replacement target is available,unlocks,next aim update excludes opened container
+Flipendo,62,new aim after an earlier shot opened the container,turnover has cleared vulnerability and no replacement target is available,cannot acquire,cannot acquire
+Flipendo,62,earlier shot opens container during an existing aim,"first ray no longer returns an eligible container, target remains alive and passes native yaw/range retention",retains original target and previous glyph texture,next aim update excludes opened container
+Flipendo,62,earlier shot opens container during an existing aim and player turns away,target rejected by native yaw/range retention and no replacement target is available,unlocks,next aim update excludes opened container

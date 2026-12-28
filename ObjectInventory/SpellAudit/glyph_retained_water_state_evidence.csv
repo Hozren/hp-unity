@@ -1,0 +1,9 @@
+source,region,observation
+hgame.u SpellCursor,GetGestureTexture and TurnOnSpellGestureFX,"Assigns the imported texture pointer. No texture clear, reinitialization or explicit phase action occurs when binding a new glyph."
+SpellShapes.utx,seven ordinary WetTexture exports,Each texture has separate serialized drop data. AnimNext is unset on all seven.
+Engine.dll UTexture::Update,0x1144F8-0x114534,Compares current draw time against the timestamp stored on that texture object and gives the elapsed time to its Tick.
+Engine.dll UTexture::Tick,0x114A37-0x114A91,At most one scheduled ConstantTimeTick call per request. Subtracts the slow interval after a long gap and caps retained excess at that interval.
+Fire.dll UWetTexture::ConstantTimeTick,0xB66C-0xB686 and 0xB6F6-0xB709,"The NoFractalAnim flag bypasses redraw of drops, water propagation, and the copy to the WetTexture image."
+Fire.dll UFractalTexture::Prime,0x9616-0x9690,"On first use with NoFractalAnim it temporarily clears the flag, primes to at least 48 calls, restores the flag and clears the realtime bit. This produces a precomputed water image even though scheduled steps stop."
+Fire.dll constructor and WaterRedrawDrops,0x916E-0x91D1 and 0x7E80-0x7ECA and 0x7F4D-0x7F79,"Builds a 256-entry sine table. Authored type 2 increments the drop phase byte and writes 64 plus half of the indexed sine byte into both source fields. This is the injected depth, not the refracted image."
+Fire.dll UWetTexture::PostLoad,0xB587-0xB5CF,Adopts the source texture palette and sets up refraction independently from the regular water updates.

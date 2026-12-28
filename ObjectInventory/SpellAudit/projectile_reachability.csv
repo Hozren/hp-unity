@@ -1,0 +1,26 @@
+class,classification,placed_count,maps_with_serialized_name,source_mention_count,source_mention_classes,resolved_spawn_sites,entry_point,unity_path
+baseSpell,base class,0,,151,Aragog | AragogSpellAttack | AragogSpellWeb | AragogStickyWeb | AragogWebAnchor | baseBoss | baseSpell | baseWand | Basilisk | Basilisk2 | BossRailMove | Boulder | Bowtruckle | BronzeCauldron | chestbronze | CornishPixie | Doxie1 | Duellist | Ectoplasma | firecrabLarge | firecrabSmall | FlipendoVaseBronze | gargoyle | GenericColObj | GenericSpawner | GNOME | HAlohomora | harry | HChar | HDiffindo | Horklumps | HPawn | Imp | M212FlipendoVaseBronze | M212SpellBookTrigger | M212spellTrigger | orangesnail | Peeves | Pig | spellAcidSpit | spellAlohomora | spellDiffindo | spellDuelExpelliarmus | spellDuelMimblewimble | spellDuelRictusempra | spellEcto | spellFire | spellFireLarge | spellFireSmall | spellFlipendo | spellLumos | spellRictusempra | spellSkurge | spellSnakeHeadFire | spellSpongify | spellSwordFire | spellTrigger | spellWeb | SpiderAttendent | SpiderLarge | SpiderStickyWeb | SpikyPlant | SpongifyPad | Tentacula | TentaculaSpell,,Shared flight and contact logic,SpellInteraction
+spellFireSmall,campaign,0,,10,FireballLarge | firecrabLarge | firecrabSmall | spellFireLarge | spellFireSmall,hgame.spellFireLarge 0x1e37f5b | hgame.FireballLarge 0x22f4a0d | hgame.firecrabLarge 0x231a96b,firecrabSmall launch and spellFireLarge fragmentation,FireCrabVolley
+spellDuelExpelliarmus,duel,0,,13,baseWand | Duellist | harry | spellDuelExpelliarmus,,Harry's DuelSpells array and Duellist counter cast,SpellInteraction; DuelEncounter
+spellAcidSpit,campaign,0,,6,Basilisk | spellAcidSpit,hgame.Basilisk 0xdb09c | hgame.Basilisk 0xdb169,Basilisk burst spawns ordinary and aimed venom shots,BasiliskEncounter
+spellSwordFire,campaign,0,,9,baseWand | Basilisk | cHarryAnimChannel | harry | spellSwordFire,,Harry sword cast and cHarryAnimChannel.Cast,SpellInteraction; BasiliskEncounter
+spellFireLarge,campaign,0,,3,firecrabLarge | spellFireLarge,hgame.firecrabLarge 0x231abf9,firecrabLarge spawns on attack,FireCrabVolley
+spellDuelRictusempra,duel,0,,9,baseWand | Duellist | harry | spellDuelRictusempra,,Harry and Duellist DuelSpells arrays,SpellInteraction; DuelEncounter
+AragogSpellAttack,campaign,0,,6,Aragog | AragogSpellAttack,hgame.Aragog 0x2359b81 | hgame.Aragog 0x235a2a2,Aragog ranged attacks and AragogStickyWeb pool,AragogEncounter
+spellEcto,campaign,0,,6,BossRailMove | Peeves | spellEcto,,Peeves and BossRailMove launch spellEcto,PeevesEncounter
+spellDuelMimblewimble,duel,0,,7,baseWand | Duellist | harry | spellDuelMimblewimble,,Harry and Duellist DuelSpells arrays,SpellInteraction; DuelEncounter
+spellAlohomora,campaign,0,,7,baseWand | harry | spellAlohomora,,Harry uses baseWand.CastSpell and vulnerability-to-class selection,SpellInteraction
+spellDiffindo,campaign,0,,7,baseWand | harry | spellDiffindo | SpellLessonTrigger,,Harry uses baseWand.CastSpell and vulnerability-to-class selection,SpellInteraction
+spellFlipendo,campaign,0,,7,baseWand | harry | spellFlipendo,,Harry uses baseWand.CastSpell and vulnerability-to-class selection,SpellInteraction
+spellLumos,campaign,0,,7,baseWand | harry | spellLumos,,Harry uses baseWand.CastSpell and vulnerability-to-class selection,SpellInteraction
+spellRictusempra,campaign,0,,7,baseWand | harry | SpellLessonTrigger | spellRictusempra,,Harry uses baseWand.CastSpell and vulnerability-to-class selection,SpellInteraction
+spellSkurge,campaign,0,,7,baseWand | harry | SpellLessonTrigger | spellSkurge,,baseWand vulnerability selection; HPawn scripted CastSpell name selection,SpellInteraction; Cutscene
+spellSpongify,campaign,0,,7,baseWand | harry | SpellLessonTrigger | spellSpongify,,Harry uses baseWand.CastSpell and vulnerability-to-class selection,SpellInteraction
+spellSnakeHeadFire,campaign,0,,3,SnakeHead | spellSnakeHeadFire,hgame.SnakeHead 0x224dec7,SnakeHead throws from placed Adv12 heads,No corresponding projectile in BasiliskEncounter
+AragogSpellWeb,no route found,0,,2,Aragog | AragogSpellWeb,,Aragog declares unused webSpell variable,AragogEncounter models the AragogSpellAttack path
+spellWeb,no route found,0,,3,AragogSpellAttack | spellWeb,,AragogSpellAttack uses a type guard,AragogEncounter models the AragogSpellAttack path
+spellFire,no route found,0,,1,spellFire,,Only its own class declaration names it in source,FireCrabVolley models spellFireSmall and spellFireLarge
+SnakeBeam,optional route,0,,5,Basilisk | SnakeBeam,hgame.Basilisk 0xddc8d | hgame.Basilisk 0xddcf9,Basilisk EyeBeam tweak leads to two Spawn calls,No corresponding beam in BasiliskEncounter
+BasiliskSpell,no route found,0,,5,Basilisk | BasiliskSpell,hgame.Basilisk 0xe0310 | hgame.Basilisk 0xe0489,Two Spawn sites in unused CastEyeSpell function,No corresponding projectile in BasiliskEncounter
+TentaculaSpell,attached collider,0,,3,Tentacula | TentaculaLimb | TentaculaSpell,hgame.Tentacula 0x22ffa14,Tentacula creates a head collider and sets its limb owner,TentaculaLimbs; separate head damage callback absent
+SpikyPlantSpike,campaign reaction,0,,3,SpikyPlant | SpikyPlantSpike,hgame.SpikyPlant 0x230122c,SpikyPlant.ShootSpikes on Diffindo and on normal attack/bump,SpikyPlantBehavior

@@ -92,7 +92,7 @@ namespace Hp2.Player
 
         private static void ApplyStartupDisplay()
         {
-            if (Application.isEditor || Application.isBatchMode) return;
+            if (Application.isEditor || Application.isBatchMode || Application.platform == RuntimePlatform.WebGLPlayer) return;
             string[] args = Environment.GetCommandLineArgs();
             var current = Display.Current;
             var mode = Array.IndexOf(args, "-screen-fullscreen") >= 0 || Array.IndexOf(args, "-window-mode") >= 0

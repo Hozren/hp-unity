@@ -1,0 +1,16 @@
+wait .8
+trigger DuelTrigger
+lookat -21.2068 -8.5344 57.9426
+duelselect 1
+aimhold
+wait .12
+aimrelease
+wait .30
+voice69wait clear
+duelselect 2
+aimhold
+wait .12
+aimrelease
+wait .72
+duelstate
+stop

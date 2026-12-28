@@ -1,0 +1,22 @@
+﻿wait 1.5
+learn 4
+tp 26.0314 -5.3556 9.4482
+wait 1
+pos
+lookat 25.989 -3.508 7.720
+wait .6
+lumosfixtures ChandalierSingleTier0
+shot chandelier-before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures ChandalierSingleTier0
+shot chandelier-off
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures ChandalierSingleTier0
+shot chandelier-on
+stop

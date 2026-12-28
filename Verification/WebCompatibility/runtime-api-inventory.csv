@@ -1,0 +1,193 @@
+﻿area,source,line,use
+filesystem,Unity/Assets/Scripts/Actors/MapLightSettings.cs,74,source = File.Exists(path) ? UnrealPackage.Open(path) : null;
+graphics,Unity/Assets/Scripts/Cutscenes/BeanRoomTimer.cs,140,"var texture = new Texture2D(width, height, TextureFormat.DXT5, false)"
+filesystem,Unity/Assets/Scripts/Cutscenes/CutsceneDirector.cs,205,"private readonly bool traceLines = Array.IndexOf(Environment.GetCommandLineArgs(), ""--trace-cutscene-lines"") >= 0;"
+display,Unity/Assets/Scripts/Cutscenes/CutsceneDirector.cs,222,else ScreenCapture.CaptureScreenshot(output);
+filesystem,Unity/Assets/Scripts/Cutscenes/CutsceneDirector.cs,257,"host.logSceneChecks = host.checkFrames != null || Array.IndexOf(Environment.GetCommandLineArgs(), ""--verify-scenes"") >= 0;"
+filesystem,Unity/Assets/Scripts/Cutscenes/CutsceneDirector.cs,375,StringComparison.OrdinalIgnoreCase) && File.Exists(actor.Script)))
+filesystem,Unity/Assets/Scripts/Cutscenes/CutsceneDirector.cs,392,if (!File.Exists(actor.Script)) return false;
+audio,Unity/Assets/Scripts/Cutscenes/CutsceneDirector.cs,463,if (pending.Key && (pending.Key.isPlaying || AudioListener.pause)) continue;
+audio,Unity/Assets/Scripts/Cutscenes/CutsceneDirector.cs,571,if (track.Speech && (track.Speech.isPlaying || AudioListener.pause)) return false;
+audio,Unity/Assets/Scripts/Cutscenes/CutsceneDirector.cs,1087,"StartCoroutine(SpeechAnimation(speaker, () => speechSource && (speechSource.isPlaying || AudioListener.pause),"
+filesystem,Unity/Assets/Scripts/Cutscenes/CutsceneDirector.cs,1196,"if (Environment.GetEnvironmentVariable(""HP2_CREST_PROBE"") != null)"
+filesystem,Unity/Assets/Scripts/Cutscenes/CutsceneFastForward.cs,32,"skipCaption = File.Exists(path) && DialogueTable.Load(path).TryGet(""SkipCS_0001"", out var line)"
+audio,Unity/Assets/Scripts/Cutscenes/CutsceneFastForward.cs,35,savedVolume = AudioListener.volume;
+audio,Unity/Assets/Scripts/Cutscenes/CutsceneFastForward.cs,36,AudioListener.volume = 0f;
+audio,Unity/Assets/Scripts/Cutscenes/CutsceneFastForward.cs,119,AudioListener.volume = savedVolume;
+filesystem,Unity/Assets/Scripts/Cutscenes/CutsceneWalking.cs,161,"System.Environment.GetEnvironmentVariable(""HP2_PAWN_DETAIL"") != null;"
+fonts,Unity/Assets/Scripts/Cutscenes/HousePointPlaques.cs,86,scoreFont = Font.CreateDynamicFontFromOSFont(
+fonts,Unity/Assets/Scripts/Cutscenes/HousePointPlaques.cs,88,"if (!scoreFont) scoreFont = Resources.GetBuiltinResource<Font>(""LegacyRuntime.ttf"");"
+filesystem,Unity/Assets/Scripts/Cutscenes/SnitchLeague.cs,80,if (!File.Exists(file)) return;
+filesystem,Unity/Assets/Scripts/Cutscenes/SnitchLesson.cs,243,"private bool autoFinal = Array.IndexOf(Environment.GetCommandLineArgs(), ""--verify-final-quidditch"") >= 0;"
+input,Unity/Assets/Scripts/Cutscenes/SnitchLesson.cs,275,if (Cursor.lockState == CursorLockMode.Locked)
+input,Unity/Assets/Scripts/Cutscenes/SnitchLesson.cs,278,"offset.x += Input.GetAxisRaw(""Mouse X"") * gain * horizontalRange;"
+input,Unity/Assets/Scripts/Cutscenes/SnitchLesson.cs,279,"offset.y += Input.GetAxisRaw(""Mouse Y"") * gain * verticalRange * (Hp2.Player.CampaignFrontEnd.InvertMouse ? -1 : 1);"
+input,Unity/Assets/Scripts/Cutscenes/SnitchLesson.cs,288,"ApplyFlight(new Vector2(Input.GetAxisRaw(""Horizontal""), Input.GetAxisRaw(""Vertical"")),"
+input,Unity/Assets/Scripts/Cutscenes/SnitchLesson.cs,289,"Input.GetKeyDown(KeyCode.LeftControl) || Input.GetKeyDown(KeyCode.RightControl) || Input.GetMouseButtonDown(0), Time.deltaTime);"
+audio,Unity/Assets/Scripts/Dialogue/DialoguePlayback.cs,86,"var clip = AudioClip.Create(lineId, samples.Length / audio.Channels, audio.Channels, audio.SampleRate, false);"
+audio,Unity/Assets/Scripts/Dialogue/DialoguePlayback.cs,87,"if (!clip.SetData(samples, 0))"
+audio,Unity/Assets/Scripts/Dialogue/DialoguePlayback.cs,111,if (source.isPlaying || AudioListener.pause) continue;
+startup-threading,Unity/Assets/Scripts/Geometry/BspLighting.cs,4,using System.Threading.Tasks;
+web-branch,Unity/Assets/Scripts/Geometry/BspLighting.cs,75,#if UNITY_WEBGL && !UNITY_EDITOR
+startup-threading,Unity/Assets/Scripts/Geometry/BspLighting.cs,78,"Parallel.ForEach(ordered, BakeTile);"
+graphics,Unity/Assets/Scripts/Geometry/BspMirror.cs,14,private RenderTexture image;
+graphics,Unity/Assets/Scripts/Geometry/BspMirror.cs,55,"image = new RenderTexture(width, height, 24, RenderTextureFormat.Default)"
+graphics,Unity/Assets/Scripts/Geometry/BspMirror.cs,85,bool previous = GL.invertCulling;
+graphics,Unity/Assets/Scripts/Geometry/BspMirror.cs,90,GL.invertCulling = !previous;
+graphics,Unity/Assets/Scripts/Geometry/BspMirror.cs,91,reflection.Render();
+graphics,Unity/Assets/Scripts/Geometry/BspMirror.cs,95,GL.invertCulling = previous;
+filesystem,Unity/Assets/Scripts/Geometry/WorldGeometry.cs,66,"bool uvProbe = Environment.GetEnvironmentVariable(""HP2_UV_PROBE"") != null;"
+filesystem,Unity/Assets/Scripts/Geometry/WorldMaterials.cs,172,"if (Environment.GetEnvironmentVariable(""HP2_UV_PROBE"") != null)"
+filesystem,Unity/Assets/Scripts/Models/CharacterModel.cs,180,"private static readonly string npcGroundTrace = Environment.GetEnvironmentVariable(""HP2_NPC_GROUND_TRACE"");"
+filesystem,Unity/Assets/Scripts/Models/CharacterModel.cs,181,"private static readonly string npcHeadingTrace = Environment.GetEnvironmentVariable(""HP2_NPC_HEADING_TRACE"");"
+filesystem,Unity/Assets/Scripts/Models/CharacterModel.cs,1076,"System.Environment.GetEnvironmentVariable(""HP2_PAWN_PROBE"") != null;"
+filesystem,Unity/Assets/Scripts/Models/CharacterModel.cs,1078,"System.Environment.GetEnvironmentVariable(""HP2_PAWN_DETAIL"") != null;"
+filesystem,Unity/Assets/Scripts/Models/CharacterModel.cs,1199,"string shotPath = System.Environment.GetEnvironmentVariable(""HP2_PAWN_SHOT"");"
+filesystem,Unity/Assets/Scripts/Models/CharacterModel.cs,1202,"string dropText = System.Environment.GetEnvironmentVariable(""HP2_PAWN_DROP"");"
+filesystem,Unity/Assets/Scripts/Models/WorldCharacterModels.cs,85,"if (System.Environment.GetEnvironmentVariable(""HP2_ACTOR_PROBE"") != null)"
+filesystem,Unity/Assets/Scripts/Models/WorldCharacterModels.cs,99,"if (System.Environment.GetEnvironmentVariable(""HP2_ACTOR_PROBE"") != null &&"
+filesystem,Unity/Assets/Scripts/Models/WorldCharacterModels.cs,106,"if (System.Environment.GetEnvironmentVariable(""HP2_ACTOR_PROBE"") != null &&"
+filesystem,Unity/Assets/Scripts/Models/WorldCharacterModels.cs,182,"if (System.Environment.GetEnvironmentVariable(""HP2_CREST_PROBE"") != null && model.Renderer)"
+audio,Unity/Assets/Scripts/Music/MapMusic.cs,130,int lastSample = source.timeSamples;
+audio,Unity/Assets/Scripts/Music/MapMusic.cs,131,while (generation == target.Generation && (source.isPlaying || AudioListener.pause))
+audio,Unity/Assets/Scripts/Music/MapMusic.cs,133,if (!AudioListener.pause)
+audio,Unity/Assets/Scripts/Music/MapMusic.cs,137,int sample = source.timeSamples;
+audio,Unity/Assets/Scripts/Music/MapSoundEffects.cs,89,source.pitch = pitch;
+audio,Unity/Assets/Scripts/Music/MapSoundEffects.cs,109,source.pitch = pitch;
+audio,Unity/Assets/Scripts/Music/MapSoundEffects.cs,121,source.pitch = pitch;
+audio,Unity/Assets/Scripts/Music/MapSoundEffects.cs,160,source.pitch = spec.UseSoundParameters ? spec.SoundPitch / 64f : 1f;
+audio,Unity/Assets/Scripts/Music/MapSoundEffects.cs,173,source.pitch = spec.SoundPitch / 64f;
+audio,Unity/Assets/Scripts/Music/MapSoundEffects.cs,303,"var clip = AudioClip.Create(sound.Name, samples.Length / audio.Channels, audio.Channels, audio.SampleRate, false);"
+audio,Unity/Assets/Scripts/Music/MapSoundEffects.cs,304,"clip.SetData(samples, 0);"
+web-branch,Unity/Assets/Scripts/Packages/UnrealPackage.cs,56,#if UNITY_WEBGL && !UNITY_EDITOR
+filesystem,Unity/Assets/Scripts/Packages/UnrealPackage.cs,100,if (File.Exists(path)) return path;
+web-branch,Unity/Assets/Scripts/Packages/UnrealPackage.cs,101,#if UNITY_WEBGL && !UNITY_EDITOR
+filesystem,Unity/Assets/Scripts/Packages/UnrealPackage.cs,106,foreach (string file in Directory.EnumerateFiles(directory))
+display,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs,25,internal FullScreenMode Mode;
+display,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs,30,Mode = Screen.fullScreenMode
+display,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs,33,"internal void Apply() => Screen.SetResolution(Size.x, Size.y, Mode);"
+display,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs,59,private FullScreenMode screenMode;
+audio,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs,88,AudioListener.volume = PlayerSettings.SoundGain;
+web-branch,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs,94,if (Application.isEditor || Application.isBatchMode || Application.platform == RuntimePlatform.WebGLPlayer) return;
+filesystem,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs,95,string[] args = Environment.GetCommandLineArgs();
+display,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs,455,"DisplayMode(new Rect(433, 226, 97, 40), ""window-mode"", ""Оконный"", FullScreenMode.Windowed);"
+display,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs,470,"private void DisplayMode(Rect bounds, string id, string text, FullScreenMode mode)"
+display,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs,472,bool selected = (mode == FullScreenMode.Windowed) == (screenMode == FullScreenMode.Windowed);
+audio,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs,492,AudioListener.volume = PlayerSettings.SoundGain;
+display,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs,601,"Row(247, ""confirm-quit"", ""Выйти"", Application.Quit);"
+input,Unity/Assets/Scripts/Player/CampaignPauseMenu.cs,26,private CursorLockMode previousCursorLock;
+graphics,Unity/Assets/Scripts/Player/CampaignPauseMenu.cs,76,if (SystemInfo.SupportsTextureFormat(TextureFormat.DXT5))
+input,Unity/Assets/Scripts/Player/CampaignPauseMenu.cs,108,if (!Input.GetKeyDown(KeyCode.Escape) || owner == null || owner.Active == null) return;
+audio,Unity/Assets/Scripts/Player/CampaignPauseMenu.cs,130,previousAudioPause = AudioListener.pause;
+input,Unity/Assets/Scripts/Player/CampaignPauseMenu.cs,131,previousCursorLock = Cursor.lockState;
+audio,Unity/Assets/Scripts/Player/CampaignPauseMenu.cs,134,AudioListener.pause = true;
+input,Unity/Assets/Scripts/Player/CampaignPauseMenu.cs,135,Cursor.lockState = CursorLockMode.None;
+audio,Unity/Assets/Scripts/Player/CampaignPauseMenu.cs,167,AudioListener.pause = previousAudioPause;
+input,Unity/Assets/Scripts/Player/CampaignPauseMenu.cs,168,Cursor.lockState = previousCursorLock;
+display,Unity/Assets/Scripts/Player/CampaignPauseMenu.cs,513,"if (GUI.Button(new Rect(230f, 230f, 80f, 40f), ""Да"")) Application.Quit();"
+web-branch,Unity/Assets/Scripts/Player/CampaignPlayer.cs,30,#if UNITY_WEBGL && !UNITY_EDITOR
+filesystem,Unity/Assets/Scripts/Player/CampaignPlayer.cs,52,if (File.Exists(stamp))
+web-branch,Unity/Assets/Scripts/Player/CampaignPlayer.cs,60,#if UNITY_WEBGL && !UNITY_EDITOR
+fonts,Unity/Assets/Scripts/Player/CampaignPlayer.cs,61,"webFont = Resources.Load<Font>(""Fonts/NotoSans-Regular"");"
+web-branch,Unity/Assets/Scripts/Player/CampaignPlayer.cs,72,#if !UNITY_WEBGL || UNITY_EDITOR
+filesystem,Unity/Assets/Scripts/Player/CampaignPlayer.cs,84,"bool captureDisplay = Array.IndexOf(Environment.GetCommandLineArgs(), ""--capture-display"") >= 0;"
+display,Unity/Assets/Scripts/Player/CampaignPlayer.cs,94,if (!active) Application.Quit(1);
+filesystem,Unity/Assets/Scripts/Player/CampaignPlayer.cs,97,"bool newGame = Array.IndexOf(Environment.GetCommandLineArgs(), ""--new-game"") >= 0;"
+display,Unity/Assets/Scripts/Player/CampaignPlayer.cs,104,if (!active) Application.Quit(1);
+filesystem,Unity/Assets/Scripts/Player/CampaignPlayer.cs,122,"bool playFromMap = Array.IndexOf(Environment.GetCommandLineArgs(), ""--play-map"") >= 0;"
+display,Unity/Assets/Scripts/Player/CampaignPlayer.cs,126,if (active == null) Application.Quit(1);
+filesystem,Unity/Assets/Scripts/Player/CampaignPlayer.cs,137,"if (Array.IndexOf(Environment.GetCommandLineArgs(), ""--capture-frame"") >= 0)"
+display,Unity/Assets/Scripts/Player/CampaignPlayer.cs,138,Application.Quit(1);
+web-branch,Unity/Assets/Scripts/Player/CampaignPlayer.cs,142,#if UNITY_WEBGL && !UNITY_EDITOR
+startup-threading,Unity/Assets/Scripts/Player/CampaignPlayer.cs,154,"using (var manifest = UnityWebRequest.Get(WebDataUrl(""archives.txt"")))"
+startup-threading,Unity/Assets/Scripts/Player/CampaignPlayer.cs,167,using var request = UnityWebRequest.Get(WebDataUrl(archives[i]));
+startup-threading,Unity/Assets/Scripts/Player/CampaignPlayer.cs,177,"using var archive = new ZipArchive(contents, ZipArchiveMode.Read);"
+startup-threading,Unity/Assets/Scripts/Player/CampaignPlayer.cs,185,"using var output = File.Open(path, FileMode.Append);"
+startup-threading,Unity/Assets/Scripts/Player/CampaignPlayer.cs,186,input.CopyTo(output);
+filesystem,Unity/Assets/Scripts/Player/CampaignPlayer.cs,199,"Application.streamingAssetsPath + ""/CampaignData/"" + relative;"
+web-branch,Unity/Assets/Scripts/Player/CampaignPlayer.cs,204,#if UNITY_WEBGL && !UNITY_EDITOR
+audio,Unity/Assets/Scripts/Player/CampaignPlayer.cs,206,"return UnityWebRequestMultimedia.GetAudioClip(WebDataUrl(""Music/"" + Uri.EscapeDataString(name)), AudioType.MPEG);"
+audio,Unity/Assets/Scripts/Player/CampaignPlayer.cs,208,"return UnityWebRequestMultimedia.GetAudioClip(new Uri(Path.GetFullPath(file)).AbsoluteUri, AudioType.OGGVORBIS);"
+display,Unity/Assets/Scripts/Player/CampaignPlayer.cs,229,Application.Quit(1);
+display,Unity/Assets/Scripts/Player/CampaignPlayer.cs,239,Application.Quit(1);
+display,Unity/Assets/Scripts/Player/CampaignPlayer.cs,250,pixels = ScreenCapture.CaptureScreenshotAsTexture();
+display,Unity/Assets/Scripts/Player/CampaignPlayer.cs,256,Application.Quit(exitCode);
+display,Unity/Assets/Scripts/Player/CampaignPlayer.cs,259,"private static void CaptureFrame(Camera camera, string output) => Application.Quit(WriteCameraFrame(camera, output));"
+graphics,Unity/Assets/Scripts/Player/CampaignPlayer.cs,278,var previous = RenderTexture.active;
+graphics,Unity/Assets/Scripts/Player/CampaignPlayer.cs,280,RenderTexture target = null;
+graphics,Unity/Assets/Scripts/Player/CampaignPlayer.cs,284,"target = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGB32);"
+graphics,Unity/Assets/Scripts/Player/CampaignPlayer.cs,287,camera.Render();
+graphics,Unity/Assets/Scripts/Player/CampaignPlayer.cs,288,RenderTexture.active = target;
+graphics,Unity/Assets/Scripts/Player/CampaignPlayer.cs,289,"pixels.ReadPixels(new Rect(0, 0, width, height), 0, 0);"
+graphics,Unity/Assets/Scripts/Player/CampaignPlayer.cs,295,RenderTexture.active = previous;
+graphics,Unity/Assets/Scripts/Player/CampaignPlayer.cs,296,if (target) RenderTexture.ReleaseTemporary(target);
+filesystem,Unity/Assets/Scripts/Player/CampaignPlayer.cs,303,string[] args = Environment.GetCommandLineArgs();
+filesystem,Unity/Assets/Scripts/Player/CampaignPlayer.cs,391,if (!File.Exists(file)) yield break;
+input,Unity/Assets/Scripts/Player/CampaignPlayer.cs,437,Cursor.lockState = CursorLockMode.None;
+input,Unity/Assets/Scripts/Player/CampaignPlayer.cs,473,if (Input.GetKeyDown(KeyCode.F1))
+input,Unity/Assets/Scripts/Player/CampaignPlayer.cs,487,else if (debugOpen && Input.GetKeyDown(KeyCode.Escape)) CloseDebug();
+web-branch,Unity/Assets/Scripts/Player/CampaignPlayer.cs,493,#if UNITY_WEBGL && !UNITY_EDITOR
+fonts,Unity/Assets/Scripts/Player/CampaignPlayer.cs,494,if (webFont && GUI.skin.font != webFont) GUI.skin.font = webFont;
+filesystem,Unity/Assets/Scripts/Player/CampaignSaves.cs,39,"string profile = Environment.GetEnvironmentVariable(""HP2_CAMPAIGN_SAVE_DIR"");"
+filesystem,Unity/Assets/Scripts/Player/CampaignSaves.cs,40,if (string.IsNullOrWhiteSpace(profile)) profile = Application.persistentDataPath;
+filesystem,Unity/Assets/Scripts/Player/CampaignSaves.cs,63,if (saved == null && !File.Exists(path)) return null;
+filesystem,Unity/Assets/Scripts/Player/CampaignSaves.cs,84,"Available = File.Exists(saved?.mapPath),"
+filesystem,Unity/Assets/Scripts/Player/CampaignSaves.cs,276,"if (File.Exists(path)) File.Replace(temp, path, null);"
+filesystem,Unity/Assets/Scripts/Player/GameIni.cs,47,string source = File.Exists(path) ? path : defaults;
+filesystem,Unity/Assets/Scripts/Player/GameIni.cs,60,"if (File.Exists(path)) File.Replace(temp, path, null);"
+filesystem,Unity/Assets/Scripts/Player/GameIni.cs,65,if (File.Exists(temp)) File.Delete(temp);
+filesystem,Unity/Assets/Scripts/Player/GameIni.cs,138,"if (!File.Exists(file)) return """";"
+web-branch,Unity/Assets/Scripts/Player/PlayerSettings.cs,59,#if UNITY_WEBGL && !UNITY_EDITOR
+filesystem,Unity/Assets/Scripts/Player/PlayerSettings.cs,60,return Application.persistentDataPath;
+filesystem,Unity/Assets/Scripts/Player/PlayerSettings.cs,63,"Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), ""Harry Potter II""));"
+display,Unity/Assets/Scripts/Player/PlayerSettings.cs,67,"internal static FullScreenMode FullscreenMode => Flag(game, WindowsClient, ""BorderlessFullscreen"", true)"
+display,Unity/Assets/Scripts/Player/PlayerSettings.cs,68,? FullScreenMode.FullScreenWindow : FullScreenMode.ExclusiveFullScreen;
+display,Unity/Assets/Scripts/Player/PlayerSettings.cs,70,private static string Viewport(FullScreenMode mode) =>
+display,Unity/Assets/Scripts/Player/PlayerSettings.cs,71,"mode == FullScreenMode.Windowed ? ""WindowedViewport"" : ""FullscreenViewport"";"
+display,Unity/Assets/Scripts/Player/PlayerSettings.cs,73,internal static FullScreenMode LoadDisplayMode() =>
+display,Unity/Assets/Scripts/Player/PlayerSettings.cs,74,"Flag(game, WindowsClient, ""StartupFullscreen"", Screen.fullScreenMode != FullScreenMode.Windowed)"
+display,Unity/Assets/Scripts/Player/PlayerSettings.cs,75,? FullscreenMode : FullScreenMode.Windowed;
+display,Unity/Assets/Scripts/Player/PlayerSettings.cs,77,"internal static Vector2Int LoadDisplaySize(FullScreenMode mode, Vector2Int fallback)"
+display,Unity/Assets/Scripts/Player/PlayerSettings.cs,83,"internal static bool SaveDisplay(Vector2Int size, FullScreenMode mode)"
+display,Unity/Assets/Scripts/Player/PlayerSettings.cs,88,if (mode == FullScreenMode.Windowed)
+display,Unity/Assets/Scripts/Player/PlayerSettings.cs,91,"(""BorderlessFullscreen"", (mode != FullScreenMode.ExclusiveFullScreen).ToString()));"
+graphics,Unity/Assets/Scripts/Player/Resources/Hp2LumosFlare.shader,7,Blend One OneMinusSrcColor
+graphics,Unity/Assets/Scripts/Player/Resources/Hp2WandGlyph.shader,7,Blend One OneMinusSrcColor
+graphics,Unity/Assets/Scripts/Player/Resources/Hp2WorldSprite.shader,7,Blend One OneMinusSrcColor
+audio,Unity/Assets/Scripts/Preview/FawkesAudio.cs,40,audio.ambient.pitch = data.SoundPitch / 64f;
+filesystem,Unity/Assets/Scripts/Preview/MapMoverAttachments.cs,150,"if (Environment.GetEnvironmentVariable(""HP2_MOVER_ATTACHMENT_PROBE"") != null)"
+filesystem,Unity/Assets/Scripts/Preview/MapPreview.cs,401,"foreach (string candidate in Directory.EnumerateFiles(directory, ""*.unr""))"
+filesystem,Unity/Assets/Scripts/Preview/MapSavePoints.cs,85,string userConfig = System.IO.File.Exists(documents) ? documents : config;
+filesystem,Unity/Assets/Scripts/Preview/MapSavePoints.cs,91,if (System.IO.File.Exists(userConfig))
+graphics,Unity/Assets/Scripts/Preview/MapSceneContents.cs,19,"private RenderTexture sky, stormSky;"
+filesystem,Unity/Assets/Scripts/Preview/MapSceneContents.cs,93,"if (System.Environment.GetEnvironmentVariable(""HP2_BSP_PROBE"") != null)"
+filesystem,Unity/Assets/Scripts/Preview/MapSceneContents.cs,206,"string setting = System.Environment.GetEnvironmentVariable(""HP2_BSP_NEAR"");"
+graphics,Unity/Assets/Scripts/Preview/MapSceneContents.cs,280,"sky = new RenderTexture(512, 512, 24, RenderTextureFormat.ARGB32)"
+graphics,Unity/Assets/Scripts/Preview/MapSceneContents.cs,287,"stormSky = new RenderTexture(sky) { name = ""Original sky zone with lightning"" };"
+filesystem,Unity/Assets/Scripts/Preview/MoverBrush.cs,46,"trace = Environment.GetEnvironmentVariable(""HP2_MOVER_SEAMS"");"
+graphics,Unity/Assets/Scripts/Preview/PlayerHealthDisplay.cs,39,if (game != null && SystemInfo.SupportsTextureFormat(TextureFormat.DXT5))
+input,Unity/Assets/Scripts/Preview/PreviewMovement.cs,139,if (Input.GetMouseButtonDown(0)) Cursor.lockState = CursorLockMode.Locked;
+input,Unity/Assets/Scripts/Preview/PreviewMovement.cs,140,if (Input.GetKeyDown(KeyCode.Escape)) Cursor.lockState = CursorLockMode.None;
+input,Unity/Assets/Scripts/Preview/PreviewMovement.cs,141,bool look = Cursor.lockState == CursorLockMode.Locked;
+input,Unity/Assets/Scripts/Preview/PreviewMovement.cs,145,"ApplyInput(new Vector2(Input.GetAxisRaw(""Horizontal""),Input.GetAxisRaw(""Vertical"")),"
+input,Unity/Assets/Scripts/Preview/PreviewMovement.cs,146,"!drink && (Input.GetButtonDown(""Jump"") || Input.GetKeyDown(KeyCode.LeftControl) || Input.GetKeyDown(KeyCode.RightControl)),look ? Input.GetAxisRaw(""Mouse X"") * Hp2.Player.CampaignFrontEnd.MouseGain : 0f,"
+input,Unity/Assets/Scripts/Preview/PreviewMovement.cs,147,"look ? Input.GetAxisRaw(""Mouse Y"") * Hp2.Player.CampaignFrontEnd.MouseGain * (Hp2.Player.CampaignFrontEnd.InvertMouse ? -1f : 1f) : 0f,Time.deltaTime);"
+input,Unity/Assets/Scripts/Preview/PreviewMovement.cs,154,if (ReplayInput || Cursor.lockState == CursorLockMode.Locked)
+input,Unity/Assets/Scripts/Preview/PreviewMovement.cs,485,Cursor.lockState = CursorLockMode.None;
+input,Unity/Assets/Scripts/Preview/VendorInteractions.cs,57,private CursorLockMode previousCursor;
+input,Unity/Assets/Scripts/Preview/VendorInteractions.cs,357,previousCursor = Cursor.lockState;
+input,Unity/Assets/Scripts/Preview/VendorInteractions.cs,387,Cursor.lockState = CursorLockMode.None;
+input,Unity/Assets/Scripts/Preview/VendorInteractions.cs,508,Cursor.lockState = previousCursor;
+filesystem,Unity/Assets/Scripts/Spells/ChallengeStarPickups.cs,141,"if (Environment.GetEnvironmentVariable(""HP2_MECH_TRACE_PICKUP"") == ""1"")"
+filesystem,Unity/Assets/Scripts/Spells/ContainerDrops.cs,23,"private static readonly bool LogDrops = Array.IndexOf(Environment.GetCommandLineArgs(), ""--verify-scenes"") >= 0;"
+input,Unity/Assets/Scripts/Spells/DuelEncounter.cs,417,if (!PlayerSpellEnabled(SelectedSpell) || Input.GetMouseButtonUp(1) || Input.GetKeyUp(KeyCode.Space))
+audio,Unity/Assets/Scripts/Spells/EctoplasmTargets.cs,72,blob.ambient.pitch = spec.SoundPitch / 64f;
+audio,Unity/Assets/Scripts/Spells/GridSpellMovers.cs,93,source.pitch = data.Elevator.MoverPitch / 64f;
+filesystem,Unity/Assets/Scripts/Spells/PickupFlight.cs,16,"private static readonly bool TraceMotion = Environment.GetEnvironmentVariable(""HP2_MECH_TRACE_PICKUP"") == ""1"";"
+input,Unity/Assets/Scripts/Spells/SpellInteraction.cs,351,bool mousePress = Input.GetMouseButtonDown(0);
+input,Unity/Assets/Scripts/Spells/SpellInteraction.cs,352,bool mouseRelease = Input.GetMouseButtonUp(0);
+input,Unity/Assets/Scripts/Spells/SpellInteraction.cs,360,bool held = Input.GetMouseButton(0) || Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
+input,Unity/Assets/Scripts/Spells/SpellInteraction.cs,361,bool press = !aimButtonHeld && (mousePress || Input.GetKeyDown(KeyCode.LeftAlt) || Input.GetKeyDown(KeyCode.RightAlt));
+input,Unity/Assets/Scripts/Spells/SpellInteraction.cs,363,(press && (mouseRelease || Input.GetKeyUp(KeyCode.LeftAlt) || Input.GetKeyUp(KeyCode.RightAlt))));
+filesystem,Unity/Assets/Scripts/Spells/SpellLesson.cs,80,if (File.Exists(file))
+input,Unity/Assets/Scripts/Spells/SpellLesson.cs,261,"float x=Input.GetAxisRaw(""Horizontal""), y=Input.GetAxisRaw(""Vertical"");"

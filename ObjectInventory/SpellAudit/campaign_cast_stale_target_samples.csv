@@ -1,0 +1,5 @@
+spell,target_transition,native_spell_book_mode,native_spell_id_before_selection,vulnerability_id_at_execution,native_spell_id_after_selection,original_release_path,unity_release_path
+Alohomora,chest starts turnover,normal spell book,1,0,1,attempts Alohomora projectile with retained target,no projectile if no alternative target
+Flipendo,bronze cauldron starts turnover,normal spell book,13,0,13,attempts Flipendo projectile with retained target,no projectile if no alternative target
+Skurge,blob starts hiding,normal spell book,20,0,20,attempts Skurge projectile with retained target,no projectile if no alternative target
+general control,retained target changes to SPELL_None,spell-book bypass on,previous spell id,0,None,returns before attempting a projectile,no projectile if no alternative target

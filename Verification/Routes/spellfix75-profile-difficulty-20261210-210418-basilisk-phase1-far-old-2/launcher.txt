@@ -1,0 +1,51 @@
+launch: C:\Users\Hozren\AppData\Local\Temp\hp2-spell-fix-coordination\wave75-difficulty-old-qa\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --trace-profile-difficulty --config-dir C:\Users\Hozren\AppData\Local\Temp\hp2-difficulty-profile-ca0nrk0r -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\spellfix75-profile-difficulty-20261210-210418-basilisk-phase1-far-old-2\player.log
+ECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+DIFF52 ACID launch id=-9096 mode=1 phase=1 p=(-1.37304, -0.16764, 0.29177) v=(-0.02074, -1.15787, -9.68597) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9112 mode=1 phase=1 p=(-1.37049, -0.16054, 0.30489) v=(-0.02270, -0.99908, -9.69607) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9128 mode=1 phase=1 p=(-1.36846, -0.15471, 0.31803) v=(-0.02427, -0.99589, -9.70618) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9144 mode=1 phase=1 p=(-1.36655, -0.14907, 0.33170) v=(-0.02573, -1.15039, -9.71669) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD shot phase1-contact-21 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-bmmp_d90\phase1-contact-21.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+DIFF52 ACID launch id=-9176 mode=1 phase=1 p=(-1.36533, -0.14632, 0.34276) v=(-0.02667, -1.43672, -9.72520) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+DIFF52 ACID launch id=-9208 mode=1 phase=1 p=(-1.36459, -0.14456, 0.35322) v=(-0.02724, -1.81151, -9.73325) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9240 mode=1 phase=1 p=(-1.36421, -0.14350, 0.37491) v=(-0.02753, -2.21602, -9.74993) h=(-1.40000, -7.04121, -12.30000)
+DIFF52 ACID launch id=-9272 mode=1 phase=1 p=(-1.36411, -0.14349, 0.41284) v=(-0.02761, -2.58622, -9.77911) h=(-1.40000, -7.04121, -12.30000)
+MECH CMD shot phase1-contact-22 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-bmmp_d90\phase1-contact-22.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH WAIT health=100 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-23 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-bmmp_d90\phase1-contact-23.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+BASILATTACK phase=1 wait opening=False duration=2.110
+MECH CMD shot phase1-contact-24 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-bmmp_d90\phase1-contact-24.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-25 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-bmmp_d90\phase1-contact-25.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD wait .16 pos=(-1.40, -7.04, -12.30)
+MECH CMD shot phase1-contact-26 pos=(-1.40, -7.04, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-bmmp_d90\phase1-contact-26.png
+MECH CMD health pos=(-1.40, -7.04, -12.30)
+MECH HEALTH 100
+MECH CMD stop pos=(-1.40, -7.04, -12.30)
+CURSORFX hidden
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\spellfix75-profile-difficulty-20261210-210418-basilisk-phase1-far-old-2
+

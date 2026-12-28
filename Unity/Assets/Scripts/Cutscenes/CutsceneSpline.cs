@@ -130,6 +130,20 @@ namespace Hp2.Cutscenes
             return spline;
         }
 
+        internal static CutsceneSpline Follow(IList<ActorProperties> knots, float metresPerSecond, bool loop)
+        {
+            if (knots == null || knots.Count < 2 || !(metresPerSecond > 0f)) return null;
+            var ordered = new List<ActorProperties>(knots);
+            if (loop && !ReferenceEquals(ordered[0], ordered[ordered.Count - 1]))
+                ordered.Add(ordered[0]);
+            var spline = new CutsceneSpline(ordered);
+            float length = spline.distances[spline.distances.Count - 1];
+            if (!(length > 0f)) return null;
+            spline.Duration = length / metresPerSecond;
+            spline.Loop = loop;
+            return spline;
+        }
+
         internal float KnotTime(int index) => Duration * distances[index * Steps] / distances[distances.Count - 1];
 
         public Vector3 Sample(float seconds, out Vector3 direction)

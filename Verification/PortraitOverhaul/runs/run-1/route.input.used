@@ -1,0 +1,21 @@
+wait 2
+tp -146 20 -25.2
+wait 2
+walk -147.6 18 -25.25
+wait 1
+state
+shot wall-a
+tp -139 17 -8
+wait 2
+walk -142 18 -8
+wait 2
+state
+shot wall-b
+trigger Portrait02
+trigger Portrait01
+trigger Portrait04
+trigger Portrait03
+wait 2
+state
+shot buttons-moved
+stop

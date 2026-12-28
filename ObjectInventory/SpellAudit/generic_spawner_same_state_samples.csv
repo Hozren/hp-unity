@@ -1,0 +1,5 @@
+first_entry_lives_before,first_entry_lives_after,second_contact_timing,original_at_next_state_execution,unity_at_second_contact
+2,1,during opening wait,"clears the active wait, begins again, decrements 1 to 0 then follows opening and dispensing",busy registration excludes hit
+2,1,between item spawns,"clears the active wait, begins again, decrements 1 to 0 and starts a new batch after opening; already spawned items remain",busy registration excludes hit
+1,0,during opening wait,clears the active wait and begins again; 0 stays 0 and dispensing can still run,busy registration excludes hit
+2,1,two extra contacts before next state execution,both jumps target Begin; no second state-body decrement occurs before the state executes,busy registration excludes both hits

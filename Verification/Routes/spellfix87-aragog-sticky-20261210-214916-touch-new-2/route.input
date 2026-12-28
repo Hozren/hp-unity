@@ -1,0 +1,16 @@
+wait .7
+pos
+lookat -71.49 -46.74 116.86
+shot before-web
+webwait 6 Grown 15
+shot grown-web
+move 0 .38 .25
+webwait 6 touch .65
+move 0 .14 .70
+pos
+shot touching-web
+webwait 6 Shrinking 2.1
+shot shrinking-web
+webwait 6 Hidden 2.8
+shot hidden-web
+stop

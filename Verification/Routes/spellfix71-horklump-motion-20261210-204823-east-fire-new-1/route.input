@@ -1,0 +1,42 @@
+wait 1.2
+learn 19
+tp 23.9611 -2.1212 17.0116
+wait .6
+pos
+targets Horklumps7
+lookat 23.9611 -2.8448 13.0116
+wait .25
+lookat 23.9611 -2.8448 13.0116
+wait .35
+horkobserve Horklumps7 whole
+shot 01-whole
+aimhold
+wait .32
+wandstate
+aimrelease
+wait .86
+horkobserve Horklumps7 cut
+shot 02-cut
+wait 1.62
+horkobserve Horklumps7 wilted
+shot 03-wilted
+horkapproach Horklumps7 0
+wait .2
+pos
+horkobserve Horklumps7 ready
+move 0 1 .37
+wait .55
+horkobserve Horklumps7 held
+shot 04-held
+tp -65.015 -4.553 57.894
+wait .60
+pos
+lookat -65.015 -5.603 55.294
+health
+horkobserve Horklumps7 lane
+wait 7.20
+horkobserve Horklumps7 after-fire
+health
+shot 05-fire
+wait .2
+stop

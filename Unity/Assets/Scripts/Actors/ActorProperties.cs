@@ -27,7 +27,7 @@ namespace Hp2.Actors
         }
 
         public LessonSettings Lesson;
-        public string AnimSequence, FirstPatrolPoint, PatrolDestination;
+        public string AnimSequence, FirstPatrolPoint, PatrolDestination, SplinePathName, FirstSplinePoint;
         internal float? AnimFrame, AnimRate;
         internal bool? AnimLoop;
         public bool AlsoTriggerPatrolActor;
@@ -109,6 +109,8 @@ namespace Hp2.Actors
         internal bool HedwigWaitForScript;
         internal float PawnSplineSpeed, SplinePointSpeed;
         internal string SplinePatrolAnimation;
+        public bool LoopPath, UseFraySplines;
+        public float? Opacity;
         internal int TentaculaLimbs, TentaculaLimbDamage, TentaculaBulbDamage;
         internal float TentaculaScale = 1f, TentaculaAttachDistance, TentaculaStopDistance;
         internal Vector2 TentaculaLimbIdle, TentaculaLimbStun;
@@ -218,6 +220,7 @@ namespace Hp2.Actors
         public bool? CancelSongOnRetrigger, AllowOnlyOneTrack;
         public int PathIndex;
         public string NextInterpolationPoint;
+        public bool HasNextInterpolationPoint;
         public bool EndOfPath, ForceFinalMatch;
         public Vector3 OutgoingControl, IncomingControl;
         public Vector3 Position;
@@ -353,6 +356,8 @@ namespace Hp2.Actors
                             case "bInCurrentGameState": properties.InCurrentGameState = value; break;
                             case "bLessFrequentSquealing": properties.PigLessFrequentSquealing = value; break;
                             case "bDoNothingAtStartup": properties.HedwigWaitForScript = value; break;
+                            case "bLoopPath": properties.LoopPath = value; break;
+                            case "bUseFraySplines": properties.UseFraySplines = value; break;
                             case "bLuringEnabled": properties.VendorLuring = value; break;
                             case "bVendorsCanSell": properties.CardVendorStock = value; break;
                             case "bCouldMove": properties.TentaculaMobile = value; break;
@@ -549,6 +554,8 @@ namespace Hp2.Actors
                                 break;
                             case "DestPatrolPoint_ObjectName": properties.PatrolDestination = value; break;
                             case "firstPatrolPointObjectName": properties.FirstPatrolPoint = value; break;
+                            case "SplinePathName": properties.SplinePathName = value; break;
+                            case "FirstSplinePoint": properties.FirstSplinePoint = value; break;
                             case "AnimSequence": properties.AnimSequence = value; break;
                             case "WalkAnimName": properties.WalkAnimName = value; break;
                             case "HedwigPaths":
@@ -702,6 +709,7 @@ namespace Hp2.Actors
                     if (name == "fDamageAmount" && type == 4) properties.ImpDamage = reader.ReadSingle();
                     if (name == "AnimFrame" && type == 4) properties.AnimFrame = reader.ReadSingle();
                     if (name == "AnimRate" && type == 4) properties.AnimRate = reader.ReadSingle();
+                    if (name == "Opacity" && type == 4) properties.Opacity = reader.ReadSingle();
                     if (name == "NormalSpeed" && type == 4) properties.SpiderNormalSpeed = reader.ReadSingle();
                     if (name == "leaveDeadSpider" && type == 4) properties.SpiderCorpseSeconds = reader.ReadSingle();
                     if (name == "jumpingDistanceFromHarry" && type == 4 && size == 4) properties.SpiderPreAttackDistance = reader.ReadSingle() * .0254f;
@@ -802,7 +810,11 @@ namespace Hp2.Actors
                         properties.PickupStatusItem = package.ObjectName(UnrealPackage.Compact(reader));
                     if (name == "Mesh" && type == 5) properties.MeshOverride = UnrealPackage.Compact(reader);
                     if (name == "iNumSpellHitsToFlipDefault" && type == 2) properties.HitsToFlip = reader.ReadInt32();
-                    if (name == "Next" && type == 5) properties.NextInterpolationPoint = package.ObjectName(UnrealPackage.Compact(reader));
+                    if (name == "Next" && type == 5)
+                    {
+                        properties.HasNextInterpolationPoint = true;
+                        properties.NextInterpolationPoint = package.ObjectName(UnrealPackage.Compact(reader));
+                    }
                     if (name == "Brush" && type == 5) properties.Brush = UnrealPackage.Compact(reader);
                     if (name == "MoveTime" && type == 4) properties.MoveTime = reader.ReadSingle();
                     if (name == "fRaiseAmount" && type == 4) properties.PadRaise = reader.ReadSingle() * .0254f;

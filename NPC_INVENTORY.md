@@ -4,6 +4,10 @@
 
 В реестре экспортов 2 681 именованная запись с картой, индексом и классом. Экземпляры, создаваемые во время игры, определяются параметрами генераторов и сценариями. Для обновления обоих реестров выполнить `python hp2_campaign/tools/npc_inventory.py` из корня. [Экспорты карт](npc_map_exports.csv)
 
+## Привидения
+
+Размещено 15 призраков: `BloodyBaron` — 5, `fatfriar` — 6, `NHNick` — 2, `NHNickPetrified` — 1, `MoaningMyrtle` — 1. У 7 экземпляров с `InitialState=patrolFollowSpline` работает `GhostBehavior`: они летают по исходным `InterpolationPoint`-маршрутам (`SplinePathName`, `FirstSplinePoint`, `SplineSpeed`) с анимацией `Fly`. `MoaningMyrtle0` использует `PatrolPoint50` и цепочку из 4 точек. `NHNick`, `NHNickPetrified` и остальные призраки без маршрута остаются статичными или сценарными; `Peeves` обслуживается отдельным `PeevesEncounter`. Подробности и проверенные прогоны — в [отчёте](Verification/GhostBehavior-20261228-004500/README.md).
+
 ## Реакция NPC на контакт
 
 | Оригинал | Карты или условия | Работа в Unity |

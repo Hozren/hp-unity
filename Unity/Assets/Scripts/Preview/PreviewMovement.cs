@@ -34,6 +34,7 @@ namespace Hp2.Preview
         private bool suppressHeldInput;
         private RaycastHit mountWall;
         private readonly HashSet<SpikyPlantBehavior> plantContacts = new HashSet<SpikyPlantBehavior>();
+        private readonly RaycastHit[] stepDownHits = new RaycastHit[32];
         internal bool IsMounting => mount?.Active == true;
         internal bool MixingPotion { get; set; }
         internal bool PickingIngredient { get; set; }
@@ -262,6 +263,48 @@ namespace Hp2.Preview
             MoveController(rider, displacement, movement ? movement.SwordCaster : null);
         }
 
+        // UE2's physWalking keeps a pawn in walking physics while a walkable floor
+        // remains within MaxStepHeight below it. A CharacterController only moves
+        // along the requested displacement (isGrounded reflects the last Move),
+        // so on every descending stair it becomes airborne for a few frames.
+        // Follow the floor down within one step to keep the walking state instead.
+        private bool TryStepDown(out float distance)
+        {
+            distance = 0f;
+            if (!controller || !controller.enabled || maxStepHeight <= 0f) return false;
+            const float lift = .02f;
+            float spread = controller.radius * .6f;
+            float maxDistance = maxStepHeight + lift + .01f;
+            float minNormalY = Mathf.Cos(controller.slopeLimit * Mathf.Deg2Rad);
+            Vector3 bottom = transform.position + controller.center -
+                Vector3.up * (controller.height * .5f - lift);
+            float best = float.PositiveInfinity;
+            for (int i = 0; i < contactOffsets.Length; i++)
+            {
+                Vector3 origin = bottom + transform.TransformVector(contactOffsets[i] * spread);
+                int count = Physics.RaycastNonAlloc(origin, Vector3.down, stepDownHits, maxDistance,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+                for (int j = 0; j < count; j++)
+                {
+                    var hit = stepDownHits[j];
+                    // A surface at or above the capsule's own bottom is an overhang
+                    // beside the feet, not a step to descend to: picking it as the
+                    // nearest hit would hide the real tread under another sample.
+                    if (hit.collider == controller || hit.collider.transform.IsChildOf(transform) ||
+                        hit.distance <= lift || hit.normal.y < minNormalY || hit.distance >= best) continue;
+                    if (!WorldGeometry.IsWorldCollision(hit.collider) &&
+                        !(hit.collider is MeshCollider && hit.collider.GetComponent<MoverBrush>())) continue;
+                    best = hit.distance;
+                }
+            }
+            if (!(best < float.PositiveInfinity)) return false;
+            float snap = best - lift;
+            if (snap <= 0f) return false;
+            MoveController(controller, Vector3.down * (snap + controller.skinWidth), SwordCaster);
+            distance = snap;
+            return true;
+        }
+
         private static CollisionFlags MoveController(CharacterController body, Vector3 displacement, SpellInteraction caster)
         {
             Vector3 start = caster ? body.transform.TransformPoint(body.center) : Vector3.zero;
@@ -375,6 +418,8 @@ namespace Hp2.Preview
                 Debug.Log(FormattableString.Invariant($"PEEVES RAIL INPUT frame={Time.frameCount} delta={delta:F6} accel={railAcceleration:F5} request={horizontal:F5} moved={(transform.position - start):F5} walking={walking}"));
             checkingMountContact = false;
             controller.stepOffset = maxStepHeight;
+            if (walking && !spongifyAirborne && verticalSpeed <= 0f && !controller.isGrounded)
+                TryStepDown(out _);
             if (spongifyAirborne && (collision & CollisionFlags.Sides) != 0)
             {
                 Vector3 displacement = transform.position - start;
@@ -666,4 +711,3 @@ namespace Hp2.Preview
         }
     }
 }
-

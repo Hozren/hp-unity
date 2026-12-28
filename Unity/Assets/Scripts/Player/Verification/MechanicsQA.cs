@@ -37,6 +37,7 @@ public class MechanicsQA : MonoBehaviour
     private static float jumpApex, jumpSpeed;
     private static string jumpClip;
     private static bool jumpSent, jumpMounted;
+    private static bool released;
     private static Transform approachedNpc;
     private static readonly bool traceMount = Environment.GetEnvironmentVariable("HP2_MOUNT_TRACE") != null;
 
@@ -79,6 +80,7 @@ public class MechanicsQA : MonoBehaviour
     {
         try
         {
+            if (released) return;
             Attach();
             if (!m || !h || !body) return;
             if (!savedChallengeTally && dir && dir.ChallengeTallyInProgress &&
@@ -461,6 +463,16 @@ public class MechanicsQA : MonoBehaviour
             case "wait":
             case "stop":
                 return true;
+            case "release":
+                // Hand a scripted session back to the player: stop overriding input
+                // and stop touching the movement/spell flags on every frame.
+                if (h) h.ReplayInput = false;
+                if (sp) sp.ReplayInput = false;
+                released = true;
+                cmd = null;
+                queue.Clear();
+                Debug.Log("MECH RELEASE control returned to the player");
+                return false;
             default:
                 Debug.Log("MECH STATUS pos=" + h.transform.position + " health=" + m.State.Health);
                 cmd = null;

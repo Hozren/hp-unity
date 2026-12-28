@@ -18,6 +18,7 @@
 [PortraitLighting](PortraitLighting/README.md).
 Текущий отчёт по исправлению подъёма на уступ и лестницы в `Grounds_hub`:
 [MountSettle](MountSettle/README.md).
+Текущий отчёт по спуску по лестницам и прыжку на бегу: [StairsTraversal](StairsTraversal/README.md).
 
 ## Повторяемый прогон
 

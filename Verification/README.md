@@ -22,6 +22,7 @@
 Текущий отчёт по исправлению меню выхода, значков подбора и видимости чисел очков факультетов: [InterfacePolish](InterfacePolish/README.md).
 Текущий отчёт по твёрдости предметов и проходимости световых лучей: [SolidProps](SolidProps/README.md).
 Текущий отчёт по HD-баджам индикаторов HUD: [HdIndicators](HdIndicators/README.md).
+Текущий отчёт по HD-иконкам HUD: [HudIcons](HudIcons/README.md).
 Текущий отчёт по восстановлению оригинального экрана загрузки: [LoadingScreen](LoadingScreen/README.md).
 Текущий отчёт по HD-апскейлу школьных досок и разным меловым сюжетам: [BlackboardHD](BlackboardHD/README.md).
 Текущий отчёт по анимированным экранам загрузки и генератору роликов для всех заклинаний: [LoadingClips](LoadingClips/README.md).

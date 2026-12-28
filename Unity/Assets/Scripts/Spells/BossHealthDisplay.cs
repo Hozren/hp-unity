@@ -8,6 +8,7 @@ namespace Hp2.Spells
     internal sealed class BossHealthDisplay
     {
         private Texture2D portrait,meter;
+        private const float EnemyHealthSize = 128f;
         internal void Draw(string gameData,string icon,float fraction)
         {
             if (!portrait)
@@ -20,10 +21,10 @@ namespace Hp2.Spells
             if (!portrait || !meter) return;
             float scale = Screen.height / 480f;
             float x = 4f*scale, y = Screen.height-110f*scale;
-            BeanRoomTimer.DrawIcon(new Rect(x,y,portrait.width*scale,portrait.height*scale),portrait);
+            BeanRoomTimer.DrawIcon(new Rect(x,y,EnemyHealthSize*scale,EnemyHealthSize*scale),portrait);
             float width = 116f*Mathf.Clamp01(fraction);
-            GUI.DrawTextureWithTexCoords(new Rect(x+5f*scale,y+83f*scale,width*scale,meter.height*scale),
-                meter,new Rect(0,1,width/meter.width,-1));
+            GUI.DrawTextureWithTexCoords(new Rect(x+5f*scale,y+83f*scale,width*scale,EnemyHealthSize*scale),
+                meter,new Rect(0,1,width/EnemyHealthSize,-1));
         }
 
         internal void Dispose()
@@ -33,4 +34,3 @@ namespace Hp2.Spells
         }
     }
 }
-

@@ -662,7 +662,11 @@ namespace Hp2.Preview
             Rect Place(float px, float py, float w, float h) => new Rect(x + px * scale, y + py * scale, w * scale, h * scale);
             void Icon(Texture2D image, float px, float py)
             {
-                if (image) BeanRoomTimer.DrawIcon(Place(px, py, image.width, image.height), image);
+                if (!image) return;
+                // UI-HD textures keep the logical canvas of the original art: 256 for
+                // the two bar halves, 128 for the buttons, 64 for product icons.
+                float size = image == left || image == right ? 256f : image == button || image == highlight ? 128f : 64f;
+                BeanRoomTimer.DrawIcon(Place(px, py, size, size), image);
             }
             void Choice(float py, string label, int result)
             {

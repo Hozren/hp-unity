@@ -164,7 +164,11 @@ namespace Hp2.Cutscenes
             void Icon(int index, float x, float y)
             {
                 var texture = scoreIcons[index];
-                var rect = new Rect(center + x * scale, y * scale, texture.width * scale, texture.height * scale);
+                if (!texture) return;
+                // Original score/crest icons are 128x128 and the bean/star icons 64x64.
+                // HD textures keep those logical bounds.
+                float size = index < 3 ? 128f : 64f;
+                var rect = new Rect(center + x * scale, y * scale, size * scale, size * scale);
                 // Unreal stores the upper scanline first.
                 GUI.DrawTextureWithTexCoords(rect, texture, new Rect(0, 1, 1, -1));
             }
@@ -209,13 +213,8 @@ namespace Hp2.Cutscenes
             scoreIcons = new Texture2D[names.Length];
             for (int i = 0; i < names.Length; i++)
             {
-                int reference = Array.FindIndex(menu.Exports, entry => names[i].Equals(entry.Name, StringComparison.OrdinalIgnoreCase)) + 1;
-                var image = decoder.Read(reference, true);
-                var texture = new Texture2D(image.Width, image.Height, TextureFormat.RGBA32, false)
-                    { name = image.Name, wrapMode = TextureWrapMode.Clamp };
-                texture.SetPixelData(image.Rgba, 0);
-                texture.Apply(false, true);
-                scoreIcons[i] = texture;
+                // ReadIcon also applies the optional UI-HD override.
+                scoreIcons[i] = BeanRoomTimer.ReadIcon(menu, decoder, names[i]);
             }
             scoreStyle = new GUIStyle(GUI.skin.label)
                 { alignment = TextAnchor.MiddleCenter, padding = new RectOffset(), fontStyle = FontStyle.Bold };

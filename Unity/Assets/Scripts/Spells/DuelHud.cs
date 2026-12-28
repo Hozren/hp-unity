@@ -11,6 +11,8 @@ namespace Hp2.Spells
     {
         private readonly Texture2D[,] spells = new Texture2D[3,2];
         private Texture2D portrait, meter;
+        private const float SpellIconSize = 64f;
+        private const float EnemyHealthSize = 128f;
         private Func<bool> active;
         private Func<int> selected;
         private Func<float> health;
@@ -70,7 +72,7 @@ namespace Hp2.Spells
             {
                 var icon = spells[i,i == selected() ? 1 : 0];
                 if (!icon || !spells[i,0]) continue;
-                GUI.DrawTextureWithTexCoords(new Rect(iconX, iconY, icon.width * iconScale, icon.height * iconScale),
+                GUI.DrawTextureWithTexCoords(new Rect(iconX, iconY, SpellIconSize * iconScale, SpellIconSize * iconScale),
                     icon, new Rect(0,1,1,-1));
 
                 GUIContent key = Keys[i];
@@ -82,16 +84,16 @@ namespace Hp2.Spells
                 float offsetY = (float)((float)(50f * widthScale) - halfWidth);
                 int textY = iconY + (int)(float)(offsetY * heightScale);
                 GUI.Label(new Rect(textX, textY, textSize.x, textSize.y), key, keyStyle);
-                float rowHeight = (float)((spells[i,0].height + 4) * widthScale);
+                float rowHeight = (float)((SpellIconSize + 4f) * widthScale);
                 iconY += (int)(float)(rowHeight * heightScale);
             }
             if (!portrait || !meter) return;
             float top = Screen.height-110f*scale;
-            GUI.DrawTextureWithTexCoords(new Rect(4f*scale,top,portrait.width*scale,portrait.height*scale),
+            GUI.DrawTextureWithTexCoords(new Rect(4f*scale,top,EnemyHealthSize*scale,EnemyHealthSize*scale),
                 portrait,new Rect(0,1,1,-1));
             float width = 116f*Mathf.Clamp01(health()/100f);
-            GUI.DrawTextureWithTexCoords(new Rect(9f*scale,top+83f*scale,width*scale,meter.height*scale),
-                meter,new Rect(0,1,width/meter.width,-1));
+            GUI.DrawTextureWithTexCoords(new Rect(9f*scale,top+83f*scale,width*scale,EnemyHealthSize*scale),
+                meter,new Rect(0,1,width/EnemyHealthSize,-1));
         }
 
         private void OnDestroy()

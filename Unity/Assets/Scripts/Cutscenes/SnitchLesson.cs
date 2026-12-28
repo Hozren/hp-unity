@@ -25,6 +25,8 @@ namespace Hp2.Cutscenes
         }
         internal void DebugLoseFlight() => HurtInFlight(flyingHealth, debugDeath: true);
         private const float Metres = .0254f;
+        private const float QuidIconSize = 128f;
+        private const float CrestIconSize = 64f;
         private Phase phase;
         private ActorProperties rules;
         private CutsceneSpline path, stadiumPath;
@@ -604,22 +606,22 @@ namespace Hp2.Cutscenes
             if (mockGame && seekerHud && seekerBar)
             {
                 float left = 4f * scale, top = Screen.height - 110f * scale;
-                GUI.DrawTextureWithTexCoords(new Rect(left, top, seekerHud.width * scale, seekerHud.height * scale),
+                GUI.DrawTextureWithTexCoords(new Rect(left, top, QuidIconSize * scale, QuidIconSize * scale),
                     seekerHud, new Rect(0,1,1,-1));
                 float rivalWidth = Mathf.Clamp01(rivalHealth / 100f) * 116f;
-                GUI.DrawTextureWithTexCoords(new Rect(left + 5f * scale, top + 83f * scale, rivalWidth * scale, seekerBar.height * scale),
-                    seekerBar, new Rect(0,1,rivalWidth / seekerBar.width,-1));
+                GUI.DrawTextureWithTexCoords(new Rect(left + 5f * scale, top + 83f * scale, rivalWidth * scale, QuidIconSize * scale),
+                    seekerBar, new Rect(0,1,rivalWidth / QuidIconSize,-1));
             }
             float x = Screen.width - 132 * scale, y = Screen.height - 80 * scale;
             bool flash = progress > 98 && fullHud && flashPeriod > 0 && Mathf.Repeat(Time.time, flashPeriod) < flashPeriod * .5f;
             var frame = flash ? fullHud : emptyHud;
-            GUI.DrawTextureWithTexCoords(new Rect(x, y, frame.width * scale, frame.height * scale), frame, new Rect(0, 1, 1, -1));
+            GUI.DrawTextureWithTexCoords(new Rect(x, y, QuidIconSize * scale, QuidIconSize * scale), frame, new Rect(0, 1, 1, -1));
             if (flash) return;
             float width = 117f * Mathf.Floor(progress) / 100f;
             var oldColor = GUI.color;
             GUI.color = new Color32(210,145,0,255);
-            GUI.DrawTextureWithTexCoords(new Rect(x + 4 * scale, y + 52 * scale, width * scale, barHud.height * scale),
-                barHud, new Rect(0, 1, width / barHud.width, -1));
+            GUI.DrawTextureWithTexCoords(new Rect(x + 4 * scale, y + 52 * scale, width * scale, QuidIconSize * scale),
+                barHud, new Rect(0, 1, width / QuidIconSize, -1));
             GUI.color = oldColor;
         }
 

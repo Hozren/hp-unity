@@ -228,7 +228,7 @@ namespace Hp2.Cutscenes
         }
         private void DrawScore(Texture2D crest,float x,int score,float scale)
         {
-            if(crest) GUI.DrawTexture(new Rect(x,4f*scale,crest.width*scale,crest.height*scale),crest);
+            if(crest) GUI.DrawTexture(new Rect(x,4f*scale,CrestIconSize*scale,CrestIconSize*scale),crest);
             GUI.Label(new Rect(x+15f*scale,42f*scale,60f*scale,24f*scale),score.ToString(),scoreStyle);
         }
     }

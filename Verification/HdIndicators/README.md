@@ -51,7 +51,8 @@ SHA-256 `8D06F0A76C9D45C326C0F16CA4EF63CD048CFC30D287C898B546C19E3708E3B1`;
 ## Ограничения
 
 - HD-копии добавлены для четырёх индикаторов, у которых есть готовые HD-баджи в `UIHD`
-  (`HP2MenuWPotion/FMucus/WBark/Jellybeans`). Для `Bicorn`, `Boomslang` и `StarCounter`
-  отдельных HD-баджей в `UIHD` нет — они остаются в исходном разрешении.
+  (`HP2MenuWPotion/FMucus/WBark/Jellybeans`). На сборке `23:23:58` для `Bicorn`, `Boomslang`
+  и `StarCounter` отдельных HD-баджей не было; в сборке `23:52:15` они добавлены — см.
+  [HudIcons](../HudIcons/README.md).
 - Проверен HUD-путь через `PickupBanner` и загрузку всех четырёх HD-баджей; полный
   проход кампании на этой сборке не выполнялся.

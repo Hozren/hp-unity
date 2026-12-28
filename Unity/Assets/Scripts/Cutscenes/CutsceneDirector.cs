@@ -862,8 +862,12 @@ namespace Hp2.Cutscenes
                     player.transform.position = destination;
                     if (characters && characters.TryFind(playerName, out var authoredHarry))
                     {
+                        // The load-time settle was measured at Harry's staging position. Teleport
+                        // to a cutscene mark must not carry that old downward shift into the new pose.
+                        authoredHarry.CancelSettle();
                         authoredHarry.transform.parent.position = destination;
                         authoredHarry.SetSurfaceContact(true);
+                        authoredHarry.SnapSoleToFloor(.02f, 2.5f);
                     }
                     player.enabled = enabled;
                     Physics.SyncTransforms();
@@ -909,7 +913,7 @@ namespace Hp2.Cutscenes
                 {
                     movingActor.transform.parent.position = marker;
                     movingActor.SetSurfaceContact(teleport);
-                    movingActor.SnapSoleToFloor(.35f, 2.5f);
+                    movingActor.SnapSoleToFloor(.02f, 2.5f);
                 }
                 if (!string.IsNullOrEmpty(turnCue)) instance.Cues.Add(turnCue);
                 return true;

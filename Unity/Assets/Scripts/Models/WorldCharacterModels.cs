@@ -212,6 +212,9 @@ namespace Hp2.Models
                 bool walkingPawn = !settings.UseAuthoredMeshPivot && settings.IsWalkingPawn(properties);
                 model.SetPlacement(align && !settings.UseAuthoredMeshPivot, halfHeight, prePivot, walkingPawn);
                 bool ordinaryCharacter = propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Characters");
+                if (!ordinaryCharacter && !lessonDisplay && !ectoplasm &&
+                    propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "HProp"))
+                    model.AddPropSupportSurface();
                 bool characterControlsPosition =
                     propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Duellist") ||
                     propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Ectoplasma") ||
@@ -236,7 +239,7 @@ namespace Hp2.Models
                     if (type.Name.Equals("harry", StringComparison.OrdinalIgnoreCase))
                         model.SettleToFloor(.02f, 1.6f, 12);
                     else if (align && walkingPawn && !model.UsesGroundMotion)
-                        model.SettleToFloor(.4f, 2.3f, 8);
+                        model.SettleToFloor(.02f, 2.3f, 8);
                 }
                 if (!settings.ApplyAnimation(model, properties) && settings.Pawn)
                     if (!model.SetIdle("Idle")) model.SetIdle("Idle1");
@@ -324,7 +327,6 @@ namespace Hp2.Models
         }
     }
 }
-
 
 
 

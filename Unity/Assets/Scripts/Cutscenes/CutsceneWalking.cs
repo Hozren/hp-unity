@@ -159,23 +159,15 @@ namespace Hp2.Cutscenes
 
         private static readonly bool traceDetail =
             System.Environment.GetEnvironmentVariable("HP2_PAWN_DETAIL") != null;
-        private static readonly RaycastHit[] walkHits = new RaycastHit[16];
-
         // Player RunTo/WalkTo previously kept the raw mark height. The controller moves with
         // no gravity during a cutscene, so the playable Harry could run a metre above the
         // floor. Resolve the mark against the map just like WalkingDestination does for NPCs.
         private static bool ResolveFloor(Vector3 mark, out float floorY)
         {
             var origin = new Vector3(mark.x, mark.y + 2f, mark.z);
-            int count = Physics.RaycastNonAlloc(new Ray(origin, Vector3.down), walkHits, 8f,
-                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-            float nearest = float.PositiveInfinity;
-            for (int i = 0; i < count; i++)
-                if (walkHits[i].collider is MeshCollider && walkHits[i].normal.y >= .7f)
-                    nearest = Mathf.Min(nearest, walkHits[i].distance);
-            if (nearest < float.PositiveInfinity)
+            if (CharacterModel.TryNearestFloor(origin, 8f, out var floor))
             {
-                floorY = origin.y - nearest;
+                floorY = origin.y - floor.distance;
                 return true;
             }
             floorY = 0f;

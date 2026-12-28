@@ -11,6 +11,8 @@ namespace Hp2.Models
 {
     public sealed partial class CharacterModel : MonoBehaviour, Hp2.Player.IMapCheckpoint
     {
+        private const int SupportLayer = 2;
+
         private sealed class Asset
         {
             public SkeletalModel Model;
@@ -163,13 +165,13 @@ namespace Hp2.Models
         private static Texture2D actorShadowTexture;
         private static bool actorShadowTextureTried;
         private bool actorShadowLogged;
-        private static readonly RaycastHit[] shadowHits = new RaycastHit[32];
         internal float StandingHeight => standingHeight;
         // Engine.u defaults for Pawn.MaxStepHeight and ZoneInfo.ZoneGravity.
         private const float NpcStepHeight = 25f * .0254f;
         private const float NpcGravity = 512f * .0254f;
         private const float NpcSkin = .0254f;
         private static readonly RaycastHit[] npcHits = new RaycastHit[32];
+        private static readonly RaycastHit[] supportHits = new RaycastHit[16];
         private float npcRadius;
         private Collider npcSupport;
         private Vector3 npcSupportPoint, npcStandingPosition;
@@ -232,15 +234,66 @@ namespace Hp2.Models
             float closest = float.PositiveInfinity;
             support = default;
             for (int i = 0; i < (hits == npcHits ? count : hits.Length); i++)
+                ConsiderFloor(hits[i], sole, fromAbove, true, ref support, ref closest);
+            int supportCount = Physics.RaycastNonAlloc(ray, supportHits, rise + drop,
+                1 << SupportLayer, QueryTriggerInteraction.Collide);
+            var propHits = supportHits;
+            if (supportCount == supportHits.Length)
             {
-                var hit = hits[i];
-                if (hit.normal.y < .7f || !WorldGeometry.IsWorldCollision(hit.collider)) continue;
-                float distance = fromAbove ? hit.distance : Mathf.Abs(hit.point.y - sole.y);
-                if (distance >= closest) continue;
-                closest = distance;
-                support = hit;
+                propHits = Physics.RaycastAll(ray, rise + drop, 1 << SupportLayer,
+                    QueryTriggerInteraction.Collide);
+                supportCount = propHits.Length;
             }
+            for (int i = 0; i < supportCount; i++)
+                ConsiderFloor(propHits[i], sole, fromAbove, false, ref support, ref closest);
             return support.collider;
+        }
+
+        private static void ConsiderFloor(RaycastHit hit, Vector3 sole, bool fromAbove, bool world,
+            ref RaycastHit support, ref float closest)
+        {
+            if (hit.normal.y < .7f || (world ? !WorldGeometry.IsWorldCollision(hit.collider) : !IsPropSupport(hit.collider)))
+                return;
+            float distance = fromAbove ? hit.distance : Mathf.Abs(hit.point.y - sole.y);
+            if (distance >= closest) return;
+            closest = distance;
+            support = hit;
+        }
+
+        private static bool IsPropSupport(Collider collider) =>
+            collider && collider.gameObject.layer == SupportLayer &&
+            collider.TryGetComponent<PropSupportSurface>(out _);
+
+        // Floor queries used to see only BSP/mover colliders. Furniture in HProp has no
+        // collision, so pawns on a bed or a table were pulled down to the floor below it.
+        // Static props now publish a trigger surface on the ignored-raycast layer: ordinary
+        // movement ignores it, and only these support queries opt in.
+        internal static bool TryNearestFloor(Vector3 origin, float distance, out RaycastHit support)
+        {
+            support = default;
+            float closest = float.PositiveInfinity;
+            int count = Physics.RaycastNonAlloc(origin, Vector3.down, floorHits, distance,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+                ConsiderFloor(floorHits[i], origin, true, true, ref support, ref closest);
+            int supportCount = Physics.RaycastNonAlloc(origin, Vector3.down, supportHits, distance,
+                1 << SupportLayer, QueryTriggerInteraction.Collide);
+            for (int i = 0; i < supportCount; i++)
+                ConsiderFloor(supportHits[i], origin, true, false, ref support, ref closest);
+            return support.collider;
+        }
+
+        internal void AddPropSupportSurface()
+        {
+            if (!Renderer || !Renderer.sharedMesh) return;
+            var node = new GameObject("Support surface");
+            node.transform.SetParent(transform, false);
+            node.layer = SupportLayer;
+            var support = node.AddComponent<MeshCollider>();
+            support.sharedMesh = Renderer.sharedMesh;
+            support.isTrigger = true;
+            support.convex = false;
+            node.AddComponent<PropSupportSurface>();
         }
 
         private void PutOnNpcFloor(Vector3 position, RaycastHit support)
@@ -514,13 +567,8 @@ namespace Hp2.Models
             if (!floorPlacement) return mark;
             const float step = 24f * .0254f;
             var origin = new Vector3(mark.x, transform.parent.position.y - standingHeight + step, mark.z);
-            int count = Physics.RaycastNonAlloc(new Ray(origin, Vector3.down), floorHits, 2 * step,
-                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-            float nearest = float.PositiveInfinity;
-            for (int i = 0; i < count; i++)
-                if (floorHits[i].collider is MeshCollider && floorHits[i].normal.y >= .7f)
-                    nearest = Mathf.Min(nearest, floorHits[i].distance);
-            if (nearest < float.PositiveInfinity) mark.y = origin.y - nearest + standingHeight;
+            if (TryNearestFloor(origin, 2 * step, out var floor))
+                mark.y = origin.y - floor.distance + standingHeight;
             return mark;
         }
         private Vector3 lastPlacement;
@@ -613,27 +661,21 @@ namespace Hp2.Models
             var actor = transform.parent;
             if (!actor) return;
             float scale = Mathf.Max(.0001f, Mathf.Abs(actor.lossyScale.y));
-            // Location is the collision-cylinder centre. The original bAlignBottom puts
-            // the mesh sole 2.5 cm below Location - CollisionHeight; the settle probe
-            // therefore tests the cylinder sole, not the animated foot bones. The mesh
-            // itself is shifted by settledOffset, so the next probe must include it.
-            float sole = actor.position.y - placementHalfHeight + settledOffset * scale;
+            // Location is the collision-cylinder centre. bAlignBottom places the mesh sole
+            // another 2.5 units below Location - CollisionHeight; standingHeight includes
+            // that offset, so the probe and PutOnNpcFloor use the same sole. The mesh itself
+            // is shifted by settledOffset, so the next probe must include it.
+            float sole = actor.position.y - standingHeight + settledOffset * scale;
             if (probePawns) Debug.Log($"SNAPBEGIN {actor.name} sole={sole:F2} stand={standingHeight:F2}");
             float originY = sole + Mathf.Max(2.5f, maxGap + .5f);
             var origin = new Vector3(actor.position.x, originY, actor.position.z);
             float distance = originY - sole + maxGap + .1f;
-            int count = Physics.RaycastNonAlloc(new Ray(origin, Vector3.down), floorHits, distance,
-                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-            float nearest = float.PositiveInfinity;
-            for (int i = 0; i < count; i++)
-                if (floorHits[i].collider is MeshCollider && floorHits[i].normal.y >= .7f)
-                    nearest = Mathf.Min(nearest, floorHits[i].distance);
-            if (nearest == float.PositiveInfinity)
+            if (!TryNearestFloor(origin, distance, out var floorHit))
             {
-                if (probePawns) Debug.Log($"SNAPMISS {actor.name} origin={originY:F2} count={count}");
+                if (probePawns) Debug.Log($"SNAPMISS {actor.name} origin={originY:F2}");
                 return;
             }
-            float floorY = originY - nearest;
+            float floorY = originY - floorHit.distance;
             float gap = sole - floorY;
             if (probePawns)
                 Debug.Log($"SNAPPROBE {actor.name} sole={sole:F2} origin={originY:F2} floor={floorY:F2} gap={gap:F2}");
@@ -671,12 +713,8 @@ namespace Hp2.Models
             const float step = 24f * .0254f;
             var sole = actorPosition - Vector3.up * standingHeight;
             var ray = new Ray(sole + Vector3.up * step, Vector3.down);
-            int count = Physics.RaycastNonAlloc(ray, floorHits, 2f * step, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-            float nearest = float.PositiveInfinity;
-            for (int i = 0; i < count; i++)
-                if (floorHits[i].collider is MeshCollider && floorHits[i].normal.y >= .7f)
-                    nearest = Mathf.Min(nearest, floorHits[i].distance);
-            if (nearest < float.PositiveInfinity) world += Vector3.up * (step - nearest);
+            if (TryNearestFloor(ray.origin, 2f * step, out var floor))
+                world += Vector3.up * (step - floor.distance);
             return parent.InverseTransformPoint(world);
         }
         public bool SetIdle(string sequence)
@@ -1299,19 +1337,7 @@ namespace Hp2.Models
             if (!actorShadowRenderer) return;
             float start = actor.position.y + Mathf.Max(1f, standingHeight) + .5f;
             var origin = new Vector3(actor.position.x, start, actor.position.z);
-            int hitCount = Physics.RaycastNonAlloc(origin, Vector3.down, shadowHits, Mathf.Abs(start) + 5f,
-                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-            float nearestFloor = float.PositiveInfinity;
-            var hit = default(RaycastHit);
-            for (int i = 0; i < hitCount; i++)
-            {
-                var candidate = shadowHits[i];
-                if (!(candidate.collider is MeshCollider) || candidate.normal.y < .7f) continue;
-                if (candidate.distance >= nearestFloor) continue;
-                nearestFloor = candidate.distance;
-                hit = candidate;
-            }
-            if (nearestFloor == float.PositiveInfinity)
+            if (!TryNearestFloor(origin, Mathf.Abs(start) + 5f, out var hit))
             {
                 actorShadowRenderer.enabled = false;
                 return;
@@ -1529,5 +1555,11 @@ namespace Hp2.Models
             asset.Materials.Dispose();
             if (asset.Mesh) Destroy(asset.Mesh);
         }
+    }
+
+    // Marker for the trigger-only mesh collider that exposes a static prop's top surface
+    // to character floor queries without changing normal movement, spells or pickups.
+    public sealed class PropSupportSurface : MonoBehaviour
+    {
     }
 }

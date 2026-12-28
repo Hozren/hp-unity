@@ -1,4 +1,5 @@
 using Hp2.Preview;
+using Hp2.Geometry;
 using UnityEngine;
 
 namespace Hp2.Spells
@@ -18,11 +19,15 @@ namespace Hp2.Spells
         private ParticleMotion.World gravityWorld;
         private bool waiting;
         private bool canReturnToBounce = true;
+        private static readonly bool probe = System.Environment.GetEnvironmentVariable("HP2_DROP_PROBE") != null;
+        private float probeAt;
+        private bool probeLogged;
 
         internal void Initialize(Rigidbody rigidbody, ParticleMotion.World chestWorld)
         {
             body = rigidbody;
             gravityWorld = chestWorld;
+            probeAt = Time.time + 8f;
             if (gravityWorld != null) body.useGravity = false;
             body.linearDamping = 0f;
             body.maxLinearVelocity = float.MaxValue;
@@ -41,6 +46,23 @@ namespace Hp2.Spells
             if (!waiting || !canReturnToBounce) return;
             canReturnToBounce = false;
             waiting = false;
+        }
+
+        private void LateUpdate()
+        {
+            if (!probe || probeLogged || !body || Time.time < probeAt) return;
+            var renderer = GetComponentInChildren<Renderer>();
+            if (!renderer) return;
+            float bottom = renderer.bounds.min.y;
+            float floor = float.NaN;
+            foreach (var hit in Physics.RaycastAll(new Vector3(body.position.x, bottom + 2f, body.position.z),
+                         Vector3.down, 4f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                if (!WorldGeometry.IsWorldCollision(hit.collider) || hit.normal.y < .7f) continue;
+                floor = float.IsNaN(floor) ? hit.point.y : Mathf.Max(floor, hit.point.y);
+            }
+            probeLogged = true;
+            Debug.Log($"DROPCARD {name} pos={body.position:F3} bottom={bottom:F3} floor={floor:F3} speed={body.linearVelocity.magnitude:F3}");
         }
 
         private void OnCollisionEnter(Collision collision)

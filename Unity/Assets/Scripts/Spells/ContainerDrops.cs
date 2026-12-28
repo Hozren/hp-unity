@@ -224,6 +224,17 @@ namespace Hp2.Spells
             }
             var sphere = item.AddComponent<SphereCollider>();
             sphere.radius = model && model.Renderer ? Mathf.Clamp(model.Renderer.bounds.extents.magnitude * .5f, .035f, .22f) : .08f;
+            if (spec.WizardCard && model && model.Renderer)
+            {
+                // A wizard card is a tall, thin mesh whose pivot is not its centre. The generic
+                // half-extent sphere is smaller than the card, so its lower edge rests below the
+                // floor after a chest drop. Centre the collider on the card and cover its height.
+                var bounds = model.Renderer.bounds;
+                sphere.center = item.transform.InverseTransformPoint(bounds.center);
+                // Dropped cards keep their authored pitch/yaw (FreezeRotation), so their world
+                // vertical half-extent is the contact radius that puts the mesh edge on the floor.
+                sphere.radius = Mathf.Max(.035f, bounds.extents.y);
+            }
             sphere.sharedMaterial = DropMaterial;
             // Peeves has no world collision. His projectile target remains a logical HPawn cylinder.
             sphere.enabled = !peeves;

@@ -283,7 +283,7 @@ namespace Hp2.Models
             return support.collider;
         }
 
-        internal void AddPropSupportSurface()
+        internal void AddPropSupportSurface(CharacterController player = null)
         {
             if (!Renderer || !Renderer.sharedMesh) return;
             var node = new GameObject("Support surface");
@@ -294,6 +294,9 @@ namespace Hp2.Models
             support.isTrigger = true;
             support.convex = false;
             node.AddComponent<PropSupportSurface>();
+            // CharacterController treats MeshCollider triggers as movement blockers in this
+            // player. The surface must stay queryable by floor probes but never stop Harry.
+            if (player) Physics.IgnoreCollision(player, support, true);
         }
 
         private void PutOnNpcFloor(Vector3 position, RaycastHit support)

@@ -212,9 +212,13 @@ namespace Hp2.Models
                 bool walkingPawn = !settings.UseAuthoredMeshPivot && settings.IsWalkingPawn(properties);
                 model.SetPlacement(align && !settings.UseAuthoredMeshPivot, halfHeight, prePivot, walkingPawn);
                 bool ordinaryCharacter = propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Characters");
-                if (!ordinaryCharacter && !lessonDisplay && !ectoplasm &&
+                // LightRay, LightRayBig, ChLightRay and SecretLightRays are translucent
+                // light-shaft effects, not furniture. An invisible support volume around
+                // their meshes stops the player at the lit patch in open corridors.
+                bool lightRay = type.Name.IndexOf("LightRay", StringComparison.OrdinalIgnoreCase) >= 0;
+                if (!ordinaryCharacter && !lessonDisplay && !ectoplasm && !lightRay &&
                     propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "HProp"))
-                    model.AddPropSupportSurface();
+                    model.AddPropSupportSurface(player);
                 bool characterControlsPosition =
                     propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Duellist") ||
                     propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Ectoplasma") ||

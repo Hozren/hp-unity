@@ -12,6 +12,8 @@ namespace Hp2.Models
 {
     public sealed class WorldCharacterModels : MonoBehaviour
     {
+        private static readonly bool propSolidProbe =
+            System.Environment.GetEnvironmentVariable("HP2_PROP_SOLID_PROBE") != null;
         private static readonly string[] beanSkinNames = {
             "skBeanBlueSpotTex0", "skJellybeanTex0", "skBeanBlackTex0", "skBeanPurpleTex0",
             "skBeanRedTex0", "skBeanDarkGreenTex0", "skBeanBogieTex0", "skBlueJellyBeanTex0",
@@ -216,9 +218,26 @@ namespace Hp2.Models
                 // light-shaft effects, not furniture. An invisible support volume around
                 // their meshes stops the player at the lit patch in open corridors.
                 bool lightRay = type.Name.IndexOf("LightRay", StringComparison.OrdinalIgnoreCase) >= 0;
-                if (!ordinaryCharacter && !lessonDisplay && !ectoplasm && !lightRay &&
-                    propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "HProp"))
-                    model.AddPropSupportSurface(player);
+                bool hProp = !ordinaryCharacter && !lessonDisplay && !ectoplasm && !lightRay &&
+                    propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "HProp");
+                if (hProp) model.AddPropSupportSurface(player);
+                bool blocksPlayers = properties.BumpBlocksPlayer ?? settings.BumpBlocksPlayer;
+                bool collidesActors = properties.BumpCollides ?? settings.BumpCollides;
+                float solidRadius = properties.HasCollisionRadiusOverride
+                    ? properties.CollisionRadius : settings.CollisionRadius;
+                float solidHalfHeight = properties.HasCollisionHeightOverride
+                    ? properties.CollisionHeight : settings.CollisionHeight;
+                byte solidCollideType = properties.HasCollideTypeOverride
+                    ? properties.CollideType : settings.CollideType;
+                bool solidProp = hProp && blocksPlayers && collidesActors &&
+                    solidRadius > .01f && solidHalfHeight > .01f;
+                if (propSolidProbe && propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "HProp"))
+                    Debug.Log($"PROPSOLID {actor.Name} type={type.Name} solid={solidProp} " +
+                        $"blocks={blocksPlayers} collides={collidesActors} light={lightRay} " +
+                        $"r={solidRadius:F3} h={solidHalfHeight:F3} ct={solidCollideType}");
+                if (solidProp)
+                    AddSolidPropCollider(placement, solidCollideType, solidRadius, solidHalfHeight,
+                        properties.CollisionWidth);
                 bool characterControlsPosition =
                     propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Duellist") ||
                     propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Ectoplasma") ||
@@ -328,6 +347,33 @@ namespace Hp2.Models
                 }
                 return null;
             }
+        }
+
+        private static void AddSolidPropCollider(Transform placement, byte collideType,
+            float radius, float halfHeight, float collisionWidth)
+        {
+            var node = new GameObject("Solid prop collision");
+            node.layer = 2;
+            node.transform.SetParent(placement, false);
+            Vector3 parentScale = placement.lossyScale;
+            float sx = Mathf.Max(.0001f, Mathf.Abs(parentScale.x));
+            float sy = Mathf.Max(.0001f, Mathf.Abs(parentScale.y));
+            float sz = Mathf.Max(.0001f, Mathf.Abs(parentScale.z));
+            if (collideType is 2 or 3)
+            {
+                // BoxCollider dimensions are local, so cancel the placement's draw scale.
+                node.transform.localScale = new Vector3(1f / sx, 1f / sy, 1f / sz);
+                var box = node.AddComponent<BoxCollider>();
+                float width = collisionWidth > .01f ? collisionWidth : radius;
+                box.size = new Vector3(2f * width, 2f * halfHeight, 2f * radius);
+                return;
+            }
+            // MapBlockers' primitive cylinder is radius .5 and height 2. Match the authored
+            // collision cylinder rather than the concave visual mesh of a cauldron.
+            node.transform.localScale = new Vector3(2f * radius / sx, halfHeight / sy, 2f * radius / sz);
+            var cylinder = node.AddComponent<MeshCollider>();
+            cylinder.sharedMesh = MapBlockers.CylinderMesh;
+            cylinder.convex = true;
         }
     }
 }

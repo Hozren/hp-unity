@@ -9,6 +9,13 @@
 - `Campaign.exe` — SHA-256 `0E1B64A3C0EBA3482F4C7B57F36CF8811997C0CE3BBED914C116CB9D4799FC7C`.
 - Сводка всех финальных прогонов: [summary.csv](summary.csv).
 
+> **Актуально (28.12.2026):** описание ниже — историческая проверка сборки
+> `02:48:33`. В сборке `17:51:42` меню паузы, экран настроек, фолиант и
+> полные гербы получили UI-HD-пакет (`realesrgan-x4plus-anime`, 61 PNG) и
+> загрузчик `UiTextureOverrides` — [UiUpscale](../UiUpscale/README.md); экран
+> загрузки — [LoadingScreen](../LoadingScreen/README.md); швы персонажей —
+> [SeamFix](../SeamFix/README.md).
+
 ## Что было не так и что изменено
 
 ### 1. Меню выхода из игры

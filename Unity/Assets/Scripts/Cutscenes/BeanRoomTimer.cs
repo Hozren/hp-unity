@@ -136,6 +136,7 @@ namespace Hp2.Cutscenes
             int index = System.Array.FindIndex(package.Exports, export =>
                 export.Name == name && package.ClassName(export) == "Texture");
             if (index < 0) return null;
+            if (UiTextureOverrides.TryLoad(package, name, out var hd)) return hd;
             var (width, height, blocks) = decoder.ReadDxt5(index + 1);
             var texture = new Texture2D(width, height, TextureFormat.DXT5, false)
             {
@@ -154,6 +155,13 @@ namespace Hp2.Cutscenes
             string name = key.Substring(key.LastIndexOf('.') + 1);
             int index = Array.FindIndex(menu.Exports, e => menu.ClassName(e) == textureClass && e.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
             if (index < 0) return null;
+            // Optional UI-HD overrides (pause menu buttons, badges, plates...).
+            // Luminous fire textures keep their original path.
+            if (!luminous && UiTextureOverrides.TryLoad(menu, name, out var hd))
+            {
+                if (trimPadding) hd = TrimTransparentPadding(hd);
+                return hd;
+            }
             var image = decoder.Read(index + 1, masked);
             if (luminous)
             {
@@ -200,6 +208,38 @@ namespace Hp2.Cutscenes
             image.Width = width;
             image.Height = height;
             image.Rgba = pixels;
+        }
+
+        private static Texture2D TrimTransparentPadding(Texture2D source)
+        {
+            int width = source.width, height = source.height;
+            var pixels = source.GetPixels32();
+            int left = width, top = height, right = -1, bottom = -1;
+            for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
+                {
+                    if (pixels[y * width + x].a == 0) continue;
+                    left = Math.Min(left, x);
+                    right = Math.Max(right, x);
+                    top = Math.Min(top, y);
+                    bottom = Math.Max(bottom, y);
+                }
+            if (right < left || bottom < top) return source;
+            int newWidth = right - left + 1, newHeight = bottom - top + 1;
+            if (newWidth == width && newHeight == height) return source;
+            var trimmed = new Texture2D(newWidth, newHeight, TextureFormat.RGBA32, false)
+            {
+                name = source.name,
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = source.filterMode,
+            };
+            var cropped = new Color32[newWidth * newHeight];
+            for (int y = 0; y < newHeight; y++)
+                Array.Copy(pixels, (top + y) * width + left, cropped, y * newWidth, newWidth);
+            trimmed.SetPixels32(cropped);
+            trimmed.Apply(false, true);
+            Destroy(source);
+            return trimmed;
         }
 
         private void OnDestroy()

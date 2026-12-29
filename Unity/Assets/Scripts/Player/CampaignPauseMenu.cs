@@ -14,8 +14,8 @@ namespace Hp2.Player
     {
         private static CampaignPauseMenu current;
         internal static bool DebugOpen => current && current.debugOpen;
-        internal static bool BlocksDebugInput => current && (current.debugOpen || current.debugClosedFrame == Time.frameCount);
-        internal static bool BlocksGameplayInput => current && (current.open || current.debugOpen || current.toggledFrame == Time.frameCount);
+        internal static bool BlocksDebugInput => MapLoadingScreen.Active || CampaignSaveNotice.Active || WizardCardPickups.Celebrating || (current && (current.debugOpen || current.debugClosedFrame == Time.frameCount));
+        internal static bool BlocksGameplayInput => MapLoadingScreen.Active || CampaignSaveNotice.Active || WizardCardPickups.Celebrating || (current && (current.open || current.debugOpen || current.toggledFrame == Time.frameCount));
 
         private CampaignPlayer owner;
         private bool open;
@@ -95,9 +95,12 @@ namespace Hp2.Player
                 // Per-house crests (small) for the house-points page — the page used to be plain text
                 // with no art at all.
                 crestGryf = crest;
-                crestHuff = Icon("HP2HufflepuffCrestSM");
-                crestRave = Icon("HP2RavenclawCrestSM");
-                crestSlyth = Icon("HP2SlytherinCrestSM");
+                // Use the full 128x128 crests (same resolution as the Gryffindor
+                // icon) for the house-points page; the SM sheets are only 64x64
+                // and were visibly worse on 1080p displays.
+                crestHuff = Icon("HP2HufflepuffCrest");
+                crestRave = Icon("HP2RavenclawCrest");
+                crestSlyth = Icon("HP2SlytherinCrest");
                 map = Icon("HP2Maps");
                 challengeScore = Icon("HP2ChallengeScore");
                 confirmBackground = Tile("HP2confirmload");
@@ -110,6 +113,7 @@ namespace Hp2.Player
         private void Update()
         {
             if (!Input.GetKeyDown(KeyCode.Escape) || owner == null || owner.Active == null) return;
+            if (MapLoadingScreen.Active || CampaignSaveNotice.Active || WizardCardPickups.Celebrating) return;
             if (debugOpen) return;
             if (!open) Open();
             else if (SettingsOpen) owner.FrontEnd.HandlePauseEscape();
@@ -287,8 +291,9 @@ namespace Hp2.Player
         {
             if (!texture) return;
             // The rightmost column and bottom row are padded to 256 pixels in the package.
+            // HD overrides keep the same logical 256x256 tile geometry.
             GUI.DrawTextureWithTexCoords(bounds, texture,
-                new Rect(0f, 1f, bounds.width / texture.width, -bounds.height / texture.height));
+                new Rect(0f, 1f, bounds.width / 256f, -bounds.height / 256f));
         }
 
         private void Main(CampaignState state, float sideSpace, bool interactive = true)
@@ -518,7 +523,7 @@ namespace Hp2.Player
             const float x = 197f, y = 189f;
             const float width = 246f;
             if (confirmBackground)
-                BeanRoomTimer.DrawIcon(new Rect(x, y, confirmBackground.width, confirmBackground.height),
+                BeanRoomTimer.DrawIcon(new Rect(x, y, 256f, 256f),
                     confirmBackground);
             else
                 DrawPanel(new Rect(x, y, width, 150f), null, null, null, false);
@@ -551,7 +556,7 @@ namespace Hp2.Player
             bool hover = hit.Contains(Event.current.mousePosition);
             var texture = hover && confirmButtonHover ? confirmButtonHover : confirmButton;
             if (texture)
-                BeanRoomTimer.DrawIcon(new Rect(hit.x, hit.y, texture.width, texture.height), texture);
+                BeanRoomTimer.DrawIcon(new Rect(hit.x, hit.y, 128f, 128f), texture);
             else
                 DrawPanel(new Rect(hit.x, hit.y, hit.width, hit.height), null, null, null, false);
             confirmButtonStyle.normal.textColor = Color.black;

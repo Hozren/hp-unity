@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Hp2.Actors;
+using Hp2.Cutscenes;
 using Hp2.Models;
 using Hp2.Music;
 using Hp2.Packages;
@@ -25,6 +26,11 @@ namespace Hp2.Spells
         private string spawnId;
         private Action unregister;
         private int lives, serial;
+        private CampaignState campaignState;
+        private string candyKey;
+        private bool candiesRespawn;
+        private long candyReadyTicks;
+        private int hitSpawned;
         private bool pendingHit;
         private string[] pending = Array.Empty<string>();
         private int nextItem;
@@ -40,6 +46,7 @@ namespace Hp2.Spells
             public string[] pending;
             public float remaining;
             public bool visible, pendingHit;
+            public int hitSpawned;
             // Older checkpoints can hold one pending Ecto contact.
             public bool pendingEcto;
         }
@@ -47,7 +54,7 @@ namespace Hp2.Spells
         public string CaptureCheckpoint() => JsonUtility.ToJson(new Snapshot {
             lives = lives, serial = serial, nextItem = nextItem, phase = phase,
             pending = pending, remaining = Mathf.Max(0, due - Time.time), visible = gameObject.activeSelf,
-            pendingHit = pendingHit
+            pendingHit = pendingHit, hitSpawned = hitSpawned
         });
 
         public void RestoreCheckpoint(string json)
@@ -61,14 +68,34 @@ namespace Hp2.Spells
             nextItem = Mathf.Clamp(saved.nextItem, 0, pending.Length);
             phase = saved.phase;
             pendingHit = (saved.pendingHit || saved.pendingEcto) && saved.visible;
+            hitSpawned = Mathf.Max(0, saved.hitSpawned);
             gameObject.SetActive(saved.visible);
             if (pendingHit) return;
+            if (candiesRespawn && campaignState != null)
+            {
+                serial = Math.Max(serial, campaignState.GetCandyGeneration(candyKey));
+                candyReadyTicks = campaignState.GetCandyReadyTicks(candyKey);
+                if (candyReadyTicks > 0)
+                {
+                    if (CandyRegeneration.ReadyAt(candyReadyTicks) <= CandyRegeneration.NowUtc)
+                    {
+                        RestockCandy(false);
+                        return;
+                    }
+                    if (saved.visible && saved.phase == Phase.Idle) lives = 0;
+                }
+                else if (saved.visible && saved.phase == Phase.Idle && lives <= 0)
+                {
+                    // Older saves recorded an exhausted spawner without a respawn schedule.
+                    StartCandyCooldown();
+                }
+            }
             if (phase != Phase.Idle && saved.visible)
             {
                 due = Time.time + saved.remaining;
                 StartCoroutine(ResumeOpening());
             }
-            else model?.SetIdle(lives > 0 ? spec.Start : spec.End);
+            else model?.SetIdle(HasAvailableHit ? spec.Start : spec.End);
         }
 
         private IEnumerator ResumeOpening()
@@ -79,7 +106,7 @@ namespace Hp2.Spells
             {
                 if (phase == Phase.Ejecting && !model.IsPlayingSequence(spec.Opening))
                     model.ApplyPlacedAnimation(spec.Opening, false, 0f, 1f);
-                else if (phase == Phase.Opening || (phase == Phase.Closing && lives > 0))
+                else if (phase == Phase.Opening || (phase == Phase.Closing && HasAvailableHit))
                     RestoreTimedPose(phase == Phase.Opening ? spec.Opening : spec.Closing, phase == Phase.Opening);
             }
             yield return ContinueOpening();
@@ -96,7 +123,7 @@ namespace Hp2.Spells
         }
 
         internal static void Install(UnrealPackage map, Transform root, SpellInteraction spells, ContainerDrops drops,
-            MapLightSettings settings, string stateAtLoad, Func<string, bool> dispatch)
+            MapLightSettings settings, string stateAtLoad, CampaignState state, Func<string, bool> dispatch)
         {
             foreach (var actor in LevelActors.InLevel(map))
             {
@@ -112,7 +139,10 @@ namespace Hp2.Spells
                     placed.SetParent(root, false);
                     placed.SetPositionAndRotation(data.Position, data.Rotation);
                 }
-                var spawner = Attach(placed, drops, data, dispatch, actor.Name);
+                bool respawn = string.Equals(map.ClassName(actor), "Knightspawn", StringComparison.OrdinalIgnoreCase) &&
+                    HasOnlyBeanOutputs(data);
+                string mapName = System.IO.Path.GetFileNameWithoutExtension(map.Path);
+                var spawner = Attach(placed, drops, data, dispatch, actor.Name, mapName, state, respawn);
                 spawner.unregister = spells.RegisterSpawner(actor.Name, data, spawner);
             }
         }
@@ -121,15 +151,28 @@ namespace Hp2.Spells
             ActorProperties data, Func<string, bool> dispatch, string id)
         {
             if (!HasOutput(data)) return;
-            var spawner = Attach(host, drops, data, dispatch, id);
+            var spawner = Attach(host, drops, data, dispatch, id, null, null, false);
             spawner.unregister = spells.RegisterSpawner(host.name, data, spawner);
         }
 
         private static bool HasOutput(ActorProperties data) => data.Spawner != null &&
             !string.IsNullOrEmpty(data.Spawner.Classes[0]) && !data.Spawner.Classes[0].Equals("None", StringComparison.OrdinalIgnoreCase);
 
+        private static bool HasOnlyBeanOutputs(ActorProperties data)
+        {
+            if (data?.Spawner == null) return false;
+            bool any = false;
+            foreach (string type in data.Spawner.Classes)
+            {
+                if (string.IsNullOrEmpty(type) || type.Equals("None", StringComparison.OrdinalIgnoreCase)) break;
+                if (!MapBeanPickups.IsBean(type)) return false;
+                any = true;
+            }
+            return any;
+        }
+
         private static GenericSpellSpawner Attach(Transform host, ContainerDrops drops, ActorProperties properties,
-            Func<string, bool> dispatch, string id)
+            Func<string, bool> dispatch, string id, string mapName, CampaignState state, bool candiesRespawn)
         {
             var spawner = host.gameObject.AddComponent<GenericSpellSpawner>();
             spawner.properties = properties;
@@ -143,13 +186,29 @@ namespace Hp2.Spells
             spawner.audioSource.spatialBlend = 1;
             spawner.dispatch = dispatch;
             spawner.spawnId = id;
-            spawner.model?.SetIdle(spawner.lives > 0 ? spec.Start : spec.End);
+            spawner.campaignState = state;
+            spawner.candiesRespawn = candiesRespawn;
+            if (candiesRespawn && state != null)
+            {
+                spawner.candyKey = CandyRegeneration.Key(mapName, id);
+                spawner.serial = state.GetCandyGeneration(spawner.candyKey);
+                spawner.candyReadyTicks = state.GetCandyReadyTicks(spawner.candyKey);
+                // Update/RestoreCheckpoint handles an expired schedule after a saved
+                // world snapshot has been applied.
+                if (spawner.candyReadyTicks > 0) spawner.lives = 0;
+            }
+            spawner.model?.SetIdle(spawner.HasAvailableHit ? spec.Start : spec.End);
             return spawner;
         }
 
+        private bool HasBonusAttempt =>
+            candiesRespawn && campaignState != null && campaignState.KnightAttempts > 0;
+
+        private bool HasAvailableHit => lives > 0 || HasBonusAttempt;
+
         // GotoState only schedules Begin; the original clears vulnerability when Begin executes.
         internal byte VulnerableSpell =>
-            phase == Phase.Idle && lives > 0 ? properties.VulnerableToSpell : (byte)0;
+            phase == Phase.Idle && HasAvailableHit ? properties.VulnerableToSpell : (byte)0;
 
         internal bool EctoContact(Ray ray, float radius, float halfHeight, float limit, out float distance)
         {
@@ -159,11 +218,16 @@ namespace Hp2.Spells
                     properties.CollisionHeight + halfHeight, limit, out distance);
         }
 
-        internal void ReceiveEcto() => QueueHit();
+        internal void ReceiveEcto()
+        {
+            if (candiesRespawn && !HasAvailableHit) return;
+            QueueHit();
+        }
 
         internal bool ReceiveSpell(byte spell)
         {
             if (!isActiveAndEnabled || spell is not (1 or 4 or 13 or 19 or 20 or 21 or 22)) return false;
+            if (candiesRespawn && !HasAvailableHit) return false;
             QueueHit();
             return true;
         }
@@ -180,10 +244,25 @@ namespace Hp2.Spells
 
         private void Update()
         {
+            if (candiesRespawn && phase == Phase.Idle)
+            {
+                if (lives <= 0 && candyReadyTicks > 0 &&
+                    CandyRegeneration.ReadyAt(candyReadyTicks) <= CandyRegeneration.NowUtc)
+                    RestockCandy(true);
+                if (lives <= 0 && !HasBonusAttempt && candyReadyTicks <= 0)
+                {
+                    model?.SetIdle(spec.End);
+                    StartCandyCooldown();
+                }
+            }
             if (!pendingHit) return;
             pendingHit = false;
-            if (lives > 0) lives--;
-            pending = PlanItems();
+            if (candiesRespawn && campaignState != null && campaignState.TakeKnightAttempt())
+                Debug.Log($"Knight {spawnId} used shared attempt, remaining={campaignState.KnightAttempts}, baseLives={lives}");
+            else if (lives > 0) lives--;
+            else return;
+            pending = EnsureCandy(PlanItems());
+            hitSpawned = 0;
             nextItem = 0;
             phase = Phase.FinishingPreviousAnimation;
             // The original Begin calls FinishAnim before starting an opening, including on re-entry.
@@ -213,6 +292,11 @@ namespace Hp2.Spells
                 for (int i = 0; classes > 0 && i < count; i++) items.Add(spec.Classes[Random.Range(0, classes)]);
             }
             return items.ToArray();
+        }
+
+        private string[] EnsureCandy(string[] items)
+        {
+            return candiesRespawn ? KnightCandyRules.EnsureAtLeastOneCandy(items, MapBeanPickups.IsBean) : items;
         }
 
         private IEnumerator ContinueOpening()
@@ -245,14 +329,22 @@ namespace Hp2.Spells
                 while (nextItem < pending.Length)
                 {
                     while (Time.time < due) yield return null;
-                    Spawn(pending[nextItem++]);
+                    if (Spawn(pending[nextItem++])) hitSpawned++;
                     due = Time.time + spec.Delay;
                     if (nextItem < pending.Length && spec.Delay <= 0f) yield return null;
+                }
+                if (candiesRespawn && KnightCandyRules.NeedsFallback(hitSpawned))
+                {
+                    campaignState?.AddBeans(1);
+                    if (campaignState != null)
+                        Hp2.Preview.PickupBanner.Current?.Show(Hp2.Preview.PickupBanner.Kind.Beans,
+                            campaignState.BeanCount);
+                    Debug.Log($"Knight {spawnId} hit produced no physical bean; guaranteed +1 bean, total={campaignState?.BeanCount}");
                 }
                 PlaySound(spec.SpawnSound, "spawning", detached: lives <= 0 && spec.DestroyOnEnd);
                 phase = Phase.Closing;
                 due = Time.time;
-                if (lives > 0)
+                if (HasAvailableHit)
                 {
                     if (!string.IsNullOrEmpty(spec.Closing) && spec.Closing != "None")
                         PlaySound(spec.ClosingSound, "closing");
@@ -265,9 +357,31 @@ namespace Hp2.Spells
                 }
             }
             while (Time.time < due) yield return null;
-            model?.SetIdle(lives > 0 ? spec.Start : spec.End);
+            model?.SetIdle(HasAvailableHit ? spec.Start : spec.End);
             phase = Phase.Idle;
-            if (lives <= 0 && spec.DestroyOnEnd) gameObject.SetActive(false);
+            if (!HasAvailableHit && candiesRespawn) StartCandyCooldown();
+            if (lives <= 0 && spec.DestroyOnEnd && !candiesRespawn) gameObject.SetActive(false);
+        }
+
+        private void StartCandyCooldown()
+        {
+            if (!candiesRespawn || campaignState == null || string.IsNullOrEmpty(candyKey)) return;
+            candyReadyTicks = CandyRegeneration.Ticks(
+                CandyRegeneration.NowUtc.AddSeconds(CandyRegeneration.CooldownSeconds));
+            campaignState.SetCandyReadyTicks(candyKey, candyReadyTicks);
+            Debug.Log($"Candy cooldown knight {spawnId} serial={serial} seconds={CandyRegeneration.CooldownSeconds}");
+        }
+
+        private void RestockCandy(bool play)
+        {
+            candyReadyTicks = 0;
+            campaignState?.SetCandyReadyTicks(candyKey, 0);
+            lives = spec.Lives;
+            pendingHit = false;
+            phase = Phase.Idle;
+            gameObject.SetActive(true);
+            model?.SetIdle(spec.Start);
+            if (play) Debug.Log($"Candy restock knight {spawnId} serial={serial} lives={lives}");
         }
 
         private Vector3 OutputOrigin()
@@ -305,14 +419,32 @@ namespace Hp2.Spells
                 Debug.Log($"GenericSpawner FX {spawnId} {cue} {name} origin={effect.position.ToString("F3")} time={Time.time:F3} frame={Time.frameCount} forward={effect.forward.ToString("F3")}");
         }
 
-        private void Spawn(string type)
+        private bool Spawn(string type)
         {
-            if (string.IsNullOrEmpty(type) || type == "None") return;
+            if (string.IsNullOrEmpty(type) || type == "None") return false;
             Vector3 origin = OutputOrigin();
-            string id = spawnId + "/" + serial++;
+            bool bean = MapBeanPickups.IsBean(type);
+            string id;
+            if (bean && candiesRespawn)
+            {
+                Func<string, bool> collected = null;
+                if (MapBeanPickups.Current != null) collected = MapBeanPickups.Current.Collected;
+                if (!KnightCandyRules.TryNextAvailableId(spawnId, serial, collected, out id, out serial))
+                {
+                    if (campaignState != null) campaignState.SetCandyGeneration(candyKey, serial);
+                    return false;
+                }
+                if (campaignState != null) campaignState.SetCandyGeneration(candyKey, serial);
+            }
+            else
+            {
+                id = spawnId + "/" + serial++;
+                if (candiesRespawn && campaignState != null)
+                    campaignState.SetCandyGeneration(candyKey, serial);
+            }
             var body = drops.Spawn(type, id, origin, transform.rotation, false, out _,
                 sourcePosition: transform.position);
-            if (!body) return;
+            if (!body) return false;
             Vector3 front = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
             Vector3 horizontal = front.sqrMagnitude > 0f
                 ? Quaternion.AngleAxis(Random.Range(-45.57f, 45.57f), Vector3.up) * front
@@ -322,6 +454,7 @@ namespace Hp2.Spells
                     (horizontal * Random.Range(50f,100f) + Vector3.up * Random.Range(100f,200f)) * .0254f;
             PlayEffect(ReleaseEffects[Random.Range(0, ReleaseEffects.Length)], origin, id);
             sounds?.PlayAt(audioSource, "Magic_sfx.spawn_bean0" + Random.Range(1, 4));
+            return true;
         }
     }
 }

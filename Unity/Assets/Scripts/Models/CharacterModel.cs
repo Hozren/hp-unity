@@ -975,6 +975,7 @@ namespace Hp2.Models
                 var tris = faces[f.Material];
                 tris.Add(f.A); tris.Add(f.B); tris.Add(f.C);
             }
+            var extraWeights = SnapeHair.Append(assetName, m, ref vertices, ref uv, faces);
             var mesh = new Mesh { name=assetName };
             asset.Mesh = mesh;
             if (vertices.Length > 65535) mesh.indexFormat = IndexFormat.UInt32;
@@ -983,15 +984,49 @@ namespace Hp2.Models
             mesh.bindposes = bind;
             mesh.subMeshCount = faces.Length;
             for (int i=0; i<faces.Length; i++) mesh.SetTriangles(faces[i],i,false);
-            mesh.RecalculateNormals();
+            SetSeamAwareNormals(mesh, vertices);
             mesh.RecalculateBounds();
-            AssignWeights(mesh,m);
+            AssignWeights(mesh,m,extraWeights);
             var palette = asset.Materials.Materials;
             asset.Slots = new Material[slots.Length];
             for(int i=0; i<slots.Length; i++) asset.Slots[i]=palette[slots[i]];
         }
 
-        private static void AssignWeights(Mesh mesh, SkeletalModel model)
+        // UV seams in the source meshes are represented by coincident points with
+        // separate wedge indices (e.g. the two halves of the student cardigan meet
+        // at the centre front). RecalculateNormals treats those as hard edges and
+        // leaves a bright/dark seam down the chest. Average normals across coincident
+        // points when the difference is below 60 degrees, so smooth cloth seams are
+        // welded while genuinely sharp edges (armour, hard folds) stay sharp.
+        private static void SetSeamAwareNormals(Mesh mesh, Vector3[] vertices)
+        {
+            mesh.RecalculateNormals();
+            var normals = mesh.normals;
+            var sums = new Dictionary<(int, int, int), Vector3>();
+            var keys = new (int, int, int)[vertices.Length];
+            for (int i = 0; i < vertices.Length; i++)
+            {
+                var v = vertices[i];
+                var key = (Mathf.RoundToInt(v.x * 10000f), Mathf.RoundToInt(v.y * 10000f), Mathf.RoundToInt(v.z * 10000f));
+                keys[i] = key;
+                sums.TryGetValue(key, out var sum);
+                sums[key] = sum + normals[i];
+            }
+            for (int i = 0; i < vertices.Length; i++)
+            {
+                var normal = normals[i];
+                if (normal.sqrMagnitude < 1e-12f) continue;
+                var averaged = sums[keys[i]];
+                if (averaged.sqrMagnitude < 1e-12f) continue;
+                averaged.Normalize();
+                // 60 degrees: smooth cloth/cardigan seams, keep hard edges sharp.
+                if (Vector3.Dot(normal.normalized, averaged) >= 0.5f)
+                    normals[i] = averaged;
+            }
+            mesh.normals = normals;
+        }
+
+        private static void AssignWeights(Mesh mesh, SkeletalModel model, List<BoneWeight1> extraWeights = null)
         {
             var byPoint = new List<BoneWeight1>[model.Points.Length];
             for (int b=0; b<model.Bones.Length; b++)
@@ -1017,13 +1052,22 @@ namespace Hp2.Models
                     var item=list[i]; item.weight/=sum; list[i]=item;
                 }
             }
-            var weights = new List<BoneWeight1>(model.Wedges.Length);
-            var count = new byte[model.Wedges.Length];
-            for (int i=0; i<count.Length; i++)
+            int extraCount = extraWeights?.Count ?? 0;
+            var weights = new List<BoneWeight1>(model.Wedges.Length + extraCount);
+            var count = new byte[model.Wedges.Length + extraCount];
+            for (int i=0; i<model.Wedges.Length; i++)
             {
                 var group = byPoint[model.Wedges[i].Point];
                 if (group == null) { count[i]=1; weights.Add(new BoneWeight1 { boneIndex=0, weight=1f }); }
                 else { count[i]=checked((byte)group.Count); weights.AddRange(group); }
+            }
+            if (extraCount > 0)
+            {
+                for (int i = 0; i < extraCount; i++)
+                {
+                    count[model.Wedges.Length + i] = 1;
+                    weights.Add(extraWeights[i]);
+                }
             }
             using (var counts=new NativeArray<byte>(count,Allocator.Temp))
             using (var values=new NativeArray<BoneWeight1>(weights.ToArray(),Allocator.Temp))

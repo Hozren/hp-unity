@@ -1,0 +1,7 @@
+trigger ChangeLevelGStaircase
+waitloading
+shot loading-screen
+waitmap Grandstaircase_hub 20
+wait 0.5
+shot after-loading
+stop

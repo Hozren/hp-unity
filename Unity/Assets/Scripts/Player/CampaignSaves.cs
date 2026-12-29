@@ -31,6 +31,8 @@ namespace Hp2.Player
             public int boomslangSkins, bicornHorns, wiggenBark, flobberMucus, wiggenwellPotions;
             public int[] housePoints;
             public Hp2.Cutscenes.CampaignState.ChallengeRecord[] challenges;
+            public CampaignState.CandySource[] candies;
+            public int knightAttempts;
         }
 
         private static string SlotPath(int slot)
@@ -186,6 +188,32 @@ namespace Hp2.Player
             return map;
         }
 
+        internal static IEnumerator LoadWork(int slot, Action<MapPreview> loaded)
+        {
+            string path = SlotPath(slot);
+            var saved = Read(path);
+            MapPreview map = null;
+            bool success = false;
+            try
+            {
+                map = MapPreview.PrepareOpen(UnrealPackage.Open(saved.mapPath), out var load, true, saved.state,
+                    saved.spells, saved.objective, saved.pickedBeans, saved.previousLevel, saved.wizardCards,
+                    state => RestoreStats(state, saved), saved.selectedStart);
+                yield return load;
+                map.RestoreBook(saved.currentState, saved.world);
+                var session = Sessions.GetOrCreateValue(map);
+                session.Last = saved;
+                session.Entry = saved;
+                session.Path = path;
+                loaded(map);
+                success = true;
+            }
+            finally
+            {
+                if (!success && map) UnityEngine.Object.Destroy(map.gameObject);
+            }
+        }
+
         internal static bool Respawn(MapPreview map, int minimumHealth = 0)
         {
             if (!Sessions.TryGetValue(map, out var session) || session.Last == null) return false;
@@ -250,6 +278,8 @@ namespace Hp2.Player
             state.RestoreVendors(c.vendors);
             state.RestoreChallenges(c.challenges);
             state.RestoreHousePoints(c.housePoints);
+            state.RestoreCandies(c.candies);
+            state.RestoreKnightAttempts(c.knightAttempts);
         }
 
         private static Checkpoint Capture(MapPreview map, MapBookSnapshot world) =>
@@ -258,7 +288,8 @@ namespace Hp2.Player
                 boomslangSkins = map.State.BoomslangSkins, bicornHorns = map.State.BicornHorns, ingredientPickups = map.State.IngredientPickups, healthPickups = map.State.HealthPickups, wiggenBark = map.State.WiggenBark, flobberMucus = map.State.FlobberMucus,
                 wiggenwellPotions = map.State.WiggenwellPotions, challenges = map.State.ChallengeRecords,
                 wizardCards = map.State.CaptureWizardCardOrder(), housePoints = map.State.HousePoints,
-                previousLevel = map.PreviousLevelAtLoad, selectedStart = map.SelectedStartAtLoad, vendors = map.State.CaptureVendors() };
+                previousLevel = map.PreviousLevelAtLoad, selectedStart = map.SelectedStartAtLoad, vendors = map.State.CaptureVendors(),
+                candies = map.State.CaptureCandies(), knightAttempts = map.State.KnightAttempts };
 
         private static bool Write(Checkpoint checkpoint, string path, Camera camera)
         {

@@ -16,6 +16,9 @@
 [PortraitUpscale](PortraitUpscale/README.md),
 [PortraitCropFix](PortraitCropFix/README.md),
 [PortraitLighting](PortraitLighting/README.md).
+Текущий отчёт по возврату конфет из сундуков и рыцарей по кулдауну, награде
+за переход `GState` (конфета и общая попытка удара по рыцарям):
+[CandyRespawn](CandyRespawn/README.md).
 Текущий отчёт по исправлению подъёма на уступ и лестницы в `Grounds_hub`:
 [MountSettle](MountSettle/README.md).
 Текущий отчёт по спуску по лестницам и прыжку на бегу: [StairsTraversal](StairsTraversal/README.md).
@@ -25,6 +28,7 @@
 Текущий отчёт по HD-иконкам HUD: [HudIcons](HudIcons/README.md).
 Текущий отчёт по восстановлению оригинального экрана загрузки: [LoadingScreen](LoadingScreen/README.md).
 Текущий отчёт по HD-апскейлу школьных досок и разным меловым сюжетам: [BlackboardHD](BlackboardHD/README.md).
+Текущий отчёт по HD-заглушкам пустых карточек фолианта и причине «острых краёв»: [FolioHD](FolioHD/README.md).
 Текущий отчёт по анимированным экранам загрузки и генератору роликов для всех заклинаний: [LoadingClips](LoadingClips/README.md).
 Текущий отчёт по полосе прогресса загрузки для Windows и WebGL: [LoadingProgress](LoadingProgress/README.md).
 Текущий отчёт по индикации сохранения на книге и звуку/анимации подбора карточки: [SaveCardNotice](SaveCardNotice/README.md).
@@ -32,6 +36,7 @@
 Исторический прототип одного Alohomora-ролика: [LoadingClip](LoadingClip/README.md).
 Инвентаризация локализаций оригинала: [LocalizationInventory](LocalizationInventory/README.md).
 Анализ enhanced-текстур из HP2 Extended Mod: [EnhancedTextureAnalysis](EnhancedTextureAnalysis/README.md).
+Текстуры сундуков и котлов, HD-апскейл ×4: [ChestAndCauldronTextures](ChestAndCauldronTextures/README.md).
 
 ## Повторяемый прогон
 

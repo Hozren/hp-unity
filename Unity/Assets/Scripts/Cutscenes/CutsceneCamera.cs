@@ -336,6 +336,7 @@ namespace Hp2.Cutscenes
                 rig.transform.SetParent(transform, false);
                 rig.SetActive(false);
                 shot = rig.AddComponent<Camera>();
+                Hp2.Rendering.Hp2PostEffect.Ensure(shot);
                 shotListener = rig.AddComponent<AudioListener>();
             }
             shot.CopyFrom(gameplay);

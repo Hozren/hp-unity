@@ -44,6 +44,12 @@ namespace Hp2.Spells
         private int nextDrop;
         private float nextDropAt;
         private string[] contents;
+        private CampaignState campaignState;
+        private string candyKey;
+        private int candyCycle;
+        private long candyReadyTicks;
+        private byte initialVulnerability;
+        private bool candyRespawn;
         private float recoveryDue;
         private int recoveryStep;
         private Hp2.Preview.MapSavePoints health;
@@ -181,6 +187,8 @@ namespace Hp2.Spells
             nextDrop = saved.nextDrop;
             nextDropAt = Time.time + saved.nextDropWait;
             contents = saved.hasContents ? saved.contents : null;
+            if (reaction == Reaction.Chest && candyRespawn)
+                RestoreCandyState(saved.opened, saved.openingContainer, saved.dispensing);
             gameObject.SetActive(saved.active);
             snailTrail?.Restore(saved.snailTrail, saved.active && !moving && !staysFlipped && recoveryStep == 0);
             if (!saved.active) return;
@@ -225,11 +233,12 @@ namespace Hp2.Spells
             CampaignState state, MapMoverAttachments moverAttachments)
         {
             var settings = new MapLightSettings(map);
+            string mapName = System.IO.Path.GetFileNameWithoutExtension(map.Path);
             var pickups = MapBeanPickups.Install(map, root, state, settings, stateAtLoad, dispatch);
             var cards = WizardCardPickups.Install(map, root, state, settings, stateAtLoad, dispatch);
             var drops = new ContainerDrops(map, root, pickups, cards, state, stateAtLoad, dispatch);
             TriggeredItemSpawns.Install(map, root, drops, settings, stateAtLoad);
-            GenericSpellSpawner.Install(map, root, spells, drops, settings, stateAtLoad, dispatch);
+            GenericSpellSpawner.Install(map, root, spells, drops, settings, stateAtLoad, state, dispatch);
             PeevesEncounter.Install(map, root, spells, settings, stateAtLoad, dispatch);
             EctoplasmTargets.Install(map, root, spells, settings, stateAtLoad, dispatch, dispatchWithoutInstigator);
             var ectoplasm = root.GetComponentsInChildren<EctoplasmTargets>(true);
@@ -273,6 +282,17 @@ namespace Hp2.Spells
                 obj.drops = drops;
                 obj.data = data;
                 obj.reaction = type;
+                obj.initialVulnerability = data.VulnerableToSpell;
+                obj.campaignState = state;
+                if (type == Reaction.Chest)
+                {
+                    obj.candyRespawn = ContainerDrops.CanYieldBeans(data, true);
+                    if (obj.candyRespawn)
+                    {
+                        obj.candyKey = CandyRegeneration.Key(mapName, actor.Name);
+                        obj.InitializeCandy();
+                    }
+                }
                 if (type == Reaction.Snail)
                 {
                     obj.snailEctoplasm = ectoplasm;
@@ -380,6 +400,13 @@ namespace Hp2.Spells
 
         private void Update()
         {
+            if (reaction == Reaction.Chest)
+            {
+                if (candyRespawn && candyReadyTicks > 0 && !openingContainer && !dispensing &&
+                    CandyRegeneration.ReadyAt(candyReadyTicks) <= CandyRegeneration.NowUtc)
+                    RestockCandy(true);
+                return;
+            }
             if (player == null && Hp2.Preview.MapSavePoints.Current != null)
                 player = Hp2.Preview.MapSavePoints.Current.Player;
             if (health == null) health = Hp2.Preview.MapSavePoints.Current;
@@ -566,6 +593,7 @@ namespace Hp2.Spells
                 case Reaction.Chest:
                 case Reaction.Cauldron:
                     bool chest = reaction == Reaction.Chest;
+                    if (chest && (data.Opened || openingContainer || dispensing)) break;
                     openingContainer = true;
                     data.Opened = true;
                     data.VulnerableToSpell = 0;
@@ -672,16 +700,77 @@ namespace Hp2.Spells
 
         private IEnumerator Empty(bool chest)
         {
-            contents ??= drops.PlanContents(data, chest);
+            contents ??= drops.PlanContents(data, chest, chest && candyCycle > 0);
             yield return drops.Eject(transform, data, chest, ContainerSound, contents, nextDrop,
                 Mathf.Max(0f, nextDropAt - Time.time), (index, interval) =>
                 {
                     nextDrop = index;
                     nextDropAt = Time.time + interval;
-                });
+                }, chest ? candyCycle : 0, chest && candyCycle > 0);
             dispensing = false;
             contents = null;
             model.SetIdle(chest ? "End" : "tipped");
+            if (chest && candyRespawn) StartCandyCooldown();
+        }
+
+        private void InitializeCandy()
+        {
+            candyCycle = campaignState?.GetCandyGeneration(candyKey) ?? 0;
+            candyReadyTicks = campaignState?.GetCandyReadyTicks(candyKey) ?? 0;
+            if (candyReadyTicks > 0)
+            {
+                // Leave the expiry to Update/RestoreCandyState. A saved world snapshot
+                // is applied after Install and still describes the depleted chest.
+                data.Opened = true;
+                data.VulnerableToSpell = 0;
+            }
+        }
+
+        private void RestoreCandyState(bool opened, bool opening, bool dispensingNow)
+        {
+            candyCycle = campaignState?.GetCandyGeneration(candyKey) ?? 0;
+            candyReadyTicks = campaignState?.GetCandyReadyTicks(candyKey) ?? 0;
+            if (candyReadyTicks > 0)
+            {
+                if (CandyRegeneration.ReadyAt(candyReadyTicks) <= CandyRegeneration.NowUtc)
+                    RestockCandy(false);
+                else if (!opening && !dispensingNow)
+                {
+                    data.Opened = true;
+                    data.VulnerableToSpell = 0;
+                }
+            }
+            else if (opened && !opening && !dispensingNow)
+            {
+                // Older saves recorded an opened chest but had no respawn schedule.
+                StartCandyCooldown();
+            }
+        }
+
+        private void StartCandyCooldown()
+        {
+            if (!candyRespawn || campaignState == null || string.IsNullOrEmpty(candyKey)) return;
+            candyReadyTicks = CandyRegeneration.Ticks(
+                CandyRegeneration.NowUtc.AddSeconds(CandyRegeneration.CooldownSeconds));
+            campaignState.SetCandyReadyTicks(candyKey, candyReadyTicks);
+            Debug.Log($"Candy cooldown chest {name} cycle={candyCycle} seconds={CandyRegeneration.CooldownSeconds}");
+        }
+
+        private void RestockCandy(bool play)
+        {
+            candyReadyTicks = 0;
+            candyCycle++;
+            campaignState?.SetCandyGeneration(candyKey, candyCycle);
+            campaignState?.SetCandyReadyTicks(candyKey, 0);
+            data.Opened = false;
+            data.VulnerableToSpell = initialVulnerability;
+            openingContainer = false;
+            dispensing = false;
+            contents = null;
+            nextDrop = 0;
+            nextDropAt = 0f;
+            model?.SetIdle("Start");
+            if (play) Debug.Log($"Candy restock chest {name} cycle={candyCycle}");
         }
 
         private void Restart(IEnumerator next)

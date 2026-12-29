@@ -33,6 +33,16 @@ namespace Hp2.Preview
         private bool holdsMovement, scriptRequested;
         private Vector3 standingPosition;
         private MapBeanPickups pickups;
+        private MapParticleEffects effects;
+        private Transform cauldronFx;
+        private AudioSource bubbling;
+        private bool mixedFx;
+        // CauldronMixing.SetCauldronFX: attachedParticleOffset[0] = (0, 0, 25 UU),
+        // attachedParticleClass[0] = Cauldron_Neutral / Cauldron_Mixed.
+        private const float SmokeHeight = 25f * .0254f;
+        private const float BubblingRadius = 16f * 32f * .0254f;
+        private static readonly Quaternion SmokeRotation =
+            Quaternion.Euler(-16323f * 360f / 65536f, 0f, 0f);
 
         internal static void Install(UnrealPackage package, Transform root, CampaignState state, Func<string, bool> send)
         {
@@ -58,7 +68,63 @@ namespace Hp2.Preview
                 pot.mapFloor = floor;
                 pot.sounds = root.GetComponent<MapSoundEffects>();
                 pot.pickups = root.GetComponent<MapBeanPickups>();
+                pot.effects = root.GetComponent<MapParticleEffects>() ??
+                    root.GetComponentInParent<MapParticleEffects>();
+                pot.SetCauldronFx(false);
             }
+        }
+
+        // CauldronMixing starts in Idle with Cauldron_Neutral. During Mixing it
+        // switches to Cauldron_Mixed and back to Neutral after the 4.5s hold.
+        // The Neutral particle actor also owns the bubbling ambient sound.
+        private void SetCauldronFx(bool mixed)
+        {
+            if (cauldronFx) Destroy(cauldronFx.gameObject);
+            cauldronFx = null;
+            mixedFx = mixed;
+            if (effects)
+            {
+                string key = mixed ? "Cauldron_Mixed" : "Cauldron_Neutral";
+                cauldronFx = effects.CreateEmitter(key, transform, Vector3.up * SmokeHeight, true);
+                if (cauldronFx)
+                {
+                    cauldronFx.localPosition = Vector3.up * SmokeHeight;
+                    cauldronFx.rotation = SmokeRotation;
+                    var emitter = cauldronFx.GetComponent<OriginalParticleEmitter>();
+                    if (emitter) emitter.SetContinuous();
+                }
+                else Debug.LogWarning($"Cauldron FX emitter missing: {key}");
+            }
+            if (bubbling) bubbling.Stop();
+            if (!mixed) StartBubbling();
+            Debug.Log($"Cauldron FX {name}: {(mixed ? "Cauldron_Mixed" : "Cauldron_Neutral")}");
+        }
+
+        private void StartBubbling()
+        {
+            if (mixedFx || !sounds || !isActiveAndEnabled) return;
+            if (!bubbling) bubbling = MapSoundEffects.CreateActorSoundSource(gameObject, BubblingRadius);
+            if (bubbling.isPlaying) return;
+            bool played = sounds.PlayControlled(bubbling, "Exec_demo_level_SFX.cauldron_bubbling",
+                224f / 255f, 90f / 64f, true, 1f, BubblingRadius);
+            Debug.Log($"Cauldron bubbling {name} played={played}");
+        }
+
+        private void OnEnable()
+        {
+            if (effects && !cauldronFx) SetCauldronFx(mixedFx);
+            else if (!mixedFx) StartBubbling();
+        }
+
+        private void OnDisable()
+        {
+            StopAllCoroutines();
+            if (source) source.Stop();
+            if (bubbling) bubbling.Stop();
+            if (cauldronFx) Destroy(cauldronFx.gameObject);
+            cauldronFx = null;
+            ReleaseMovement();
+            busy = inside = scriptRequested = false;
         }
 
         internal bool Configure(string actor, bool enable)
@@ -232,12 +298,14 @@ namespace Hp2.Preview
                             PickupBanner.Kind.Potion, flightTime: .5f);
                     yield return new WaitForSeconds(.25f);
                 }
+                SetCauldronFx(true);
                 yield return new WaitForSeconds(.3f);
                 source.Stop();
                 sounds?.PlayAt(source, "Magic_sfx.Potion_complete");
                 ReleaseMovement(restOnFloor: true);
                 Debug.Log("Wiggenwell mixed at " + name + ": " + state.WiggenwellPotions);
                 yield return new WaitForSeconds(4.5f);
+                SetCauldronFx(false);
             }
             finally
             {
@@ -275,12 +343,5 @@ namespace Hp2.Preview
             if (potionIcon) Destroy(potionIcon);
         }
 
-        private void OnDisable()
-        {
-            StopAllCoroutines();
-            if (source) source.Stop();
-            ReleaseMovement();
-            busy = inside = scriptRequested = false;
-        }
     }
 }

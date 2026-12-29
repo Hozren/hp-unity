@@ -310,6 +310,10 @@ namespace Hp2.Preview
 
         internal void Shutdown() { remaining=0; }
 
+        // bSteadyState emitters keep emitting while live particles are capped by
+        // ParticlesMax. The finite remaining counter is for one-shot spawns.
+        internal void SetContinuous() { remaining = -1; }
+
         internal void SetEmission(bool value)
         {
             if (value && !emitting) credit = 0f;

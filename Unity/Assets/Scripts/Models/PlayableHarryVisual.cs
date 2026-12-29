@@ -37,6 +37,7 @@ namespace Hp2.Models
         private CharacterModel potionBottle;
         private float timeInAir;
         private bool groundedLast, landing, airborne;
+        private bool celebrating;
         private float postMountLocomotionTween;
         internal const float MountSettleTween = .1f;
 
@@ -45,6 +46,7 @@ namespace Hp2.Models
         internal bool DrinkingPotion => model && model.GetComponent<Hp2.Models.CutsceneBoneAnimation>() is { } channels &&
             channels.HasOwnedChannel(PotionAnimationBone, PotionAnimation);
         public string ActiveMotion => current.HasValue ? names[(int)current.Value] : null;
+        internal bool Celebrating => celebrating;
         internal bool GroundedWandIdle => gameplay && !usingSword && !dueling && groundedLast &&
             current == Motion.Idle && model && model.isActiveAndEnabled && model.IsLoopingSequence(names[(int)Motion.Idle]);
 
@@ -229,6 +231,7 @@ namespace Hp2.Models
             bool ectoplasmJump, float delta)
         {
             if(!model) return;
+            if (celebrating) return;
             float locomotionTween = postMountLocomotionTween;
             postMountLocomotionTween = 0f;
             model.SetSurfaceContact(grounded && !jumped);
@@ -313,6 +316,23 @@ namespace Hp2.Models
             landing = false;
             model.SetSurfaceContact(false);
             model.PlaySequence("spongify", true, 1, .4f);
+        }
+
+        // harry.CelebrateCardSet: PlayAnim('celebrate',1.0,0.2) in the
+        // CelebrateCardSet state, which replaces PlayerWalking until the camera
+        // leaves CM_CutScene.
+        internal bool Celebrate(Action complete)
+        {
+            if (!model || celebrating) return false;
+            if (!model.PlaySequence("celebrate", false, 1f, .2f, () =>
+                {
+                    celebrating = false;
+                    current = null;
+                    complete?.Invoke();
+                })) return false;
+            celebrating = true;
+            current = null;
+            return true;
         }
 
         private void Select(Motion motion,bool loop,float rate,float tween)

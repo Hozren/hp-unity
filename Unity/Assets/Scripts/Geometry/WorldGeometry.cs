@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Hp2.Packages;
@@ -64,9 +65,10 @@ namespace Hp2.Geometry
         }
 
         public static Mesh Load(BspWorld world, string name, WorldMaterials materials, BspLighting lighting = null,
-            bool separateMirrors = false, bool separateLumosPanels = false)
+            bool separateMirrors = false, bool separateLumosPanels = false, bool allowHdOverrides = true)
         {
-            return Build(world, name, false, materials, lighting, separateMirrors, separateLumosPanels: separateLumosPanels);
+            return Build(world, name, false, materials, lighting, separateMirrors, separateLumosPanels: separateLumosPanels,
+                allowHdOverrides: allowHdOverrides);
         }
 
         internal static Mesh LoadBrush(BspWorld brush, string name, WorldMaterials materials, BspBrushSeams.Projection projection, bool moving) =>
@@ -78,10 +80,32 @@ namespace Hp2.Geometry
         internal static Mesh LoadLumosNode(BspWorld world, int node, int materialSlot, WorldMaterials materials, BspLighting lighting) =>
             Build(world, "Lumos BSP node " + node, false, materials, lighting, onlyNode: node, onlyMaterialSlot: materialSlot);
 
+        internal static IEnumerator LoadRoutine(BspWorld world, string name, WorldMaterials materials, BspLighting lighting,
+            Action<Mesh> onComplete, bool separateMirrors = false, bool separateLumosPanels = false,
+            bool allowHdOverrides = true, Action<float> progress = null)
+        {
+            yield return BuildRoutine(world, name, false, materials, lighting, separateMirrors, -1, false, null,
+                separateLumosPanels, -1, -1, allowHdOverrides, onComplete, progress);
+        }
+
         private static Mesh Build(BspWorld world, string name, bool collision, WorldMaterials materials = null,
             BspLighting lighting = null, bool separateMirrors = false, int mirrorSurface = -1,
             bool movingBrush = false, BspBrushSeams.Projection projection = null,
-            bool separateLumosPanels = false, int onlyNode = -1, int onlyMaterialSlot = -1)
+            bool separateLumosPanels = false, int onlyNode = -1, int onlyMaterialSlot = -1, bool allowHdOverrides = true)
+        {
+            Mesh built = null;
+            var routine = BuildRoutine(world, name, collision, materials, lighting, separateMirrors, mirrorSurface,
+                movingBrush, projection, separateLumosPanels, onlyNode, onlyMaterialSlot, allowHdOverrides,
+                mesh => built = mesh);
+            while (routine.MoveNext()) { }
+            return built;
+        }
+
+        private static IEnumerator BuildRoutine(BspWorld world, string name, bool collision, WorldMaterials materials = null,
+            BspLighting lighting = null, bool separateMirrors = false, int mirrorSurface = -1,
+            bool movingBrush = false, BspBrushSeams.Projection projection = null,
+            bool separateLumosPanels = false, int onlyNode = -1, int onlyMaterialSlot = -1, bool allowHdOverrides = true,
+            Action<Mesh> onComplete = null, Action<float> progress = null)
         {
             if (lighting != null) materials.EnableBspLighting();
             bool uvProbe = Environment.GetEnvironmentVariable("HP2_UV_PROBE") != null;
@@ -100,8 +124,15 @@ namespace Hp2.Geometry
             var collisionSurfaces = collision ? new List<CollisionTriangle>() : null;
             int firstNode = onlyNode < 0 ? 0 : onlyNode;
             int endNode = onlyNode < 0 ? world.Nodes.Length : onlyNode + 1;
+            var sliceClock = System.Diagnostics.Stopwatch.StartNew();
             for (int nodeIndex = firstNode; nodeIndex < endNode; nodeIndex++)
             {
+                if (sliceClock.ElapsedMilliseconds >= 18)
+                {
+                    progress?.Invoke((nodeIndex - firstNode) / (float)Mathf.Max(1, endNode - firstNode));
+                    sliceClock.Restart();
+                    yield return null;
+                }
                 var node = world.Nodes[nodeIndex];
                 if (node.VertexCount < 3) continue;
                 var surface = world.Surfaces[node.Surface];
@@ -112,8 +143,10 @@ namespace Hp2.Geometry
                 // Coplanar BSP nodes can share a surface while facing opposite sides.
                 if (Vector3.Dot(normal, Axis(node.PlaneNormal)) < 0f) normal = -normal;
                 bool hasSeam = projection != null && projection.HasMatch(nodeIndex);
+                bool verticalWall = Mathf.Abs(normal.y) < 0.5f;
                 int textureSlot = onlyMaterialSlot >= 0 ? onlyMaterialSlot : materials == null ? 0 : movingBrush || hasSeam
-                    ? materials.MeshSlot(surface.Texture, surface.Flags, hasSeam) : materials.Slot(surface);
+                    ? materials.MeshSlot(surface.Texture, surface.Flags, hasSeam, allowHdOverrides && !movingBrush && verticalWall)
+                    : materials.Slot(surface, allowHdOverrides && verticalWall);
                 int slot = onlyMaterialSlot >= 0 ? 0 : textureSlot;
                 if (slot == groups.Count) groups.Add(new List<int>());
                 var triangles = groups[slot];
@@ -225,11 +258,10 @@ namespace Hp2.Geometry
                 mesh.SetTriangles(groups[slot], slot, false);
             mesh.RecalculateBounds();
             if (collisionSurfaces != null) CollisionSurfaces.Add(mesh, collisionSurfaces.ToArray());
-            return mesh;
+            progress?.Invoke(1f);
+            onComplete?.Invoke(mesh);
         }
 
         private static Vector3 Axis(BspVector value) { return new Vector3(value.Y, value.Z, value.X); }
     }
 }
-
-

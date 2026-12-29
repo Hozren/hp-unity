@@ -59,7 +59,18 @@ namespace Hp2.Spells
             this.cards = cards;
         }
 
-        internal string[] PlanContents(ActorProperties data, bool chest)
+        internal static bool CanYieldBeans(ActorProperties data, bool chest)
+        {
+            var loot = data?.Loot;
+            if (loot == null) return false;
+            if (loot.Count <= 0) return false;
+            if (chest && loot.Randomize) return true;
+            foreach (string type in loot.Classes)
+                if (MapBeanPickups.IsBean(type)) return true;
+            return false;
+        }
+
+        internal string[] PlanContents(ActorProperties data, bool chest, bool beansOnly = false)
         {
             var loot = data.Loot;
             if (loot == null) return Array.Empty<string>();
@@ -68,7 +79,7 @@ namespace Hp2.Spells
             for (int i = 0; i < count; i++)
             {
                 int slot = Mathf.Min(i, loot.Classes.Length - 1);
-                contents[slot] = loot.Randomize ? RandomDrop(chest, i) : loot.Classes[slot];
+                contents[slot] = loot.Randomize ? RandomDrop(chest, i, beansOnly) : loot.Classes[slot];
             }
             return contents;
         }
@@ -76,7 +87,11 @@ namespace Hp2.Spells
         internal ContainerLoot ChestLootForDrop(string id)
         {
             int separator = id.IndexOf('/');
-            if (separator < 1 || !int.TryParse(id.AsSpan(separator + 1), out int attempt) || attempt < 0)
+            if (separator < 1) return null;
+            string rest = id.Substring(separator + 1);
+            int nested = rest.LastIndexOf('/');
+            if (nested >= 0) rest = rest.Substring(nested + 1);
+            if (!int.TryParse(rest, out int attempt) || attempt < 0)
                 return null;
             return root.Find(id.Substring(0, separator))?.GetComponent<PlacedSpellTargets>()?.ChestLoot;
         }
@@ -84,15 +99,16 @@ namespace Hp2.Spells
         private static int DropCount(ContainerLoot loot, bool chest) =>
             chest ? Mathf.Max(0, loot.Count) : Mathf.Clamp(loot.Count, 0, 3);
 
-        private string RandomDrop(bool chest, int attempt)
+        private string RandomDrop(bool chest, int attempt, bool beansOnly = false)
         {
-            if (UnityEngine.Random.Range(0, 100) < 30f * (1f - state.Health / 100f) && attempt == 0)
+            if (!beansOnly && UnityEngine.Random.Range(0, 100) < 30f * (1f - state.Health / 100f) && attempt == 0)
                 return "ChocolateFrog";
             return chest ? BeanTypes[UnityEngine.Random.Range(0, BeanTypes.Length)] : "Jellybean";
         }
 
         internal IEnumerator Eject(Transform container, ActorProperties data, bool chest, Action<string> sound,
-            string[] contents, int startIndex, float resumeDelay, Action<int, float> advance)
+            string[] contents, int startIndex, float resumeDelay, Action<int, float> advance,
+            int generation = 0, bool beansOnly = false)
         {
             var loot = data.Loot;
             if (loot == null || contents.Length == 0) yield break;
@@ -104,7 +120,7 @@ namespace Hp2.Spells
             {
                 int slot = Mathf.Min(i, loot.Classes.Length - 1);
                 string type = contents[Mathf.Min(slot, contents.Length - 1)];
-                if (EjectOne(container, loot, chest, direction, type, i, slot, out bool card) && chest)
+                if (EjectOne(container, loot, chest, direction, type, i, slot, generation, beansOnly, out bool card) && chest)
                     sound(card ? "Magic_sfx.vendor_spawn_WC" : BeanSound());
                 float interval = chest ? UnityEngine.Random.Range(.3f, .6f) : 0f;
                 advance(i + 1, interval);
@@ -114,10 +130,15 @@ namespace Hp2.Spells
         }
 
         private bool EjectOne(Transform container, ContainerLoot loot, bool chest, Quaternion direction,
-            string type, int attempt, int slot, out bool card)
+            string type, int attempt, int slot, int generation, bool beansOnly, out bool card)
         {
             card = false;
-            string id = container.name + "/" + attempt;
+            if (beansOnly && !MapBeanPickups.IsBean(type)) return false;
+            // Generation 0 keeps the original key for existing saves. Later batches use
+            // their own IDs so collected beans from a previous batch do not hide new ones.
+            string id = generation > 0
+                ? container.name + "/" + generation + "/" + attempt
+                : container.name + "/" + attempt;
             if (pickups.Collected(id)) return false;
             var velocity = loot.Velocities[slot];
             velocity.z = Mathf.Max(0, velocity.z + (chest ? UnityEngine.Random.Range(-16, 80) : UnityEngine.Random.Range(0, 64)) * .0254f);

@@ -17,7 +17,7 @@ namespace Hp2.Preview
         private Texture2D shownIcon;
         private Kind shownKind;
         private int shownCount;
-        private float until, shownAt;
+        private float until, shownAt, fadeIn, fadeOut;
         private CampaignState tradeBalance;
         private GUIStyle countStyle;
 
@@ -59,7 +59,11 @@ namespace Hp2.Preview
             shownKind = kind;
             shownCount = count;
             shownAt = Time.time;
-            until = Time.time + 3f;
+            // StatusGroupWizardCards: fTotalEffectInTime=0.50 (fade 127 -> 255),
+            // fTotalHoldTime=3.00, fTotalEffectOutTime=0.20 (fade 255 -> 127).
+            fadeIn = kind == Kind.Card ? .5f : 0f;
+            fadeOut = kind == Kind.Card ? .2f : .4f;
+            until = shownAt + (kind == Kind.Card ? fadeIn + 3f + fadeOut : 3.4f);
         }
 
         internal void SetTradeBalance(CampaignState state)
@@ -133,18 +137,30 @@ namespace Hp2.Preview
             if (showBalance && icons.TryGetValue(Kind.Beans, out var beanIcon))
                 DrawStatus(beanIcon, Kind.Beans, tradeBalance.BeanCount, 1f);
             if (!shownIcon || Time.time >= until || (showBalance && shownKind == Kind.Beans)) return;
-            DrawStatus(shownIcon, shownKind, shownCount, Mathf.Clamp01((until - Time.time) / .4f));
+            float age = Time.time - shownAt;
+            if (shownKind == Kind.Card)
+            {
+                float holdEnd = fadeIn + 3f;
+                float brightness = age < fadeIn ? Mathf.Lerp(.5f, 1f, age / fadeIn) :
+                    age < holdEnd ? 1f : Mathf.Lerp(1f, .5f, Mathf.Clamp01((age - holdEnd) / fadeOut));
+                DrawStatus(shownIcon, shownKind, shownCount, 1f, brightness);
+            }
+            else DrawStatus(shownIcon, shownKind, shownCount, Mathf.Clamp01((until - Time.time) / fadeOut));
         }
 
         private void DrawStatus(Texture2D texture, Kind kind, int count, float alpha) =>
             DrawStatus(texture, IconRect(kind), count.ToString(CultureInfo.InvariantCulture), alpha, ref countStyle);
 
-        internal static void DrawStatus(Texture2D texture, Rect icon, string number, float alpha, ref GUIStyle style)
+        private void DrawStatus(Texture2D texture, Kind kind, int count, float alpha, float brightness) =>
+            DrawStatus(texture, IconRect(kind), count.ToString(CultureInfo.InvariantCulture), alpha, ref countStyle, brightness);
+
+        internal static void DrawStatus(Texture2D texture, Rect icon, string number, float alpha, ref GUIStyle style,
+            float brightness = 1f)
         {
             float x = icon.x, y = icon.y;
             float sy = Screen.height / 480f;
             var old = GUI.color;
-            GUI.color = new Color(1f, 1f, 1f, alpha);
+            GUI.color = new Color(brightness, brightness, brightness, alpha);
             BeanRoomTimer.DrawIcon(icon, texture);
             // StatusItem.DrawCount anchors the number at (50,58) from the icon's
             // top-left. The card tile is 128x128, but its count still uses this

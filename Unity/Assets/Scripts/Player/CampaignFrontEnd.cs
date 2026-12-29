@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using Hp2.Geometry;
 using Hp2.Music;
 using UnityEngine;
 
@@ -72,7 +73,9 @@ namespace Hp2.Player
             ApplyStartupDisplay();
             ReadText(Path.Combine(data, "System", "HPMenu.rus"));
             ReadText(Path.Combine(data, "System", "Startup.rus"));
-            Texture2D Image(string name) => Resources.Load<Texture2D>("FrontEnd/" + name);
+            Texture2D Image(string name) => UiTextureOverrides.TryLoad("FrontEnd", name, out var hd)
+                ? hd
+                : Resources.Load<Texture2D>("FrontEnd/" + name);
             background = Image("Background");
             if (background) background.wrapMode = TextureWrapMode.Clamp;
             keyUp = Image("buttonUp");

@@ -1,0 +1,41 @@
+wait 1.5
+state
+gstate GState095
+gstate GState095
+gstate GState090
+cam -8.9 1.8 -69.0 -8.9 1.15 -72.1 45
+wait 0.5
+shot chest-closed
+open ChestGold0
+wait 2
+shot chest-open
+wait 8
+save
+candystate ChestGold0
+wait 60
+candystate ChestGold0
+shot chest-restocked
+open ChestGold0
+wait 2
+shot chest-open-cycle1
+wait 6
+candystate ChestGold0
+tp -50.5 -0.5 -20.5
+cam -47.5 1.8 -16.0 -50.5 1.4 -23.4 60
+wait 1
+shot knight-before
+use Knightspawn0
+wait 4
+use Knightspawn0
+wait 5
+shot knight-empty
+candystate Knightspawn0
+wait 60
+candystate Knightspawn0
+shot knight-restocked
+use Knightspawn0
+wait 5
+candystate Knightspawn0
+shot knight-second-cycle
+save
+stop

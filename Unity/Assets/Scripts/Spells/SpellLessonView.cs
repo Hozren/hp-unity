@@ -133,6 +133,7 @@ namespace Hp2.Spells
                 var node=new GameObject("Spell lesson camera");
                 node.transform.SetParent(root,false);
                 camera=node.AddComponent<Camera>();
+                Hp2.Rendering.Hp2PostEffect.Ensure(camera);
                 lessonListener = node.AddComponent<AudioListener>();
                 lessonListener.enabled = false;
             }

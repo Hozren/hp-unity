@@ -1,0 +1,41 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Staging/LoadingClip/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Staging/LoadingClip/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Staging/LoadingClip/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.064 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.367800 ms
+Campaign build 2026-12-28 18:21:05 +01:00
+Loading clip camera=(0.00, 1.00, 5.20) target=(0.62, 1.00, 0.00) fov=44.0
+Loading clip spell=DuelExpelliarmus id=27 style=Streaks
+HDTEX HPModels/Skins.skharryTex0 opaque 1024x1024
+HDTEX HPModels/Skins.skharryTex1 opaque 1024x1024
+HDTEX HPModels/Skins.skharryTex2 opaque 1024x512
+HDTEX HPModels/Skins.skharryTex3 masked 512x512
+Loading clip model bounds=Center: (0.00, 1.10, -0.07), Extents: (0.67, 1.05, 0.35) forward=(0.00, 0.00, 1.00)
+Loading clip rendered 195 frames at 1280x720, 30 fps to D:\repos\hp_claude\hp2_campaign\Verification\LoadingClips\27-DuelExpelliarmus\frames
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

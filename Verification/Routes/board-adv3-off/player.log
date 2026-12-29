@@ -1,0 +1,877 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.064 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.580700 ms
+Campaign build 2026-12-28 23:23:58 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+Map loading clips: 11 available
+Map loading screen shown
+Map loading clip 27-DuelExpelliarmus
+Map loading caption dots=0
+Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign_Data\StreamingAssets\LoadingClips\27-DuelExpelliarmus.mp4
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign_Data\StreamingAssets\LoadingClips\27-DuelExpelliarmus.mp4
+LUMOSFIX PREPARE map=Adv3DungeonQuest fixtures=38 lit=32 flames=40 engine_linked=30 virtual=8 targets=38
+Map loading caption dots=1
+BSP lighting: 5363 mapped surfaces, 1024x512 atlas, 278243 shadow bytes
+Map loading clip ready 27-DuelExpelliarmus
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Map loading caption dots=2
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 32 mapped surfaces, 32x32 atlas, 192 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 416 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 491 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 494 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 398 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 409 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 475 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 407 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 509 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 454 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 460 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 433 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 389 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 333 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 481 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 409 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 403 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 32 mapped surfaces, 32x32 atlas, 166 shadow bytes
+BSP lighting: 32 mapped surfaces, 32x32 atlas, 376 shadow bytes
+BSP lighting: 1 mapped surfaces, 16x16 atlas, 152 shadow bytes
+BSP lighting: 2 mapped surfaces, 16x16 atlas, 88 shadow bytes
+BSP lighting: 2 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 2 mapped surfaces, 8x8 atlas, 0 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 2 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 2 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 60 mapped surfaces, 32x64 atlas, 95 shadow bytes
+BSP lighting: 48 mapped surfaces, 32x32 atlas, 66 shadow bytes
+BSP lighting: 60 mapped surfaces, 32x64 atlas, 93 shadow bytes
+BSP lighting: 48 mapped surfaces, 32x32 atlas, 66 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 30 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 30 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 30 shadow bytes
+BSP lighting: 223 mapped surfaces, 128x64 atlas, 3225 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 80 shadow bytes
+Map loading caption dots=3
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 29 mapped surfaces, 32x32 atlas, 18 shadow bytes
+BSP lighting: 51 mapped surfaces, 64x64 atlas, 1172 shadow bytes
+BSP lighting: 51 mapped surfaces, 64x64 atlas, 1091 shadow bytes
+BSP lighting: 51 mapped surfaces, 64x64 atlas, 1122 shadow bytes
+BSP lighting: 51 mapped surfaces, 64x64 atlas, 1109 shadow bytes
+BSP lighting: 32 mapped surfaces, 32x32 atlas, 365 shadow bytes
+BSP lighting: 86 mapped surfaces, 64x128 atlas, 4576 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 16 mapped surfaces, 32x32 atlas, 10 shadow bytes
+BSP lighting: 30 mapped surfaces, 32x32 atlas, 173 shadow bytes
+BSP lighting: 35 mapped surfaces, 64x64 atlas, 2642 shadow bytes
+BSP lighting: 8 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 9 mapped surfaces, 16x16 atlas, 0 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 8 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 4 mapped surfaces, 16x8 atlas, 0 shadow bytes
+BSP lighting: 8 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 8 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 12 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 44 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 44 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 50 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 50 shadow bytes
+BSP lighting: 9 mapped surfaces, 16x32 atlas, 0 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 42 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 42 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 44 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 46 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 16 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 54 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 28 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 26 shadow bytes
+BSP lighting: 2 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 2 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 36 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 62 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 64 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 27 mapped surfaces, 32x32 atlas, 222 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 40 mapped surfaces, 32x64 atlas, 270 shadow bytes
+BSP lighting: 40 mapped surfaces, 32x64 atlas, 288 shadow bytes
+BSP lighting: 40 mapped surfaces, 32x64 atlas, 282 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 32 mapped surfaces, 64x32 atlas, 425 shadow bytes
+BSP lighting: 32 mapped surfaces, 64x32 atlas, 468 shadow bytes
+BSP lighting: 2 mapped surfaces, 8x8 atlas, 10 shadow bytes
+BSP lighting: 2 mapped surfaces, 8x8 atlas, 6 shadow bytes
+BSP lighting: 2 mapped surfaces, 8x8 atlas, 4 shadow bytes
+BSP lighting: 2 mapped surfaces, 8x8 atlas, 6 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 126 mapped surfaces, 64x64 atlas, 1279 shadow bytes
+BSP lighting: 11 mapped surfaces, 16x32 atlas, 18 shadow bytes
+BSP lighting: 42 mapped surfaces, 32x32 atlas, 46 shadow bytes
+BSP lighting: 42 mapped surfaces, 32x32 atlas, 77 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 48 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 48 shadow bytes
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 36 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 36 shadow bytes
+MOUNT limit=2.4511
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Map loading caption dots=0
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Map loading caption dots=1
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+LUMOSFIX BIND fixtures=38 missing=0 candle_template=candleflame35 attached_emitters=8 fireplace_fx=FireHP2_bigtorch1
+Small spiders loaded: 7 placed, 0 spawners
+Map loading caption dots=2
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Map loading caption dots=3
+NullReferenceException: Object reference not set to an instance of an object
+  at HerbWalkQA.Tick () [0x00327] in <1105f313c8ef4c49b289c0fd84415bb5>:0 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+HerbWalkQA:Tick()
+HerbWalkQA:Update()
+
+Cauldron bean skin bronzecauldron0/1 row=3 texture=skBeanBlackTex0 restored=True
+Cauldron bean skin bronzecauldron0/2 row=12 texture=skRedBlackStripeBeanTex0 restored=True
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail6 ectoplasm contacts=0 mode=AboutFace speed=30.00 UU/s
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+DRV TRAVEL (-66.24, -11.92, -12.57)
+Map loading screen hidden
+Loaded campaign slot 6: Adv3DungeonQuest.unr
+DRV CMD wait 1 pos=(-66.24, -11.92, -12.57)
+Snail orangesnail6 trail started
+DRV CMD waitdone 45 pos=(-66.24, -11.92, -12.57)
+DRV DONE pos=(-66.24, -11.92, -12.57)
+DRV CMD cam -65.12 -31.08 -200.74 -64.51 -31.08 -206.18 35 pos=(-66.24, -11.92, -12.57)
+DRV CAM pos=(-65.12, -31.08, -200.74) target=(-64.51, -31.08, -206.18) fov=35
+DRV CMD wait 0.5 pos=(-66.24, -11.92, -12.57)
+DRV CMD shot board pos=(-66.24, -11.92, -12.57)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-board-adv3-off\board.png
+DRV CMD stop pos=(-66.24, -11.92, -12.57)
+Snail orangesnail3 trail disabled; cause=disabled cleared=29
+Snail orangesnail6 trail disabled; cause=disabled cleared=5
+Snail orangesnail0 trail disabled; cause=disabled cleared=23
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

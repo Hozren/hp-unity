@@ -46,6 +46,7 @@ namespace Hp2.Preview
         private CharacterController player;
         private PreviewMovement movement;
         private Hp2.Models.PlayableHarryVisual visual;
+        private CampaignSaveNotice saveNotice;
         private Hp2.Cutscenes.CampaignState potionState;
         private float potionStarted;
         private bool potionGulpPlayed;
@@ -84,6 +85,7 @@ namespace Hp2.Preview
             node.movement=node.player.GetComponent<PreviewMovement>();
             node.visual=node.player.GetComponent<Hp2.Models.PlayableHarryVisual>();
             string gameRoot = System.IO.Path.GetDirectoryName(System.IO.Path.GetDirectoryName(map.Path));
+            node.saveNotice = CampaignSaveNotice.Ensure(node.gameObject, gameRoot);
             node.gameObject.AddComponent<PlayerHealthDisplay>().Initialize(node, gameRoot);
             PlayerSettings.Load(gameRoot);
             string system = System.IO.Path.Combine(gameRoot, "System", "hgame.u");
@@ -173,6 +175,7 @@ namespace Hp2.Preview
                 book.Ready=Time.time+book.Cooldown;
                 if (book.Used && book.Model) book.Model.gameObject.SetActive(false);
                 else if (book.Skin && book.Cooldown > 0) book.Skin.SetOpacity(0f);
+                saveNotice?.Show();
                 owner.SaveAtBook(minAfterDeath);
                 Debug.Log("SavePoint "+book.Name+" saved at "+player.transform.position.ToString("F3"));
             }

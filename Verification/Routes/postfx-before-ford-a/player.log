@@ -1,0 +1,70 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.066 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.399500 ms
+Campaign build 2026-12-28 03:16:17 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=0.6 invert=False fov=100 dollyZoom=False
+BSP lighting: 52 mapped surfaces, 512x1024 atlas, 1832344 shadow bytes
+BSP lighting: 52 mapped surfaces, 512x1024 atlas, 1832344 shadow bytes
+MOUNT limit=2.4511
+Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: FlyingFordCutScene collision
+Loaded campaign slot 6: FlyingFordCutScene.unr
+DRV READY (802.85, -13.31, -483.75)
+DUNACT ThunderLightning0 (808.61, 507.64, -528.94)
+DUNACT Map geometry (0.00, 0.00, 0.00)
+DUNACT Player (802.85, -13.31, -483.75)
+DUNACT Boeing0 (-182.10, -144.25, 10.95)
+DUNACT FordFlying0 (702.20, -15.24, -484.35)
+DUNACT Harry2 (381.57, -89.74, -327.72)
+DUNACT Ron0 (377.45, -89.41, -328.61)
+DUNACT ProfSnape0 (807.52, -89.31, -497.03)
+DUNACT Filch0 (379.89, -89.81, -326.98)
+DUNACT Fordtrail (702.20, -15.24, -488.16)
+DUNACT Sound_FX0 (-153.39, -17.70, -231.18)
+DUNACT AmbientSound0 (627.23, 0.00, -462.71)
+DUNACT AmbientSound1 (541.59, 0.00, -429.71)
+DUNACT AmbientSound2 (443.16, 0.00, -397.25)
+DUNACT AmbientSound3 (145.61, 0.00, -244.83)
+DUNACT AmbientSound4 (227.09, 0.00, -334.65)
+DUNACT AmbientSound5 (-19.42, 0.00, -231.91)
+DUNACT Sound_FX2 (-127.65, -17.70, -249.63)
+DUNACT Sound_FX3 (678.27, -17.70, -524.63)
+DUNACT AmbientSound7 (-435.40, 0.00, -29.40)
+DUNACT Sound_FX1 (-388.71, -17.70, -20.34)
+DUNACT Sound_FX4 (-299.22, -17.70, 113.63)
+DUNACT Sound_FX5 (-308.80, -17.70, 123.96)
+DUNACT Sound_FX6 (-317.72, -17.70, 135.06)
+DUNACT Sound_FX7 (-489.66, -17.70, 146.65)
+DUNACT Spell cursor (802.85, -13.31, -483.75)
+DUNACT House point plaques (0.00, 0.00, 0.00)
+DRV EXIT D:\repos\hp_claude\hp2_campaign\GameData\Maps\FlyingFordCutScene.unr GState000
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

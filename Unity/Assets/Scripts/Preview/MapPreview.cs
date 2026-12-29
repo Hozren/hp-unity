@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using Hp2.Actors;
+using Hp2.Player;
 using Hp2.Packages;
 using Hp2.Cutscenes;
 using Hp2.Spells;
@@ -60,6 +62,25 @@ namespace Hp2.Preview
             byte[] learnedSpells = null, string objective = null, string[] beans = null, string previousLevel = null, int[] cards = null,
             Action<CampaignState> restoreState = null, string selectedStart = null)
         {
+            var preview = PrepareOpen(package, out var loadRoutine, playCampaign, initialState, learnedSpells, objective,
+                beans, previousLevel, cards, restoreState, selectedStart);
+            try
+            {
+                Drive(loadRoutine);
+                return preview;
+            }
+            catch
+            {
+                Destroy(preview.gameObject);
+                throw;
+            }
+        }
+
+        internal static MapPreview PrepareOpen(UnrealPackage package, out IEnumerator loadRoutine,
+            bool playCampaign = false, string initialState = "GState000",
+            byte[] learnedSpells = null, string objective = null, string[] beans = null, string previousLevel = null, int[] cards = null,
+            Action<CampaignState> restoreState = null, string selectedStart = null)
+        {
             var preview = new GameObject("HP2 Map Preview").AddComponent<MapPreview>();
             try
             {
@@ -76,7 +97,7 @@ namespace Hp2.Preview
                 }
                 restoreState?.Invoke(preview.State);
                 preview.playCampaign = playCampaign;
-                preview.Load(package, previousLevel, selectedStart: selectedStart);
+                loadRoutine = preview.LoadRoutine(package, previousLevel, selectedStart: selectedStart);
                 return preview;
             }
             catch
@@ -86,47 +107,101 @@ namespace Hp2.Preview
             }
         }
 
-        private void Load(UnrealPackage package, string previousLevel, bool respawning = false, string selectedStart = null)
+        internal static void Drive(IEnumerator routine)
+        {
+            var stack = new Stack<IEnumerator>();
+            stack.Push(routine);
+            try
+            {
+                while (stack.Count > 0)
+                {
+                    var top = stack.Peek();
+                    if (!top.MoveNext()) { stack.Pop(); continue; }
+                    if (top.Current is IEnumerator nested) stack.Push(nested);
+                }
+            }
+            finally
+            {
+                while (stack.Count > 0) (stack.Pop() as IDisposable)?.Dispose();
+            }
+        }
+
+        private void Load(UnrealPackage package, string previousLevel, bool respawning = false, string selectedStart = null) =>
+            Drive(LoadRoutine(package, previousLevel, respawning, selectedStart));
+
+        private IEnumerator LoadRoutine(UnrealPackage package, string previousLevel, bool respawning = false, string selectedStart = null)
         {
             var next = new GameObject(Path.GetFileNameWithoutExtension(package.Path));
             next.SetActive(false);
             next.transform.SetParent(transform, false);
             var scene = next.AddComponent<MapSceneContents>();
+            bool completed = false;
+            var sliceClock = System.Diagnostics.Stopwatch.StartNew();
             try
             {
                 string stateAtLoad = State.Current;
-                scene.Build(package, stateAtLoad, previousLevel, selectedStart);
+                yield return scene.Build(package, stateAtLoad, previousLevel, selectedStart);
+                MapLoadingScreen.SetProgress(.68f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 if (playCampaign) MapSavePoints.Install(package, this, scene, scene.Bsp, stateAtLoad);
+                MapLoadingScreen.SetProgress(.69f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 var nextCounters = new MapEventCounters(package, stateAtLoad);
                 var nextDispatchers = MapDispatchers.Install(package,next.transform,stateAtLoad,SendTrigger);
                 var exits = MapTransitions.Read(package, stateAtLoad);
                 var touchRelays = MapTransitions.ReadRelays(package, stateAtLoad);
                 var nextSpellBookBypasses = MapTransitions.ReadSpellBookBypasses(package, stateAtLoad);
+                MapLoadingScreen.SetProgress(.70f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 var snakeTraps = SnakeHeadFireTraps.Install(package, next.transform, scene.Player, stateAtLoad);
+                MapLoadingScreen.SetProgress(.71f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 var nextParticles = MapParticleEffects.Install(package, next.transform, State.Current, snakeTraps?.ConsumedMarkers);
+                MapLoadingScreen.SetProgress(.73f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 var nextSounds = MapSoundEffects.Install(package, next.transform, State.Current);
+                MapLoadingScreen.SetProgress(.75f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 MapSecretMarkers.Install(package, next.transform, stateAtLoad, scene.Player, nextSounds);
                 MapDestructionFeedback.Install(package, next.transform, stateAtLoad, nextParticles, nextSounds);
                 snakeTraps?.Bind(nextParticles, nextSounds);
+                MapLoadingScreen.SetProgress(.77f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 var nextTransformation = HarryTransformation.Install(package, next.transform, State, nextParticles);
                 var nextElevators = MapElevators.Install(package, next.transform, stateAtLoad, SendTrigger);
                 var nextAttachments = MapMoverAttachments.Prepare(package, next.transform);
                 PicturePuzzleTriggers.Install(package,next.transform,stateAtLoad,nextElevators,SendTrigger);
+                MapLoadingScreen.SetProgress(.78f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 var nextMusic = MapMusic.Install(package, next.transform, tag => SendTrigger(tag), stateAtLoad);
+                MapLoadingScreen.SetProgress(.79f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 if (playCampaign) SleepingGoyle.Install(package, next.transform, stateAtLoad, nextMusic, exit => Request(exit));
                 var nextSpells = SpellInteraction.Install(package, next.transform, SendTrigger, SendTriggerWithoutInstigator, State, stateAtLoad);
+                MapLoadingScreen.SetProgress(.81f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 DuelEncounter.Install(package, next.transform, State, SendTriggerWithoutInstigator);
                 var nextLessons = SpellLesson.Install(package, next.transform, State, stateAtLoad, SendTrigger);
                 var nextDirector = CutsceneDirector.Install(package, next.transform, SendTrigger, State);
+                MapLoadingScreen.SetProgress(.83f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 VendorInteractions.Install(package, next.transform, State, nextDirector, Request);
+                MapLoadingScreen.SetProgress(.84f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 var animalSettings = new MapLightSettings(package);
                 PigBehavior.Install(package, next.transform, nextSpells, animalSettings, nextDirector, stateAtLoad);
                 HedwigBehavior.Install(package, next.transform, animalSettings, nextDirector, stateAtLoad);
                 GhostBehavior.Install(package, next.transform, animalSettings, nextDirector, stateAtLoad);
+                MapLoadingScreen.SetProgress(.85f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 FawkesAudio.Install(package, next.transform, animalSettings, stateAtLoad);
                 MixingCauldrons.Install(package, next.transform, State, SendTrigger);
+                MapLoadingScreen.SetProgress(.86f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 ChallengeStarPickups.Install(package, next.transform, stateAtLoad, nextDirector, SendTrigger);
                 nextAttachments.Complete();
+                MapLoadingScreen.SetProgress(.88f);
+                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
                 if (current)
                 {
                     Hp2.Player.CampaignSaves.FinishEntry(this);
@@ -134,6 +209,7 @@ namespace Hp2.Preview
                     Destroy(current.gameObject);
                 }
                 current = scene;
+                MapLoadingScreen.SetProgress(.92f);
                 director = nextDirector;
                 spells = nextSpells;
                 lessons = nextLessons;
@@ -152,6 +228,7 @@ namespace Hp2.Preview
                 boulderChase = MapBoulderChase.Install(package,next.transform,stateAtLoad);
                 moverTouches = new MapMoverTouches(package,next.transform,relays);
                 if (elevators) elevators.BindMoverContacts(package,next.transform);
+                MapLoadingScreen.SetProgress(.95f);
                 creatureContacts.Clear();
                 var targets = next.GetComponentsInChildren<PlacedSpellTargets>(true);
                 foreach (var relay in relays)
@@ -192,14 +269,18 @@ namespace Hp2.Preview
                 if (!respawning)
                 {
                     Hp2.Player.CampaignSaves.Entered(this);
-                    MapEntered?.Invoke(this);
+                MapEntered?.Invoke(this);
                 }
+                MapLoadingScreen.SetProgress(1f);
+                completed = true;
             }
-            catch
+            finally
             {
-                scene.ReleaseResources();
-                Destroy(next);
-                throw;
+                if (!completed)
+                {
+                    scene.ReleaseResources();
+                    Destroy(next);
+                }
             }
         }
 
@@ -247,7 +328,7 @@ namespace Hp2.Preview
         internal void RestoreBook(string currentState, Hp2.Player.MapBookSnapshot world)
         {
             if (!string.IsNullOrEmpty(currentState) && currentState != State.Current)
-                State.TryExecute("Harry ChangeGameState " + currentState);
+                State.TryExecute("Harry ChangeGameState " + currentState, awardGStateRewards: false);
             if (world != null)
             {
                 world.Apply(this, current.transform, current.Player);
@@ -429,6 +510,8 @@ namespace Hp2.Preview
 
         private bool Request(MapTransition exit)
         {
+            if (MapLoadingScreen.Active || Hp2.Player.CampaignSaveNotice.Active ||
+                Hp2.Spells.WizardCardPickups.Celebrating) return false;
             if (pending != null) return pending == exit;
             pending = exit;
             return true;
@@ -436,21 +519,28 @@ namespace Hp2.Preview
 
         private void LateUpdate()
         {
-            if (!current || Hp2.Player.CampaignPauseMenu.DebugOpen) return;
+            if (!current || Hp2.Player.CampaignPauseMenu.DebugOpen || MapLoadingScreen.Active ||
+                Hp2.Player.CampaignSaveNotice.Active || Hp2.Spells.WizardCardPickups.Celebrating) return;
             if (pending == null) CheckTouch();
             if (pending == null) return;
             var exit = pending;
             pending = null;
-            try
-            {
-                string path = ResolveMap(Path.GetDirectoryName(MapPath), exit.Destination);
-                Load(UnrealPackage.Open(path), levelTravelName);
-            }
-            catch (Exception error)
-            {
-                exit.OnLoadFailed?.Invoke();
-                Debug.LogError($"Travel via {exit.Name} to {exit.Destination} failed: {error.Message}", this);
-            }
+            StartCoroutine(TravelAfterLoadingScreen(exit));
+        }
+
+        private IEnumerator TravelAfterLoadingScreen(MapTransition exit)
+        {
+            var job = MapLoadingScreen.Track(TravelWork(exit));
+            yield return MapLoadingScreen.Run(job);
+            if (job.Error == null) yield break;
+            exit.OnLoadFailed?.Invoke();
+            Debug.LogError($"Travel via {exit.Name} to {exit.Destination} failed: {job.Error.Message}", this);
+        }
+
+        private IEnumerator TravelWork(MapTransition exit)
+        {
+            string path = ResolveMap(Path.GetDirectoryName(MapPath), exit.Destination);
+            yield return LoadRoutine(UnrealPackage.Open(path), levelTravelName);
         }
 
         private static string ResolveMap(string directory, string name)

@@ -70,7 +70,8 @@ namespace Hp2.Preview
                 var toMap = ToMap(scene, parent, raytrace, props.PrePivot);
                 SetPolyZones(litPolys, scene.Bsp, toMap);
                 brush.nativeLighting = new BspLighting(map, litPolys, scene.GetComponent<MapTriggerLights>(), brushToMap: toMap);
-                brush.visible = WorldGeometry.Load(litPolys, actor.Name, brush.materials, brush.nativeLighting);
+                brush.visible = WorldGeometry.Load(litPolys, actor.Name, brush.materials, brush.nativeLighting,
+                    allowHdOverrides: false);
             }
             else
             {

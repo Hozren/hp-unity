@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using Hp2.Actors;
@@ -26,6 +27,8 @@ namespace Hp2.Models
         internal static int JellybeanSkinCount => beanSkinNames.Length;
         private readonly Dictionary<PlacedModelDefaults.SkinReference, CandleFlameSprites> candleFlames =
             new Dictionary<PlacedModelDefaults.SkinReference, CandleFlameSprites>();
+        private readonly List<Material> boardMaterials = new List<Material>();
+        private readonly List<Texture2D> boardTextures = new List<Texture2D>();
 
         private Material SkinMaterial(PlacedModelDefaults.SkinReference skin, uint flags)
         {
@@ -70,9 +73,66 @@ namespace Hp2.Models
         {
             foreach (var materials in skins.Values) materials.Dispose();
             foreach (var flame in candleFlames.Values) flame.Dispose();
+            foreach (var material in boardMaterials) if (material) Destroy(material);
+            foreach (var texture in boardTextures) if (texture) Destroy(texture);
+            boardMaterials.Clear();
+            boardTextures.Clear();
         }
 
-        public static int Create(UnrealPackage map, Transform parent, CharacterController player = null, string stateAtLoad = null)
+        private static int BlackboardVariant(UnrealPackage map, string actorName)
+        {
+            string mapName = Path.GetFileNameWithoutExtension(map.Path);
+            int actor = 0;
+            const string prefix = "Blackboard";
+            if (actorName != null && actorName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                int.TryParse(actorName.Substring(prefix.Length), out actor);
+            if (mapName.Equals("Grandstaircase_hub", StringComparison.OrdinalIgnoreCase))
+                return 1 + (Mathf.Abs(actor) % 4);
+            if (mapName.Equals("Adv3DungeonQuest", StringComparison.OrdinalIgnoreCase))
+                return 5;
+            return 0;
+        }
+
+        private void ApplyBlackboardVariant(UnrealPackage map, CharacterModel model, string actorName)
+        {
+            if (!model || !model.Renderer) return;
+            var shared = model.Renderer.sharedMaterials;
+            if (shared == null) return;
+            bool hasBoardMaterial = false;
+            for (int i = 0; i < shared.Length; i++)
+            {
+                var material = shared[i];
+                if (material && material.mainTexture &&
+                    material.mainTexture.name.Equals("skBlackboard1Tex0", StringComparison.OrdinalIgnoreCase))
+                {
+                    hasBoardMaterial = true;
+                    break;
+                }
+            }
+            if (!hasBoardMaterial) return;
+            int variant = BlackboardVariant(map, actorName);
+            if (!BoardTextureOverrides.TryLoad(variant, out var texture)) return;
+            for (int i = 0; i < shared.Length; i++)
+            {
+                var source = shared[i];
+                if (!source || !source.mainTexture ||
+                    !source.mainTexture.name.Equals("skBlackboard1Tex0", StringComparison.OrdinalIgnoreCase)) continue;
+                var material = new Material(source);
+                material.mainTexture = texture;
+                material.name = source.name + "_board_" + variant;
+                shared[i] = material;
+                boardMaterials.Add(material);
+            }
+            model.Renderer.sharedMaterials = shared;
+            boardTextures.Add(texture);
+            Debug.Log($"BLACKBOARD {Path.GetFileNameWithoutExtension(map.Path)}/{actorName} variant={variant} " +
+                      $"pos={model.Renderer.bounds.center.ToString("F2")} size={model.Renderer.bounds.size.ToString("F2")} " +
+                      $"rot={model.transform.eulerAngles.ToString("F1")} fwd={model.transform.forward.ToString("F2")} " +
+                      $"right={model.transform.right.ToString("F2")}");
+        }
+
+        public static IEnumerator Create(UnrealPackage map, Transform parent, CharacterController player = null,
+            string stateAtLoad = null, Action<float> progress = null)
         {
             var system = Path.Combine(Directory.GetParent(Path.GetDirectoryName(map.Path)).FullName, "System");
             var classes = UnrealPackage.Open(Path.Combine(system, "hgame.u"));
@@ -101,9 +161,17 @@ namespace Hp2.Models
             sceneModels.LoadBeanSkins(props);
             var bumps = parent.gameObject.AddComponent<Hp2.Dialogue.PawnBumpLines>();
             bumps.Initialize(system, player);
-            int count = 0;
-            foreach (var actor in LevelActors.InLevel(map))
+            var sliceClock = System.Diagnostics.Stopwatch.StartNew();
+            var levelActors = new List<PackageExport>(LevelActors.InLevel(map));
+            for (int actorIndex = 0; actorIndex < levelActors.Count; actorIndex++)
             {
+                var actor = levelActors[actorIndex];
+                if (sliceClock.ElapsedMilliseconds >= 18)
+                {
+                    progress?.Invoke(actorIndex / (float)Mathf.Max(1, levelActors.Count));
+                    sliceClock.Restart();
+                    yield return null;
+                }
                 if (System.Environment.GetEnvironmentVariable("HP2_ACTOR_PROBE") != null &&
                     (actor.Name.IndexOf("pnt", StringComparison.OrdinalIgnoreCase) >= 0 ||
                      actor.Name.IndexOf("housepoint", StringComparison.OrdinalIgnoreCase) >= 0))
@@ -144,7 +212,6 @@ namespace Hp2.Models
                         if (!sceneModels.candleFlames.TryGetValue(texture, out var flame))
                             sceneModels.candleFlames.Add(texture, flame = new CandleFlameSprites(texture.Package, texture.Index));
                         flame.Place(parent, actor.Name, properties.Position, properties.Rotation, scale);
-                        count++;
                     }
                     continue;
                 }
@@ -204,6 +271,8 @@ namespace Hp2.Models
                 if (follow) follow.RegisterActor(placement, propertiesByClass.Read(actor));
                 sceneModels.DressModel(model, settings, properties,
                     type.Name.Equals("Jellybean", StringComparison.OrdinalIgnoreCase) ? actor.Name : null);
+                if (type.Name.Equals("Blackboard1", StringComparison.OrdinalIgnoreCase))
+                    sceneModels.ApplyBlackboardVariant(map, model, actor.Name);
                 // Bottom-align only where the original engine does (the bAlignBottom rule).
                 // Statically placed props and hoverers (ghosts, ectoplasm) keep the map pivot,
                 // which is where the map data puts their mesh sole: on the floor or at authored
@@ -294,9 +363,11 @@ namespace Hp2.Models
                 }
                 if (type.Name.Equals("GNOME", StringComparison.OrdinalIgnoreCase))
                     Hp2.Spells.GnomeAI.Install(placement, model, player ? player.transform : null, propertiesByClass.Read(actor));
-                count++;
             }
+            progress?.Invoke(1f);
+            yield return null;
             AmbientCreatureGenerators.Install(map, parent, player, stateAtLoad, propertiesByClass, bumps, SpawnCreature);
+            yield return null;
             if (player != null)
             {
                 if (!gameCatalogs[0].TryFind("harry",out var playableMesh) || playableMesh == null)
@@ -305,8 +376,6 @@ namespace Hp2.Models
                 var visual=player.gameObject.AddComponent<PlayableHarryVisual>();
                 visual.Initialize(classes,models,playableMesh,player.transform,player.height,bindings.Player);
             }
-            return count;
-
             CharacterModel SpawnCreature(string name, CreatureGeneratorData.Variant variant, Vector3 position,
                 Quaternion rotation, out string animation, out float speed)
             {
@@ -345,9 +414,9 @@ namespace Hp2.Models
                         bumps.Register(model, settings, new ActorProperties { BumpLineSet = variant.BumpSet ?? "", UseBumpLines = true });
                     return model;
                 }
-                return null;
-            }
+            return null;
         }
+    }
 
         private static void AddSolidPropCollider(Transform placement, byte collideType,
             float radius, float halfHeight, float collisionWidth)
@@ -377,6 +446,3 @@ namespace Hp2.Models
         }
     }
 }
-
-
-

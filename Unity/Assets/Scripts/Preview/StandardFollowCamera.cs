@@ -27,6 +27,8 @@ namespace Hp2.Preview
         private float minPitch, maxPitch, desiredPitch, yaw, pitch;
         private byte[] standardSettings, duelSettings;
         private bool positioned, dueling;
+        private bool celebrating;
+        private float celebrateYaw;
         private int basiliskPhase;
         private enum AutoCenterMode { Unspecified, Preference, Suppressed, Forced }
         private AutoCenterMode autoCenterMode = AutoCenterMode.Preference;
@@ -112,6 +114,27 @@ namespace Hp2.Preview
         }
         public float StandardDistance => normalDistance;
         internal bool Dueling => dueling;
+        internal bool Celebrating => celebrating;
+
+        // harry.CelebrateCardSet sets BaseCam to CM_CutScene with the target
+        // attached to Harry, SyncPosWithTarget, no SyncRotWithTarget, ZOffset 25,
+        // Pitch -6000, Distance 100 and RotStepYaw -12288.
+        internal void BeginCelebration()
+        {
+            if (!player) return;
+            celebrating = true;
+            celebrateYaw = yaw;
+        }
+
+        internal void EndCelebration()
+        {
+            if (!celebrating) return;
+            celebrating = false;
+            OrbitYaw = player ? player.eulerAngles.y : OrbitYaw;
+            desiredPitch = 0f;
+            // yaw/pitch/distance keep the last cut-scene values, so MoveCamera
+            // eases back to the standard follow settings (CM_Transition).
+        }
 
         public void Initialize(UnrealPackage game, Transform subject, Collider worldCollider)
         {
@@ -216,6 +239,22 @@ namespace Hp2.Preview
 
         private void MoveCamera(float delta, bool usePreviousPitchForDistance)
         {
+            if (celebrating)
+            {
+                if (delta > 0f) celebrateYaw = Mathf.Repeat(celebrateYaw - 12288f * Degrees * delta, 360f);
+                float celebratePitch = -6000f * Degrees;
+                var celebrateRotation = Quaternion.Euler(-celebratePitch, celebrateYaw, 0f);
+                var celebrateTarget = player.position + Vector3.up * (25f * Metres);
+                LookAt = celebrateTarget;
+                yaw = OrbitYaw = celebrateYaw;
+                pitch = desiredPitch = celebratePitch;
+                distance = 100f * Metres;
+                transform.SetPositionAndRotation(celebrateTarget + celebrateRotation * Vector3.back * distance, celebrateRotation);
+                if (view) view.fieldOfView = Camera.HorizontalToVerticalFieldOfView(
+                    Hp2.Player.PlayerSettings.FieldOfView, Mathf.Max(view.aspect, .01f));
+                positioned = true;
+                return;
+            }
             float previousPitch = pitch;
             float alpha=positioned && rotTightness>0 ? Mathf.Min(1f,rotTightness*delta):1f;
             yaw=Mathf.LerpAngle(yaw,OrbitYaw,alpha);

@@ -17,6 +17,7 @@ namespace Hp2.Geometry
         private Shader meshShader;
         private readonly Dictionary<long, int> meshSlots = new Dictionary<long, int>();
         private readonly Dictionary<long, int> seamSlots = new Dictionary<long, int>();
+        private readonly Dictionary<int, Vector2> sourceSizes = new Dictionary<int, Vector2>();
         private Material skyPortal;
 
         internal void EnableBspLighting()
@@ -81,7 +82,7 @@ namespace Hp2.Geometry
             return (depth, depth + 1);
         }
 
-        internal int Slot(BspSurface surface)
+        internal int Slot(BspSurface surface, bool allowOverride = true)
         {
             surface.Flags = SurfaceFlags(surface);
             if ((surface.Flags & 0x80u) != 0 && skyPortal)
@@ -91,10 +92,10 @@ namespace Hp2.Geometry
             }
             bool unlit = (surface.Flags & 0x400000u) != 0;
             bool blended = (surface.Flags & (4u | 0x40u | 0x20000000u)) != 0;
-            if (!unlit && !bakedShader && !blended) return Slot(surface.Texture, surface.Flags);
+            if (!unlit && !bakedShader && !blended) return Slot(surface.Texture, surface.Flags, allowOverride);
 
             const uint materialFlags = 0xA0000000u | 0x400000u | 0x100u | 0x40u | 4u | 2u;
-            long key = ((long)surface.Texture << 32) | (surface.Flags & materialFlags);
+            long key = ((long)surface.Texture << 33) | (allowOverride ? 1L << 32 : 0L) | (surface.Flags & materialFlags);
             if (surfaceSlots.TryGetValue(key, out int found)) return found;
 
             bool translucent = (surface.Flags & 4u) != 0;
@@ -102,7 +103,7 @@ namespace Hp2.Geometry
             bool alpha = !translucent && !modulated && (surface.Flags & 0x20000000u) != 0;
             bool masked = (surface.Flags & 2u) != 0;
             var selected = unlit || !bakedShader ? Resources.Load<Shader>("Hp2UnlitSurface") : bakedShader;
-            int slot = CreateSlot(surface.Texture, masked, key, surfaceSlots, selected);
+            int slot = CreateSlot(surface.Texture, masked, key, surfaceSlots, selected, allowOverride);
             var material = materials[slot];
             if (material.HasProperty("_Cutoff")) material.SetFloat("_Cutoff", masked ? .5f : 0);
             ApplyRenderState(material, surface.Flags, translucent, modulated, alpha);
@@ -122,19 +123,19 @@ namespace Hp2.Geometry
             }
 
         }
-        internal int Slot(int textureRef, uint polyFlags)
+        internal int Slot(int textureRef, uint polyFlags, bool allowOverride = true)
         {
             bool masked = (polyFlags & 2u) != 0;
-            long key = ((long)textureRef << 1) | (masked ? 1L : 0L);
+            long key = ((long)textureRef << 2) | (masked ? 1L : 0L) | (allowOverride ? 2L : 0L);
             if (slots.TryGetValue(key, out int slot)) return slot;
-            return CreateSlot(textureRef, masked, key, slots, shader);
+            return CreateSlot(textureRef, masked, key, slots, shader, allowOverride);
         }
 
-        internal int MeshSlot(int textureRef, uint flags, bool seam = false)
+        internal int MeshSlot(int textureRef, uint flags, bool seam = false, bool allowOverride = true)
         {
             flags |= source.Flags(textureRef);
             const uint renderFlags = 0xA0400146u;
-            long key = ((long)textureRef << 32) | (flags & renderFlags);
+            long key = ((long)textureRef << 33) | (allowOverride ? 1L << 32 : 0L) | (flags & renderFlags);
             var cache = seam ? seamSlots : meshSlots;
             if (cache.TryGetValue(key, out int found)) return found;
             if (!meshShader) meshShader = Resources.Load<Shader>("Hp2MeshLighting");
@@ -142,7 +143,7 @@ namespace Hp2.Geometry
             bool modulated = !translucent && (flags & 0x40u) != 0;
             bool alpha = !translucent && !modulated && (flags & 0x20000000u) != 0;
             bool masked = (flags & 2u) != 0;
-            int slot = CreateSlot(textureRef, masked, key, cache, meshShader);
+            int slot = CreateSlot(textureRef, masked, key, cache, meshShader, allowOverride);
             var material = materials[slot];
             material.SetFloat("_Masked", masked ? 1 : 0);
             material.SetFloat("_SurfaceUnlit", (flags & 0x400000u) != 0 ? 1 : 0);
@@ -158,7 +159,8 @@ namespace Hp2.Geometry
             foreach (int slot in seamSlots.Values) materials[slot].SetTexture("_BspLight", atlas);
         }
 
-        private int CreateSlot(int textureRef, bool masked, long key, Dictionary<long,int> cache, Shader selected)
+        private int CreateSlot(int textureRef, bool masked, long key, Dictionary<long,int> cache, Shader selected,
+            bool allowOverride = true)
         {
             int slot = materials.Count;
             var material = new Material(selected);
@@ -169,13 +171,27 @@ namespace Hp2.Geometry
             {
                 var image = source.Read(textureRef, masked);
                 if (image == null) return slot;
+                sourceSizes[slot] = new Vector2(image.Width, image.Height);
                 if (Environment.GetEnvironmentVariable("HP2_UV_PROBE") != null)
                     Debug.Log($"UVTEX {image.Name} {image.Width}x{image.Height} masked={masked} slot={slot}");
-                var texture = new Texture2D(image.Width, image.Height, TextureFormat.RGBA32, true);
+                Texture2D texture;
+                string overridePath = string.IsNullOrEmpty(image.Path) ? image.Name : image.Path;
+                // HD overrides are opted in per surface: horizontal BSP surfaces and
+                // moving brushes must stay original even when they share a sheet
+                // with a wall, otherwise rugs/floors change with the wall set.
+                if (!allowOverride || !TextureOverrides.TryLoad(image.Package, overridePath, masked, out texture))
+                {
+                    texture = new Texture2D(image.Width, image.Height, TextureFormat.RGBA32, true);
+                    texture.SetPixelData(image.Rgba, 0);
+                    texture.Apply(true, true);
+                }
                 textures.Add(texture);
                 texture.name = image.Name;
-                texture.SetPixelData(image.Rgba, 0);
-                texture.Apply(true, true);
+                // Ultra's Forced On already raised AF to 9x; High/WebGL use the per-texture level.
+                // The slight negative bias keeps the low-resolution source art from washing out at distance.
+                texture.filterMode = FilterMode.Trilinear;
+                texture.anisoLevel = 16;
+                texture.mipMapBias = -0.5f;
                 material.name = image.Name;
                 material.mainTexture = texture;
                 if (masked)
@@ -196,6 +212,7 @@ namespace Hp2.Geometry
         internal Vector2 Size(int slot)
         {
             if (slot == skySlot) return Vector2.one;
+            if (sourceSizes.TryGetValue(slot, out var originalSize)) return originalSize;
             var texture = materials[slot].mainTexture;
             return texture == null ? Vector2.one : new Vector2(texture.width, texture.height);
         }
@@ -211,5 +228,3 @@ namespace Hp2.Geometry
         }
     }
 }
-
-

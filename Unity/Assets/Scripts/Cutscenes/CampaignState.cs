@@ -95,6 +95,89 @@ namespace Hp2.Cutscenes
             }
         }
 
+        // Per-source respawn data for chests and bean-producing knight spawners.
+        // Generation gives every restocked batch fresh pickup IDs; ready ticks are UTC
+        // so the cooldown continues across map changes and save/load.
+        [Serializable]
+        internal sealed class CandySource
+        {
+            public string key;
+            public int generation;
+            public long readyTicksUtc;
+        }
+
+        private readonly Dictionary<string, int> candyGenerations =
+            new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, long> candyReadyTicks =
+            new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+        private int knightAttempts;
+
+        internal int KnightAttempts => knightAttempts;
+        internal void AddKnightAttempts(int count)
+        {
+            if (count > 0) knightAttempts += count;
+        }
+        internal bool TakeKnightAttempt()
+        {
+            if (knightAttempts <= 0) return false;
+            knightAttempts--;
+            return true;
+        }
+        internal void RestoreKnightAttempts(int count) => knightAttempts = Math.Max(0, count);
+
+        internal void GrantDebugStoryRewards()
+        {
+            int transitions = StoryStateProgress.TransitionsFor(Current);
+            for (int i = 0; i < transitions; i++) AddBeans(1);
+            AddKnightAttempts(transitions);
+            Hp2.Preview.PickupBanner.Current?.Show(Hp2.Preview.PickupBanner.Kind.Beans, BeanCount);
+            UnityEngine.Debug.Log($"Debug story state {Current}: granted {transitions} beans and {transitions} knight attempts");
+        }
+
+        internal int GetCandyGeneration(string key) =>
+            !string.IsNullOrEmpty(key) && candyGenerations.TryGetValue(key, out int value) ? value : 0;
+
+        internal void SetCandyGeneration(string key, int value)
+        {
+            if (string.IsNullOrEmpty(key)) return;
+            if (value > 0) candyGenerations[key] = value;
+            else candyGenerations.Remove(key);
+        }
+
+        internal long GetCandyReadyTicks(string key) =>
+            !string.IsNullOrEmpty(key) && candyReadyTicks.TryGetValue(key, out long value) ? value : 0L;
+
+        internal void SetCandyReadyTicks(string key, long ticksUtc)
+        {
+            if (string.IsNullOrEmpty(key)) return;
+            if (ticksUtc > 0) candyReadyTicks[key] = ticksUtc;
+            else candyReadyTicks.Remove(key);
+        }
+
+        internal CandySource[] CaptureCandies()
+        {
+            var keys = new SortedSet<string>(candyGenerations.Keys, StringComparer.OrdinalIgnoreCase);
+            keys.UnionWith(candyReadyTicks.Keys);
+            var result = new List<CandySource>();
+            foreach (string key in keys)
+                result.Add(new CandySource { key = key, generation = GetCandyGeneration(key),
+                    readyTicksUtc = GetCandyReadyTicks(key) });
+            return result.ToArray();
+        }
+
+        internal void RestoreCandies(CandySource[] saved)
+        {
+            candyGenerations.Clear();
+            candyReadyTicks.Clear();
+            if (saved == null) return;
+            foreach (var row in saved)
+            {
+                if (row == null || string.IsNullOrEmpty(row.key)) continue;
+                SetCandyGeneration(row.key, row.generation);
+                SetCandyReadyTicks(row.key, row.readyTicksUtc);
+            }
+        }
+
         [Serializable]
         internal sealed class VendorStock
         {
@@ -439,7 +522,8 @@ namespace Hp2.Cutscenes
             return !hasState;
         }
 
-        public bool TryExecute(string command, ISet<string> cues = null, string playerName = "Harry")
+        public bool TryExecute(string command, ISet<string> cues = null, string playerName = "Harry",
+            bool awardGStateRewards = true)
         {
             var parts = command.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
             bool playerCommand = parts.Length > 0 && (parts[0].Equals(playerName, StringComparison.OrdinalIgnoreCase) ||
@@ -504,11 +588,19 @@ namespace Hp2.Cutscenes
             string state;
             if (!states.TryGetValue(parts[2], out state))
                 throw new InvalidDataException("Unknown campaign state " + parts[2]);
+            bool changed = !string.Equals(Current, state, StringComparison.OrdinalIgnoreCase);
+            string previous = Current;
             Current = state;
+            if (changed && awardGStateRewards)
+            {
+                AddBeans(1);
+                AddKnightAttempts(1);
+                Hp2.Preview.PickupBanner.Current?.Show(Hp2.Preview.PickupBanner.Kind.Beans, BeanCount);
+                UnityEngine.Debug.Log($"GState {previous} -> {state}: +1 bean, +1 knight attempt, " +
+                    $"beans={BeanCount}, attempts={KnightAttempts}");
+            }
             return true;
         }
 
     }
 }
-
-

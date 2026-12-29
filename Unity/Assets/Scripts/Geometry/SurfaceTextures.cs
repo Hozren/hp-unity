@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using Hp2.Packages;
@@ -7,7 +7,7 @@ namespace Hp2.Geometry
 {
     public sealed class SurfaceImage
     {
-        public string Name;
+        public string Name, Package, Path;
         public int Width, Height;
         public byte[] Rgba;
     }
@@ -359,7 +359,16 @@ namespace Hp2.Geometry
                         (flags & 0x20000000u) != 0 ? table[src+3] : (byte)255;
                 }
                 if (masked && extendMaskedEdges) ExtendMaskedEdges(rgba, source, width, height);
-                return new SurfaceImage { Name = e.Name, Width = width, Height = height, Rgba = rgba };
+                int exportReference = Array.IndexOf(p.Exports, e) + 1;
+                string imagePath = ObjectPath(p, exportReference);
+                string packageName = Path.GetFileNameWithoutExtension(p.Path);
+                if (imagePath.StartsWith(packageName + ".", StringComparison.OrdinalIgnoreCase))
+                    imagePath = imagePath.Substring(packageName.Length + 1);
+                return new SurfaceImage
+                {
+                    Name = e.Name, Package = packageName, Path = imagePath,
+                    Width = width, Height = height, Rgba = rgba
+                };
             }
         }
 
@@ -397,5 +406,3 @@ namespace Hp2.Geometry
         }
     }
 }
-
-

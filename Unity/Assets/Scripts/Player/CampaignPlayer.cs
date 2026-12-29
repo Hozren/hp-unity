@@ -72,13 +72,20 @@ namespace Hp2.Player
 #if !UNITY_WEBGL || UNITY_EDITOR
                 folder = Option("--game-data") ?? FindGameData();
 #endif
+                string clipOutput = Option("--render-loading-clip");
+                if (clipOutput != null)
+                {
+                    StartCoroutine(LoadingClipCapture.Render(folder, clipOutput));
+                    return;
+                }
                 Scan();
                 menuListener = gameObject.AddComponent<AudioListener>();
                 frontEnd = gameObject.AddComponent<CampaignFrontEnd>();
-                frontEnd.Initialize(folder, StartSlot, LoadSlot);
+                frontEnd.Initialize(folder, StartSlot, LoadSlotFromMenu);
                 pauseMenu = gameObject.AddComponent<CampaignPauseMenu>();
                 pauseMenu.Initialize(this);
                 debugPanel = new CampaignDebugPanel(this);
+                MapLoadingScreen.Install(gameObject, folder);
                 string requested = Option("--map");
                 string capture = Option("--capture-frame");
                 bool captureDisplay = Array.IndexOf(Environment.GetCommandLineArgs(), "--capture-display") >= 0;
@@ -90,8 +97,7 @@ namespace Hp2.Player
                 {
                     if (requested != null || capture != null) throw new ArgumentException("--load-slot cannot be combined with --map or --capture-frame");
                     if (!int.TryParse(loadSlot, out int slot) || slot < 0) throw new ArgumentException("--load-slot requires a nonnegative slot number");
-                    LoadSlot(slot);
-                    if (!active) Application.Quit(1);
+                    StartCoroutine(LoadSlotAtStartup(slot));
                     return;
                 }
                 bool newGame = Array.IndexOf(Environment.GetCommandLineArgs(), "--new-game") >= 0;
@@ -143,53 +149,77 @@ namespace Hp2.Player
         private IEnumerator StartWeb()
         {
             folder = "/hp2/GameData";
-            yield return LoadWebData();
+            MapLoadingScreen.Install(gameObject, folder);
+            var job = MapLoadingScreen.Track(LoadWebData());
+            yield return MapLoadingScreen.Run(job);
+            if (job.Error != null) Report(job.Error);
             if (message == null) Initialize();
         }
 
         private IEnumerator LoadWebData()
         {
             message = "Загрузка данных игры…";
+            MapLoadingScreen.SetProgress(0f, "Данные игры");
             string[] archives;
             using (var manifest = UnityWebRequest.Get(WebDataUrl("archives.txt")))
             {
-                yield return manifest.SendWebRequest();
+                var operation = manifest.SendWebRequest();
+                while (!operation.isDone) yield return null;
                 if (manifest.result != UnityWebRequest.Result.Success)
-                {
-                    Report(new IOException(manifest.error));
-                    yield break;
-                }
+                    throw new IOException(manifest.error);
                 archives = manifest.downloadHandler.text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
             }
             for (int i = 0; i < archives.Length; i++)
             {
-                message = $"Загрузка данных игры… {i + 1}/{archives.Length}";
+                string stage = "Данные игры " + (i + 1) + "/" + archives.Length;
                 using var request = UnityWebRequest.Get(WebDataUrl(archives[i]));
-                yield return request.SendWebRequest();
-                if (request.result != UnityWebRequest.Result.Success)
+                var operation = request.SendWebRequest();
+                while (!operation.isDone)
                 {
-                    Report(new IOException(archives[i] + ": " + request.error));
-                    yield break;
+                    float part = Mathf.Clamp01(request.downloadProgress);
+                    MapLoadingScreen.SetProgress((i + part * .3f) / archives.Length, stage);
+                    yield return null;
                 }
-                try
+                if (request.result != UnityWebRequest.Result.Success)
+                    throw new IOException(archives[i] + ": " + request.error);
+                using (var contents = new MemoryStream(request.downloadHandler.data, false))
+                using (var archive = new ZipArchive(contents, ZipArchiveMode.Read))
                 {
-                    using var contents = new MemoryStream(request.downloadHandler.data, false);
-                    using var archive = new ZipArchive(contents, ZipArchiveMode.Read);
+                    long total = 0;
+                    foreach (var item in archive.Entries)
+                        if (!string.IsNullOrEmpty(item.FullName) && !item.FullName.EndsWith("/")) total += item.Length;
+                    long done = 0;
+                    var buffer = new byte[64 * 1024];
+                    var sliceClock = System.Diagnostics.Stopwatch.StartNew();
                     foreach (var entry in archive.Entries)
                     {
+                        if (string.IsNullOrEmpty(entry.FullName) || entry.FullName.EndsWith("/")) continue;
                         string path = Path.GetFullPath(Path.Combine(folder, entry.FullName));
                         if (!path.StartsWith(folder + "/", StringComparison.Ordinal))
                             throw new InvalidDataException("Invalid campaign data path: " + entry.FullName);
                         Directory.CreateDirectory(Path.GetDirectoryName(path));
                         using var input = entry.Open();
                         using var output = File.Open(path, FileMode.Append);
-                        input.CopyTo(output);
+                        int read;
+                        while ((read = input.Read(buffer, 0, buffer.Length)) > 0)
+                        {
+                            output.Write(buffer, 0, read);
+                            done += read;
+                            if (sliceClock.ElapsedMilliseconds < 18) continue;
+                            float local = .3f + .7f * (total > 0 ? Mathf.Clamp01((float)done / total) : 1f);
+                            MapLoadingScreen.SetProgress((i + local) / archives.Length, stage);
+                            sliceClock.Restart();
+                            yield return null;
+                        }
+                        if (sliceClock.ElapsedMilliseconds >= 18)
+                        {
+                            float local = .3f + .7f * (total > 0 ? Mathf.Clamp01((float)done / total) : 1f);
+                            MapLoadingScreen.SetProgress((i + local) / archives.Length, stage);
+                            sliceClock.Restart();
+                            yield return null;
+                        }
                     }
-                }
-                catch (Exception exception)
-                {
-                    Report(exception);
-                    yield break;
+                    MapLoadingScreen.SetProgress((i + 1f) / archives.Length, stage);
                 }
             }
             message = null;
@@ -348,21 +378,74 @@ namespace Hp2.Player
 
         private void StartSlot(int slot)
         {
-            BeginCampaign();
-            if (active) CampaignSaves.Begin(active, slot);
+            StartCoroutine(StartSlotWithLoading(slot));
         }
 
-        private void LoadSlot(int slot)
+        private IEnumerator StartSlotWithLoading(int slot)
         {
+            MapPreview loaded = null;
+            var job = MapLoadingScreen.Track(BeginCampaignWork(map => loaded = map));
+            yield return MapLoadingScreen.Run(job);
+            if (job.Error != null)
+            {
+                Report(job.Error);
+                yield break;
+            }
             try
             {
-                Activate(CampaignSaves.Load(slot));
-                Debug.Log($"Loaded campaign slot {slot}: {Path.GetFileName(active.MapPath)}");
-                string output = Option("--verify-restored-world");
-                if (output != null)
-                    File.WriteAllText(output, JsonUtility.ToJson(active.CaptureWorld()));
+                Activate(loaded);
+                if (active) CampaignSaves.Begin(active, slot);
             }
             catch (Exception exception) { Report(exception); }
+        }
+
+        private IEnumerator BeginCampaignWork(Action<MapPreview> loaded)
+        {
+            MapPreview map = null;
+            bool success = false;
+            try
+            {
+                string path = Path.Combine(folder, "Maps", "PrivetDr.unr");
+                map = MapPreview.PrepareOpen(UnrealPackage.Open(path), out var load, true, "GState000");
+                yield return load;
+                loaded(map);
+                success = true;
+            }
+            finally
+            {
+                if (!success && map) Destroy(map.gameObject);
+            }
+        }
+
+        private void LoadSlotFromMenu(int slot)
+        {
+            StartCoroutine(LoadSlotWithLoading(slot, false));
+        }
+
+        private IEnumerator LoadSlotAtStartup(int slot)
+        {
+            yield return LoadSlotWithLoading(slot, true);
+        }
+
+        private IEnumerator LoadSlotWithLoading(int slot, bool quitOnFailure)
+        {
+            MapPreview loaded = null;
+            var job = MapLoadingScreen.Track(CampaignSaves.LoadWork(slot, map => loaded = map));
+            yield return MapLoadingScreen.Run(job);
+            if (job.Error != null) Report(job.Error);
+            else
+            {
+                try
+                {
+                    Activate(loaded);
+                    Debug.Log($"Loaded campaign slot {slot}: {Path.GetFileName(active.MapPath)}");
+                    string output = Option("--verify-restored-world");
+                    if (output != null)
+                        File.WriteAllText(output, JsonUtility.ToJson(active.CaptureWorld()));
+                }
+                catch (Exception exception) { Report(exception); }
+            }
+            if (quitOnFailure && !active) Application.Quit(1);
         }
 
         private void Activate(MapPreview map)
@@ -379,7 +462,10 @@ namespace Hp2.Player
         {
             try
             {
-                Activate(MapPreview.Open(UnrealPackage.Open(path), playCampaign, initialState));
+                var next = MapPreview.Open(UnrealPackage.Open(path), playCampaign, initialState);
+                if (!string.Equals(initialState, "GState000", StringComparison.OrdinalIgnoreCase))
+                    next.State.GrantDebugStoryRewards();
+                Activate(next);
                 Debug.Log("Opened campaign map " + Path.GetFileName(path) + " in " + active.StateAtLoad);
             }
             catch (Exception exception) { Report(exception); }
@@ -448,6 +534,7 @@ namespace Hp2.Player
         internal void OpenDebugMap(string path, bool playCampaign, string state, string selectedStart)
         {
             var next = MapPreview.Open(UnrealPackage.Open(path), playCampaign, state, selectedStart: selectedStart);
+            next.State.GrantDebugStoryRewards();
             CloseDebug();
             if (active)
             {
@@ -470,6 +557,7 @@ namespace Hp2.Player
         {
             if (!active && menuMusic) menuMusic.volume = CampaignFrontEnd.MusicGain;
             if (debugPanel == null) return;
+            if (MapLoadingScreen.Active || CampaignSaveNotice.Active || Hp2.Spells.WizardCardPickups.Celebrating) return;
             if (Input.GetKeyDown(KeyCode.F1))
             {
                 if (debugOpen) CloseDebug();
@@ -492,11 +580,11 @@ namespace Hp2.Player
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
             if (webFont && GUI.skin.font != webFont) GUI.skin.font = webFont;
-            if (!frontEnd && !string.IsNullOrEmpty(message))
+            if (!frontEnd && !MapLoadingScreen.Active && !string.IsNullOrEmpty(message))
                 GUI.Label(new Rect(20, 20, Screen.width - 40, 40), message);
 #endif
             if (debugOpen) debugPanel.Draw();
-            else if (!active && frontEnd) frontEnd.Draw(message);
+            else if (!active && frontEnd && !MapLoadingScreen.Active) frontEnd.Draw(message);
         }
     }
 }

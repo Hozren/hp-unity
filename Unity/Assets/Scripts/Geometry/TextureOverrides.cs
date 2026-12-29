@@ -1,62 +1,126 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using Hp2.Packages;
 using UnityEngine;
 
 namespace Hp2.Geometry
 {
     /// <summary>
-    /// Optional external HD texture overrides. Files live under
-    /// StreamingAssets/TexturesHD/{package}/{texture}.png (opaque) or
-    /// {texture}_m.png (masked). A missing file keeps the original texture.
+    /// Optional HD texture overrides packed as DXT1/DXT5 .utx packages.
+    /// Files live under GameData/TexturesHD/{package}.utx (large packages
+    /// may be split into {package}.partNN.utx). Exports use the original
+    /// group-qualified name; masked surfaces use the "{name}_m" export.
+    /// A missing package or export keeps the original game texture.
     /// </summary>
     public static class TextureOverrides
     {
+        private sealed class PackagePart
+        {
+            internal SurfaceTextures Decoder;
+            internal Dictionary<string, int> Exports;
+        }
+
         private static bool rootResolved;
         private static string root;
+        private static readonly Dictionary<string, List<PackagePart>> Packages =
+            new Dictionary<string, List<PackagePart>>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Point the override loader at the active GameData folder.</summary>
+        public static void SetRoot(string gameDataFolder)
+        {
+            root = Path.Combine(gameDataFolder, "TexturesHD");
+            rootResolved = true;
+            Packages.Clear();
+        }
 
         public static bool TryLoad(string package, string textureName, bool masked, out Texture2D texture)
         {
             texture = null;
             if (string.IsNullOrEmpty(package) || string.IsNullOrEmpty(textureName) || !Enabled()) return false;
-            if (!rootResolved)
-            {
-                root = Path.Combine(Application.streamingAssetsPath, "TexturesHD");
-                rootResolved = true;
-            }
-            string folder = Path.Combine(root, package);
-            string opaque = Path.Combine(folder, textureName + ".png");
-            string maskedPath = Path.Combine(folder, textureName + "_m.png");
-            string path = null;
-            if (masked)
-            {
-                if (File.Exists(maskedPath)) path = maskedPath;
-            }
-            else if (File.Exists(opaque)) path = opaque;
-            else if (File.Exists(maskedPath)) path = maskedPath;
-            if (path == null) return false;
             try
             {
-                byte[] bytes = File.ReadAllBytes(path);
-                if (bytes.Length == 0) return false;
-                var loaded = new Texture2D(2, 2, TextureFormat.RGBA32, true, false);
-                if (!loaded.LoadImage(bytes, true))
+                if (!rootResolved)
                 {
-                    UnityEngine.Object.Destroy(loaded);
-                    return false;
+                    string folder = Directory.GetParent(Application.dataPath)?.FullName ?? Application.dataPath;
+                    for (var dir = new DirectoryInfo(folder); dir != null; dir = dir.Parent)
+                    {
+                        string candidate = Path.Combine(dir.FullName, "GameData");
+                        if (Directory.Exists(Path.Combine(candidate, "Maps")))
+                        {
+                            SetRoot(candidate);
+                            break;
+                        }
+                    }
+                    if (!rootResolved) SetRoot(Path.Combine(folder, "GameData"));
                 }
-                loaded.name = textureName;
-                loaded.filterMode = FilterMode.Trilinear;
-                loaded.anisoLevel = 16;
-                loaded.mipMapBias = -0.5f;
-                texture = loaded;
-                Debug.Log($"HDTEX {package}/{textureName} {(masked ? "masked" : "opaque")} {loaded.width}x{loaded.height}");
-                return true;
+                foreach (var part in Parts(package))
+                {
+                    int reference;
+                    if (masked)
+                    {
+                        if (!part.Exports.TryGetValue(textureName + "_m", out reference)) continue;
+                    }
+                    else if (!part.Exports.TryGetValue(textureName, out reference) &&
+                             !part.Exports.TryGetValue(textureName + "_m", out reference)) continue;
+
+                    var compressed = part.Decoder.ReadCompressed(reference);
+                    byte[] rgba = compressed.CompFormat == 7
+                        ? DxtTextureDecoder.DecodeDxt5(compressed.Blocks, compressed.Width, compressed.Height)
+                        : DxtTextureDecoder.DecodeDxt1(compressed.Blocks, compressed.Width, compressed.Height);
+                    var loaded = new Texture2D(compressed.Width, compressed.Height, TextureFormat.RGBA32, true, false);
+                    loaded.SetPixelData(rgba, 0);
+                    loaded.Apply(true, true);
+                    loaded.name = textureName;
+                    loaded.filterMode = FilterMode.Trilinear;
+                    loaded.anisoLevel = 16;
+                    loaded.mipMapBias = -0.5f;
+                    texture = loaded;
+                    Debug.Log($"HDTEX {package}/{textureName} {(masked ? "masked" : "opaque")} " +
+                              $"{compressed.Width}x{compressed.Height} DXT{(compressed.CompFormat == 7 ? 5 : 1)}");
+                    return true;
+                }
+                return false;
             }
             catch (Exception error)
             {
                 Debug.LogWarning($"HDTEX failed {package}/{textureName}: {error.Message}");
                 return false;
             }
+        }
+
+        private static List<PackagePart> Parts(string package)
+        {
+            if (Packages.TryGetValue(package, out var parts)) return parts;
+            parts = new List<PackagePart>();
+            if (!Directory.Exists(root)) return parts;
+            foreach (string path in Directory.GetFiles(root, "*.utx"))
+            {
+                string stem = Path.GetFileNameWithoutExtension(path);
+                if (!stem.Equals(package, StringComparison.OrdinalIgnoreCase) &&
+                    !stem.StartsWith(package + ".part", StringComparison.OrdinalIgnoreCase)) continue;
+                try
+                {
+                    var unreal = UnrealPackage.Open(path);
+                    var exports = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                    for (int i = 0; i < unreal.Exports.Length; i++)
+                    {
+                        var item = unreal.Exports[i];
+                        if (unreal.ClassName(item) == "Texture") exports[item.Name] = i + 1;
+                    }
+                    parts.Add(new PackagePart
+                    {
+                        Decoder = new SurfaceTextures(unreal),
+                        Exports = exports
+                    });
+                }
+                catch (Exception error)
+                {
+                    Debug.LogWarning($"HDTEX package failed {path}: {error.Message}");
+                }
+            }
+            Packages[package] = parts;
+            return parts;
         }
 
         private static bool Enabled()

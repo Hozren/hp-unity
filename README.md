@@ -87,6 +87,7 @@
 - [STATUS.md](STATUS.md) — текущее состояние, проверки и известные ограничения.
 - [INVENTORY.md](INVENTORY.md) — инвентаризация содержимого, история сборок, хеши и ссылки на отчёты.
 - [Verification/ReadmeGallery/README.md](Verification/ReadmeGallery/README.md) — как сделаны новые кадры для этого README.
+- [Verification/TextureUtx/README.md](Verification/TextureUtx/README.md) — HD-текстуры в DXT `.utx`, новый загрузчик и проверка.
 
 Проект собран на Unity 6000.0.73f1.
 

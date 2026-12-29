@@ -4,6 +4,7 @@ using System.IO.Compression;
 using System.Collections;
 using Hp2.Packages;
 using Hp2.Cutscenes;
+using Hp2.Geometry;
 using System.Linq;
 using Hp2.Preview;
 using UnityEngine;
@@ -72,6 +73,7 @@ namespace Hp2.Player
 #if !UNITY_WEBGL || UNITY_EDITOR
                 folder = Option("--game-data") ?? FindGameData();
 #endif
+                TextureOverrides.SetRoot(folder);
                 string clipOutput = Option("--render-loading-clip");
                 if (clipOutput != null)
                 {
@@ -149,6 +151,7 @@ namespace Hp2.Player
         private IEnumerator StartWeb()
         {
             folder = "/hp2/GameData";
+            TextureOverrides.SetRoot(folder);
             MapLoadingScreen.Install(gameObject, folder);
             var job = MapLoadingScreen.Track(LoadWebData());
             yield return MapLoadingScreen.Run(job);

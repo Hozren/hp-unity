@@ -29,6 +29,7 @@
 Текущий отчёт по восстановлению оригинального экрана загрузки: [LoadingScreen](LoadingScreen/README.md).
 Текущий отчёт по HD-апскейлу школьных досок и разным меловым сюжетам: [BlackboardHD](BlackboardHD/README.md).
 Текущий отчёт по HD-заглушкам пустых карточек фолианта и причине «острых краёв»: [FolioHD](FolioHD/README.md).
+Текущий отчёт по упаковке HD-текстур в DXT `.utx` и загрузчику TextureOverrides: [TextureUtx](TextureUtx/README.md).
 Текущий отчёт по анимированным экранам загрузки и генератору роликов для всех заклинаний: [LoadingClips](LoadingClips/README.md).
 Текущий отчёт по полосе прогресса загрузки для Windows и WebGL: [LoadingProgress](LoadingProgress/README.md).
 Текущий отчёт по индикации сохранения на книге и звуку/анимации подбора карточки: [SaveCardNotice](SaveCardNotice/README.md).

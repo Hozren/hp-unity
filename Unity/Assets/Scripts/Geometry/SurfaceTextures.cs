@@ -138,16 +138,17 @@ namespace Hp2.Geometry
             return ReadBitmap(p, e, masked, extendMaskedEdges, depth);
         }
 
-        internal (int Width, int Height, byte[] Blocks) ReadDxt5(int reference)
+        internal (int Width, int Height, byte[] Blocks, int CompFormat) ReadCompressed(int reference)
         {
             var package = map;
             var export = Resolve(ref package, reference);
             using var reader = new BinaryReader(new MemoryStream(package.ReadPayload(export)));
             if (package.Version == 115) UnrealPackage.Compact(reader);
             Header(package, reader, out _, out _, out _, out int compressedFormat);
-            // HP2 uses format 7 for DXT5 in a second mip array after the palette mips.
-            if (compressedFormat != 7 || package.Version != 115)
-                throw new NotSupportedException("DXT5 texture: " + export.Name);
+            // HP2 stores DXT1 as format 5 and DXT5 as format 7 in a second mip
+            // array after the optional palette mips.
+            if (package.Version != 115 || (compressedFormat != 5 && compressedFormat != 7))
+                throw new NotSupportedException("Compressed texture: " + export.Name);
             int mipCount = UnrealPackage.Compact(reader);
             if (mipCount < 0 || mipCount > 15) throw new InvalidDataException(export.Name);
             for (int mip = 0; mip < mipCount; mip++)
@@ -158,17 +159,26 @@ namespace Hp2.Geometry
                     throw new InvalidDataException(export.Name);
                 reader.BaseStream.Position += length + 10; // USize, VSize, UBits, VBits
             }
-            if (UnrealPackage.Compact(reader) <= 0) throw new InvalidDataException("No DXT5 mips: " + export.Name);
+            if (UnrealPackage.Compact(reader) <= 0) throw new InvalidDataException("No compressed mips: " + export.Name);
             reader.ReadInt32();
             int size = UnrealPackage.Compact(reader);
-            if (size <= 0 || size > reader.BaseStream.Length - reader.BaseStream.Position - 10)
+            if (size <= 0 || size > reader.BaseStream.Length - reader.BaseStream.Position - 8)
                 throw new InvalidDataException(export.Name);
             var blocks = reader.ReadBytes(size);
             int width = reader.ReadInt32(), height = reader.ReadInt32();
+            int blockBytes = compressedFormat == 7 ? 16 : 8;
             if (width <= 0 || height <= 0 || width > 16384 || height > 16384 ||
-                ((width + 3) / 4) * ((height + 3) / 4) * 16 != size)
-                throw new InvalidDataException("Invalid DXT5 dimensions: " + export.Name);
-            return (width, height, blocks);
+                ((width + 3) / 4) * ((height + 3) / 4) * blockBytes != size)
+                throw new InvalidDataException("Invalid compressed dimensions: " + export.Name);
+            return (width, height, blocks, compressedFormat);
+        }
+
+        internal (int Width, int Height, byte[] Blocks) ReadDxt5(int reference)
+        {
+            var compressed = ReadCompressed(reference);
+            if (compressed.CompFormat != 7)
+                throw new NotSupportedException("DXT5 texture");
+            return (compressed.Width, compressed.Height, compressed.Blocks);
         }
 
         public uint Flags(int reference)

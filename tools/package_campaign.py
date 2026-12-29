@@ -14,6 +14,7 @@ RUNTIME_EXTENSIONS = {
     "Music": {".ogg"},
     "System": {".u", ".ini", ".int", ".rus"},
     "Textures": {".utx"},
+    "TexturesHD": {".utx"},
 }
 
 

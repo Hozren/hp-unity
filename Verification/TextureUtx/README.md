@@ -71,9 +71,12 @@ python tools/pack_texture_utx.py `
   `Shapes.NeutralSpell` — mean RGB 2.07/255. Отличие — ожидаемая потеря
   DXT-компрессии; сверка с DDS-декодером Pillow совпала.
 - Zip-тест (DEFLATE level 9) всех 35 UTX: **244.2 МиБ** из 524.6 МиБ
-  (ratio 0.466) — то есть WebGL-артефакт должен уложиться в лимит
-  GitHub Pages с запасом (оценка ~0.72 ГиБ против 1 ГБ; точный размер
-  появится только при пересборке WebGL).
+  (ratio 0.466).
+- **CI-проверка WebGL прошла:** run
+  [52505179803](https://github.com/Hozren/hp-unity/actions/runs/52505179803)
+  (`f86a5146`): Windows и WebGL успешны, `Package WebGL campaign data`
+  сообщил **`GitHub Pages site: 757,520,737 bytes`** (~722.5 МиБ) и
+  `Packaged 543 campaign data files`; деплой на Pages прошёл.
 - **Windows-сборка проверена:** собрана через
   `Hp2.Player.Editor.CampaignBuild.Windows` (Unity 6000.0.73f1) в
   `D:\repos\hp-unity-build-test\Campaign.exe`, метка **`2026-12-29 11:47:47 +01:00`**.

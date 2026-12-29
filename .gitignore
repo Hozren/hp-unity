@@ -12,5 +12,12 @@
 /Verification/**/*.gif
 /Verification/**/*.tif
 /Verification/**/*.tiff
+# Per-run save snapshots are local intermediates. A few referenced examples stay tracked.
+/Verification/Routes/**/campaign-slot-*.json
+/Verification/Routes/**/initial-slot-*.json
+/Verification/Routes/**/start-slot.json
+/Verification/Routes/**/result-*-slot.json
+/Verification/**/bin/
+/Verification/**/obj/
 /ObjectInventory/ui_health_repeat_clamp.png
 __pycache__/

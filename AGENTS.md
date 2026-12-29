@@ -7,6 +7,17 @@
 - старые сведения не удаляй молча: помечай их как исторические (сборка/дата) и добавляй новую проверку поверх;
 - проверяй, что относительные ссылки в изменённых документах ведут на существующие файлы, а в финальном ответе пользователю давай ссылку на актуальный отчёт.
 
+# Текстуры и HD-набор
+
+Актуальная схема — с 29.12.2026, подробности и проверка: [Verification/TextureUtx/README.md](Verification/TextureUtx/README.md).
+
+- **Оригинальные текстуры не трогать:** `GameData/Textures/*.utx` и `GameData/System/HPModels.u` остаются исходными. HD-замены не перезаписывают их.
+- **HD мира и персонажей хранятся только в `GameData/TexturesHD/*.utx`** (Unreal Package v115): opaque — DXT1 (`CompFormat=5`), masked — DXT5 (`CompFormat=7`). Имя экспорта — исходный групповой путь (`walls.HWStone`, `Skins.sk…`), masked-вариант — `…_m`. Крупный `HPModels` делится на `HPModels.partNN.utx` (частями <100 МБ); загрузчик сам открывает все части пакета.
+- **Не складывать PNG в `Unity/Assets/StreamingAssets/TexturesHD`** — эта папка удалена, чтобы не раздувать WebGL-артефакт. PNG-исходники апскейла держать вне Git (`_out`/каталог апскейла) и упаковывать в UTX.
+- Загрузка: `TextureOverrides.TryLoad` читает `TexturesHD` из активного `GameData` (root задаёт `CampaignPlayer`), декодирует через `SurfaceTextures.ReadCompressed` + `DxtTextureDecoder`; при отсутствии пакета/экспорта возвращается оригинал, `HP2_HD_TEXTURES=0` отключает HD. `tools/package_campaign.py` включает `TexturesHD/*.utx` в `CampaignData`-архивы для Windows и WebGL.
+- Пересборка HD-набора: `python tools/pack_texture_utx.py --png-root <каталог с PNG> --out GameData/TexturesHD --texconv <texconv.exe>`. Полный набор: 31 пакет, 2417 текстур, 35 UTX, 524.6 МиБ; в zip — ~244 МиБ. DXT lossy — исходные PNG не удалять до проверки. WebGL-сайт ограничен 1 ГБ GitHub Pages (на проверке 29.12.2026 — 757 520 737 байт), поэтому после изменения набора обязательна пересборка/проверка размера.
+- **Другие HD-паки пока PNG и лежат в `Unity/Assets/StreamingAssets`:** `UIHD/{package}/{texture}.png` (читает `UiTextureOverrides`), `BoardHD/skBlackboard1Tex0_{variant}.png` (читает `BoardTextureOverrides`), `LoadingClips/*.mp4|*.png` (ролики и постеры). Не смешивать их с `GameData/TexturesHD`; они небольшие и входят в StreamingAssets.
+
 # Сборка Windows
 
 После каждого законченного изменения, которое влияет на игру, собери Windows-плеер через Hp2.Player.Editor.CampaignBuild.Windows в hp2_campaign/Builds/Windows/Campaign.exe. При параллельной работе координируй запись сборки с другими агентами. Запусти обновлённый Campaign.exe и проверь изменённый сценарий. Сообщи пользователю, какая версия доступна по постоянному пути и что проверено.

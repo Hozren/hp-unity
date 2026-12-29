@@ -1,6 +1,6 @@
 # HD-текстуры как DXT-пакеты `.utx`
 
-Дата: 2026-12-29. Исходная ревизия: `c214d713` (`main`).
+Дата: 2026-12-29. Исходная ревизия: `af861b2b` (`main`).
 
 ## Что сделано
 
@@ -74,7 +74,7 @@ python tools/pack_texture_utx.py `
   (ratio 0.466).
 - **CI-проверка WebGL прошла:** run
   [52505179803](https://github.com/Hozren/hp-unity/actions/runs/52505179803)
-  (`f86a5146`): Windows и WebGL успешны, `Package WebGL campaign data`
+  (`251e124e`): Windows и WebGL успешны, `Package WebGL campaign data`
   сообщил **`GitHub Pages site: 757,520,737 bytes`** (~722.5 МиБ) и
   `Packaged 543 campaign data files`; деплой на Pages прошёл.
 - **Windows-сборка проверена:** собрана через

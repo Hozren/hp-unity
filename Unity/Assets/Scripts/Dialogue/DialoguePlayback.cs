@@ -23,6 +23,8 @@ namespace Hp2.Dialogue
         private Func<string> heldGameplayCaption;
         internal bool HasCutsceneSubtitle => cutsceneLines.Count > 0;
         internal const float SubtitleBorderFraction = .125f;
+        private const float CaptionHeightFactor = .028f;
+        private const int MinimumCaptionFontSize = 10;
         internal void BindDirector(Hp2.Cutscenes.CutsceneDirector owner)
         {
             owner.BindDialogue(this);
@@ -87,6 +89,38 @@ namespace Hp2.Dialogue
 
         public bool TryStart(string lineId, out AudioSource source, bool showSubtitle = true, bool cutscene = false) =>
             TryStart(lineId, out source, out _, gameObject, 1f, showSubtitle, cutscene);
+
+        // Original PlayDialog: when the Sound export is absent, it still shows
+        // the localized line and uses a text-length duration. Some Ginny and
+        // other lines have no voice export in AllDialog.uax; returning false
+        // here would leave a cutscene's waitfor cue pending forever.
+        internal bool TryStartSilent(string lineId, out AudioSource source, bool showSubtitle, bool cutscene)
+        {
+            source = null;
+            var line = LineFor(lineId);
+            if (line == null || string.IsNullOrEmpty(line.Text)) return false;
+            float duration = 3f + line.Text.Length * .01f;
+            const int sampleRate = 22050;
+            int samples = Mathf.Max(1, Mathf.RoundToInt(duration * sampleRate));
+            var clip = AudioClip.Create(lineId + "_silent", samples, 1, sampleRate, false);
+            if (!clip.SetData(new float[samples], 0))
+            {
+                Destroy(clip);
+                return false;
+            }
+            source = gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.clip = clip;
+            source.Play();
+            playing.Add(source);
+            clips.Add(source, clip);
+            if (showSubtitle)
+            {
+                subtitles.Add(source, line.Text);
+                if (cutscene) cutsceneLines.Add(source);
+            }
+            return true;
+        }
 
         internal bool TryStart(string lineId, out AudioSource source, out DialogueAudio decoded, GameObject speaker,
             float gain, bool showSubtitle = false, bool cutscene = false)
@@ -164,6 +198,8 @@ namespace Hp2.Dialogue
             GUI.color = Color.black;
             GUI.DrawTexture(new Rect(0, top, Screen.width, height), Texture2D.whiteTexture);
             GUI.color = previous;
+            EnsureCaption();
+            caption.fontSize = PreferredCaptionFontSize();
             DrawCaptionLine(text, top + 1f);
         }
 
@@ -182,18 +218,46 @@ namespace Hp2.Dialogue
         internal void DrawCutsceneText(float height)
         {
             if (cutsceneLines.Count == 0) return;
+            EnsureCaption();
+            caption.fontSize = PreferredCaptionFontSize();
+            float width = Mathf.Max(1, Screen.width - 16);
+            float total = CutsceneTextHeight(width);
+            while (total > height && caption.fontSize > MinimumCaptionFontSize)
+            {
+                caption.fontSize--;
+                total = CutsceneTextHeight(width);
+            }
             float y = Screen.height - height + 1f;
             foreach (var pair in subtitles)
                 if (cutsceneLines.Contains(pair.Key)) y += DrawCaptionLine(pair.Value, y);
         }
 
+        private int PreferredCaptionFontSize() =>
+            Mathf.Max(MinimumCaptionFontSize, Mathf.RoundToInt(Screen.height * CaptionHeightFactor));
+
+        private float CutsceneTextHeight(float width)
+        {
+            float total = 0f;
+            foreach (var pair in subtitles)
+                if (cutsceneLines.Contains(pair.Key))
+                    total += caption.CalcHeight(new GUIContent(pair.Value), width);
+            return total;
+        }
+
+        private void EnsureCaption()
+        {
+            if (caption != null) return;
+            caption = new GUIStyle(GUI.skin.label)
+            {
+                alignment = TextAnchor.UpperCenter,
+                wordWrap = true
+            };
+            caption.normal.textColor = new Color32(127, 127, 255, 255);
+        }
+
         private float DrawCaptionLine(string text, float y)
         {
-            if (caption == null)
-            {
-                caption = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.UpperCenter, wordWrap = true };
-                caption.normal.textColor = new Color32(127, 127, 255, 255);
-            }
+            EnsureCaption();
             float width = Mathf.Max(1, Screen.width - 16);
             var content = new GUIContent(text);
             float lineHeight = caption.CalcHeight(content, width);

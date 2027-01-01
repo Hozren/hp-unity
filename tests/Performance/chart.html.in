@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><title>HP2 · Лестница и вестибюль</title>
+<style>body{background:#0e1c29;color:#eff5fa;font:16px system-ui;margin:5% auto;width:min(94%,940px)}
+h1{font-size:30px}select{font:inherit;padding:.4em;background:#16344a;color:white;border:1px solid #61829b}
+p{color:#bdcfdc}.row{display:grid;grid-template-columns:28% 1fr 14%;margin:14px 0;align-items:center;gap:6px}
+i{display:block;height:10px;background:#54d4ba;margin:3px 0;border-radius:2px}i+i{opacity:.64}.trial i{background:#efa565}
+small{color:#bacee0}a{color:inherit}b{font-variant-numeric:tabular-nums}</style>
+<h1>Большая лестница → Вестибюль</h1><p>1920 × 1080 · максимальные настройки · RTX 4060</p>
+<select id="metric"><option value="fps">Средний FPS</option><option value="low1">1% low, FPS</option><option value="p95">P95 кадра, мс</option><option value="travel">Переход, с</option><option value="load">Первая загрузка, с</option></select>
+<p>Каждая полоса — отдельный запуск. Справа среднее. Оранжевым выделены отклонённые варианты.</p><main></main>
+<small>Нажмите на полосу для просмотра замера. Исходная версия запускалась успешно один раз.</small>
+<script>
+const data=@@DATA@@,names=['Исходная','P0 · Таймер','P0 · Камера','P0 · Кэш карт','P0 · Отсечение','P1 · Тени, опыт','P1 · Тени, правка','P1 · Предзагрузка','P2 · Сортировка','P2 · Масштаб','P3 · FSR 1','Итог'];
+const control=document.querySelector('select');
+function draw(){
+ const k=control.value,max=Math.max(...data.map(x=>x[k]));
+ document.querySelector('main').innerHTML=Array.from(new Set(data.map(x=>x.stage))).map((s,i)=>{
+ const rs=data.filter(x=>x.stage===s),avg=rs.reduce((a,r)=>a+r[k],0)/rs.length;
+ return '<div class="row '+([5,8,9,10].includes(i)?'trial':'')+'"><span>'+names[i]+'</span><div>'+rs.map(x=>'<a href="'+x.run+'/result.json"><i title="'+x[k]+'" style="width:'+100*x[k]/max+'%"></i></a>').join('')+'</div><b>'+avg.toFixed(2)+'</b></div>';
+ }).join('');
+}
+control.onchange=draw;draw();
+</script></html>

@@ -1,0 +1,54 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\SoftTrial\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-211817\Adv3DungeonQuest-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-211817\light-1230-211817-Adv3DungeonQuest\player.log
+8.38, 1.29, -77.84) target=(-105.38, 1.19, -73.84) fov=78
+DRV CMD waitr .25 pos=(-108.38, 0.68, -77.84)
+DRV CMD shot classic pos=(-108.38, 0.68, -77.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-211817-Adv3DungeonQuest\classic.png
+DRV CMD debug pos=(-108.38, 0.68, -77.84)
+DRV DEBUG toggled
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+DRV CMD waitr .3 pos=(-108.38, 0.68, -77.84)
+DRV CMD shot panel pos=(-108.38, 0.68, -77.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-211817-Adv3DungeonQuest\panel.png
+DRV CMD debuglight pos=(-108.38, 0.68, -77.84)
+Trial lighting 1 enabled=True
+HALL field (123, 112, 190) spacing=1.388625 daylight probes=207357 bakeMs=190
+HALL flames revision=0 updateMs=9
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL shafts active=2
+HALL solar slices=2 openings=2
+HALL transport surfaces=87318 probes=580003 graphMs=122
+HALL lighting view=Preview camera visibleProbes=129764 HDR=True
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=129764 HDR=True
+DRV CMD waitr .25 pos=(-108.38, 0.68, -77.84)
+DRV CMD shot checked pos=(-108.38, 0.68, -77.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-211817-Adv3DungeonQuest\checked.png
+DRV CMD debug pos=(-108.38, 0.68, -77.84)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-108.38, 0.68, -77.84)
+DRV CMD shot trial pos=(-108.38, 0.68, -77.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-211817-Adv3DungeonQuest\trial.png
+DRV CMD debug pos=(-108.38, 0.68, -77.84)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-108.38, 0.68, -77.84)
+DRV CMD debuglight pos=(-108.38, 0.68, -77.84)
+Trial lighting 1 enabled=False
+HALL shafts restored=2
+DRV CMD debug pos=(-108.38, 0.68, -77.84)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-108.38, 0.68, -77.84)
+DRV CMD shot restored pos=(-108.38, 0.68, -77.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-211817-Adv3DungeonQuest\restored.png
+DRV CMD waitr .4 pos=(-108.38, 0.68, -77.84)
+DRV CMD stop pos=(-108.38, 0.68, -77.84)
+Snail orangesnail3 trail disabled; cause=disabled cleared=9
+Snail orangesnail6 trail disabled; cause=disabled cleared=9
+Snail orangesnail0 trail disabled; cause=disabled cleared=9
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-211817\light-1230-211817-Adv3DungeonQuest

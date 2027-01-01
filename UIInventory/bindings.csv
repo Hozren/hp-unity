@@ -1,0 +1,25 @@
+id,context,input,action,source
+bind-fe-mouse,FrontEnd,Левая кнопка мыши,"Активация кнопок, карточек, вкладок, чекбоксов; перетаскивание ползунков.",Unity/Assets/Scripts/Player/CampaignFrontEnd.cs:598
+bind-fe-tab,FrontEnd,Tab / Shift+Tab,Переход фокуса вперёд/назад по зарегистрированным элементам.,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs:712
+bind-fe-arrows,FrontEnd,Стрелки,Переход фокуса по геометрии; влево/вправо на ползунке меняют значение на шаг.,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs:743
+bind-fe-enter,FrontEnd,Enter / KeypadEnter / Space,Активировать элемент в фокусе.,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs:707
+bind-fe-escape,FrontEnd,Escape,Нажать «Назад»; в подтверждении экрана отменить изменение.,Unity/Assets/Scripts/Player/CampaignFrontEnd.cs:704
+bind-pause-escape,Меню паузы,Escape,Открыть паузу; закрыть паузу; из подстраницы вернуться на главную; из настроек — на предыдущую страницу или в паузу.,Unity/Assets/Scripts/Player/CampaignPauseMenu.cs:131
+bind-pause-mouse,Меню паузы,Левая кнопка мыши,"Иконки паузы, фолиант, вкладки, кнопки подтверждения, настройки; нажатие также переносит фокус на нажатый элемент.",Unity/Assets/Scripts/Player/CampaignPauseMenu.cs:828
+bind-pause-tab,Меню паузы,Tab / Shift+Tab,"Перейти к следующему/предыдущему элементу фокуса на главной странице, подстранице или в подтверждении выхода; название элемента показывается в нижней панели.",Unity/Assets/Scripts/Player/CampaignPauseMenu.cs:770
+bind-pause-arrows,Меню паузы,Стрелки,Переместить фокус по геометрии элементов паузы; в подтверждении выхода влево/вправо переключают «Да»/«Нет».,Unity/Assets/Scripts/Player/CampaignPauseMenu.cs:782
+bind-pause-enter,Меню паузы,Enter / KeypadEnter / Space,"Активировать элемент в фокусе: открыть страницу, вернуться или подтвердить действие.",Unity/Assets/Scripts/Player/CampaignPauseMenu.cs:770
+bind-pause-escape-modal,Подтверждение выхода из паузы,Escape,Действует как «Нет»: возвращает на главную страницу паузы.,Unity/Assets/Scripts/Player/CampaignPauseMenu.cs:138
+bind-debug-f1,F1-отладка,F1,Открыть/закрыть панель из игры или главного меню.,Unity/Assets/Scripts/Player/CampaignPlayer.cs:564
+bind-debug-escape,F1-отладка,Escape,Закрыть панель.,Unity/Assets/Scripts/Player/CampaignPlayer.cs:568
+bind-debug-text,F1-отладка,Клавиатура,"Ввод в текстовые поля пути, поиска и чисел; стандартная обработка IMGUI.",Unity/Assets/Scripts/Player/CampaignDebugPanel.cs:343
+bind-folio-pageup,Фолиант,PageUp,"Предыдущая страница карточек, если она есть.",Unity/Assets/Scripts/Player/WizardCardFolio.cs:222
+bind-folio-pagedown,Фолиант,PageDown,"Следующая страница карточек, если она есть.",Unity/Assets/Scripts/Player/WizardCardFolio.cs:225
+bind-folio-left,Фолиант,Стрелка влево,Предыдущая карточка на странице; с отдельной карточки Гарри возвращает к последней обычной.,Unity/Assets/Scripts/Player/WizardCardFolio.cs:218
+bind-folio-right,Фолиант,Стрелка вправо,Следующая карточка на странице; в золотой серии с края открывает отдельную карточку Гарри.,Unity/Assets/Scripts/Player/WizardCardFolio.cs:219
+bind-folio-up,Фолиант,Стрелка вверх,Переключить серию к более ценной (Бронзовые → Серебряные → Золотые) и перейти на первую страницу.,Unity/Assets/Scripts/Player/WizardCardFolio.cs:220
+bind-folio-down,Фолиант,Стрелка вниз,Переключить серию к менее ценной (Золотые → Серебряные → Бронзовые) и перейти на первую страницу.,Unity/Assets/Scripts/Player/WizardCardFolio.cs:221
+bind-duel-number,Дуэль,1 / 2 / 3,Выбор Риктусемпры / Мимблвимбла / Экспеллиармуса.,Unity/Assets/Scripts/Spells/DuelEncounter.cs:453
+bind-skip-enter,Ролик,Enter / KeypadEnter,Запустить пропуск разрешённого ролика.,Unity/Assets/Scripts/Cutscenes/CutsceneFastForward.cs:60
+bind-credits-exit,Титры,Escape или Space,Вернуться из титров.,Unity/Assets/Scripts/Cutscenes/CutsceneCredits.cs:33
+bind-vendor-mouse,Торговец,Левая кнопка мыши,Подтвердить или отклонить предложение (плашки «Да» / «Нет»).,Unity/Assets/Scripts/Preview/VendorInteractions.cs:675

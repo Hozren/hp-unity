@@ -1,0 +1,36 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-152738-770184-Adv3DungeonQuest\player.log
+shPixie0 pos=(-108.38, 0.68, -77.84)
+ENEMY CornishPixie0 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(2.0000, 2.0000, 2.0000) pos=(-74.7776, -45.6819, -85.7504) clip=Fly
+MECH CMD enemy CornishPixie2 pos=(-108.38, 0.68, -77.84)
+ENEMY CornishPixie2 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(2.0000, 2.0000, 2.0000) pos=(-96.9926, -26.1236, -149.6831) clip=Fly
+MECH CMD enemy CornishPixie4 pos=(-108.38, 0.68, -77.84)
+ENEMY CornishPixie4 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(2.0000, 2.0000, 2.0000) pos=(-95.0622, -26.4284, -142.6727) clip=Fly
+MECH CMD enemy CornishPixie5 pos=(-108.38, 0.68, -77.84)
+ENEMY CornishPixie5 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(2.0000, 2.0000, 2.0000) pos=(-103.9014, -26.5808, -142.8251) clip=Fly
+MECH CMD enemy CornishPixie6 pos=(-108.38, 0.68, -77.84)
+ENEMY CornishPixie6 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(2.0000, 2.0000, 2.0000) pos=(-102.3727, -9.8885, -13.3273) clip=Fly
+MECH CMD enemy CornishPixie7 pos=(-108.38, 0.68, -77.84)
+ENEMY CornishPixie7 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(2.0000, 2.0000, 2.0000) pos=(-90.9960, -21.8234, -3.0215) clip=Fly
+MECH CMD enemy GNOME1 pos=(-108.38, 0.68, -77.84)
+ENEMY GNOME1 mesh=skgnomeMesh bones=38 verts=339 materials=3 textured=3 active=True scale=(1.2500, 1.2500, 1.2500) pos=(-97.5284, -48.6664, -125.3613) clip=runnormal
+MECH CMD enemy SpiderSmall3 pos=(-108.38, 0.68, -77.84)
+ENEMY SpiderSmall3 mesh=skSpiderSmallMesh bones=45 verts=106 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-108.5345, -0.2286, -55.5490) clip=Walk
+MECH CMD enemy SpiderSmall7 pos=(-108.38, 0.68, -77.84)
+ENEMY SpiderSmall7 mesh=skSpiderSmallMesh bones=45 verts=106 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-108.4972, -0.0465, -52.5769) clip=Idle
+MECH CMD enemy SpiderSmall8 pos=(-108.38, 0.68, -77.84)
+ENEMY SpiderSmall8 mesh=skSpiderSmallMesh bones=45 verts=106 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-107.6683, -0.2286, -49.1826) clip=Walk
+MECH CMD enemy SpiderSmall9 pos=(-108.38, 0.68, -77.84)
+ENEMY SpiderSmall9 mesh=skSpiderSmallMesh bones=45 verts=106 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-108.9652, -0.2286, -44.4045) clip=Walk
+MECH CMD wait .25 pos=(-108.38, 0.68, -77.84)
+MECH CMD stop pos=(-108.38, 0.68, -77.84)
+Snail orangesnail3 trail disabled; cause=disabled cleared=7
+Snail orangesnail6 trail disabled; cause=disabled cleared=7
+Snail orangesnail0 trail disabled; cause=disabled cleared=7
+HALL shafts restored=2
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-152738-770184-Adv3DungeonQuest

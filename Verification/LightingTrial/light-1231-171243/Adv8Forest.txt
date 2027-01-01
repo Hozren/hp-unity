@@ -1,0 +1,48 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-171243\Adv8Forest-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-171243\light-1231-171243-Adv8Forest\player.log
+e a texture property '_MainTex'
+HALL transport surfaces=65138 probes=270076 graphMs=78
+HALL lighting view=BaseCam visibleProbes=351966 HDR=True
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=351966 HDR=True
+DRV CMD waitr .25 pos=(-138.20, -16.79, -164.61)
+PERF used=ShadowEvents
+DRV CMD shot checked pos=(-138.20, -16.79, -164.61)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-171243-Adv8Forest\checked.png
+DRV CMD debug pos=(-138.20, -16.79, -164.61)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-138.20, -16.79, -164.61)
+Gnome eating GNOME0 Horklumps70 clip=eatloop pos=(-103.080, -28.753, -106.903)
+DRV CMD shot trial pos=(-138.20, -16.79, -164.61)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-171243-Adv8Forest\trial.png
+DRV CMD hallcheck 12 pos=(-138.20, -16.79, -164.61)
+DRV CMD waitr .3 pos=(-138.20, -16.79, -164.61)
+DRV CMD shot sky pos=(-138.20, -16.79, -164.61)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-171243-Adv8Forest\sky.png
+DRV CMD hallcheck 0 pos=(-138.20, -16.79, -164.61)
+Dropped item dropped_13c9ad8d0a3e4e58ac686e0166460c09 (Jellybean) requested=(-101.134, -27.483, -107.346) placed=(-101.134, -27.483, -107.346)
+Gnome ate GNOME1 Horklumps81 beans=1 pos=(-101.134, -28.753, -107.346)
+DRV CMD debug pos=(-138.20, -16.79, -164.61)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-138.20, -16.79, -164.61)
+DRV CMD debuglight pos=(-138.20, -16.79, -164.61)
+Trial lighting 1 enabled=False
+HALL shafts restored=0
+DRV CMD debug pos=(-138.20, -16.79, -164.61)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-138.20, -16.79, -164.61)
+Dropped item dropped_2dec200c8af241e78545362d2745ca27 (Jellybean) requested=(-103.080, -27.483, -106.903) placed=(-103.080, -27.483, -106.903)
+Gnome ate GNOME0 Horklumps70 beans=1 pos=(-103.080, -28.753, -106.903)
+Gnome eating GNOME1 Horklumps25 clip=eatloop pos=(-100.362, -28.487, -107.787)
+DRV CMD shot restored pos=(-138.20, -16.79, -164.61)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-171243-Adv8Forest\restored.png
+Gnome eating GNOME0 Horklumps82 clip=eatloop pos=(-103.750, -28.753, -107.266)
+DRV CMD waitr .4 pos=(-138.20, -16.79, -164.61)
+DRV CMD stop pos=(-138.20, -16.79, -164.61)
+PERF used=ModelCache
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-171243\light-1231-171243-Adv8Forest

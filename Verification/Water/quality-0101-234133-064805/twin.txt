@@ -1,0 +1,37 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Water4\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\Water\quality-0101-234133-064805\twin-profile -screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Water\quality-0101-234133-064805\quality-0101-234133-064805-twin\player.log
+00020FlyingFordEnd.int waiting at line 3, cues 
+HALL quality shadows=2 bounce=3 shafts=3 reflections=3
+HALL lighting view=BaseCam visibleProbes=899213 HDR=True
+Music playing sm_bur_playfulFail_01.ogg (loop=True, volume=0.53, isPlaying=True)
+PERF used=ShadowEvents
+DRV CMD hallview -71 -2 19 -66 -6 19 65 pos=(6.65, -11.59, 23.93)
+DRV CAM pos=(-71.00, -2.00, 19.00) target=(-66.00, -6.00, 19.00) fov=65
+HALL quality shadows=2 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=899213 HDR=True
+DRV CMD shadowbench medium 0 3 6 pos=(6.65, -11.59, 23.93)
+BENCH casters=204 moving=63 materials=76 single=True view=Entry hall capture cameras=1 mirror=False scan=0.28 lists=0.82 submit=0.33
+Scene 00020FlyingFordEnd.int waiting at line 8, cues 
+BENCH casters=204 moving=63 materials=76 single=True view=Entry hall capture cameras=1 mirror=False scan=0.28 lists=0.78 submit=0.31
+Cutscene waiting at 00020FlyingFordEnd.int line 8: BaseCam FlyTo CHADS_DriftCam EaseFrom Time=3 *
+BENCH casters=204 moving=63 materials=76 single=True view=Entry hall capture cameras=1 mirror=False scan=0.29 lists=0.79 submit=0.32
+BENCH 0 medium 1920x1080 cameras=1 vsync=0 profile=1
+BENCH casters=204 moving=63 materials=76 single=True view=Entry hall capture cameras=1 mirror=False scan=0.26 lists=0.78 submit=0.31
+BENCH casters=204 moving=63 materials=76 single=True view=Entry hall capture cameras=1 mirror=False scan=0.23 lists=0.92 submit=0.34
+BENCH casters=204 moving=63 materials=76 single=True view=Entry hall capture cameras=1 mirror=False scan=0.25 lists=0.79 submit=0.31
+BENCH casters=204 moving=63 materials=76 single=True view=Entry hall capture cameras=1 mirror=False scan=0.39 lists=0.82 submit=0.33
+BENCH casters=204 moving=63 materials=76 single=True view=Entry hall capture cameras=1 mirror=False scan=0.27 lists=0.85 submit=0.35
+DRV CMD shot first pos=(6.65, -11.59, 23.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-quality-0101-234133-064805-twin\first.png
+DRV CMD waitr .73 pos=(6.65, -11.59, 23.93)
+DRV CMD shot second pos=(6.65, -11.59, 23.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-quality-0101-234133-064805-twin\second.png
+DRV CMD waitr .4 pos=(6.65, -11.59, 23.93)
+DRV CMD stop pos=(6.65, -11.59, 23.93)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\Water\quality-0101-234133-064805\quality-0101-234133-064805-twin

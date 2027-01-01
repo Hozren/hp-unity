@@ -25,6 +25,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 
 from grand_staircase_frames import STYLE_NAMES, draw_slot
+from restore_paintings import ART, SLOTS
 from portrait_cleaning import is_framed, remove_arched_frame, remove_baked_frame
 
 
@@ -501,12 +502,12 @@ if len({item["rgba_sha256"] for item in used_artworks}) != 196:
     raise RuntimeError("The 196 hall assignments are not pixel-unique")
 
 
-if RESOURCES.exists():
-    for child in RESOURCES.iterdir():
-        if child.is_file():
-            child.unlink()
-else:
-    RESOURCES.mkdir(parents=True)
+# Preserve Unity GUIDs and all original clean images. Display masters are keyed
+# by the historical file name, even where the painting itself was replaced.
+RESOURCES.mkdir(parents=True, exist_ok=True)
+baseline = read_csv(ART / "baseline.csv")
+if [a["clean_name"] + ".png" for a in used_artworks] != [a["clean_file"] for a in baseline]:
+    raise ValueError("Review restoration mappings after changing portrait order")
 AUDIT.mkdir(parents=True, exist_ok=True)
 
 runtime_rows = []
@@ -517,14 +518,24 @@ for build_index, build in enumerate(sorted(panel_builds, key=lambda item: item["
     panel = build["panel"]
     number = panel["panel_id"].rsplit("/", 1)[-1]
     resource = "GRS_" + number
-    canvas = Image.new("RGBA", (build["width"], build["height"]), (0, 0, 0, 0))
+    scale = 2048 // max(build["width"], build["height"])
+    canvas = Image.new("RGBA", (build["width"]*scale, build["height"]*scale))
     used_art = []
     used_styles = []
     for slot in build["slots"]:
         style_index = style_counter % len(STYLE_NAMES)
         style_counter += 1
         slot["frame_style"] = style_index
-        draw_slot(canvas, slot["rect"], slot["art"]["image"], style_index)
+        art = slot["art"]
+        master = ART / "Masters" / (art["clean_name"] + ".png")
+        with Image.open(master) as image:
+            if min(image.size) < 512:
+                raise ValueError(master)
+            art["master_size"] = "%dx%d" % image.size
+            art["master_sha"] = rgba_hash(image.convert("RGBA"))
+            art["master_path"] = master.relative_to(INV).as_posix()
+            art["cell"] = tuple(n*scale for n in slot["rect"])
+            draw_slot(canvas, art["cell"], image, style_index)
         used_art.append(slot["art"])
         used_styles.append(style_index)
     target = RESOURCES / (resource + ".png")
@@ -548,7 +559,7 @@ for build_index, build in enumerate(sorted(panel_builds, key=lambda item: item["
         "old_frame_appearances": panel["frame_appearances"],
         "new_portraits": build["count"],
         "resource": resource,
-        "canvas_px": f"{build['width']}x{build['height']}",
+        "canvas_px": "%dx%d" % canvas.size,
         "physical_width_m": f"{build['physical_width']:.6f}",
         "physical_height_m": f"{build['physical_height']:.6f}",
         "center_unity": " ".join(f"{v:.6f}" for v in center),
@@ -557,7 +568,14 @@ for build_index, build in enumerate(sorted(panel_builds, key=lambda item: item["
         "frame_styles": ";".join(STYLE_NAMES[style] for style in used_styles),
     })
     for art, style_index in zip(used_art, used_styles):
+        pos = len(art_rows)+1
+        replacement = SLOTS.index(pos) if pos in SLOTS else None
         art_rows.append({
+            "display_file": art["master_path"],
+            "display_size": art["master_size"],
+            "display_sha256": art["master_sha"],
+            "cell_xywh": " ".join(map(str,art["cell"])),
+            "replacement": f"academy{replacement//6+1}.png#{replacement%6+1}" if replacement is not None else "",
             "panel_id": panel["panel_id"],
             "resource": resource,
             "group": art["group"],
@@ -590,15 +608,12 @@ for value in (style_counter,):
 # Publish the frame-less paintings themselves as a reusable project library.
 if len({art["clean_name"] for art in used_artworks}) != 196:
     raise RuntimeError("Clean-library file names are not unique")
-if CLEAN_LIBRARY.exists():
-    for child in CLEAN_LIBRARY.glob("*.png"):
-        child.unlink()
-else:
-    CLEAN_LIBRARY.mkdir(parents=True)
+CLEAN_LIBRARY.mkdir(parents=True, exist_ok=True)
 clean_rows = []
 for art in used_artworks:
     target = CLEAN_LIBRARY / (art["clean_name"] + ".png")
-    art["clean_image"].save(target)
+    if not target.exists() or rgba_hash(load_rgba(target)) != art["clean_rgba_sha256"]:
+        art["clean_image"].save(target)
     clean_rows.append({
         "clean_file": art["clean_name"] + ".png",
         "group": art["group"],
@@ -673,7 +688,8 @@ summary = [
     f"source artwork pool: {len(pool)}",
     f"panels replaced: {len(runtime_rows)}",
     f"new visible portraits: {len(art_rows)}",
-    "pool by source: " + ", ".join(f"{k}={groups[k]}" for k in sorted(groups)),
+    "original pool by source: " + ", ".join(f"{k}={groups[k]}" for k in sorted(groups)),
+    f"display masters: {len(art_rows)} (min side 512), including {len(SLOTS)} new paintings",
     "frame styles: " + ", ".join(f"{k}={v}" for k, v in style_totals.items()),
     f"upscaled pilot images: {sum(1 for item in used_artworks if item['upscaled'])} ({UPSCALE_MODEL})",
     f"clean library: {CLEAN_LIBRARY} ({len(clean_rows)} PNGs, manifest.csv)",

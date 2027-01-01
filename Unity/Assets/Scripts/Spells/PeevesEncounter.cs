@@ -20,7 +20,7 @@ namespace Hp2.Spells
         private const float Unit = .0254f;
         private const float ThrowRadius = 95000f * Unit;
         private const float ImpactRadius = 2000f * Unit;
-        private const float RailVoiceRadius = 700f * Unit;
+        private const float VoiceRadius = 700f * Unit;
         private static readonly Quaternion HarryImpactRotation = Quaternion.Euler(-16464f * (360f / 65536f), 0f, 0f);
         private enum ShotContact { None, Wall, GridMover, Harry, Blob, Spawner }
         private enum Phase { Idle, Patrol, Pause, Prepare, Throw, Recover, Hit, Defeated,
@@ -59,6 +59,7 @@ namespace Hp2.Spells
         private SpellInteraction spells;
         private MapSoundEffects sounds;
         private AudioSource source;
+        private AudioSource annoyanceVoice;
         private MapParticleEffects particles;
         private Transform root;
         private string gameData;
@@ -176,7 +177,7 @@ namespace Hp2.Spells
             source.playOnAwake = false;
             source.spatialBlend = 1;
             source.rolloffMode = AudioRolloffMode.Linear;
-            source.maxDistance = ThrowRadius;
+            source.maxDistance = annoyance ? VoiceRadius : ThrowRadius;
             foreach (var actor in LevelActors.InLevel(package))
                 if (settings.IsSubclassOf(package, actor.ClassIndex, "HPawn"))
                 {
@@ -278,9 +279,9 @@ namespace Hp2.Spells
             {
                 string ouch = "AllDialog.peeves_ow0" + (2 + (state.hits - 1) % 2);
                 // Both retail PlayDialogLoud calls use the actor's Talk slot.
-                sounds.PlayActorTalk(gameObject, ouch, 1f, this, spatial: true, radius: RailVoiceRadius);
+                sounds.PlayActorTalk(gameObject, ouch, 1f, this, spatial: true, radius: VoiceRadius);
                 sounds.PlayActorTalk(gameObject, "AllDialog.peeves_ow_long", 1f, this, spatial: true,
-                    pitch: Random.Range(.8f, 1.2f), radius: RailVoiceRadius);
+                    pitch: Random.Range(.8f, 1.2f), radius: VoiceRadius);
             }
             if (state.hits >= boss.BossHits)
             {
@@ -504,8 +505,7 @@ namespace Hp2.Spells
                 ChangeAnnoyancePhase(Phase.AnnoyanceTaunt);
                 model.SetIdle("Flying");
                 model.PlaySequence("taunt_2", holdAtEnd: true);
-                DialoguePlayback.GetOrCreate(root.gameObject, gameData)
-                    .TryStart($"PC_PVS_happy0{Random.Range(1, 4)}fx", out _, showSubtitle: false);
+                PlayAnnoyanceVoice($"PC_PVS_happy0{Random.Range(1, 4)}fx");
                 return;
             }
             state.elapsed += dt;
@@ -532,8 +532,7 @@ namespace Hp2.Spells
                     else StartLeaving();
                     break;
                 case Phase.AnnoyanceHit when state.elapsed >= model.SequenceDuration("prefly"):
-                    DialoguePlayback.GetOrCreate(root.gameObject, gameData)
-                        .TryStart($"peeves_ow0{Random.Range(1, 4)}", out _, showSubtitle: false);
+                    PlayAnnoyanceVoice($"peeves_ow0{Random.Range(1, 4)}");
                     StartLeaving();
                     break;
                 case Phase.AnnoyanceLeave:
@@ -560,6 +559,19 @@ namespace Hp2.Spells
                     ChangeAnnoyancePhase(Phase.Defeated);
                     break;
             }
+        }
+
+        private void PlayAnnoyanceVoice(string cue)
+        {
+            if (!sounds) return;
+            // The hub pawn starts taunting even in the remote actor room.
+            // Linear falloff reaches silence at the edge of the voice radius.
+            if (!annoyanceVoice)
+            {
+                annoyanceVoice = MapSoundEffects.CreateActorSoundSource(gameObject, VoiceRadius);
+                annoyanceVoice.rolloffMode = AudioRolloffMode.Linear;
+            }
+            sounds.PlayControlled(annoyanceVoice, "AllDialog." + cue, 1f, 1f, false);
         }
 
         private void EndChestEjection()
@@ -611,7 +623,7 @@ namespace Hp2.Spells
         {
             string cue = Random.value < .5f ? "Critters_sfx.peeves_throw" : "Critters_sfx.peeves_throw2";
             float gain = Random.Range(.6f, 1f), pitch = Random.Range(.8f, 1.2f);
-            if (sounds && (harry.transform.position - transform.position).sqrMagnitude < ThrowRadius * ThrowRadius)
+            if (sounds && (harry.transform.position - transform.position).sqrMagnitude < source.maxDistance * source.maxDistance)
                 sounds.PlayAt(source, cue, gain, pitch);
         }
 
@@ -833,6 +845,12 @@ namespace Hp2.Spells
 
         internal void ReportForVerification()
         {
+            if (annoyanceVoice && annoyanceVoice.clip)
+            {
+                var listener = FindFirstObjectByType<AudioListener>();
+                float distance = listener ? Vector3.Distance(listener.transform.position, annoyanceVoice.transform.position) : -1f;
+                Debug.Log($"MECH PEEVES VOICE cue={annoyanceVoice.clip.name} playing={annoyanceVoice.isPlaying} actor={annoyanceVoice.gameObject.name} spatial={annoyanceVoice.spatialBlend:F2} rolloff={annoyanceVoice.rolloffMode} distance={distance:F3} min={annoyanceVoice.minDistance:F3} max={annoyanceVoice.maxDistance:F3} throw={source.maxDistance:F3}");
+            }
             Debug.Log($"MECH PEEVES phase={state.phase} hits={state.hits} elapsed={state.elapsed:F3}" +
                       $" yaw={transform.eulerAngles.y:F3} target={state.desiredYaw:F3} clip={model.PlayingSequence}" +
                       $" position={transform.position:F3}");

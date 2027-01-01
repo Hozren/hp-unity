@@ -1,0 +1,40 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-151035-912636-Adv11bSecrets\player.log
+.8168, -3.6494) clip=Idle
+MECH CMD enemy orangesnail0 pos=(-89.57, -51.14, -74.75)
+ENEMY orangesnail0 mesh=skorangesnailMesh bones=54 verts=268 materials=1 textured=1 active=True scale=(4.0000, 4.0000, 4.0000) pos=(-39.6751, -77.2668, -74.8349) clip=locomotion
+MECH CMD enemy orangesnail1 pos=(-89.57, -51.14, -74.75)
+ENEMY orangesnail1 mesh=skorangesnailMesh bones=54 verts=268 materials=1 textured=1 active=True scale=(4.0000, 4.0000, 4.0000) pos=(-20.0997, -77.2668, -74.8373) clip=locomotion
+MECH CMD enemy CornishPixie0 pos=(-89.57, -51.14, -74.75)
+ENEMY CornishPixie0 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(3.0000, 3.0000, 3.0000) pos=(-22.6377, -63.5729, -85.8475) clip=Fly
+MECH CMD enemy CornishPixie1 pos=(-89.57, -51.14, -74.75)
+ENEMY CornishPixie1 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(3.0000, 3.0000, 3.0000) pos=(-38.9175, -63.5729, -84.5195) clip=Fly
+MECH CMD enemy Imp0 Idle run attack knockback Stunned thrown pos=(-89.57, -51.14, -74.75)
+ENEMY Imp0 mesh=skimpMesh bones=82 verts=529 materials=1 textured=1 active=True scale=(1.6000, 1.6000, 1.6000) pos=(-50.3855, -45.1104, -51.1734) clip=Idle
+ENEMY CLIP Imp0 Idle size=0.92875
+ENEMY CLIP Imp0 run size=1.25090
+ENEMY CLIP Imp0 attack size=1.03511
+ENEMY CLIP Imp0 knockback size=1.23708
+ENEMY CLIP Imp0 Stunned size=0.86761
+ENEMY CLIP Imp0 thrown size=1.25009
+MECH CMD enemy Imp1 pos=(-89.57, -51.14, -74.75)
+ENEMY Imp1 mesh=skimpMesh bones=82 verts=529 materials=1 textured=1 active=True scale=(1.6000, 1.6000, 1.6000) pos=(-43.8838, -45.1104, -51.1832) clip=Idle
+MECH CMD enemy CornishPixie4 pos=(-89.57, -51.14, -74.75)
+ENEMY CornishPixie4 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(3.0000, 3.0000, 3.0000) pos=(-67.4624, -48.2219, -55.2704) clip=Fly
+MECH CMD enemy CornishPixie5 pos=(-89.57, -51.14, -74.75)
+ENEMY CornishPixie5 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(3.0000, 3.0000, 3.0000) pos=(-66.6496, -41.7195, -95.5040) clip=Fly
+MECH CMD enemy CornishPixie2 pos=(-89.57, -51.14, -74.75)
+ENEMY CornishPixie2 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(3.0000, 3.0000, 3.0000) pos=(-38.6127, -63.5729, -93.0031) clip=Fly
+MECH CMD enemy CornishPixie3 pos=(-89.57, -51.14, -74.75)
+ENEMY CornishPixie3 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(3.0000, 3.0000, 3.0000) pos=(-23.1965, -63.5729, -95.0931) clip=Fly
+MECH CMD wait .25 pos=(-89.57, -51.14, -74.75)
+MECH CMD stop pos=(-89.57, -51.14, -74.75)
+Snail orangesnail0 trail disabled; cause=disabled cleared=10
+Snail orangesnail1 trail disabled; cause=disabled cleared=9
+HALL shafts restored=2
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-151035-912636-Adv11bSecrets

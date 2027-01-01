@@ -1,0 +1,57 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104857\light-1230-104857-Entryhall_hub\config -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104857\light-1230-104857-Entryhall_hub\player.log
+ata\Local\Temp\hp2-route-light-1230-104857-Entryhall_hub\knight5.png
+DRV CMD hallview -46.9 1 -21.27 -50.5 .8 -23.37 50 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-46.90, 1.00, -21.27) target=(-50.50, 0.80, -23.37) fov=50
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot knight6 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104857-Entryhall_hub\knight6.png
+Scene 02020GoToDADA.int waiting at line 32, cues HarryDone1,RonDone1
+DRV CMD hallview -48 1 -31.8 -50.5 -1.9 -23.37 60 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-48.00, 1.00, -31.80) target=(-50.50, -1.90, -23.37) fov=60
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot turn0 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104857-Entryhall_hub\turn0.png
+DRV CMD hallview -48 1 -31.8 -50.5 -0.44999999999999996 -23.37 60 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-48.00, 1.00, -31.80) target=(-50.50, -0.45, -23.37) fov=60
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot turn1 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104857-Entryhall_hub\turn1.png
+DRV CMD hallview -48 1 -31.8 -50.5 1.0 -23.37 60 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-48.00, 1.00, -31.80) target=(-50.50, 1.00, -23.37) fov=60
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot turn2 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104857-Entryhall_hub\turn2.png
+DRV CMD hallview -48 1 -31.8 -50.5 2.45 -23.37 60 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-48.00, 1.00, -31.80) target=(-50.50, 2.45, -23.37) fov=60
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot turn3 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104857-Entryhall_hub\turn3.png
+DRV CMD hallview -48 1 -31.8 -50.5 3.9 -23.37 60 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-48.00, 1.00, -31.80) target=(-50.50, 3.90, -23.37) fov=60
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot turn4 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104857-Entryhall_hub\turn4.png
+DRV CMD waitr .4 pos=(-48.95, -0.50, 12.85)
+DRV CMD stop pos=(-48.95, -0.50, 12.85)
+HALL shafts restored=8
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104857\light-1230-104857-Entryhall_hub
+turn [100.19117647058823, 101.28619909502262, 100.55316742081448, 100.19117647058823, 99.1210407239819] fire core [254.7449517120281, 185.77194907813873, 60.123573309920985] stairs [124.45134615384616, 85.24035256410257, 50.033076923076926]
+spill stairs (400, 400, 880, 530) [124.45134615384616, 85.24035256410257, 50.033076923076926]
+spill stairs (520, 492, 760, 565) [79.7869292237443, 51.23533105022831, 28.969577625570775]
+spill fire (800, 220, 875, 345) [223.28672, 140.25408, 41.68608]
+spill fire (955, 360, 1080, 480) [172.17646666666667, 101.47246666666666, 42.2116]
+spill fire (330, 593, 425, 620) [60.642495126705654, 33.917738791423005, 16.36998050682261]
+[[146.36772727272728, 131.60236363636363, 110.07627272727272], [142.17790909090908, 127.78445454545455, 106.86181818181818], [138.92672727272728, 124.00536363636364, 102.41372727272727], [136.14554545454544, 120.21372727272727, 97.45772727272727], [136.63781818181818, 120.07436363636364, 96.343], [141.07436363636364, 123.79518181818182, 98.55309090909091], [148.75863636363636, 130.09963636363636, 102.57354545454545]]
+knight0 shadow contrast 22.210074602231472
+knight6 shadow contrast 13.6823245240125
+arch stone delta 4.278749999999988
+crest stone delta -4.69140625
+fire (800, 220, 875, 345) 223.28672 140.25408 41.68608
+fire (544, 314, 680, 380) 91.08856951871658 66.45454545454545 44.71869429590018
+Entryhall_hub glass 247.9293196730747 187.76067687348913 94.28663520202602

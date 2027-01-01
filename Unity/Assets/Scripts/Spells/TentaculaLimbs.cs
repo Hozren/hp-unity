@@ -11,11 +11,6 @@ namespace Hp2.Spells
 {
     internal sealed partial class TentaculaMotion
     {
-        private static readonly int[][] LimbBones =
-        {
-            Array.Empty<int>(), new[] { 0 }, new[] { 0, 4 }, new[] { 0, 3, 5 }, new[] { 0, 2, 4, 6 }
-        };
-
         private enum LimbPose { Idle, Attack, Stun, Stunned, Wake, Severed, Twitch, BackToIdle }
 
         [Serializable] private sealed class LimbSnapshot
@@ -32,9 +27,11 @@ namespace Hp2.Spells
             public CharacterModel Model;
             public LimbPose Pose;
             public float Due, Scale, HeadUntil, ContactAt;
-            public bool HeadTouch;
+            public bool HeadTouch, InRange;
+            public float Yaw;
+            public Quaternion MountRotation;
             public bool Detached => Pose == LimbPose.Severed || Pose == LimbPose.Twitch;
-            public bool Attached => !Detached && Root.gameObject.activeSelf;
+            public bool Attached => !Detached && InRange;
             public bool CanStun => Pose == LimbPose.Idle || Pose == LimbPose.Attack || Pose == LimbPose.BackToIdle;
             public bool CanSever => Attached && CanStun;
         }
@@ -75,12 +72,14 @@ namespace Hp2.Spells
             limbDamage = data.TentaculaLimbDamage;
             headRadius = 18f * .0254f * scale;
             headHalfHeight = 8f * .0254f * scale;
-            int[] boneIndices = LimbBones[Mathf.Clamp(data.TentaculaLimbs, 1, LimbBones.Length - 1)];
+            var boneIndices = TentaculaRules.Sockets(data.TentaculaLimbs);
             var installed = new List<Limb>(boneIndices.Length);
             foreach (int index in boneIndices)
             {
-                if (index >= model.Bones.Length) continue;
-                var anchor = model.Bones[index];
+                // GetBoneName in Tentacula refers to attachment slots, not skeleton indices.
+                string socket = $"Attach_{index:00}";
+                var anchor = Array.Find(model.Bones, bone => bone.name.Equals(socket, StringComparison.OrdinalIgnoreCase));
+                if (!anchor) throw new InvalidDataException($"{name} missing {socket}");
                 var limbRoot = new GameObject(name + " limb " + index).transform;
                 var limbModel = CharacterModel.Create(assets.Models, assets.Mesh, limbRoot);
                 var limb = new Limb
@@ -88,11 +87,15 @@ namespace Hp2.Spells
                     Root = limbRoot, Anchor = anchor, Model = limbModel, Scale = assets.DrawScale * scale,
                     HitBone = Array.Find(limbModel.Bones, bone => bone.name.Equals("Bone_Tent04", StringComparison.OrdinalIgnoreCase)) ?? limbRoot,
                     Head = Array.Find(limbModel.Bones, bone => bone.name.Equals("Head", StringComparison.OrdinalIgnoreCase)) ?? limbRoot,
-                    ContactAt = Time.time + .2f
+                    Yaw = TentaculaRules.Yaw(index), ContactAt = Time.time + .2f
                 };
+                // The rig's socket has the opposite roll to the standalone limb.
+                // Correct it around the radial axis, preserving the animated socket frame.
+                Vector3 radial = Quaternion.AngleAxis(limb.Yaw, Vector3.up) * transform.forward;
+                limb.MountRotation = Quaternion.Inverse(anchor.rotation) *
+                    Quaternion.AngleAxis(180f, radial) * anchor.rotation;
                 PlaceLimb(limb, anchor);
                 EnterLimb(limb, LimbPose.Idle, "Idle", true, LimbWait(limbIdle));
-                limbRoot.gameObject.SetActive(false);
                 installed.Add(limb);
                 if (assets.Target == null || assets.Target.VulnerableToSpell == 0) continue;
                 var target = assets.Target.CloneLighting();
@@ -113,7 +116,7 @@ namespace Hp2.Spells
                 limb.Scale / Mathf.Max(.001f, Mathf.Abs(inheritedScale.y)),
                 limb.Scale / Mathf.Max(.001f, Mathf.Abs(inheritedScale.z)));
             if (parent == limb.Anchor)
-                limb.Root.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                limb.Root.SetLocalPositionAndRotation(Vector3.zero, limb.MountRotation);
         }
 
         private void StunLimbs()
@@ -145,12 +148,13 @@ namespace Hp2.Spells
             bool near = range <= attachDistance;
             bool mayAttack = near && pose != Pose.Stunned && range <= stopDistance;
             Limb candidate = null;
-            float closest = float.PositiveInfinity;
+            float best = float.NegativeInfinity;
+            Vector3 direction = mayAttack ? Vector3.ProjectOnPlane(player.position - transform.position, Vector3.up) : Vector3.zero;
             foreach (var limb in limbs)
             {
                 if (!limb.Detached)
                 {
-                    if (limb.Root.gameObject.activeSelf != near) limb.Root.gameObject.SetActive(near);
+                    limb.InRange = near;
                     if (!near)
                     {
                         limb.HeadTouch = false;
@@ -161,13 +165,19 @@ namespace Hp2.Spells
                 UpdateHeadContact(limb);
                 if (Time.time >= limb.Due) AdvanceLimb(limb);
                 if (limb.Pose == LimbPose.Attack) mayAttack = false;
-                if (!mayAttack || limb.Pose != LimbPose.Idle || Time.time < limb.Due) continue;
-                float distance = (limb.HitBone.position - player.position).sqrMagnitude;
-                if (distance >= closest) continue;
-                closest = distance;
+                if (!mayAttack || !limb.Attached) continue;
+                float alignment = Vector3.Dot(Quaternion.AngleAxis(limb.Yaw, Vector3.up) * transform.forward, direction);
+                if (alignment <= best) continue;
+                best = alignment;
                 candidate = limb;
             }
-            if (mayAttack && candidate != null) EnterLimb(candidate, LimbPose.Attack, "attack");
+            if (!mayAttack || candidate == null || direction.sqrMagnitude < .000001f) return;
+            var facing = Quaternion.LookRotation(direction) * Quaternion.AngleAxis(-candidate.Yaw, Vector3.up);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, facing, 360f * Time.deltaTime);
+            if (candidate.Pose != LimbPose.Idle || Time.time < candidate.Due ||
+                Quaternion.Angle(transform.rotation, facing) > 1f) return;
+            sounds?.PlaySpatial(candidate.Root.position, $"Critters_sfx.VT_big_attack{UnityEngine.Random.Range(1, 4)}", 1600f * .0254f, 2f);
+            EnterLimb(candidate, LimbPose.Attack, "attack");
         }
 
         private void UpdateHeadContact(Limb limb)

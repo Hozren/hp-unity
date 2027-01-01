@@ -1,0 +1,68 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-152232-162067-attendants\player.log
+aiting at line 72, cues AragogDone07
+Scene 15060Adv9bLair.int waiting at line 73, cues AragogDone07
+Music playing sm_wwa_willowBoss_01 (loop=True, volume=0.52, isPlaying=True)
+Scene 15060Adv9bLair.int waiting at line 74, cues AragogDone07
+Scene 15060Adv9bLair.int waiting at line 75, cues AragogDone07
+Scene check Adv9Aragog #1 finish 15060Adv9bLair.int frame=160 time=4.13 state=GState150 playerCaptures=0
+MECH CMD health pos=(-90.70, -40.06, 116.60)
+MECH HEALTH 100
+Fast-forward ended
+MECH CMD learn 19 pos=(-90.70, -40.06, 116.60)
+MECH LEARN 19
+MECH CMD learn 22 pos=(-90.70, -40.06, 116.60)
+MECH LEARN 22
+MECH CMD wait 2 pos=(-90.70, -40.06, 116.60)
+MECH WAIT health=100 pos=(-90.70, -40.09, 116.60)
+MECH WAIT health=100 pos=(-90.70, -46.06, 116.60)
+MECH CMD shot before pos=(-90.70, -46.06, 116.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-aqboumnj\before.png
+MECH CMD aim AragogWebAnchor0 pos=(-90.70, -46.06, 116.60)
+Scripted spell 19 aimed at AragogWebAnchor0
+MECH AIM AragogWebAnchor0 hit=True
+MECH CMD wait 3 pos=(-90.70, -46.06, 116.60)
+Aragog attendant appeared SpiderAttendent pos=(-80.991, -50.411, 113.076)
+Aragog Diffindo anchor 1; severed=1
+Harry damaged 3 (raw 3), health 97
+Aragog attendant SpiderAttendent0 bite damage=3
+MECH WAIT health=97 pos=(-90.70, -46.06, 116.60)
+MECH CMD nearactor SpiderAttendent0 0 1 .6 pos=(-90.70, -46.06, 116.60)
+MECH LOOKAT (-90.03, -46.97, 115.71) yaw=143.1 pitch=-64.1
+MECH CMD wait 2 pos=(-90.03, -46.06, 116.31)
+Harry damaged 3 (raw 3), health 94
+Aragog attendant SpiderAttendent0 bite damage=3
+MECH WAIT health=94 pos=(-90.03, -46.06, 116.31)
+Harry damaged 3 (raw 3), health 91
+Aragog attendant SpiderAttendent5 bite damage=3
+Harry damaged 3 (raw 3), health 88
+Aragog attendant SpiderAttendent0 bite damage=3
+MECH CMD health pos=(-90.03, -46.06, 116.31)
+MECH HEALTH 88
+MECH CMD shot bite pos=(-90.03, -46.06, 116.31)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-aqboumnj\bite.png
+MECH CMD aim SpiderAttendent0 pos=(-90.03, -46.06, 116.31)
+Scripted spell 22 aimed at SpiderAttendent0
+MECH AIM SpiderAttendent0 hit=True
+MECH CMD wait 2 pos=(-90.03, -46.06, 116.31)
+Aragog attendant knocked out SpiderAttendent0
+MECH WAIT health=88 pos=(-90.03, -46.06, 116.31)
+Harry damaged 6 (raw 5), health 82
+Aragog attendant SpiderAttendent bite damage=6
+Harry damaged 3 (raw 3), health 79
+Aragog attendant SpiderAttendent5 bite damage=3
+MECH CMD shot flipped pos=(-90.03, -46.06, 116.31)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-aqboumnj\flipped.png
+MECH CMD health pos=(-90.03, -46.06, 116.31)
+MECH HEALTH 79
+MECH CMD wait .25 pos=(-90.03, -46.06, 116.31)
+Harry damaged 3 (raw 3), health 76
+Aragog attendant SpiderAttendent1 bite damage=3
+MECH CMD stop pos=(-90.03, -46.06, 116.31)
+HALL shafts restored=3
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-152232-162067-attendants

@@ -1,0 +1,44 @@
+test_grand (__main__.Performance.test_grand) ... D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-162710
+
+  test_grand (__main__.Performance.test_grand) (view=3) ... FAIL
+  test_grand (__main__.Performance.test_grand) (view=5) ... FAIL
+  test_grand (__main__.Performance.test_grand) (view=6) ... FAIL
+
+======================================================================
+FAIL: test_grand (__main__.Performance.test_grand) (view=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\LightingTrial\test_performance.py", line 70, in measure
+    self.assertLessEqual(times[math.ceil(.95*len(rows))-1],16.7)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 19.51 not less than or equal to 16.7
+
+======================================================================
+FAIL: test_grand (__main__.Performance.test_grand) (view=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\LightingTrial\test_performance.py", line 70, in measure
+    self.assertLessEqual(times[math.ceil(.95*len(rows))-1],16.7)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 19.6554 not less than or equal to 16.7
+
+======================================================================
+FAIL: test_grand (__main__.Performance.test_grand) (view=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\LightingTrial\test_performance.py", line 70, in measure
+    self.assertLessEqual(times[math.ceil(.95*len(rows))-1],16.7)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 19.5399 not less than or equal to 16.7
+
+----------------------------------------------------------------------
+Ran 1 test in 75.375s
+
+FAILED (failures=3)
+['sync', 199, 49.6, 18.95, 25.83, 26.54, 8.15, 109, 406]
+['off', 395, 98.6, 9.99, 11.45, 13.36, 0.0, 0, 0]
+['low', 222, 55.3, 17.99, 18.95, 19.9, 7.87, 109, 402]
+['medium', 220, 55.0, 18.05, 19.51, 21.48, 7.87, 111, 403]
+['high', 221, 55.1, 18.04, 18.97, 20.27, 7.94, 111, 405]
+['climb', 1088, 54.4, 18.28, 19.66, 20.99, 7.76, 107, 397]
+['medium', 223, 55.5, 17.83, 19.54, 20.99, 7.72, 111, 403]

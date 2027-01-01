@@ -1,0 +1,35 @@
+waitr 1
+debug
+waitr .3
+debuglight
+debug
+waitr .45
+hallview -171 33 -3 -167 33.55 -3 46
+waitr .35
+shot torch
+hallview -138 47 -17 -139 54 -9 68
+waitr .35
+shot tower
+hallcheck 3
+waitr .25
+shot towerSun
+hallcheck 0
+hallview -165 53 -94 -165 60 -101 70
+waitr .35
+shot library
+hallcheck 3
+waitr .25
+shot librarySun
+hallcheck 0
+hallview -148 42 -1 -149.6 42.5 .81 80
+waitr .35
+shot corner
+hallview -138 47 -17 -139 54 -9 68
+debug
+waitr .3
+debuglight
+debug
+waitr .45
+shot restored
+waitr .4
+stop

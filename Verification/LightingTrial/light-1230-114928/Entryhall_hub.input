@@ -1,0 +1,29 @@
+waitr 1
+debug
+waitr .25
+debuglight
+debug
+waitr .45
+hallview -76 -20 -47 -83 -21 -47 82
+waitr .33
+shot door
+hallview -77 -21 -47 -79 -21 -51 89
+waitr .33
+shot right
+hallview -77 -21 -47 -78 -21 -44 89
+waitr .33
+shot left
+hallview -72 -19 -47 -65 -14 -47 85
+waitr .33
+shot hall
+hallview -65 -14 -55 -66 -14 -61 73
+waitr .33
+shot sconce
+hallview -40 -10 -110 -40 -7 -118 82
+waitr .33
+shot arch
+hallview -45 -11 -115 -53 -11 -115 82
+waitr .33
+shot wall
+waitr .4
+stop

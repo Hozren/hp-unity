@@ -1,0 +1,59 @@
+wait .7
+learn 22
+targets firecrabSmall1
+targets firecrabSmall3
+trigger CritterBucketsMove
+wait 4.3
+targets firecrabSmall1
+targets firecrabSmall3
+tp -75.7 -11.75 -2.321
+wait .55
+pos
+lookat -76.86 -11.6 -2.32
+shot moving-crab-side-one
+wait .77
+targets firecrabSmall1
+targets firecrabSmall3
+shot strace-1-5091
+wait .77
+targets firecrabSmall1
+targets firecrabSmall3
+shot strace-2-5693
+wait .77
+targets firecrabSmall1
+targets firecrabSmall3
+shot strace-3-2124
+wait .77
+targets firecrabSmall1
+targets firecrabSmall3
+shot strace-4-8484
+targets firecrabSmall1
+targets firecrabSmall3
+health
+shot moving-crab-after-volley-one
+tp -77.5 -11.75 -.9
+wait .55
+pos
+lookat -76.86 -11.6 -2.32
+shot moving-crab-side-two
+wait .77
+targets firecrabSmall1
+targets firecrabSmall3
+shot strace-1-3559
+wait .77
+targets firecrabSmall1
+targets firecrabSmall3
+shot strace-2-7840
+wait .77
+targets firecrabSmall1
+targets firecrabSmall3
+shot strace-3-1191
+wait .77
+targets firecrabSmall1
+targets firecrabSmall3
+shot strace-4-7230
+targets firecrabSmall1
+targets firecrabSmall3
+health
+shot moving-crab-after-volley-two
+stop

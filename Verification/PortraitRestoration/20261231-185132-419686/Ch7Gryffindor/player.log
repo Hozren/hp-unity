@@ -1,0 +1,891 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.070 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.442900 ms
+Campaign build 2026-12-31 18:51:14 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=1 invert=False fov=100 dollyZoom=False
+UIHD FrontEnd/Background 1920x1648
+UIHD FrontEnd/buttonThumbUp 672x612
+UIHD FrontEnd/HP2Slider 700x64
+UIHD FrontEnd/HP2SliderKnob 52x80
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+Map loading clips: 11 available
+PERF active=1095
+LUMOSFIX PREPARE map=Ch7Gryffindor fixtures=46 lit=46 flames=120 engine_linked=45 virtual=1 targets=46
+BSP lighting: 3059 mapped surfaces, 512x512 atlas, 112116 shadow bytes
+HDTEX HP2_Master/wall_runners.arch2_R2 opaque 256x512 DXT1
+HDTEX HP2_Master/Arch.arch2_01 opaque 512x512 DXT1
+HDTEX BL_CocaCola/arch2_01_coca opaque 512x512 DXT1
+HDTEX BL_CocaCola/Wall.arch2_R2_coca opaque 256x512 DXT1
+HDTEX BL_CocaCola/Wall.Woodwall_Coca opaque 256x512 DXT1
+HDTEX BL_CocaCola/Arch2_wood_Coca opaque 512x512 DXT1
+HDTEX BL_CocaCola/Ceiling.Borderceiling_coca opaque 512x256 DXT1
+HDTEX BL_CocaCola/Wall.R1_coca opaque 256x512 DXT1
+HDTEX BL_CocaCola/Floor.LumosStone_coca opaque 512x512 DXT1
+HDTEX BL_CocaCola/Column.TallColumn_coca opaque 256x512 DXT1
+HDTEX BL_CocaCola/Ceiling.detailceiling_coca opaque 256x256 DXT1
+HDTEX BL_CocaCola/windows.WinLrgBot_coca opaque 512x512 DXT1
+HDTEX HP2_Master/Details.strail_B opaque 256x128 DXT1
+HDTEX BL_CocaCola/Column.Column_01_coca opaque 128x512 DXT1
+HDTEX HP2_Master/doors.Arch2_wooddoor_1 opaque 512x512 DXT1
+HDTEX BL_CocaCola/windows.WinLrgTop_coca opaque 512x512 DXT1
+HDTEX HP2_Master/Floors.LumosStone opaque 512x512 DXT1
+HDTEX HP2_Master/Details.Frame_B opaque 128x128 DXT1
+HDTEX GrandStaircase/Columns.DColumn_GS opaque 512x512 DXT1
+HDTEX BL_CocaCola/Ceiling.dome1_coca opaque 128x128 DXT1
+HDTEX BL_CocaCola/Floor.infStone_coca opaque 256x256 DXT1
+HDTEX BL_CocaCola/Ceiling.Dada_ceiling_coca opaque 512x512 DXT1
+HDTEX BL_CocaCola/Details.libraryrailing_Coca opaque 512x128 DXT1
+HDTEX BL_CocaCola/Floor.DumbleWood_coca opaque 256x256 DXT1
+HDTEX GrandStaircase/wall_runners.arch1_R1_GS opaque 256x512 DXT1
+HDTEX BL_CocaCola/Arch.arch2_02_coca opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.window13_GS opaque 512x512 DXT1
+HDTEX BL_CocaCola/Wall.bwall4_coca opaque 512x512 DXT1
+HDTEX HP2_Master/Arch.Arch2_wood_1 opaque 512x512 DXT1
+HDTEX BL_CocaCola/Wall.HWStone_coca opaque 256x256 DXT1
+HDTEX BL_CocaCola/Wall.skurge_Runner_coca opaque 256x512 DXT1
+HDTEX HP2_Master/Columns.woodcolumn1 opaque 128x512 DXT1
+HDTEX BL_CocaCola/Details.BookShelf1_coca opaque 512x512 DXT1
+HDTEX BL_CocaCola/Details.DumbleBookCase_coca opaque 512x512 DXT1
+HDTEX BL_CocaCola/Details.BookShelf2_coca opaque 512x512 DXT1
+HDTEX BL_CocaCola/Details.Sidesneakshelf_coca opaque 256x512 DXT1
+HDTEX BL_CocaCola/Details.libraryrailing_Coca masked 512x128 DXT5
+HDTEX BL_CocaCola/Floor.Bubing_Wood_coca opaque 512x256 DXT1
+HDTEX HP2_Master/wall_runners.R1 opaque 256x512 DXT1
+HDTEX HP2_Master/windows.Topwind13_C opaque 512x512 DXT1
+HDTEX HP_Portraits2/APortraits.KB128 opaque 512x512 DXT1
+HDTEX HP_Portraits2/APortraits.StoweGone104 opaque 512x512 DXT1
+HDTEX HP_Portraits2/APortraits.KB128 opaque 512x512 DXT1
+HDTEX BL_CocaCola/Column.woodcolumn1_coca opaque 128x512 DXT1
+HDTEX HP2_Master/windows.BotWind13_C opaque 512x512 DXT1
+HDTEX BitOGoyle/Details.BookShelf2_BG opaque 512x512 DXT1
+BSP lighting: 52 mapped surfaces, 64x32 atlas, 419 shadow bytes
+BSP lighting: 52 mapped surfaces, 64x32 atlas, 349 shadow bytes
+BSP lighting: 34 mapped surfaces, 32x32 atlas, 66 shadow bytes
+BSP lighting: 9 mapped surfaces, 16x32 atlas, 72 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 54 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 36 shadow bytes
+BSP lighting: 11 mapped surfaces, 32x16 atlas, 24 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 96 shadow bytes
+BSP lighting: 34 mapped surfaces, 32x32 atlas, 88 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 66 shadow bytes
+BSP lighting: 34 mapped surfaces, 32x32 atlas, 128 shadow bytes
+BSP lighting: 11 mapped surfaces, 32x16 atlas, 24 shadow bytes
+BSP lighting: 11 mapped surfaces, 32x16 atlas, 30 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 14 shadow bytes
+BSP lighting: 11 mapped surfaces, 32x16 atlas, 30 shadow bytes
+BSP lighting: 11 mapped surfaces, 32x16 atlas, 18 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 77 shadow bytes
+BSP lighting: 5 mapped surfaces, 16x16 atlas, 76 shadow bytes
+HDTEX HP_Portraits2/APortraits.Paul128 opaque 512x512 DXT1
+BSP lighting: 11 mapped surfaces, 32x16 atlas, 36 shadow bytes
+BSP lighting: 11 mapped surfaces, 32x16 atlas, 12 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 21 shadow bytes
+BSP lighting: 5 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 5 mapped surfaces, 16x16 atlas, 36 shadow bytes
+HDTEX HP_Portraits2/APortraits.SP104 opaque 512x512 DXT1
+HDTEX HP_Portraits2/APortraits.Paul128 opaque 512x512 DXT1
+BSP lighting: 5 mapped surfaces, 16x16 atlas, 16 shadow bytes
+HDTEX HP_Portraits2/APortraits.KB128 opaque 512x512 DXT1
+HDTEX HP_Portraits2/APortraits.Paul128 opaque 512x512 DXT1
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 30 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 30 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 36 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 36 shadow bytes
+MOUNT limit=2.4511
+HDTEX HPModels/Skins.skharryTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skharryTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skharryTex2 opaque 1024x512 DXT1
+HDTEX HPModels/Skins.skharryTex3 masked 512x512 DXT5
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skbronzechestTex0 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skgnomeTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skgnomeTex1 opaque 128x128 DXT1
+HDTEX HPModels/Skins.skgnomeTex2 masked 1024x128 DXT5
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skbronzecauldronTex0 opaque 256x256 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skfirecrabTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skfirecrabTex1 opaque 256x256 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HarryStudio V16 vertices=43024 triangles=76460 bones=143 hood=down
+HALL physical fixtures=46 window samples=36
+HALL pane 0 center=(1.63, 23.43, -0.10) normal=(1.00, 0.00, 0.00) marker=(5.85, 23.43, -0.10) texture=WinLrgBot_coca flags=0 at=(1.63, 22.76, 0.00)
+HALL pane 1 center=(-19.51, 56.08, 15.88) normal=(1.00, 0.00, 0.00) marker=(-15.21, 56.08, 15.88) texture=WinLrgBot_coca flags=0 at=(-19.51, 55.27, 16.26)
+HALL pane 2 center=(-19.51, 56.08, 10.19) normal=(1.00, 0.00, 0.00) marker=(-15.24, 56.08, 10.19) texture=WinLrgBot_coca flags=0 at=(-19.51, 55.43, 9.10)
+HALL pane 3 center=(-59.33, 76.92, 18.84) normal=(1.00, 0.00, 0.00) marker=(-57.21, 76.92, 18.84) texture=window13_GS flags=0 at=(-59.33, 77.38, 19.10)
+HALL pane 4 center=(-59.33, 76.92, 35.91) normal=(1.00, 0.00, 0.00) marker=(-57.21, 76.92, 35.91) texture=window13_GS flags=0 at=(-59.33, 78.03, 36.24)
+HALL pane 5 center=(-69.90, 73.13, 75.83) normal=(1.00, 0.00, 0.00) marker=(-65.40, 73.13, 75.83) texture=BotWind13_C flags=80000 at=(-69.90, 71.53, 75.79)
+HALL pane 6 center=(-69.90, 73.13, 83.49) normal=(1.00, 0.00, 0.00) marker=(-65.46, 73.13, 83.49) texture=BotWind13_C flags=80000 at=(-69.90, 71.53, 83.52)
+UIHD HP2_Menu/HP2beancounter 256x256
+UIHD HP2_Menu/HP2WiggentreeBark 256x256
+UIHD HP2_Menu/HP2FlobberwormMucus 256x256
+UIHD HP2_Menu/HP2Bicorn 256x256
+UIHD HP2_Menu/HP2boomslang 256x256
+UIHD HP2_Menu/HP2WiggenwellPotion 256x256
+UIHD HP2_Menu/HP2CardFolio 512x512
+UIHD HP2_Menu/HP2StarCounter 256x256
+BSP lighting: 9 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 80 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 116 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 284 shadow bytes
+LUMOSFIX BIND fixtures=46 missing=0 candle_template=candleflame24 attached_emitters=0 fireplace_fx=FireHP2_bigtorch1
+Spongify pads loaded: 4, destinations 4
+Opened campaign map Ch7Gryffindor.unr in GState000
+Diffindo obstacles loaded: 13
+DRV READY (23.60, 20.80, 0.04)
+DUNACT Map geometry (0.00, 0.00, 0.00)
+DUNACT BlockAll0 (21.37, 22.35, -4.13)
+DUNACT BlockAll1 (21.31, 22.35, 4.15)
+DUNACT Mover0 (13.00, 26.01, 6.50)
+DUNACT Mover1 (13.00, 26.01, -6.50)
+DUNACT Mover2 (16.87, 28.04, -9.75)
+DUNACT Mover3 (-4.88, 25.60, 19.51)
+DUNACT Mover4 (-43.08, 81.28, 16.26)
+DUNACT Mover5 (-37.39, 81.28, 16.26)
+DUNACT Mover6 (-21.13, 74.17, 17.88)
+DUNACT Mover7 (-54.46, 86.97, 28.85)
+DUNACT Mover8 (-59.74, 84.53, 31.29)
+DUNACT Mover9 (-59.33, 74.78, 28.85)
+DUNACT Mover10 (-5.08, 28.04, 21.95)
+DUNACT Mover11 (9.75, 28.65, 16.26)
+DUNACT Mover12 (10.57, 22.15, 8.13)
+DUNACT Mover13 (12.19, 19.51, 12.19)
+DUNACT Mover15 (4.88, 27.64, -13.82)
+DUNACT Mover16 (8.53, 27.64, -17.88)
+DUNACT Mover18 (-36.98, 78.03, 56.08)
+DUNACT Mover20 (-47.14, 79.65, 63.40)
+DUNACT Mover21 (-53.64, 77.42, 42.27)
+DUNACT Mover22 (-60.15, 70.92, 61.77)
+DUNACT Mover14 (-1.63, 41.45, 3.25)
+DUNACT Mover19 (-1.63, 41.45, 1.63)
+DUNACT Mover23 (-35.36, 79.65, 65.02)
+DUNACT Mover24 (-64.62, 79.65, 65.02)
+DUNACT Mover31 (-14.63, 83.72, 52.43)
+DUNACT Mover32 (-14.63, 83.72, 59.33)
+DUNACT Mover29 (-43.89, 77.22, 10.57)
+DUNACT Mover30 (-36.58, 77.22, 10.57)
+DUNACT Mover17 (1.63, 28.65, 16.26)
+DUNACT Player (23.60, 20.80, 0.04)
+DUNACT Harry0 (26.90, 19.73, -0.07)
+DUNACT DiffindoRope4 (17.17, 29.22, -8.53)
+DUNACT CandlesWallTripleCandle7 (14.58, 29.66, 20.81)
+DUNACT candleflame24 (15.05, 30.25, 20.77)
+DUNACT candleflame25 (14.61, 30.25, 20.79)
+DUNACT candleflame26 (14.08, 30.25, 20.72)
+DUNACT DiffindoRope0 (-2.33, 29.25, 21.94)
+DUNACT chestbronze0 (-1.17, 57.60, 21.37)
+DUNACT Jellybean1 (-18.16, 39.42, 18.39)
+DUNACT Jellybean2 (-18.17, 39.42, 20.29)
+DUNACT Jellybean3 (-15.44, 39.42, 22.00)
+DUNACT Jellybean4 (-13.63, 39.42, 21.95)
+DUNACT Jellybean5 (-11.69, 39.42, 21.96)
+DUNACT Jellybean6 (-9.80, 39.42, 21.97)
+DUNACT Jellybean7 (-8.06, 39.42, 21.98)
+DUNACT Jellybean8 (-1.01, 39.42, 21.84)
+DUNACT Jellybean9 (-0.96, 39.42, 20.25)
+DUNACT Jellybean10 (-1.01, 39.42, 18.66)
+DUNACT Jellybean11 (-0.94, 39.42, 16.70)
+DUNACT Jellybean12 (-1.06, 39.42, 14.93)
+DUNACT Jellybean13 (-1.06, 39.42, 13.29)
+DUNACT Jellybean14 (-1.22, 39.42, 11.60)
+DUNACT Jellybean15 (-1.18, 39.42, 9.65)
+DUNACT Jellybean16 (-1.22, 39.42, 8.03)
+DUNACT Jellybean17 (-1.25, 39.42, 6.05)
+DUNACT Jellybean18 (-1.27, 39.42, 4.17)
+DUNACT Jellybean19 (-17.50, 39.42, 21.92)
+DUNACT Jellybean20 (-6.35, 39.42, 21.95)
+DUNACT Jellybean21 (-4.42, 39.42, 21.98)
+DUNACT Jellybean22 (-2.42, 39.42, 21.98)
+DUNACT Jellybean23 (-5.28, 56.49, 4.47)
+DUNACT Jellybean24 (-7.18, 56.49, 4.52)
+DUNACT Jellybean25 (-8.86, 56.49, 4.50)
+DUNACT Jellybean26 (-10.81, 56.49, 4.50)
+DUNACT Jellybean27 (-12.70, 56.49, 4.47)
+DUNACT Jellybean28 (-14.57, 56.49, 4.47)
+DUNACT Jellybean29 (-16.37, 56.49, 4.45)
+DUNACT Jellybean30 (-18.08, 56.49, 4.41)
+DUNACT chestbronze2 (-40.27, 75.47, 4.07)
+DUNACT candleflame0 (-40.61, 79.02, 1.11)
+DUNACT candleflame1 (-40.21, 79.16, 1.12)
+DUNACT candleflame2 (-39.72, 79.02, 1.12)
+DUNACT DiffindoRope2 (-42.87, 78.04, 16.27)
+DUNACT DiffindoRope3 (-37.55, 78.04, 16.27)
+DUNACT DiffindoWeb2 (-24.31, 70.46, 31.72)
+DUNACT CandlesWallTripleCandle5 (-27.38, 75.68, 19.50)
+DUNACT candleflame4 (-27.34, 76.28, 19.97)
+DUNACT candleflame5 (-27.36, 76.28, 19.53)
+DUNACT candleflame6 (-27.28, 76.28, 19.00)
+DUNACT CandlesWallTripleCandle14 (-27.39, 75.99, 27.59)
+DUNACT candleflame45 (-27.36, 76.58, 28.06)
+DUNACT candleflame46 (-27.38, 76.58, 27.62)
+DUNACT candleflame47 (-27.28, 76.58, 27.09)
+DUNACT candleflame48 (-21.41, 76.58, 27.19)
+DUNACT candleflame55 (-21.40, 76.79, 27.64)
+DUNACT candleflame56 (-21.40, 76.53, 28.09)
+DUNACT candleflame21 (-23.97, 72.52, 38.71)
+DUNACT candleflame22 (-24.42, 72.77, 38.69)
+DUNACT candleflame23 (-24.85, 72.52, 38.71)
+DUNACT Padlock2 (-20.59, 73.50, 20.77)
+DUNACT CandlesWallTripleCandle12 (-69.58, 82.83, 24.38)
+DUNACT candleflame39 (-69.56, 83.42, 24.83)
+DUNACT candleflame40 (-69.56, 83.52, 24.39)
+DUNACT candleflame41 (-69.55, 83.42, 23.91)
+DUNACT CandlesWallTripleCandle9 (-69.58, 82.81, 30.03)
+DUNACT candleflame30 (-69.56, 83.41, 30.48)
+DUNACT candleflame31 (-69.56, 83.51, 30.05)
+DUNACT candleflame32 (-69.55, 83.26, 29.57)
+DUNACT DiffindoRope5 (-64.86, 85.76, 31.31)
+DUNACT Jellybean31 (-58.54, 75.06, 31.71)
+DUNACT Jellybean32 (-58.56, 75.06, 33.80)
+DUNACT Jellybean33 (-58.54, 75.06, 35.65)
+DUNACT Jellybean34 (-58.31, 75.06, 29.14)
+DUNACT Jellybean35 (-56.97, 75.06, 27.15)
+DUNACT Jellybean36 (-58.11, 75.06, 25.21)
+DUNACT Jellybean37 (-58.59, 75.06, 23.13)
+DUNACT Jellybean38 (-58.56, 75.06, 20.88)
+DUNACT Jellybean39 (-58.58, 75.06, 18.70)
+DUNACT Jellybean40 (-53.94, 82.37, 27.30)
+DUNACT Jellybean41 (-51.91, 82.37, 27.22)
+DUNACT Jellybean42 (-49.91, 82.37, 27.25)
+DUNACT Jellybean43 (-47.88, 82.37, 27.23)
+DUNACT Jellybean44 (-45.63, 82.37, 27.23)
+DUNACT Jellybean46 (-42.19, 82.37, 27.21)
+DUNACT Jellybean47 (-40.55, 82.37, 27.22)
+DUNACT Jellybean48 (-38.98, 82.37, 27.16)
+DUNACT Jellybean49 (-37.41, 82.37, 27.22)
+DUNACT Jellybean50 (-35.82, 82.37, 27.28)
+DUNACT Jellybean51 (-34.73, 82.37, 25.71)
+DUNACT Jellybean52 (-34.72, 82.37, 23.92)
+DUNACT Jellybean53 (-34.68, 82.37, 22.26)
+DUNACT Jellybean54 (-34.74, 82.37, 29.12)
+DUNACT Jellybean55 (-34.73, 82.37, 31.07)
+DUNACT Jellybean56 (-34.77, 82.37, 32.88)
+DUNACT Jellybean57 (-36.31, 82.37, 34.78)
+DUNACT Jellybean58 (-37.95, 82.37, 34.79)
+DUNACT Jellybean59 (-39.64, 82.37, 34.78)
+DUNACT Jellybean60 (-41.09, 82.37, 34.79)
+DUNACT Jellybean61 (-42.49, 82.37, 34.83)
+DUNACT Jellybean63 (-45.72, 82.37, 34.83)
+DUNACT Jellybean64 (-47.39, 82.37, 34.77)
+DUNACT Jellybean65 (-48.86, 82.37, 34.80)
+DUNACT Jellybean66 (-50.38, 82.37, 34.86)
+DUNACT Jellybean67 (-51.61, 82.37, 34.87)
+DUNACT Jellybean68 (-53.01, 82.37, 34.81)
+DUNACT Jellybean69 (-53.79, 82.37, 33.08)
+DUNACT Jellybean70 (-53.75, 82.37, 31.41)
+DUNACT Jellybean71 (-53.72, 82.37, 29.73)
+DUNACT Jellybean72 (-53.80, 82.37, 25.11)
+DUNACT Jellybean73 (-53.78, 82.37, 23.63)
+DUNACT Jellybean74 (-53.78, 82.37, 22.14)
+DUNACT Jellybean75 (-53.76, 82.37, 19.89)
+DUNACT Jellybean76 (-52.23, 82.37, 19.83)
+DUNACT Jellybean77 (-50.57, 82.37, 19.81)
+DUNACT Jellybean78 (-49.03, 82.37, 19.80)
+DUNACT Jellybean79 (-47.40, 82.37, 19.76)
+DUNACT Jellybean80 (-45.84, 82.37, 19.79)
+DUNACT Jellybean82 (-42.24, 82.37, 19.79)
+DUNACT Jellybean83 (-40.34, 82.37, 19.82)
+DUNACT Jellybean84 (-38.79, 82.37, 19.80)
+DUNACT Jellybean85 (-37.20, 82.37, 19.86)
+DUNACT CandlesWallTripleCandle15 (-45.89, 78.98, 43.72)
+DUNACT candleflame57 (-45.93, 79.57, 43.25)
+DUNACT candleflame58 (-45.91, 79.57, 43.69)
+DUNACT candleflame59 (-45.99, 79.57, 44.22)
+DUNACT CandlesWallTripleCandle17 (-56.85, 79.24, 40.88)
+DUNACT candleflame69 (-57.32, 79.83, 40.91)
+DUNACT candleflame70 (-56.88, 79.83, 40.90)
+DUNACT candleflame71 (-56.35, 79.83, 40.93)
+DUNACT chestbronze3 (-17.57, 20.12, 13.28)
+DUNACT chestbronze4 (-10.97, 20.12, 20.52)
+DUNACT GnomeHome4 (-9.02, 20.77, 3.47)
+DUNACT GnomeHome2 (-16.33, 20.77, 3.47)
+DUNACT GnomeHome3 (-19.29, 20.77, 18.77)
+DUNACT GnomeHome0 (-3.47, 20.77, 17.80)
+DUNACT GNOME4 (-6.10, 20.05, 17.88)
+DUNACT GNOME5 (-17.88, 20.05, 18.29)
+DUNACT GNOME6 (-16.26, 20.05, 5.28)
+DUNACT GNOME7 (-8.94, 20.05, 4.88)
+DUNACT Padlock0 (10.38, 27.82, 18.97)
+DUNACT DiffindoRope6 (12.19, 22.62, 12.20)
+DUNACT CandlesWallTripleCandle1 (4.92, 29.66, -20.81)
+DUNACT candleflame16 (4.45, 30.25, -20.77)
+DUNACT candleflame17 (4.89, 30.25, -20.79)
+DUNACT candleflame18 (5.42, 30.25, -20.72)
+DUNACT CandlesWallTripleCandle4 (14.68, 29.66, -20.81)
+DUNACT candleflame3 (14.21, 30.25, -20.77)
+DUNACT candleflame7 (14.65, 30.25, -20.79)
+DUNACT candleflame8 (15.18, 30.25, -20.72)
+DUNACT CandlesWallTripleCandle2 (1.89, 29.66, -17.88)
+DUNACT candleflame49 (1.92, 30.25, -17.40)
+DUNACT candleflame50 (1.90, 30.25, -17.84)
+DUNACT candleflame51 (1.99, 30.25, -18.37)
+DUNACT CandlesWallTripleCandle3 (14.73, 29.66, -14.90)
+DUNACT candleflame52 (15.20, 30.25, -14.93)
+DUNACT candleflame53 (14.76, 30.25, -14.91)
+DUNACT candleflame54 (14.23, 30.25, -15.00)
+DUNACT chestbronze1 (15.81, 26.62, -17.88)
+DUNACT chestbronze5 (2.93, 20.12, 11.09)
+DUNACT DiffindoWeb1 (14.70, 27.66, 13.84)
+DUNACT CandlesWallTripleCandle19 (-65.04, 75.73, 40.94)
+DUNACT candleflame78 (-65.52, 76.32, 40.98)
+DUNACT candleflame79 (-65.07, 76.32, 40.96)
+DUNACT candleflame80 (-64.55, 76.32, 41.05)
+DUNACT bronzecauldron0 (2.84, 26.03, -9.35)
+DUNACT bronzecauldron1 (4.86, 26.03, -17.88)
+DUNACT bronzecauldron2 (6.01, 26.03, 14.99)
+DUNACT bronzecauldron3 (-26.53, 71.54, 19.38)
+DUNACT CandlesWallTripleCandle20 (-68.03, 75.99, 51.97)
+DUNACT candleflame81 (-68.00, 76.58, 52.42)
+DUNACT candleflame82 (-68.02, 76.58, 52.00)
+DUNACT candleflame83 (-68.00, 76.58, 51.51)
+DUNACT CandlesWallTripleCandle21 (-67.97, 72.47, 60.17)
+DUNACT candleflame87 (-67.94, 73.07, 60.64)
+DUNACT candleflame88 (-67.96, 73.07, 60.20)
+DUNACT candleflame89 (-67.87, 73.07, 59.67)
+DUNACT chestbronze7 (-58.41, 68.99, 50.50)
+DUNACT DiffindoWeb3 (-41.56, 71.30, 60.86)
+DUNACT DiffindoWeb4 (-58.53, 70.54, 55.69)
+DUNACT GnomeHome5 (-52.10, 69.54, 48.99)
+DUNACT GnomeHome1 (-45.39, 69.54, 48.99)
+DUNACT GNOME0 (-52.43, 68.88, 52.02)
+DUNACT GNOME1 (-44.91, 68.88, 52.02)
+DUNACT bronzecauldron7 (-48.78, 68.29, 54.74)
+DUNACT CandlesWallTripleCandle31 (-11.68, 85.48, 55.86)
+DUNACT candleflame120 (-11.70, 86.08, 55.41)
+DUNACT candleflame121 (-11.71, 86.08, 55.86)
+DUNACT candleflame122 (-11.71, 86.08, 56.31)
+DUNACT chestbronze24 (-14.78, 81.98, 64.90)
+DUNACT DiffindoRope8 (-48.77, 78.00, 63.81)
+DUNACT firecrabSmall0 (-44.20, 68.88, 67.63)
+DUNACT firecrabSmall1 (-51.86, 68.88, 69.79)
+DUNACT firecrabSmall2 (-66.00, 68.88, 77.87)
+DUNACT firecrabSmall3 (-56.18, 68.88, 76.96)
+DUNACT firecrabSmall4 (-60.14, 68.88, 75.72)
+DUNACT firecrabSmall5 (-51.77, 68.88, 83.05)
+DUNACT firecrabSmall6 (-42.08, 68.88, 88.68)
+DUNACT firecrabSmall7 (-37.29, 68.88, 88.55)
+DUNACT firecrabSmall8 (-58.25, 68.88, 88.49)
+DUNACT chestbronze9 (-56.08, 68.94, 72.31)
+DUNACT chestbronze10 (-62.39, 68.94, 85.27)
+DUNACT chestbronze11 (-66.67, 68.94, 89.47)
+DUNACT chestbronze12 (-54.88, 68.94, 89.23)
+DUNACT chestbronze13 (-41.46, 68.94, 72.45)
+DUNACT chestbronze14 (-32.03, 68.94, 83.60)
+DUNACT Jellybean0 (-30.68, 68.55, 79.04)
+DUNACT Jellybean62 (-30.68, 68.55, 77.01)
+DUNACT Jellybean81 (-30.68, 68.55, 74.78)
+DUNACT Jellybean86 (-30.68, 68.55, 72.95)
+DUNACT Jellybean87 (-30.68, 68.55, 71.32)
+DUNACT Jellybean88 (-30.68, 68.55, 69.54)
+DUNACT Jellybean89 (-62.99, 74.24, 74.17)
+DUNACT Jellybean90 (-62.93, 74.24, 75.63)
+DUNACT Jellybean91 (-62.97, 74.24, 77.02)
+DUNACT Jellybean92 (-57.51, 74.24, 74.37)
+DUNACT Jellybean93 (-56.01, 74.24, 74.42)
+DUNACT Jellybean94 (-54.69, 74.24, 74.37)
+DUNACT Jellybean95 (-49.12, 74.24, 75.31)
+DUNACT Jellybean96 (-42.88, 74.24, 75.18)
+DUNACT Jellybean97 (-41.46, 74.24, 75.21)
+DUNACT Jellybean98 (-39.94, 74.24, 75.15)
+DUNACT Jellybean99 (-40.22, 74.24, 81.96)
+DUNACT Jellybean100 (-40.25, 74.24, 83.66)
+DUNACT Jellybean101 (-40.27, 74.24, 85.21)
+DUNACT Jellybean102 (-46.45, 74.24, 84.14)
+DUNACT Jellybean103 (-48.22, 74.24, 84.16)
+DUNACT Jellybean104 (-49.70, 74.24, 84.16)
+DUNACT Jellybean105 (-54.86, 74.24, 84.12)
+DUNACT Jellybean106 (-54.86, 74.24, 85.34)
+DUNACT Jellybean107 (-54.86, 74.24, 86.56)
+DUNACT Jellybean108 (-33.93, 74.24, 85.75)
+DUNACT Jellybean109 (-35.09, 74.24, 85.68)
+DUNACT Jellybean110 (-33.90, 74.24, 84.51)
+DUNACT Jellybean111 (-35.08, 74.24, 84.52)
+DUNACT Jellybean112 (-33.99, 74.24, 83.20)
+DUNACT Jellybean113 (-35.14, 74.24, 83.13)
+DUNACT Jellybean114 (-33.95, 74.24, 81.96)
+DUNACT Jellybean115 (-35.14, 74.24, 81.97)
+DUNACT Jellybean116 (-49.10, 74.24, 73.89)
+DUNACT Jellybean117 (-49.07, 74.24, 72.62)
+DUNACT chestbronze15 (-31.82, 75.48, 77.45)
+DUNACT FinalStar0 (-62.59, 75.49, 88.60)
+DUNACT ChallengeStar0 (-48.77, 76.44, 52.02)
+DUNACT ChallengeStar9 (-15.18, 82.70, 55.76)
+DUNACT ChallengeStar2 (-38.90, 69.70, 50.51)
+DUNACT Padlock1 (-52.99, 76.54, 45.02)
+DUNACT Padlock3 (-60.67, 70.09, 58.88)
+DUNACT CandlesFloorTrippleCandle1 (-67.65, 69.89, 73.13)
+DUNACT CandleF3 (-67.71, 71.47, 72.70)
+DUNACT CandleF4 (-67.69, 71.47, 73.57)
+DUNACT CandleF5 (-67.66, 71.62, 73.13)
+DUNACT CandlesFloorTrippleCandle0 (-67.56, 69.87, 65.99)
+DUNACT CandleF0 (-67.62, 71.44, 65.57)
+DUNACT CandleF1 (-67.59, 71.44, 66.43)
+DUNACT CandleF2 (-67.57, 71.59, 66.00)
+DUNACT CandlesFloorTrippleCandle2 (-85.33, 69.89, 67.02)
+DUNACT CandleF6 (-85.39, 71.47, 66.60)
+DUNACT CandleF7 (-85.37, 71.47, 67.46)
+DUNACT CandleF8 (-85.34, 71.62, 67.03)
+DUNACT CandlesFloorTrippleCandle3 (-79.57, 69.89, 72.79)
+DUNACT CandleF9 (-79.99, 71.47, 72.83)
+DUNACT CandleF10 (-79.13, 71.47, 72.85)
+DUNACT CandleF11 (-79.56, 71.62, 72.80)
+DUNACT CandlesFloorTrippleCandle4 (-79.64, 69.89, 61.22)
+DUNACT CandleF12 (-79.21, 71.47, 61.17)
+DUNACT CandleF13 (-80.08, 71.47, 61.19)
+DUNACT CandleF14 (-79.64, 71.62, 61.22)
+DUNACT CandlesFloorTrippleCandle5 (-73.85, 69.89, 67.09)
+DUNACT CandleF15 (-73.81, 71.47, 67.51)
+DUNACT CandleF16 (-73.80, 71.47, 66.65)
+DUNACT CandleF17 (-73.84, 71.62, 67.08)
+DUNACT chestbronze6 (-82.21, 68.94, 64.37)
+DUNACT chestbronze16 (-82.26, 68.94, 69.45)
+DUNACT ChairsRedComfy0 (-76.69, 69.49, 63.97)
+DUNACT ChairsRedComfy1 (-67.88, 69.49, 82.97)
+DUNACT ChairsRedComfy2 (-62.99, 69.49, 71.94)
+DUNACT ChairsRedComfy3 (-48.99, 69.49, 77.36)
+DUNACT DiffindoRope1 (-33.63, 78.00, 64.43)
+DUNACT DiffindoRope7 (-62.98, 78.00, 64.44)
+DUNACT CandlesWallTripleCandle32 (-11.68, 85.48, 63.18)
+DUNACT candleflame123 (-11.70, 86.08, 62.74)
+DUNACT candleflame124 (-11.70, 86.08, 63.18)
+DUNACT candleflame125 (-11.71, 86.08, 63.64)
+DUNACT CandlesWallTripleCandle33 (-17.62, 85.35, 63.11)
+DUNACT candleflame129 (-17.58, 85.94, 63.53)
+DUNACT candleflame130 (-17.60, 85.94, 63.12)
+DUNACT candleflame131 (-17.55, 85.94, 62.63)
+DUNACT CandlesWallTripleCandle34 (-17.63, 85.33, 48.53)
+DUNACT candleflame132 (-17.60, 85.92, 48.97)
+DUNACT candleflame133 (-17.60, 85.92, 48.54)
+DUNACT candleflame134 (-17.59, 85.92, 48.07)
+DUNACT chestbronze25 (-14.78, 81.99, 46.42)
+DUNACT chestbronze18 (26.50, 20.20, 4.05)
+DUNACT chestbronze19 (26.56, 20.20, -4.08)
+DUNACT ChallengeStar3 (14.43, 20.73, -0.20)
+DUNACT ChallengeStar4 (14.59, 27.43, 10.12)
+DUNACT Jellybean118 (14.58, 27.10, -9.75)
+DUNACT Jellybean119 (13.06, 27.10, -9.82)
+DUNACT Jellybean120 (11.46, 27.10, -9.80)
+DUNACT Jellybean121 (9.73, 27.10, -9.84)
+DUNACT Jellybean122 (8.27, 27.10, -9.82)
+DUNACT Jellybean123 (6.59, 27.10, -9.81)
+DUNACT ChallengeStar5 (-15.40, 72.90, 18.66)
+DUNACT ChallengeStar6 (-48.77, 76.35, 37.19)
+DUNACT CandlesWallTripleCandle27 (-40.19, 78.44, 1.08)
+DUNACT chestbronze22 (-31.22, 75.48, 10.71)
+DUNACT ChallengeStar8 (-40.31, 76.20, 10.72)
+DUNACT CandlesWallTripleCandle28 (-32.94, 78.98, 7.62)
+DUNACT candleflame108 (-33.40, 79.57, 7.66)
+DUNACT candleflame109 (-32.97, 79.57, 7.63)
+DUNACT candleflame110 (-32.46, 79.57, 7.65)
+DUNACT candleflame111 (-48.00, 79.57, 7.60)
+DUNACT candleflame112 (-47.57, 79.57, 7.60)
+DUNACT candleflame113 (-47.10, 79.37, 7.59)
+DUNACT CandlesWallTripleCandle29 (-33.01, 78.84, 13.56)
+DUNACT candleflame114 (-32.57, 79.44, 13.53)
+DUNACT candleflame115 (-32.99, 79.44, 13.52)
+DUNACT candleflame116 (-33.47, 79.44, 13.51)
+DUNACT CandlesWallTripleCandle30 (-47.58, 78.82, 13.57)
+DUNACT candleflame117 (-47.14, 79.42, 13.55)
+DUNACT candleflame118 (-47.57, 79.42, 13.55)
+DUNACT candleflame119 (-48.05, 79.42, 13.52)
+DUNACT chestbronze23 (-49.70, 75.49, 10.72)
+DUNACT CandlesWallTripleCandle36 (27.34, 23.56, -4.01)
+DUNACT candleflame138 (27.31, 24.16, -4.48)
+DUNACT candleflame139 (27.33, 24.16, -4.04)
+DUNACT candleflame140 (27.24, 24.16, -3.51)
+DUNACT CandlesWallTripleCandle35 (27.33, 23.57, 3.95)
+DUNACT candleflame135 (27.29, 24.17, 3.47)
+DUNACT candleflame136 (27.31, 24.17, 3.91)
+DUNACT candleflame137 (27.22, 24.17, 4.44)
+DUNACT Jellybean124 (-25.19, 75.12, 84.12)
+DUNACT Jellybean125 (-25.19, 75.12, 82.52)
+DUNACT Jellybean126 (-25.15, 75.12, 80.88)
+DUNACT Jellybean127 (-25.19, 75.12, 79.23)
+DUNACT Jellybean128 (-25.20, 75.12, 77.63)
+DUNACT Jellybean129 (-25.14, 75.12, 75.87)
+DUNACT Jellybean130 (-25.08, 75.12, 74.36)
+DUNACT Jellybean131 (-25.09, 75.12, 72.78)
+DUNACT CandlesWallTripleCandle37 (-47.55, 78.82, 7.56)
+DUNACT Jellybean178 (-43.90, 82.37, 34.83)
+DUNACT Jellybean179 (-43.86, 82.37, 19.67)
+DUNACT ChallengeStar10 (-43.85, 83.52, 27.24)
+DUNACT ChallengeStar11 (-79.43, 69.34, 67.00)
+DUNACT TableTrestle0 (5.73, 26.65, 20.58)
+DUNACT CandlesFloorSingleCandle0 (8.24, 27.59, 20.59)
+DUNACT CandlesFloorSingleCandle1 (3.11, 27.59, 20.59)
+DUNACT candleflame9 (8.23, 29.33, 20.56)
+DUNACT candleflame10 (3.11, 29.33, 20.57)
+DUNACT CandlesWallTripleCandle0 (4.88, 23.16, 12.76)
+DUNACT CandleF18 (5.33, 23.81, 12.70)
+DUNACT CandleF19 (4.40, 23.79, 12.71)
+DUNACT CandleF20 (4.89, 23.79, 12.77)
+DUNACT CandlesWallSingleCandle1 (17.64, 23.13, 10.17)
+DUNACT CandlesWallSingleCandle2 (14.63, 23.15, 12.76)
+DUNACT CandleF21 (17.59, 23.77, 10.16)
+DUNACT CandleF22 (14.61, 23.74, 12.72)
+DUNACT LightRayBig0 (5.85, 23.43, -0.10)
+DUNACT LightRayBig1 (-15.21, 56.08, 15.88)
+DUNACT LightRayBig2 (-15.24, 56.08, 10.19)
+DUNACT CandlesWallSingleCandle0 (-12.61, 22.76, 3.49)
+DUNACT CandleF23 (-12.62, 23.44, 3.53)
+DUNACT CandlesWallSingleCandle5 (-19.26, 22.76, 16.27)
+DUNACT CandlesWallSingleCandle6 (-19.26, 22.76, 21.53)
+DUNACT CandleF26 (-19.21, 23.44, 16.28)
+DUNACT CandleF27 (-19.22, 23.44, 21.56)
+DUNACT CandlesWallTripleCandle6 (-21.37, 75.99, 27.64)
+DUNACT CandlesWallTripleCandle8 (-24.41, 71.97, 38.74)
+DUNACT LightRayBig3 (-57.21, 76.92, 18.84)
+DUNACT LightRayBig4 (-57.21, 76.92, 35.91)
+DUNACT CandlesWallTripleCandle10 (-56.98, 79.24, 46.87)
+DUNACT candleflame11 (-57.43, 79.83, 46.81)
+DUNACT candleflame12 (-56.94, 80.04, 46.83)
+DUNACT candleflame13 (-56.50, 79.73, 46.84)
+DUNACT CandlesWallTripleCandle11 (-62.00, 75.99, 52.02)
+DUNACT candleflame14 (-62.07, 76.58, 51.56)
+DUNACT candleflame15 (-62.05, 76.58, 52.01)
+DUNACT candleflame19 (-62.04, 76.58, 52.48)
+DUNACT LightRayBig5 (-65.40, 73.13, 75.83)
+DUNACT LightRayBig6 (-65.46, 73.13, 83.49)
+DUNACT CandlesWallTripleCandle13 (-11.63, 85.33, 48.59)
+DUNACT candleflame20 (-11.66, 85.92, 49.04)
+DUNACT candleflame27 (-11.67, 85.92, 48.57)
+DUNACT candleflame28 (-11.66, 85.92, 48.14)
+DUNACT TableWoodRectangle0 (-25.17, 75.39, 65.71)
+DUNACT CandlesPlainCandle0 (-26.05, 76.37, 65.69)
+DUNACT CandlesPlainCandle1 (-24.22, 76.37, 65.69)
+DUNACT CandleF28 (-24.22, 77.01, 65.69)
+DUNACT CandleF29 (-26.06, 77.01, 65.70)
+DUNACT TableWoodRectangle1 (-11.99, 82.00, 55.97)
+DUNACT SavePoint1 (-24.36, 69.75, 35.68)
+DUNACT Lock (-20.59, 73.50, 20.77)
+DUNACT Lock (10.38, 27.82, 18.97)
+DUNACT GoldstarFinal (-62.59, 75.49, 88.60)
+DUNACT Goldstar01 (-48.77, 76.44, 52.02)
+DUNACT Goldstar01 (-15.18, 82.70, 55.76)
+DUNACT Goldstar01 (-38.90, 69.70, 50.51)
+DUNACT Lock (-52.99, 76.54, 45.02)
+DUNACT Lock (-60.67, 70.09, 58.88)
+DUNACT Goldstar01 (14.43, 20.73, -0.20)
+DUNACT Goldstar01 (14.59, 27.43, 10.12)
+DUNACT Goldstar01 (-15.40, 72.90, 18.66)
+DUNACT Goldstar01 (-48.77, 76.35, 37.19)
+DUNACT Goldstar01 (-40.31, 76.20, 10.72)
+DUNACT Goldstar01 (-43.85, 83.52, 27.24)
+DUNACT Goldstar01 (-79.43, 69.34, 67.00)
+DUNACT ElevatorMover0 (-40.23, 76.40, 14.63)
+DUNACT ElevatorMover1 (-69.49, 71.12, 69.49)
+DUNACT ElevatorMover2 (-48.77, 81.28, 39.83)
+DUNACT Spell cursor (23.60, 20.80, 0.04)
+DUNACT GridMover0 (-40.23, 69.90, 29.67)
+DUNACT GridMover1 (-47.55, 71.12, 24.79)
+DUNACT SpongifyPad2 (4.84, 19.62, 7.24)
+DUNACT SpongifyPad0 (-4.84, 26.14, 17.80)
+DUNACT SpongifyPad1 (-16.61, 39.14, 13.90)
+DUNACT SpongifyPad3 (-2.86, 52.13, 9.05)
+DUNACT House point plaques (0.00, 0.00, 0.00)
+DUNACT Diffindo_ropeFx (17.17, 29.22, -8.53)
+DUNACT Diffindo_ropeFx (-2.33, 29.25, 21.94)
+DUNACT Diffindo_ropeFx (-42.87, 78.04, 16.27)
+DUNACT Diffindo_ropeFx (-37.55, 78.04, 16.27)
+DUNACT Diffindo_ropeFx (-64.86, 85.76, 31.31)
+DUNACT Diffindo_ropeFx (12.19, 22.62, 12.20)
+DUNACT Diffindo_ropeFx (-48.77, 78.00, 63.81)
+DUNACT Diffindo_ropeFx (-33.63, 78.00, 64.43)
+DUNACT Diffindo_ropeFx (-62.98, 78.00, 64.44)
+HALL field (146, 116, 144) spacing=1.05 daylight probes=961121 bakeMs=546
+HALL flames revision=0 updateMs=17
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+BSP capture excluded 11/74 groups, 0 zone boundaries
+PERF used=MaterialCache
+PERF used=LightCull
+PERF used=GpuSkin
+PERF used=ShadowMerge
+HALL shafts active=7
+HALL solar slices=7 openings=7
+HALL transport surfaces=58958 probes=434452 graphMs=179
+HALL lighting view=Preview camera visibleProbes=791498 HDR=True
+DRV CMD wait 1 pos=(23.60, 20.80, 0.04)
+PERF used=ShadowEvents
+DRV CMD cam -48.7680 78.0288 69.8272 -48.7680 78.0288 65.2272 45 pos=(23.60, 20.59, 0.04)
+DRV CAM pos=(-48.77, 78.03, 69.83) target=(-48.77, 78.03, 65.23) fov=45
+DRV CMD wait 0.3 pos=(23.60, 20.59, 0.04)
+DRV CMD shot Ch7Gryffindor pos=(23.60, 20.59, 0.04)
+DRV SHOT D:\repos\hp_claude\hp2_campaign\Verification\PortraitRestoration\20261231-185132-419686\Ch7Gryffindor\Ch7Gryffindor.png
+DRV CMD wait 0.3 pos=(23.60, 20.59, 0.04)
+DRV CMD stop pos=(23.60, 20.59, 0.04)
+HALL shafts restored=7
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

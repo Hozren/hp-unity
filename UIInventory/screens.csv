@@ -1,0 +1,49 @@
+id,group,title,implementation,opened,closed,blocks_gameplay,input
+FE-MAIN,Главное меню,Главное меню,CampaignFrontEnd.DrawMain,Запуск игры после загрузки,Любая кнопка переводит на дочернюю страницу,да,"мышь, клавиатура"
+FE-NEW,Главное меню,Новая игра — выбор ячейки,CampaignFrontEnd.DrawSlots(false),Главное меню → Новая игра,Назад / Escape → главное меню,да,"мышь, клавиатура"
+FE-LOAD,Главное меню,Загрузить игру — выбор ячейки,CampaignFrontEnd.DrawSlots(true),Главное меню → Загрузить игру,Назад / Escape → главное меню,да,"мышь, клавиатура"
+FE-OVERWRITE,Главное меню,Перезаписать сохранение?,CampaignFrontEnd.DrawOverwrite,Новая игра → занятая ячейка,Перезаписать или Назад / Escape,да,"мышь, клавиатура"
+FE-OPTIONS,Главное меню,Настройки,"CampaignFrontEnd.Draw, Page.Options",Главное меню → Настройки; пауза → звук и видео,Назад / Escape → главное меню или пауза,да,"мышь, клавиатура"
+FE-VIDEO,Главное меню,Настройка изображения,CampaignFrontEnd.DrawVideo,Настройки → Изображение,Назад / Escape → Настройки,да,"мышь, клавиатура"
+FE-CONFIRMVIDEO,Главное меню,Сохранить параметры экрана?,CampaignFrontEnd.DrawVideoConfirmation,Настройка изображения → Применить,"Сохранить, Назад или автоматически через 12 с",да,"мышь, клавиатура"
+FE-SOUND,Главное меню,Настройка звука,CampaignFrontEnd.DrawSound,Настройки → Звук,Назад / Escape → Настройки,да,"мышь, клавиатура"
+FE-CONTROLS,Главное меню,Управление,CampaignFrontEnd.DrawControls,Настройки → Управление; пауза → Управление,Назад / Escape → Настройки или пауза,да,"мышь, клавиатура"
+FE-QUIT,Главное меню,Подтверждение выхода,"CampaignFrontEnd.Draw, Page.Quit",Главное меню → Выход,Выйти или Назад / Escape,да,"мышь, клавиатура"
+FE-CHROME,Главное меню,Общие слои FrontEnd,CampaignFrontEnd.Draw / Button / Outline,На всех страницах FrontEnd,Вместе со страницей,да,—
+PAUSE-MAIN,Меню паузы,Пауза — главная страница,CampaignPauseMenu.Main,Escape в активной игре,Escape / Продолжить игру; дочерние страницы по иконкам,да,"мышь, клавиатура"
+PAUSE-HOUSES,Меню паузы,Очки факультетов,CampaignPauseMenu.HousePoints,Пауза → герб факультета,Назад / Escape → главная страница паузы,да,"мышь, клавиатура"
+PAUSE-FOLIO,Меню паузы,Карточки волшебников,WizardCardFolio.Draw + CampaignPauseMenu.Folio,Пауза → корешок фолианта,Назад / Escape → главная страница паузы,да,"мышь, клавиатура"
+PAUSE-QUIT,Меню паузы,Выйти из игры?,CampaignPauseMenu.QuitPage,Пауза → Выход,Да — завершение игры; Нет / Escape → пауза,да,"мышь, клавиатура"
+PAUSE-CHALLENGES,Меню паузы,Испытания,CampaignPauseMenu.ChallengesPage,Пауза → Испытания,Назад / Escape → главная страница паузы,да,"мышь, клавиатура"
+PAUSE-DUEL,Меню паузы,Изученные заклинания,CampaignPauseMenu.DuelPage,Пауза → Дуэльный клуб,Назад / Escape → главная страница паузы,да,"мышь, клавиатура"
+PAUSE-QUIDDITCH,Меню паузы,Кубок школы по квиддичу,CampaignPauseMenu.QuidditchPage,Пауза → Квиддич,Назад / Escape → главная страница паузы,да,"мышь, клавиатура"
+PAUSE-MAP,Меню паузы,Карта,CampaignPauseMenu.MapPage,Пауза → Карта,Назад / Escape → главная страница паузы,да,"мышь, клавиатура"
+PAUSE-CHROME,Меню паузы,Общие слои меню паузы,CampaignPauseMenu.OnGUI / DrawBackground,Вместе с любой страницей паузы,Вместе со страницей,да,—
+DBG-CHROME,F1-отладка,Дебаг кампании — общая оболочка,CampaignDebugPanel.Draw / DrawHeader / DrawFooter,F1 — из игры или главного меню,"F1, Escape или Закрыть",да,"мышь, клавиатура"
+DBG-LEVEL,F1-отладка,Дебаг → Уровень,CampaignDebugPanel.DrawLevel,F1 → вкладка Уровень,F1 / Escape / Закрыть,да,"мышь, клавиатура"
+DBG-HARRY,F1-отладка,Дебаг → Гарри,CampaignDebugPanel.DrawHarry,F1 → вкладка Гарри,F1 / Escape / Закрыть,да,"мышь, клавиатура"
+DBG-SPELLS,F1-отладка,Дебаг → Заклинания,CampaignDebugPanel.DrawSpells,F1 → вкладка Заклинания,F1 / Escape / Закрыть,да,"мышь, клавиатура"
+DBG-PROGRESS,F1-отладка,Дебаг → Прогресс,CampaignDebugPanel.DrawProgress / DrawCards,F1 → вкладка Прогресс,F1 / Escape / Закрыть,да,"мышь, клавиатура"
+LOADING,HUD и игровые оверлеи,Экран загрузки,MapLoadingScreen.OnGUI,Начало загрузки карты или запуск,Окончание загрузки,да,—
+SAVE-NOTICE,HUD и игровые оверлеи,Сохранение игры,CampaignSaveNotice.OnGUI,Касание книги сохранения,Через 1 с,да,—
+HUD-HEALTH,HUD и игровые оверлеи,Здоровье Гарри,PlayerHealthDisplay.OnGUI,С началом игры,Скрыт во время дуэли; перекрыт паузой,нет,—
+HUD-PICKUP,HUD и игровые оверлеи,Плашки подбора,PickupBanner.OnGUI,"Подбор конфет, ингредиентов или карточки","Через 3,4 с; карточка — 0,5 + 3 + 0,2 с",нет,—
+HUD-BREW,HUD и игровые оверлеи,Счётчики у котла при варке,MixingCauldrons.OnGUI,Варка зелья у котла,Окончание варки,нет,—
+HUD-DUEL,HUD и игровые оверлеи,Дуэльный HUD,DuelHud.OnGUI,Активная дуэль,Окончание дуэли,нет,1 / 2 / 3 — выбор заклинания
+HUD-BOSS,HUD и игровые оверлеи,Здоровье боссов,BossHealthDisplay.Draw + Aragog / Basilisk / Peeves,Активная схватка с боссом,Окончание схватки,нет,—
+HUD-CHALLENGE,HUD и игровые оверлеи,"Испытание: счёт, звёзды, итоги",CutsceneChallenge.DrawChallenge,Активное испытание или подведение итогов,Окончание показа,нет,—
+HUD-QUIDDITCH,HUD и игровые оверлеи,"Квиддич: счёт, искатель, соперник",SnitchLesson.OnGUI + SnitchLeague.DrawLeagueScore,Погоня за снитчем; матч лиги,Окончание погони,нет,—
+HUD-VENDOR,HUD и игровые оверлеи,Предложение торговца,VendorInteractions.OnGUI,Подход к торговцу с предложением,Да / Нет,"нет, собственный режим торговца",мышь
+HUD-SPELL-LESSON,HUD и игровые оверлеи,Анонс раунда урока заклинания,SpellLesson.OnGUI,Фаза Phase.Announce,Конец анонса,нет,—
+HUD-BEAN-TIMER,HUD и игровые оверлеи,Таймер комнаты с бобами,BeanRoomTimer.OnGUI,Старт таймера в BeanRewardRoom,Истечение времени или остановка сценарием,нет,—
+HUD-RETICLE,HUD и игровые оверлеи,Прицел,SpellInteraction.OnGUI / DrawReticle,Прицеливание без захваченной цели при включённом прицеле,Отпускание прицеливания или выключение опции,нет,—
+HUD-GLYPH,HUD и игровые оверлеи,2D-глиф заклинания (fallback),SpellVisuals.DrawFallbackGlyph через SpellInteraction.OnGUI,"Захвачена цель, 3D-глиф недоступен и включён glyphFallback",Потеря цели или прицеливания,нет,—
+HUD-CURSOR,HUD и игровые оверлеи,Курсор-палочка меню паузы,CampaignPauseMenu.DrawCursor,"Открыта пауза, окно в фокусе",Закрытие паузы или потеря фокуса,"да, вместе с паузой",—
+HUD-SUBTITLE,HUD и игровые оверлеи,Субтитры и подсказки обычной игры,DialoguePlayback.OnGUI,Есть активная реплика или удержанная подсказка,Конец реплики или подсказки,нет,—
+CUTSCENE,Ролики и титры,Ролик: поля и субтитры,CutsceneDirector.OnGUI + DialoguePlayback.DrawCutsceneText,Идёт кат-сцена,Конец кат-сцены,нет,—
+CUTSCENE-SKIP,Ролики и титры,Пропуск ролика,CutsceneFastForward.DrawFastForward,Enter / KeypadEnter в разрешённом ролике,Ролик ускоренно завершён или восстановлен,да,Enter
+CREDITS,Ролики и титры,Титры,CutsceneCredits.DrawCredits,Команда RunCredits,Escape или Space,да,"Escape, Space"
+CUTSCENE-MESSAGE,Ролики и титры,Сообщение кат-сцены,CutsceneDirector.ShowMessage / OnGUI,Команда кат-сцены Comment / Message,Через 4 с,нет,—
+OVERLAY-FADE,HUD и игровые оверлеи,Затемнение и засветка камеры,CutsceneCamera.OnGUI,Активный fade или glow,Окончание эффекта,нет,—
+OVERLAY-ECTO,HUD и игровые оверлеи,Вспышка урона эктоплазмой,EctoplasmTargets.OnGUI,Получение урона эктоплазмой,Затухание эффекта,нет,—
+SYSTEM-MESSAGE,HUD и игровые оверлеи,Системное сообщение WebGL,CampaignPlayer.OnGUI,"WebGL: нет FrontEnd и загрузки, message не пуст",Снятие message,нет,—

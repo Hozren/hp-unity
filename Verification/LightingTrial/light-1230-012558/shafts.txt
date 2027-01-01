@@ -1,0 +1,61 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-012558\light-1230-012558-shafts\player.log
+RV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot lowerFarMask pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-012558-shafts\lowerFarMask.png
+DRV CMD hallcheck 4 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot lowerFarOff pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-012558-shafts\lowerFarOff.png
+DRV CMD hallview -28 -5.15 3.35 -16.96 -4.6 3.22 60 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-28.00, -5.15, 3.35) target=(-16.96, -4.60, 3.22) fov=60
+DRV CMD hallcheck 0 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+Scene 02020GoToDADA.int waiting at line 36, cues HarryDone1,RonDone1,HermioneDone1
+Scene 02020GoToDADA.int waiting at line 39, cues HarryDone1,RonDone1,HermioneDone1,HermioneDoneTwice
+DRV CMD shot wallOn pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-012558-shafts\wallOn.png
+DRV CMD hallcheck 3 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot wallMask pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-012558-shafts\wallMask.png
+DRV CMD hallcheck 4 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot wallOff pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-012558-shafts\wallOff.png
+DRV CMD hallcheck 0 pos=(-48.95, -0.50, 12.85)
+DRV CMD hallview -35 5 -17 -42.7 7 -19 62 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-35.00, 5.00, -17.00) target=(-42.70, 7.00, -19.00) fov=62
+DRV CMD debug pos=(-48.95, -0.50, 12.85)
+DRV DEBUG toggled
+DRV CMD waitr .2 pos=(-48.95, -0.50, 12.85)
+DRV CMD debuglight pos=(-48.95, -0.50, 12.85)
+Trial lighting 1 enabled=False
+HALL shafts restored=8
+DRV CMD debug pos=(-48.95, -0.50, 12.85)
+DRV DEBUG toggled
+DRV CMD waitr .3 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot restored pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-012558-shafts\restored.png
+DRV CMD waitr .4 pos=(-48.95, -0.50, 12.85)
+NPC spawn CreatureGenerator6 CreatureGenerator6_GMaleGry3_1 class=GMaleGry3 at=(-48.641, -1.115, -8.627)
+DRV CMD stop pos=(-48.95, -0.50, 12.85)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-012558\light-1230-012558-shafts
+side 67910 4.368328947368421
+stairs 186868 9.58408552631579
+cross 57119 3.440760964912281
+east 75256 4.583223684210527
+north 37496 2.661844298245614
+northEast 71973 4.300769736842105
+corner 77731 4.935331140350877
+south 77610 4.658975877192982
+southNear 99761 5.803932017543859
+cornerNear 88489 5.928059210526316
+lower 249513 25.51607456140351
+lowerFar 248958 25.450412280701755
+wall 0 0.004039473684210526

@@ -1,0 +1,56 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\SoftVerified182727\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-182743\Adv11aCorridor-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-182743\light-1230-182743-Adv11aCorridor\player.log
+=GState000 playerCaptures=0
+Level-start cutscene 17130RockFall.int
+Scene 17130RockFall.int waiting at line 8, cues 
+DRV CMD shot game pos=(5.94, 5.10, -0.01)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182743-Adv11aCorridor\game.png
+DRV CMD hallview 10.36 8.0 -0.15 13.36 7.9 3.85 78 pos=(5.86, 5.06, -0.01)
+DRV CAM pos=(10.36, 8.00, -0.15) target=(13.36, 7.90, 3.85) fov=78
+DRV CMD waitr .25 pos=(5.79, 5.01, 0.00)
+DRV CMD shot classic pos=(4.47, 4.27, 0.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182743-Adv11aCorridor\classic.png
+DRV CMD debug pos=(4.39, 4.23, 0.04)
+DRV DEBUG toggled
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+DRV CMD waitr .3 pos=(4.39, 4.23, 0.04)
+DRV CMD shot panel pos=(4.39, 4.23, 0.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182743-Adv11aCorridor\panel.png
+DRV CMD debuglight pos=(4.39, 4.23, 0.04)
+Trial lighting 1 enabled=True
+HALL field (169, 114, 115) spacing=1.388625 daylight probes=0 bakeMs=80
+HALL flames revision=0 updateMs=13
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL shafts active=0
+HALL transport surfaces=49084 probes=336334 graphMs=94
+HALL lighting view=BaseCam visibleProbes=0 HDR=True
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=0 HDR=True
+DRV CMD waitr .25 pos=(4.39, 4.23, 0.04)
+DRV CMD shot checked pos=(4.39, 4.23, 0.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182743-Adv11aCorridor\checked.png
+DRV CMD debug pos=(4.39, 4.23, 0.04)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(4.31, 4.19, 0.05)
+DRV CMD shot trial pos=(3.08, 3.49, 0.09)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182743-Adv11aCorridor\trial.png
+DRV CMD debug pos=(3.00, 3.45, 0.09)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(3.00, 3.45, 0.09)
+DRV CMD debuglight pos=(3.00, 3.45, 0.09)
+Trial lighting 1 enabled=False
+HALL shafts restored=0
+DRV CMD debug pos=(3.00, 3.45, 0.09)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(2.92, 3.40, 0.09)
+DRV CMD shot restored pos=(1.60, 2.66, 0.14)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182743-Adv11aCorridor\restored.png
+DRV CMD waitr .4 pos=(1.53, 2.62, 0.14)
+DRV CMD stop pos=(-0.44, 1.13, 0.20)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-182743\light-1230-182743-Adv11aCorridor

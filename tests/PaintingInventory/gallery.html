@@ -1,0 +1,26 @@
+﻿<!doctype html><html lang="ru"><meta charset="utf-8"><title>Картины HP2</title>
+<style>body{background:#161717;color:#eee8da;font:16px system-ui;margin:3vw}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(460px,100%),1fr));gap:14px}article{padding:15px;background:#272726;overflow-wrap:anywhere;border-radius:8px}img{width:32%;height:186px;object-fit:contain}a:first-child:nth-last-child(2) img,a:first-child:nth-last-child(2)~a img{width:49%}a:only-child img{width:100%}button,input{padding:10px;margin:3px;border:none;border-radius:6px;background:#403e39;color:white}button{cursor:pointer}button.active,b{color:#ffc377}p{color:#c9c4b9;font-size:14px}nav{position:sticky;top:0;background:#161717;padding:10px 0}</style>
+<h1>Картины HP2</h1>
+<p>На лестнице слева направо показаны исходник, новая картина и панель Unity. Нажмите для просмотра в полном размере. Группы по короткой стороне исходника в пикселях. Для 43 материалов карт справа показана распакованная HD-версия. «HD —» означает отсутствие одноимённого экспорта в TexturesHD.</p>
+<nav><input placeholder="Карта, Mover, имя, GRS…" oninput="filterCards()"><span></span></nav><main></main>
+<script>
+const rows=DATA, main=document.querySelector('main'), nav=document.querySelector('span');
+let current='Исправленные лица';
+const groups=['Исправленные лица','Новые полотна','Без HD','До 64','65–96','От 97','Апскейл','Карты','Локонс','Архив','Запас','Все'];
+function matches(r,g){return g==='Новые полотна'&&r.replacement||g==='Все'||g===r.group||g==='Исправленные лица'&&r.issue||g==='Без HD'&&['Карты','Локонс'].includes(r.group)&&r.notes.endsWith('—')}
+function filterCards(){
+ const q=document.querySelector('input').value.toLowerCase();
+ main.replaceChildren();nav.replaceChildren();
+ for(const g of groups){const b=document.createElement('button');b.textContent=g+' · '+rows.filter(r=>matches(r,g)).length;b.className=g===current?'active':'';b.onclick=()=>{current=g;filterCards()};nav.append(b)}
+ for(const r of rows){
+ if(!matches(r,current)||!Object.values(r).join(' ').toLowerCase().includes(q))continue;
+ const card=document.createElement('article'),images=document.createElement('div');card.append(images);
+ for(const path of [r.image,r.master,r.panel])if(path){const link=document.createElement('a'),im=new Image();link.href=im.src='../../../'+path.split('/').map(encodeURIComponent).join('/');link.target='_blank';im.loading='lazy';im.alt=r.name;link.append(im);images.append(link)}
+ for(const [tag,value] of [['b',r.size+' · '+r.group],['div',r.name],['p',r.location],['p',r.issue||r.notes]]){const el=document.createElement(tag);el.textContent=value;card.append(el)}
+ main.append(card)}
+}
+filterCards()
+</script></html>
+
+
+

@@ -1,0 +1,975 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.065 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.402200 ms
+Campaign build 2026-12-30 15:27:32 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=1 invert=False fov=100 dollyZoom=False
+UIHD FrontEnd/Background 1920x1648
+UIHD FrontEnd/buttonThumbUp 672x612
+UIHD FrontEnd/HP2Slider 700x64
+UIHD FrontEnd/HP2SliderKnob 52x80
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+Map loading clips: 11 available
+Map loading screen shown
+Map loading clip 04-Lumos
+Map loading caption dots=0
+Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign_Data\StreamingAssets\LoadingClips\04-Lumos.mp4
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign_Data\StreamingAssets\LoadingClips\04-Lumos.mp4
+Map loading caption dots=1
+HALL fixed lamps=6
+LUMOSFIX PREPARE map=Grounds_hub fixtures=12 lit=0 flames=0 engine_linked=0 virtual=12 targets=12
+MECH MAP  state=GState090
+BSP lighting: 3125 mapped surfaces, 1024x512 atlas, 702544 shadow bytes
+Map loading caption dots=2
+HDTEX GroundsHub/walls.HogFoundation_GH1 opaque 512x512 DXT1
+Map loading clip ready 04-Lumos
+HDTEX GroundsHub/walls.HogBrickTrimGrass_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/ground.greyslate_GH1 opaque 256x256 DXT1
+HDTEX GroundsHub/Detail.trimA_GH1 opaque 256x64 DXT1
+HDTEX GroundsHub/walls.HogBrickTrim_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/ground.GrassDirtPath opaque 512x512 DXT1
+HDTEX GroundsHub/walls.HogBrick2_GH1 opaque 512x512 DXT1
+HDTEX WhompingWillow/walls.exteriorArch1A_WW opaque 512x512 DXT1
+HDTEX GroundsHub/walls.HogBrickGrass_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/ground.Grass opaque 512x512 DXT1
+HDTEX GroundsHub/walls.EntryArch_GH1 opaque 512x512 DXT1
+HDTEX HP2_Master/Exterior_walls.GreyExterior opaque 512x512 DXT1
+HDTEX GroundsHub/Detail.FakeInside_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/ground.floor_D_GH1 opaque 256x256 DXT1
+HDTEX GroundsHub/walls.ExteriorArch3_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/walls.IvyTallEnd_GH1 masked 256x512 DXT5
+HDTEX GroundsHub/walls.HogBrickMold_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/Detail.DiffendoBanner masked 512x512 DXT5
+HDTEX GroundsHub/walls.ExteriorArch2_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/Detail.beams_GH1 opaque 128x512 DXT1
+HDTEX GroundsHub/walls.circlewindow_GH1 opaque 512x256 DXT1
+HDTEX GroundsHub/walls.GreenhouseWall_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/walls.Bubing_Wood_GH1 opaque 512x256 DXT1
+HDTEX greenhouse_hp2/Details.beamedges opaque 512x128 DXT1
+HDTEX GroundsHub/ground.graystone_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/doors.SingleTiff_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/walls.TwistArchMold_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/walls.ExtWallBorder_GH1 opaque 256x512 DXT1
+HDTEX GroundsHub/Detail.ChalkBoard_GH1 opaque 512x512 DXT1
+HDTEX greenhouse_hp2/walls.woodfence_GH4 opaque 512x512 DXT1
+HDTEX HP2_Master/Exterior_walls.transitionrock opaque 512x512 DXT1
+HDTEX GroundsHub/HagridsHut.hagstone_GH1 opaque 256x256 DXT1
+HDTEX GroundsHub/HagridsHut.Haghutsteps_GH1 opaque 256x256 DXT1
+HDTEX GroundsHub/ground.RootDirt_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/ground.RootsThick2_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/ground.RootDirtGrass_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/ground.RootsThick_GH1 opaque 512x512 DXT1
+HDTEX HP2_Master/Floors.woodFlr2_B opaque 512x512 DXT1
+HDTEX GroundsHub/Wood.brownbark01_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/HagridsHut.Hagsheddoor_GH1 opaque 256x512 DXT1
+HDTEX GroundsHub/walls.GreyExterior_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/walls.VineWall2_GH1 masked 256x512 DXT5
+HDTEX GroundsHub/walls.IvyTallEnd_GH1 masked 256x512 DXT5
+HDTEX HP2_Master/doors.blankdoor opaque 128x256 DXT1
+HDTEX HP2_Master/doors.blankdoor opaque 128x256 DXT1
+HDTEX GroundsHub/ground.MossyRock_GH1 opaque 512x512 DXT1
+HDTEX HP2_Master/Exterior_walls.brownExterior opaque 512x512 DXT1
+HDTEX GroundsHub/Detail.IronArchTop_GH1 masked 256x128 DXT5
+HDTEX HP2_Master/Floors.WoodButt_1 opaque 256x64 DXT1
+HDTEX GroundsHub/HagridsHut.HHut_Interior_Walls opaque 512x512 DXT1
+HDTEX GroundsHub/HagridsHut.Hagrid_FirePlace opaque 256x256 DXT1
+HDTEX GroundsHub/HagridsHut.HHutCloset opaque 512x512 DXT1
+HDTEX HP2_Master/Exterior_walls.mossywall opaque 512x256 DXT1
+HDTEX GroundsHub/walls.ExteriorArch_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/ground.DirtRocks_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/doors.Win12A_GH1 opaque 512x512 DXT1
+HDTEX HP2_Master/walls.palestone opaque 512x512 DXT1
+Map loading caption dots=3
+HDTEX HP2_Master/Exterior_walls.shingles opaque 512x512 DXT1
+HDTEX GroundsHub/doors.HogWindow1_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/walls.OrchidVines_GH1 masked 512x512 DXT5
+HDTEX GroundsHub/walls.IvyTall_GH1 masked 256x512 DXT5
+HDTEX GroundsHub/walls.HogFrontCrest_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/walls.HogDeco_GH1 opaque 512x256 DXT1
+HDTEX HP2_Master/Exterior_walls.brownExterior_01 opaque 256x512 DXT1
+HDTEX GroundsHub/walls.TreeWall1_GH1 masked 512x512 DXT5
+HDTEX GroundsHub/Detail.RavenclawBanner_GH1 masked 512x512 DXT5
+HDTEX GroundsHub/Detail.Griffenbanner_GH1 masked 512x512 DXT5
+HDTEX GroundsHub/Detail.SlytherinBanner_GH1 masked 512x512 DXT5
+HDTEX GroundsHub/Detail.HufflepuffBanner_GH1 masked 512x512 DXT5
+HDTEX GroundsHub/walls.shingles_GH1 opaque 512x512 DXT1
+HDTEX GroundsHub/Detail.QuidBanner_GH1 masked 256x512 DXT5
+HDTEX GroundsHub/Detail.QuidBanner_GH1 masked 256x512 DXT5
+HDTEX HP2_Master/Exterior_walls.Tallpillar opaque 128x512 DXT1
+HDTEX HP2_Master/Exterior_walls.LbrownExterior opaque 512x512 DXT1
+HDTEX HP2_Master/doors.GreenMetalDoor_1a opaque 256x128 DXT1
+HDTEX GroundsHub/walls.squareglasspanel_GH1 opaque 256x256 DXT1
+HDTEX GroundsHub/walls.HogBrickTrimGrass_GH1 opaque 512x512 DXT1
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 32 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 32 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 6 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 22 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 39 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 40 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 30 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 35 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 33 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 25 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 29 shadow bytes
+BSP lighting: 40 mapped surfaces, 64x32 atlas, 439 shadow bytes
+BSP lighting: 40 mapped surfaces, 64x32 atlas, 425 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 38 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 30 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 26 mapped surfaces, 32x32 atlas, 129 shadow bytes
+BSP lighting: 26 mapped surfaces, 32x32 atlas, 130 shadow bytes
+BSP lighting: 26 mapped surfaces, 32x32 atlas, 106 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 36 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 4 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 4 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 2 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 16 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 14 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 14 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 12 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 24 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 96 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 60 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 54 shadow bytes
+BSP lighting: 18 mapped surfaces, 32x32 atlas, 120 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 30 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 136 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 85 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 24 shadow bytes
+MOUNT limit=2.4511
+HDTEX HPModels/Skins.skharryTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skharryTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skharryTex2 opaque 1024x512 DXT1
+HDTEX HPModels/Skins.skharryTex3 masked 512x512 DXT5
+Map loading caption dots=0
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skwoodchestTex0 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skronTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skronTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhermioneTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhermioneTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhermioneTex2 opaque 512x1024 DXT1
+HDTEX HPModels/Skins.skDracoTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skDracoTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skDracoTex2 opaque 1024x1024 DXT1
+Map loading caption dots=1
+HDTEX HPModels/Skins.skProfDumbledoreTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfDumbledoreTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfDumbledoreTex2 opaque 512x1024 DXT1
+HDTEX HPModels/Skins.skProfDumbledoreTex3 masked 512x256 DXT5
+HDTEX HPModels/Skins.skhp2_genfemale1_0Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_0Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_0Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_0Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_1Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skFredWeasleyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skFredWeasleyTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGeorgeWeasleyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGeorgeWeasleyTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_1Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_4Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_4Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_5Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_6Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_6Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_7Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_2Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_2Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_3Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_3Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfSnapeTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfSnapeTex1 opaque 1024x1024 DXT1
+Map loading caption dots=2
+HDTEX HPModels/Skins.skhp2_genmale1_0Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_0Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_0Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_0Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_1Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_1Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_4Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_4Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_5Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_6Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_6Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_7Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_2Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_2Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_3Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_3Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGinnyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGinnyTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGoyleTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGoyleTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHagridTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHagridTex1 opaque 1024x1024 DXT1
+Map loading caption dots=3
+HDTEX HPModels/Skins.skOliverWoodTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skOliverWoodTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfLockhartTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfLockhartTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfMcGonagallTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfMcGonagallTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfMcGonagallTex2 masked 512x128 DXT5
+HDTEX HPModels/Skins.skProfMcGonagallTex3 masked 256x64 DXT5
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skgargoyleTex0 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skProfSproutTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfSproutTex1 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skPigTex0 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skhorklumpsTex0 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skgnomeTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skgnomeTex1 opaque 128x128 DXT1
+HDTEX HPModels/Skins.skgnomeTex2 masked 1024x128 DXT5
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HProps/Skins.skCauldronTeacherTex0 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HALL physical fixtures=18 window samples=141
+Map loading caption dots=0
+UIHD HP2_Menu/HP2beancounter 256x256
+UIHD HP2_Menu/HP2WiggentreeBark 256x256
+UIHD HP2_Menu/HP2FlobberwormMucus 256x256
+UIHD HP2_Menu/HP2Bicorn 256x256
+UIHD HP2_Menu/HP2boomslang 256x256
+UIHD HP2_Menu/HP2WiggenwellPotion 256x256
+UIHD HP2_Menu/HP2CardFolio 512x512
+UIHD HP2_Menu/HP2StarCounter 256x256
+LUMOSFIX BIND fixtures=12 missing=0 candle_template=none attached_emitters=0 fireplace_fx=FireHP2_bigtorch1
+Spongify pads loaded: 2, destinations 2
+Map loading caption dots=1
+UIHD HP2_Menu/HP2VendorBarLeft 1024x1024
+UIHD HP2_Menu/HP2VendorBarRight 1024x1024
+UIHD HP2_Menu/HP2ConfirmYes 512x512
+UIHD HP2_Menu/HP2ConfirmYes_Highlight 512x512
+UIHD HP2_Menu/HP2Nimbus2001 256x256
+UIHD HP2_Menu/HP2QuidditchArmor 256x256
+UIHD HP2_Menu/HP2VendorWBark 256x256
+UIHD HP2_Menu/HP2VendorFMucus 256x256
+UIHD HP2_Menu/HP2VendorBronzeCard 256x256
+UIHD HP2_Menu/HP2VendorSilverCard 256x256
+UIHD HP2_Menu/HP2VendorWizDuel 256x256
+Map loading caption dots=2
+Cauldron FX CauldronMixing7: Cauldron_Neutral
+Cauldron FX CauldronMixing8: Cauldron_Neutral
+Cauldron bubbling CauldronMixing7 played=True
+Cauldron bubbling CauldronMixing8 played=True
+Diffindo obstacles loaded: 7
+MECH CMD wait 1 pos=(-58.70, 1.78, 1.96)
+MECH WAIT health=100 pos=(-58.70, 2.31, 1.96)
+MTRACE f=75 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.745, 1.956) root=(-58.764, 2.753, 1.955) motion=Idle feet=(-58.701, 2.306, 1.956)
+NPC spawn CreatureGenerator10 CreatureGenerator10_GFemSly2_0 class=GFemSly2 at=(-67.878, 4.204, -0.361)
+NPC spawn CreatureGenerator7 CreatureGenerator7_GOldMaleSly2_0 class=GOldMaleSly2 at=(-66.458, 4.470, -1.599)
+Map loading screen hidden
+Loaded campaign slot 6: Grounds_hub.unr
+MTRACE f=76 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.956) motion=Idle feet=(-58.701, 2.306, 1.956)
+HALL field (183, 84, 194) spacing=1.596918 daylight probes=1606447 bakeMs=898
+HALL flames revision=0 updateMs=6
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL directional resolution=2048 extent=193.6948 power=(0.52, 0.45, 0.32)
+HALL shafts active=0
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+HALL transport surfaces=117570 probes=1335348 graphMs=218
+HALL lighting view=Preview camera visibleProbes=1463936 HDR=True
+MTRACE f=77 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.956) motion=Idle feet=(-58.701, 2.306, 1.956)
+Scene check Grounds_hub #1 start LevelStart_GroundsHub_GState090.int frame=77 time=3.11 state=GState090 playerCaptures=0
+Level-start cutscene LevelStart_GroundsHub_GState090.int
+Scene LevelStart_GroundsHub_GState090.int waiting at line 18, cues 
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=BaseCam visibleProbes=1463936 HDR=True
+MTRACE f=78 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.960) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=79 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.962) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=80 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.963) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=81 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.963) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=82 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.963) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=83 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.964) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=84 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.964) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=85 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.964) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=86 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.964) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=87 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.965) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=88 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.965) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=89 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.965) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=90 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.965) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=91 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.966) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=92 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.966) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=93 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.966) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=94 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.966) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=95 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.966) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=96 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.966) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=97 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.966) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=98 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.966) motion=Idle feet=(-58.701, 2.306, 1.956)
+MTRACE f=99 body=(-58.701, 2.306, 1.956) grounded=True mount=False model=(-58.701, 1.217, 1.956) root=(-58.764, 2.225, 1.966) motion=Idle feet=(-58.701, 2.306, 1.956)
+Fast-forward started: LevelStart_GroundsHub_GState090.int
+Scene LevelStart_GroundsHub_GState090.int waiting at line 19, cues 
+Scene check Grounds_hub #1 finish LevelStart_GroundsHub_GState090.int frame=101 time=3.79 state=GState090 playerCaptures=0
+MECH CMD tp -35.5 -0.916 -20 pos=(-58.70, 2.31, 1.96)
+Fast-forward ended
+Scene check Grounds_hub #2 start GroundsRonGoToAdv4.int frame=102 time=3.81 state=GState090 playerCaptures=0
+Scene GroundsRonGoToAdv4.int waiting at line 4, cues 
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=BaseCam visibleProbes=1463936 HDR=True
+Fast-forward started: GroundsRonGoToAdv4.int
+Scene GroundsRonGoToAdv4.int waiting at line 5, cues 
+Scene GroundsRonGoToAdv4.int waiting at line 6, cues HarryDone
+Scene GroundsRonGoToAdv4.int waiting at line 7, cues HarryDone
+Scene GroundsRonGoToAdv4.int waiting at line 8, cues HarryDone
+Scene GroundsRonGoToAdv4.int waiting at line 9, cues HarryDone
+Pig Pig3 played Critters_sfx.Pig_snort02
+Scene GroundsRonGoToAdv4.int waiting at line 10, cues HarryDone
+Gnome eating GNOME0 Horklumps6 clip=eatloop pos=(29.396, 0.508, -18.836)
+Scene GroundsRonGoToAdv4.int waiting at line 11, cues HarryDone
+Scene GroundsRonGoToAdv4.int waiting at line 12, cues HarryDone
+Scene GroundsRonGoToAdv4.int waiting at line 13, cues HarryDone
+Campaign objective PC_Hry_GoToHPc2_04
+Scene GroundsRonGoToAdv4.int waiting at line 14, cues HarryDone
+Scene GroundsRonGoToAdv4.int waiting at line 15, cues HarryDone
+Scene GroundsRonGoToAdv4.int waiting at line 16, cues HarryDone
+Scene GroundsRonGoToAdv4.int waiting at line 17, cues HarryDone
+Mover Mover19 (Adv4_BarsOpen) reached key 1 at (25.20, 0.81, -118.26)
+Mover Mover29 (Adv4_BarsOpen) reached key 1 at (30.89, 1.63, -118.67)
+Scene GroundsRonGoToAdv4.int waiting at line 18, cues HarryDone
+Scene check Grounds_hub #2 finish GroundsRonGoToAdv4.int frame=120 time=4.13 state=GState090 playerCaptures=0
+MECH CMD wait .5 pos=(-41.94, 1.09, -19.63)
+MTRACE f=121 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.621) motion=Idle feet=(-41.940, 1.087, -19.631)
+Fast-forward ended
+MTRACE f=122 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.621) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=123 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.621) motion=Idle feet=(-41.940, 1.087, -19.631)
+Gnome eating GNOME1 Horklumps2 clip=eatloop pos=(30.193, 0.508, -91.726)
+MTRACE f=124 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.622) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=125 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.622) motion=Idle feet=(-41.940, 1.087, -19.631)
+Pig Pig1 played Critters_sfx.Pig_snort09
+MTRACE f=126 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.622) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=127 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.622) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=128 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.622) motion=Idle feet=(-41.940, 1.087, -19.631)
+Pig Pig2 played Critters_sfx.Pig_snort10
+MTRACE f=129 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.622) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=130 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.622) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=131 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.623) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=132 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.623) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=133 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.623) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=134 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.623) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=135 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.623) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=136 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.623) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=137 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.624) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=138 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.624) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=139 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.624) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=140 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.624) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=141 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.624) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=142 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.625) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=143 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.625) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=144 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.625) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=145 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.625) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=146 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.625) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=147 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.625) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=148 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.626) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=149 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.626) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=150 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.626) motion=Idle feet=(-41.940, 1.087, -19.631)
+MTRACE f=151 body=(-41.940, 1.087, -19.631) grounded=True mount=False model=(-41.940, -0.002, -19.631) root=(-42.003, 1.005, -19.626) motion=Idle feet=(-41.940, 1.087, -19.631)
+MECH CMD lookat -35.5 -1 -24 pos=(-41.94, 1.09, -19.63)
+MECH LOOKAT (-35.50, -1.00, -24.00) yaw=124.2 pitch=-24.1
+Dropped item dropped_eb4097f8f966464b895fa8e4768412d0 (Jellybean) requested=(29.396, 1.778, -18.836) placed=(29.396, 1.778, -18.836)
+Dropped item dropped_42b882870f62458b8e02e193db61342b (Jellybean) requested=(29.396, 1.778, -18.836) placed=(29.396, 1.778, -18.836)
+Gnome ate GNOME0 Horklumps6 beans=2 pos=(29.396, 0.508, -18.836)
+Hedwig Hedwig0 follows HedwigSpline: InterpolationPoint0 -> InterpolationPoint1
+MECH CMD move 0 1 .8 pos=(-41.94, 1.09, -19.63)
+MECH MOVE start pos=(-41.940, 1.087, -19.631) axes=(0.00, 1.00)
+MTRACE f=153 body=(-41.913, 1.087, -19.649) grounded=True mount=False model=(-41.913, -0.002, -19.649) root=(-41.892, 0.917, -19.639) motion=run feet=(-41.913, 1.087, -19.649)
+MTRACE f=154 body=(-41.896, 1.087, -19.661) grounded=True mount=False model=(-41.896, -0.002, -19.661) root=(-41.879, 0.797, -19.658) motion=run feet=(-41.896, 1.087, -19.661)
+MTRACE f=155 body=(-41.871, 1.087, -19.678) grounded=True mount=False model=(-41.871, -0.002, -19.678) root=(-41.856, 0.811, -19.677) motion=run feet=(-41.871, 1.087, -19.678)
+MTRACE f=156 body=(-41.841, 1.087, -19.698) grounded=True mount=False model=(-41.841, -0.002, -19.698) root=(-41.828, 0.853, -19.701) motion=run feet=(-41.841, 1.087, -19.698)
+MTRACE f=157 body=(-41.805, 1.087, -19.723) grounded=True mount=False model=(-41.805, -0.002, -19.723) root=(-41.794, 0.901, -19.729) motion=run feet=(-41.805, 1.087, -19.723)
+MTRACE f=158 body=(-41.763, 1.087, -19.751) grounded=True mount=False model=(-41.763, -0.002, -19.751) root=(-41.754, 0.964, -19.760) motion=run feet=(-41.763, 1.087, -19.751)
+MTRACE f=159 body=(-41.714, 1.087, -19.784) grounded=True mount=False model=(-41.714, -0.002, -19.784) root=(-41.708, 1.023, -19.796) motion=run feet=(-41.714, 1.087, -19.784)
+MTRACE f=160 body=(-41.660, 1.087, -19.821) grounded=True mount=False model=(-41.660, -0.002, -19.821) root=(-41.656, 1.060, -19.836) motion=run feet=(-41.660, 1.087, -19.821)
+Dropped item dropped_a57f9130548d4b4f97225730caa9f33b (Jellybean) requested=(30.193, 1.778, -91.726) placed=(30.193, 1.778, -91.726)
+Gnome ate GNOME1 Horklumps2 beans=1 pos=(30.193, 0.508, -91.726)
+MTRACE f=161 body=(-41.600, 1.087, -19.862) grounded=True mount=False model=(-41.600, -0.002, -19.862) root=(-41.598, 1.097, -19.881) motion=run feet=(-41.600, 1.087, -19.862)
+MTRACE f=162 body=(-41.534, 1.087, -19.907) grounded=True mount=False model=(-41.534, -0.002, -19.907) root=(-41.533, 1.097, -19.929) motion=run feet=(-41.534, 1.087, -19.907)
+MTRACE f=163 body=(-41.462, 1.087, -19.956) grounded=True mount=False model=(-41.462, -0.002, -19.956) root=(-41.463, 1.094, -19.981) motion=run feet=(-41.462, 1.087, -19.956)
+MTRACE f=164 body=(-41.388, 1.087, -20.005) grounded=True mount=False model=(-41.388, -0.002, -20.005) root=(-41.392, 1.078, -20.033) motion=run feet=(-41.388, 1.087, -20.005)
+MTRACE f=165 body=(-41.314, 1.087, -20.055) grounded=True mount=False model=(-41.314, -0.002, -20.055) root=(-41.320, 1.056, -20.086) motion=run feet=(-41.314, 1.087, -20.055)
+MTRACE f=166 body=(-41.241, 1.087, -20.105) grounded=True mount=False model=(-41.241, -0.002, -20.105) root=(-41.248, 1.031, -20.138) motion=run feet=(-41.241, 1.087, -20.105)
+MTRACE f=167 body=(-41.167, 1.087, -20.155) grounded=True mount=False model=(-41.167, -0.002, -20.155) root=(-41.175, 1.002, -20.189) motion=run feet=(-41.167, 1.087, -20.155)
+MTRACE f=168 body=(-41.094, 1.087, -20.205) grounded=True mount=False model=(-41.094, -0.002, -20.205) root=(-41.103, 0.972, -20.241) motion=run feet=(-41.094, 1.087, -20.205)
+MTRACE f=169 body=(-41.020, 1.087, -20.255) grounded=True mount=False model=(-41.020, -0.002, -20.255) root=(-41.030, 0.945, -20.291) motion=run feet=(-41.020, 1.087, -20.255)
+MTRACE f=170 body=(-40.947, 1.087, -20.305) grounded=True mount=False model=(-40.947, -0.002, -20.305) root=(-40.956, 0.917, -20.342) motion=run feet=(-40.947, 1.087, -20.305)
+MTRACE f=171 body=(-40.873, 1.087, -20.355) grounded=True mount=False model=(-40.873, -0.002, -20.355) root=(-40.883, 0.878, -20.391) motion=run feet=(-40.873, 1.087, -20.355)
+MTRACE f=172 body=(-40.799, 1.087, -20.405) grounded=True mount=False model=(-40.799, -0.002, -20.405) root=(-40.808, 0.839, -20.440) motion=run feet=(-40.799, 1.087, -20.405)
+MTRACE f=173 body=(-40.726, 1.087, -20.455) grounded=True mount=False model=(-40.726, -0.002, -20.455) root=(-40.734, 0.815, -20.488) motion=run feet=(-40.726, 1.087, -20.455)
+MTRACE f=174 body=(-40.652, 1.087, -20.505) grounded=True mount=False model=(-40.652, -0.002, -20.505) root=(-40.659, 0.796, -20.536) motion=run feet=(-40.652, 1.087, -20.505)
+MTRACE f=175 body=(-40.579, 1.087, -20.554) grounded=True mount=False model=(-40.579, -0.002, -20.554) root=(-40.584, 0.811, -20.584) motion=run feet=(-40.579, 1.087, -20.554)
+MTRACE f=176 body=(-40.505, 1.087, -20.604) grounded=True mount=False model=(-40.505, -0.002, -20.604) root=(-40.508, 0.853, -20.631) motion=run feet=(-40.505, 1.087, -20.604)
+MTRACE f=177 body=(-40.432, 1.087, -20.654) grounded=True mount=False model=(-40.432, -0.002, -20.654) root=(-40.433, 0.902, -20.678) motion=run feet=(-40.432, 1.087, -20.654)
+MTRACE f=178 body=(-40.358, 1.087, -20.704) grounded=True mount=False model=(-40.358, -0.002, -20.704) root=(-40.357, 0.964, -20.725) motion=run feet=(-40.358, 1.087, -20.704)
+MTRACE f=179 body=(-40.285, 1.087, -20.754) grounded=True mount=False model=(-40.285, -0.002, -20.754) root=(-40.281, 1.023, -20.771) motion=run feet=(-40.285, 1.087, -20.754)
+MTRACE f=180 body=(-40.211, 1.087, -20.804) grounded=True mount=False model=(-40.211, -0.002, -20.804) root=(-40.205, 1.060, -20.818) motion=run feet=(-40.211, 1.087, -20.804)
+Gnome eating GNOME1 Horklumps1 clip=eatloop pos=(30.389, 0.508, -92.917)
+MTRACE f=181 body=(-40.137, 1.087, -20.854) grounded=True mount=False model=(-40.137, -0.002, -20.854) root=(-40.129, 1.097, -20.864) motion=run feet=(-40.137, 1.087, -20.854)
+MTRACE f=182 body=(-40.064, 1.087, -20.904) grounded=True mount=False model=(-40.064, -0.002, -20.904) root=(-40.053, 1.097, -20.911) motion=run feet=(-40.064, 1.087, -20.904)
+MTRACE f=183 body=(-39.990, 1.087, -20.954) grounded=True mount=False model=(-39.990, -0.002, -20.954) root=(-39.978, 1.094, -20.957) motion=run feet=(-39.990, 1.087, -20.954)
+MTRACE f=184 body=(-39.917, 1.087, -21.004) grounded=True mount=False model=(-39.917, -0.002, -21.004) root=(-39.902, 1.078, -21.004) motion=run feet=(-39.917, 1.087, -21.004)
+MTRACE f=185 body=(-39.843, 1.087, -21.054) grounded=True mount=False model=(-39.843, -0.002, -21.054) root=(-39.826, 1.056, -21.052) motion=run feet=(-39.843, 1.087, -21.054)
+MTRACE f=186 body=(-39.770, 1.087, -21.104) grounded=True mount=False model=(-39.770, -0.002, -21.104) root=(-39.751, 1.031, -21.099) motion=run feet=(-39.770, 1.087, -21.104)
+MTRACE f=187 body=(-39.696, 1.087, -21.153) grounded=True mount=False model=(-39.696, -0.002, -21.153) root=(-39.676, 1.002, -21.147) motion=run feet=(-39.696, 1.087, -21.153)
+MTRACE f=188 body=(-39.622, 1.087, -21.203) grounded=True mount=False model=(-39.622, -0.002, -21.203) root=(-39.602, 0.972, -21.195) motion=run feet=(-39.622, 1.087, -21.203)
+MTRACE f=189 body=(-39.549, 1.087, -21.253) grounded=True mount=False model=(-39.549, -0.002, -21.253) root=(-39.528, 0.945, -21.244) motion=run feet=(-39.549, 1.087, -21.253)
+MTRACE f=190 body=(-39.475, 1.087, -21.303) grounded=True mount=False model=(-39.475, -0.002, -21.303) root=(-39.454, 0.917, -21.294) motion=run feet=(-39.475, 1.087, -21.303)
+MTRACE f=191 body=(-39.402, 1.087, -21.353) grounded=True mount=False model=(-39.402, -0.002, -21.353) root=(-39.381, 0.878, -21.344) motion=run feet=(-39.402, 1.087, -21.353)
+MTRACE f=192 body=(-39.328, 1.285, -21.403) grounded=True mount=False model=(-39.328, 0.197, -21.403) root=(-39.308, 1.037, -21.395) motion=run feet=(-39.328, 1.285, -21.403)
+MTRACE f=193 body=(-39.254, 1.360, -21.453) grounded=True mount=False model=(-39.254, 0.073, -21.453) root=(-39.235, 0.890, -21.446) motion=run feet=(-39.254, 1.360, -21.453)
+MTRACE f=194 body=(-39.181, 1.408, -21.503) grounded=True mount=False model=(-39.181, 0.047, -21.503) root=(-39.163, 0.844, -21.498) motion=run feet=(-39.181, 1.408, -21.503)
+MTRACE f=195 body=(-39.107, 1.443, -21.553) grounded=True mount=False model=(-39.107, 0.032, -21.553) root=(-39.091, 0.845, -21.550) motion=run feet=(-39.107, 1.443, -21.553)
+MTRACE f=196 body=(-39.034, 1.467, -21.603) grounded=True mount=False model=(-39.034, 0.022, -21.603) root=(-39.019, 0.877, -21.603) motion=run feet=(-39.034, 1.467, -21.603)
+MTRACE f=197 body=(-38.960, 1.482, -21.653) grounded=True mount=False model=(-38.960, 0.014, -21.653) root=(-38.948, 0.917, -21.656) motion=run feet=(-38.960, 1.482, -21.653)
+MTRACE f=198 body=(-38.887, 1.491, -21.702) grounded=True mount=False model=(-38.887, 0.359, -21.702) root=(-38.876, 1.325, -21.709) motion=run feet=(-38.887, 1.491, -21.702)
+MTRACE f=199 body=(-38.813, 1.493, -21.752) grounded=True mount=False model=(-38.813, 0.361, -21.752) root=(-38.805, 1.386, -21.762) motion=run feet=(-38.813, 1.493, -21.752)
+MTRACE f=200 body=(-38.739, 1.493, -21.802) grounded=True mount=False model=(-38.739, 0.405, -21.802) root=(-38.734, 1.466, -21.816) motion=run feet=(-38.739, 1.493, -21.802)
+MTRACE f=201 body=(-38.666, 1.493, -21.852) grounded=True mount=False model=(-38.666, 0.405, -21.852) root=(-38.663, 1.503, -21.869) motion=run feet=(-38.666, 1.493, -21.852)
+MECH MOVE end pos=(-38.592, 1.493, -21.902)
+MTRACE f=202 body=(-38.592, 1.493, -21.902) grounded=True mount=False model=(-38.592, 0.405, -21.902) root=(-38.591, 1.504, -21.923) motion=run feet=(-38.592, 1.493, -21.902)
+MECH CMD shot early pos=(-38.59, 1.49, -21.90)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-dnw6_f8j\early.png
+MECH CMD wait .75 pos=(-38.59, 1.49, -21.90)
+MECH WAIT health=100 pos=(-38.52, 1.49, -21.95)
+MTRACE f=204 body=(-38.525, 1.493, -21.948) grounded=True mount=False model=(-38.525, 0.405, -21.948) root=(-38.528, 1.484, -21.975) motion=Idle feet=(-38.525, 1.493, -21.948)
+MTRACE f=205 body=(-38.463, 1.493, -21.990) grounded=True mount=False model=(-38.463, 0.405, -21.990) root=(-38.469, 1.479, -22.012) motion=Idle feet=(-38.463, 1.493, -21.990)
+MTRACE f=206 body=(-38.407, 1.493, -22.028) grounded=True mount=False model=(-38.407, 0.405, -22.028) root=(-38.417, 1.475, -22.046) motion=Idle feet=(-38.407, 1.493, -22.028)
+MTRACE f=207 body=(-38.358, 1.493, -22.061) grounded=True mount=False model=(-38.358, 0.405, -22.061) root=(-38.371, 1.470, -22.075) motion=Idle feet=(-38.358, 1.493, -22.061)
+MTRACE f=208 body=(-38.314, 1.493, -22.091) grounded=True mount=False model=(-38.314, 0.405, -22.091) root=(-38.330, 1.465, -22.101) motion=Idle feet=(-38.314, 1.493, -22.091)
+MTRACE f=209 body=(-38.276, 1.493, -22.116) grounded=True mount=False model=(-38.276, 0.405, -22.116) root=(-38.296, 1.460, -22.122) motion=Idle feet=(-38.276, 1.493, -22.116)
+MTRACE f=210 body=(-38.245, 1.493, -22.138) grounded=True mount=False model=(-38.245, 0.405, -22.138) root=(-38.267, 1.455, -22.140) motion=Idle feet=(-38.245, 1.493, -22.138)
+MTRACE f=211 body=(-38.219, 1.493, -22.155) grounded=True mount=False model=(-38.219, 0.405, -22.155) root=(-38.245, 1.450, -22.153) motion=Idle feet=(-38.219, 1.493, -22.155)
+MTRACE f=212 body=(-38.199, 1.493, -22.169) grounded=True mount=False model=(-38.199, 0.405, -22.169) root=(-38.229, 1.446, -22.162) motion=Idle feet=(-38.199, 1.493, -22.169)
+MTRACE f=213 body=(-38.185, 1.493, -22.178) grounded=True mount=False model=(-38.185, 0.405, -22.178) root=(-38.218, 1.441, -22.168) motion=Idle feet=(-38.185, 1.493, -22.178)
+MTRACE f=214 body=(-38.178, 1.493, -22.183) grounded=True mount=False model=(-38.178, 0.405, -22.183) root=(-38.214, 1.436, -22.169) motion=Idle feet=(-38.178, 1.493, -22.183)
+MTRACE f=215 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.215, 1.431, -22.166) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=216 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.218, 1.426, -22.162) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=217 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.421, -22.157) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=218 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.417, -22.153) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=219 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.149) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=220 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.149) motion=Idle feet=(-38.176, 1.493, -22.185)
+Dropped item dropped_2275544de2b5464aab441a1c1210e44c (Jellybean) requested=(30.389, 1.778, -92.917) placed=(30.389, 1.778, -92.917)
+Dropped item dropped_01a78af5e2434085b37870328df86401 (Jellybean) requested=(30.389, 1.778, -92.917) placed=(30.389, 1.778, -92.917)
+Gnome ate GNOME1 Horklumps1 beans=2 pos=(30.389, 0.508, -92.917)
+MTRACE f=221 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.149) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=222 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.149) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=223 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.149) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=224 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.149) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=225 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=226 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=227 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=228 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=229 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=230 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=231 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=232 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.147) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=233 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.147) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=234 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.147) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=235 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.147) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=236 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.147) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=237 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.147) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=238 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.146) motion=Idle feet=(-38.176, 1.493, -22.185)
+Gnome eating GNOME1 Horklumps0 clip=eatloop pos=(29.374, 0.508, -93.284)
+MTRACE f=239 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.146) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=240 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.146) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=241 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.146) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=242 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.146) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=243 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.146) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=244 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.145) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=245 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.145) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=246 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.145) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=247 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.145) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=248 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.145) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=249 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.144) motion=Idle feet=(-38.176, 1.493, -22.185)
+MECH CMD shot late pos=(-38.18, 1.49, -22.18)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-dnw6_f8j\late.png
+MECH CMD wait 1.75 pos=(-38.18, 1.49, -22.18)
+MTRACE f=251 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.144) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=252 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.144) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=253 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.144) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=254 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.144) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=255 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.143) motion=Idle feet=(-38.176, 1.493, -22.185)
+Gnome eating GNOME0 Horklumps7 clip=eatloop pos=(29.317, 0.508, -25.503)
+MTRACE f=256 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.143) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=257 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.143) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=258 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.143) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=259 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.143) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=260 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.143) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=261 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.142) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=262 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.142) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=263 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.142) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=264 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.142) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=265 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.142) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=266 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.142) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=267 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=268 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=269 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=270 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=271 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=272 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=273 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=274 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=275 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=276 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=277 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=278 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+Dropped item dropped_1644828de5274f6f95f84184ee25c1eb (Jellybean) requested=(29.374, 1.778, -93.284) placed=(29.374, 1.778, -93.284)
+Gnome ate GNOME1 Horklumps0 beans=1 pos=(29.374, 0.508, -93.284)
+MTRACE f=279 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+Gnome collected bean, held=1
+MTRACE f=280 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=281 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=282 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=283 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+Gnome collected bean, held=2
+MTRACE f=284 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=285 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=286 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=287 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=288 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=289 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=290 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=291 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=292 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=293 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=294 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=295 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+Dropped item dropped_0f53091400dd4d8ba88e2f78265d797a (Jellybean) requested=(29.317, 1.778, -25.503) placed=(29.317, 1.778, -25.503)
+Dropped item dropped_3b303af7e05e4a25b916ee6705c9390b (Jellybean) requested=(29.317, 1.778, -25.503) placed=(29.317, 1.778, -25.503)
+Gnome ate GNOME0 Horklumps7 beans=2 pos=(29.317, 0.508, -25.503)
+Gnome collected bean, held=3
+MTRACE f=296 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=297 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=298 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=299 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=300 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=301 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=302 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.221, 1.412, -22.139) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=303 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=304 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=305 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=306 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=307 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=308 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=309 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=310 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=311 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=312 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=313 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=314 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.140) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=315 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=316 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=317 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=318 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.222, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+Gnome eating GNOME0 Horklumps9 clip=eatloop pos=(28.397, 0.508, -26.554)
+MTRACE f=319 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=320 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=321 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=322 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.141) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=323 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.142) motion=Idle feet=(-38.176, 1.493, -22.185)
+MECH WAIT health=100 pos=(-38.18, 1.49, -22.18)
+MTRACE f=324 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.142) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=325 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.142) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=326 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.142) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=327 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.142) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=328 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.223, 1.412, -22.142) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=329 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.142) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=330 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.143) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=331 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.143) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=332 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.143) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=333 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.143) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=334 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.143) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=335 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.143) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=336 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.144) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=337 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.224, 1.412, -22.144) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=338 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.144) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=339 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.144) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=340 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.144) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=341 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.145) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=342 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.145) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=343 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.145) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=344 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.145) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=345 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.225, 1.412, -22.145) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=346 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.145) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=347 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.146) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=348 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.146) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=349 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.146) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=350 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.146) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=351 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.146) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=352 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.146) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=353 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.147) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=354 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.226, 1.412, -22.147) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=355 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.147) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=356 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.147) motion=Idle feet=(-38.176, 1.493, -22.185)
+MECH CMD wait .25 pos=(-38.18, 1.49, -22.18)
+MTRACE f=357 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.147) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=358 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+Dropped item dropped_364ff70ad8b645b1b3e85730127a4613 (Jellybean) requested=(28.397, 1.778, -26.554) placed=(28.397, 1.778, -26.554)
+Dropped item dropped_ab9f3f23a0da4dc7ac272037e05e1b4a (Jellybean) requested=(28.397, 1.778, -26.554) placed=(28.397, 1.778, -26.554)
+Gnome ate GNOME0 Horklumps9 beans=2 pos=(28.397, 0.508, -26.554)
+MTRACE f=359 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=360 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=361 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=362 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=363 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.227, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=364 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.148) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=365 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.149) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=366 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.149) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=367 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.149) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=368 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.149) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=369 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.149) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=370 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.149) motion=Idle feet=(-38.176, 1.493, -22.185)
+MTRACE f=371 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.150) motion=Idle feet=(-38.176, 1.493, -22.185)
+Gnome eating GNOME0 Horklumps8 clip=eatloop pos=(28.872, 0.508, -27.149)
+MTRACE f=372 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.228, 1.412, -22.150) motion=Idle feet=(-38.176, 1.493, -22.185)
+MECH CMD stop pos=(-38.18, 1.49, -22.18)
+MTRACE f=373 body=(-38.176, 1.493, -22.185) grounded=True mount=False model=(-38.176, 0.405, -22.185) root=(-38.229, 1.412, -22.150) motion=Idle feet=(-38.176, 1.493, -22.185)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

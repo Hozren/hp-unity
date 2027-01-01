@@ -1,0 +1,45 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Water6\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\Water\views-0101-235125\views-0101-235125-Adv12Chamber\config -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Water\views-0101-235125\views-0101-235125-Adv12Chamber\player.log
+adFire origin SnakeHead8 consumed TorchFire0 at (-3.922, -2.190, -58.482)
+SnakeHeadFire origin SnakeHead9 consumed TorchFire8 at (-3.927, -2.190, -53.472)
+SnakeHeadFire origin SnakeHead10 consumed TorchFire10 at (-3.862, -2.190, -40.656)
+SnakeHeadFire origin SnakeHead11 consumed TorchFire12 at (-3.893, -2.190, -35.758)
+SnakeHeadFire origin SnakeHead12 consumed TorchFire14 at (-3.816, -2.190, -30.897)
+LUMOSFIX BIND fixtures=4 missing=0 candle_template=none attached_emitters=0 fireplace_fx=FireHP2_bigtorch1
+Cauldron FX CauldronMixing0: Cauldron_Neutral
+Cauldron bubbling CauldronMixing0 played=True
+Fawkes Fawkes0 loop: Fawkes_eerie_music_loop
+Map loading caption dots=2
+DRV TRAVEL (0.01, 1.73, -93.19)
+Map loading screen hidden
+Loaded campaign slot 6: Adv12Chamber.unr
+DRV CMD waitr 1 pos=(0.01, 1.73, -93.19)
+Scene check Adv12Chamber #1 start Adv12Chamber.unr.CutScene6 frame=30 time=1.84 state=GState020 playerCaptures=0
+Level-start cutscene Adv12Chamber.unr.CutScene6
+Scene check Adv12Chamber #1 finish Adv12Chamber.unr.CutScene6 frame=30 time=1.84 state=GState020 playerCaptures=0
+Music playing SM_COS_Basilisk01Orch_01 (loop=True, volume=0.00, isPlaying=True)
+DRV CMD hallview 0 1 -12 1 1 -16 60 pos=(0.01, 1.09, -93.19)
+DRV CAM pos=(0.00, 1.00, -12.00) target=(1.00, 1.00, -16.00) fov=60
+DRV CMD waitr .5 pos=(0.01, 1.09, -93.19)
+DRV CMD shot drip pos=(0.01, 1.09, -93.19)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-views-0101-235125-Adv12Chamber\drip.png
+DRV CMD waitr .73 pos=(0.01, 1.09, -93.19)
+DRV CMD shot drip2 pos=(0.01, 1.09, -93.19)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-views-0101-235125-Adv12Chamber\drip2.png
+DRV CMD waitr .3 pos=(0.01, 1.09, -93.19)
+DRV CMD hallview -4 1 -11 -5 1 -15.4 60 pos=(0.01, 1.09, -93.19)
+DRV CAM pos=(-4.00, 1.00, -11.00) target=(-5.00, 1.00, -15.40) fov=60
+DRV CMD waitr .5 pos=(0.01, 1.09, -93.19)
+DRV CMD shot drops pos=(0.01, 1.09, -93.19)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-views-0101-235125-Adv12Chamber\drops.png
+DRV CMD waitr .73 pos=(0.01, 1.09, -93.19)
+DRV CMD shot drops2 pos=(0.01, 1.09, -93.19)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-views-0101-235125-Adv12Chamber\drops2.png
+DRV CMD waitr .3 pos=(0.01, 1.09, -93.19)
+DRV CMD stop pos=(0.01, 1.09, -93.19)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\Water\views-0101-235125\views-0101-235125-Adv12Chamber

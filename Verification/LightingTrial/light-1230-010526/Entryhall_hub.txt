@@ -1,0 +1,52 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-010526\light-1230-010526-Entryhall_hub\player.log
+Done1,RonDone1
+DRV CMD shot knight5 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-010526-Entryhall_hub\knight5.png
+DRV CMD hallview -46.9 1 -21.27 -50.5 .8 -23.37 50 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-46.90, 1.00, -21.27) target=(-50.50, 0.80, -23.37) fov=50
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot knight6 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-010526-Entryhall_hub\knight6.png
+DRV CMD hallview -48 1 -31.8 -50.5 -1.9 -23.37 60 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-48.00, 1.00, -31.80) target=(-50.50, -1.90, -23.37) fov=60
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot turn0 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-010526-Entryhall_hub\turn0.png
+DRV CMD hallview -48 1 -31.8 -50.5 -0.44999999999999996 -23.37 60 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-48.00, 1.00, -31.80) target=(-50.50, -0.45, -23.37) fov=60
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot turn1 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-010526-Entryhall_hub\turn1.png
+DRV CMD hallview -48 1 -31.8 -50.5 1.0 -23.37 60 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-48.00, 1.00, -31.80) target=(-50.50, 1.00, -23.37) fov=60
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot turn2 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-010526-Entryhall_hub\turn2.png
+DRV CMD hallview -48 1 -31.8 -50.5 2.45 -23.37 60 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-48.00, 1.00, -31.80) target=(-50.50, 2.45, -23.37) fov=60
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot turn3 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-010526-Entryhall_hub\turn3.png
+DRV CMD hallview -48 1 -31.8 -50.5 3.9 -23.37 60 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-48.00, 1.00, -31.80) target=(-50.50, 3.90, -23.37) fov=60
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot turn4 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-010526-Entryhall_hub\turn4.png
+DRV CMD waitr .4 pos=(-48.95, -0.50, 12.85)
+DRV CMD stop pos=(-48.95, -0.50, 12.85)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-010526\light-1230-010526-Entryhall_hub
+turn [72.68778280542986, 73.24321266968326, 72.6945701357466, 72.9445701357466, 72.36764705882354] fire core [254.38235294117646, 184.32923617208078, 63.389157155399474] stairs [52.116073717948716, 48.78304487179487, 42.21982371794872]
+[[57.07154545454546, 68.599, 89.075], [57.47727272727273, 69.17354545454546, 89.89127272727272], [57.14690909090909, 68.08063636363636, 87.54890909090909], [56.402181818181816, 66.22036363636364, 83.80718181818182], [55.725818181818184, 65.51781818181819, 83.03063636363636], [55.89190909090909, 66.03863636363636, 84.14136363636364], [57.62609090909091, 67.82309090909091, 86.20972727272728]]
+knight0 shadow contrast 16.924275434079355
+knight6 shadow contrast 21.107075873827796
+arch stone delta 2.6875
+crest stone delta -5.11328125
+fire (800, 220, 875, 345) 141.01536 78.57322666666667 34.87968
+fire (544, 314, 680, 380) 85.51147504456328 62.39761586452763 42.260472370766486
+Entryhall_hub glass 241.58178887993554 188.59410613560493 98.81109704155635

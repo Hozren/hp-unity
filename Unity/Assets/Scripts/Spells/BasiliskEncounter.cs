@@ -116,6 +116,11 @@ namespace Hp2.Spells
         }
         private bool Active => state.move!=Move.Idle && state.move!=Move.Finished;
         private bool Exposed => Active && state.move!=Move.Hearing && state.move!=Move.Rattle;
+        internal void ReplaySwordIfExposed()
+        {
+            Debug.Log($"MECH BASILISK move={state.move} hp={state.health} blind={state.blind} hole={state.hole}");
+            if (Exposed && head) swordCaster.ReplaySwordShot(head.position);
+        }
         internal bool Receive(string tag)
         {
             bool encounter=encounterTags.Contains(tag);
@@ -331,9 +336,7 @@ namespace Hp2.Spells
 
         private void ApplySwordDamage(float adjusted)
         {
-            int damage = (int)adjusted;
-            if (state.blind) damage = (int)(damage * .5f);
-            damage = (int)(damage * (difficulty == 2 ? .5f : difficulty == 1 ? .75f : 1f));
+            int damage = EnemyRules.SwordDamage(adjusted, state.blind, difficulty);
             state.health = Mathf.Max(0, state.health - damage);
             Debug.Log($"Basilisk sword impact, phase {(state.blind ? 2 : 1)}, hole {state.hole}, damage {damage}, regional {adjusted:F3}, health {state.health}");
             if (state.health == 0)
@@ -346,6 +349,7 @@ namespace Hp2.Spells
                 else
                 {
                     string cue = state.blind ? actorData.BossSecondDefeatedEvent : actorData.BossDefeatedEvent;
+                    Debug.Log($"Basilisk defeated phase={(state.blind ? 2 : 1)} event={cue}");
                     state.move = state.blind ? Move.Finished : Move.Idle;
                     state.blind = true;
                     SyncHoleObjects();

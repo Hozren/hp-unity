@@ -1,0 +1,54 @@
+waitr 1
+debug
+waitr .3
+debuglight
+debug
+waitr .45
+hallview -171 33 -3 -167 33.55 -3 46
+waitr .35
+shot torch
+hallcheck 3
+waitr .25
+shot torchSun
+hallcheck 0
+hallview -138 47 -17 -139 54 -9 68
+waitr .35
+shot tower
+hallcheck 3
+waitr .25
+shot towerSun
+hallcheck 0
+hallview -164 56 -101 -168 57 -100 70
+waitr .35
+shot library
+hallcheck 3
+waitr .25
+shot librarySun
+hallcheck 0
+hallview -164 62 -101 -168 62 -100 70
+waitr .35
+shot upper
+hallcheck 3
+waitr .25
+shot upperSun
+hallcheck 0
+hallview -162.4 30.3 32.6 -163.37 30.2 33.4 84
+waitr .35
+shot niche
+hallcheck 2
+waitr .25
+shot niche2
+hallcheck 0
+hallcheck 6
+waitr .25
+shot niche6
+hallcheck 0
+hallview -138 47 -17 -139 54 -9 68
+debug
+waitr .3
+debuglight
+debug
+waitr .45
+shot restored
+waitr .4
+stop

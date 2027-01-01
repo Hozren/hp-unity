@@ -1,0 +1,44 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\Tuning\return-1231-162145-154971 -screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Tuning\return-1231-162145-154971\return-1231-162145-154971\player.log
+aque 64x256 DXT1
+Campaign checkpoint Grandstaircase_hub.unr GState020
+DRV TRAVEL (-122.33, 17.48, -12.19)
+DRV MAP Grandstaircase_hub pos=(-122.33, 17.48, -12.19)
+Peeves Peeves1 AnnoyanceTaunt pos=(-9.191, 7.162, -9.990)
+Map loading screen hidden
+DRV CMD waitr 1 pos=(-122.33, 17.48, -12.19)
+Scene check Grandstaircase_hub #1 start levelStart_GrandStaircaseHub_GState020.int frame=365 time=14.47 state=GState020 playerCaptures=0
+Level-start cutscene levelStart_GrandStaircaseHub_GState020.int
+Scene check Grandstaircase_hub #2 start PrepareForGoToDADA2.int frame=365 time=14.47 state=GState020 playerCaptures=0
+Level-start cutscene PrepareForGoToDADA2.int
+Scene levelStart_GrandStaircaseHub_GState020.int waiting at line 4, cues 
+Scene check Grandstaircase_hub #2 finish PrepareForGoToDADA2.int frame=365 time=14.47 state=GState020 playerCaptures=0
+Music playing hogwarts_neutral_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+Scene levelStart_GrandStaircaseHub_GState020.int waiting at line 6, cues 
+PERF used=ShadowEvents
+Scene check Grandstaircase_hub #1 finish levelStart_GrandStaircaseHub_GState020.int frame=369 time=14.65 state=GState020 playerCaptures=0
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+Pig Pig0 played Critters_sfx.Pig_snort05
+Mover Mover23 (MMBathroom_Bars) reached key 0 at (-185.32, 30.07, 40.64)
+Mover Mover24 (MMBathroom_Bars) reached key 0 at (-185.72, 31.70, 40.64)
+DRV CMD hallview -146 15 -17 -143 20 -5 63 pos=(-122.33, 17.34, -12.19)
+DRV CAM pos=(-146.00, 15.00, -17.00) target=(-143.00, 20.00, -5.00) fov=63
+DRV CMD waitr .5 pos=(-122.33, 17.34, -12.19)
+Mover Mover55 (charms) reached key 0 at (-163.37, 30.07, 24.38)
+Mover Mover56 (charms) reached key 0 at (-162.97, 31.70, 24.38)
+Mover Mover25 (Transfig) reached key 0 at (-179.63, 30.07, 24.38)
+Mover Mover51 (Transfig) reached key 0 at (-180.04, 31.70, 24.38)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+DRV CMD shot return pos=(-122.33, 17.34, -12.19)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-return-1231-162145-154971\return.png
+DRV CMD waitr .4 pos=(-122.33, 17.34, -12.19)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+DRV CMD stop pos=(-122.33, 17.34, -12.19)
+HALL shafts restored=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\Tuning\return-1231-162145-154971\return-1231-162145-154971

@@ -1,0 +1,33 @@
+pause
+speed 1
+wait 0.6
+shot pause-before-hover
+hover 466 146
+wait 0.4
+shot pause-hover-map
+hover 174 146
+wait 0.4
+shot pause-hover-challenges
+nohover
+wait 0.3
+shot pause-after-nohover
+pausekey Tab
+wait 0.3
+shot pause-key-focus
+menupage 4
+wait 0.5
+hover 260 280
+wait 0.4
+shot quit-hover-yes
+hover 380 280
+wait 0.4
+shot quit-hover-no
+nohover
+wait 0.3
+menupage 0
+wait 0.3
+hover 598 362
+wait 0.4
+shot pause-hover-back
+nohover
+stop

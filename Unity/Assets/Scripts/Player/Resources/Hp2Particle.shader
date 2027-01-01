@@ -8,6 +8,7 @@ Shader "HP2/Particle"
         [HideInInspector] _PremultiplyRgb ("Premultiply RGB", Float) = 0
         [HideInInspector] _DepthWrite ("Depth write", Int) = 0
         [HideInInspector] _Cutout ("Texture alpha threshold", Float) = 0
+        [HideInInspector] _PedestalFlame ("Pedestal flame", Float) = 0
     }
     SubShader
     {
@@ -25,6 +26,7 @@ Shader "HP2/Particle"
             sampler2D _MainTex;
             fixed _Cutout;
             fixed _PremultiplyRgb;
+            float _PedestalFlame, _Hp2TrialProfile;
             Varying vert(Input v)
             {
                 Varying o;
@@ -42,6 +44,11 @@ Shader "HP2/Particle"
                     return fixed4(pixel.rgb * v.color.rgb, 1);
                 }
                 fixed4 source = pixel * v.color;
+                if (_PedestalFlame > .5 && _Hp2TrialProfile == 1)
+                {
+                    float heat = smoothstep(.03,.48,source.r*source.a);
+                    source.rgb = source.r * lerp(float3(.83,.31,.055),float3(1,.79,.33),heat);
+                }
                 source.rgb *= lerp(1, source.a, _PremultiplyRgb);
                 return source;
             }

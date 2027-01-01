@@ -9,6 +9,8 @@
 > `resources.assets` — SHA-256
 > `D1876C8C28526B136CC5F0A0959CA5C7F02C65CBE894975EE44E6617DE7CAE30`.
 > `build-time.txt` — [22:51:23](../../Builds/Windows/Campaign_Data/build-time.txt).
+>
+> **Актуальная перепроверка (сборка `2026-12-29 17:33:59 +01:00`).** На 800×600 перепроверены уведомление «Сохранение игры» (`savecaption-800x600c`), подбор бронзовой карточки (`cardfx-800x600`) и празднование 10-й бронзовой карточки (`celebrate-bronze-800x600`). Остальные функции книги и карточек проверялись на `22:51:23` и в этом отчёте не переснимались.
 
 ## Что было в оригинале
 
@@ -178,6 +180,9 @@ python tools/run_route.py celebrate-silver-final-A Verification/SaveCardNotice/t
 |---|---|---|---|
 | `savecaption-F` | код 0; подпись показана и скрыта, `SavePoint0 saved` | [player.log](../Routes/savecaption-F/player.log) | [во время сохранения](../Routes/savecaption-F/save-caption.png) · [после паузы](../Routes/savecaption-F/save-after.png) |
 | `savecaption-G` | код 0; повтор | [player.log](../Routes/savecaption-G/player.log) | [во время сохранения](../Routes/savecaption-G/save-caption.png) · [после паузы](../Routes/savecaption-G/save-after.png) |
+| `savecaption-800x600c` | код 0 на сборке `17:33:59`; 800×600: подпись «Сохранение игры» показана по центру, не обрезается, затем скрыта; `SavePoint0 saved` | [player.log](../Routes/savecaption-800x600c/player.log) | [во время сохранения](../Routes/savecaption-800x600c/save-caption.png) · [после](../Routes/savecaption-800x600c/save-after.png) |
+| `cardfx-800x600` | код 0 на сборке `17:33:59`; 800×600: `BronzePickup`, `pickup_WC_bronze played=True`, `Collected wizard card WCOllerton0 #57`; карточка и счётчик в HUD видны | [player.log](../Routes/cardfx-800x600/player.log) | [до](../Routes/cardfx-800x600/card-before.png) · [вспышка/полёт](../Routes/cardfx-800x600/card-flight.png) · [HUD после подбора](../Routes/cardfx-800x600/card-after.png) |
+| `celebrate-bronze-800x600` | код 0 на сборке `17:33:59`; 800×600: `celebration bronze duration=5.67`, `health_boost1 played=True`, `WCSweeting0 #61`, `celebration ended`; частицы и счётчик 10 видны | [player.log](../Routes/celebrate-bronze-800x600/player.log) | [10-я карточка](../Routes/celebrate-bronze-800x600/card-10th.png) · [празднование](../Routes/celebrate-bronze-800x600/celebrate-1.png) · [позже](../Routes/celebrate-bronze-800x600/celebrate-3.png) |
 | `cardfx-F` | код 0; `played=True`, `BronzePickup`, `Collected wizard card WCOllerton0 #57` | [player.log](../Routes/cardfx-F/player.log) | [до](../Routes/cardfx-F/card-before.png) · [вспышка/полёт](../Routes/cardfx-F/card-flight.png) · [HUD и частицы](../Routes/cardfx-F/card-after.png) |
 | `cardfx-G` | код 0; повтор | [player.log](../Routes/cardfx-G/player.log) | [до](../Routes/cardfx-G/card-before.png) · [вспышка/полёт](../Routes/cardfx-G/card-flight.png) · [HUD и частицы](../Routes/cardfx-G/card-after.png) |
 | `celebrate-bronze-final-A` | код 0; `BronzeStamina`, `celebration bronze duration=5.67`, `health_boost1 played=True`, `celebration ended`, `WCSweeting0 #61` | [player.log](../Routes/celebrate-bronze-final-A/player.log) | [до](../Routes/celebrate-bronze-final-A/card-10th.png) · [празднование и частицы](../Routes/celebrate-bronze-final-A/celebrate-1.png) · [позже](../Routes/celebrate-bronze-final-A/celebrate-2.png) · [после возврата камеры](../Routes/celebrate-bronze-final-A/celebrate-after.png) |

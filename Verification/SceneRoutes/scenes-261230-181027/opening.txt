@@ -1,0 +1,37 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-181027\opening-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-181027\scenes-261230-181027-opening\player.log
+mesh=0.006 clip=talk_flustered
+STAGE GOldMaleSly1 frame=479 pos=(3.707, 1.130, 151.181) yaw=82.3 walk=True still=True gap=0.000 dot=1.000 clip=talk_flustered
+SOLE GFemHuf1 frame=479 grounded=True gap=0.000 mesh=-0.016 clip=Idle
+STAGE GFemHuf1 frame=479 pos=(4.665, 1.130, 156.318) yaw=86.7 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+SOLE GFemSly4 frame=479 grounded=True gap=0.000 mesh=-0.016 clip=Idle
+STAGE GFemSly4 frame=479 pos=(15.576, 1.537, 156.598) yaw=145.7 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+SOLE GOldMaleSly2 frame=479 grounded=True gap=0.000 mesh=0.000 clip=MidSearch
+STAGE GOldMaleSly2 frame=479 pos=(13.816, 1.537, 154.910) yaw=268.1 walk=True still=True gap=0.000 dot=1.000 clip=MidSearch
+SOLE GFemSly5 frame=479 grounded=True gap=0.000 mesh=-0.017 clip=ReachHigh
+STAGE GFemSly5 frame=479 pos=(21.237, 1.537, 151.664) yaw=180.4 walk=True still=True gap=0.000 dot=1.000 clip=ReachHigh
+SOLE GOldMaleHuf1 frame=479 grounded=True gap=0.000 mesh=0.006 clip=Idle
+STAGE GOldMaleHuf1 frame=479 pos=(14.020, 1.537, 156.783) yaw=271.3 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+NPCHEADING CreatureGenerator3_GMaleGry3_1 dot=1.000 frame=479
+NPCHEADING CreatureGenerator1_GFemRav2_1 dot=1.000 frame=479
+NPCHEADING CreatureGenerator3_GMaleRav2_2 dot=1.000 frame=479
+NPCHEADING CreatureGenerator4_GFemSly4_6 dot=1.000 frame=479
+NPCHEADING CreatureGenerator4_GOldMaleGry2_4 dot=1.000 frame=480
+NPCHEADING CreatureGenerator1_GFemGry3_2 dot=1.000 frame=480
+NPCHEADING CreatureGenerator4_GMaleGry3_5 dot=1.000 frame=480
+NPC spawn CreatureGenerator3 CreatureGenerator3_GFemSly4_3 class=GFemSly4 at=(21.827, 5.728, 167.523)
+STAGE Hedwig0 frame=484 pos=(75.376, 42.389, 11.139) yaw=133.6 walk=False still=False gap=na dot=1.000 clip=Fly
+NPCHEADING CreatureGenerator1_GFemRav2_1 dot=1.000 frame=485
+NPCHEADING CreatureGenerator3_GMaleRav2_2 dot=1.000 frame=485
+NPCHEADING CreatureGenerator4_GFemSly4_6 dot=1.000 frame=485
+NPCHEADING CreatureGenerator3_GFemSly4_3 dot=1.000 frame=485
+NPCHEADING CreatureGenerator1_GFemGry3_2 dot=1.000 frame=486
+NPCHEADING CreatureGenerator4_GMaleGry3_5 dot=1.000 frame=486
+STAGE Hedwig0 frame=488 pos=(75.533, 43.639, 10.983) yaw=136.4 walk=False still=False gap=na dot=1.000 clip=Fly
+DRV CMD stop pos=(17.87, 6.22, -25.03)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-181027\scenes-261230-181027-opening

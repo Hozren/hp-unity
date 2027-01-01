@@ -28,6 +28,8 @@ namespace Hp2.Models
             public bool UseBumpLines, RandomBumpLines;
             public bool BumpCollides, BumpBlocksPlayer, CouldWatchForHarry;
             public string AlarmEvent;
+            public float WatchDistance, NotifyDistance, GroundRunSpeed;
+            public string RunAnimName;
             public float CollisionHeight, SavedPrePivotZ;
             public Vector3 PrePivot;
             public bool AlignBottom, AlignBottomAlways, CollideWorld, Static;
@@ -134,6 +136,10 @@ namespace Hp2.Models
             if (TaggedDefaults.TryBool(package, cls, "bBlockPlayers", out bool bumpBlocks)) parent.BumpBlocksPlayer = bumpBlocks;
             if (TaggedDefaults.TryBool(package, cls, "bCouldWatchForHarry", out bool watch)) parent.CouldWatchForHarry = watch;
             if (TaggedDefaults.TryName(package, cls, "EventName", out var alarmEvent)) parent.AlarmEvent = alarmEvent;
+            if (TaggedDefaults.TryFloat(package, cls, "fWatchForHarryDist", out var watchDist)) parent.WatchDistance = watchDist;
+            if (TaggedDefaults.TryFloat(package, cls, "fNotifyOthersHearDistance", out var hearDist)) parent.NotifyDistance = hearDist;
+            if (TaggedDefaults.TryFloat(package, cls, "GroundRunSpeed", out var runSpeed)) parent.GroundRunSpeed = runSpeed;
+            if (TaggedDefaults.TryName(package, cls, "RunAnimName", out var runAnim)) parent.RunAnimName = runAnim;
             const float unit = .0254f;
             if (TaggedDefaults.TryFloat(package, cls, "CollisionRadius", out float radius)) parent.CollisionRadius = radius * unit;
             if (TaggedDefaults.TryFloat(package, cls, "EyeHeight", out float eyeHeight)) parent.EyeHeight = eyeHeight * unit;

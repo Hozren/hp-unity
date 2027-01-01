@@ -1,0 +1,50 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Water6\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\Water\menu-0101-235049-287837 -screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Water\menu-0101-235049-287837\menu-0101-235049-287837-disable\player.log
+rn page=WaterMore focus=water-Reflection
+WATER settings False,False,False,False,False,False,False,False,False,False,True,True,True,True
+DRV CMD waitr .12 pos=(-121.09, 17.85, -9.60)
+DRV CMD frontkey Tab pos=(-121.09, 17.85, -9.60)
+DRV FRONTKEY Tab page=WaterMore focus=water-Reflection
+DRV CMD waitr .12 pos=(-121.09, 17.85, -9.60)
+DRV CMD frontkey Return pos=(-121.09, 17.85, -9.60)
+DRV FRONTKEY Return page=WaterMore focus=water-Caustics
+WATER settings False,False,False,False,False,False,False,False,False,False,False,True,True,True
+DRV CMD waitr .12 pos=(-121.09, 17.85, -9.60)
+DRV CMD frontkey Tab pos=(-121.09, 17.85, -9.60)
+DRV FRONTKEY Tab page=WaterMore focus=water-Caustics
+DRV CMD waitr .12 pos=(-121.09, 17.85, -9.60)
+DRV CMD frontkey Return pos=(-121.09, 17.85, -9.60)
+DRV FRONTKEY Return page=WaterMore focus=water-Jets
+WATER settings False,False,False,False,False,False,False,False,False,False,False,False,True,True
+DRV CMD waitr .12 pos=(-121.09, 17.85, -9.60)
+DRV CMD frontkey Tab pos=(-121.09, 17.85, -9.60)
+DRV FRONTKEY Tab page=WaterMore focus=water-Jets
+DRV CMD waitr .12 pos=(-121.09, 17.85, -9.60)
+DRV CMD frontkey Return pos=(-121.09, 17.85, -9.60)
+DRV FRONTKEY Return page=WaterMore focus=water-WetStone
+WATER settings False,False,False,False,False,False,False,False,False,False,False,False,False,True
+DRV CMD waitr .12 pos=(-121.09, 17.85, -9.60)
+DRV CMD frontkey Tab pos=(-121.09, 17.85, -9.60)
+DRV FRONTKEY Tab page=WaterMore focus=water-WetStone
+DRV CMD waitr .12 pos=(-121.09, 17.85, -9.60)
+DRV CMD frontkey Return pos=(-121.09, 17.85, -9.60)
+DRV FRONTKEY Return page=WaterMore focus=water-Mist
+WATER settings False,False,False,False,False,False,False,False,False,False,False,False,False,False
+DRV CMD waitr .12 pos=(-121.09, 17.85, -9.60)
+DRV CMD frontkey Tab pos=(-121.09, 17.85, -9.60)
+DRV FRONTKEY Tab page=WaterMore focus=water-Mist
+DRV CMD waitr .12 pos=(-121.09, 17.85, -9.60)
+DRV CMD shot after1 pos=(-121.09, 17.85, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-menu-0101-235049-287837-disable\after1.png
+DRV CMD waitr .25 pos=(-121.09, 17.85, -9.60)
+DRV CMD pause pos=(-121.09, 17.85, -9.60)
+DRV PAUSE now open=False
+DRV CMD waitr .3 pos=(-121.09, 17.85, -9.60)
+DRV CMD stop pos=(-121.09, 17.34, -9.60)
+HALL shafts restored=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\Water\menu-0101-235049-287837\menu-0101-235049-287837-disable

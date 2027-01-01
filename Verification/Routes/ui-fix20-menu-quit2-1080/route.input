@@ -1,0 +1,15 @@
+wait 1.5
+frontkey Tab
+frontkey Tab
+frontkey Tab
+frontkey Tab
+frontkey Return
+wait 0.4
+shot quit-page
+frontkey UpArrow
+wait 0.2
+shot quit-focus-button
+frontkey Return
+waitr 2
+shot after-quit
+stop

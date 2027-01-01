@@ -1,0 +1,43 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-180620\Grandstaircase_hub-config -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-180620\light-1230-180620-Grandstaircase_hub\player.log
+zren\AppData\Local\Temp\hp2-route-light-1230-180620-Grandstaircase_hub\torch.png
+DRV CMD hallview -171 33 5.81 -167 33 5.81 52 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-171.00, 33.00, 5.81) target=(-167.00, 33.00, 5.81) fov=52
+DRV CMD waitr .33 pos=(-121.09, 17.34, -9.60)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+DRV CMD shot bracket pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-180620-Grandstaircase_hub\bracket.png
+DRV CMD hallview -148.6 29.36 -22.34 -146.5 31.3 -17.66 68 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-148.60, 29.36, -22.34) target=(-146.50, 31.30, -17.66) fov=68
+DRV CMD waitr .33 pos=(-121.09, 17.34, -9.60)
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+DRV CMD shot lamp pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-180620-Grandstaircase_hub\lamp.png
+DRV CMD hallview -148.6 30 -22.34 -151 31 -17.66 65 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-148.60, 30.00, -22.34) target=(-151.00, 31.00, -17.66) fov=65
+DRV CMD waitr .33 pos=(-121.09, 17.34, -9.60)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+DRV CMD shot wall pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-180620-Grandstaircase_hub\wall.png
+DRV CMD hallview -150.42 31.32 -19.23 -149 32 -11.17 65 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-150.42, 31.32, -19.23) target=(-149.00, 32.00, -11.17) fov=65
+DRV CMD waitr .33 pos=(-121.09, 17.34, -9.60)
+Peeves Peeves1 AnnoyanceLeave pos=(-9.191, 7.162, -9.990)
+DRV CMD shot rail pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-180620-Grandstaircase_hub\rail.png
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+DRV CMD hallview -148 31 -19 -153 32 -19 66 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-148.00, 31.00, -19.00) target=(-153.00, 32.00, -19.00) fov=66
+DRV CMD waitr .33 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot south pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-180620-Grandstaircase_hub\south.png
+DRV CMD waitr .4 pos=(-121.09, 17.34, -9.60)
+DRV CMD stop pos=(-121.09, 17.34, -9.60)
+HALL shafts restored=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-180620\light-1230-180620-Grandstaircase_hub

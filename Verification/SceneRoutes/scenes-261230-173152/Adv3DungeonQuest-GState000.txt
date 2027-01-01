@@ -1,0 +1,30 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --verify-embedded-only --config-dir D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-173152\Adv3DungeonQuest-GState000-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-173152\scenes-261230-173152-Adv3DungeonQuest-GState000\player.log
+=Walk
+STAGE SpiderSmall9 frame=463 pos=(-108.736, -0.229, -60.552) yaw=355.9 walk=False still=False gap=na dot=1.000 clip=Walk
+STAGE orangesnail3 frame=465 pos=(-70.347, -12.243, 2.771) yaw=90.0 walk=True still=False gap=0.063 dot=1.000 clip=locomotion
+STAGE orangesnail6 frame=465 pos=(-72.344, -12.243, -9.324) yaw=90.2 walk=True still=False gap=0.063 dot=1.000 clip=locomotion
+STAGE SpiderSmall0 frame=465 pos=(-36.689, -32.334, -27.303) yaw=341.7 walk=False still=False gap=na dot=1.000 clip=Walk
+STAGE SpiderSmall6 frame=465 pos=(-33.119, -32.334, -24.463) yaw=238.0 walk=False still=False gap=na dot=1.000 clip=Walk
+STAGE GNOME0 frame=465 pos=(-55.616, -25.502, -9.466) yaw=114.1 walk=False still=False gap=na dot=1.000 clip=Breath
+STAGE GNOME2 frame=465 pos=(-32.624, -51.511, -23.962) yaw=342.4 walk=False still=False gap=na dot=1.000 clip=runnormal
+STAGE SavePoint1 frame=465 pos=(-49.446, -25.703, -3.203) yaw=357.3 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint2 frame=465 pos=(-80.965, -48.395, -67.823) yaw=89.6 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint3 frame=465 pos=(-82.437, -48.793, -116.103) yaw=92.6 walk=False still=False gap=na dot=1.000 clip=
+STAGE firecrabSmall0 frame=465 pos=(-95.664, -45.364, -121.336) yaw=261.9 walk=True still=False gap=0.063 dot=1.000 clip=Walk
+STAGE orangesnail0 frame=465 pos=(-39.550, -31.750, -30.568) yaw=270.4 walk=True still=False gap=0.063 dot=1.000 clip=locomotion
+STAGE GNOME1 frame=465 pos=(-99.330, -48.666, -128.847) yaw=222.8 walk=False still=False gap=na dot=1.000 clip=Breath
+STAGE SpiderSmall3 frame=465 pos=(-107.469, -0.229, -42.900) yaw=176.8 walk=False still=False gap=na dot=1.000 clip=Walk
+STAGE SpiderSmall7 frame=465 pos=(-108.555, -0.229, -54.547) yaw=196.2 walk=False still=False gap=na dot=1.000 clip=Walk
+STAGE SpiderSmall8 frame=465 pos=(-108.284, -0.229, -50.983) yaw=273.7 walk=False still=False gap=na dot=1.000 clip=Walk
+STAGE SpiderSmall9 frame=465 pos=(-108.774, -0.229, -60.019) yaw=355.9 walk=False still=False gap=na dot=1.000 clip=Walk
+DRV CMD stop pos=(-108.38, 0.68, -77.84)
+Snail orangesnail3 trail disabled; cause=disabled cleared=23
+Snail orangesnail6 trail disabled; cause=disabled cleared=22
+Snail orangesnail0 trail disabled; cause=disabled cleared=22
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-173152\scenes-261230-173152-Adv3DungeonQuest-GState000

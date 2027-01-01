@@ -71,6 +71,7 @@ namespace Hp2.Spells
                 var data = source.Data;
                 string id = source.Name + "/" + source.Emissions.ToString(CultureInfo.InvariantCulture);
                 source.Emissions++;
+                if (MapBeanPickups.IsBean(source.Type)) id = drops.FreshBeanId(id);
                 var body = drops.Spawn(source.Type, id, data.Position, data.Rotation, false, out _,
                     verticalOnly: data.SpawnVerticalOnly);
                 if (!body) continue;

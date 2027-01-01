@@ -1,0 +1,956 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.065 seconds
+- Finished resetting the current domain, in  0.002 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.392900 ms
+Campaign build 2026-12-31 03:38:09 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.53 sensitivity=1 invert=False fov=90 dollyZoom=False
+UIHD FrontEnd/Background 1920x1648
+UIHD FrontEnd/buttonThumbUp 672x612
+UIHD FrontEnd/HP2Slider 700x64
+UIHD FrontEnd/HP2SliderKnob 52x80
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+Map loading clips: 11 available
+Map loading screen shown
+Map loading clip 27-DuelExpelliarmus
+Map loading caption dots=0
+Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign_Data\StreamingAssets\LoadingClips\27-DuelExpelliarmus.mp4
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign_Data\StreamingAssets\LoadingClips\27-DuelExpelliarmus.mp4
+PORTRAIT_WALL map=Grandstaircase_hub wall=HWStone surfaces=67
+LUMOSFIX ALIAS CandlesTableSingleCandle2 -> CandlesTableSingleCandle4
+LUMOSFIX ALIAS CandlesTableSingleCandle3 -> CandlesTableSingleCandle5
+LUMOSFIX PREPARE map=Grandstaircase_hub fixtures=133 lit=124 flames=192 engine_linked=100 virtual=21 targets=135
+Map loading caption dots=1
+BSP lighting: 4954 mapped surfaces, 1024x512 atlas, 268949 shadow bytes
+Map loading clip ready 27-DuelExpelliarmus
+Map loading caption dots=2
+HDTEX HP2_Master/walls.HWStone opaque 256x256 DXT1
+HDTEX GrandStaircase/Columns.Column_01_1_GS opaque 128x512 DXT1
+HDTEX Transfig_Tex/Floor.woodflr_01_Trns opaque 256x256 DXT1
+HDTEX HP2_Master/Details.DumbleArchInner opaque 128x256 DXT1
+HDTEX HP2_Master/Columns.Column_01_1 opaque 128x512 DXT1
+HDTEX GrandStaircase/Arches.arch2_GS opaque 512x512 DXT1
+HDTEX HP2_Master/wall_runners.arch2_R1 opaque 256x512 DXT1
+HDTEX GrandStaircase/Ceilings.RibRunner_GS opaque 512x256 DXT1
+HDTEX GrandStaircase/Floors.GrandstaircaseStone opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.WinthreeQbot opaque 512x512 DXT1
+HDTEX GrandStaircase/wall_runners.R3_GS opaque 256x512 DXT1
+HDTEX GrandStaircase/windows.WinthreeQtop opaque 512x256 DXT1
+HDTEX GrandStaircase/walls.brickwall_dada opaque 256x256 DXT1
+HDTEX GrandStaircase/walls.TransfigBrick_dada opaque 256x256 DXT1
+HDTEX GrandStaircase/Arches.arch_Dada opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.woodwall_dada opaque 512x512 DXT1
+HDTEX HP2_Master/windows.Win12A_B opaque 512x512 DXT1
+HDTEX GrandStaircase/Details.archway_Dada opaque 512x512 DXT1
+HDTEX GrandStaircase/Ceilings.Dada_ceiling_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.woodwindowframe_DA opaque 512x512 DXT1
+HDTEX HP2_Master/doors.wooddoor_3 opaque 256x512 DXT1
+HDTEX HP2_Master/Arch.arch1_01 opaque 512x512 DXT1
+HDTEX GrandStaircase/Ceilings.Rib_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.HWStone_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/Details.trim_A_B_GS opaque 256x64 DXT1
+HDTEX HP2_Master/Details.owltorch_B opaque 128x256 DXT1
+HDTEX GrandStaircase/Columns.MBColumn_GS opaque 512x512 DXT1
+HDTEX HP2_Master/wall_runners.R1 opaque 256x512 DXT1
+HDTEX HP2_Master/Details.strail_B opaque 256x128 DXT1
+HDTEX HP2_Master/windows.BotWind13_C opaque 512x512 DXT1
+HDTEX HP2_Master/windows.Topwind13_C opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.Win13short_GS opaque 512x512 DXT1
+HDTEX HP2_Master/Ceilings.dome1 opaque 128x128 DXT1
+HDTEX HP2_Master/Arch.DumbleArch opaque 512x512 DXT1
+HDTEX HP2_Master/wall_runners.arch1_R1 opaque 256x512 DXT1
+HDTEX HP2_Master/Arch.DumbleArch2 opaque 512x512 DXT1
+HDTEX HP2_Master/Columns.DumblePillar2 opaque 128x256 DXT1
+HDTEX HP2_Master/Details.DumbleBookCase02 opaque 512x512 DXT1
+HDTEX HP2_Master/Details.fireplacerim opaque 256x128 DXT1
+HDTEX HP2_Master/Details.DumbleBookCase opaque 512x512 DXT1
+HDTEX HP2_Master/Details.GHfireplacestone opaque 256x256 DXT1
+HDTEX HP2_Master/Details.fireplacedecals opaque 256x128 DXT1
+HDTEX HP2_Master/Details.HGFireplacefront_1 opaque 512x512 DXT1
+HDTEX HP2_Master/Details.DumbleBookHalf opaque 256x512 DXT1
+HDTEX HP2_Master/Columns.Column_01_1 opaque 128x512 DXT1
+HDTEX HP2_Master/windows.BotWind13_C opaque 512x512 DXT1
+HDTEX HP2_Master/windows.Topwind13_C opaque 512x512 DXT1
+HDTEX GrandStaircase/Floors.wdflrdarkPotion_GS opaque 512x512 DXT1
+HDTEX HP2_Master/Details.trim_A_B opaque 256x64 DXT1
+HDTEX HP2_Master/Banners.BannerStar masked 128x256 DXT5
+HDTEX HP2_Master/windows.sunnywind_bottom opaque 512x512 DXT1
+HDTEX HP2_Master/Details.Erail_1 opaque 256x256 DXT1
+HDTEX HP2_Master/Details.monkeyman_B opaque 128x128 DXT1
+HDTEX HP2_Master/Details.fool_B opaque 128x128 DXT1
+HDTEX HP2_Master/windows.Win13short opaque 512x512 DXT1
+HDTEX HP2_Master/windows.Win13short opaque 512x512 DXT1
+HDTEX HP2_Master/Details.railing_1_B opaque 256x256 DXT1
+HDTEX GrandStaircase/Floors.wdflrdarkPotion_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/wall_runners.Win13Run_GS opaque 256x512 DXT1
+HDTEX GrandStaircase/walls.bwall4_GS opaque 512x512 DXT1
+HDTEX HP2_Master/Arch.arch2 opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.arch2_R1_GS opaque 256x512 DXT1
+HDTEX GrandStaircase/walls.Bubing_Wood_3_GS opaque 512x256 DXT1
+HDTEX GrandStaircase/Details.strail_GS opaque 256x128 DXT1
+HDTEX GrandStaircase/Floors.Brownsquares_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/Details.railing_1_B_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/walls.darkhogwall2_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/Ceilings.decocolumn2_GS opaque 64x256 DXT1
+HDTEX GrandStaircase/walls.FLwall_GS opaque 256x512 DXT1
+HDTEX GrandStaircase/Details.Erail_1_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/Arches.arch2_01_NR_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/Floors.GrandstaircaseStone opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.decowall_GS2 opaque 512x512 DXT1
+HDTEX HP2_Master/doors.arch1_WoodDoor_1 opaque 512x512 DXT1
+HDTEX HP2_Master/Arch.arch1_02 opaque 512x512 DXT1
+HDTEX GrandStaircase/Arches.arch2_02_B_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/Arches.arch2_02_GS opaque 512x512 DXT1
+HDTEX Transfig_Tex/Window.TransWindow opaque 256x512 DXT1
+HDTEX Transfig_Tex/Walls.brownBrick_256_Trns opaque 512x512 DXT1
+HDTEX Transfig_Tex/Walls.TransfigColumns_1_Trns opaque 512x512 DXT1
+HDTEX Transfig_Tex/Walls.TransfigBrick_1_Trns opaque 256x256 DXT1
+HDTEX GrandStaircase/walls.FlourishWdWall1_GS opaque 256x512 DXT1
+HDTEX HP2_Master/Floors.3rdWood1_B opaque 512x512 DXT1
+HDTEX HP2_Master/walls.brownBrick_256 opaque 512x512 DXT1
+HDTEX HP2_Master/Floors.woodflr_01 opaque 256x256 DXT1
+HDTEX Transfig_Tex/Arch.arch3_03Trans_Trns opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.FlitwickWall opaque 512x512 DXT1
+HDTEX HP2_Master/Details.bookslf1_128 opaque 256x256 DXT1
+HDTEX HP2_Master/walls.yellowoodpan opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.FlourishWdWall2_GS opaque 256x512 DXT1
+HDTEX GrandStaircase/Arches.Arch2_wood_GS opaque 512x512 DXT1
+HDTEX Spongify/windows.WinLrgBot_SP opaque 512x512 DXT1
+HDTEX HP2_Master/Details.bookslf2_128 opaque 256x256 DXT1
+HDTEX HP2_Master/Ceilings.Wceiling_02 opaque 256x256 DXT1
+HDTEX HP2_Master/Floors.Bubing_Wood_3 opaque 512x256 DXT1
+HDTEX HP2_Master/doors.arch2_wooddoor opaque 512x512 DXT1
+Map loading caption dots=3
+HDTEX Spongify/windows.WinLrgTop_SP opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.Win12A_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.wallcarving_GS opaque 256x512 DXT1
+HDTEX HP2_Master/Floors.WoodButt_1 opaque 256x64 DXT1
+HDTEX HP2_Master/windows.Win8_T1_B opaque 512x512 DXT1
+HDTEX GrandStaircase/Arches.arch1_02A_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.R1_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.B_lgwindow_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.T_lgwindow_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/Floors.infStone_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/walls.MirWall_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.MBWallR_GS opaque 256x512 DXT1
+HDTEX Potions/Wall.PotionWall opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.MBWindow opaque 512x512 DXT1
+HDTEX Intro_CS/Wall.FlourishWdWall2 opaque 256x512 DXT1
+HDTEX GrandStaircase/Arches.MBArch_GS opaque 512x512 DXT1
+HDTEX chamber/Wall.tunnelwalls_Cor opaque 256x256 DXT1
+HDTEX HP2_Master/Floors.PalegreyFl opaque 512x256 DXT1
+HDTEX GrandStaircase/Details.fountainmarble_GS opaque 256x128 DXT1
+HDTEX GrandStaircase/Details.baseMsink_GS opaque 128x128 DXT1
+HDTEX GrandStaircase/Details.MMsink opaque 128x256 DXT1
+HDTEX GrandStaircase/Floors.GrayTile_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/Details.RibbedWall_GS opaque 64x256 DXT1
+HDTEX GrandStaircase/Arches.DumbleArch_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/Columns.FLwall3_GS opaque 64x256 DXT1
+HDTEX GrandStaircase/Details.Gotharch_GS opaque 256x512 DXT1
+HDTEX GrandStaircase/windows.BWindow_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.InfWindow_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.HWStone_GS opaque 256x256 DXT1
+PORTRAIT_OVERRIDE map=Grandstaircase_hub panels=67 portraits=196 lit=1
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 27 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 80 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 70 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 90 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 110 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 120 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 116 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 138 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 118 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 104 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 98 shadow bytes
+BSP lighting: 19 mapped surfaces, 32x16 atlas, 90 shadow bytes
+BSP lighting: 22 mapped surfaces, 32x32 atlas, 118 shadow bytes
+BSP lighting: 16 mapped surfaces, 32x16 atlas, 95 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 96 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 40 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 48 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 10 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 10 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 8 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 8 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 28 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 32 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 26 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 24 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 34 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 32 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 18 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 18 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 20 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 20 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 20 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 20 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 20 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 26 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 22 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 24 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 26 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 24 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 24 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 22 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 50 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 186 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 24 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 23 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 8 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 4 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 70 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 82 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 102 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 112 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 150 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 144 shadow bytes
+BSP lighting: 4 mapped surfaces, 16x16 atlas, 72 shadow bytes
+BSP lighting: 12 mapped surfaces, 32x16 atlas, 398 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 16 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 76 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 3 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 30 shadow bytes
+BSP lighting: 20 mapped surfaces, 32x32 atlas, 88 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 101 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 64 shadow bytes
+BSP lighting: 168 mapped surfaces, 128x64 atlas, 1118 shadow bytes
+Map loading caption dots=0
+MOUNT limit=2.4511
+HDTEX HPModels/Skins.skharryTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skharryTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skharryTex2 opaque 1024x512 DXT1
+HDTEX HPModels/Skins.skharryTex3 masked 512x512 DXT5
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+BOARDHD skBlackboard1Tex0_4 512x512
+BLACKBOARD Grandstaircase_hub/Blackboard3 variant=4 pos=(-212.22, 39.23, -49.02) size=(3.37, 2.18, 3.96) rot=(0.0, 213.1, 0.0) fwd=(-0.55, 0.00, -0.84) right=(-0.84, 0.00, 0.55)
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance0 position=(-132.69, 44.81, -11.18) scale=0.95
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance1 position=(-137.16, 44.81, -11.18) scale=0.95
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance2 position=(-146.51, 38.31, -19.71) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance3 position=(-146.51, 38.31, -24.18) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance4 position=(-146.51, 31.81, -17.66) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance5 position=(-146.50, 31.81, -11.17) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance6 position=(-141.23, 25.30, -27.84) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance7 position=(-135.13, 25.30, -27.84) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance8 position=(-131.47, 18.80, -19.30) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance9 position=(-131.47, 18.80, -11.17) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HProps/Skins.skCauldronSmallTex0 opaque 256x256 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HProps/Skins.skCauldronTeacherTex0 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+BOARDHD skBlackboard1Tex0_3 512x512
+BLACKBOARD Grandstaircase_hub/Blackboard2 variant=3 pos=(-151.50, 31.49, 10.35) size=(3.90, 2.18, 3.54) rot=(0.0, 232.2, 0.0) fwd=(-0.79, 0.00, -0.61) right=(-0.61, 0.00, 0.79)
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Map loading caption dots=1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skronTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skronTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhermioneTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhermioneTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhermioneTex2 opaque 512x1024 DXT1
+HDTEX HPModels/Skins.skDracoTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skDracoTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skDracoTex2 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfDumbledoreTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfDumbledoreTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfDumbledoreTex2 opaque 512x1024 DXT1
+HDTEX HPModels/Skins.skProfDumbledoreTex3 masked 512x256 DXT5
+Map loading caption dots=2
+HDTEX HPModels/Skins.skhp2_genfemale1_0Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_0Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_0Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_0Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_1Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skFredWeasleyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skFredWeasleyTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGeorgeWeasleyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGeorgeWeasleyTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_1Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_4Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_4Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_5Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_6Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_6Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_7Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_2Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_2Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_3Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_3Tex0 opaque 1024x1024 DXT1
+Map loading caption dots=3
+HDTEX HPModels/Skins.skProfSnapeTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfSnapeTex1 opaque 1024x1024 DXT1
+FACULTY embedded Snape0 1024x1024
+FACULTY embedded Snape1 1024x1024
+HDTEX HPModels/Skins.skhp2_genmale1_0Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_0Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_0Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_0Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_1Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_1Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_4Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_4Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_5Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_6Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_6Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_7Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_2Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_2Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_3Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_3Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGinnyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGinnyTex1 opaque 1024x1024 DXT1
+Map loading caption dots=0
+HDTEX HPModels/Skins.skGoyleTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGoyleTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHagridTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHagridTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skNHNickTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skNHNickTex1 opaque 512x1024 DXT1
+HDTEX HPModels/Skins.skNHNickTex2 opaque 512x512 DXT1
+HDTEX HPModels/Skins.skOliverWoodTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skOliverWoodTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skpeevesTex0 opaque 1024x512 DXT1
+HDTEX HPModels/Skins.skpeevesTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skpeevesTex2 opaque 256x1024 DXT1
+HDTEX HPModels/Skins.skProfLockhartTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfLockhartTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfMcGonagallTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfMcGonagallTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfMcGonagallTex2 masked 512x128 DXT5
+HDTEX HPModels/Skins.skProfMcGonagallTex3 masked 256x64 DXT5
+HDTEX HPModels/Skins.skfatfriarTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skfatfriarTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skbloodybaronTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skLuciousMalfoyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skLuciousMalfoyTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skmadamepomfreyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skmadamepomfreyTex1 opaque 1024x1024 DXT1
+Map loading caption dots=1
+HDTEX HPModels/Skins.skPercyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skPercyTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfFlitwickTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfFlitwickTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skPigTex0 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skMrsNorrisTex0 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skwoodchestTex0 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+BOARDHD skBlackboard1Tex0_1 512x512
+BLACKBOARD Grandstaircase_hub/Blackboard0 variant=1 pos=(-206.89, 31.92, -7.37) size=(3.96, 2.18, 3.36) rot=(0.0, 302.9, 0.0) fwd=(-0.84, 0.00, 0.54) right=(0.54, 0.00, 0.84)
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+BOARDHD skBlackboard1Tex0_2 512x512
+BLACKBOARD Grandstaircase_hub/Blackboard1 variant=2 pos=(-206.71, 31.92, -16.91) size=(3.85, 2.18, 3.61) rot=(0.0, 229.8, 0.0) fwd=(-0.76, 0.00, -0.65) right=(-0.65, 0.00, 0.76)
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skironchestTex0 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skgargoyleTex0 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skmoaningmyrtleTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skmoaningmyrtleTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skmoaningmyrtleTex2 opaque 512x512 DXT1
+HDTEX HPModels/Skins.skmoaningmyrtleTex3 masked 512x512 DXT5
+HDTEX HPModels/Skins.skSortingHatTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryAsGoyleTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryAsGoyleTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryAsGoyleTex2 masked 512x512 DXT5
+HDTEX HPModels/Skins.skHarryFootTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryFootTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryHandTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryIsGoyleTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryIsGoyleTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryIsGoyleTex2 masked 512x512 DXT5
+Map loading caption dots=2
+HDTEX HPModels/Skins.skHarryToGoyleTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryToGoyleTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryToGoyleTex2 opaque 1024x512 DXT1
+HDTEX HPModels/Skins.skHarryToGoyleTex3 masked 512x512 DXT5
+HDTEX HPModels/Skins.skHarryToGoyleTex4 opaque 256x256 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skgnomeTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skgnomeTex1 opaque 128x128 DXT1
+HDTEX HPModels/Skins.skgnomeTex2 masked 1024x128 DXT5
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skbronzecauldronTex0 opaque 256x256 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skCrabbeTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skCrabbeTex1 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skNHNickPetrifiedTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skNHNickPetrifiedTex1 opaque 512x1024 DXT1
+HDTEX HPModels/Skins.skNHNickPetrifiedTex2 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skHarryDiaryTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryDiaryTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryDiaryTex2 opaque 1024x512 DXT1
+HDTEX HPModels/Skins.skHarryDiaryTex3 masked 512x512 DXT5
+HDTEX HPModels/Skins.skHarryDiaryTex4 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HarryStudio V14 vertices=42963 triangles=76460 bones=143 hood=down
+HALL physical fixtures=133 window samples=118
+HALL pane 0 center=(-220.74, 33.93, 47.89) normal=(0.71, 0.00, -0.71) marker=(-218.31, 33.93, 45.46) texture=B_lgwindow_GS flags=0 at=(-218.84, 32.51, 49.78)
+HALL pane 1 center=(-177.19, 39.50, -22.79) normal=(1.00, 0.00, 0.00) marker=(-174.21, 39.50, -22.79) texture=WinthreeQbot flags=80000 at=(-177.19, 39.01, -22.76)
+HALL pane 2 center=(-170.69, 39.50, -55.40) normal=(1.00, 0.00, 0.00) marker=(-167.71, 39.50, -55.40) texture=WinthreeQbot flags=80000 at=(-170.69, 39.01, -55.27)
+HALL pane 3 center=(-173.74, 50.88, -68.38) normal=(1.00, 0.00, 0.00) marker=(-170.17, 50.88, -68.38) texture=BotWind13_C flags=0 at=(-173.74, 49.17, -68.33)
+HALL pane 4 center=(-171.50, 53.22, -87.84) normal=(1.00, 0.00, 0.00) marker=(-167.60, 53.22, -87.84) texture=BotWind13_C flags=480000 at=(-171.50, 52.02, -87.83)
+HALL pane 5 center=(-209.26, 44.05, -54.46) normal=(0.00, 0.00, 1.00) marker=(-209.26, 44.05, -51.20) texture=Win12A_B flags=0 at=(-209.30, 45.52, -54.46)
+HALL pane 6 center=(-198.36, 44.05, -54.46) normal=(0.00, 0.00, 1.00) marker=(-198.36, 44.05, -51.19) texture=Win12A_B flags=0 at=(-198.32, 45.52, -54.46)
+HALL pane 7 center=(-124.17, 45.67, 23.16) normal=(0.00, 0.00, -1.00) marker=(-124.17, 45.67, 18.87) texture=BWindow_GS flags=180000 at=(-124.36, 46.33, 23.16)
+HALL pane 8 center=(-112.18, 45.67, 23.16) normal=(0.00, 0.00, -1.00) marker=(-112.18, 45.67, 18.86) texture=BWindow_GS flags=180000 at=(-112.17, 46.33, 23.16)
+HALL pane 9 center=(-206.77, 42.63, -3.46) normal=(0.50, 0.00, -0.86) marker=(-204.93, 42.63, -6.61) texture=TransWindow flags=80000 at=(-206.81, 46.44, -3.49)
+HALL pane 10 center=(-209.77, 33.93, 53.64) normal=(0.00, 0.00, -1.00) marker=(-209.77, 33.93, 50.24) texture=B_lgwindow_GS flags=0 at=(-209.70, 31.70, 53.64)
+HALL pane 11 center=(-198.70, 33.93, 47.92) normal=(-0.71, 0.00, -0.71) marker=(-200.89, 33.93, 45.73) texture=B_lgwindow_GS flags=0 at=(-201.02, 31.86, 50.24)
+HALL pane 12 center=(-169.88, 59.23, -99.96) normal=(1.00, 0.00, 0.00) marker=(-165.40, 59.23, -99.96) texture=BotWind13_C flags=400000 at=(-169.88, 58.72, -99.97)
+HALL pane 13 center=(-137.32, 58.51, -5.69) normal=(0.00, 0.00, -1.00) marker=(-139.12, 53.71, -10.69) texture=Win12A_B flags=80000 at=(-137.32, 58.51, -5.69)
+Map loading caption dots=3
+UIHD HP2_Menu/HP2beancounter 256x256
+UIHD HP2_Menu/HP2WiggentreeBark 256x256
+UIHD HP2_Menu/HP2FlobberwormMucus 256x256
+UIHD HP2_Menu/HP2Bicorn 256x256
+UIHD HP2_Menu/HP2boomslang 256x256
+UIHD HP2_Menu/HP2WiggenwellPotion 256x256
+UIHD HP2_Menu/HP2CardFolio 512x512
+UIHD HP2_Menu/HP2StarCounter 256x256
+Map loading caption dots=0
+Can not play a disabled audio source
+BSP lighting: 55 mapped surfaces, 64x32 atlas, 1497 shadow bytes
+BSP lighting: 55 mapped surfaces, 64x32 atlas, 1383 shadow bytes
+BSP lighting: 55 mapped surfaces, 64x32 atlas, 1007 shadow bytes
+BSP lighting: 55 mapped surfaces, 64x32 atlas, 1548 shadow bytes
+BSP lighting: 25 mapped surfaces, 32x32 atlas, 0 shadow bytes
+BSP lighting: 15 mapped surfaces, 32x32 atlas, 0 shadow bytes
+BSP lighting: 25 mapped surfaces, 32x32 atlas, 92 shadow bytes
+BSP lighting: 25 mapped surfaces, 32x32 atlas, 80 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 50 shadow bytes
+BSP lighting: 11 mapped surfaces, 16x32 atlas, 62 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x32 atlas, 102 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x32 atlas, 86 shadow bytes
+BSP lighting: 1 mapped surfaces, 16x8 atlas, 44 shadow bytes
+BSP lighting: 1 mapped surfaces, 16x8 atlas, 44 shadow bytes
+Peeves Peeves1 loaded in Annoyance mode
+SCENE FIRE FireHP2_bigtorch0 position=(-134.06, 26.16, -49.60)
+SCENE FIRE FireHP2_bigtorch1 position=(-142.29, 26.16, -49.57)
+LUMOSFIX BIND fixtures=133 missing=0 candle_template=candleflame51 attached_emitters=0 fireplace_fx=FireHP2_bigtorch1
+LUMOSFIX SOURCE LampEntrance0
+LUMOSFIX SOURCE LampEntrance1
+LUMOSFIX SOURCE LampEntrance2
+LUMOSFIX SOURCE LampEntrance3
+LUMOSFIX SOURCE LampEntrance4
+LUMOSFIX SOURCE LampEntrance5
+LUMOSFIX SOURCE LampEntrance6
+LUMOSFIX SOURCE LampEntrance7
+LUMOSFIX SOURCE LampEntrance8
+LUMOSFIX SOURCE LampEntrance9
+LUMOSFIX SOURCE FireHP2_bigtorch0
+LUMOSFIX SOURCE FireHP2_bigtorch1
+Spongify pads loaded: 9, destinations 9
+Map loading caption dots=1
+UIHD HP2_Menu/HP2VendorBarLeft 1024x1024
+UIHD HP2_Menu/HP2VendorBarRight 1024x1024
+UIHD HP2_Menu/HP2ConfirmYes 512x512
+UIHD HP2_Menu/HP2ConfirmYes_Highlight 512x512
+UIHD HP2_Menu/HP2Nimbus2001 256x256
+UIHD HP2_Menu/HP2QuidditchArmor 256x256
+UIHD HP2_Menu/HP2VendorWBark 256x256
+UIHD HP2_Menu/HP2VendorFMucus 256x256
+UIHD HP2_Menu/HP2VendorBronzeCard 256x256
+UIHD HP2_Menu/HP2VendorSilverCard 256x256
+UIHD HP2_Menu/HP2VendorWizDuel 256x256
+Map loading caption dots=2
+Ghost MoaningMyrtle0 (MoaningMyrtle) patrol PatrolPoint50: points=4 speed=40.0 clip=Fly
+Ghost fatfriar1 (fatfriar) follows FatFriarIP from InterpolationPoint9: knots=8 loop=True speed=40.0 clip=Fly
+Cauldron FX CauldronMixing0: Cauldron_Neutral
+Cauldron FX CauldronMixing3: Cauldron_Neutral
+Cauldron FX CauldronMixing4: Cauldron_Neutral
+Cauldron bubbling CauldronMixing0 played=True
+Cauldron bubbling CauldronMixing3 played=True
+Cauldron bubbling CauldronMixing4 played=True
+Diffindo obstacles loaded: 1
+DRV TRAVEL (-121.09, 17.88, -9.60)
+NPC spawn CreatureGenerator5 CreatureGenerator5_GMaleHuf2_0 class=GMaleHuf2 at=(-146.464, 10.300, -18.598)
+Peeves Peeves1 AnnoyanceTaunt pos=(-9.191, 7.162, -9.990)
+Map loading screen hidden
+Loaded campaign slot 6: Grandstaircase_hub.unr
+DRV CMD waitr 1 pos=(-121.09, 17.88, -9.60)
+HALL field (171, 76, 174) spacing=1.2075 daylight probes=1902611 bakeMs=1067
+HALL flames revision=0 updateMs=18
+HALL quality shadows=2 bounce=3 shafts=3 reflections=3
+BSP capture excluded 140/203 groups, 0 zone boundaries
+HALL shafts active=17
+HALL solar slices=14 openings=14
+HALL transport surfaces=83778 probes=558127 graphMs=143
+HALL lighting view=Preview camera visibleProbes=1705651 HDR=True
+DRV CMD hallview -171 33 5.81 -167 33 5.81 52 pos=(-121.09, 17.85, -9.60)
+DRV CAM pos=(-171.00, 33.00, 5.81) target=(-167.00, 33.00, 5.81) fov=52
+Scene check Grandstaircase_hub #1 start levelStart_GrandStaircaseHub_GState020.int frame=101 time=4.69 state=GState020 playerCaptures=0
+Level-start cutscene levelStart_GrandStaircaseHub_GState020.int
+Scene check Grandstaircase_hub #2 start PrepareForGoToDADA2.int frame=101 time=4.69 state=GState020 playerCaptures=0
+Level-start cutscene PrepareForGoToDADA2.int
+Scene levelStart_GrandStaircaseHub_GState020.int waiting at line 4, cues 
+Scene check Grandstaircase_hub #2 finish PrepareForGoToDADA2.int frame=101 time=4.69 state=GState020 playerCaptures=0
+HALL quality shadows=2 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=1705651 HDR=True
+Music playing hogwarts_neutral_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+DRV CMD waitr .33 pos=(-121.09, 17.32, -9.60)
+Scene levelStart_GrandStaircaseHub_GState020.int waiting at line 6, cues 
+Scene check Grandstaircase_hub #1 finish levelStart_GrandStaircaseHub_GState020.int frame=103 time=4.84 state=GState020 playerCaptures=0
+Pig Pig0 played Critters_sfx.Pig_snort04
+DRV CMD shot bracket pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-033948-Grandstaircase_hub2\bracket.png
+DRV CMD hallview -148 32 -15 -149 32.4 -10 55 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-148.00, 32.00, -15.00) target=(-149.00, 32.40, -10.00) fov=55
+DRV CMD waitr .33 pos=(-121.09, 17.34, -9.60)
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+DRV CMD shot portraits pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-033948-Grandstaircase_hub2\portraits.png
+DRV CMD hallview -148 32 -14 -148 31 -10 68 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-148.00, 32.00, -14.00) target=(-148.00, 31.00, -10.00) fov=68
+DRV CMD waitr .33 pos=(-121.09, 17.34, -9.60)
+Mover Mover23 (MMBathroom_Bars) reached key 0 at (-185.32, 30.07, 40.64)
+Mover Mover24 (MMBathroom_Bars) reached key 0 at (-185.72, 31.70, 40.64)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+Mover Mover55 (charms) reached key 0 at (-163.37, 30.07, 24.38)
+Mover Mover56 (charms) reached key 0 at (-162.97, 31.70, 24.38)
+Mover Mover25 (Transfig) reached key 0 at (-179.63, 30.07, 24.38)
+Mover Mover51 (Transfig) reached key 0 at (-180.04, 31.70, 24.38)
+DRV CMD shot cross pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-033948-Grandstaircase_hub2\cross.png
+DRV CMD waitr .4 pos=(-121.09, 17.34, -9.60)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+DRV CMD stop pos=(-121.09, 17.34, -9.60)
+HALL shafts restored=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

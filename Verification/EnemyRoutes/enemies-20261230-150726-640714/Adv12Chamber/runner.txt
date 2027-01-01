@@ -1,0 +1,53 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-150726-640714-Adv12Chamber\player.log
+2_Menu/HP2StarCounter 256x256
+SnakeHeadFire origin SnakeHead0 consumed TorchFire5 at (4.026, -2.201, -63.372)
+SnakeHeadFire origin SnakeHead1 consumed TorchFire1 at (3.778, -2.201, -58.471)
+SnakeHeadFire origin SnakeHead2 consumed TorchFire9 at (3.773, -2.201, -53.460)
+SnakeHeadFire origin SnakeHead3 consumed TorchFire11 at (3.839, -2.201, -40.645)
+SnakeHeadFire origin SnakeHead4 consumed TorchFire13 at (3.807, -2.201, -35.747)
+SnakeHeadFire origin SnakeHead5 consumed TorchFire15 at (3.884, -2.201, -30.885)
+SnakeHeadFire origin SnakeHead6 consumed TorchFire4 at (-3.674, -2.190, -63.383)
+SnakeHeadFire origin SnakeHead8 consumed TorchFire0 at (-3.922, -2.190, -58.482)
+SnakeHeadFire origin SnakeHead9 consumed TorchFire8 at (-3.927, -2.190, -53.472)
+SnakeHeadFire origin SnakeHead10 consumed TorchFire10 at (-3.862, -2.190, -40.656)
+SnakeHeadFire origin SnakeHead11 consumed TorchFire12 at (-3.893, -2.190, -35.758)
+SnakeHeadFire origin SnakeHead12 consumed TorchFire14 at (-3.816, -2.190, -30.897)
+LUMOSFIX BIND fixtures=4 missing=0 candle_template=none attached_emitters=0 fireplace_fx=FireHP2_bigtorch1
+Map loading caption dots=1
+Cauldron FX CauldronMixing0: Cauldron_Neutral
+Cauldron bubbling CauldronMixing0 played=True
+Fawkes Fawkes0 loop: Fawkes_eerie_music_loop
+MECH CMD wait 1 pos=(0.01, 1.73, -93.19)
+Map loading screen hidden
+Loaded campaign slot 6: Adv12Chamber.unr
+HALL field (259, 64, 129) spacing=1.2075 daylight probes=0 bakeMs=39
+HALL flames revision=0 updateMs=5
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL shafts active=12
+HALL solar slices=12 openings=12
+HALL transport surfaces=24626 probes=193854 graphMs=45
+HALL lighting view=Preview camera visibleProbes=0 HDR=True
+Scene check Adv12Chamber #1 start Adv12Chamber.unr.CutScene6 frame=31 time=1.38 state=GState170 playerCaptures=0
+Level-start cutscene Adv12Chamber.unr.CutScene6
+Scene check Adv12Chamber #1 finish Adv12Chamber.unr.CutScene6 frame=31 time=1.38 state=GState170 playerCaptures=0
+Music playing SM_COS_Basilisk01Orch_01 (loop=True, volume=0.00, isPlaying=True)
+MECH WAIT health=100 pos=(0.01, 1.09, -93.19)
+MECH CMD shot gameplay pos=(0.01, 1.09, -93.19)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-22cisbyw\gameplay.png
+MECH CMD enemy Basilisk1 Idle spit InPain Snap1 Die pos=(0.01, 1.09, -93.19)
+ENEMY Basilisk1 mesh=skbasiliskMesh bones=208 verts=708 materials=4 textured=4 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-246.3600, -2.5987, 9.2385) clip=birth
+ENEMY CLIP Basilisk1 Idle size=4.92277
+ENEMY CLIP Basilisk1 spit size=5.25928
+ENEMY CLIP Basilisk1 InPain size=5.57343
+ENEMY CLIP Basilisk1 Snap1 size=5.67996
+ENEMY CLIP Basilisk1 Die size=6.90538
+MECH CMD wait .25 pos=(0.01, 1.09, -93.19)
+MECH CMD stop pos=(0.01, 1.09, -93.19)
+HALL shafts restored=12
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-150726-640714-Adv12Chamber

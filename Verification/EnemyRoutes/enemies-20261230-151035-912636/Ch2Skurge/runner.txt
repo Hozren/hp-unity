@@ -1,0 +1,40 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-151035-912636-Ch2Skurge\player.log
+=333 materials=2 textured=2 active=True scale=(2.3000, 2.3000, 2.3000) pos=(-69.3555, 5.4762, -6.5536) clip=Idle
+MECH CMD enemy firecrabSmall4 pos=(32.00, 20.59, -0.14)
+ENEMY firecrabSmall4 mesh=skfirecrabMesh bones=53 verts=333 materials=2 textured=2 active=True scale=(2.3000, 2.3000, 2.3000) pos=(60.9835, -23.8252, 11.4682) clip=Walk
+MECH CMD enemy GNOME0 pos=(32.00, 20.59, -0.14)
+ENEMY GNOME0 mesh=skgnomeMesh bones=38 verts=339 materials=3 textured=3 active=True scale=(1.2500, 1.2500, 1.2500) pos=(18.9910, -5.9944, -18.3478) clip=runnormal
+MECH CMD enemy GNOME1 pos=(32.00, 20.59, -0.14)
+ENEMY GNOME1 mesh=skgnomeMesh bones=38 verts=339 materials=3 textured=3 active=True scale=(1.2500, 1.2500, 1.2500) pos=(16.4717, -5.9944, -17.3261) clip=runnormal
+MECH CMD enemy firecrabSmall7 pos=(32.00, 20.59, -0.14)
+ENEMY firecrabSmall7 mesh=skfirecrabMesh bones=53 verts=333 materials=2 textured=2 active=True scale=(1.9000, 1.9000, 1.9000) pos=(58.7670, -23.8252, 14.6347) clip=Walk
+MECH CMD enemy firecrabSmall8 pos=(32.00, 20.59, -0.14)
+ENEMY firecrabSmall8 mesh=skfirecrabMesh bones=53 verts=333 materials=2 textured=2 active=True scale=(1.9000, 1.9000, 1.9000) pos=(-66.2610, 5.4356, -31.2012) clip=Walk
+MECH CMD enemy firecrabSmall9 pos=(32.00, 20.59, -0.14)
+ENEMY firecrabSmall9 mesh=skfirecrabMesh bones=53 verts=333 materials=2 textured=2 active=True scale=(2.3000, 2.3000, 2.3000) pos=(-65.9748, 5.4356, -28.8839) clip=Walk
+MECH CMD enemy CornishPixie0 pos=(32.00, 20.59, -0.14)
+ENEMY CornishPixie0 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(2.0000, 2.0000, 2.0000) pos=(69.5907, -11.8491, 28.7272) clip=Fly
+MECH CMD enemy CornishPixie2 pos=(32.00, 20.59, -0.14)
+ENEMY CornishPixie2 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(2.0000, 2.0000, 2.0000) pos=(31.8932, -18.6563, -4.4388) clip=Fly
+MECH CMD enemy BossRailMove0 Flying throw Taunt pos=(32.00, 20.59, -0.14)
+ENEMY BossRailMove0 mesh=skpeevesMesh bones=63 verts=538 materials=3 textured=3 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-30.9351, -3.2917, -35.9450) clip=Idle
+ENEMY CLIP BossRailMove0 Flying size=1.62783
+ENEMY CLIP BossRailMove0 throw size=2.00338
+ENEMY CLIP BossRailMove0 Taunt size=1.99703
+MECH CMD wait .25 pos=(32.00, 20.59, -0.14)
+MECH WAIT health=100 pos=(32.00, 20.59, -0.14)
+Mover Mover8 (EntryBars) reached key 1 at (40.44, 20.32, 0.00)
+Mover Mover25 (EntryBars) reached key 1 at (40.44, 21.54, 0.00)
+MECH CMD stop pos=(32.00, 20.59, -0.14)
+Snail orangesnail0 trail disabled; cause=disabled cleared=8
+Snail orangesnail1 trail disabled; cause=disabled cleared=1
+Snail orangesnail2 trail disabled; cause=disabled cleared=6
+Snail orangesnail3 trail disabled; cause=disabled cleared=8
+HALL shafts restored=4
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-151035-912636-Ch2Skurge

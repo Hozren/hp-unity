@@ -1,0 +1,56 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153048-061050-peeves\player.log
+71, -39.45)
+MECH CMD peeves pos=(-32.90, 2.71, -39.45)
+MECH PEEVES phase=Hit hits=4 elapsed=1.042 yaw=353.324 target=163.913 clip=prefly position=(-33.518, 1.241, -37.325)
+MECH PEEVES RAIL target=(-33.977, 3.780, -36.058) entrance=(-30.875, 3.480, -41.433)
+MECH CMD aim BossRailMove0 pos=(-32.90, 2.71, -39.45)
+Scripted spell 20 aimed at BossRailMove0
+MECH AIM BossRailMove0 hit=True
+MECH CMD wait 1.3 pos=(-32.90, 2.71, -39.45)
+ACTOR TALK source=-37610 cue=AllDialog.peeves_ow02 played replacing=True spatial=True
+ACTOR TALK source=-37610 cue=AllDialog.peeves_ow_long played replacing=True spatial=True
+Scene check Ch2Skurge #3 start Ch2Skurge.unr.CutScene17 frame=934 time=19.12 state=GState070 playerCaptures=0
+Peeves defeated: PeevesBarsET2
+Scene Ch2Skurge.unr.CutScene17 waiting at line 1, cues 
+Scene Ch2Skurge.unr.CutScene17 waiting at line 9, cues 
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=BaseCam visibleProbes=689532 HDR=True
+Fast-forward started: Ch2Skurge.unr.CutScene17
+Scene Ch2Skurge.unr.CutScene17 waiting at line 10, cues 
+Scene Ch2Skurge.unr.CutScene17 waiting at line 12, cues 
+Scene Ch2Skurge.unr.CutScene17 waiting at line 14, cues 
+Scene Ch2Skurge.unr.CutScene17 waiting at line 17, cues 
+Scene Ch2Skurge.unr.CutScene17 waiting at line 18, cues 
+Scene Ch2Skurge.unr.CutScene17 waiting at line 20, cues 
+Scene Ch2Skurge.unr.CutScene17 waiting at line 22, cues 
+Scene check Ch2Skurge #3 finish Ch2Skurge.unr.CutScene17 frame=995 time=20.25 state=GState070 playerCaptures=0
+MECH CMD peeves pos=(-32.90, 2.71, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.450 yaw=13.935 target=166.707 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH PEEVES RAIL target=(-31.802, 3.912, -36.074) entrance=(-30.875, 3.480, -41.433)
+Fast-forward ended
+MECH CMD aim BossRailMove0 pos=(-32.90, 2.71, -39.45)
+MECH AIM BossRailMove0 hit=False
+MECH CMD wait 1.3 pos=(-32.90, 2.71, -39.45)
+MECH WAIT health=64 pos=(-32.90, 2.71, -39.45)
+MECH CMD peeves pos=(-32.90, 2.71, -39.45)
+MECH PEEVES phase=Defeated hits=5 elapsed=1.450 yaw=13.935 target=166.707 clip=Idle position=(-18.462, 3.962, -37.815)
+MECH PEEVES RAIL target=(-31.802, 3.912, -36.074) entrance=(-30.875, 3.480, -41.433)
+MECH CMD wait 2 pos=(-32.90, 2.71, -39.45)
+MECH WAIT health=64 pos=(-32.90, 2.71, -39.45)
+MECH CMD shot victory pos=(-32.90, 2.71, -39.45)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-kbxjnh6u\victory.png
+MECH CMD health pos=(-32.90, 2.71, -39.45)
+MECH HEALTH 64
+MECH CMD wait .25 pos=(-32.90, 2.71, -39.45)
+MECH CMD stop pos=(-32.90, 2.71, -39.45)
+Snail orangesnail0 trail disabled; cause=disabled cleared=31
+Snail orangesnail2 trail disabled; cause=disabled cleared=21
+Snail orangesnail3 trail disabled; cause=disabled cleared=32
+HALL shafts restored=4
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153048-061050-peeves

@@ -1,0 +1,26 @@
+waitr 1
+debug
+waitr .25
+debuglight
+debug
+waitr .45
+hallview -171 33 -3 -167 33.55 -3 46
+waitr .33
+shot torch
+hallview -171 33 5.81 -167 33 5.81 52
+waitr .33
+shot bracket
+hallview -148.6 29.36 -22.34 -146.5 31.3 -17.66 68
+waitr .33
+shot lamp
+hallview -148.6 30 -22.34 -151 31 -17.66 65
+waitr .33
+shot wall
+hallview -150.42 31.32 -19.23 -149 32 -11.17 65
+waitr .33
+shot rail
+hallview -148 31 -19 -153 32 -19 66
+waitr .33
+shot south
+waitr .4
+stop

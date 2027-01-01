@@ -1,0 +1,1199 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.063 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.425700 ms
+Campaign build 2026-12-30 15:27:32 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=1 invert=False fov=100 dollyZoom=False
+UIHD FrontEnd/Background 1920x1648
+UIHD FrontEnd/buttonThumbUp 672x612
+UIHD FrontEnd/HP2Slider 700x64
+UIHD FrontEnd/HP2SliderKnob 52x80
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+Map loading clips: 11 available
+Map loading screen shown
+Map loading clip 21-Spongify
+Map loading caption dots=0
+Map loading caption dots=1
+Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign_Data\StreamingAssets\LoadingClips\21-Spongify.mp4
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign_Data\StreamingAssets\LoadingClips\21-Spongify.mp4
+PORTRAIT_WALL map=Grandstaircase_hub wall=HWStone surfaces=67
+MECH MAP  state=GState100
+LUMOSFIX ALIAS CandlesTableSingleCandle2 -> CandlesTableSingleCandle4
+LUMOSFIX ALIAS CandlesTableSingleCandle3 -> CandlesTableSingleCandle5
+LUMOSFIX PREPARE map=Grandstaircase_hub fixtures=133 lit=124 flames=192 engine_linked=100 virtual=21 targets=135
+BSP lighting: 4954 mapped surfaces, 1024x512 atlas, 268949 shadow bytes
+Map loading caption dots=2
+HDTEX HP2_Master/walls.HWStone opaque 256x256 DXT1
+HDTEX GrandStaircase/Columns.Column_01_1_GS opaque 128x512 DXT1
+HDTEX Transfig_Tex/Floor.woodflr_01_Trns opaque 256x256 DXT1
+HDTEX HP2_Master/Details.DumbleArchInner opaque 128x256 DXT1
+HDTEX HP2_Master/Columns.Column_01_1 opaque 128x512 DXT1
+HDTEX GrandStaircase/Arches.arch2_GS opaque 512x512 DXT1
+Map loading clip ready 21-Spongify
+HDTEX HP2_Master/wall_runners.arch2_R1 opaque 256x512 DXT1
+HDTEX GrandStaircase/Ceilings.RibRunner_GS opaque 512x256 DXT1
+HDTEX GrandStaircase/Floors.GrandstaircaseStone opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.WinthreeQbot opaque 512x512 DXT1
+HDTEX GrandStaircase/wall_runners.R3_GS opaque 256x512 DXT1
+HDTEX GrandStaircase/windows.WinthreeQtop opaque 512x256 DXT1
+HDTEX GrandStaircase/walls.brickwall_dada opaque 256x256 DXT1
+HDTEX GrandStaircase/walls.TransfigBrick_dada opaque 256x256 DXT1
+HDTEX GrandStaircase/Arches.arch_Dada opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.woodwall_dada opaque 512x512 DXT1
+HDTEX HP2_Master/windows.Win12A_B opaque 512x512 DXT1
+HDTEX GrandStaircase/Details.archway_Dada opaque 512x512 DXT1
+HDTEX GrandStaircase/Ceilings.Dada_ceiling_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.woodwindowframe_DA opaque 512x512 DXT1
+HDTEX HP2_Master/doors.wooddoor_3 opaque 256x512 DXT1
+HDTEX HP2_Master/Arch.arch1_01 opaque 512x512 DXT1
+HDTEX GrandStaircase/Ceilings.Rib_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.HWStone_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/Details.trim_A_B_GS opaque 256x64 DXT1
+HDTEX HP2_Master/Details.owltorch_B opaque 128x256 DXT1
+HDTEX GrandStaircase/Columns.MBColumn_GS opaque 512x512 DXT1
+HDTEX HP2_Master/wall_runners.R1 opaque 256x512 DXT1
+HDTEX HP2_Master/Details.strail_B opaque 256x128 DXT1
+HDTEX HP2_Master/windows.BotWind13_C opaque 512x512 DXT1
+HDTEX HP2_Master/windows.Topwind13_C opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.Win13short_GS opaque 512x512 DXT1
+HDTEX HP2_Master/Ceilings.dome1 opaque 128x128 DXT1
+HDTEX HP2_Master/Arch.DumbleArch opaque 512x512 DXT1
+HDTEX HP2_Master/wall_runners.arch1_R1 opaque 256x512 DXT1
+HDTEX HP2_Master/Arch.DumbleArch2 opaque 512x512 DXT1
+HDTEX HP2_Master/Columns.DumblePillar2 opaque 128x256 DXT1
+HDTEX HP2_Master/Details.DumbleBookCase02 opaque 512x512 DXT1
+HDTEX HP2_Master/Details.fireplacerim opaque 256x128 DXT1
+HDTEX HP2_Master/Details.DumbleBookCase opaque 512x512 DXT1
+HDTEX HP2_Master/Details.GHfireplacestone opaque 256x256 DXT1
+HDTEX HP2_Master/Details.fireplacedecals opaque 256x128 DXT1
+HDTEX HP2_Master/Details.HGFireplacefront_1 opaque 512x512 DXT1
+HDTEX HP2_Master/Details.DumbleBookHalf opaque 256x512 DXT1
+HDTEX HP2_Master/Columns.Column_01_1 opaque 128x512 DXT1
+HDTEX HP2_Master/windows.BotWind13_C opaque 512x512 DXT1
+HDTEX HP2_Master/windows.Topwind13_C opaque 512x512 DXT1
+HDTEX GrandStaircase/Floors.wdflrdarkPotion_GS opaque 512x512 DXT1
+HDTEX HP2_Master/Details.trim_A_B opaque 256x64 DXT1
+HDTEX HP2_Master/Banners.BannerStar masked 128x256 DXT5
+HDTEX HP2_Master/windows.sunnywind_bottom opaque 512x512 DXT1
+HDTEX HP2_Master/Details.Erail_1 opaque 256x256 DXT1
+HDTEX HP2_Master/Details.monkeyman_B opaque 128x128 DXT1
+HDTEX HP2_Master/Details.fool_B opaque 128x128 DXT1
+HDTEX HP2_Master/windows.Win13short opaque 512x512 DXT1
+HDTEX HP2_Master/windows.Win13short opaque 512x512 DXT1
+HDTEX HP2_Master/Details.railing_1_B opaque 256x256 DXT1
+HDTEX GrandStaircase/Floors.wdflrdarkPotion_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/wall_runners.Win13Run_GS opaque 256x512 DXT1
+HDTEX GrandStaircase/walls.bwall4_GS opaque 512x512 DXT1
+HDTEX HP2_Master/Arch.arch2 opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.arch2_R1_GS opaque 256x512 DXT1
+HDTEX GrandStaircase/walls.Bubing_Wood_3_GS opaque 512x256 DXT1
+HDTEX GrandStaircase/Details.strail_GS opaque 256x128 DXT1
+HDTEX GrandStaircase/Floors.Brownsquares_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/Details.railing_1_B_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/walls.darkhogwall2_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/Ceilings.decocolumn2_GS opaque 64x256 DXT1
+HDTEX GrandStaircase/walls.FLwall_GS opaque 256x512 DXT1
+HDTEX GrandStaircase/Details.Erail_1_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/Arches.arch2_01_NR_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/Floors.GrandstaircaseStone opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.decowall_GS2 opaque 512x512 DXT1
+HDTEX HP2_Master/doors.arch1_WoodDoor_1 opaque 512x512 DXT1
+HDTEX HP2_Master/Arch.arch1_02 opaque 512x512 DXT1
+HDTEX GrandStaircase/Arches.arch2_02_B_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/Arches.arch2_02_GS opaque 512x512 DXT1
+HDTEX Transfig_Tex/Window.TransWindow opaque 256x512 DXT1
+HDTEX Transfig_Tex/Walls.brownBrick_256_Trns opaque 512x512 DXT1
+HDTEX Transfig_Tex/Walls.TransfigColumns_1_Trns opaque 512x512 DXT1
+HDTEX Transfig_Tex/Walls.TransfigBrick_1_Trns opaque 256x256 DXT1
+HDTEX GrandStaircase/walls.FlourishWdWall1_GS opaque 256x512 DXT1
+HDTEX HP2_Master/Floors.3rdWood1_B opaque 512x512 DXT1
+HDTEX HP2_Master/walls.brownBrick_256 opaque 512x512 DXT1
+HDTEX HP2_Master/Floors.woodflr_01 opaque 256x256 DXT1
+HDTEX Transfig_Tex/Arch.arch3_03Trans_Trns opaque 512x512 DXT1
+Map loading caption dots=3
+HDTEX GrandStaircase/walls.FlitwickWall opaque 512x512 DXT1
+HDTEX HP2_Master/Details.bookslf1_128 opaque 256x256 DXT1
+HDTEX HP2_Master/walls.yellowoodpan opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.FlourishWdWall2_GS opaque 256x512 DXT1
+HDTEX GrandStaircase/Arches.Arch2_wood_GS opaque 512x512 DXT1
+HDTEX Spongify/windows.WinLrgBot_SP opaque 512x512 DXT1
+HDTEX HP2_Master/Details.bookslf2_128 opaque 256x256 DXT1
+HDTEX HP2_Master/Ceilings.Wceiling_02 opaque 256x256 DXT1
+HDTEX HP2_Master/Floors.Bubing_Wood_3 opaque 512x256 DXT1
+HDTEX HP2_Master/doors.arch2_wooddoor opaque 512x512 DXT1
+HDTEX Spongify/windows.WinLrgTop_SP opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.Win12A_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.wallcarving_GS opaque 256x512 DXT1
+HDTEX HP2_Master/Floors.WoodButt_1 opaque 256x64 DXT1
+HDTEX HP2_Master/windows.Win8_T1_B opaque 512x512 DXT1
+HDTEX GrandStaircase/Arches.arch1_02A_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.R1_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.B_lgwindow_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.T_lgwindow_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/Floors.infStone_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/walls.MirWall_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.MBWallR_GS opaque 256x512 DXT1
+HDTEX Potions/Wall.PotionWall opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.MBWindow opaque 512x512 DXT1
+HDTEX Intro_CS/Wall.FlourishWdWall2 opaque 256x512 DXT1
+HDTEX GrandStaircase/Arches.MBArch_GS opaque 512x512 DXT1
+HDTEX chamber/Wall.tunnelwalls_Cor opaque 256x256 DXT1
+HDTEX HP2_Master/Floors.PalegreyFl opaque 512x256 DXT1
+HDTEX GrandStaircase/Details.fountainmarble_GS opaque 256x128 DXT1
+HDTEX GrandStaircase/Details.baseMsink_GS opaque 128x128 DXT1
+HDTEX GrandStaircase/Details.MMsink opaque 128x256 DXT1
+HDTEX GrandStaircase/Floors.GrayTile_GS opaque 256x256 DXT1
+HDTEX GrandStaircase/Details.RibbedWall_GS opaque 64x256 DXT1
+HDTEX GrandStaircase/Arches.DumbleArch_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/Columns.FLwall3_GS opaque 64x256 DXT1
+HDTEX GrandStaircase/Details.Gotharch_GS opaque 256x512 DXT1
+HDTEX GrandStaircase/windows.BWindow_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.InfWindow_GS opaque 512x512 DXT1
+HDTEX GrandStaircase/walls.HWStone_GS opaque 256x256 DXT1
+PORTRAIT_OVERRIDE map=Grandstaircase_hub panels=67 portraits=196 lit=1
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 27 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 80 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 70 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 90 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 110 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 120 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 116 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 138 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 118 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 104 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 98 shadow bytes
+BSP lighting: 19 mapped surfaces, 32x16 atlas, 90 shadow bytes
+BSP lighting: 22 mapped surfaces, 32x32 atlas, 118 shadow bytes
+BSP lighting: 16 mapped surfaces, 32x16 atlas, 95 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 96 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 40 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 48 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 10 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 10 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 8 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 8 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 28 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 32 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 26 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 24 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 34 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 32 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 18 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 18 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 20 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 20 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 20 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 20 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 20 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 26 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 22 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 24 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 26 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 24 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 24 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 22 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 50 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 186 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 24 shadow bytes
+Map loading caption dots=0
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 23 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 8 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 4 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 70 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 82 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 102 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 112 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 150 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 144 shadow bytes
+BSP lighting: 4 mapped surfaces, 16x16 atlas, 72 shadow bytes
+BSP lighting: 12 mapped surfaces, 32x16 atlas, 398 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 16 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 76 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 3 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x16 atlas, 30 shadow bytes
+BSP lighting: 20 mapped surfaces, 32x32 atlas, 88 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 101 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 64 shadow bytes
+BSP lighting: 168 mapped surfaces, 128x64 atlas, 1118 shadow bytes
+MOUNT limit=2.4511
+HDTEX HPModels/Skins.skharryTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skharryTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skharryTex2 opaque 1024x512 DXT1
+HDTEX HPModels/Skins.skharryTex3 masked 512x512 DXT5
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+BOARDHD skBlackboard1Tex0_4 512x512
+BLACKBOARD Grandstaircase_hub/Blackboard3 variant=4 pos=(-212.22, 39.23, -49.02) size=(3.37, 2.18, 3.96) rot=(0.0, 213.1, 0.0) fwd=(-0.55, 0.00, -0.84) right=(-0.84, 0.00, 0.55)
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Map loading caption dots=1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance0 position=(-132.69, 44.81, -11.18) scale=0.95
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance1 position=(-137.16, 44.81, -11.18) scale=0.95
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance2 position=(-146.51, 38.31, -19.71) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance3 position=(-146.51, 38.31, -24.18) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance4 position=(-146.51, 31.81, -17.66) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance5 position=(-146.50, 31.81, -11.17) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance6 position=(-141.23, 25.30, -27.84) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance7 position=(-135.13, 25.30, -27.84) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance8 position=(-131.47, 18.80, -19.30) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+SCENE LAMP LampEntrance9 position=(-131.47, 18.80, -11.17) scale=0.9500001
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HProps/Skins.skCauldronSmallTex0 opaque 256x256 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HProps/Skins.skCauldronTeacherTex0 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+BOARDHD skBlackboard1Tex0_3 512x512
+BLACKBOARD Grandstaircase_hub/Blackboard2 variant=3 pos=(-151.50, 31.49, 10.35) size=(3.90, 2.18, 3.54) rot=(0.0, 232.2, 0.0) fwd=(-0.79, 0.00, -0.61) right=(-0.61, 0.00, 0.79)
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skronTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skronTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhermioneTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhermioneTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhermioneTex2 opaque 512x1024 DXT1
+HDTEX HPModels/Skins.skDracoTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skDracoTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skDracoTex2 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfDumbledoreTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfDumbledoreTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfDumbledoreTex2 opaque 512x1024 DXT1
+HDTEX HPModels/Skins.skProfDumbledoreTex3 masked 512x256 DXT5
+HDTEX HPModels/Skins.skhp2_genfemale1_0Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_0Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_0Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_0Tex1 opaque 1024x1024 DXT1
+Map loading caption dots=2
+HDTEX HPModels/Skins.skhp2_genfemale1_1Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skFredWeasleyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skFredWeasleyTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGeorgeWeasleyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGeorgeWeasleyTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_1Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_4Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_4Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_5Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_6Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_6Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_7Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_2Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_2Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_3Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genfemale1_3Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfSnapeTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfSnapeTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_0Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_0Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_0Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_0Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_1Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_1Tex1 opaque 1024x1024 DXT1
+Map loading caption dots=3
+HDTEX HPModels/Skins.skhp2_genmale1_4Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_4Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_5Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_6Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_6Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_7Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_2Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_2Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_3Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhp2_genmale1_3Tex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGinnyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGinnyTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGoyleTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGoyleTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHagridTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHagridTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skNHNickTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skNHNickTex1 opaque 512x1024 DXT1
+HDTEX HPModels/Skins.skNHNickTex2 opaque 512x512 DXT1
+HDTEX HPModels/Skins.skOliverWoodTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skOliverWoodTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skpeevesTex0 opaque 1024x512 DXT1
+HDTEX HPModels/Skins.skpeevesTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skpeevesTex2 opaque 256x1024 DXT1
+HDTEX HPModels/Skins.skProfLockhartTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfLockhartTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfMcGonagallTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfMcGonagallTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfMcGonagallTex2 masked 512x128 DXT5
+HDTEX HPModels/Skins.skProfMcGonagallTex3 masked 256x64 DXT5
+Map loading caption dots=0
+HDTEX HPModels/Skins.skbloodybaronTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skLuciousMalfoyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skLuciousMalfoyTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skmadamepomfreyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skmadamepomfreyTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skPercyTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skPercyTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfFlitwickTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skProfFlitwickTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skPigTex0 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skMrsNorrisTex0 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skwoodchestTex0 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+BOARDHD skBlackboard1Tex0_1 512x512
+BLACKBOARD Grandstaircase_hub/Blackboard0 variant=1 pos=(-206.89, 31.92, -7.37) size=(3.96, 2.18, 3.36) rot=(0.0, 302.9, 0.0) fwd=(-0.84, 0.00, 0.54) right=(0.54, 0.00, 0.84)
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+BOARDHD skBlackboard1Tex0_2 512x512
+BLACKBOARD Grandstaircase_hub/Blackboard1 variant=2 pos=(-206.71, 31.92, -16.91) size=(3.85, 2.18, 3.61) rot=(0.0, 229.8, 0.0) fwd=(-0.76, 0.00, -0.65) right=(-0.65, 0.00, 0.76)
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skironchestTex0 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skgargoyleTex0 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skmoaningmyrtleTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skmoaningmyrtleTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skmoaningmyrtleTex2 opaque 512x512 DXT1
+HDTEX HPModels/Skins.skmoaningmyrtleTex3 masked 512x512 DXT5
+HDTEX HPModels/Skins.skSortingHatTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryAsGoyleTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryAsGoyleTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryAsGoyleTex2 masked 512x512 DXT5
+HDTEX HPModels/Skins.skHarryFootTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryFootTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryHandTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryIsGoyleTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryIsGoyleTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryIsGoyleTex2 masked 512x512 DXT5
+Map loading caption dots=1
+HDTEX HPModels/Skins.skHarryToGoyleTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryToGoyleTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryToGoyleTex2 opaque 1024x512 DXT1
+HDTEX HPModels/Skins.skHarryToGoyleTex3 masked 512x512 DXT5
+HDTEX HPModels/Skins.skHarryToGoyleTex4 opaque 256x256 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skgnomeTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skgnomeTex1 opaque 128x128 DXT1
+HDTEX HPModels/Skins.skgnomeTex2 masked 1024x128 DXT5
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skbronzecauldronTex0 opaque 256x256 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skCrabbeTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skCrabbeTex1 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skhermioneCauldronTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhermioneCauldronTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skhermioneCauldronTex2 opaque 512x1024 DXT1
+HDTEX HPModels/Skins.skhermioneCauldronTex3 opaque 256x256 DXT1
+HDTEX HPModels/Skins.skhermioneCauldronTex4 opaque 256x256 DXT1
+HDTEX HPModels/Skins.skhermioneCauldronTex5 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skNHNickPetrifiedTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skNHNickPetrifiedTex1 opaque 512x1024 DXT1
+HDTEX HPModels/Skins.skNHNickPetrifiedTex2 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skHarryDiaryTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryDiaryTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skHarryDiaryTex2 opaque 1024x512 DXT1
+HDTEX HPModels/Skins.skHarryDiaryTex3 masked 512x512 DXT5
+HDTEX HPModels/Skins.skHarryDiaryTex4 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Map loading caption dots=2
+HALL physical fixtures=133 window samples=118
+HALL pane 0 center=(-220.74, 33.93, 47.89) normal=(0.71, 0.00, -0.71) marker=(-218.31, 33.93, 45.46) texture=B_lgwindow_GS flags=0 at=(-218.84, 32.51, 49.78)
+HALL pane 1 center=(-177.19, 39.50, -22.79) normal=(1.00, 0.00, 0.00) marker=(-174.21, 39.50, -22.79) texture=WinthreeQbot flags=80000 at=(-177.19, 39.01, -22.76)
+HALL pane 2 center=(-170.69, 39.50, -55.40) normal=(1.00, 0.00, 0.00) marker=(-167.71, 39.50, -55.40) texture=WinthreeQbot flags=80000 at=(-170.69, 39.01, -55.27)
+HALL pane 3 center=(-173.74, 50.88, -68.38) normal=(1.00, 0.00, 0.00) marker=(-170.17, 50.88, -68.38) texture=BotWind13_C flags=0 at=(-173.74, 49.17, -68.33)
+HALL pane 4 center=(-171.50, 53.22, -87.84) normal=(1.00, 0.00, 0.00) marker=(-167.60, 53.22, -87.84) texture=BotWind13_C flags=480000 at=(-171.50, 52.02, -87.83)
+HALL pane 5 center=(-209.26, 44.05, -54.46) normal=(0.00, 0.00, 1.00) marker=(-209.26, 44.05, -51.20) texture=Win12A_B flags=0 at=(-209.30, 45.52, -54.46)
+HALL pane 6 center=(-198.36, 44.05, -54.46) normal=(0.00, 0.00, 1.00) marker=(-198.36, 44.05, -51.19) texture=Win12A_B flags=0 at=(-198.32, 45.52, -54.46)
+HALL pane 7 center=(-124.17, 45.67, 23.16) normal=(0.00, 0.00, -1.00) marker=(-124.17, 45.67, 18.87) texture=BWindow_GS flags=180000 at=(-124.36, 46.33, 23.16)
+HALL pane 8 center=(-112.18, 45.67, 23.16) normal=(0.00, 0.00, -1.00) marker=(-112.18, 45.67, 18.86) texture=BWindow_GS flags=180000 at=(-112.17, 46.33, 23.16)
+HALL pane 9 center=(-206.77, 42.63, -3.46) normal=(0.50, 0.00, -0.86) marker=(-204.93, 42.63, -6.61) texture=TransWindow flags=80000 at=(-206.81, 46.44, -3.49)
+HALL pane 10 center=(-209.77, 33.93, 53.64) normal=(0.00, 0.00, -1.00) marker=(-209.77, 33.93, 50.24) texture=B_lgwindow_GS flags=0 at=(-209.70, 31.70, 53.64)
+HALL pane 11 center=(-198.70, 33.93, 47.92) normal=(-0.71, 0.00, -0.71) marker=(-200.89, 33.93, 45.73) texture=B_lgwindow_GS flags=0 at=(-201.02, 31.86, 50.24)
+HALL pane 12 center=(-169.88, 59.23, -99.96) normal=(1.00, 0.00, 0.00) marker=(-165.40, 59.23, -99.96) texture=BotWind13_C flags=400000 at=(-169.88, 58.72, -99.97)
+HALL pane 13 center=(-137.32, 58.51, -5.69) normal=(0.00, 0.00, -1.00) marker=(-139.12, 53.71, -10.69) texture=Win12A_B flags=80000 at=(-137.32, 58.51, -5.69)
+UIHD HP2_Menu/HP2beancounter 256x256
+UIHD HP2_Menu/HP2WiggentreeBark 256x256
+UIHD HP2_Menu/HP2FlobberwormMucus 256x256
+UIHD HP2_Menu/HP2Bicorn 256x256
+UIHD HP2_Menu/HP2boomslang 256x256
+UIHD HP2_Menu/HP2WiggenwellPotion 256x256
+UIHD HP2_Menu/HP2CardFolio 512x512
+UIHD HP2_Menu/HP2StarCounter 256x256
+Can not play a disabled audio source
+Map loading caption dots=3
+BSP lighting: 55 mapped surfaces, 64x32 atlas, 1497 shadow bytes
+BSP lighting: 55 mapped surfaces, 64x32 atlas, 1383 shadow bytes
+BSP lighting: 55 mapped surfaces, 64x32 atlas, 1007 shadow bytes
+BSP lighting: 55 mapped surfaces, 64x32 atlas, 1548 shadow bytes
+BSP lighting: 25 mapped surfaces, 32x32 atlas, 0 shadow bytes
+BSP lighting: 15 mapped surfaces, 32x32 atlas, 0 shadow bytes
+BSP lighting: 25 mapped surfaces, 32x32 atlas, 92 shadow bytes
+BSP lighting: 25 mapped surfaces, 32x32 atlas, 80 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 50 shadow bytes
+BSP lighting: 11 mapped surfaces, 16x32 atlas, 62 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x32 atlas, 102 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x32 atlas, 86 shadow bytes
+BSP lighting: 1 mapped surfaces, 16x8 atlas, 44 shadow bytes
+BSP lighting: 1 mapped surfaces, 16x8 atlas, 44 shadow bytes
+Map loading caption dots=0
+Peeves Peeves1 loaded in Annoyance mode
+SCENE FIRE FireHP2_bigtorch0 position=(-134.06, 26.16, -49.60)
+SCENE FIRE FireHP2_bigtorch1 position=(-142.29, 26.16, -49.57)
+LUMOSFIX BIND fixtures=133 missing=0 candle_template=candleflame51 attached_emitters=0 fireplace_fx=FireHP2_bigtorch1
+LUMOSFIX SOURCE LampEntrance0
+LUMOSFIX SOURCE LampEntrance1
+LUMOSFIX SOURCE LampEntrance2
+LUMOSFIX SOURCE LampEntrance3
+LUMOSFIX SOURCE LampEntrance4
+LUMOSFIX SOURCE LampEntrance5
+LUMOSFIX SOURCE LampEntrance6
+LUMOSFIX SOURCE LampEntrance7
+LUMOSFIX SOURCE LampEntrance8
+LUMOSFIX SOURCE LampEntrance9
+LUMOSFIX SOURCE FireHP2_bigtorch0
+LUMOSFIX SOURCE FireHP2_bigtorch1
+Spongify pads loaded: 9, destinations 9
+Map loading caption dots=1
+Ghost MoaningMyrtle0 (MoaningMyrtle) patrol PatrolPoint50: points=4 speed=40.0 clip=Fly
+Cauldron FX CauldronMixing0: Cauldron_Neutral
+Cauldron FX CauldronMixing3: Cauldron_Neutral
+Cauldron FX CauldronMixing4: Cauldron_Neutral
+Cauldron bubbling CauldronMixing0 played=True
+Cauldron bubbling CauldronMixing3 played=True
+Cauldron bubbling CauldronMixing4 played=True
+Diffindo obstacles loaded: 1
+MECH CMD wait 2 pos=(-121.09, 17.88, -9.60)
+MECH WAIT health=100 pos=(-121.09, 17.87, -9.60)
+MTRACE f=104 body=(-121.091, 17.874, -9.604) grounded=False mount=False model=(-121.091, 16.742, -9.604) root=(-121.091, 17.749, -9.667) motion=Idle feet=(-121.091, 17.874, -9.604)
+Peeves Peeves1 AnnoyanceTaunt pos=(-9.191, 7.162, -9.990)
+Map loading screen hidden
+Loaded campaign slot 6: Grandstaircase_hub.unr
+MTRACE f=105 body=(-121.091, 17.850, -9.604) grounded=False mount=False model=(-121.091, 16.718, -9.604) root=(-121.092, 17.725, -9.667) motion=Idle feet=(-121.091, 17.850, -9.604)
+HALL field (171, 76, 174) spacing=1.2075 daylight probes=1902611 bakeMs=974
+HALL flames revision=0 updateMs=18
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL shafts active=17
+HALL solar slices=14 openings=14
+HALL transport surfaces=83778 probes=558127 graphMs=190
+HALL lighting view=Preview camera visibleProbes=1705651 HDR=True
+MTRACE f=106 body=(-121.091, 17.810, -9.604) grounded=False mount=False model=(-121.091, 16.678, -9.604) root=(-121.093, 17.685, -9.667) motion=Idle feet=(-121.091, 17.810, -9.604)
+Scene check Grandstaircase_hub #1 start levelStart_GrandStairHub_GState100.int frame=106 time=4.11 state=GState100 playerCaptures=0
+Level-start cutscene levelStart_GrandStairHub_GState100.int
+Scene check Grandstaircase_hub #2 start SetNickUpForBeingPetrified.int frame=106 time=4.11 state=GState100 playerCaptures=0
+Level-start cutscene SetNickUpForBeingPetrified.int
+Scene levelStart_GrandStairHub_GState100.int waiting at line 5, cues 
+Scene check Grandstaircase_hub #2 finish SetNickUpForBeingPetrified.int frame=106 time=4.11 state=GState100 playerCaptures=0
+Music playing hogwarts_neutral_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+MTRACE f=107 body=(-121.091, 17.754, -9.604) grounded=False mount=False model=(-121.091, 16.622, -9.604) root=(-121.097, 17.629, -9.667) motion=Idle feet=(-121.091, 17.754, -9.604)
+MTRACE f=108 body=(-121.091, 17.682, -9.604) grounded=False mount=False model=(-121.091, 16.550, -9.604) root=(-121.100, 17.558, -9.667) motion=Idle feet=(-121.091, 17.682, -9.604)
+MTRACE f=109 body=(-121.091, 17.627, -9.604) grounded=False mount=False model=(-121.091, 16.495, -9.604) root=(-121.100, 17.502, -9.667) motion=Idle feet=(-121.091, 17.627, -9.604)
+MTRACE f=110 body=(-121.091, 17.583, -9.604) grounded=False mount=False model=(-121.091, 16.450, -9.604) root=(-121.100, 17.458, -9.667) motion=Idle feet=(-121.091, 17.583, -9.604)
+MTRACE f=111 body=(-121.091, 17.534, -9.604) grounded=False mount=False model=(-121.091, 16.402, -9.604) root=(-121.101, 17.409, -9.667) motion=Idle feet=(-121.091, 17.534, -9.604)
+MTRACE f=112 body=(-121.091, 17.427, -9.604) grounded=False mount=False model=(-121.091, 16.295, -9.604) root=(-121.101, 17.302, -9.667) motion=Idle feet=(-121.091, 17.427, -9.604)
+MTRACE f=113 body=(-121.091, 17.368, -9.604) grounded=False mount=False model=(-121.091, 16.236, -9.604) root=(-121.101, 17.243, -9.667) motion=Idle feet=(-121.091, 17.368, -9.604)
+MTRACE f=114 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.211, -9.604) root=(-121.101, 17.218, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=115 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.101, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=116 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.101, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=117 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=118 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=119 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=120 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=121 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=122 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=123 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=124 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=125 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=126 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=127 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+Pig Pig0 played Critters_sfx.Pig_snort08
+MTRACE f=128 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+MTRACE f=129 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=130 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=131 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=132 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=133 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=134 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=135 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=136 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=137 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=138 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=139 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=140 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=141 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=142 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=143 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=144 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.103, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=145 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=146 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=147 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=148 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+Scene check Grandstaircase_hub #1 finish levelStart_GrandStairHub_GState100.int frame=148 time=5.12 state=GState100 playerCaptures=0
+MTRACE f=149 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=150 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=151 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=152 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=153 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.102, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=154 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.101, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=155 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.101, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=156 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.101, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+MTRACE f=157 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.101, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=158 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.101, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=159 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.101, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=160 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.100, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=161 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.100, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=162 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.100, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=163 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.100, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=164 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.100, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=165 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.100, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=166 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.099, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=167 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.099, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=168 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.099, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=169 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.099, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=170 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.099, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=171 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.098, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=172 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.098, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=173 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.098, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=174 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.098, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=175 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.098, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=176 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.097, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=177 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.097, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=178 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.097, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=179 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.097, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=180 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.096, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=181 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.096, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=182 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.096, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=183 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.096, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MTRACE f=184 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.096, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MECH WAIT health=100 pos=(-121.09, 17.34, -9.60)
+MTRACE f=185 body=(-121.091, 17.343, -9.604) grounded=True mount=False model=(-121.091, 16.254, -9.604) root=(-121.095, 17.261, -9.667) motion=Idle feet=(-121.091, 17.343, -9.604)
+MECH CMD tp -100.6 42.6 6.8 pos=(-121.09, 17.34, -9.60)
+MECH CMD wait .8 pos=(-100.60, 42.60, 6.80)
+MTRACE f=187 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.220, 6.800) root=(-100.604, 43.227, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=188 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.604, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=189 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.604, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=190 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.603, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=191 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.603, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=192 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.603, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=193 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.603, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=194 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.603, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=195 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.602, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=196 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.602, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=197 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.602, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+MTRACE f=198 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.602, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=199 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.602, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=200 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.601, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=201 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.601, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=202 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.601, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=203 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.601, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=204 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.601, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=205 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.600, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=206 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.600, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=207 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.600, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=208 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.600, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=209 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.600, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=210 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.600, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=211 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.599, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=212 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.599, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=213 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.599, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=214 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.599, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=215 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.599, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+MTRACE f=216 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.598, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=217 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.598, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=218 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.598, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=219 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.598, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=220 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.597, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=221 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.597, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=222 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.597, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=223 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.597, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=224 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.597, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=225 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.596, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=226 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.596, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=227 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.596, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=228 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.596, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=229 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.595, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=230 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.595, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=231 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.595, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=232 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.595, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=233 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.594, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=234 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.594, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=235 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.594, 43.271, 6.737) motion=Idle feet=(-100.600, 43.352, 6.800)
+MECH CMD lookat -98.5 40 2 pos=(-100.60, 43.35, 6.80)
+MECH LOOKAT (-98.50, 40.00, 2.00) yaw=156.4 pitch=-42.2
+MECH CMD wait .2 pos=(-100.60, 43.35, 6.80)
+MTRACE f=237 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.631, 43.271, 6.855) motion=Idle feet=(-100.600, 43.352, 6.800)
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+MTRACE f=238 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.632, 43.271, 6.855) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=239 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.632, 43.271, 6.855) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=240 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.632, 43.271, 6.855) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=241 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.632, 43.271, 6.855) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=242 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.632, 43.271, 6.855) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=243 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.633, 43.271, 6.855) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=244 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.633, 43.271, 6.855) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=245 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.633, 43.271, 6.854) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=246 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.633, 43.271, 6.854) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=247 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.633, 43.271, 6.854) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=248 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.634, 43.271, 6.854) motion=Idle feet=(-100.600, 43.352, 6.800)
+MTRACE f=249 body=(-100.600, 43.352, 6.800) grounded=True mount=False model=(-100.600, 42.264, 6.800) root=(-100.634, 43.271, 6.854) motion=Idle feet=(-100.600, 43.352, 6.800)
+MECH CMD move 0 1 .25 pos=(-100.60, 43.35, 6.80)
+MECH MOVE start pos=(-100.600, 43.352, 6.800) axes=(0.00, 1.00)
+MTRACE f=250 body=(-100.597, 43.352, 6.793) grounded=True mount=False model=(-100.597, 42.264, 6.793) root=(-100.574, 43.183, 6.790) motion=run feet=(-100.597, 43.352, 6.793)
+MTRACE f=251 body=(-100.591, 43.352, 6.780) grounded=True mount=False model=(-100.591, 42.264, 6.780) root=(-100.569, 43.148, 6.776) motion=run feet=(-100.591, 43.352, 6.780)
+MTRACE f=252 body=(-100.583, 43.352, 6.760) grounded=True mount=False model=(-100.583, 42.264, 6.760) root=(-100.562, 43.113, 6.756) motion=run feet=(-100.583, 43.352, 6.760)
+MTRACE f=253 body=(-100.571, 43.352, 6.734) grounded=True mount=False model=(-100.571, 42.264, 6.734) root=(-100.553, 43.087, 6.728) motion=run feet=(-100.571, 43.352, 6.734)
+MTRACE f=254 body=(-100.557, 43.352, 6.701) grounded=True mount=False model=(-100.557, 42.264, 6.701) root=(-100.541, 43.063, 6.694) motion=run feet=(-100.557, 43.352, 6.701)
+MTRACE f=255 body=(-100.539, 43.352, 6.661) grounded=True mount=False model=(-100.539, 42.264, 6.661) root=(-100.527, 43.076, 6.653) motion=run feet=(-100.539, 43.352, 6.661)
+MTRACE f=256 body=(-100.519, 43.352, 6.615) grounded=True mount=False model=(-100.519, 42.264, 6.615) root=(-100.509, 43.118, 6.606) motion=run feet=(-100.519, 43.352, 6.615)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+MTRACE f=257 body=(-100.496, 43.352, 6.562) grounded=True mount=False model=(-100.496, 42.264, 6.562) root=(-100.490, 43.167, 6.551) motion=run feet=(-100.496, 43.352, 6.562)
+MTRACE f=258 body=(-100.470, 43.352, 6.502) grounded=True mount=False model=(-100.470, 42.264, 6.502) root=(-100.467, 43.229, 6.490) motion=run feet=(-100.470, 43.352, 6.502)
+MTRACE f=259 body=(-100.441, 43.352, 6.436) grounded=True mount=False model=(-100.441, 42.264, 6.436) root=(-100.442, 43.289, 6.422) motion=run feet=(-100.441, 43.352, 6.436)
+MTRACE f=260 body=(-100.409, 43.352, 6.364) grounded=True mount=False model=(-100.409, 42.264, 6.364) root=(-100.414, 43.325, 6.348) motion=run feet=(-100.409, 43.352, 6.364)
+MTRACE f=261 body=(-100.374, 43.352, 6.284) grounded=True mount=False model=(-100.374, 42.264, 6.284) root=(-100.382, 43.362, 6.267) motion=run feet=(-100.374, 43.352, 6.284)
+MTRACE f=262 body=(-100.339, 43.352, 6.203) grounded=True mount=False model=(-100.339, 42.264, 6.203) root=(-100.350, 43.363, 6.184) motion=run feet=(-100.339, 43.352, 6.203)
+MTRACE f=263 body=(-100.303, 43.352, 6.121) grounded=True mount=False model=(-100.303, 42.264, 6.121) root=(-100.318, 43.359, 6.101) motion=run feet=(-100.303, 43.352, 6.121)
+MTRACE f=264 body=(-100.267, 43.348, 6.039) grounded=True mount=False model=(-100.267, 42.260, 6.039) root=(-100.285, 43.339, 6.018) motion=run feet=(-100.267, 43.348, 6.039)
+MECH MOVE end pos=(-100.232, 43.327, 5.958)
+MTRACE f=265 body=(-100.232, 43.327, 5.958) grounded=True mount=False model=(-100.232, 41.836, 5.958) root=(-100.253, 42.894, 5.936) motion=run feet=(-100.232, 43.327, 5.958)
+MECH CMD shot early pos=(-100.23, 43.33, 5.96)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-p0vyrtno\early.png
+MECH CMD move 0 1 .65 pos=(-100.23, 43.33, 5.96)
+MECH MOVE start pos=(-100.232, 43.327, 5.958) axes=(0.00, 1.00)
+MTRACE f=267 body=(-100.196, 43.283, 5.877) grounded=True mount=False model=(-100.196, 41.814, 5.877) root=(-100.221, 42.817, 5.852) motion=run feet=(-100.196, 43.283, 5.877)
+MTRACE f=268 body=(-100.161, 43.206, 5.795) grounded=True mount=False model=(-100.161, 41.780, 5.795) root=(-100.187, 42.754, 5.770) motion=run feet=(-100.161, 43.206, 5.795)
+MTRACE f=269 body=(-100.125, 42.946, 5.714) grounded=True mount=False model=(-100.125, 41.598, 5.714) root=(-100.152, 42.544, 5.688) motion=run feet=(-100.125, 42.946, 5.714)
+MTRACE f=270 body=(-100.089, 42.946, 5.633) grounded=True mount=False model=(-100.089, 41.857, 5.633) root=(-100.117, 42.776, 5.607) motion=run feet=(-100.089, 42.946, 5.633)
+MTRACE f=271 body=(-100.054, 42.946, 5.551) grounded=True mount=False model=(-100.054, 41.857, 5.551) root=(-100.081, 42.737, 5.526) motion=run feet=(-100.054, 42.946, 5.551)
+MTRACE f=272 body=(-100.018, 42.945, 5.470) grounded=True mount=False model=(-100.018, 41.857, 5.470) root=(-100.045, 42.697, 5.444) motion=run feet=(-100.018, 42.945, 5.470)
+MTRACE f=273 body=(-99.982, 42.931, 5.388) grounded=True mount=False model=(-99.982, 41.437, 5.388) root=(-100.007, 42.253, 5.364) motion=run feet=(-99.982, 42.931, 5.388)
+MTRACE f=274 body=(-99.947, 42.895, 5.307) grounded=True mount=False model=(-99.947, 41.415, 5.307) root=(-99.969, 42.213, 5.283) motion=run feet=(-99.947, 42.895, 5.307)
+Peeves Peeves1 AnnoyanceLeave pos=(-9.191, 7.162, -9.990)
+MTRACE f=275 body=(-99.911, 42.829, 5.225) grounded=True mount=False model=(-99.911, 41.385, 5.225) root=(-99.931, 42.197, 5.203) motion=run feet=(-99.911, 42.829, 5.225)
+MTRACE f=276 body=(-99.875, 42.691, 5.144) grounded=True mount=False model=(-99.875, 41.313, 5.144) root=(-99.892, 42.167, 5.123) motion=run feet=(-99.875, 42.691, 5.144)
+MTRACE f=277 body=(-99.840, 42.540, 5.063) grounded=True mount=False model=(-99.840, 41.300, 5.063) root=(-99.853, 42.203, 5.043) motion=run feet=(-99.840, 42.540, 5.063)
+MTRACE f=278 body=(-99.804, 42.540, 4.981) grounded=True mount=False model=(-99.804, 41.451, 4.981) root=(-99.814, 42.416, 4.963) motion=run feet=(-99.804, 42.540, 4.981)
+MTRACE f=279 body=(-99.769, 42.539, 4.899) grounded=True mount=False model=(-99.769, 41.450, 4.899) root=(-99.775, 42.475, 4.883) motion=run feet=(-99.769, 42.539, 4.899)
+MTRACE f=280 body=(-99.733, 42.523, 4.818) grounded=True mount=False model=(-99.733, 41.029, 4.818) root=(-99.735, 42.091, 4.804) motion=run feet=(-99.733, 42.523, 4.818)
+MTRACE f=281 body=(-99.697, 42.484, 4.737) grounded=True mount=False model=(-99.697, 41.006, 4.737) root=(-99.696, 42.104, 4.724) motion=run feet=(-99.697, 42.484, 4.737)
+MTRACE f=282 body=(-99.662, 42.412, 4.655) grounded=True mount=False model=(-99.662, 40.972, 4.655) root=(-99.657, 42.071, 4.644) motion=run feet=(-99.662, 42.412, 4.655)
+MTRACE f=283 body=(-99.626, 42.243, 4.574) grounded=True mount=False model=(-99.626, 40.876, 4.574) root=(-99.617, 41.971, 4.564) motion=run feet=(-99.626, 42.243, 4.574)
+MTRACE f=284 body=(-99.590, 42.133, 4.492) grounded=True mount=False model=(-99.590, 40.935, 4.492) root=(-99.578, 42.015, 4.484) motion=run feet=(-99.590, 42.133, 4.492)
+MTRACE f=285 body=(-99.555, 42.133, 4.411) grounded=True mount=False model=(-99.555, 41.045, 4.411) root=(-99.540, 42.103, 4.404) motion=run feet=(-99.555, 42.133, 4.411)
+MTRACE f=286 body=(-99.519, 42.129, 4.329) grounded=True mount=False model=(-99.519, 41.041, 4.329) root=(-99.501, 42.074, 4.324) motion=run feet=(-99.519, 42.129, 4.329)
+MTRACE f=287 body=(-99.483, 42.106, 4.248) grounded=True mount=False model=(-99.483, 40.615, 4.248) root=(-99.464, 41.618, 4.243) motion=run feet=(-99.483, 42.106, 4.248)
+MTRACE f=288 body=(-99.448, 42.056, 4.167) grounded=True mount=False model=(-99.448, 40.588, 4.167) root=(-99.426, 41.563, 4.162) motion=run feet=(-99.448, 42.056, 4.167)
+MTRACE f=289 body=(-99.412, 41.962, 4.085) grounded=True mount=False model=(-99.412, 40.544, 4.085) root=(-99.390, 41.491, 4.081) motion=run feet=(-99.412, 41.962, 4.085)
+MTRACE f=290 body=(-99.377, 41.727, 4.004) grounded=True mount=False model=(-99.377, 40.403, 4.004) root=(-99.353, 41.322, 4.000) motion=run feet=(-99.377, 41.727, 4.004)
+MTRACE f=291 body=(-99.341, 41.727, 3.922) grounded=True mount=False model=(-99.341, 40.638, 3.922) root=(-99.318, 41.518, 3.918) motion=run feet=(-99.341, 41.727, 3.922)
+MTRACE f=292 body=(-99.305, 41.727, 3.841) grounded=True mount=False model=(-99.305, 40.638, 3.841) root=(-99.284, 41.479, 3.837) motion=run feet=(-99.305, 41.727, 3.841)
+MTRACE f=293 body=(-99.270, 41.715, 3.759) grounded=True mount=False model=(-99.270, 40.220, 3.759) root=(-99.250, 41.036, 3.754) motion=run feet=(-99.270, 41.715, 3.759)
+MTRACE f=294 body=(-99.234, 41.679, 3.678) grounded=True mount=False model=(-99.234, 40.196, 3.678) root=(-99.216, 40.994, 3.672) motion=run feet=(-99.234, 41.679, 3.678)
+MTRACE f=295 body=(-99.198, 41.611, 3.596) grounded=True mount=False model=(-99.198, 40.164, 3.596) root=(-99.183, 40.976, 3.589) motion=run feet=(-99.198, 41.611, 3.596)
+MTRACE f=296 body=(-99.163, 41.464, 3.515) grounded=True mount=False model=(-99.163, 40.085, 3.515) root=(-99.151, 40.939, 3.507) motion=run feet=(-99.163, 41.464, 3.515)
+MTRACE f=297 body=(-99.127, 41.320, 3.433) grounded=True mount=False model=(-99.127, 40.089, 3.433) root=(-99.118, 40.992, 3.424) motion=run feet=(-99.127, 41.320, 3.433)
+MTRACE f=298 body=(-99.092, 41.320, 3.352) grounded=True mount=False model=(-99.092, 40.232, 3.352) root=(-99.086, 41.197, 3.341) motion=run feet=(-99.092, 41.320, 3.352)
+MTRACE f=299 body=(-99.056, 41.317, 3.271) grounded=True mount=False model=(-99.056, 40.228, 3.271) root=(-99.054, 41.253, 3.258) motion=run feet=(-99.056, 41.317, 3.271)
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+MTRACE f=300 body=(-99.020, 41.294, 3.189) grounded=True mount=False model=(-99.020, 39.802, 3.189) root=(-99.023, 40.864, 3.174) motion=run feet=(-99.020, 41.294, 3.189)
+MTRACE f=301 body=(-98.985, 41.244, 3.108) grounded=True mount=False model=(-98.985, 39.776, 3.108) root=(-98.991, 40.874, 3.091) motion=run feet=(-98.985, 41.244, 3.108)
+MTRACE f=302 body=(-98.949, 41.151, 3.026) grounded=True mount=False model=(-98.949, 39.732, 3.026) root=(-98.959, 40.831, 3.008) motion=run feet=(-98.949, 41.151, 3.026)
+MTRACE f=303 body=(-98.913, 40.914, 2.945) grounded=True mount=False model=(-98.913, 39.589, 2.945) root=(-98.927, 40.684, 2.925) motion=run feet=(-98.913, 40.914, 2.945)
+MTRACE f=304 body=(-98.878, 40.914, 2.863) grounded=True mount=False model=(-98.878, 39.825, 2.863) root=(-98.895, 40.905, 2.842) motion=run feet=(-98.878, 40.914, 2.863)
+MTRACE f=305 body=(-98.842, 40.914, 2.782) grounded=True mount=False model=(-98.842, 39.825, 2.782) root=(-98.862, 40.884, 2.760) motion=run feet=(-98.842, 40.914, 2.782)
+MECH MOVE end pos=(-98.806, 40.904, 2.700)
+MTRACE f=306 body=(-98.806, 40.904, 2.700) grounded=True mount=False model=(-98.806, 39.816, 2.700) root=(-98.829, 40.849, 2.677) motion=run feet=(-98.806, 40.904, 2.700)
+MECH CMD shot late pos=(-98.81, 40.90, 2.70)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-p0vyrtno\late.png
+MECH CMD move 0 1 .1 pos=(-98.81, 40.90, 2.70)
+MECH MOVE start pos=(-98.806, 40.904, 2.700) axes=(0.00, 1.00)
+MTRACE f=308 body=(-98.771, 40.873, 2.619) grounded=True mount=False model=(-98.771, 39.387, 2.619) root=(-98.797, 40.362, 2.594) motion=run feet=(-98.771, 40.873, 2.619)
+MTRACE f=309 body=(-98.735, 40.811, 2.538) grounded=True mount=False model=(-98.735, 39.358, 2.538) root=(-98.763, 40.304, 2.512) motion=run feet=(-98.735, 40.811, 2.538)
+MTRACE f=310 body=(-98.700, 40.688, 2.456) grounded=True mount=False model=(-98.700, 39.296, 2.456) root=(-98.728, 40.215, 2.430) motion=run feet=(-98.700, 40.688, 2.456)
+MTRACE f=311 body=(-98.664, 40.508, 2.375) grounded=True mount=False model=(-98.664, 39.239, 2.375) root=(-98.691, 40.118, 2.349) motion=run feet=(-98.664, 40.508, 2.375)
+MTRACE f=312 body=(-98.628, 40.508, 2.293) grounded=True mount=False model=(-98.628, 39.419, 2.293) root=(-98.655, 40.260, 2.268) motion=run feet=(-98.628, 40.508, 2.293)
+MTRACE f=313 body=(-98.593, 40.507, 2.212) grounded=True mount=False model=(-98.593, 39.419, 2.212) root=(-98.618, 40.236, 2.187) motion=run feet=(-98.593, 40.507, 2.212)
+MTRACE f=314 body=(-98.557, 40.495, 2.130) grounded=True mount=False model=(-98.557, 39.000, 2.130) root=(-98.581, 39.798, 2.106) motion=run feet=(-98.557, 40.495, 2.130)
+MECH MOVE end pos=(-98.521, 40.461, 2.049)
+MTRACE f=315 body=(-98.521, 40.461, 2.049) grounded=True mount=False model=(-98.521, 38.979, 2.049) root=(-98.544, 39.791, 2.026) motion=run feet=(-98.521, 40.461, 2.049)
+MECH CMD wait .4 pos=(-98.52, 40.46, 2.05)
+MECH WAIT health=100 pos=(-98.49, 40.40, 1.97)
+MTRACE f=316 body=(-98.489, 40.403, 1.974) grounded=True mount=False model=(-98.489, 38.955, 1.974) root=(-98.509, 39.810, 1.952) motion=Idle feet=(-98.489, 40.403, 1.974)
+MTRACE f=317 body=(-98.459, 40.311, 1.906) grounded=True mount=False model=(-98.459, 38.920, 1.906) root=(-98.479, 39.785, 1.889) motion=Idle feet=(-98.459, 40.311, 1.906)
+MTRACE f=318 body=(-98.432, 40.101, 1.844) grounded=True mount=False model=(-98.432, 38.803, 1.844) root=(-98.453, 39.677, 1.833) motion=Idle feet=(-98.432, 40.101, 1.844)
+MTRACE f=319 body=(-98.408, 40.101, 1.789) grounded=True mount=False model=(-98.408, 39.013, 1.789) root=(-98.429, 39.897, 1.783) motion=Idle feet=(-98.408, 40.101, 1.789)
+MTRACE f=320 body=(-98.387, 40.101, 1.741) grounded=True mount=False model=(-98.387, 39.013, 1.741) root=(-98.408, 39.908, 1.740) motion=Idle feet=(-98.387, 40.101, 1.741)
+MTRACE f=321 body=(-98.368, 40.101, 1.699) grounded=True mount=False model=(-98.368, 39.013, 1.699) root=(-98.390, 39.918, 1.704) motion=Idle feet=(-98.368, 40.101, 1.699)
+MTRACE f=322 body=(-98.353, 40.101, 1.664) grounded=True mount=False model=(-98.353, 39.013, 1.664) root=(-98.375, 39.928, 1.674) motion=Idle feet=(-98.353, 40.101, 1.664)
+MTRACE f=323 body=(-98.341, 40.101, 1.636) grounded=True mount=False model=(-98.341, 39.013, 1.636) root=(-98.363, 39.938, 1.651) motion=Idle feet=(-98.341, 40.101, 1.636)
+MTRACE f=324 body=(-98.331, 40.101, 1.614) grounded=True mount=False model=(-98.331, 39.012, 1.614) root=(-98.354, 39.948, 1.634) motion=Idle feet=(-98.331, 40.101, 1.614)
+MTRACE f=325 body=(-98.324, 40.099, 1.599) grounded=True mount=False model=(-98.324, 38.605, 1.599) root=(-98.348, 39.551, 1.624) motion=Idle feet=(-98.324, 40.099, 1.599)
+MTRACE f=326 body=(-98.321, 40.099, 1.590) grounded=True mount=False model=(-98.321, 38.605, 1.590) root=(-98.344, 39.561, 1.621) motion=Idle feet=(-98.321, 40.099, 1.590)
+MTRACE f=327 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.344, 39.572, 1.624) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=328 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.344, 39.583, 1.630) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=329 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.344, 39.593, 1.635) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=330 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.345, 39.603, 1.640) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=331 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.345, 39.613, 1.646) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=332 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.345, 39.613, 1.646) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=333 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.345, 39.613, 1.646) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=334 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.345, 39.613, 1.646) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=335 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.344, 39.613, 1.646) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=336 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.344, 39.613, 1.646) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=337 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.344, 39.613, 1.646) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=338 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.344, 39.613, 1.646) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=339 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.344, 39.613, 1.646) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=340 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.344, 39.613, 1.646) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=341 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.344, 39.613, 1.646) motion=Idle feet=(-98.320, 40.098, 1.588)
+MECH CMD wait .25 pos=(-98.32, 40.10, 1.59)
+MTRACE f=342 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.343, 39.613, 1.646) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=343 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.343, 39.613, 1.647) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=344 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.343, 39.613, 1.647) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=345 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.343, 39.613, 1.647) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=346 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.343, 39.613, 1.647) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=347 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.342, 39.613, 1.647) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=348 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.342, 39.613, 1.647) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=349 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.342, 39.613, 1.647) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=350 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.342, 39.613, 1.647) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=351 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.342, 39.613, 1.647) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=352 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.341, 39.613, 1.647) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=353 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.341, 39.613, 1.647) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=354 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.341, 39.613, 1.647) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=355 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.341, 39.613, 1.648) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=356 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.341, 39.613, 1.648) motion=Idle feet=(-98.320, 40.098, 1.588)
+MTRACE f=357 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.341, 39.613, 1.648) motion=Idle feet=(-98.320, 40.098, 1.588)
+MECH CMD stop pos=(-98.32, 40.10, 1.59)
+MTRACE f=358 body=(-98.320, 40.098, 1.588) grounded=True mount=False model=(-98.320, 38.606, 1.588) root=(-98.340, 39.613, 1.648) motion=Idle feet=(-98.320, 40.098, 1.588)
+HALL shafts restored=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

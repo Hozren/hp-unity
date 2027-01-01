@@ -1,0 +1,49 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-002226\config --studio-lighting -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-002226\studio\player.log
+)
+Scene 02020GoToDADA.int waiting at line 21, cues 
+DRV CMD shot northGloss pos=(-21.26, -7.00, -11.61)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-studio\northGloss.png
+DRV CMD hallcheck 9 pos=(-21.29, -7.00, -11.59)
+DRV CMD waitr .2 pos=(-21.32, -7.00, -11.56)
+Mover Mover38 (CloseDungeon) reached key 0 at (-29.26, -8.13, -30.07)
+Mover Mover39 (CloseDungeon) reached key 0 at (-26.01, -8.13, -29.26)
+DRV CMD shot northReflection pos=(-21.66, -7.00, -11.25)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-studio\northReflection.png
+DRV CMD hallcheck 0 pos=(-21.69, -7.00, -11.23)
+Scene 02020GoToDADA.int waiting at line 22, cues 
+DRV CMD hallview -19 -6.2 -15.6 -19 -6.55 -13 46 pos=(-21.72, -7.00, -11.21)
+DRV CAM pos=(-19.00, -6.20, -15.60) target=(-19.00, -6.55, -13.00) fov=46
+DRV CMD waitr .35 pos=(-21.77, -7.00, -11.16)
+DRV CMD shot south pos=(-22.34, -7.00, -10.66)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-studio\south.png
+DRV CMD hallcheck 1 pos=(-22.36, -7.00, -10.64)
+DRV CMD waitr .2 pos=(-22.39, -7.00, -10.61)
+Scene 02020GoToDADA.int waiting at line 24, cues HarryDone1
+DRV CMD shot southGloss pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-studio\southGloss.png
+DRV CMD hallcheck 9 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .2 pos=(-48.95, -0.50, 12.85)
+Scene 02020GoToDADA.int waiting at line 29, cues HarryDone1,RonDone1
+DRV CMD shot southReflection pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-studio\southReflection.png
+DRV CMD hallcheck 0 pos=(-48.95, -0.50, 12.85)
+DRV CMD tp -23 -6.6 -16 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .6 pos=(-23.00, -6.60, -16.00)
+Scene 02020GoToDADA.int waiting at line 31, cues HarryDone1,RonDone1
+DRV CMD shot empty pos=(-23.00, -6.60, -16.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-studio\empty.png
+DRV CMD hallcheck 9 pos=(-23.00, -6.60, -16.00)
+DRV CMD waitr .25 pos=(-23.00, -6.60, -16.00)
+DRV CMD shot emptyReflection pos=(-23.00, -6.60, -16.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-studio\emptyReflection.png
+DRV CMD waitr .25 pos=(-23.00, -6.60, -16.00)
+Scene 02020GoToDADA.int waiting at line 32, cues HarryDone1,RonDone1
+DRV CMD stop pos=(-23.00, -6.60, -16.00)
+HALL shafts restored=8
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-002226\studio

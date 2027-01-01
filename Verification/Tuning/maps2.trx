@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d49daae3-6c70-445f-a314-fae35ff51d54" name="Hozren@HOZREN-DESKTOP 2026-12-31 16:38:41" runUser="HOZREN-DESKTOP\Hozren" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-31T16:38:41.0468680+01:00" queuing="2026-12-31T16:38:41.0468683+01:00" start="2026-12-31T16:38:39.3879016+01:00" finish="2026-12-31T16:38:41.0503737+01:00" />
+  <TestSettings name="default" id="5970a3ee-13d9-42a5-83bd-43cca29117f5">
+    <Deployment runDeploymentRoot="Hozren_HOZREN-DESKTOP_2026-12-31_16_38_41" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="9636be19-88ce-4187-9966-0769ac681ee5" testId="52f5fb2c-1aff-8a0e-03da-7bffe73a5681" testName="ReturnTrip(&quot;Grandstaircase&quot;)" computerName="HOZREN-DESKTOP" duration="00:00:00.0170520" startTime="2026-12-31T16:38:40.9493486+01:00" endTime="2026-12-31T16:38:40.9664004+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9636be19-88ce-4187-9966-0769ac681ee5">
+      <Output>
+        <StdOut>FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF&#xD;
+Grandstaircase zones=23 nodes=9179</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="699f2478-f39c-4561-92d5-6ded0b2461fe" testId="d7859a47-05d0-2f4b-da70-ed25fed8158c" testName="RoundTripCampaign" computerName="HOZREN-DESKTOP" duration="00:00:01.1711290" startTime="2026-12-31T16:38:39.7290337+01:00" endTime="2026-12-31T16:38:40.9001329+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="699f2478-f39c-4561-92d5-6ded0b2461fe">
+      <Output>
+        <StdOut>Maps: 42</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f0a9af56-e97e-4bc0-8a20-3d6be0d42a45" testId="2d229178-5ca4-4c05-e20f-07899bd1b256" testName="ReturnTrip(&quot;Entryhall&quot;)" computerName="HOZREN-DESKTOP" duration="00:00:00.0132490" startTime="2026-12-31T16:38:40.9664400+01:00" endTime="2026-12-31T16:38:40.9796881+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f0a9af56-e97e-4bc0-8a20-3d6be0d42a45">
+      <Output>
+        <StdOut>FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF&#xD;
+Entryhall zones=15 nodes=12242</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6374de04-67ff-407a-aecf-602fa4e267e8" testId="09d38b41-67e1-576b-851d-77d32babd7dd" testName="RefreshOnChange" computerName="HOZREN-DESKTOP" duration="00:00:00.0116290" startTime="2026-12-31T16:38:40.9375976+01:00" endTime="2026-12-31T16:38:40.9492261+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6374de04-67ff-407a-aecf-602fa4e267e8" />
+    <UnitTestResult executionId="33acff3d-8231-417d-bfca-c58c7493a165" testId="303a97fa-3386-7d1e-9485-dc0bb166d4b1" testName="PrepareOnWorkerAndEvictLeastRecentlyUsed" computerName="HOZREN-DESKTOP" duration="00:00:00.0351780" startTime="2026-12-31T16:38:40.9023790+01:00" endTime="2026-12-31T16:38:40.9375558+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="33acff3d-8231-417d-bfca-c58c7493a165" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PrepareOnWorkerAndEvictLeastRecentlyUsed" storage="d:\repos\hp_claude\hp2_campaign\tests\performance\bin\debug\net9.0\performance.tests.dll" id="303a97fa-3386-7d1e-9485-dc0bb166d4b1">
+      <Execution id="33acff3d-8231-417d-bfca-c58c7493a165" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\Performance\bin\Debug\net9.0\Performance.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="MapCache" name="PrepareOnWorkerAndEvictLeastRecentlyUsed" />
+    </UnitTest>
+    <UnitTest name="ReturnTrip(&quot;Grandstaircase&quot;)" storage="d:\repos\hp_claude\hp2_campaign\tests\performance\bin\debug\net9.0\performance.tests.dll" id="52f5fb2c-1aff-8a0e-03da-7bffe73a5681">
+      <Execution id="9636be19-88ce-4187-9966-0769ac681ee5" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\Performance\bin\Debug\net9.0\Performance.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="MapCache" name="ReturnTrip(&quot;Grandstaircase&quot;)" />
+    </UnitTest>
+    <UnitTest name="RoundTripCampaign" storage="d:\repos\hp_claude\hp2_campaign\tests\performance\bin\debug\net9.0\performance.tests.dll" id="d7859a47-05d0-2f4b-da70-ed25fed8158c">
+      <Execution id="699f2478-f39c-4561-92d5-6ded0b2461fe" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\Performance\bin\Debug\net9.0\Performance.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="CompiledMaps" name="RoundTripCampaign" />
+    </UnitTest>
+    <UnitTest name="RefreshOnChange" storage="d:\repos\hp_claude\hp2_campaign\tests\performance\bin\debug\net9.0\performance.tests.dll" id="09d38b41-67e1-576b-851d-77d32babd7dd">
+      <Execution id="6374de04-67ff-407a-aecf-602fa4e267e8" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\Performance\bin\Debug\net9.0\Performance.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="MapCache" name="RefreshOnChange" />
+    </UnitTest>
+    <UnitTest name="ReturnTrip(&quot;Entryhall&quot;)" storage="d:\repos\hp_claude\hp2_campaign\tests\performance\bin\debug\net9.0\performance.tests.dll" id="2d229178-5ca4-4c05-e20f-07899bd1b256">
+      <Execution id="f0a9af56-e97e-4bc0-8a20-3d6be0d42a45" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\Performance\bin\Debug\net9.0\Performance.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="MapCache" name="ReturnTrip(&quot;Entryhall&quot;)" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="52f5fb2c-1aff-8a0e-03da-7bffe73a5681" executionId="9636be19-88ce-4187-9966-0769ac681ee5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d7859a47-05d0-2f4b-da70-ed25fed8158c" executionId="699f2478-f39c-4561-92d5-6ded0b2461fe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2d229178-5ca4-4c05-e20f-07899bd1b256" executionId="f0a9af56-e97e-4bc0-8a20-3d6be0d42a45" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="09d38b41-67e1-576b-851d-77d32babd7dd" executionId="6374de04-67ff-407a-aecf-602fa4e267e8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="303a97fa-3386-7d1e-9485-dc0bb166d4b1" executionId="33acff3d-8231-417d-bfca-c58c7493a165" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="5" executed="5" passed="5" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 6.3.0.0: Test execution started&#xD;
+Running all tests in D:\repos\hp_claude\hp2_campaign\tests\Performance\bin\Debug\net9.0\Performance.Tests.dll&#xD;
+   NUnit3TestExecutor discovered 5 of 5 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+Maps: 42&#xD;
+&#xD;
+FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF&#xD;
+Grandstaircase zones=23 nodes=9179&#xD;
+&#xD;
+FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF&#xD;
+Entryhall zones=15 nodes=12242&#xD;
+&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,53 @@
+﻿<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Гарри · Сравнение V15</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121416;color:#e7e1d8;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1460px;margin:auto;padding:3vw}h1{font:normal clamp(30px,4vw,56px) Georgia;margin:10px 0}
+small{color:#d3ac72;letter-spacing:2px}p{color:#bdbab6;max-width:75ch}nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+button{background:#22272b;color:inherit;border:1px solid #42484c;border-radius:5px;padding:9px 15px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#ddc090;color:#151515}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}figure{margin:0}img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:5px}figcaption{font-size:18px;margin:10px 0}figure:last-child figcaption{color:#e9c486}
+@media(max-width:720px){section{grid-template-columns:1fr}main{padding:16px}img{max-height:75vh}}
+</style>
+<main><small>HP2 CAMPAIGN　 /　 HARRY STUDIO</small>
+<h1>Гарри Поттер · V15</h1>
+<p>Вестибюль Хогвартса. Три модели в игровом рендере Unity при одинаковом положении камеры. Нажми на кадр, чтобы открыть его целиком.</p>
+<nav></nav><section></section><p id="note"></p>
+<p>Классическая модель запущена с параметром -classicHarry. V14 снята в сборке 16:12:07, V15 в 16:36:16. Поза и освещение могут немного отличаться между запусками.</p></main>
+<dialog style="background:#121416;border:0;padding:0;cursor:zoom-out"><img alt="" style="width:auto;max-width:92vw;max-height:90vh;aspect-ratio:auto;object-fit:contain"></dialog>
+<script>
+const full=document.querySelector('dialog');
+full.onclick=()=>full.close();
+const versions=[['Классическая модель','163403'],['V14','161244'],['V15 · на проверку','163701']];
+const shots=[
+['Лицо','optics','Сравни форму радужек и верхнего века. В V15 исправлено повторное поднятие век при анимации.'],
+['В полный рост','portrait','На свитере снова видна крупная вязка со старого атласа. Проверь размер герба и посадку рукавов.'],
+['Затылок','crown','Обрати внимание на контур прядей за ушами и по нижнему краю.'],
+['Мантия','drape','Оцени складки рукавов и читаемость ткани со спины.'],
+['Слева','north','Боковой ракурс в игровом свете.'],
+['Справа','south','Противоположный ракурс.']];
+const nav=document.querySelector('nav'),row=document.querySelector('section');
+for(const [label,file,note] of shots){
+ const btn=document.createElement('button');btn.textContent=label;nav.append(btn);
+ btn.onclick=()=>{
+  for(const b of nav.children)b.setAttribute('aria-pressed',String(b===btn));
+  row.replaceChildren();
+  for(const [name,time] of versions){
+   const base='light-1231-'+time;
+   const path='../../LightingTrial/'+base+'/'+base+'-studio/'+file+'.png';
+   const figure=document.createElement('figure');
+   figure.innerHTML='<a href="'+path+'"><img alt="'+name+' · '+label+'" src="'+path+'"></a><figcaption>'+name+'</figcaption>';
+   figure.querySelector('a').onclick=event=>{
+    event.preventDefault();
+    full.firstChild.src=path;
+    full.firstChild.alt=name+' · '+label;
+    full.showModal();
+   };
+   row.append(figure);
+  }
+  document.getElementById('note').textContent=note;
+ };
+}
+nav.firstChild.click();
+</script></html>

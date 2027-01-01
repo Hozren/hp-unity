@@ -1,0 +1,26 @@
+waitr 1
+shot game
+hallview 15.85 18.64 -42.27 18.85 18.54 -38.27 78
+waitr .25
+shot classic
+debug
+waitr .3
+shot panel
+debuglight
+waitr .25
+shot checked
+debug
+waitr .25
+shot trial
+hallcheck 12
+waitr .3
+shot sky
+hallcheck 0
+debug
+waitr .25
+debuglight
+debug
+waitr .25
+shot restored
+waitr .4
+stop

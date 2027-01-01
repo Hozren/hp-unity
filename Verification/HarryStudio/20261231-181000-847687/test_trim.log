@@ -1,0 +1,32 @@
+test_width (__main__.Trim.test_width) ... 
+  test_width (__main__.Trim.test_width) (band='hem') ... FAIL
+
+======================================================================
+FAIL: test_width (__main__.Trim.test_width) (band='hem')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\HarryStudio\test_trim.py", line 55, in test_width
+    self.assertLess(max(abs(v-cuff) for v in w),.002)
+AssertionError: 0.0062753992559151615 not less than 0.002
+
+----------------------------------------------------------------------
+Ran 1 test in 0.071s
+
+FAILED (failures=1)
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+Read blend: "D:\repos\hp_claude\hp2_campaign\Art\HarryStudio\Harry_HD_v16.blend"
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\HarryStudio\test_trim.py", line 58, in <module>
+    if not r.result.wasSuccessful():raise RuntimeError('trim width failed')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: trim width failed
+Cuff mm 33.74047914870985
+Widths left [33.8, 32.7, 33.0, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.4, 33.3, 33.3]
+Widths right [33.8, 32.7, 33.0, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.4, 33.3, 33.3]
+Widths hem [33.3, 33.3, 33.4, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.4, 33.4, 33.5, 33.7, 33.7, 33.7, 34.0, 34.7, 34.6, 32.7, 33.7, 34.0, 33.4, 32.5, 32.2, 34.4, 31.8, 33.5, 33.3, 34.6, 34.2, 32.4, 32.2, 33.6, 34.2, 27.5, 33.2, 34.6, 34.5, 34.0, 33.6, 33.4, 33.5, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.4, 33.3, 33.3]
+Widths up [33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.4, 33.2, 33.4, 33.3, 33.1, 33.5, 33.3, 33.3, 33.3, 33.5, 33.1, 33.3, 33.4, 33.2, 33.4, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3]
+Widths down [33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.3, 33.4, 33.4, 33.4, 33.3, 33.3, 33.3, 33.3, 33.3, 33.4, 33.5, 33.5, 33.4, 33.4, 33.3, 33.4, 33.4, 33.4, 33.4, 33.4, 33.4, 33.4, 33.4, 33.4]
+
+Error: script failed, file: 'D:\repos\hp_claude\hp2_campaign\tests\HarryStudio\test_trim.py', exiting.
+
+Blender quit

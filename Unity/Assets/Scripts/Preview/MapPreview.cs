@@ -15,6 +15,8 @@ namespace Hp2.Preview
     public sealed class MapPreview : MonoBehaviour, Hp2.Player.IMapCheckpoint
     {
         private MapSceneContents current;
+        internal (int found, int total) SecretProgress =>
+            current && current.TryGetComponent<MapSecretMarkers>(out var secrets) ? secrets.Progress : (0, 0);
         private bool playCampaign;
         private CutsceneDirector director;
         private SpellInteraction spells;
@@ -142,66 +144,66 @@ namespace Hp2.Preview
                 string stateAtLoad = State.Current;
                 yield return scene.Build(package, stateAtLoad, previousLevel, selectedStart);
                 MapLoadingScreen.SetProgress(.68f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 if (playCampaign) MapSavePoints.Install(package, this, scene, scene.Bsp, stateAtLoad);
                 MapLoadingScreen.SetProgress(.69f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 var nextCounters = new MapEventCounters(package, stateAtLoad);
                 var nextDispatchers = MapDispatchers.Install(package,next.transform,stateAtLoad,SendTrigger);
                 var exits = MapTransitions.Read(package, stateAtLoad);
                 var touchRelays = MapTransitions.ReadRelays(package, stateAtLoad);
                 var nextSpellBookBypasses = MapTransitions.ReadSpellBookBypasses(package, stateAtLoad);
                 MapLoadingScreen.SetProgress(.70f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 var snakeTraps = SnakeHeadFireTraps.Install(package, next.transform, scene.Player, stateAtLoad);
                 MapLoadingScreen.SetProgress(.71f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 var nextParticles = MapParticleEffects.Install(package, next.transform, State.Current, snakeTraps?.ConsumedMarkers);
                 MapLoadingScreen.SetProgress(.73f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 var nextSounds = MapSoundEffects.Install(package, next.transform, State.Current);
                 MapLoadingScreen.SetProgress(.75f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 MapSecretMarkers.Install(package, next.transform, stateAtLoad, scene.Player, nextSounds);
                 MapDestructionFeedback.Install(package, next.transform, stateAtLoad, nextParticles, nextSounds);
                 snakeTraps?.Bind(nextParticles, nextSounds);
                 MapLoadingScreen.SetProgress(.77f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 var nextTransformation = HarryTransformation.Install(package, next.transform, State, nextParticles);
                 var nextElevators = MapElevators.Install(package, next.transform, stateAtLoad, SendTrigger);
                 var nextAttachments = MapMoverAttachments.Prepare(package, next.transform);
                 PicturePuzzleTriggers.Install(package,next.transform,stateAtLoad,nextElevators,SendTrigger);
                 MapLoadingScreen.SetProgress(.78f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 var nextMusic = MapMusic.Install(package, next.transform, tag => SendTrigger(tag), stateAtLoad);
                 MapLoadingScreen.SetProgress(.79f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 if (playCampaign) SleepingGoyle.Install(package, next.transform, stateAtLoad, nextMusic, exit => Request(exit));
                 var nextSpells = SpellInteraction.Install(package, next.transform, SendTrigger, SendTriggerWithoutInstigator, State, stateAtLoad);
                 MapLoadingScreen.SetProgress(.81f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 DuelEncounter.Install(package, next.transform, State, SendTriggerWithoutInstigator);
                 var nextLessons = SpellLesson.Install(package, next.transform, State, stateAtLoad, SendTrigger);
                 var nextDirector = CutsceneDirector.Install(package, next.transform, SendTrigger, State);
                 MapLoadingScreen.SetProgress(.83f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 VendorInteractions.Install(package, next.transform, State, nextDirector, Request);
                 MapLoadingScreen.SetProgress(.84f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 var animalSettings = new MapLightSettings(package);
                 PigBehavior.Install(package, next.transform, nextSpells, animalSettings, nextDirector, stateAtLoad);
                 HedwigBehavior.Install(package, next.transform, animalSettings, nextDirector, stateAtLoad);
                 GhostBehavior.Install(package, next.transform, animalSettings, nextDirector, stateAtLoad);
                 MapLoadingScreen.SetProgress(.85f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 FawkesAudio.Install(package, next.transform, animalSettings, stateAtLoad);
                 MixingCauldrons.Install(package, next.transform, State, SendTrigger);
                 MapLoadingScreen.SetProgress(.86f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 ChallengeStarPickups.Install(package, next.transform, stateAtLoad, nextDirector, SendTrigger);
                 nextAttachments.Complete();
                 MapLoadingScreen.SetProgress(.88f);
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 if (current)
                 {
                     Hp2.Player.CampaignSaves.FinishEntry(this);
@@ -510,6 +512,11 @@ namespace Hp2.Preview
 
         private bool Request(MapTransition exit)
         {
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--verify-embedded-only") >= 0)
+            {
+                Debug.Log($"Embedded test travel request {exit.Name} to {exit.Destination}");
+                return true;
+            }
             if (MapLoadingScreen.Active || Hp2.Player.CampaignSaveNotice.Active ||
                 Hp2.Spells.WizardCardPickups.Celebrating) return false;
             if (pending != null) return pending == exit;
@@ -522,11 +529,59 @@ namespace Hp2.Preview
             if (!current || Hp2.Player.CampaignPauseMenu.DebugOpen || MapLoadingScreen.Active ||
                 Hp2.Player.CampaignSaveNotice.Active || Hp2.Spells.WizardCardPickups.Celebrating) return;
             if (pending == null) CheckTouch();
-            if (pending == null) return;
+            if (pending == null)
+            {
+#if !UNITY_WEBGL
+                WarmNearestExit();
+#endif
+                return;
+            }
             var exit = pending;
             pending = null;
             StartCoroutine(TravelAfterLoadingScreen(exit));
         }
+
+#if !UNITY_WEBGL
+        System.Threading.Tasks.Task<bool> warming;
+        float nextWarm;
+        string warmedFrom, warmedTo;
+
+        static UnrealPackage PrepareMap(string path)
+        {
+            var package=UnrealPackage.Open(path);
+            Hp2.Geometry.BspWorld.Prepare(package);
+            return package;
+        }
+
+        void WarmNearestExit()
+        {
+            if (Time.unscaledTime<nextWarm || !current.Player || transitions==null ||
+                (warming!=null && !warming.IsCompleted)) return;
+            nextWarm=Time.unscaledTime+.25f;
+            var position=current.Player.transform.position;
+            MapTransition nearest=null;
+            float best=9f*9f;
+            foreach(var gate in transitions)
+            {
+                if(string.IsNullOrEmpty(gate.Destination)) continue;
+                float d=(gate.Position-position).sqrMagnitude;
+                if(d>=best) continue;
+                best=d;
+                nearest=gate;
+            }
+            if(nearest==null || (warmedFrom==MapPath && warmedTo==nearest.Destination)) return;
+            warmedFrom=MapPath;
+            warmedTo=nearest.Destination;
+            var directory=Path.GetDirectoryName(MapPath);
+            string destination=warmedTo;
+            warming=System.Threading.Tasks.Task.Run(() =>
+            {
+                // Speculation never commits state. Travel validates again.
+                try { PrepareMap(ResolveMap(directory,destination)); return true; }
+                catch (Exception) { return false; }
+            });
+        }
+#endif
 
         private IEnumerator TravelAfterLoadingScreen(MapTransition exit)
         {
@@ -540,7 +595,38 @@ namespace Hp2.Preview
         private IEnumerator TravelWork(MapTransition exit)
         {
             string path = ResolveMap(Path.GetDirectoryName(MapPath), exit.Destination);
-            yield return LoadRoutine(UnrealPackage.Open(path), levelTravelName);
+            // The opaque loading screen is drawn by OnGUI. Suspend only existing
+            // game views; video, UI and the new scene's cameras keep their own state.
+            var suspended = new List<Camera>();
+            try
+            {
+                if (MapLoadingScreen.Active)
+                    foreach (var camera in Camera.allCameras)
+                        if (camera && camera.enabled && !camera.targetTexture &&
+                            camera.GetComponent<Hp2.Rendering.Hp2PostEffect>())
+                        {
+                            suspended.Add(camera);
+                            camera.enabled = false;
+                        }
+#if !UNITY_WEBGL
+                if (warming!=null && warmedFrom==MapPath && warmedTo==exit.Destination)
+                {
+                    while (!warming.IsCompleted) yield return null;
+                    if (warming.Result) Debug.Log($"Travel prepared nearby map {exit.Destination}");
+                }
+                var prepare=System.Threading.Tasks.Task.Run(() => PrepareMap(path));
+                while (!prepare.IsCompleted) yield return null;
+                var package=prepare.GetAwaiter().GetResult();
+#else
+                var package=UnrealPackage.Open(path);
+#endif
+                yield return LoadRoutine(package, levelTravelName);
+            }
+            finally
+            {
+                foreach (var camera in suspended)
+                    if (camera) camera.enabled = true;
+            }
         }
 
         private static string ResolveMap(string directory, string name)

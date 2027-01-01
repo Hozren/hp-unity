@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using Hp2.Cutscenes;
 using Hp2.Dialogue;
@@ -34,6 +35,7 @@ namespace Hp2.Player
         private CursorFireTexture cursorFire;
         private bool cursorLoaded;
         private GUIStyle countStyle, headingStyle, footerStyle, confirmMessageStyle, confirmButtonStyle;
+        private GUIStyle matchLabelStyle, matchScoreStyle, matchResultStyle;
         private WizardCardFolio cardFolio;
         private bool debugOpen;
         private int debugClosedFrame = -1;
@@ -41,6 +43,33 @@ namespace Hp2.Player
         private DialogueTable objectiveTexts;
         private string hoverText, footerMessage;
         private Vector2 footerScroll;
+        private bool focusFromKeyboard;
+        private bool mouseFrameInitialized;
+        private Vector3 lastPauseMouse;
+
+        private struct FocusControl
+        {
+            internal string Id;
+            internal Rect Bounds;
+            internal string Tooltip;
+            internal System.Action Activate;
+        }
+
+        private readonly List<FocusControl> focusControls = new List<FocusControl>();
+        private string pauseFocus = "back";
+        private string frameFocus;
+        private string frameHoverId;
+        private int framePage = -1;
+        private Vector2 qaPointer;
+        private bool qaPointerActive;
+        private Vector2 Pointer => qaPointerActive ? qaPointer : Event.current.mousePosition;
+        internal void QaHover(float x, float y, bool active = true)
+        {
+            qaPointer = new Vector2(x, y);
+            qaPointerActive = active;
+        }
+        internal string FocusId => pauseFocus;
+        internal string FolioState => page == 2 ? cardFolio?.KeyboardState : null;
 
         internal void Initialize(CampaignPlayer player)
         {
@@ -55,8 +84,10 @@ namespace Hp2.Player
             {
                 var menu = UnrealPackage.Open(Path.Combine(owner.GameDataFolder, "Textures", "HP2_Menu.utx"));
                 var textures = new SurfaceTextures(menu);
-                Texture2D Icon(string name) => BeanRoomTimer.ReadIcon(menu, textures, name, trimPadding: true);
-                Texture2D Tile(string name) => BeanRoomTimer.ReadIcon(menu, textures, name);
+                // Selection glow follows the icon alpha, so these textures must
+                // keep their CPU copy readable (see MagicFocus.Silhouette).
+                Texture2D Icon(string name) => BeanRoomTimer.ReadIcon(menu, textures, name, trimPadding: true, readable: true);
+                Texture2D Tile(string name) => BeanRoomTimer.ReadIcon(menu, textures, name, readable: true);
                 potion = Icon("HP2MenuWPotion");
                 mucus = Icon("HP2MenuFMucus");
                 bark = Icon("HP2MenuWBark");
@@ -77,11 +108,11 @@ namespace Hp2.Player
                 if (SystemInfo.SupportsTextureFormat(TextureFormat.DXT5))
                 {
                     header = BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FETop");
-                    headerLeft = BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FETLeft");
-                    headerRight = BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FETRight");
+            headerLeft = FadeInnerEdge(BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FETLeft"), true);
+            headerRight = FadeInnerEdge(BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FETRight"), false);
                     footer = BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FEBottom");
-                    footerLeft = BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FEBLeft");
-                    footerRight = BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FEBRight");
+            footerLeft = FadeInnerEdge(BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FEBLeft"), true);
+            footerRight = FadeInnerEdge(BeanRoomTimer.ReadDxt5Icon(game, gameTextures, "FEBRight"), false);
                 }
                 if (!sky)
                 {
@@ -127,6 +158,8 @@ namespace Hp2.Player
             LoadCursor();
             open = true;
             page = 0;
+            pauseFocus = "back";
+            focusFromKeyboard = false;
             PauseGameplay();
             Cursor.visible = !wandCursor || !Application.isFocused;
         }
@@ -180,10 +213,44 @@ namespace Hp2.Player
         private void OnGUI()
         {
             if (!open || owner == null || owner.Active == null) return;
+            if (page != framePage)
+            {
+                framePage = page;
+                pauseFocus = page == 4 ? "quit-no" : "back";
+                frameHoverId = null;
+            }
+            else
+            {
+                frameHoverId = null;
+                float hoverScale = Mathf.Min(Screen.width / 640f, Screen.height / 480f);
+                Vector2 hoverPointer;
+                if (qaPointerActive) hoverPointer = qaPointer;
+                else
+                {
+                    Vector3 screenMouse = Input.mousePosition;
+                    hoverPointer = (new Vector2(screenMouse.x, Screen.height - screenMouse.y) -
+                        new Vector2((Screen.width - 640f * hoverScale) * .5f,
+                            (Screen.height - 480f * hoverScale) * .5f)) / hoverScale;
+                }
+                for (int i = focusControls.Count - 1; i >= 0; i--)
+                    if (focusControls[i].Bounds.Contains(hoverPointer))
+                    {
+                        frameHoverId = focusControls[i].Id;
+                        break;
+                    }
+            }
+            frameFocus = ResolveFrameFocus();
+            focusControls.Clear();
             var state = owner.Active.State;
             Vector3 mouse = Input.mousePosition;
+            if (mouseFrameInitialized && (mouse - lastPauseMouse).sqrMagnitude > 4f) focusFromKeyboard = false;
+            lastPauseMouse = mouse;
+            mouseFrameInitialized = true;
             var pointer = new Vector2(mouse.x, Screen.height - mouse.y);
             float scale = Mathf.Min(Screen.width / 640f, Screen.height / 480f);
+            if (qaPointerActive)
+                pointer = new Vector2((Screen.width - 640f * scale) * .5f + qaPointer.x * scale,
+                    (Screen.height - 480f * scale) * .5f + qaPointer.y * scale);
             float sideSpace = (Screen.width / scale - 640f) * .5f;
             var old = GUI.matrix;
             int oldDepth = GUI.depth;
@@ -224,6 +291,8 @@ namespace Hp2.Player
                 case 8: MapPage(); break;
                 default: Main(state, sideSpace); break;
             }
+            if (page == 0 || page == 4) DrawFooter(state, new Rect(44f, 399f, 552f, 62f));
+            HandleFocusKeys();
             GUI.matrix = old;
             DrawCursor(pointer, scale);
             GUI.depth = oldDepth;
@@ -306,34 +375,36 @@ namespace Hp2.Player
             var footerBounds = new Rect(left + 3f, 383f, right - left - 6f, 94f);
             DrawPanel(footerBounds, footer, footerLeft, footerRight, true);
 
-            Status(potion, left + 64f, status, state.WiggenwellPotions, "Рябиновый отвар", interactive);
-            Status(mucus, left + 144f, status, state.FlobberMucus, "Слизь книжных червей", interactive);
-            Status(bark, left + 224f, status, state.WiggenBark, "Кора рябины", interactive);
-            Status(beans, right - 176f, status, state.BeanCount, "Конфетки-драже «Берти Боттс»", interactive);
-            Status(secrets, right - 64f, status, null, "Тайники", interactive);
-            IconButton(crest, Slot(center, 50f, 84f), () => page = 1, "Очки факультетов", interactive);
+            Status(potion, left + 64f, status, state.WiggenwellPotions.ToString(), "Рябиновый отвар", interactive);
+            Status(mucus, left + 144f, status, state.FlobberMucus.ToString(), "Слизь книжных червей", interactive);
+            Status(bark, left + 224f, status, state.WiggenBark.ToString(), "Кора рябины", interactive);
+            Status(beans, right - 176f, status, state.BeanCount.ToString(), "Конфетки-драже «Берти Боттс»", interactive);
+            var (found, total) = owner.Active.SecretProgress;
+            Status(secrets, right - 64f, status, $"{found}/{total}", "Тайники", interactive);
+            IconButton(crest, Slot(center, 50f, 84f), () => page = 1, "Очки факультетов", interactive, "pa-main-houses");
             GUI.Label(new Rect(center - 48f, 92f, 96f, 24f), state.HousePoints[0].ToString(), countStyle);
 
-            IconButton(challenges, Slot(center - actionStep, upper, 64f), () => page = 5, "Испытания", interactive);
-            IconButton(map, Slot(center + actionStep, upper, 64f), () => page = 8, "Карта", interactive);
-            IconButton(duel, Slot(center - actionStep, lower, 64f), () => page = 6, "Дуэльный клуб", interactive);
-            IconButton(quidditch, Slot(center + actionStep, lower, 64f), () => page = 7, "Квиддич", interactive);
+            IconButton(challenges, Slot(center - actionStep, upper, 64f), () => page = 5, "Испытания", interactive, "pa-main-challenges");
+            IconButton(map, Slot(center + actionStep, upper, 64f), () => page = 8, "Карта", interactive, "pa-main-map");
+            IconButton(duel, Slot(center - actionStep, lower, 64f), () => page = 6, "Дуэльный клуб", interactive, "pa-main-duel");
+            IconButton(quidditch, Slot(center + actionStep, lower, 64f), () => page = 7, "Квиддич", interactive, "pa-main-quidditch");
             IconButton(folio, new Rect(center - 68f, 134f, 136f, 168f), () => OpenFolio(state),
-                "Карточки волшебников: " + state.WizardCards.Length, interactive);
+                "Карточки волшебников: " + state.WizardCards.Length, interactive, "pa-main-folio");
 
-            IconButton(quit, Slot(left + 42f, footerY, 46f), () => page = 4, "Выход", interactive);
-            IconButton(controls, Slot(left + 100f, footerY, 46f), () => ShowSettings(true), "Управление", interactive);
-            IconButton(sound, Slot(right - 100f, footerY, 46f), () => ShowSettings(false), "Звук и видео", interactive);
-            IconButton(back, Slot(right - 42f, footerY, 46f), Close, "Продолжить игру", interactive);
-            DrawFooter(state, new Rect(44f, footerBounds.y + 16f, 552f, footerBounds.height - 32f));
+            IconButton(quit, Slot(left + 42f, footerY, 46f), () => page = 4, "Выход", interactive, "pa-main-quit");
+            IconButton(controls, Slot(left + 100f, footerY, 46f), () => ShowSettings(true), "Управление", interactive, "pa-main-controls");
+            IconButton(sound, Slot(right - 100f, footerY, 46f), () => ShowSettings(false), "Звук и видео", interactive, "pa-main-sound");
+            IconButton(back, Slot(right - 42f, footerY, 46f), Close, "Продолжить игру", interactive, "back");
         }
 
         private static void DrawPanel(Rect bounds, Texture2D center, Texture2D left, Texture2D right, bool bottom)
         {
             if (center && left && right)
             {
-                // Fit the gold rails to the panel bounds, including their short drop shadow.
-                const float capSpan = 471f / 512f;
+                // The caps are drawn over a full-width centre.  Their inner
+                // edge is alpha-faded in FadeInnerEdge so the cap pattern
+                // blends into the centre instead of showing a vertical seam.
+                const float capSpan = 470f / 512f;
                 const float railSpan = 416f / 512f;
                 float top = bottom ? 1f : railSpan;
                 float capWidth = bounds.height * capSpan / railSpan;
@@ -364,11 +435,26 @@ namespace Hp2.Player
             GUI.DrawTexture(new Rect(bounds.xMax - width, bounds.y + width, width, bounds.height - 2f * width), Texture2D.whiteTexture);
         }
 
+        private static void Fill(Rect bounds, Color color)
+        {
+            Color previous = GUI.color;
+            GUI.color = color;
+            GUI.DrawTexture(bounds, Texture2D.whiteTexture);
+            GUI.color = previous;
+        }
+
         private void DrawFooter(CampaignState state, Rect content)
         {
-            if (hoverText != null)
+            string hint = hoverText;
+            if (focusFromKeyboard)
             {
-                DrawFooterMessage(content, hoverText);
+                int index = FocusIndex();
+                if (index >= 0 && !string.IsNullOrEmpty(focusControls[index].Tooltip))
+                    hint = focusControls[index].Tooltip;
+            }
+            if (hint != null)
+            {
+                DrawFooterMessage(content, hint);
                 return;
             }
             if (!string.IsNullOrEmpty(state.ObjectiveId))
@@ -464,7 +550,8 @@ namespace Hp2.Player
                 {
                     float y = 70f + i * 34f;
                     DrawCenteredIcon(challengeScore, new Rect(160f, y, 28f, 28f));
-                    GUI.Label(new Rect(200f, y + 2f, 300f, 26f), records[i].level + ": " + records[i].score, countStyle);
+                    GUI.Label(new Rect(180f, y + 2f, 360f, 26f),
+                        owner.FrontEnd.LocationFor(records[i].level) + ": " + records[i].score, countStyle);
                 }
             }
             Back();
@@ -476,23 +563,86 @@ namespace Hp2.Player
             var spells = state.LearnedSpells;
             for (int i = 0; i < spells.Length && i < 10; i++)
             {
-                string name = SpellVisuals.Name(spells[i]) ?? ("#" + spells[i]);
+                string name = SpellTitle(spells[i]);
                 GUI.Label(new Rect(220f, 70f + i * 28f, 200f, 26f), name, countStyle);
             }
             Back();
         }
 
+        // The pause page used internal effect identifiers (Alohomora, Flipendo, ...)
+        // while the challenges page and F1 panel already use the Russian UI names.
+        private static string SpellTitle(byte type)
+        {
+            switch (type)
+            {
+                case 1: return "Алохомора";
+                case 4: return "Люмос";
+                case 13: return "Флипендо";
+                case 19: return "Диффиндо";
+                case 20: return "Скурж";
+                case 21: return "Спонгифай";
+                case 22: return "Риктусемпра";
+                case 23: return "Эктоплазма";
+                case 25: return "Риктусемпра";
+                case 26: return "Мимблвимбл";
+                case 27: return "Экспеллиармус";
+                case SpellInteraction.SwordEffect: return "Снаряд меча";
+                default: return SpellVisuals.Name(type) ?? ("#" + type);
+            }
+        }
+
         private void QuidditchPage(CampaignState state)
         {
             GUI.Label(new Rect(0f, 20f, 640f, 30f), "Кубок школы по квиддичу", headingStyle);
-            GUI.Label(new Rect(0f, 56f, 640f, 24f), "Сыграно матчей: " + state.QuidditchMatchIndex, countStyle);
-            string[] names = { "Гриффиндор", "Когтевран", "Пуффендуй", "Слизерин" };
-            Texture2D[] crests = { crestGryf, crestRave, crestHuff, crestSlyth };
-            for (int i = 0; i < 4 && i < state.HousePoints.Length; i++)
+            var results = state.QuidditchResults;
+            int played = 0, wins = 0;
+            if (matchLabelStyle == null)
             {
-                float y = 100f + i * 56f;
-                DrawCenteredIcon(crests[i], new Rect(220f, y, 44f, 44f));
-                GUI.Label(new Rect(280f, y + 10f, 200f, 26f), names[i] + ": " + state.HousePoints[i], countStyle);
+                matchLabelStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft, fontStyle = FontStyle.Bold };
+                matchScoreStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
+                matchResultStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter };
+            }
+            matchLabelStyle.fontSize = 12;
+            matchLabelStyle.normal.textColor = countStyle.normal.textColor;
+            matchScoreStyle.fontSize = 22;
+            matchScoreStyle.normal.textColor = Color.white;
+            matchResultStyle.fontSize = 12;
+            for (int i = 0; i < results.Length; i++)
+                if (results[i].gryffindor != 0 || results[i].opponent != 0)
+                {
+                    played++;
+                    if (results[i].gryffindor > results[i].opponent) wins++;
+                }
+            GUI.Label(new Rect(0f, 53f, 640f, 24f),
+                played == 0 ? "Матчи ещё не сыграны" : "Сыграно матчей: " + played + "    Побед: " + wins, countStyle);
+
+            Texture2D[] opponents = { crestHuff, crestRave, crestSlyth };
+            for (int i = 0; i < results.Length && i < 6; i++)
+            {
+                float x = 36f + (i % 2) * 288f, y = 88f + (i / 2) * 96f;
+                var card = new Rect(x, y, 280f, 88f);
+                Fill(card, new Color(.035f, .045f, .085f, .86f));
+                DrawOutline(card, 1f, new Color(.78f, .60f, .34f, .62f));
+                GUI.Label(new Rect(x + 9f, y + 4f, 120f, 18f), "Матч " + (i + 1), matchLabelStyle);
+                var match = results[i];
+                bool wasPlayed = match.gryffindor != 0 || match.opponent != 0;
+                if (!wasPlayed)
+                {
+                    matchResultStyle.normal.textColor = new Color(.72f, .75f, .84f);
+                    GUI.Label(new Rect(x + 9f, y + 36f, 262f, 24f), "Не сыгран", matchResultStyle);
+                    continue;
+                }
+
+                Texture2D rival = opponents[i % opponents.Length];
+                DrawCenteredIcon(crestGryf, new Rect(x + 38f, y + 28f, 38f, 38f));
+                DrawCenteredIcon(rival, new Rect(x + 204f, y + 28f, 38f, 38f));
+                GUI.Label(new Rect(x + 78f, y + 26f, 124f, 42f),
+                    match.gryffindor + " : " + match.opponent, matchScoreStyle);
+                string result = match.gryffindor > match.opponent ? "Победа" :
+                    match.gryffindor < match.opponent ? "Поражение" : "Ничья";
+                matchResultStyle.normal.textColor = match.gryffindor > match.opponent ? new Color(.58f, .92f, .62f) :
+                    match.gryffindor < match.opponent ? new Color(1f, .62f, .55f) : countStyle.normal.textColor;
+                GUI.Label(new Rect(x + 9f, y + 66f, 262f, 19f), result, matchResultStyle);
             }
             Back();
         }
@@ -501,11 +651,12 @@ namespace Hp2.Player
         {
             GUI.Label(new Rect(0f, 20f, 640f, 30f), "Карта", headingStyle);
             DrawCenteredIcon(map, new Rect(288f, 70f, 64f, 64f));
-            string current = Path.GetFileNameWithoutExtension(owner.Active.MapPath);
+            string current = owner.FrontEnd.LocationFor(owner.Active.MapPath, owner.Active.State.Current);
             string previous = owner.Active.PreviousLevelAtLoad;
             GUI.Label(new Rect(0f, 150f, 640f, 26f), "Текущая локация: " + current, countStyle);
             if (!string.IsNullOrEmpty(previous))
-                GUI.Label(new Rect(0f, 180f, 640f, 26f), "Прибыли из: " + previous, countStyle);
+                GUI.Label(new Rect(0f, 180f, 640f, 26f),
+                    "Прибыли из: " + owner.FrontEnd.LocationFor(previous), countStyle);
             Back();
         }
 
@@ -546,62 +697,203 @@ namespace Hp2.Player
                 fontSize = 14
             };
             confirmButtonStyle.fontSize = 14;
-            ConfirmButton(new Rect(x + 18f, y + 78f, 92f, 25f), "Да", true);
-            ConfirmButton(new Rect(x + 138f, y + 78f, 92f, 25f), "Нет", false);
+            ConfirmButton(new Rect(x + 18f, y + 78f, 92f, 25f), "Да", true, "quit-yes");
+            ConfirmButton(new Rect(x + 138f, y + 78f, 92f, 25f), "Нет", false, "quit-no");
             hoverText = null;
         }
 
-        private void ConfirmButton(Rect hit, string caption, bool quit)
+        private void ConfirmButton(Rect hit, string caption, bool quit, string focusId)
         {
-            bool hover = hit.Contains(Event.current.mousePosition);
+            bool hover = hit.Contains(Pointer);
             var texture = hover && confirmButtonHover ? confirmButtonHover : confirmButton;
+            var visual = new Rect(hit.x, hit.y, 128f, 128f);
+            bool hot = hover || (frameFocus == focusId && frameHoverId == null);
+            if (hot && texture) MagicFocus.Silhouette(visual, texture, flipY: true);
             if (texture)
-                BeanRoomTimer.DrawIcon(new Rect(hit.x, hit.y, 128f, 128f), texture);
+                BeanRoomTimer.DrawIcon(visual, texture);
             else
                 DrawPanel(new Rect(hit.x, hit.y, hit.width, hit.height), null, null, null, false);
+            if (hot && texture) MagicFocus.Sparkles(visual, .7f);
             confirmButtonStyle.normal.textColor = Color.black;
             GUI.Label(new Rect(hit.x + 1f, hit.y + 1f, hit.width, hit.height), caption, confirmButtonStyle);
             confirmButtonStyle.normal.textColor = Color.white;
             GUI.Label(hit, caption, confirmButtonStyle);
+            focusControls.Add(new FocusControl
+            {
+                Id = focusId,
+                Bounds = hit,
+                Tooltip = caption,
+                Activate = () => { if (quit) Application.Quit(); else page = 0; }
+            });
             if (GUI.Button(hit, GUIContent.none, GUIStyle.none))
             {
+                focusFromKeyboard = false;
+                pauseFocus = focusId;
                 if (quit) Application.Quit();
                 else page = 0;
+            }
+        }
+
+        private static Texture2D FadeInnerEdge(Texture2D source, bool leftCap)
+        {
+            if (!source) return source;
+            try
+            {
+                int width = source.width, height = source.height;
+                int fade = Mathf.Min(150, width / 3);
+                var pixels = source.GetPixels32();
+                for (int y = 0; y < height; y++)
+                {
+                    int row = y * width;
+                    for (int x = 0; x < width; x++)
+                    {
+                        float t = leftCap ? Mathf.Clamp01((width - 1 - x) / (float)fade)
+                                          : Mathf.Clamp01(x / (float)fade);
+                        pixels[row + x].a = (byte)(pixels[row + x].a * t * t * (3f - 2f * t));
+                    }
+                }
+                var faded = new Texture2D(width, height, TextureFormat.RGBA32, false);
+                faded.SetPixels32(pixels);
+                faded.Apply();
+                return faded;
+            }
+            catch (UnityException)
+            {
+                // A non-readable fallback texture keeps the original caps.
+                return source;
             }
         }
 
         private void Back(float sideSpace = 0f)
         {
             var slot = new Rect(578f + sideSpace, 420f, 48f, 48f);
-            if (back) IconButton(back, slot, () => page = 0);
-            else if (GUI.Button(slot, "Назад")) page = 0;
+            if (back) IconButton(back, slot, () => page = 0, "Назад", focusId: "back");
+            else
+            {
+                if (slot.Contains(Pointer) || (frameFocus == "back" && frameHoverId == null))
+                    MagicFocus.Rounded(slot, 8f);
+                focusControls.Add(new FocusControl
+                {
+                    Id = "back", Bounds = slot, Tooltip = "Назад", Activate = () => page = 0
+                });
+                if (GUI.Button(slot, "Назад")) { focusFromKeyboard = false; pauseFocus = "back"; page = 0; }
+            }
         }
 
         private static Rect Slot(float x, float y, float size) => new Rect(x - size * .5f, y - size * .5f, size, size);
 
-        private void Status(Texture2D texture, float x, float y, int? count, string tooltip, bool interactive = true)
+        private void Status(Texture2D texture, float x, float y, string count, string tooltip, bool interactive = true)
         {
             var slot = Slot(x, y, 56f);
             DrawCenteredIcon(texture, slot);
-            if (interactive && slot.Contains(Event.current.mousePosition)) hoverText = tooltip;
-            if (count.HasValue) GUI.Label(new Rect(x - 32f, y + 27f, 64f, 22f), count.ToString(), countStyle);
+            if (interactive && slot.Contains(Pointer)) hoverText = tooltip;
+            GUI.Label(new Rect(x - 32f, y + 27f, 64f, 22f), count, countStyle);
         }
 
         private static void DrawCenteredIcon(Texture2D texture, Rect slot)
         {
             if (!texture) return;
+            BeanRoomTimer.DrawIcon(IconRect(texture, slot), texture);
+        }
+
+        private static Rect IconRect(Texture2D texture, Rect slot)
+        {
+            if (!texture) return slot;
             float scale = Mathf.Min(slot.width / texture.width, slot.height / texture.height);
             var size = new Vector2(texture.width * scale, texture.height * scale);
-            BeanRoomTimer.DrawIcon(new Rect(slot.center - size * .5f, size), texture);
+            return new Rect(slot.center - size * .5f, size);
+        }
+
+        private string FallbackFocusId => page == 4 ? "quit-no" : "back";
+
+        private string ResolveFrameFocus()
+        {
+            if (focusControls.Count == 0) return pauseFocus;
+            if (focusControls.Exists(control => control.Id == pauseFocus)) return pauseFocus;
+            var fallback = focusControls.Find(control => control.Id == FallbackFocusId);
+            if (!string.IsNullOrEmpty(fallback.Id)) return fallback.Id;
+            return focusControls[0].Id;
+        }
+
+        private int FocusIndex()
+        {
+            int index = focusControls.FindIndex(control => control.Id == pauseFocus);
+            if (index >= 0) return index;
+            index = focusControls.FindIndex(control => control.Id == FallbackFocusId);
+            if (index < 0 && focusControls.Count > 0) index = 0;
+            if (index >= 0) pauseFocus = focusControls[index].Id;
+            return index;
+        }
+
+        private void HandleFocusKeys()
+        {
+            var evt = Event.current;
+            if (evt.type != EventType.KeyDown) return;
+            KeyCode key = evt.keyCode;
+            if (key != KeyCode.Tab && key != KeyCode.UpArrow && key != KeyCode.DownArrow &&
+                key != KeyCode.LeftArrow && key != KeyCode.RightArrow && key != KeyCode.Return &&
+                key != KeyCode.KeypadEnter && key != KeyCode.Space) return;
+            evt.Use();
+            NavigateFocus(key, evt.shift);
+        }
+
+        internal void NavigateFocus(KeyCode key, bool shift = false)
+        {
+            if (page == 2 && cardFolio != null && cardFolio.HandleKey(key)) return;
+            int selected = FocusIndex();
+            if (selected < 0) return;
+            focusFromKeyboard = true;
+            if (key == KeyCode.Return || key == KeyCode.KeypadEnter || key == KeyCode.Space)
+            {
+                var action = focusControls[selected].Activate;
+                if (action != null) action();
+                return;
+            }
+            if (key == KeyCode.Tab)
+            {
+                int count = focusControls.Count;
+                pauseFocus = focusControls[(selected + (shift ? -1 : 1) + count) % count].Id;
+                return;
+            }
+            bool horizontal = key == KeyCode.LeftArrow || key == KeyCode.RightArrow;
+            if (!horizontal && key != KeyCode.UpArrow && key != KeyCode.DownArrow) return;
+            int direction = key == KeyCode.LeftArrow || key == KeyCode.UpArrow ? -1 : 1;
+            float best = float.PositiveInfinity;
+            string next = null;
+            var current = focusControls[selected].Bounds.center;
+            foreach (var control in focusControls)
+            {
+                var delta = control.Bounds.center - current;
+                float forward = direction * (horizontal ? delta.x : delta.y);
+                if (forward <= 1f) continue;
+                float across = Mathf.Abs(horizontal ? delta.y : delta.x);
+                float cost = forward + 6f * across;
+                if (cost >= best) continue;
+                best = cost;
+                next = control.Id;
+            }
+            if (next != null) pauseFocus = next;
         }
 
         private void IconButton(Texture2D texture, Rect slot, System.Action action, string tooltip = null,
-            bool interactive = true)
+            bool interactive = true, string focusId = null)
         {
+            var visual = IconRect(texture, slot);
+            bool hot = interactive && (slot.Contains(Pointer) ||
+                                       (focusId != null && frameFocus == focusId && frameHoverId == null));
+            if (hot) MagicFocus.Silhouette(visual, texture, flipY: true);
             DrawCenteredIcon(texture, slot);
+            if (hot) MagicFocus.Sparkles(visual);
             if (!interactive) return;
-            if (tooltip != null && slot.Contains(Event.current.mousePosition)) hoverText = tooltip;
-            if (GUI.Button(slot, GUIContent.none, GUIStyle.none)) action();
+            if (focusId != null)
+                focusControls.Add(new FocusControl { Id = focusId, Bounds = slot, Tooltip = tooltip, Activate = action });
+            if (tooltip != null && slot.Contains(Pointer)) hoverText = tooltip;
+            if (GUI.Button(slot, GUIContent.none, GUIStyle.none))
+            {
+                focusFromKeyboard = false;
+                if (focusId != null) pauseFocus = focusId;
+                action();
+            }
         }
     }
 }

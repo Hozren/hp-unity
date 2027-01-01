@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Scripts>../../Unity/Assets/Scripts</Scripts>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Scripts)/Packages/UnrealPackage.cs" />
+    <Compile Include="$(Scripts)/Models/SkeletalModel.cs" />
+    <Compile Include="$(Scripts)/Geometry/SurfaceTextures.cs" />
+  </ItemGroup>
+</Project>

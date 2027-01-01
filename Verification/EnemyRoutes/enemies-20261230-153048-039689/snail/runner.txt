@@ -1,0 +1,59 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153048-039689-snail\player.log
+UIHD HP2_Menu/HP2ChallengeScore 512x512
+UIHD HP2_Menu/HP2BigChallengeScore 512x512
+UIHD HP2_Menu/HP2GriffindorCrest 512x512
+UIHD HP2_Menu/HP2BeanCounter 256x256
+UIHD HP2_Menu/HP2StarCounter 256x256
+MECH CMD learn 22 pos=(32.00, 20.59, -0.14)
+MECH LEARN 22
+MECH CMD learn 13 pos=(32.00, 20.59, -0.14)
+MECH LEARN 13
+MECH CMD tp 23.80 -5.42 8 pos=(32.00, 20.59, -0.14)
+MECH CMD wait .4 pos=(23.80, -5.42, 8.00)
+Mover Mover8 (EntryBars) reached key 1 at (40.44, 20.32, 0.00)
+Mover Mover25 (EntryBars) reached key 1 at (40.44, 21.54, 0.00)
+MECH CMD enemy orangesnail0 pos=(23.80, -5.42, 8.00)
+ENEMY orangesnail0 mesh=skorangesnailMesh bones=54 verts=268 materials=1 textured=1 active=True scale=(2.7000, 2.7000, 2.7000) pos=(26.0401, -5.7404, 8.6862) clip=locomotion
+MECH CMD wait 1 pos=(23.80, -5.42, 8.00)
+MECH WAIT health=100 pos=(23.80, -5.42, 8.00)
+MECH CMD enemy orangesnail0 pos=(23.80, -5.42, 8.00)
+ENEMY orangesnail0 mesh=skorangesnailMesh bones=54 verts=268 materials=1 textured=1 active=True scale=(2.7000, 2.7000, 2.7000) pos=(26.0333, -5.7404, 9.1739) clip=locomotion
+MECH CMD aim orangesnail0 pos=(23.80, -5.42, 8.00)
+Scripted spell 22 aimed at orangesnail0
+MECH AIM orangesnail0 hit=True
+MECH CMD wait 1.3 pos=(23.80, -5.42, 8.00)
+Snail orangesnail0 trail disabled; cause=Rictusempra cleared=11
+Spell 22 hit orangesnail0 (Snail)
+MECH WAIT health=100 pos=(23.80, -5.42, 8.00)
+MECH CMD enemy orangesnail0 pos=(23.80, -5.42, 8.00)
+ENEMY orangesnail0 mesh=skorangesnailMesh bones=54 verts=268 materials=1 textured=1 active=True scale=(2.7000, 2.7000, 2.7000) pos=(26.0325, -5.7404, 9.2958) clip=spin
+MECH CMD shot stunned pos=(23.80, -5.42, 8.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-30mi9bma\stunned.png
+MECH CMD save pos=(23.80, -5.42, 8.00)
+Campaign checkpoint Ch2Skurge.unr GState070
+MECH CMD wait .3 pos=(23.80, -5.42, 8.00)
+MECH CMD aim orangesnail0 pos=(23.80, -5.42, 8.00)
+Scripted spell 13 aimed at orangesnail0
+MECH AIM orangesnail0 hit=True
+MECH CMD wait 1.8 pos=(23.80, -5.42, 8.00)
+Spell 13 hit orangesnail0 (Snail)
+MECH WAIT health=100 pos=(23.80, -5.42, 8.00)
+MECH CMD enemy orangesnail0 pos=(23.80, -5.42, 8.00)
+ENEMY orangesnail0 mesh=skorangesnailMesh bones=54 verts=268 materials=1 textured=1 active=True scale=(2.7000, 2.7000, 2.7000) pos=(27.1005, -5.7401, 9.9157) clip=Stunned
+MECH CMD shot push pos=(23.80, -5.42, 8.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-30mi9bma\push.png
+MECH CMD health pos=(23.80, -5.42, 8.00)
+MECH HEALTH 100
+MECH CMD wait .25 pos=(23.80, -5.42, 8.00)
+MECH CMD stop pos=(23.80, -5.42, 8.00)
+Snail orangesnail1 trail disabled; cause=disabled cleared=1
+Snail orangesnail2 trail disabled; cause=disabled cleared=16
+Snail orangesnail3 trail disabled; cause=disabled cleared=24
+HALL shafts restored=4
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153048-039689-snail

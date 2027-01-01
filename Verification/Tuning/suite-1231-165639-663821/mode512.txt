@@ -1,0 +1,16 @@
+test_route (__main__.Step.test_route) ... D:\repos\hp_claude\hp2_campaign\Verification\Tuning\releasem512-1231-170042-770451
+('Map loading screen shown', 3.472)
+('Map loading screen hidden', 7.668)
+('Map loading screen shown', 17.646)
+('Map loading screen hidden', 22.133)
+{'stage': 'releasem512', 'run': 'releasem512-1231-170042-770451', 'stamp': '2026-12-31 16:35:55 +01:00', 'fps': 46.81, 'p95': 24.33, 'low1': 37.35, 'load': 4.196, 'travel': 4.487}
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 25.159s
+
+OK
+stair MAE [0.0244140625, 0.013975694444444445, 0.005525173611111111]
+hall MAE [0.5620703125, 0.26730902777777776, 0.03676215277777778]
+features ['ModelCache']
+native 0.023596161265432097 57

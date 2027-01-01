@@ -16,6 +16,7 @@ namespace Hp2.Cutscenes
         private float savedVolume;
         private bool skipDisplay;
         private string skipCaption;
+        private GUIStyle skipStyle;
 
         public bool StartFastForward()
         {
@@ -102,7 +103,12 @@ namespace Hp2.Cutscenes
             GUI.color = Color.black;
             GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
             GUI.color = Color.white;
-            GUI.Label(new Rect(24, Screen.height - 64, Screen.width - 48, 40), skipCaption);
+            if (skipStyle == null)
+                skipStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft };
+            skipStyle.fontSize = Mathf.Max(12, Mathf.RoundToInt(Screen.height * .028f));
+            skipStyle.normal.textColor = Color.white;
+            float lineHeight = skipStyle.CalcHeight(new GUIContent(skipCaption), Screen.width - 48);
+            GUI.Label(new Rect(24, Screen.height - 24f - lineHeight, Screen.width - 48, lineHeight), skipCaption, skipStyle);
             GUI.color = color;
             GUI.depth = depth;
             return true;

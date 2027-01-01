@@ -1,0 +1,12 @@
+D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-170914
+test_inventory (__main__.GrandDetails.test_inventory) ... ok
+test_render (__main__.GrandDetails.test_render) ... D:\repos\hp_claude\hp2_campaign\tests\LightingTrial\test_grand_details.py:105: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  self.assertLess(max(r-b for r,g,b in seam.getdata()),45)
+D:\repos\hp_claude\hp2_campaign\tests\LightingTrial\test_grand_details.py:107: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  colors=[g/r for r,g,b in frame("torch").crop((310,55,650,350)).getdata() if r>220 and b<135]
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 17.074s
+
+OK

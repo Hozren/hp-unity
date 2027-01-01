@@ -155,6 +155,11 @@ namespace Hp2.Player.Verification
         private void Update()
         {
             if (!preview) return;
+            if (Environment.GetEnvironmentVariable("HP2_MECH_SKIP_INTRO") == "1")
+            {
+                var director = preview.GetComponentInChildren<Hp2.Cutscenes.CutsceneDirector>();
+                if (director && director.ActiveScripts > 0) director.StartFastForward();
+            }
             string map = Path.GetFileNameWithoutExtension(preview.MapPath);
             if (verifyPotions && map.Equals("Entryhall_hub", StringComparison.OrdinalIgnoreCase)
                 && preview.State.Current == "GState040")
@@ -184,6 +189,8 @@ namespace Hp2.Player.Verification
                     return;
                 }
                 Debug.Log($"Willow input replay reached {map} in {preview.State.Current} after {stage}");
+                if (Array.IndexOf(Environment.GetCommandLineArgs(), "--quit-after-willow") >= 0)
+                    Application.Quit(0);
                 enabled = false;
                 return;
             }
@@ -231,6 +238,8 @@ namespace Hp2.Player.Verification
             if (Time.unscaledTime - startTime > 180f)
             {
                 Debug.LogError($"Willow input replay timed out during {stage} at {movement.transform.position}, waypoint={waypoint}");
+                if (Array.IndexOf(Environment.GetCommandLineArgs(), "--quit-after-willow") >= 0)
+                    Application.Quit(2);
                 movement.ReplayInput = spells.ReplayInput = false;
                 enabled = false;
                 return;
@@ -289,13 +298,21 @@ namespace Hp2.Player.Verification
 
         private bool Walk(Vector3 target, bool jumpAtStep)
         {
+            // The controller waits for a fresh movement press after climbing a ledge.
+            if (movement.IsMounting)
+            {
+                movement.ApplyInput(Vector2.zero, false, 0, 0, Time.deltaTime);
+                return false;
+            }
             Vector3 position = movement.transform.position;
             Vector3 gap = Vector3.ProjectOnPlane(target - position, Vector3.up);
             float yaw = movement.transform.eulerAngles.y;
             float turn = jumpAtStep && gap.magnitude >= .45f ? Mathf.MoveTowardsAngle(yaw, Mathf.Atan2(gap.x, gap.z) * Mathf.Rad2Deg, 160f * Time.deltaTime) : yaw;
             var axes = Quaternion.Inverse(Quaternion.Euler(0, turn, 0)) * gap.normalized;
             bool near = gap.magnitude < .45f;
-            bool jumpFromBlock = stage == Stage.Exit && waypoint == 9 && position.z < 47.25f && position.y > -9.55f;
+            // Build running speed before jumping from the pushed block.
+            bool jumpFromBlock = stage == Stage.Exit && waypoint == 9 &&
+                position.z >= 46.75f && position.z < 47.4f && position.y > -9.55f;
             bool jump = !near && jumpAtStep && Time.time > lastJump + .8f &&
                 (jumpFromBlock || Physics.Raycast(position - Vector3.up * .6f, gap.normalized, 1.25f, ~0, QueryTriggerInteraction.Ignore));
             if (jump) lastJump = Time.time;

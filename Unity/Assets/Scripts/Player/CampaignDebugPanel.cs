@@ -1,8 +1,10 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Hp2.Actors;
 using Hp2.Cutscenes;
+using Hp2.Geometry;
 using Hp2.Packages;
 using Hp2.Preview;
 using Hp2.Spells;
@@ -17,6 +19,7 @@ namespace Hp2.Player
         private static readonly string[] ProgressPages = { "Факультеты и испытания", "Карточки" };
         private static readonly string[] CardGroups = { "Все", "Бронзовые", "Серебряные", "Золотые" };
         private static readonly Color Accent = new Color(.96f, .78f, .43f);
+        private static readonly Color Gold = new Color(1f, .87f, .54f);
         private static readonly Color Muted = new Color(.76f, .79f, .84f);
         private static readonly Color Error = new Color(1f, .54f, .48f);
 
@@ -31,7 +34,9 @@ namespace Hp2.Player
         private Vector2 scroll, mapScroll;
         private (int Id, int Group, string Name)[] cards;
         private string cardDataFolder;
-        private GUIStyle heading, caption, section, mapRow;
+        private GUIStyle heading, caption, section, mapRow, checkButton, toggleLabel, tabButton, tabActive;
+        private Texture2D keyUp, keyDown, keyHover, checkOn, checkOff;
+        private GUISkin skin;
 
         internal CampaignDebugPanel(CampaignPlayer owner) => this.owner = owner;
 
@@ -57,6 +62,16 @@ namespace Hp2.Player
             pendingAction = null;
             draft = null;
             status = error = null;
+        }
+
+        internal void ShowTab(int index, int progress = 0)
+        {
+            if (index >= 0 && index < Tabs.Length)
+            {
+                tab = index;
+                scroll = Vector2.zero;
+            }
+            if (progress >= 0 && progress < ProgressPages.Length) progressPage = progress;
         }
 
         internal void Update()
@@ -105,45 +120,185 @@ namespace Hp2.Player
         internal void Draw()
         {
             if (heading == null) InitializeStyles();
+            if (draft != null && Event.current.type == EventType.KeyDown && GUIUtility.keyboardControl == 0)
+            {
+                if (Event.current.keyCode == KeyCode.LeftArrow || Event.current.keyCode == KeyCode.RightArrow)
+                {
+                    tab = (tab + (Event.current.keyCode == KeyCode.LeftArrow ? Tabs.Length - 1 : 1)) % Tabs.Length;
+                    scroll = Vector2.zero;
+                    Event.current.Use();
+                }
+            }
             int previousDepth = GUI.depth;
             GUI.depth = -1000;
-            Fill(new Rect(0, 0, Screen.width, Screen.height), new Color(0, 0, 0, .57f));
-            float width = Mathf.Min(860, Screen.width - 24);
-            float height = Mathf.Min(690, Screen.height - 24);
+            Fill(new Rect(0, 0, Screen.width, Screen.height), new Color(0, 0, 0, .62f));
+            float width = Mathf.Min(880, Screen.width - 24);
+            float height = Mathf.Min(700, Screen.height - 24);
             var panel = new Rect((Screen.width - width) / 2, (Screen.height - height) / 2, width, height);
-            Fill(panel, new Color(.09f, .11f, .15f, .98f));
-            Fill(new Rect(panel.x, panel.y, panel.width, 2), Accent);
-            GUILayout.BeginArea(new Rect(panel.x + 18, panel.y + 14, panel.width - 36, panel.height - 26));
-            DrawHeader();
-            int selectedTab = draft != null ? GUILayout.Toolbar(tab, Tabs, GUILayout.Height(32)) : 0;
-            if (selectedTab != tab)
+            Fill(panel, new Color(.045f, .06f, .11f, .95f));
+            Color edge = new Color(1f, .87f, .54f, .55f);
+            Fill(new Rect(panel.x, panel.y, panel.width, 1f), edge);
+            Fill(new Rect(panel.x, panel.yMax - 1f, panel.width, 1f), edge);
+            Fill(new Rect(panel.x, panel.y, 1f, panel.height), edge);
+            Fill(new Rect(panel.xMax - 1f, panel.y, 1f, panel.height), edge);
+            Fill(new Rect(panel.x, panel.y, panel.width, 2f), Accent);
+            var previousSkin = GUI.skin;
+            GUI.skin = skin;
+            try
             {
-                tab = selectedTab;
-                scroll = Vector2.zero;
+                GUILayout.BeginArea(new Rect(panel.x + 20, panel.y + 16, panel.width - 40, panel.height - 30));
+                DrawHeader();
+                int selectedTab = draft != null ? Segments(tab, Tabs, 32) : 0;
+                if (selectedTab != tab)
+                {
+                    tab = selectedTab;
+                    scroll = Vector2.zero;
+                }
+                GUILayout.Space(10);
+                scroll = GUILayout.BeginScrollView(scroll);
+                switch (tab)
+                {
+                    case 0: DrawLevel(); break;
+                    case 1: DrawHarry(); break;
+                    case 2: DrawSpells(); break;
+                    case 3: DrawProgress(); break;
+                }
+                GUILayout.EndScrollView();
+                DrawFooter();
+                GUILayout.EndArea();
             }
-            GUILayout.Space(10);
-            scroll = GUILayout.BeginScrollView(scroll);
-            switch (tab)
+            finally
             {
-                case 0: DrawLevel(); break;
-                case 1: DrawHarry(); break;
-                case 2: DrawSpells(); break;
-                case 3: DrawProgress(); break;
+                GUI.skin = previousSkin;
+                GUI.depth = previousDepth;
             }
-            GUILayout.EndScrollView();
-            DrawFooter();
-            GUILayout.EndArea();
-            GUI.depth = previousDepth;
         }
 
         private void InitializeStyles()
         {
-            heading = new GUIStyle(GUI.skin.label) { fontSize = 22, fontStyle = FontStyle.Bold };
-            section = new GUIStyle(GUI.skin.label) { fontSize = 14, fontStyle = FontStyle.Bold };
+            keyUp = Image("buttonUp");
+            keyHover = Image("buttonHover") ?? keyUp;
+            keyDown = Image("buttonDown");
+            checkOn = Image("CheckBoxOn");
+            checkOff = Image("CheckBoxOff");
+            heading = new GUIStyle(GUI.skin.label) { fontSize = 24, fontStyle = FontStyle.Bold };
+            heading.normal.textColor = Gold;
+            section = new GUIStyle(GUI.skin.label) { fontSize = 15, fontStyle = FontStyle.Bold };
             section.normal.textColor = Accent;
-            caption = new GUIStyle(GUI.skin.label) { wordWrap = true };
+            caption = new GUIStyle(GUI.skin.label) { fontSize = 14, wordWrap = true };
             caption.normal.textColor = Muted;
-            mapRow = new GUIStyle(GUI.skin.button) { alignment = TextAnchor.MiddleLeft };
+            checkButton = new GUIStyle
+            {
+                fixedWidth = 24, fixedHeight = 24, fontSize = 0, imagePosition = ImagePosition.ImageOnly,
+                alignment = TextAnchor.MiddleCenter, border = new RectOffset(0, 0, 0, 0), padding = new RectOffset(0, 0, 0, 0)
+            };
+            toggleLabel = new GUIStyle(GUI.skin.label)
+            {
+                alignment = TextAnchor.MiddleLeft, fontSize = 15, fontStyle = FontStyle.Normal, wordWrap = false
+            };
+            toggleLabel.normal.textColor = toggleLabel.focused.textColor = Color.white;
+            toggleLabel.hover.textColor = toggleLabel.active.textColor = Gold;
+
+            // A private skin copy lets every GUILayout control use the in-game style
+            // without touching the global GUI.skin used by pause menu and front-end.
+            var custom = ScriptableObject.CreateInstance<GUISkin>();
+            foreach (var field in typeof(GUISkin).GetFields(BindingFlags.Public | BindingFlags.Instance))
+                if (field.FieldType == typeof(GUIStyle)) field.SetValue(custom, field.GetValue(GUI.skin));
+            custom.font = GUI.skin.font;
+
+            var labelStyle = new GUIStyle(GUI.skin.label) { fontSize = 15, wordWrap = false };
+            labelStyle.normal.textColor = Color.white;
+            custom.label = labelStyle;
+
+            var button = new GUIStyle(GUI.skin.button)
+            {
+                fontSize = 15, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter,
+                border = new RectOffset(6, 6, 7, 7), padding = new RectOffset(8, 8, 2, 3)
+            };
+            if (keyUp) button.normal.background = keyUp;
+            if (keyHover) button.hover.background = button.focused.background = keyHover;
+            if (keyDown) button.active.background = keyDown;
+            button.normal.textColor = button.active.textColor = button.focused.textColor = Color.white;
+            button.hover.textColor = Gold;
+            custom.button = button;
+            mapRow = new GUIStyle(button) { alignment = TextAnchor.MiddleLeft, padding = new RectOffset(12, 8, 2, 3) };
+
+            tabButton = button;
+            tabActive = new GUIStyle(button);
+            if (keyHover) tabActive.normal.background = tabActive.hover.background = keyHover;
+            tabActive.normal.textColor = tabActive.hover.textColor = Gold;
+
+            var input = new GUIStyle(GUI.skin.textField)
+            {
+                fontSize = 15, border = new RectOffset(2, 2, 2, 2), padding = new RectOffset(6, 6, 4, 4)
+            };
+            input.normal.background = input.hover.background = Border(new Color(.78f, .62f, .34f, .55f), new Color(.025f, .035f, .07f, .96f));
+            input.focused.background = input.active.background = Border(Gold, new Color(.05f, .065f, .12f, 1f));
+            input.normal.textColor = input.hover.textColor = input.active.textColor = Color.white;
+            input.focused.textColor = Color.white;
+            custom.textField = input;
+
+            var scroll = new GUIStyle(GUI.skin.scrollView);
+            scroll.normal.background = Solid(new Color(.02f, .03f, .065f, .42f));
+            custom.scrollView = scroll;
+            var scrollbar = new GUIStyle(GUI.skin.verticalScrollbar) { fixedWidth = 12 };
+            scrollbar.normal.background = Solid(new Color(.03f, .045f, .085f, .95f));
+            custom.verticalScrollbar = scrollbar;
+            var scrollThumb = new GUIStyle(GUI.skin.verticalScrollbarThumb) { fixedWidth = 12 };
+            scrollThumb.normal.background = Border(new Color(.62f, .48f, .25f, .9f), new Color(.28f, .22f, .13f, .95f));
+            scrollThumb.hover.background = scrollThumb.active.background = Border(Gold, new Color(.42f, .33f, .18f, .98f));
+            scrollThumb.normal.textColor = scrollThumb.hover.textColor = scrollThumb.active.textColor = Color.clear;
+            custom.verticalScrollbarThumb = scrollThumb;
+            if (custom.verticalScrollbarUpButton != null)
+                custom.verticalScrollbarUpButton = new GUIStyle(custom.verticalScrollbarUpButton) { fixedHeight = 0 };
+            if (custom.verticalScrollbarDownButton != null)
+                custom.verticalScrollbarDownButton = new GUIStyle(custom.verticalScrollbarDownButton) { fixedHeight = 0 };
+            skin = custom;
+        }
+
+        private static Texture2D Image(string name) =>
+            UiTextureOverrides.TryLoad("FrontEnd", name, out var hd) ? hd : Resources.Load<Texture2D>("FrontEnd/" + name);
+
+        private static Texture2D Solid(Color color)
+        {
+            var texture = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+            texture.SetPixel(0, 0, color);
+            texture.Apply();
+            return texture;
+        }
+
+        private static Texture2D Border(Color edge, Color fill)
+        {
+            const int size = 8;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
+            };
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                    texture.SetPixel(x, y, x == 0 || y == 0 || x == size - 1 || y == size - 1 ? edge : fill);
+            texture.Apply();
+            return texture;
+        }
+
+        private bool ToggleCheck(bool value, string text)
+        {
+            GUILayout.BeginHorizontal();
+            bool changed = Button(value ? checkOn : checkOff, checkButton, GUILayout.Width(24), GUILayout.Height(24));
+            if (Button(text, toggleLabel)) changed = true;
+            GUILayout.EndHorizontal();
+            return changed ? !value : value;
+        }
+
+        private int Segments(int selected, string[] labels, float height)
+        {
+            GUILayout.BeginHorizontal();
+            for (int i = 0; i < labels.Length; i++)
+                if (Button(labels[i], i == selected ? tabActive : tabButton,
+                        GUILayout.Height(height), GUILayout.ExpandWidth(true)))
+                    selected = i;
+            GUILayout.EndHorizontal();
+            return selected;
         }
 
         private void DrawHeader()
@@ -151,7 +306,13 @@ namespace Hp2.Player
             GUILayout.BeginHorizontal();
             GUILayout.Label("Дебаг кампании", heading);
             GUILayout.FlexibleSpace();
-            if (GUILayout.Button("Закрыть  ·  F1 / Esc", GUILayout.Height(27))) pendingAction = owner.CloseDebug;
+            if (owner.LightingAvailable)
+            {
+                if (ToggleCheck(owner.LightingEnabled, "Экспериментальный свет") != owner.LightingEnabled)
+                    owner.ToggleLighting();
+                GUILayout.Space(12);
+            }
+            if (Button("Закрыть  ·  F1 / Esc", GUILayout.Height(30))) pendingAction = owner.CloseDebug;
             GUILayout.EndHorizontal();
             if (owner.Active)
             {
@@ -159,9 +320,9 @@ namespace Hp2.Player
                 string gameState = map.StateAtLoad == map.State.Current ? map.State.Current : map.StateAtLoad + " → " + map.State.Current;
                 string saveMode = CampaignSaves.HasOriginalSlot(map) ? "Обычный слот" :
                     CampaignSaves.HasDebugCopy(map) ? "Отладочная копия" : "Сессия без слота";
-                GUILayout.Label($"{Path.GetFileNameWithoutExtension(map.MapPath)}   ·   {gameState}   ·   Пауза   ·   {saveMode}", caption);
+                GUILayout.Label($"{Path.GetFileNameWithoutExtension(map.MapPath)}   ·   {gameState}   ·   Пауза   ·   {saveMode}   ·   ←/→ — вкладки", caption);
             }
-            else GUILayout.Label(string.IsNullOrEmpty(owner.BuildTime) ? "Выбор уровня" : "Сборка " + owner.BuildTime, caption);
+            else GUILayout.Label((string.IsNullOrEmpty(owner.BuildTime) ? "Выбор уровня" : "Сборка " + owner.BuildTime) + "   ·   ←/→ — вкладки", caption);
             GUILayout.Space(6);
         }
 
@@ -172,9 +333,9 @@ namespace Hp2.Player
                 using (new EditorControls(CampaignSaves.HasDebugCheckpoint(owner.Active)))
                 {
                     GUILayout.BeginHorizontal();
-                    if (GUILayout.Button("Перезапустить карту", GUILayout.Height(29)))
+                    if (Button("Перезапустить карту", GUILayout.Height(29)))
                         pendingAction = () => RestoreLevel(restart: true);
-                    if (GUILayout.Button("Загрузить чекпоинт", GUILayout.Height(29)))
+                    if (Button("Загрузить чекпоинт", GUILayout.Height(29)))
                         pendingAction = () => RestoreLevel(restart: false);
                     GUILayout.EndHorizontal();
                 }
@@ -185,7 +346,7 @@ namespace Hp2.Player
                 GUILayout.BeginHorizontal();
                 GUILayout.Label("Папка GameData", GUILayout.Width(140));
                 dataFolder = GUILayout.TextField(dataFolder ?? "");
-                if (GUILayout.Button("Прочитать карты", GUILayout.Width(132))) pendingAction = Rescan;
+                if (Button("Прочитать карты", GUILayout.Width(132))) pendingAction = Rescan;
                 GUILayout.EndHorizontal();
             }
             string search = mapSearch;
@@ -194,14 +355,17 @@ namespace Hp2.Player
             mapSearch = GUILayout.TextField(mapSearch, 120);
             GUILayout.EndHorizontal();
             if (search != mapSearch) mapScroll = Vector2.zero;
-            mapScroll = GUILayout.BeginScrollView(mapScroll, GUILayout.Height(182));
+            // Keep the whole F1 layout inside short windows (800x600): at
+            // 1920x1080 this stays 216 px, while 600 px of window height
+            // yields a 96 px list so the load button and footer remain visible.
+            mapScroll = GUILayout.BeginScrollView(mapScroll, GUILayout.Height(MapListHeight()));
             foreach (string path in owner.DebugMaps)
             {
                 string name = Path.GetFileNameWithoutExtension(path);
                 if (!Matches(name, mapSearch)) continue;
                 var color = GUI.contentColor;
                 if (path == selectedMap) GUI.contentColor = Accent;
-                if (GUILayout.Button(name, mapRow, GUILayout.Height(23))) pendingAction = () => SelectMap(path);
+                if (Button(name, mapRow, GUILayout.Height(30))) pendingAction = () => SelectMap(path);
                 GUI.contentColor = color;
             }
             GUILayout.EndScrollView();
@@ -209,12 +373,14 @@ namespace Hp2.Player
             string[] states = owner.DebugStates.Length == 0 ? new[] { "GState000" } : owner.DebugStates;
             stateIndex = Choice("Сюжетное состояние", stateIndex, states.Length, states[stateIndex]);
             startIndex = Choice("Точка старта", startIndex, starts.Length, starts[startIndex] ?? "По карте");
-            playStory = GUILayout.Toggle(playStory, "Запускать сюжет карты");
+            playStory = ToggleCheck(playStory, "Запускать сюжет карты");
             using (new EditorControls(selectedMap != null))
-                if (GUILayout.Button(selectedMap == null ? "Загрузить уровень" :
+                if (Button(selectedMap == null ? "Загрузить уровень" :
                     "Загрузить " + Path.GetFileNameWithoutExtension(selectedMap), GUILayout.Height(33)))
                     pendingAction = () => owner.OpenDebugMap(selectedMap, playStory, states[stateIndex], starts[startIndex]);
         }
+
+        private static float MapListHeight() => Mathf.Clamp(Screen.height - 504f, 96f, 216f);
 
         private void RestoreLevel(bool restart)
         {
@@ -238,15 +404,15 @@ namespace Hp2.Player
             GUILayout.Label("Здоровье", section);
             Field(draft.Health, "HP");
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Вылечить")) draft.Health.Set(draft.Health.Max);
+            if (Button("Вылечить")) draft.Health.Set(draft.Health.Max);
             var map = owner.Active;
             var duel = map.DebugSceneComponent<DuelEncounter>();
             var flight = map.DebugSceneComponent<SnitchLesson>();
             using (new EditorControls(map.DebugSceneComponent<MapSavePoints>() || (duel && duel.Active) ||
                 (flight && flight.DebugFlightActive)))
-                if (GUILayout.Button("Обнулить HP")) pendingAction = KillHarry;
+                if (Button("Обнулить HP")) pendingAction = KillHarry;
             GUILayout.EndHorizontal();
-            draft.Invulnerable = GUILayout.Toggle(draft.Invulnerable, "Неуязвимость");
+            draft.Invulnerable = ToggleCheck(draft.Invulnerable, "Неуязвимость");
             GUILayout.Space(10);
             GUILayout.Label("Инвентарь", section);
             Field(draft.Beans);
@@ -284,17 +450,17 @@ namespace Hp2.Player
                 string availability = spell.Available ? "Доступно" :
                     spell.Mode == CampaignState.SpellOverride.Disabled ? "Отключено" : "Не изучено";
                 GUILayout.Label(availability, caption, GUILayout.Width(96));
-                spell.Mode = (CampaignState.SpellOverride)GUILayout.Toolbar((int)spell.Mode, SpellModes, GUILayout.Height(24));
+                spell.Mode = (CampaignState.SpellOverride)Segments((int)spell.Mode, SpellModes, 26);
                 GUILayout.EndHorizontal();
             }
             GUILayout.Space(8);
-            if (GUILayout.Button("Все по сюжету", GUILayout.Height(27)))
+            if (Button("Все по сюжету", GUILayout.Height(27)))
                 foreach (var spell in draft.Spells) spell.Mode = CampaignState.SpellOverride.Story;
         }
 
         private void DrawProgress()
         {
-            progressPage = GUILayout.Toolbar(progressPage, ProgressPages, GUILayout.Height(26));
+            progressPage = Segments(progressPage, ProgressPages, 28);
             if (progressPage == 1)
             {
                 DrawCards();
@@ -326,7 +492,7 @@ namespace Hp2.Player
             var selected = stars[starIndex];
             starIndex = Choice("Звезда на карте", starIndex, stars.Length, selected.Name);
             using (new EditorControls(draft.ChangedCount == 0))
-                if (GUILayout.Button(selected.Final ? "Подобрать финальную звезду и продолжить" : "Подобрать звезду и продолжить"))
+                if (Button(selected.Final ? "Подобрать финальную звезду и продолжить" : "Подобрать звезду и продолжить"))
                     pendingAction = () => PickUpStar(pickups, selected.Name);
         }
 
@@ -346,7 +512,7 @@ namespace Hp2.Player
                 GUILayout.Label("Каталог карточек", caption);
                 return;
             }
-            cardGroup = GUILayout.Toolbar(cardGroup, CardGroups);
+            cardGroup = Segments(cardGroup, CardGroups, 28);
             GUILayout.BeginHorizontal();
             GUILayout.Label("Поиск по имени или номеру", GUILayout.Width(210));
             cardSearch = GUILayout.TextField(cardSearch, 80);
@@ -357,7 +523,7 @@ namespace Hp2.Player
                 string label = $"№{card.Id}  {card.Name}";
                 if (!Matches(label, cardSearch)) continue;
                 bool owned = draft.Cards.Contains(card.Id);
-                bool value = GUILayout.Toggle(owned, label);
+                bool value = ToggleCheck(owned, label);
                 if (value == owned) continue;
                 if (value) draft.Cards.Add(card.Id);
                 else draft.Cards.Remove(card.Id);
@@ -391,12 +557,12 @@ namespace Hp2.Player
             if (changed > 0) GUILayout.Label("Изменено полей  " + changed, caption);
             GUILayout.FlexibleSpace();
             using (new EditorControls(changed > 0))
-                if (GUILayout.Button("Сбросить правки", GUILayout.Height(30)))
+                if (Button("Сбросить правки", GUILayout.Height(30)))
                     pendingAction = ReadDraft;
             using (new EditorControls(changed > 0 && draft.InvalidNumber == null))
             {
-                if (GUILayout.Button("Применить", GUILayout.Height(30))) pendingAction = () => Apply(close: false);
-                if (GUILayout.Button("Применить и выйти", GUILayout.Height(30))) pendingAction = () => Apply(close: true);
+                if (Button("Применить", GUILayout.Height(30))) pendingAction = () => Apply(close: false);
+                if (Button("Применить и выйти", GUILayout.Height(30))) pendingAction = () => Apply(close: true);
             }
             GUILayout.EndHorizontal();
         }
@@ -426,15 +592,15 @@ namespace Hp2.Player
             GUILayout.EndHorizontal();
         }
 
-        private static int Choice(string label, int index, int count, string name)
+        private int Choice(string label, int index, int count, string name)
         {
             GUILayout.BeginHorizontal();
             GUILayout.Label(label, GUILayout.Width(144));
             using (new EditorControls(count > 1))
-                if (GUILayout.Button("‹", GUILayout.Width(30))) index = (index + count - 1) % count;
+                if (Button("‹", GUILayout.Width(34), GUILayout.Height(28))) index = (index + count - 1) % count;
             GUILayout.Label(name, GUILayout.ExpandWidth(true));
             using (new EditorControls(count > 1))
-                if (GUILayout.Button("›", GUILayout.Width(30))) index = (index + 1) % count;
+                if (Button("›", GUILayout.Width(34), GUILayout.Height(28))) index = (index + 1) % count;
             GUILayout.EndHorizontal();
             return index;
         }
@@ -459,5 +625,26 @@ namespace Hp2.Player
             }
             public void Dispose() => GUI.enabled = previous;
         }
+
+        // F1 buttons keep the FrontEnd layout and click handling but get the
+        // same rounded hover glow as the menu. GUILayout.Button is expanded
+        // into GetRect + GUI.Button so the glow can be drawn underneath.
+        private bool Button(string text, params GUILayoutOption[] options) =>
+            Button(new GUIContent(text), GUI.skin.button, options);
+
+        private bool Button(string text, GUIStyle style, params GUILayoutOption[] options) =>
+            Button(new GUIContent(text), style, options);
+
+        private bool Button(Texture2D image, GUIStyle style, params GUILayoutOption[] options) =>
+            Button(new GUIContent(image), style, options);
+
+        private bool Button(GUIContent content, GUIStyle style, params GUILayoutOption[] options)
+        {
+            var rect = GUILayoutUtility.GetRect(content, style, options);
+            if (GUI.enabled && rect.Contains(Event.current.mousePosition))
+                MagicFocus.Rounded(rect, 7f);
+            return GUI.Button(rect, content, style);
+        }
+
     }
 }

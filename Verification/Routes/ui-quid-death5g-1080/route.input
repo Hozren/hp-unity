@@ -1,0 +1,13 @@
+wait 3
+shot start
+wait 30
+debug
+debugtab 1 0
+waitr 1
+shot flight-debug
+waitr 10
+save
+waitr 1
+shot after-death
+waitr 2
+stop

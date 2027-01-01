@@ -1,0 +1,21 @@
+wait 1
+cam -8.9 1.8 -69.0 -8.9 1.15 -72.1 45
+open ChestGold0
+open ChestWood2
+open ChestIron1
+wait 3
+shot chest
+wait 2
+tp -70.26 4.86 -41.83
+wait 0.5
+use InvisibleSpawn0
+wait 4
+shot prop
+tp -50.5 -0.5 -20.5
+cam -47.5 1.8 -16.0 -50.5 1.4 -23.4 60
+wait 1
+use Knightspawn0
+wait 1.5
+shot knight
+wait 3
+stop

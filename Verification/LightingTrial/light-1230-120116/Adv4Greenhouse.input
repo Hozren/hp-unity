@@ -1,0 +1,29 @@
+waitr 1
+debug
+waitr .25
+debuglight
+debug
+waitr .45
+hallview -31 -0.2 80 -30.77 .01 83.48 46
+waitr .33
+shot rope
+hallview -32.5 .1 78 -30.25 .22 81.26 65
+waitr .33
+shot fire
+hallview -11 -1.3 -9.73 -12.79 -2.49 -9.72 55
+waitr .33
+shot spider
+hallview -1.59 8 43.9 -1 3.5 44.5 80
+waitr .33
+shot floor
+hallcheck 12
+waitr .3
+shot sunlight
+hallcheck 0
+tp -5.04 -1.8 -9.73
+waitr .9
+hallview -10 -.5 -10 -10 -2.6 -9.72 75
+waitr .33
+shot walk
+waitr .4
+stop

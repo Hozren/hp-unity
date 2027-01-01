@@ -1,0 +1,59 @@
+waitr 1
+hallview -35 5 -17 -42.7 7 -19 62
+waitr .2
+shot classic
+debug
+waitr .2
+debuglight
+debug
+waitr .3
+hallview -35 5 -17 -42.7 7 -19 62
+hallcheck 0
+waitr .15
+shot sideOn
+hallcheck 3
+waitr .15
+shot sideMask
+hallcheck 4
+waitr .15
+shot sideOff
+hallview -39 1 -18 -42.7 7 -26 66
+hallcheck 0
+waitr .15
+shot stairsOn
+hallcheck 3
+waitr .15
+shot stairsMask
+hallcheck 4
+waitr .15
+shot stairsOff
+hallview -47 2 -13 -42 6 -21 64
+hallcheck 0
+waitr .15
+shot crossOn
+hallcheck 3
+waitr .15
+shot crossMask
+hallcheck 4
+waitr .15
+shot crossOff
+hallview -28 -5.15 3.35 -16.96 -4.6 3.22 60
+hallcheck 0
+waitr .15
+shot wallOn
+hallcheck 3
+waitr .15
+shot wallMask
+hallcheck 4
+waitr .15
+shot wallOff
+hallcheck 0
+hallview -35 5 -17 -42.7 7 -19 62
+debug
+waitr .2
+debuglight
+debug
+waitr .3
+shot restored
+waitr .4
+stop

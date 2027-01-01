@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Хогвартс · Сравнение освещения</title>
+<style>
+body{background:#11151e;color:#f6e7cd;font:16px system-ui;margin:3vh auto;width:min(94vw,1280px)}
+h1{font:normal clamp(24px,4vw,38px) Georgia}
+button{font:inherit;border:1px solid #786449;border-radius:6px;padding:.55em 1em;color:inherit;background:transparent;margin:0 .5em .5em 0;cursor:pointer}
+button[aria-pressed=true]{background:#eac98f;color:#131722}
+figure{position:relative;margin:1em 0;aspect-ratio:16/9;--split:50%}
+img,input,figure:after{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure:after{content:"";left:var(--split);width:2px;background:#ffe7bb;pointer-events:none}
+input{opacity:0;cursor:ew-resize}
+figure:focus-within{outline:1px solid #cca368}
+footer{display:flex;justify-content:space-between;gap:1em}
+small{color:#b2bbcb}
+</style>
+<h1>Хогвартс · Сравнение освещения</h1>
+<nav aria-label="Исправления большой лестницы"><button data-correction="light-1230-041437 torch">Настенный факел</button><button data-correction="light-1230-041901 niche">Угол у бобов</button><button data-correction="light-1230-041437 tower">Окно башни</button><button data-correction="light-1230-041901 librarySun">Луч в библиотеке · маска</button></nav>
+<nav aria-label="Большая лестница"><button data-grand="classic trial">Большая лестница · портреты</button><button data-grand="atriumOff atrium">Верхняя площадка</button><button data-grand="lower">Фонари внизу</button><button data-grand="upper">Фонари наверху</button></nav>
+<nav><button data-quality="bowl bowl">Огонь в чаше</button><button data-quality="tables tables">Свет над столами</button><button data-quality="steps0 steps3">Лучи и лестница</button><button data-quality="light1 light3">Низкое и высокое</button></nav>
+<nav><button data-shadow="candles">Свечи в тайнике</button><button data-shadow="hearth">Камин</button><button data-shadow="chest">Сундук</button><button data-shadow="logs">Камин без персонажа</button></nav>
+<nav><button data-shadow="stairs">Два фонаря</button><button data-shadow="near">Огненная колонна</button><button data-shadow="clear">Ступени без персонажа</button><button data-shadow="away">Пол у колонны</button></nav>
+<nav><button data-spill="stairs">Свет на лестнице</button><button data-spill="lamp">У фонаря</button><button data-spill="fire">У огня на тумбе</button><button data-spill="hallfire">Огонь в зале</button></nav>
+<nav><button data-bounce="landing">Переотражения · лестница</button><button data-bounce="lamp">Доспехи</button><button data-bounce="logs">Камин</button><button data-bounce="secret">Тайник</button><button data-bounce="lower">Коридор</button><button data-bounce="fire">Пламя</button></nav>
+<nav><button data-sun="stairsOff stairsOn">Лучи · с лестницы</button><button data-sun="sideOff sideOn">Сбоку</button><button data-sun="southOff southOn">У колонны</button><button data-sun="lowerOff lowerOn">Нижний коридор</button><button data-sun="classic sideOn">Весь режим F1</button></nav>
+<nav><button data-field="atrium">Зал с гербами · до и после</button><button data-field="trial">Коридор · до и после</button></nav>
+<nav><button data-pair-light="walk00">Галерея у колонны</button><button data-pair-light="walk04">Четыре шага камеры</button><button data-pair-light="hearth0">Камин с поленьями</button><button data-pair-light="lamp">Люмос · фонарь</button><button data-pair-light="column">Люмос · тумба</button></nav>
+<nav><button data-warm="fire">Цвет огня</button><button data-warm="stairs">Радиус фонарей</button><button data-warm="lamp">Стекло</button><button data-warm="turn2">Камера прямо</button><button data-warm="turn4">Камера вверх</button></nav>
+<nav><button data-prop="crest">Витраж</button><button data-prop="arch">Окна</button><button data-prop="lamp">Фонарь</button><button data-prop="fire">Огонь на тумбе</button><button data-prop="hallfire">Факел в зале</button></nav>
+<nav><button data-arch="view00">Арка · из коридора</button><button data-arch="view04">Арка · у окна</button><button data-arch="view10">Арка · у портрета</button></nav>
+<nav><button data-map="dark">Тайник · свечи погашены</button><button data-map="single">Одна свеча</button><button data-map="lit">Четыре свечи</button><button data-map="Entryhall_hub" data-pair="atriumOff atrium">Гербы факультетов</button><button data-map="Entryhall_hub">Вестибюль</button><button data-map="Grandstaircase_hub">Лестница · ранний вариант</button><button data-map="Adv1Willow">Гремучая ива</button></nav>
+<figure><img id="after" alt="Экспериментальный свет"><img id="before" alt="Исходный свет"><input aria-label="Доля исходного кадра" type="range" value="50"></figure>
+<footer><span>Исходный свет</span><small>Перетаскивайте границу или используйте ← →</small><span>Экспериментальный свет</span></footer>
+<p><small>Камера фиксирована. Дождь, персонажи и анимации могут смещаться между кадрами.</small></p>
+<script>
+const buttons=document.querySelectorAll('button');
+for(const button of buttons)button.onclick=()=>{
+  for(const item of buttons)item.setAttribute('aria-pressed',item===button);
+  const warm=button.dataset.warm;
+  const prop=button.dataset.prop||warm;
+  const arch=button.dataset.arch||prop;
+  const labels=document.querySelectorAll('footer span');
+  if(button.dataset.correction){
+    const correctedBatch="light-1230-042809";
+    const [oldBatch,shot]=button.dataset.correction.split(' ');
+    const url=batch=>batch+'/'+batch+'-details/'+shot+'.png';
+    labels[0].textContent=document.querySelector('#before').alt='До исправления';
+    labels[1].textContent=document.querySelector('#after').alt='После исправления';
+    document.querySelector('#before').src=url(oldBatch);
+    document.querySelector('#after').src=url(correctedBatch);
+    return;
+  }
+  if(button.dataset.grand){
+    const grandBatch="light-1230-034808";
+    const lampBatch="light-1230-035331";
+    const [left,right]=button.dataset.grand.split(' ');
+    const batch=right?grandBatch:lampBatch;
+    const frame=(group,shot)=>batch+'/'+batch+'-'+group+'/'+shot+'.png';
+    labels[0].textContent=document.querySelector('#before').alt=right?'Классическое освещение':'Десять фонарей погашены';
+    labels[1].textContent=document.querySelector('#after').alt=right?'Улучшенное освещение':'Фонари горят';
+    document.querySelector('#before').src=frame(right?'Grandstaircase_hub':'unlit',left);
+    document.querySelector('#after').src=frame(right?'Grandstaircase_hub':'quality',right||left);
+    return;
+  }
+  if(button.dataset.quality){
+    const qualityBatch="light-1230-035432";
+    const [left,right]=button.dataset.quality.split(' ');
+    const bowls=left===right;
+    const path=(group,name)=>qualityBatch+'/'+qualityBatch+'-'+group+'/'+name+'.png';
+    labels[0].textContent=document.querySelector('#before').alt=bowls?'Чаши погашены':left==='steps0'?'Четыре эффекта выключены':'Низкое качество';
+    labels[1].textContent=document.querySelector('#after').alt=bowls?'Чаши горят':'Высокое качество';
+    document.querySelector('#before').src=path(bowls?'unlit':'quality',left);
+    document.querySelector('#after').src=path('quality',right);
+    return;
+  }
+  if(button.dataset.shadow){
+    const shadowBatch="light-1230-035333";
+    const path=state=>shadowBatch+'/'+shadowBatch+'-shadow'+state+'/'+button.dataset.shadow+'.png';
+    labels[0].textContent=document.querySelector('#before').alt='Без местных теней';
+    labels[1].textContent=document.querySelector('#after').alt='С тенями от источников света';
+    document.querySelector('#before').src=path('Off');
+    document.querySelector('#after').src=path('On');
+    return;
+  }
+  if(button.dataset.spill){
+    const spillBefore="light-1230-015450", spillAfter="light-1230-015536";
+    const path=id=>id+'/'+id+'-Entryhall_hub/'+button.dataset.spill+'.png';
+    labels[0].textContent=document.querySelector('#before').alt='Прежняя яркость';
+    labels[1].textContent=document.querySelector('#after').alt='Усиленный свет';
+    document.querySelector('#before').src=path(spillBefore);
+    document.querySelector('#after').src=path(spillAfter);
+    return;
+  }
+  if(button.dataset.bounce){
+    const bounceBatch="light-1230-014429";
+    const key=bounceBatch+'/'+bounceBatch+'-warm/'+button.dataset.bounce;
+    labels[0].textContent=document.querySelector('#before').alt='Прямой свет и фон';
+    labels[1].textContent=document.querySelector('#after').alt='С переотражениями';
+    document.querySelector('#before').src=key+'Off.png';
+    document.querySelector('#after').src=key+'On.png';
+    return;
+  }
+  if(button.dataset.sun){
+    const sunBatch="light-1230-014438";
+    const [a,b]=button.dataset.sun.split(' ');
+    const dir=sunBatch+'/'+sunBatch+'-shafts/';
+    labels[0].textContent=document.querySelector('#before').alt=a==='classic'?'Классический свет':'Без оконных лучей';
+    labels[1].textContent=document.querySelector('#after').alt='Экспериментальный свет с лучами';
+    document.querySelector('#before').src=dir+a+'.png';
+    document.querySelector('#after').src=dir+b+'.png';
+    return;
+  }
+  if(button.dataset.field){
+    const frame=b=>b+'/'+b+'-Entryhall_hub/'+button.dataset.field+'.png';
+    labels[0].textContent=document.querySelector('#before').alt='Свет по позиции камеры';
+    labels[1].textContent=document.querySelector('#after').alt='Свет по точкам карты';
+    document.querySelector('#before').src=frame("light-1230-005147");
+    document.querySelector('#after').src=frame("light-1230-010459");
+    return;
+  }
+  if(button.dataset.pairLight){
+    const shot=button.dataset.pairLight;
+    const walk=shot.startsWith('walk');
+    const current="light-1230-010423";
+    const previous="light-1230-004403";
+    const frame=(b,state)=>b+'/'+b+'-'+state+'/'+shot+'.png';
+    labels[0].textContent=document.querySelector('#before').alt=walk?'До исправления':'Погашено';
+    labels[1].textContent=document.querySelector('#after').alt=walk?'После исправления':'Горит';
+    document.querySelector('#before').src=walk?frame(previous,'burning'):frame(current,'cold');
+    document.querySelector('#after').src=frame(current,'burning');
+    return;
+  }
+  labels[0].textContent=document.querySelector('#before').alt=arch?'До исправления':'Исходный свет';
+  labels[1].textContent=document.querySelector('#after').alt=arch?'После исправления':'Экспериментальный свет';
+  if(arch){
+    const batches=warm?['light-1230-003519','light-1230-010421']:
+      prop?['light-1230-001410','light-1230-010421']:['light-1230-000136','light-1230-010505'];
+    const frame=b=>b+'/'+b+(prop?'-Entryhall_hub/':'-arch/')+arch+'.png';
+    document.querySelector('#before').src=frame(batches[0]);
+    document.querySelector('#after').src=frame(batches[1]);
+    return;
+  }
+  const batch=['dark','single','lit'].includes(button.dataset.map)?'light-1230-010501':'light-1230-010459';
+  const path=batch+'/'+batch+'-'+button.dataset.map+'/';
+  const [left,right]=(button.dataset.pair||'classic trial').split(' ');
+  document.querySelector('#before').src=path+left+'.png';
+  document.querySelector('#after').src=path+right+'.png';
+};
+buttons[0].click();
+document.querySelector('input').oninput=e=>document.querySelector('figure').style.setProperty('--split',e.target.value+'%');
+</script>
+</html>

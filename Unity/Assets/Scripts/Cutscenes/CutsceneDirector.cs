@@ -248,6 +248,11 @@ namespace Hp2.Cutscenes
         }
 
         public int ActiveScripts { get { return running.Count; } }
+        internal void ResumeWatcher(string key, CharacterModel actor)
+        {
+            if (characters && !string.IsNullOrEmpty(key) && characters.PatrolStarts.TryGetValue(key, out var first))
+                lead.ResumeWatcher(cameraMap, key, actor, first, walking);
+        }
 
         public static CutsceneDirector Install(UnrealPackage map, Transform root, Func<string, bool> trigger, CampaignState state)
         {
@@ -271,6 +276,8 @@ namespace Hp2.Cutscenes
             host.facing = new CutsceneFacing(map, host.marks, host.characters);
             host.walking = new CutsceneWalking(map, host.marks, host.characters, host.actorPaths, host.facing, root);
             host.lead = root.gameObject.AddComponent<CutsceneLeadActor>();
+            if (host.characters && host.characters.PatrolStarts.Count > 0)
+                host.lead.StartWatchers(map, host.characters, host.walking);
             MapLightSettings blockerSettings = null;
             foreach (var item in LevelActors.InLevel(map))
             {
@@ -307,6 +314,8 @@ namespace Hp2.Cutscenes
                     host.LoadChallenge(map, item);
                 if (type != "CutScene" && type != "FadeViewTrigger") continue;
                 var properties = ActorProperties.Read(map, item);
+                if (host.isolatedScenes && properties.EmbeddedThreads != null)
+                    Debug.Log($"EMBED {item.Name} tag=[{properties.Tag}] file=[{properties.FileName}] group=[{properties.Group}] excluded=[{properties.ExcludeGameStates}]");
                 if (string.IsNullOrEmpty(properties.Tag) || !properties.PresentIn(state.Current))
                     continue;
                 if (type == "FadeViewTrigger")
@@ -318,7 +327,8 @@ namespace Hp2.Cutscenes
                 }
                 var actor = new Actor { Properties = properties, TriggerStarts = properties.CutTriggerStarts,
                     PlayOnce = properties.CutPlayOnce };
-                string file = properties.FileName;
+                // Some maps retain unused threads alongside the overriding .int file.
+                string file = host.isolatedScenes && properties.EmbeddedThreads != null ? null : properties.FileName;
                 if (!string.IsNullOrEmpty(file))
                 {
                     if (file != Path.GetFileName(file)) throw new InvalidDataException("Invalid cutscene name " + file);
@@ -382,11 +392,39 @@ namespace Hp2.Cutscenes
             return handled;
         }
 
+        private readonly bool isolatedScenes = Array.IndexOf(Environment.GetCommandLineArgs(), "--verify-embedded-only") >= 0;
+        private bool checkedMarks;
+
+        private void CheckGroundMarks()
+        {
+            checkedMarks = true;
+            var plan = Environment.GetEnvironmentVariable("HP2_GROUND_MARKS");
+            if (string.IsNullOrEmpty(plan)) return;
+            Physics.SyncTransforms();
+            foreach (var pair in plan.Split(';'))
+            {
+                var fields = pair.Split('|');
+                if (fields.Length != 3 || !characters.TryFind(fields[0], out var model) || !model ||
+                    !marks.TryPosition(fields[2], out var target))
+                {
+                    Debug.Log($"MARKCHECK {pair} unavailable");
+                    continue;
+                }
+                model.CheckGroundMark(pair, target, fields[1] == "teleport");
+            }
+        }
+
         public void ScheduleLevelStart(double now)
         {
             levelStartTime = now + .2;
             campaignTouch = true;
             playerCylinder = GetComponentInChildren<CharacterController>(true);
+            if (isolatedScenes)
+            {
+                levelStartTime = null;
+                campaignTouch = false;
+                return;
+            }
             // The title sequence starts on BaseCam. During its startup delay the
             // gameplay camera otherwise shows Harry falling from the staging PlayerStart.
             if (levelStarts.Exists(actor => string.Equals(Path.GetFileName(actor.Script), "00001PrivetIntro.int",
@@ -433,6 +471,7 @@ namespace Hp2.Cutscenes
         private void Update()
         {
             if (Hp2.Player.CampaignPauseMenu.DebugOpen) return;
+            if (isolatedScenes && !checkedMarks && playerCylinder) CheckGroundMarks();
             TickChallenge();
             Advance(UpdateFastForward(Time.timeAsDouble));
             // Only cutscene speech keeps the letterbox after Release <player>; ordinary
@@ -763,6 +802,16 @@ namespace Hp2.Cutscenes
                 lead.LeavePatrol(actorArgs[0], false);
                 return AwaitMotion(instance, track, walk, turnCue, MotionKind.Walk);
             }
+            // Like Teleport, a move to a removed mark cannot produce a pending motion.
+            if (actorArgs.Length == 3 && (actorArgs[1].Equals("WalkTo", StringComparison.OrdinalIgnoreCase) ||
+                actorArgs[1].Equals("RunTo", StringComparison.OrdinalIgnoreCase)) &&
+                characters && characters.TryFind(actorArgs[0], out _) &&
+                !characters.TryFind(actorArgs[2], out _) && !marks.TryPosition(actorArgs[2], out _))
+            {
+                Debug.LogWarning($"Missing cutscene walk mark: {command}");
+                if (!string.IsNullOrEmpty(turnCue)) instance.Cues.Add(turnCue);
+                return true;
+            }
             if (facing.Start(actorArgs, out int turn, out bool waitForTurn))
             {
                 // DoTurnTo enters stateTurningTo, replacing HPawn's stateLeadingActor or waiting state.
@@ -899,6 +948,9 @@ namespace Hp2.Cutscenes
                 marks.TryPosition(words[2], out var marker))
             {
                 bool teleport = words[1].Equals("Teleport", StringComparison.OrdinalIgnoreCase);
+                if (teleport && movingActor.transform.parent.name == "ron0" &&
+                    Path.GetFileNameWithoutExtension(cameraMap.Path).Equals("PrivetDr", StringComparison.OrdinalIgnoreCase))
+                    movingActor.Renderer.forceRenderingOff = false;
                 if (movingActor.UsesGroundMotion)
                 {
                     StopNpcGroundMotion(words[0], movingActor);
@@ -920,12 +972,25 @@ namespace Hp2.Cutscenes
             }
             // The Great Hall seating tracks also name unused places. With no subject the
             // original command creates no pending wait, so the next seated pupil still moves.
-            if (actorArgs.Length == 3 && turnCue == null &&
-                actorArgs[1].Equals("Teleport", StringComparison.OrdinalIgnoreCase) &&
-                characters && !characters.IsDeclared(actorArgs[0]) && !marks.TryPosition(actorArgs[0], out _) &&
-                marks.TryPosition(actorArgs[2], out _))
-                return true;
-            if (words.Length >= 2 && words[1].Equals("DestroyControllers", StringComparison.OrdinalIgnoreCase) &&
+        if (actorArgs.Length == 3 && turnCue == null &&
+            actorArgs[1].Equals("Teleport", StringComparison.OrdinalIgnoreCase) &&
+            characters && !characters.IsDeclared(actorArgs[0]) && !marks.TryPosition(actorArgs[0], out _) &&
+            marks.TryPosition(actorArgs[2], out _))
+            return true;
+        // HousePointCeremony.int sends GMaleHuf2 and GFemRav1 to JustinHidden,
+        // a destination that Entryhall_hub does not contain. Engine.Actor.Teleport
+        // has no place to move to, but the cutscene thread must still advance.
+        if (words.Length >= 3 &&
+            words[1].Equals("Teleport", StringComparison.OrdinalIgnoreCase) &&
+            !words[0].Equals(playerName, StringComparison.OrdinalIgnoreCase) &&
+            characters && characters.TryFind(words[0], out _) &&
+            !marks.TryPosition(words[2], out _))
+        {
+            Debug.LogWarning($"Can't find Teleport location '{words[2]}' for {words[0]}");
+            if (!string.IsNullOrEmpty(turnCue)) instance.Cues.Add(turnCue);
+            return true;
+        }
+        if (words.Length >= 2 && words[1].Equals("DestroyControllers", StringComparison.OrdinalIgnoreCase) &&
                 characters && characters.TryFind(words[0], out var controlledActor))
             {
                 var actor = controlledActor.transform.parent;
@@ -966,10 +1031,12 @@ namespace Hp2.Cutscenes
                 if (words.Length >= 2) dispatchTrigger(words[1]);
                 return true;
             }
-            if (words.Length == 2 && words[1].Equals("ResetLevel", StringComparison.OrdinalIgnoreCase))
+            if (actorArgs.Length == 2 && characters && characters.IsPlayer(actorArgs[0]) &&
+                actorArgs[1].Equals("ResetLevel", StringComparison.OrdinalIgnoreCase))
             {
-                // Original CutScript resets the named pawn; advancing the stream is the critical part.
-                Debug.Log("ResetLevel acknowledged for " + words[0]);
+                GetComponent<PawnBumpLines>()?.ClearPursuit();
+                lead.RestartPatrols(cameraMap, characters, walking);
+                if (!string.IsNullOrEmpty(turnCue)) instance.Cues.Add(turnCue);
                 return true;
             }
             if (words.Length == 3 && words[1].Equals("AddHPointsG", StringComparison.OrdinalIgnoreCase) &&
@@ -1108,7 +1175,14 @@ namespace Hp2.Cutscenes
                     default: continue;
                 }
             }
-            if (!dialogue.TryStart(words[2], out voice, true, true)) return false;
+            if (!dialogue.TryStart(words[2], out voice, true, true) &&
+                !dialogue.TryStartSilent(words[2], out voice, true, true))
+            {
+                // No source can finish or send a cue for an absent line. Treat
+                // it as already stopped, including the asynchronous cue path.
+                Debug.LogWarning($"Missing cutscene speech and subtitle: {words[2]}");
+                return true;
+            }
             if (!characters || !characters.TryFind(words[0], out var speaker)) return true;
             if (start != null && !speaker.HasSequence(start)) start = null;
             if (loop != null && !speaker.HasSequence(loop)) loop = null;
@@ -1443,6 +1517,8 @@ namespace Hp2.Cutscenes
         {
             var placement = AuthoredPlayerPlacement();
             if (!placement || !playerCylinder) return;
+            // The offset measured at the map's staging point is invalid at the live cylinder.
+            characters.Player.CancelSettle();
             placement.SetPositionAndRotation(playerCylinder.transform.position,
                 Quaternion.Euler(0f, playerCylinder.transform.eulerAngles.y, 0f));
         }

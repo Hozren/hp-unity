@@ -204,16 +204,73 @@ namespace Hp2.Player
 
             var evt = Event.current;
             if (evt.type != EventType.KeyDown) return;
-            if (evt.keyCode == KeyCode.PageUp && first > 0)
+            if (HandleKey(evt.keyCode)) evt.Use();
+        }
+
+        internal string KeyboardState =>
+            $"series={series} page={page} slot={slot} special={(showSpecial ? 1 : 0)}";
+
+        internal bool HandleKey(KeyCode key)
+        {
+            if (catalog.Count == 0) return false;
+            switch (key)
             {
-                ChangePage(-1);
-                evt.Use();
+                case KeyCode.LeftArrow: MoveCard(-1); return true;
+                case KeyCode.RightArrow: MoveCard(1); return true;
+                case KeyCode.UpArrow: ChangeSeries(1); return true;
+                case KeyCode.DownArrow: ChangeSeries(-1); return true;
+                case KeyCode.PageUp:
+                    if (page * PageSize > 0) ChangePage(-1);
+                    return true;
+                case KeyCode.PageDown:
+                    if ((page + 1) * PageSize < RegularCapacity) ChangePage(1);
+                    return true;
+                default: return false;
             }
-            else if (evt.keyCode == KeyCode.PageDown && last < regularCapacity)
+        }
+
+        private int RegularCapacity =>
+            capacity[series] - (series == Gold && catalog.ContainsKey(HarryCardId) ? 1 : 0);
+
+        private void MoveCard(int direction)
+        {
+            int first = page * PageSize;
+            int count = Mathf.Clamp(collected[series].Count - first, 0, PageSize);
+            if (series == Gold && special != null)
             {
-                ChangePage(1);
-                evt.Use();
+                if (showSpecial)
+                {
+                    if (direction < 0 && count > 0)
+                    {
+                        showSpecial = false;
+                        Select(Mathf.Max(0, count - 1));
+                    }
+                    return;
+                }
+                if (count == 0 || (direction > 0 && slot >= count - 1))
+                {
+                    if (direction > 0)
+                    {
+                        showSpecial = true;
+                        descriptionScroll = Vector2.zero;
+                    }
+                    return;
+                }
             }
+            if (count <= 0) return;
+            if (slot >= count) Select(count - 1);
+            int next = slot + direction;
+            if (next < 0 || next >= count) return;
+            Select(next);
+        }
+
+        private void ChangeSeries(int direction)
+        {
+            int next = Mathf.Clamp(series + direction, 0, Gold);
+            if (next == series) return;
+            series = next;
+            page = 0;
+            Select(0);
         }
 
         private bool PageButton(Rect bounds, bool previous, string range, GUIStyle style)
@@ -311,7 +368,9 @@ namespace Hp2.Player
         private void ChangePage(int direction)
         {
             page += direction;
-            Select(slot);
+            int first = page * PageSize;
+            int count = Mathf.Clamp(collected[series].Count - first, 0, PageSize);
+            Select(Mathf.Clamp(slot, 0, Mathf.Max(0, count - 1)));
         }
 
         private void Select(int index)

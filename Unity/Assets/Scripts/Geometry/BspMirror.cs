@@ -37,7 +37,7 @@ namespace Hp2.Geometry
         private void OnWillRenderObject()
         {
             var viewer = Camera.current;
-            if (!viewer || rendering || !enabled) return;
+            if (!viewer || rendering || !enabled || viewer.cameraType == CameraType.Reflection) return;
             Vector3 point = transform.TransformPoint(localPoint);
             Vector3 normal = transform.TransformDirection(localNormal).normalized;
             if (Vector3.Dot(viewer.transform.position - point, normal) <= 0) return;

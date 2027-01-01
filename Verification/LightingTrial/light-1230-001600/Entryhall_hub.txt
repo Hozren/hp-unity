@@ -1,0 +1,44 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-001600\light-1230-001600-Entryhall_hub\player.log
+(-48.95, -0.50, 12.85)
+DRV CAM pos=(-44.50, 1.00, -25.37) target=(-50.50, 0.80, -23.37) fov=50
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot knight1 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-001600-Entryhall_hub\knight1.png
+DRV CMD hallview -44.5 1 -24.37 -50.5 .8 -23.37 50 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-44.50, 1.00, -24.37) target=(-50.50, 0.80, -23.37) fov=50
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+Scene 02020GoToDADA.int waiting at line 29, cues HarryDone1,RonDone1
+DRV CMD shot knight2 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-001600-Entryhall_hub\knight2.png
+DRV CMD hallview -44.5 1 -23.37 -50.5 .8 -23.37 50 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-44.50, 1.00, -23.37) target=(-50.50, 0.80, -23.37) fov=50
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot knight3 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-001600-Entryhall_hub\knight3.png
+DRV CMD hallview -44.5 1 -22.37 -50.5 .8 -23.37 50 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-44.50, 1.00, -22.37) target=(-50.50, 0.80, -23.37) fov=50
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+Scene 02020GoToDADA.int waiting at line 31, cues HarryDone1,RonDone1
+DRV CMD shot knight4 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-001600-Entryhall_hub\knight4.png
+DRV CMD hallview -44.5 1 -21.37 -50.5 .8 -23.37 50 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-44.50, 1.00, -21.37) target=(-50.50, 0.80, -23.37) fov=50
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot knight5 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-001600-Entryhall_hub\knight5.png
+DRV CMD hallview -44.5 1 -20.37 -50.5 .8 -23.37 50 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-44.50, 1.00, -20.37) target=(-50.50, 0.80, -23.37) fov=50
+DRV CMD waitr .15 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot knight6 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-001600-Entryhall_hub\knight6.png
+DRV CMD waitr .4 pos=(-48.95, -0.50, 12.85)
+Scene 02020GoToDADA.int waiting at line 32, cues HarryDone1,RonDone1
+DRV CMD stop pos=(-48.95, -0.50, 12.85)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-001600\light-1230-001600-Entryhall_hub
+[[53.015727272727275, 66.06736363636364, 89.17663636363636], [52.47727272727273, 65.008, 87.20154545454545], [54.08354545454545, 65.4599090909091, 85.63772727272728], [53.25781818181818, 64.2939090909091, 84.20654545454545], [54.06090909090909, 65.64045454545455, 86.21236363636363], [39.25563636363636, 48.47590909090909, 63.083363636363636], [53.348, 64.69463636363636, 84.49963636363637]]

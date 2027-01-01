@@ -1,0 +1,50 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-022000\light-1230-022000-Adv4Greenhouse\config -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-022000\light-1230-022000-Adv4Greenhouse\player.log
+t supported
+Triggers on concave MeshColliders are not supported
+Map loading caption dots=1
+UIHD HP2_Menu/HP2beancounter 256x256
+UIHD HP2_Menu/HP2WiggentreeBark 256x256
+UIHD HP2_Menu/HP2FlobberwormMucus 256x256
+UIHD HP2_Menu/HP2Bicorn 256x256
+UIHD HP2_Menu/HP2boomslang 256x256
+UIHD HP2_Menu/HP2WiggenwellPotion 256x256
+UIHD HP2_Menu/HP2CardFolio 512x512
+UIHD HP2_Menu/HP2StarCounter 256x256
+BSP lighting: 43 mapped surfaces, 64x128 atlas, 2471 shadow bytes
+Map loading caption dots=2
+HDTEX HPModels/Skins.skvenomous2Tex0 opaque 256x1024 DXT1
+LUMOSFIX BIND fixtures=2 missing=0 candle_template=none attached_emitters=0 fireplace_fx=FireHP2_bigtorch1
+LUMOSFIX SOURCE LampEntrance0
+LUMOSFIX SOURCE LampEntrance1
+Forest spiders loaded: placed=3 spawners=0 vuln=22
+Map loading caption dots=3
+Diffindo obstacles loaded: 12
+DRV TRAVEL (-38.99, -8.38, 76.46)
+Map loading screen hidden
+Loaded campaign slot 6: Adv4Greenhouse.unr
+DRV CMD waitr 1 pos=(-38.99, -8.38, 76.46)
+Scene check Adv4Greenhouse #1 start Adv4Greenhouse.unr.CutScene3 frame=48 time=1.82 state=GState020 playerCaptures=0
+Level-start cutscene Adv4Greenhouse.unr.CutScene3
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 10, cues 
+MOVER VOICE Mover4 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover4 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=1.9498
+MOVER VOICE Mover10 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover10 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=1.9498
+DRV CMD cam 6.39 .05 -8.63 6.39 .05 -5.63 42 pos=(-39.00, -8.55, 74.63)
+DRV CAM pos=(6.39, 0.05, -8.63) target=(6.39, 0.05, -5.63) fov=42
+DRV CMD waitr .3 pos=(-39.00, -8.56, 74.60)
+Gnome collected bean, held=1
+Mover Mover4 (EntryBars) reached key 1 at (-39.22, -8.94, 81.08)
+Mover Mover10 (EntryBars) reached key 1 at (-38.81, -7.32, 80.87)
+DRV CMD shot lamp pos=(-39.00, -8.57, 73.92)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-022000-Adv4Greenhouse\lamp.png
+DRV CMD waitr .4 pos=(-39.00, -8.57, 73.89)
+DRV CMD stop pos=(-39.01, -8.58, 73.01)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-022000\light-1230-022000-Adv4Greenhouse
+Adv4Greenhouse glass 243.66897959183675 235.5011224489796 155.3362244897959

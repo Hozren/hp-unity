@@ -1,0 +1,22 @@
+wait .75
+learn 4
+tp -182.11 30.45 40.61
+wait 1
+lookat -179.666 33.924 36.387
+wait .6
+lumosfixtures NorrisTorch1
+shot torch-before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures NorrisTorch1
+shot torch-off
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures NorrisTorch1
+shot torch-on
+wait .2
+stop

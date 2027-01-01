@@ -1,0 +1,29 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --verify-embedded-only --config-dir D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-172427\Adv11aCorridor-GState000-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-172427\scenes-261230-172427-Adv11aCorridor-GState000\player.log
+e gap=-0.002 dot=-1.000 clip=Walk
+STAGE firecrabSmall1 frame=216 pos=(-72.219, -51.460, -72.086) yaw=178.7 walk=True still=False gap=-0.002 dot=1.000 clip=Walk
+STAGE firecrabSmall2 frame=216 pos=(-60.912, -51.460, -72.617) yaw=0.3 walk=True still=False gap=-0.003 dot=1.000 clip=Walk
+STAGE firecrabSmall3 frame=216 pos=(-60.953, -51.460, -76.921) yaw=179.1 walk=True still=False gap=-0.003 dot=1.000 clip=Walk
+STAGE orangesnail0 frame=216 pos=(-37.973, -77.267, -74.838) yaw=269.8 walk=True still=False gap=-0.003 dot=1.000 clip=locomotion
+STAGE orangesnail1 frame=216 pos=(-25.536, -77.267, -74.821) yaw=90.4 walk=True still=False gap=-0.003 dot=1.000 clip=locomotion
+STAGE SavePoint0 frame=216 pos=(-55.659, -76.563, -74.827) yaw=0.0 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint2 frame=216 pos=(-15.793, -83.065, -120.298) yaw=270.0 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint3 frame=216 pos=(-16.021, -165.006, -11.486) yaw=90.7 walk=False still=False gap=na dot=1.000 clip=
+DRV CMD stop pos=(-90.80, -51.14, -74.75)
+STAGE firecrabSmall0 frame=218 pos=(-72.256, -51.460, -77.393) yaw=180.3 walk=True still=False gap=-0.002 dot=1.000 clip=Walk
+STAGE firecrabSmall1 frame=218 pos=(-72.202, -51.460, -72.797) yaw=178.7 walk=True still=False gap=-0.002 dot=1.000 clip=Walk
+STAGE firecrabSmall2 frame=218 pos=(-60.908, -51.460, -71.905) yaw=0.3 walk=True still=False gap=-0.003 dot=1.000 clip=Walk
+STAGE firecrabSmall3 frame=218 pos=(-60.942, -51.460, -77.632) yaw=179.1 walk=True still=False gap=-0.003 dot=1.000 clip=Walk
+STAGE orangesnail0 frame=218 pos=(-38.329, -77.267, -74.840) yaw=269.8 walk=True still=False gap=-0.003 dot=1.000 clip=locomotion
+STAGE orangesnail1 frame=218 pos=(-25.180, -77.267, -74.824) yaw=90.4 walk=True still=False gap=-0.003 dot=1.000 clip=locomotion
+STAGE SavePoint0 frame=218 pos=(-55.659, -76.213, -74.821) yaw=0.0 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint2 frame=218 pos=(-15.799, -82.716, -120.298) yaw=270.0 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint3 frame=218 pos=(-16.015, -164.656, -11.486) yaw=90.7 walk=False still=False gap=na dot=1.000 clip=
+Snail orangesnail0 trail disabled; cause=disabled cleared=33
+Snail orangesnail1 trail disabled; cause=disabled cleared=33
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-172427\scenes-261230-172427-Adv11aCorridor-GState000

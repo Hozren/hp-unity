@@ -2,10 +2,16 @@ Shader "HP2/Baked BSP"
 {
     Properties
     {
+        [HideInInspector] _NeutralGlass ("Clear glass", Float) = 0
+        [HideInInspector] _HallGloss ("Hall finish", Float) = .2
+        [HideInInspector] _HallWindow ("Window", Float) = 0
+        [HideInInspector] _ActorOpacity ("Hall opacity", Float) = 1
+        [HideInInspector] _Masked ("Hall mask", Float) = 0
         [HideInInspector] _SrcBlend ("Source blend", Float) = 1
         [HideInInspector] _DstBlend ("Destination blend", Float) = 0
         [HideInInspector] _ZWrite ("Depth write", Float) = 1
         [HideInInspector] _Cull ("Culling", Float) = 2
+        [HideInInspector] _WaterKind ("Water material", Float) = 0
         _MainTex ("Surface", 2D) = "white" {}
         _BspLight ("Surface lighting", 2D) = "white" {}
         [HideInInspector] _BspDirectLight ("Packed direct surface lighting", 2D) = "white" {}
@@ -14,7 +20,7 @@ Shader "HP2/Baked BSP"
     }
     SubShader
     {
-        Tags { "RenderType"="Opaque" }
+        Tags { "RenderType"="Opaque" "HallSurface"="Solid" }
         Blend [_SrcBlend] [_DstBlend]
         ZWrite [_ZWrite]
         Cull [_Cull]
@@ -23,8 +29,10 @@ Shader "HP2/Baked BSP"
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma target 3.0
+            #pragma multi_compile_local _ HP2_WATER HP2_WET_STONE
+            #pragma target 3.5
             #include "UnityCG.cginc"
+            #include "TrialLighting.cginc"
             struct Vert
             {
                 float4 pos : POSITION;
@@ -49,6 +57,11 @@ Shader "HP2/Baked BSP"
                 float3 backAmbient : TEXCOORD7;
             };
             sampler2D _MainTex, _BspLight, _BspDirectLight;
+            #if defined(HP2_WATER)
+            #include "CampaignWater.cginc"
+            #elif defined(HP2_WET_STONE)
+            float4 _HpWaterOptics;
+            #endif
             half _Cutoff, _LumosAlpha;
             float4 _Hp2WandLight, _Hp2WandColor;
             float4 _BspLight_TexelSize;
@@ -119,9 +132,35 @@ Shader "HP2/Baked BSP"
                 return lighting;
             }
             half4 frag(Frag i, fixed facing : VFACE) : SV_Target {
+                #if defined(HP2_WATER)
+                half4 c = waterSample(i.uv,i.world);
+                #else
                 half4 c = tex2D(_MainTex, i.uv);
+                #endif
+                half3 albedo = c.rgb;
+                #if defined(HP2_WET_STONE)
+                if(_HpWaterOptics.w>0)
+                {
+                    // Restrict wet paving to the three open fountain courts.
+                    float d=min(distance(i.world,float3(40,-13,-49.17)),
+                        min(distance(i.world,float3(-65.84,-6.5,19.51)),distance(i.world,float3(-77.2,-6.5,19.51))));
+                    float3 up=normalize(cross(ddy(i.world),ddx(i.world)));
+                    float graze=1-saturate(abs(dot(up,normalize(_WorldSpaceCameraPos-i.world))));
+                    float wet=(1-smoothstep(4,10,d))*smoothstep(.7,.98,abs(up.y));
+                    float patchiness=saturate(dot(c.rgb,float3(.3,.5,.2))*2.6);
+                    albedo=lerp(albedo,albedo*.74+float3(.10,.14,.21)*graze*graze*patchiness,wet);
+                    c.rgb=albedo;
+                }
+                #endif
                 c.a *= _LumosAlpha;
                 clip(c.a - _Cutoff);
+                if (_Hp2TrialProfile == 1)
+                {
+                    float3 normal = cross(ddy(i.world),ddx(i.world));
+                    c.rgb = physicalHall(albedo,i.world,normal,_Hp2WandLight,_Hp2WandColor.rgb);
+                    c.rgb = sceneLamps(c.rgb,albedo,i.world,normal,false);
+                    return c;
+                }
                 if (i.frontAmbient.w > 0.5)
                 {
                     float3 ambient = facing > 0 ? i.frontAmbient.rgb : i.backAmbient;
@@ -131,6 +170,9 @@ Shader "HP2/Baked BSP"
                 {
                     c.rgb *= 2.0 * tex2Dlod(_BspLight, float4(i.light, 0.0, 0.0)).rgb;
                 }
+                if (_Hp2TrialProfile > 0)
+                    c.rgb = trialLight(albedo, c.rgb, i.world, cross(ddy(i.world), ddx(i.world)), 0);
+                c.rgb = sceneLamps(c.rgb,albedo,i.world,cross(ddy(i.world),ddx(i.world)),false);
                 return c;
             }
             ENDCG

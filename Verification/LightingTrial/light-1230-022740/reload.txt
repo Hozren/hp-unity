@@ -1,0 +1,45 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-022740\config -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-022740\light-1230-022740-reload\player.log
+tate020.int waiting at line 4, cues 
+Campaign objective 
+Scene 02020GoToDADA.int waiting at line 16, cues 
+HALL field (135, 71, 252) spacing=1.05 daylight probes=1726016 bakeMs=806
+HALL flames revision=0 updateMs=30
+HALL shafts active=8
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+HALL transport surfaces=120456 probes=804279 graphMs=150
+HALL lighting view=BaseCam visibleProbes=1433042 HDR=True
+Music playing happy_hogwarts_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+Scene levelStart_EntryHallHub_GState020.int waiting at line 6, cues 
+DRV CMD tp -19 -6.6 -13 pos=(-48.01, -0.28, 17.71)
+DRV CMD waitr .45 pos=(-19.01, -6.60, -13.03)
+Scene levelStart_EntryHallHub_GState020.int waiting at line 9, cues 
+Scene check Entryhall_hub #1 finish levelStart_EntryHallHub_GState020.int frame=91 time=3.60 state=GState020 playerCaptures=1
+Scene 02020GoToDADA.int waiting at line 18, cues 
+DRV CMD hallview -24 -1 -13 -17.7 -6.15 -13 62 pos=(-20.22, -6.35, -11.98)
+DRV CAM pos=(-24.00, -1.00, -13.00) target=(-17.70, -6.15, -13.00) fov=62
+HALL lighting view=QA view camera visibleProbes=1433042 HDR=True
+DRV CMD waitr .35 pos=(-20.25, -6.35, -11.96)
+Mover Mover40 (Close_Ch1Bars) reached key 0 at (-35.76, -0.81, 15.44)
+Mover Mover41 (Close_Ch1Bars) reached key 0 at (-35.76, 0.81, 15.44)
+Mover Mover61 (CloseDungeon) reached key 0 at (-27.64, -7.32, -29.67)
+Mover Mover62 (CloseDungeon) reached key 0 at (-27.64, -6.10, -29.67)
+Mover Mover45 (Close_Ch2Bars) reached key 0 at (-71.53, 2.44, 24.79)
+Mover Mover46 (Close_Ch2Bars) reached key 0 at (-71.53, 4.06, 25.20)
+DRV CMD shot restored pos=(-20.83, -6.23, -11.46)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-022740-reload\restored.png
+DRV CMD waitr .3 pos=(-20.85, -6.22, -11.44)
+Mover Mover42 (Close_Ch4Bars) reached key 0 at (-71.53, 2.44, -59.74)
+Mover Mover44 (Close_Ch4Bars) reached key 0 at (-71.53, 4.06, -59.74)
+Scene 02020GoToDADA.int waiting at line 21, cues 
+Mover Mover38 (CloseDungeon) reached key 0 at (-29.26, -8.13, -30.07)
+Mover Mover39 (CloseDungeon) reached key 0 at (-26.01, -8.13, -29.26)
+DRV CMD stop pos=(-21.34, -6.13, -11.02)
+HALL shafts restored=8
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-022740\light-1230-022740-reload

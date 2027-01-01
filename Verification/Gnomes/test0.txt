@@ -1,0 +1,29 @@
+test_greenhouse (__main__.Gnomes.test_greenhouse) ... D:\repos\hp_claude\hp2_campaign\Verification\Routes\gnome-20261230-134931-Adv4Greenhouse-test_greenhouse
+FAIL
+test_inventory (__main__.Gnomes.test_inventory) ... ok
+
+======================================================================
+FAIL: test_greenhouse (__main__.Gnomes.test_greenhouse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\GnomeRoutes\test_gnomes.py", line 60, in test_greenhouse
+    self.assertTrue(re.search(r'Gnome ate GNOME0 Horklumps\d+ beans=[12]',log),out)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true : D:\repos\hp_claude\hp2_campaign\Verification\Routes\gnome-20261230-134931-Adv4Greenhouse-test_greenhouse
+
+----------------------------------------------------------------------
+Ran 2 tests in 15.867s
+
+FAILED (failures=1)
+Adv4Greenhouse GNOME0 Horklumps6 233 UU (1089.408569, -1215.171265, -350.433655)
+Adv6Goyle GNOME0 Horklumps60 648 UU (1208.450562, -838.313538, 576.0)
+Adv6Goyle GNOME2 Horklumps16 185 UU (1510.674805, 466.435455, 398.113342)
+Adv6Goyle GNOME1 Horklumps26 541 UU (-102.531769, -5514.420898, -113.901642)
+Adv8Forest GNOME0 Horklumps82 144 UU (-4235.027832, -4106.749023, -1142.0)
+Adv8Forest GNOME1 Horklumps25 124 UU (-4255.601563, -3930.179688, -1120.204346)
+Ch3Diffindo GNOME3 Horklumps5 338 UU (-1503.630859, 400.0, -240.0)
+Ch3Diffindo GNOME4 Horklumps5 412 UU (-1503.630859, 400.0, -240.0)
+Ch3Diffindo GNOME5 Horklumps0 223 UU (-1486.020142, 773.519897, -240.0)
+Ch3Diffindo GNOME8 Horklumps12 253 UU (1736.265625, -754.165649, -256.0)
+Grounds_hub GNOME0 Horklumps6 214 UU (-752.0, 1136.0, 16.0)
+Grounds_hub GNOME1 Horklumps2 233 UU (-3628.800537, 1169.064331, 16.0)

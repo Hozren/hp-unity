@@ -1,0 +1,37 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153200-706140-Adv9Aragog\player.log
+0000) pos=(-82.9056, -46.6795, 104.8512) clip=Walk
+MECH CMD enemy SpiderSmall16 pos=(-90.70, -40.05, 116.60)
+ENEMY SpiderSmall16 mesh=skSpiderSmallMesh bones=45 verts=106 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-79.9131, -46.6795, 103.9872) clip=Walk
+MECH CMD enemy SpiderSmall17 pos=(-90.70, -40.05, 116.60)
+ENEMY SpiderSmall17 mesh=skSpiderSmallMesh bones=45 verts=106 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-82.2951, -46.6795, 100.3576) clip=Walk
+MECH CMD enemy SpiderSmall18 pos=(-90.70, -40.05, 116.60)
+ENEMY SpiderSmall18 mesh=skSpiderSmallMesh bones=45 verts=106 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-85.7451, -46.6795, 104.8927) clip=Walk
+MECH CMD enemy SpiderSmall19 pos=(-90.70, -40.05, 116.60)
+ENEMY SpiderSmall19 mesh=skSpiderSmallMesh bones=45 verts=106 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-80.6163, -46.6795, 105.4844) clip=Walk
+MECH CMD enemy SpiderAttendent0 Idle Walk attack flippedOver pos=(-90.70, -40.05, 116.60)
+ENEMY SpiderAttendent0 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-85.5472, -46.3296, 109.7280) clip=Walk
+ENEMY CLIP SpiderAttendent0 Idle size=1.71235
+ENEMY CLIP SpiderAttendent0 Walk size=1.83804
+ENEMY CLIP SpiderAttendent0 attack size=1.96373
+ENEMY CLIP SpiderAttendent0 flippedOver size=2.48464
+MECH CMD enemy SpiderAttendent1 pos=(-90.70, -40.05, 116.60)
+ENEMY SpiderAttendent1 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-75.9968, -46.3296, 102.4128) clip=Walk
+MECH CMD enemy SpiderAttendent2 pos=(-90.70, -40.05, 116.60)
+ENEMY SpiderAttendent2 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-62.1792, -46.3296, 104.4448) clip=Walk
+MECH CMD enemy SpiderAttendent3 pos=(-90.70, -40.05, 116.60)
+ENEMY SpiderAttendent3 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-56.8960, -46.3296, 113.3856) clip=Walk
+MECH CMD enemy SpiderAttendent4 pos=(-90.70, -40.05, 116.60)
+ENEMY SpiderAttendent4 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-61.1817, -46.2196, 128.1762) clip=Walk
+MECH CMD enemy SpiderAttendent5 pos=(-90.70, -40.05, 116.60)
+ENEMY SpiderAttendent5 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-80.0608, -46.3296, 129.2352) clip=Walk
+MECH CMD wait .25 pos=(-90.70, -40.05, 116.60)
+MECH WAIT health=100 pos=(-90.70, -40.08, 116.60)
+MECH CMD stop pos=(-90.70, -40.99, 116.60)
+HALL shafts restored=3
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153200-706140-Adv9Aragog

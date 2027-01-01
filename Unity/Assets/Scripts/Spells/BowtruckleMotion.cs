@@ -265,7 +265,11 @@ namespace Hp2.Spells
             Vector3 next = body.position + movement;
             if (player && TouchesPlayer(body.position, next))
             {
-                if (data.BowtruckleTwigDamage > 0) MapSavePoints.Current?.Hurt(data.BowtruckleTwigDamage);
+                if (data.BowtruckleTwigDamage > 0)
+                {
+                    var applied = MapSavePoints.Current?.Hurt(data.BowtruckleTwigDamage);
+                    Debug.Log($"Bowtruckle {name} twig hit damage={applied}");
+                }
                 RemoveTwig();
                 return;
             }

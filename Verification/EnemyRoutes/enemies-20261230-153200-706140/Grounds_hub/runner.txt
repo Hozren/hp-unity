@@ -1,0 +1,37 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153200-706140-Grounds_hub\player.log
+ 2.31, 1.96)
+ENEMY Horklumps0 mesh=skhorklumpsMesh bones=4 verts=92 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(28.8544, 0.4064, -93.4720) clip=Idle2
+MECH CMD enemy Horklumps1 pos=(-58.70, 2.31, 1.96)
+ENEMY Horklumps1 mesh=skhorklumpsMesh bones=4 verts=92 materials=1 textured=1 active=True scale=(1.2000, 1.2000, 1.2000) pos=(30.4800, 0.4064, -93.4720) clip=idle1
+MECH CMD enemy Horklumps2 pos=(-58.70, 2.31, 1.96)
+ENEMY Horklumps2 mesh=skhorklumpsMesh bones=4 verts=92 materials=1 textured=1 active=True scale=(1.5000, 1.5000, 1.5000) pos=(29.6942, 0.4064, -92.1715) clip=Idle2
+MECH CMD enemy Horklumps3 pos=(-58.70, 2.31, 1.96)
+ENEMY Horklumps3 mesh=skhorklumpsMesh bones=4 verts=92 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-2.4968, 0.4064, -110.1175) clip=Idle2
+MECH CMD enemy Horklumps4 pos=(-58.70, 2.31, 1.96)
+ENEMY Horklumps4 mesh=skhorklumpsMesh bones=4 verts=92 materials=1 textured=1 active=True scale=(1.2000, 1.2000, 1.2000) pos=(-1.1208, 0.4064, -109.2520) clip=Idle2
+MECH CMD enemy Horklumps5 pos=(-58.70, 2.31, 1.96)
+ENEMY Horklumps5 mesh=skhorklumpsMesh bones=4 verts=92 materials=1 textured=1 active=True scale=(1.5000, 1.5000, 1.5000) pos=(-2.4886, 0.4064, -108.6537) clip=idle1
+MECH CMD enemy Horklumps6 pos=(-58.70, 2.31, 1.96)
+ENEMY Horklumps6 mesh=skhorklumpsMesh bones=4 verts=92 materials=1 textured=1 active=True scale=(1.2000, 1.2000, 1.2000) pos=(28.8544, 0.4064, -19.1008) clip=idle3
+MECH CMD enemy Horklumps7 pos=(-58.70, 2.31, 1.96)
+ENEMY Horklumps7 mesh=skhorklumpsMesh bones=4 verts=92 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(29.3108, 0.4064, -26.0562) clip=idle3
+Gnome eating GNOME0 Horklumps6 clip=eatloop pos=(29.383, 0.508, -18.813)
+MECH CMD enemy Horklumps8 pos=(-58.70, 2.31, 1.96)
+ENEMY Horklumps8 mesh=skhorklumpsMesh bones=4 verts=92 materials=1 textured=1 active=True scale=(1.4000, 1.4000, 1.4000) pos=(29.2608, 0.4064, -27.6352) clip=idle1
+MECH CMD enemy Horklumps9 pos=(-58.70, 2.31, 1.96)
+ENEMY Horklumps9 mesh=skhorklumpsMesh bones=4 verts=92 materials=1 textured=1 active=True scale=(1.2000, 1.2000, 1.2000) pos=(28.0238, 0.4064, -26.9794) clip=idle1
+MECH CMD enemy GNOME0 pos=(-58.70, 2.31, 1.96)
+ENEMY GNOME0 mesh=skgnomeMesh bones=38 verts=339 materials=3 textured=3 active=True scale=(1.2500, 1.2500, 1.2500) pos=(29.3829, 0.5080, -18.8131) clip=eatloop
+MECH CMD enemy GNOME1 pos=(-58.70, 2.31, 1.96)
+ENEMY GNOME1 mesh=skgnomeMesh bones=38 verts=339 materials=3 textured=3 active=True scale=(1.2500, 1.2500, 1.2500) pos=(30.5320, 0.5080, -91.4820) clip=runattack
+MECH CMD wait .25 pos=(-58.70, 2.31, 1.96)
+Gnome eating GNOME1 Horklumps2 clip=eatloop pos=(30.203, 0.508, -91.753)
+MECH CMD stop pos=(-58.70, 2.31, 1.96)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153200-706140-Grounds_hub

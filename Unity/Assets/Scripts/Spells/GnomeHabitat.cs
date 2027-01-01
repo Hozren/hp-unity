@@ -12,10 +12,34 @@ namespace Hp2.Spells
         internal const float Unit = .0254f;
         private readonly List<ActorProperties> holes = new List<ActorProperties>();
         private readonly List<Vector3> targets = new List<Vector3>();
+        private readonly List<Vector3> patrol = new List<Vector3>();
         private readonly RaycastHit[] contacts = new RaycastHit[24];
         private readonly Transform root;
         private readonly Func<string, bool> dispatch;
         internal readonly Camera View;
+        private HorklumpsPoison[] mushrooms;
+
+        internal HorklumpsPoison FindFood(Vector3 from, float sight, string resume = null)
+        {
+            mushrooms ??= root.GetComponentsInChildren<HorklumpsPoison>(true);
+            float best = sight * sight;
+            HorklumpsPoison nearest = null;
+            foreach (var mushroom in mushrooms)
+            {
+                if (!mushroom || !mushroom.AvailableToGnome) continue;
+                if (resume != null)
+                {
+                    if (mushroom.name == resume) return mushroom;
+                    continue;
+                }
+                Vector3 point = mushroom.transform.position;
+                float distance = (point - from).sqrMagnitude;
+                if (distance >= best || !CanSee(from, point)) continue;
+                best = distance;
+                nearest = mushroom;
+            }
+            return nearest;
+        }
 
         internal GnomeHabitat(UnrealPackage map, Transform root, MapLightSettings settings,
             string state, Func<string, bool> dispatch)
@@ -26,12 +50,27 @@ namespace Hp2.Spells
             foreach (var actor in LevelActors.InLevel(map))
             {
                 string type = map.ClassName(actor);
-                if (type != "Despawner" && type != "TargetPoint") continue;
+                if (type != "Despawner" && type != "TargetPoint" && type != "PatrolPoint") continue;
                 var data = settings.Read(actor);
                 if (!data.PresentIn(state)) continue;
                 if (type == "Despawner") holes.Add(data);
+                else if (type == "PatrolPoint") patrol.Add(data.Position);
                 else targets.Add(data.Position);
             }
+        }
+
+        internal Vector3 PatrolPoint(Vector3 from)
+        {
+            Vector3 point = from;
+            float best = float.PositiveInfinity;
+            foreach (var next in patrol)
+            {
+                float distance = (from - next).sqrMagnitude;
+                if (distance >= best || !CanSee(from, next)) continue;
+                best = distance;
+                point = next;
+            }
+            return point;
         }
 
         internal Vector3 ZoneGravityAt(Vector3 position) =>

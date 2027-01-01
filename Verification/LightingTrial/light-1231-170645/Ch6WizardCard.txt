@@ -1,0 +1,34 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-170645\Ch6WizardCard-config -screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-170645\light-1231-170645-Ch6WizardCard\player.log
+p.ogg (loop=True, volume=0.00, isPlaying=True)
+PERF used=ShadowEvents
+DRV CMD hallview -30 22 2 -30 24 13 78 pos=(65.56, 20.76, -30.57)
+DRV CAM pos=(-30.00, 22.00, 2.00) target=(-30.00, 24.00, 13.00) fov=78
+HALL quality shadows=2 bounce=2 shafts=2 reflections=2
+HALL lighting view=QA view camera visibleProbes=303202 HDR=True
+DRV CMD waitr .5 pos=(65.55, 20.76, -30.48)
+DRV CMD shot view pos=(65.46, 20.23, -27.51)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-170645-Ch6WizardCard\view.png
+DRV CMD shadowbench medium 0 5 5 pos=(65.45, 20.23, -27.42)
+BENCH casters=407 moving=25 materials=133 single=True view=Entry hall capture cameras=1 mirror=False scan=0.53 lists=0.96 submit=0.18
+Hedwig Hedwig1 follows Carpath: InterpolationPoint10 -> InterpolationPoint11
+BENCH casters=407 moving=25 materials=133 single=True view=Entry hall capture cameras=1 mirror=False scan=0.48 lists=1.01 submit=0.19
+Scene Ch6WizardCard.unr.CutScene0 waiting at line 14, cues 
+Scene check Ch6WizardCard #1 finish Ch6WizardCard.unr.CutScene0 frame=287 time=5.63 state=GState000 playerCaptures=0
+BENCH casters=407 moving=25 materials=133 single=True view=Entry hall capture cameras=1 mirror=False scan=0.35 lists=0.93 submit=0.16
+BENCH casters=407 moving=25 materials=133 single=True view=Entry hall capture cameras=1 mirror=False scan=0.39 lists=0.96 submit=0.18
+BENCH casters=407 moving=25 materials=133 single=True view=Entry hall capture cameras=1 mirror=False scan=0.42 lists=1.05 submit=0.17
+BENCH 0 medium 1920x1080 cameras=1 vsync=0 profile=1
+BENCH casters=407 moving=25 materials=133 single=True view=Entry hall capture cameras=1 mirror=False scan=0.36 lists=0.94 submit=0.17
+BENCH casters=407 moving=25 materials=133 single=True view=Entry hall capture cameras=1 mirror=False scan=0.31 lists=0.95 submit=0.16
+BENCH casters=407 moving=25 materials=133 single=True view=Entry hall capture cameras=1 mirror=False scan=0.41 lists=0.97 submit=0.18
+BENCH casters=407 moving=25 materials=133 single=True view=Entry hall capture cameras=1 mirror=False scan=0.35 lists=0.93 submit=0.17
+BENCH casters=407 moving=25 materials=133 single=True view=Entry hall capture cameras=1 mirror=False scan=0.29 lists=0.90 submit=0.16
+DRV CMD stop pos=(65.20, 20.57, -19.65)
+HALL shafts restored=115
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-170645\light-1231-170645-Ch6WizardCard

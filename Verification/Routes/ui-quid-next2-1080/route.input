@@ -1,0 +1,15 @@
+wait 3
+waitdone 80
+shot hub-before-trigger
+trigger ChangeLevelQuiditch
+wait 2
+shot after-trigger
+waitmap Quidditch 40
+shot quidditch-loaded
+wait 3
+shot quidditch-early
+wait 33
+shot quidditch-match
+wait 3
+shot quidditch-match2
+stop

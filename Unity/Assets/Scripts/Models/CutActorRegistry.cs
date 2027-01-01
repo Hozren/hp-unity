@@ -10,6 +10,7 @@ namespace Hp2.Models
         private readonly Dictionary<string,CharacterModel> visuals = new Dictionary<string,CharacterModel>(StringComparer.OrdinalIgnoreCase);
 
         internal CharacterModel Player { get; private set; }
+        internal readonly Dictionary<string,string> PatrolStarts = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
         internal string PlayerCutName { get; private set; } = "Harry";
 
         internal bool IsPlayer(string name) => string.Equals(name, PlayerCutName, StringComparison.OrdinalIgnoreCase);

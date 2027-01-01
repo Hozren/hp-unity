@@ -1489,6 +1489,7 @@ namespace Hp2.Spells
 
         private void EmitProjectileImpact(Projectile shot, Target target, Impact impact, Vector3 point, Vector3 soundPosition)
         {
+            if (impact==Impact.Actor || impact==Impact.Wall) Hp2.Rendering.WaterView.Impact(point);
             if (impact == Impact.Wall)
             {
                 if (spellParticles && spellParticles.CreateEmitter("DustCloud02_small", transform,

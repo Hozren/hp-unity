@@ -1,0 +1,34 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --verify-embedded-only --config-dir D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-181102\marks-Grounds_hub080-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-181102\scenes-261230-181102-marks-Grounds_hub080\player.log
+s=(5.793, 1.207, 20.387) yaw=249.6 walk=True still=True gap=0.000 dot=1.000 clip=vendor_idle
+SOLE GeorgeWeasley1 frame=151 grounded=True gap=0.000 mesh=0.009 clip=vendor_idle
+STAGE GeorgeWeasley1 frame=151 pos=(5.695, 1.207, 17.326) yaw=298.6 walk=True still=True gap=0.000 dot=1.000 clip=vendor_idle
+Pig Pig2 played Critters_sfx.Pig_snort07
+NPCHEADING CreatureGenerator5_GOldMaleHuf1_0 dot=1.000 frame=160
+STAGE GNOME0 frame=164 pos=(29.580, 0.508, -18.737) yaw=243.7 walk=False still=False gap=na dot=1.000 clip=runattack
+STAGE GNOME1 frame=164 pos=(30.906, 0.508, -91.088) yaw=227.6 walk=False still=False gap=na dot=1.000 clip=runattack
+STAGE SavePoint1 frame=164 pos=(93.433, -4.215, 62.581) yaw=212.8 walk=False still=False gap=na dot=1.000 clip=
+Gnome eating GNOME0 Horklumps6 clip=eatloop pos=(29.354, 0.508, -18.851)
+NPCHEADING CreatureGenerator5_GOldMaleHuf1_0 dot=1.000 frame=176
+STAGE GNOME0 frame=177 pos=(29.354, 0.508, -18.851) yaw=243.6 walk=False still=False gap=na dot=1.000 clip=eatloop
+STAGE GNOME1 frame=177 pos=(30.291, 0.508, -91.638) yaw=228.1 walk=False still=False gap=na dot=1.000 clip=runattack
+STAGE SavePoint1 frame=177 pos=(93.443, -4.098, 62.597) yaw=212.8 walk=False still=False gap=na dot=1.000 clip=
+Gnome eating GNOME1 Horklumps2 clip=eatloop pos=(30.196, 0.508, -91.723)
+DRV CMD shot map pos=(-58.70, 2.31, 1.96)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-scenes-261230-181102-marks-Grounds_hub080\map.png
+STAGE GNOME1 frame=190 pos=(30.196, 0.508, -91.723) yaw=228.1 walk=False still=False gap=na dot=1.000 clip=eatloop
+STAGE SavePoint1 frame=190 pos=(93.459, -4.339, 62.622) yaw=212.8 walk=False still=False gap=na dot=1.000 clip=
+DRV CMD waitr .35 pos=(-58.70, 2.31, 1.96)
+NPCHEADING CreatureGenerator5_GOldMaleHuf1_0 dot=1.000 frame=192
+STAGE SavePoint1 frame=203 pos=(93.476, -4.587, 62.648) yaw=212.8 walk=False still=False gap=na dot=1.000 clip=
+NPCHEADING CreatureGenerator5_GOldMaleHuf1_0 dot=1.000 frame=208
+Dropped item dropped_f3fd99e4c59747e8ad21f299a4b7101c (Jellybean) requested=(29.354, 1.778, -18.851) placed=(29.354, 1.778, -18.851)
+Gnome ate GNOME0 Horklumps6 beans=1 pos=(29.354, 0.508, -18.851)
+Hedwig Hedwig0 follows HedwigSpline: InterpolationPoint0 -> InterpolationPoint1
+DRV CMD stop pos=(-58.70, 2.31, 1.96)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-181102\scenes-261230-181102-marks-Grounds_hub080

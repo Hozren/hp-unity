@@ -1,0 +1,61 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-165230\Adv7SlythComRoom-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-165230\light-1231-165230-Adv7SlythComRoom\player.log
+
+DRV CAM pos=(-26.19, -0.95, 0.82) target=(-23.19, -1.05, 4.82) fov=78
+DRV CMD waitr .25 pos=(-26.19, -1.35, 0.82)
+DRV CMD shot classic pos=(-26.19, -1.35, 0.82)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-165230-Adv7SlythComRoom\classic.png
+DRV CMD debug pos=(-26.19, -1.35, 0.82)
+DRV DEBUG toggled
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+DRV CMD waitr .3 pos=(-26.19, -1.35, 0.82)
+DRV CMD shot panel pos=(-26.19, -1.35, 0.82)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-165230-Adv7SlythComRoom\panel.png
+DRV CMD debuglight pos=(-26.19, -1.35, 0.82)
+Trial lighting 1 enabled=True
+HALL field (198, 85, 132) spacing=1.596918 daylight probes=90071 bakeMs=129
+HALL flames revision=0 updateMs=19
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+BSP capture excluded 0/113 groups, 0 zone boundaries
+PERF used=MaterialCache
+PERF used=SpatialIndex
+PERF used=GpuSkin
+PERF used=Instancing
+PERF used=ShadowMerge
+PERF used=HiZ
+HALL shafts active=0
+HALL transport surfaces=94730 probes=718907 graphMs=136
+HALL lighting view=Preview camera visibleProbes=74949 HDR=True
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=74949 HDR=True
+PERF used=LightCull
+DRV CMD waitr .25 pos=(-26.19, -1.35, 0.82)
+PERF used=ShadowEvents
+DRV CMD shot checked pos=(-26.19, -1.35, 0.82)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-165230-Adv7SlythComRoom\checked.png
+DRV CMD debug pos=(-26.19, -1.35, 0.82)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-26.19, -1.35, 0.82)
+DRV CMD shot trial pos=(-26.19, -1.35, 0.82)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-165230-Adv7SlythComRoom\trial.png
+DRV CMD debug pos=(-26.19, -1.35, 0.82)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-26.19, -1.35, 0.82)
+DRV CMD debuglight pos=(-26.19, -1.35, 0.82)
+Trial lighting 1 enabled=False
+HALL shafts restored=0
+DRV CMD debug pos=(-26.19, -1.35, 0.82)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-26.19, -1.35, 0.82)
+DRV CMD shot restored pos=(-26.19, -1.35, 0.82)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-165230-Adv7SlythComRoom\restored.png
+DRV CMD waitr .4 pos=(-26.19, -1.35, 0.82)
+DRV CMD stop pos=(-26.19, -1.35, 0.82)
+PERF used=ModelCache
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-165230\light-1231-165230-Adv7SlythComRoom

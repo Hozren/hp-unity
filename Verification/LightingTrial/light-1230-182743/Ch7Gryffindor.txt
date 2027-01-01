@@ -1,0 +1,55 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\SoftVerified182727\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-182743\Ch7Gryffindor-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-182743\light-1230-182743-Ch7Gryffindor\player.log
+60, 20.80, 0.04)
+DRV CMD shot game pos=(23.60, 20.59, 0.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182743-Ch7Gryffindor\game.png
+DRV CMD hallview 23.6 21.150000000000002 0.04 26.6 21.05 4.04 78 pos=(23.60, 20.59, 0.04)
+DRV CAM pos=(23.60, 21.15, 0.04) target=(26.60, 21.05, 4.04) fov=78
+DRV CMD waitr .25 pos=(23.60, 20.59, 0.04)
+DRV CMD shot classic pos=(23.60, 20.59, 0.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182743-Ch7Gryffindor\classic.png
+DRV CMD debug pos=(23.60, 20.59, 0.04)
+DRV DEBUG toggled
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+DRV CMD waitr .3 pos=(23.60, 20.59, 0.04)
+DRV CMD shot panel pos=(23.60, 20.59, 0.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182743-Ch7Gryffindor\panel.png
+DRV CMD debuglight pos=(23.60, 20.59, 0.04)
+Trial lighting 1 enabled=True
+HALL field (146, 116, 144) spacing=1.05 daylight probes=961121 bakeMs=742
+HALL flames revision=0 updateMs=18
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL shafts active=7
+HALL solar slices=7 openings=7
+HALL transport surfaces=58958 probes=434452 graphMs=115
+HALL lighting view=Preview camera visibleProbes=791498 HDR=True
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=791498 HDR=True
+DRV CMD waitr .25 pos=(23.60, 20.59, 0.04)
+DRV CMD shot checked pos=(23.60, 20.59, 0.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182743-Ch7Gryffindor\checked.png
+DRV CMD debug pos=(23.60, 20.59, 0.04)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(23.60, 20.59, 0.04)
+DRV CMD shot trial pos=(23.60, 20.59, 0.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182743-Ch7Gryffindor\trial.png
+DRV CMD debug pos=(23.60, 20.59, 0.04)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(23.60, 20.59, 0.04)
+DRV CMD debuglight pos=(23.60, 20.59, 0.04)
+Trial lighting 1 enabled=False
+HALL shafts restored=7
+DRV CMD debug pos=(23.60, 20.59, 0.04)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(23.60, 20.59, 0.04)
+DRV CMD shot restored pos=(23.60, 20.59, 0.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182743-Ch7Gryffindor\restored.png
+DRV CMD waitr .4 pos=(23.60, 20.59, 0.04)
+DRV CMD stop pos=(23.60, 20.59, 0.04)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-182743\light-1230-182743-Ch7Gryffindor

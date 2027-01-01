@@ -1,0 +1,36 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Школьная форма · Проверка движения</title>
+<style>body{background:#171c23;color:#f7f4ed;font:16px system-ui;margin:3vh auto;padding:0 14px;max-width:910px}
+h1{font-size:24px}button,select{font:inherit;background:#394553;color:white;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
+button:hover{background:#795040}nav,section{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+main{display:grid;grid-template-columns:1fr 1fr;gap:10px}figure{margin:0}figcaption{margin-bottom:8px}img{width:100%;border-radius:8px}
+input{width:42%;accent-color:#e19d7f}small{color:#c1c9d4}</style>
+<h1>Шеи и движение мантий</h1>
+<small>Кадры Windows · одинаковые позы и ракурсы · 19 моделей</small>
+<nav><button data-pick="Ginny,31">Джинни · шея</button><button data-pick="Harry,208">Гарри · бег</button>
+<button data-pick="Ron,200">Рон · пятка</button><button data-pick="Ginny,231">Джинни · бег</button></nav>
+<section><select aria-label="Персонаж" id="actor"><option data-n="32">Duellist</option><option data-n="32">GOldMaleGry1</option><option data-n="32">OliverWood</option><option data-n="32">SleepingGoyle</option><option data-n="32">Ron</option><option data-n="32">Crabbe</option><option data-n="16">TomRiddleSepia</option><option data-n="16">TomRiddle</option><option data-n="32">SlytherinPrefect</option><option data-n="32">Percy</option><option data-n="32">Hermione</option><option data-n="16">HagridYoung</option><option data-n="32">GMaleSly4</option><option data-n="32">Ginny</option><option data-n="32">GFemSly4</option><option data-n="32">GeorgeWeasley</option><option data-n="32">FredWeasley</option><option data-n="32">Draco</option><option data-n="32">Harry</option></select>
+<select aria-label="Поза" id="pose"><option value="30">В покое</option><option value="31">Наклон головы</option><option value="32">Наклон в три четверти</option><option value="100">Ходьба</option><option value="200">Бег</option></select>
+<select aria-label="Ракурс" id="angle"><option value="0">Со спины</option><option value="1">В три четверти</option></select></section>
+<section><input aria-label="Фаза" id="phase" type="range" min="0" max="15" value="0"><span id="info"></span></section>
+<main><figure><figcaption>До исправления</figcaption><a><img data-dir="poses-20261231-185026"></a></figure><figure><figcaption>После исправления</figcaption><a><img data-dir="poses-20270101-233415"></a></figure></main>
+<small>Нажмите на кадр для просмотра в исходном размере. Для наклона головы использован поворот на 29°.</small>
+<script>
+const [actor,pose,angle]=document.querySelectorAll('select'),phase=document.querySelector('input');
+function show(){
+ const walkOnly=actor.selectedOptions[0].dataset.n==='16';
+ pose.lastElementChild.disabled=walkOnly;
+ if(walkOnly&&pose.value==='200')pose.value='100';
+ const moving=+pose.value>=100;
+ angle.disabled=phase.disabled=!moving;
+ const id=+pose.value+(moving?+angle.value+phase.value*2:0);
+ document.querySelector('#info').textContent=moving?'Фаза '+(+phase.value+1)+' из 16':'Крупный план';
+ for(const im of document.images)im.parentNode.href=im.src=im.dataset.dir+'/'+actor.value+'-'+id+'.png';
+}
+for(const el of [actor,pose,angle,phase])el.oninput=show;
+for(const el of document.querySelectorAll('button'))el.onclick=()=>{
+ const [name,id]=el.dataset.pick.split(',');
+ actor.value=name;pose.value=id<100?id:'200';phase.value=id<100?0:Math.floor((id-200)/2);angle.value=id%2;show()
+};
+document.querySelector('button').click();
+</script></html>

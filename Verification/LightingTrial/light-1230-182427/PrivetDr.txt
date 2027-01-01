@@ -1,0 +1,58 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\SoftVerified181533\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-182427\light-1230-182427-PrivetDr\config -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-182427\light-1230-182427-PrivetDr\player.log
+s.skLockHarryTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skLockHarryTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skLockHarryTex2 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skLockHarryTex3 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skLockHarryTex4 opaque 1024x512 DXT1
+HDTEX HPModels/Skins.skLockHarryTex5 masked 512x512 DXT5
+Map loading caption dots=0
+HDTEX HPModels/Skins.skGinnyLuciousTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGinnyLuciousTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGinnyLuciousTex2 opaque 512x512 DXT1
+HDTEX HPModels/Skins.skGinnyLuciousTex3 opaque 512x512 DXT1
+HDTEX HPModels/Skins.skGinnyLuciousTex4 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGinnyLuciousTex5 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skGinnyLuciousTex6 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HALL physical fixtures=24 window samples=160
+UIHD HP2_Menu/HP2beancounter 256x256
+UIHD HP2_Menu/HP2WiggentreeBark 256x256
+UIHD HP2_Menu/HP2FlobberwormMucus 256x256
+UIHD HP2_Menu/HP2Bicorn 256x256
+UIHD HP2_Menu/HP2boomslang 256x256
+UIHD HP2_Menu/HP2WiggenwellPotion 256x256
+UIHD HP2_Menu/HP2CardFolio 512x512
+UIHD HP2_Menu/HP2StarCounter 256x256
+Map loading caption dots=1
+LUMOSFIX BIND fixtures=20 missing=0 candle_template=candleflame0 attached_emitters=0 fireplace_fx=FireHP2_bigtorch1
+LUMOSFIX SOURCE LampEntrance0
+LUMOSFIX SOURCE LampEntrance1
+LUMOSFIX SOURCE LampEntrance2
+LUMOSFIX SOURCE LampEntrance3
+LUMOSFIX SOURCE LampEntrance4
+LUMOSFIX SOURCE LampEntrance5
+LUMOSFIX SOURCE LampEntrance6
+LUMOSFIX SOURCE LampEntrance7
+LUMOSFIX SOURCE LampEntrance8
+LUMOSFIX SOURCE LampEntrance9
+DRV TRAVEL (15.85, 18.29, -42.27)
+Map loading screen hidden
+Loaded campaign slot 6: PrivetDr.unr
+DRV CMD waitr 1 pos=(15.85, 18.29, -42.27)
+DRV CMD cam -18.25 5.04 20.63 -18.25 5.04 25.13 42 pos=(15.85, 14.04, -42.27)
+DRV CAM pos=(-18.25, 5.04, 20.63) target=(-18.25, 5.04, 25.13) fov=42
+DRV CMD waitr .3 pos=(15.85, 14.04, -42.27)
+DRV CMD shot lamp pos=(15.85, 14.04, -42.27)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182427-PrivetDr\lamp.png
+DRV CMD waitr .4 pos=(15.85, 14.04, -42.27)
+DRV CMD stop pos=(15.85, 14.04, -42.27)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-182427\light-1230-182427-PrivetDr
+PrivetDr glass 250.5381632653061 243.24357142857144 161.49448979591835

@@ -8,8 +8,10 @@ namespace Hp2.Geometry
     /// <summary>
     /// Optional HD overrides for UI textures. Files live under
     /// StreamingAssets/UIHD/{package}/{texture}.png and are only used when
-    /// HP2_HD_TEXTURES is not disabled. Unlike world overrides there are no
-    /// mipmaps: the pause menu draws these through IMGUI at screen resolution.
+    /// HP2_HD_TEXTURES is not disabled. HD UI assets are authored 4x larger
+    /// than their logical slots, so a mip chain with trilinear filtering is
+    /// needed: without it IMGUI downsamples only the base level and diagonal
+    /// edges (folio card backs, icons, slots) show stair-stepping.
     /// </summary>
     public static class UiTextureOverrides
     {
@@ -38,16 +40,17 @@ namespace Hp2.Geometry
             {
                 byte[] bytes = File.ReadAllBytes(path);
                 if (bytes.Length == 0) return false;
-                var loaded = new Texture2D(2, 2, TextureFormat.RGBA32, false, false);
+                var loaded = new Texture2D(2, 2, TextureFormat.RGBA32, true, false);
                 if (!loaded.LoadImage(bytes, false))
                 {
                     UnityEngine.Object.Destroy(loaded);
                     return false;
                 }
                 loaded.name = textureName;
-                loaded.filterMode = FilterMode.Bilinear;
+                loaded.filterMode = FilterMode.Trilinear;
                 loaded.wrapMode = TextureWrapMode.Clamp;
                 loaded.anisoLevel = 0;
+                loaded.Apply(true, false);
                 texture = loaded;
                 Debug.Log($"UIHD {packageName}/{textureName} {loaded.width}x{loaded.height}");
                 return true;

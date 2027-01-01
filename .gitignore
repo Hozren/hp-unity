@@ -21,3 +21,12 @@
 /Verification/**/obj/
 /ObjectInventory/ui_health_repeat_clamp.png
 __pycache__/
+# Keep one editable scene per collection. Exports for Unity live in Resources.
+/Art/HarryStudio/*.blend
+/Art/Faculty/*.blend
+/Art/Students/*.blend
+/Verification/**/*.blend
+!Art/HarryStudio/Harry_HD_v16.blend
+!Art/Faculty/Faculty.blend
+!Art/Students/Students.blend
+/Verification/**/*.bytes

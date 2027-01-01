@@ -1,0 +1,50 @@
+wait 2.1
+plants
+learn 19
+capturestep .025 12
+tp 12.96 -5.45 -64.45
+lookat 12.964844299316406 -5.4063 -61.75570336914062
+plants Tentacula1 frame0
+plants Tentacula1 frame1
+plants Tentacula1 frame2
+plants Tentacula1 frame3
+plants Tentacula1 frame4
+plants Tentacula1 frame5
+plants Tentacula1 frame6
+plants Tentacula1 frame7
+capturestep .025 12
+plants Tentacula1 frame8
+plants Tentacula1 frame9
+plants Tentacula1 frame10
+plants Tentacula1 frame11
+plants Tentacula1 frame12
+plants Tentacula1 frame13
+plants Tentacula1 frame14
+plants Tentacula1 frame15
+plants Tentacula1 frame16
+plants Tentacula1 frame17
+capturestep .025 12
+plants Tentacula1 frame18
+plants Tentacula1 frame19
+plants Tentacula1 frame20
+health
+wait .4
+plants Tentacula1 rest
+tp 12.96 -5.45 -66
+wait .6
+aim Tentacula1
+wait 1
+plants Tentacula1 stun
+aim Tentacula1 limb 4
+wait .8
+plants Tentacula1 protected
+wait 7
+plants Tentacula1 wake
+aim Tentacula1 limb 4
+wait 1.5
+plants Tentacula1 cut
+tp 12.96 -5.45 -61.76
+wait .35
+health
+wait .3
+stop

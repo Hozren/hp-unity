@@ -1,0 +1,55 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153048-039689-snail-reload\player.log
+g: 1 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 5 mapped surfaces, 16x32 atlas, 0 shadow bytes
+LUMOSFIX BIND fixtures=136 missing=0 candle_template=candleflame116 attached_emitters=0 fireplace_fx=FireHP2_bigtorch1
+Map loading caption dots=1
+Map loading caption dots=2
+Ghost bloodybaron1 (bloodybaron) follows MMPath from InterpolationPoint6: knots=3 loop=True speed=150.0 clip=Fly
+Ghost fatfriar0 (fatfriar) follows FFPath from InterpolationPoint3: knots=3 loop=True speed=100.0 clip=Fly
+Ghost bloodybaron0 (bloodybaron) follows BBPath2 from InterpolationPoint15: knots=4 loop=True speed=150.0 clip=Fly
+Ghost fatfriar1 (fatfriar) follows FFPath2 from InterpolationPoint23: knots=3 loop=True speed=100.0 clip=Fly
+Ghost fatfriar2 (fatfriar) follows BBPath from InterpolationPoint0: knots=3 loop=True speed=150.0 clip=Fly
+UIHD HP2_Menu/HP2ChallengeScore 512x512
+UIHD HP2_Menu/HP2BigChallengeScore 512x512
+UIHD HP2_Menu/HP2GriffindorCrest 512x512
+UIHD HP2_Menu/HP2BeanCounter 256x256
+UIHD HP2_Menu/HP2StarCounter 256x256
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=20.00 UU/s
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Map loading caption dots=3
+MECH CMD wait .3 pos=(23.80, -5.42, 8.00)
+MECH WAIT health=100 pos=(23.80, -5.42, 8.00)
+Map loading screen hidden
+Loaded campaign slot 6: Ch2Skurge.unr
+HALL field (184, 105, 121) spacing=1.05 daylight probes=987652 bakeMs=761
+HALL flames revision=0 updateMs=35
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL shafts active=4
+HALL solar slices=3 openings=3
+HALL transport surfaces=103510 probes=554555 graphMs=146
+HALL lighting view=Preview camera visibleProbes=689532 HDR=True
+MECH CMD enemy orangesnail0 pos=(23.80, -5.42, 8.00)
+ENEMY orangesnail0 mesh=skorangesnailMesh bones=54 verts=268 materials=1 textured=1 active=True scale=(2.7000, 2.7000, 2.7000) pos=(26.0325, -5.7404, 9.2958) clip=spin
+MECH CMD shot loaded pos=(23.80, -5.42, 8.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-rq4h_7o8\loaded.png
+MECH CMD aim orangesnail0 pos=(23.80, -5.42, 8.00)
+Scripted spell 13 aimed at orangesnail0
+MECH AIM orangesnail0 hit=True
+MECH CMD wait 1.8 pos=(23.80, -5.42, 8.00)
+Spell 13 hit orangesnail0 (Snail)
+MECH WAIT health=100 pos=(23.80, -5.42, 8.00)
+MECH CMD enemy orangesnail0 pos=(23.80, -5.42, 8.00)
+ENEMY orangesnail0 mesh=skorangesnailMesh bones=54 verts=268 materials=1 textured=1 active=True scale=(2.7000, 2.7000, 2.7000) pos=(27.1005, -5.7401, 9.9157) clip=Stunned
+MECH CMD wait .25 pos=(23.80, -5.42, 8.00)
+MECH CMD stop pos=(23.80, -5.42, 8.00)
+Snail orangesnail1 trail disabled; cause=disabled cleared=1
+Snail orangesnail2 trail disabled; cause=disabled cleared=17
+Snail orangesnail3 trail disabled; cause=disabled cleared=25
+HALL shafts restored=4
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153048-039689-snail-reload

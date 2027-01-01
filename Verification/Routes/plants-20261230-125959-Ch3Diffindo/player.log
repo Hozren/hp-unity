@@ -1,0 +1,808 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.063 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.315700 ms
+Campaign build 2026-12-30 12:53:22 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=1 invert=False fov=100 dollyZoom=False
+UIHD FrontEnd/Background 1920x1648
+UIHD FrontEnd/buttonThumbUp 672x612
+UIHD FrontEnd/HP2Slider 700x64
+UIHD FrontEnd/HP2SliderKnob 52x80
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+Map loading clips: 11 available
+Map loading screen shown
+Map loading clip 19-Diffindo
+Map loading caption dots=0
+Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign_Data\StreamingAssets\LoadingClips\19-Diffindo.mp4
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign_Data\StreamingAssets\LoadingClips\19-Diffindo.mp4
+Map loading caption dots=1
+HALL fixed lamps=30
+LUMOSFIX PREPARE map=Ch3Diffindo fixtures=42 lit=42 flames=109 engine_linked=33 virtual=9 targets=42
+MECH MAP  state=GState095
+BSP lighting: 5439 mapped surfaces, 1024x1024 atlas, 651818 shadow bytes
+Map loading caption dots=2
+HDTEX Diffindo/Wall.HogBrick2_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.HogBrick2Plain_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.HogBrickGrass_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.exteriorborder_Diff opaque 512x256 DXT1
+Map loading clip ready 19-Diffindo
+HDTEX Diffindo/Arch.LeafTwistArch_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Columns.trim_A_B_Diff opaque 256x64 DXT1
+HDTEX Diffindo/Wall.LeafRunner_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Details.Frame_C_Diff opaque 128x128 DXT1
+HDTEX Diffindo/Wall.palestone_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Columns.GrayColumn_01_1_Diff opaque 128x512 DXT1
+HDTEX Diffindo/Wall.PotionWall_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Columns.darkstonecolumn1_Diff opaque 128x512 DXT1
+HDTEX Diffindo/Window.ExtStained_2_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Details.WallTorch_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Columns.Tallpillar_Diff opaque 128x512 DXT1
+HDTEX Diffindo/Wall.greyslate_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Details.PlantInsert_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.HogBrickTrim_Diff opaque 512x512 DXT1
+HDTEX GroundsHub/Detail.IronArchTop_GH1 masked 256x128 DXT5
+HDTEX Diffindo/Wall.WoodBeam_Diff opaque 128x256 DXT1
+HDTEX Diffindo/Details.devilface_B_Diff opaque 128x128 DXT1
+HDTEX Diffindo/Wall.shingles_1_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Details.GenMetal_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Details.Dfurnace_Diff opaque 256x256 DXT1
+HDTEX HP2_Master/walls.palestone opaque 512x512 DXT1
+HDTEX Diffindo/Wall.DirtnRoots_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Floor.greenstoneFloor_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Arch.LowerTwistArch opaque 512x512 DXT1
+HDTEX GroundsHub/Detail.IronArchTop_GH1 masked 256x128 DXT5
+HDTEX Diffindo/Details.TrellisSide_Diff masked 512x256 DXT5
+HDTEX Diffindo/Wall.shingles_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.HogDeco_Diff opaque 512x256 DXT1
+HDTEX Diffindo/Window.HighSmOutsideWindow_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.ChapelRunner_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Wall.HWStone_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Wall.arch1_R1_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Arch.LowerTwistArch_2 opaque 512x512 DXT1
+HDTEX Diffindo/Wall.greyslateR_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Details.babydragon_B_Diff opaque 128x128 DXT1
+HDTEX Diffindo/Details.IvyTall2_Diff masked 512x512 DXT5
+HDTEX HP2_Master/Details.BTrailing masked 512x128 DXT5
+HDTEX HP2_Master/Exterior_walls.brownExterior_01 opaque 256x512 DXT1
+HDTEX Diffindo/Door.beatupwood_Diff opaque 512x256 DXT1
+HDTEX Diffindo/Arch.TwistArch opaque 512x512 DXT1
+HDTEX Diffindo/Wall.darkhogwall2_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Floor.Forestgrass_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Arch.ChapelArch2_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Window.Win3_R_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.clover_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Details.strail_B_Diff opaque 256x128 DXT1
+HDTEX Diffindo/Details.DoorGrate_Diff opaque 256x128 DXT1
+HDTEX Diffindo/Floor.floor_D_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Arch.ChapelArch_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Details.IvyWide_Diff masked 512x256 DXT5
+HDTEX Diffindo/Window.mossybotExtWindow_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Window.mossytopExtWindow_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Window.bottomextwindow_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Details.railing_1_B_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Window.tallStainedtop_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Window.tallStainedBot_Diff opaque 512x512 DXT1
+HDTEX Rictusempra/Details.SnailMover2 opaque 128x128 DXT1
+HDTEX Diffindo/Wall.HogBrickGrass_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.LeafRunner_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Wall.palestone_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.greyslateR_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Wall.HogBrick2Plain_Diff opaque 512x512 DXT1
+Map loading caption dots=3
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 400 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 147 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 24 shadow bytes
+BSP lighting: 11 mapped surfaces, 32x64 atlas, 819 shadow bytes
+BSP lighting: 4 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 34 mapped surfaces, 32x32 atlas, 136 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 32 shadow bytes
+BSP lighting: 10 mapped surfaces, 32x16 atlas, 59 shadow bytes
+BSP lighting: 10 mapped surfaces, 16x32 atlas, 46 shadow bytes
+BSP lighting: 10 mapped surfaces, 16x32 atlas, 34 shadow bytes
+BSP lighting: 10 mapped surfaces, 16x32 atlas, 42 shadow bytes
+BSP lighting: 20 mapped surfaces, 32x32 atlas, 162 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 12 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 42 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 30 shadow bytes
+BSP lighting: 10 mapped surfaces, 32x16 atlas, 208 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 4 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 15 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 8 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 32 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 10 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 13 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 31 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 56 shadow bytes
+BSP lighting: 4 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 11 mapped surfaces, 32x32 atlas, 232 shadow bytes
+BSP lighting: 11 mapped surfaces, 32x32 atlas, 196 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 17 shadow bytes
+BSP lighting: 2 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 8 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 16 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 36 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 56 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 58 shadow bytes
+BSP lighting: 10 mapped surfaces, 32x16 atlas, 46 shadow bytes
+BSP lighting: 12 mapped surfaces, 32x16 atlas, 22 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 14 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 14 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 12 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 12 shadow bytes
+BSP lighting: 48 mapped surfaces, 32x64 atlas, 320 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 4 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 32 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 16 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 12 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 28 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 52 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 40 shadow bytes
+MOUNT limit=2.4511
+HDTEX HPModels/Skins.skharryTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skharryTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skharryTex2 opaque 1024x512 DXT1
+HDTEX HPModels/Skins.skharryTex3 masked 512x512 DXT5
+Map loading caption dots=0
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skhorklumpsTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skorangesnailTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skwoodchestTex0 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Ignoring invalid pickup position for BlueJellyBean0: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for GreenJellyBean0: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for GreenPurpleCheckerBean0: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for BlueJellyBean1: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for BlueJellyBean2: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for GreenJellyBean1: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for GreenPurpleCheckerBean1: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for RedBlackStripeBean1: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for SpottedJellyBean1: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for BlueJellyBean3: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for GreenJellyBean2: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for RedBlackStripeBean2: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for SpottedJellyBean2: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for GreenJellyBean3: (0.00, 0.00, 0.05)
+Ignoring invalid pickup position for GreenPurpleCheckerBean3: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for RedBlackStripeBean3: (0.05, 0.00, 0.00)
+Ignoring invalid pickup position for SpottedJellyBean3: (0.00, 0.00, 0.00)
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skgargoyleTex0 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skbronzecauldronTex0 opaque 256x256 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Ignoring invalid pickup position for BlueJellyBean5: (-4.58, 0.00, -25.65)
+Ignoring invalid pickup position for BlueJellyBean6: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for GreenJellyBean6: (-2.98, 0.00, -30.84)
+Triggers on concave MeshColliders are not supported
+Ignoring invalid pickup position for SpottedJellyBean5: (-15353720000000000000000.00, 0.00, 0.00)
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skvenomous1Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skvenomous1Tex1 masked 1024x512 DXT5
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skBowtruckleTex0 opaque 512x512 DXT1
+HDTEX HPModels/Skins.skBowtruckleTex1 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skSpiderSmallTex0 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Map loading caption dots=1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skgnomeTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skgnomeTex1 opaque 128x128 DXT1
+HDTEX HPModels/Skins.skgnomeTex2 masked 1024x128 DXT5
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skcornishpixieTex0 opaque 512x512 DXT1
+HDTEX HPModels/Skins.skcornishpixieTex1 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skfirecrabTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skfirecrabTex1 opaque 256x256 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HALL physical fixtures=72 window samples=152
+HALL pane 0 center=(-3.25, -3.82, 43.16) normal=(-1.00, 0.00, 0.00) marker=(-38.40, 1.47, 69.33) texture=mossybotExtWindow_Diff flags=0 at=(-3.25, -3.82, 43.16)
+UIHD HP2_Menu/HP2beancounter 256x256
+UIHD HP2_Menu/HP2WiggentreeBark 256x256
+UIHD HP2_Menu/HP2FlobberwormMucus 256x256
+UIHD HP2_Menu/HP2Bicorn 256x256
+UIHD HP2_Menu/HP2boomslang 256x256
+UIHD HP2_Menu/HP2WiggenwellPotion 256x256
+UIHD HP2_Menu/HP2CardFolio 512x512
+UIHD HP2_Menu/HP2StarCounter 256x256
+Map loading caption dots=2
+BSP lighting: 112 mapped surfaces, 64x64 atlas, 678 shadow bytes
+BSP lighting: 2 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 100 mapped surfaces, 64x64 atlas, 448 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 26 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 22 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 130 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 166 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 38 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 34 shadow bytes
+BSP lighting: 3 mapped surfaces, 16x16 atlas, 28 shadow bytes
+BSP lighting: 16 mapped surfaces, 32x32 atlas, 54 shadow bytes
+BSP lighting: 5 mapped surfaces, 16x32 atlas, 12 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 78 shadow bytes
+BSP lighting: 34 mapped surfaces, 64x32 atlas, 552 shadow bytes
+Map loading caption dots=3
+HDTEX HPModels/Skins.skvenomous2Tex0 opaque 256x1024 DXT1
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 132 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 0 shadow bytes
+LUMOSFIX BIND fixtures=42 missing=0 candle_template=CandleF43 attached_emitters=0 fireplace_fx=FireHP2_bigtorch1
+Small spiders loaded: 28 placed, 0 spawners
+Map loading caption dots=0
+Diffindo obstacles loaded: 43
+Snail orangesnail6 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail10 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+MECH CMD wait 2.1 pos=(55.17, -8.32, -12.81)
+MECH WAIT health=100 pos=(55.17, -8.33, -12.81)
+Snail orangesnail0 trail started
+Snail orangesnail2 trail started
+Snail orangesnail3 trail started
+Snail orangesnail5 trail started
+Snail orangesnail6 trail started
+Snail orangesnail9 trail started
+Snail orangesnail11 trail started
+Snail orangesnail10 trail started
+Map loading screen hidden
+Loaded campaign slot 6: Ch3Diffindo.unr
+Snail orangesnail5 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail9 trail disabled; cause=falling cleared=1
+Snail orangesnail11 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail7 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail8 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail7 trail started
+Snail orangesnail8 trail started
+HALL field (174, 88, 174) spacing=1.388625 daylight probes=1590160 bakeMs=823
+HALL flames revision=0 updateMs=11
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL directional resolution=2048 extent=151.7679 power=(0.52, 0.45, 0.32)
+HALL shafts active=3
+HALL solar slices=1 openings=1
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+HALL transport surfaces=121182 probes=1096343 graphMs=228
+HALL lighting view=Preview camera visibleProbes=1502540 HDR=True
+Scene check Ch3Diffindo #1 start Ch3DiffindoIntro.int frame=54 time=2.62 state=GState095 playerCaptures=0
+Level-start cutscene Ch3DiffindoIntro.int
+Scene Ch3DiffindoIntro.int waiting at line 7, cues FirstTimeThread
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=BaseCam visibleProbes=1502540 HDR=True
+MECH WAIT health=100 pos=(49.78, -8.62, -13.66)
+Fast-forward started: Ch3DiffindoIntro.int
+Scene Ch3DiffindoIntro.int waiting at line 8, cues FirstTimeThread,HarryDone1
+Scene Ch3DiffindoIntro.int waiting at line 9, cues FirstTimeThread,HarryDone1
+Scene Ch3DiffindoIntro.int waiting at line 10, cues FirstTimeThread,HarryDone1
+MOVER VOICE Mover3 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.00000 voice=0.00000
+MOVER AUDIO Mover3 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=4.4269
+MOVER VOICE Mover11 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.00000 voice=0.00000
+MOVER AUDIO Mover11 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=4.4269
+Scene Ch3DiffindoIntro.int waiting at line 11, cues FirstTimeThread,HarryDone1
+Scene Ch3DiffindoIntro.int waiting at line 12, cues FirstTimeThread,HarryDone1
+Scene Ch3DiffindoIntro.int waiting at line 13, cues FirstTimeThread,HarryDone1
+Scene Ch3DiffindoIntro.int waiting at line 14, cues FirstTimeThread,HarryDone1,SproutDone0
+Scene Ch3DiffindoIntro.int waiting at line 15, cues FirstTimeThread,HarryDone1,SproutDone0
+Scene Ch3DiffindoIntro.int waiting at line 16, cues FirstTimeThread,HarryDone1,SproutDone0
+Scene Ch3DiffindoIntro.int waiting at line 17, cues FirstTimeThread,HarryDone1,SproutDone0
+Scene Ch3DiffindoIntro.int waiting at line 18, cues FirstTimeThread,HarryDone1,SproutDone0
+Scene Ch3DiffindoIntro.int waiting at line 19, cues FirstTimeThread,HarryDone1,SproutDone0
+Scene Ch3DiffindoIntro.int waiting at line 20, cues FirstTimeThread,HarryDone1,SproutDone0
+Scene Ch3DiffindoIntro.int waiting at line 21, cues FirstTimeThread,HarryDone1,SproutDone0
+Scene Ch3DiffindoIntro.int waiting at line 22, cues FirstTimeThread,HarryDone1,SproutDone0
+Scene Ch3DiffindoIntro.int waiting at line 23, cues FirstTimeThread,HarryDone1,SproutDone0
+Scene Ch3DiffindoIntro.int waiting at line 24, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1
+Scene Ch3DiffindoIntro.int waiting at line 25, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1
+Scene Ch3DiffindoIntro.int waiting at line 26, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1
+Scene Ch3DiffindoIntro.int waiting at line 27, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1
+Scene Ch3DiffindoIntro.int waiting at line 28, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1
+Scene Ch3DiffindoIntro.int waiting at line 29, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1
+Scene Ch3DiffindoIntro.int waiting at line 30, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1
+Scene Ch3DiffindoIntro.int waiting at line 31, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2
+Scene Ch3DiffindoIntro.int waiting at line 32, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2
+Scene Ch3DiffindoIntro.int waiting at line 33, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2
+Scene Ch3DiffindoIntro.int waiting at line 34, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2
+Scene Ch3DiffindoIntro.int waiting at line 35, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2
+Scene Ch3DiffindoIntro.int waiting at line 36, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2
+Scene Ch3DiffindoIntro.int waiting at line 37, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2,SproutDone3
+Challenge Ch3Diffindo started at 1500, star value 200, maximum 3927
+Scene Ch3DiffindoIntro.int waiting at line 38, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2,SproutDone3
+Scene Ch3DiffindoIntro.int waiting at line 39, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2,SproutDone3
+Scene Ch3DiffindoIntro.int waiting at line 40, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2,SproutDone3
+Scene Ch3DiffindoIntro.int waiting at line 41, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2,SproutDone3
+Scene Ch3DiffindoIntro.int waiting at line 42, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2,SproutDone3
+Scene check Ch3Diffindo #1 finish Ch3DiffindoIntro.int frame=187 time=5.24 state=GState095 playerCaptures=0
+MECH CMD plants pos=(48.84, -9.50, -4.11)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=100 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.961, -4.885, -60.456) hp=100 gap=0.258
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.969, -4.885, -63.056) hp=100 gap=0.258
+PLANT Tentacula2 active=True clip=idlemad anchor=Ch3Diffindo root=(-9.776, -5.956, -97.161) head= hp=100 gap=0.000
+PLANT Tentacula2 limb 0 active=True clip=Idle anchor=Attach_00 root=(-9.776, -6.418, -97.161) head=(-8.477, -4.885, -97.129) hp=100 gap=0.258
+PLANT Tentacula2 limb 4 active=True clip=Idle anchor=Attach_04 root=(-9.776, -6.418, -97.160) head=(-11.076, -4.885, -97.193) hp=100 gap=0.258
+PLANT Tentacula3 active=True clip=idlemad anchor=Ch3Diffindo root=(2.484, -5.956, -78.652) head= hp=100 gap=0.000
+PLANT Tentacula3 limb 0 active=True clip=Idle anchor=Attach_00 root=(2.484, -6.418, -78.653) head=(3.783, -4.885, -78.630) hp=100 gap=0.258
+PLANT Tentacula3 limb 4 active=True clip=Idle anchor=Attach_04 root=(2.484, -6.418, -78.651) head=(1.184, -4.885, -78.674) hp=100 gap=0.258
+PLANT Tentacula4 active=True clip=idlemad anchor=Ch3Diffindo root=(-53.573, 3.797, -43.088) head= hp=100 gap=0.000
+PLANT Tentacula4 limb 0 active=True clip=Idle anchor=Attach_00 root=(-53.572, 3.336, -43.088) head=(-53.583, 4.869, -41.789) hp=100 gap=0.258
+PLANT Tentacula4 limb 4 active=True clip=Idle anchor=Attach_04 root=(-53.574, 3.336, -43.088) head=(-53.563, 4.868, -44.388) hp=100 gap=0.258
+PLANT Tentacula6 active=True clip=idlemad anchor=Ch3Diffindo root=(-53.636, 3.797, -49.403) head= hp=100 gap=0.000
+PLANT Tentacula6 limb 0 active=True clip=Idle anchor=Attach_00 root=(-53.635, 3.336, -49.403) head=(-53.646, 4.869, -48.104) hp=100 gap=0.258
+PLANT Tentacula6 limb 4 active=True clip=Idle anchor=Attach_04 root=(-53.637, 3.336, -49.403) head=(-53.626, 4.868, -50.703) hp=100 gap=0.258
+PLANT Tentacula7 active=True clip=idlemad anchor=Ch3Diffindo root=(-47.512, 3.797, -46.383) head= hp=100 gap=0.000
+PLANT Tentacula7 limb 0 active=True clip=Idle anchor=Attach_00 root=(-47.512, 3.336, -46.382) head=(-48.811, 4.869, -46.375) hp=100 gap=0.258
+PLANT Tentacula7 limb 4 active=True clip=Idle anchor=Attach_04 root=(-47.512, 3.336, -46.383) head=(-46.212, 4.868, -46.390) hp=100 gap=0.258
+PLANT Tentacula8 active=True clip=idlemad anchor=Ch3Diffindo root=(6.468, -5.956, -78.666) head= hp=100 gap=0.000
+PLANT Tentacula8 limb 0 active=True clip=Idle anchor=Attach_00 root=(6.468, -6.418, -78.667) head=(7.767, -4.885, -78.644) hp=100 gap=0.258
+PLANT Tentacula8 limb 4 active=True clip=Idle anchor=Attach_04 root=(6.468, -6.418, -78.666) head=(5.168, -4.885, -78.689) hp=100 gap=0.258
+Fast-forward ended
+UIHD HP2_Menu/HP2ChallengeScore 512x512
+UIHD HP2_Menu/HP2BigChallengeScore 512x512
+UIHD HP2_Menu/HP2GriffindorCrest 512x512
+UIHD HP2_Menu/HP2BeanCounter 256x256
+UIHD HP2_Menu/HP2StarCounter 256x256
+MECH CMD learn 19 pos=(48.84, -9.50, -4.11)
+MECH LEARN 19
+MECH CMD capturestep .025 12 pos=(48.84, -9.50, -4.11)
+MECH CMD tp 12.96 -5.45 -64.45 pos=(48.84, -9.50, -4.11)
+MECH CMD lookat 12.964844299316406 -5.4063 -61.75570336914062 pos=(12.96, -5.45, -64.45)
+MECH LOOKAT (12.96, -5.41, -61.76) yaw=0.1 pitch=-26.7
+MECH CMD plants Tentacula1 frame0 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=100 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.897, -60.486) hp=100 gap=0.256
+PLANT Tentacula1 limb 4 active=True clip=attack anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -5.472, -63.666) hp=100 gap=1.044
+Harry damaged 24 (raw 20), health 76
+MECH CMD plants Tentacula1 frame1 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.900, -60.493) hp=76 gap=0.256
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -5.414, -63.674) hp=76 gap=1.012
+Mover Mover3 (EntryBars) reached key 1 at (57.30, -7.32, -14.22)
+Mover Mover11 (EntryBars) reached key 1 at (57.30, -8.94, -14.22)
+MECH CMD plants Tentacula1 frame2 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.903, -60.499) hp=76 gap=0.255
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -5.357, -63.677) hp=76 gap=0.979
+MECH CMD plants Tentacula1 frame3 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.905, -60.506) hp=76 gap=0.255
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -5.302, -63.675) hp=76 gap=0.945
+MECH CMD plants Tentacula1 frame4 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.908, -60.512) hp=76 gap=0.254
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -5.249, -63.668) hp=76 gap=0.910
+MECH CMD plants Tentacula1 frame5 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.911, -60.518) hp=76 gap=0.254
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -5.198, -63.657) hp=76 gap=0.874
+MECH CMD plants Tentacula1 frame6 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.913, -60.524) hp=76 gap=0.254
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -5.150, -63.641) hp=76 gap=0.838
+MECH CMD plants Tentacula1 frame7 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.916, -60.530) hp=76 gap=0.253
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -5.106, -63.621) hp=76 gap=0.800
+MECH CMD capturestep .025 12 pos=(12.96, -5.42, -64.45)
+MECH CMD plants Tentacula1 frame8 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.921, -60.539) hp=76 gap=0.253
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -5.026, -63.569) hp=76 gap=0.723
+MECH CMD plants Tentacula1 frame9 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.923, -60.543) hp=76 gap=0.253
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -4.991, -63.537) hp=76 gap=0.684
+MECH CMD plants Tentacula1 frame10 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.924, -60.546) hp=76 gap=0.252
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -4.961, -63.502) hp=76 gap=0.643
+MECH CMD plants Tentacula1 frame11 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.926, -60.550) hp=76 gap=0.253
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -4.934, -63.463) hp=76 gap=0.603
+MECH CMD plants Tentacula1 frame12 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.927, -60.551) hp=76 gap=0.252
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -4.912, -63.421) hp=76 gap=0.561
+MECH CMD plants Tentacula1 frame13 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.927, -60.552) hp=76 gap=0.252
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -4.894, -63.376) hp=76 gap=0.519
+MECH CMD plants Tentacula1 frame14 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.927, -60.552) hp=76 gap=0.252
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -4.880, -63.329) hp=76 gap=0.477
+MECH CMD plants Tentacula1 frame15 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.927, -60.552) hp=76 gap=0.252
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.972, -4.871, -63.280) hp=76 gap=0.434
+MECH CMD plants Tentacula1 frame16 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.926, -60.549) hp=76 gap=0.252
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.973, -4.866, -63.229) hp=76 gap=0.390
+MECH CMD plants Tentacula1 frame17 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.925, -60.546) hp=76 gap=0.252
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.973, -4.867, -63.176) hp=76 gap=0.347
+MECH CMD capturestep .025 12 pos=(12.96, -5.42, -64.45)
+MECH CMD plants Tentacula1 frame18 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.920, -60.538) hp=76 gap=0.253
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.973, -4.881, -63.067) hp=76 gap=0.258
+MECH CMD plants Tentacula1 frame19 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.918, -60.533) hp=76 gap=0.253
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.973, -4.883, -63.061) hp=76 gap=0.258
+MECH CMD plants Tentacula1 frame20 pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.915, -60.526) hp=76 gap=0.254
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.973, -4.886, -63.055) hp=76 gap=0.258
+MECH CMD health pos=(12.96, -5.42, -64.45)
+MECH HEALTH 76
+MECH CMD wait .4 pos=(12.96, -5.42, -64.45)
+MECH WAIT health=76 pos=(12.96, -5.42, -64.45)
+MECH CMD plants Tentacula1 rest pos=(12.96, -5.42, -64.45)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.897, -60.486) hp=76 gap=0.256
+PLANT Tentacula1 limb 4 active=True clip=Idle anchor=Attach_04 root=(12.964, -6.418, -61.756) head=(12.973, -4.928, -62.959) hp=76 gap=0.252
+MECH CMD tp 12.96 -5.45 -66 pos=(12.96, -5.42, -64.45)
+MECH CMD wait .6 pos=(12.96, -5.45, -66.00)
+MECH CMD aim Tentacula1 limb 4 pos=(12.96, -5.42, -66.00)
+Scripted spell 19 aimed at Tentacula1 limb 4
+MECH AIM Tentacula1 limb 4 hit=True
+MECH CMD wait 1.5 pos=(12.96, -5.42, -66.00)
+MECH WAIT health=76 pos=(12.96, -5.42, -66.00)
+MECH CMD plants Tentacula1 cut pos=(12.96, -5.42, -66.00)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.913, -60.524) hp=76 gap=0.254
+MECH CMD save pos=(12.96, -5.42, -66.00)
+Campaign checkpoint Ch3Diffindo.unr GState095
+MECH CMD wait .3 pos=(12.96, -5.42, -66.00)
+MECH CMD aim Tentacula1 pos=(12.96, -5.42, -66.00)
+Scripted spell 19 aimed at Tentacula1
+MECH AIM Tentacula1 hit=True
+MECH CMD wait 1 pos=(12.96, -5.42, -66.00)
+MECH CMD plants Tentacula1 stun pos=(12.96, -5.42, -66.00)
+PLANT Tentacula1 active=True clip=Idle anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=stun anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.956, -3.838, -61.066) hp=76 gap=0.086
+MECH CMD tp 12.96 -5.45 -57.6 pos=(12.96, -5.42, -66.00)
+MECH CMD wait .3 pos=(12.96, -5.45, -57.60)
+MECH WAIT health=76 pos=(12.96, -5.42, -57.60)
+MECH CMD aim Tentacula1 limb 0 pos=(12.96, -5.42, -57.60)
+Scripted spell 19 aimed at Tentacula1 limb 0
+MECH AIM Tentacula1 limb 0 hit=True
+MECH CMD wait .8 pos=(12.96, -5.42, -57.60)
+MECH CMD plants Tentacula1 protected pos=(12.96, -5.42, -57.60)
+PLANT Tentacula1 active=True clip=Idle anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=stun anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.956, -5.875, -60.987) hp=76 gap=0.090
+MECH CMD wait 9 pos=(12.96, -5.42, -57.60)
+MECH WAIT health=76 pos=(12.96, -5.42, -57.60)
+MECH WAIT health=76 pos=(12.96, -5.42, -57.60)
+MECH WAIT health=76 pos=(12.96, -5.42, -57.60)
+MECH WAIT health=76 pos=(12.96, -5.42, -57.60)
+MECH WAIT health=76 pos=(12.96, -5.42, -57.60)
+MECH CMD plants Tentacula1 wake pos=(12.96, -5.42, -57.60)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+PLANT Tentacula1 limb 0 active=True clip=Idle anchor=Attach_00 root=(12.966, -6.418, -61.756) head=(12.957, -4.922, -60.541) hp=76 gap=0.253
+MECH CMD aim Tentacula1 limb 0 pos=(12.96, -5.42, -57.60)
+Scripted spell 19 aimed at Tentacula1 limb 0
+MECH AIM Tentacula1 limb 0 hit=True
+MECH CMD wait 1.5 pos=(12.96, -5.42, -57.60)
+MECH CMD plants Tentacula1 bare pos=(12.96, -5.42, -57.60)
+PLANT Tentacula1 active=True clip=idlemad anchor=Ch3Diffindo root=(12.965, -5.956, -61.756) head= hp=76 gap=0.000
+MECH CMD tp 12.96 -5.45 -61.76 pos=(12.96, -5.42, -57.60)
+Harry damaged 18 (raw 15), health 58
+MECH CMD wait .35 pos=(12.96, -5.45, -61.76)
+MECH WAIT health=58 pos=(12.96, -5.42, -61.76)
+MECH CMD health pos=(12.96, -5.42, -61.76)
+MECH HEALTH 58
+MECH CMD wait .3 pos=(12.96, -5.42, -61.76)
+MECH CMD stop pos=(12.96, -5.42, -61.76)
+Snail orangesnail0 trail disabled; cause=disabled cleared=40
+Snail orangesnail2 trail disabled; cause=disabled cleared=40
+Snail orangesnail3 trail disabled; cause=disabled cleared=40
+Snail orangesnail5 trail disabled; cause=disabled cleared=39
+Snail orangesnail7 trail disabled; cause=disabled cleared=40
+Snail orangesnail8 trail disabled; cause=disabled cleared=30
+Snail orangesnail6 trail disabled; cause=disabled cleared=40
+Snail orangesnail11 trail disabled; cause=disabled cleared=40
+Snail orangesnail10 trail disabled; cause=disabled cleared=40
+HALL shafts restored=3
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

@@ -1,0 +1,44 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-005106\light-1230-005106-Grandstaircase_hub\player.log
+Mixing3 played=True
+Cauldron bubbling CauldronMixing4 played=True
+Diffindo obstacles loaded: 1
+Map loading caption dots=0
+DRV TRAVEL (-121.09, 17.88, -9.60)
+NPC spawn CreatureGenerator5 CreatureGenerator5_GMaleHuf2_0 class=GMaleHuf2 at=(-146.464, 10.300, -18.598)
+Peeves Peeves1 AnnoyanceTaunt pos=(-9.191, 7.162, -9.990)
+Map loading screen hidden
+Loaded campaign slot 6: Grandstaircase_hub.unr
+DRV CMD waitr 1 pos=(-121.09, 17.88, -9.60)
+Scene check Grandstaircase_hub #1 start levelStart_GrandStaircaseHub_GState020.int frame=118 time=4.25 state=GState020 playerCaptures=0
+Level-start cutscene levelStart_GrandStaircaseHub_GState020.int
+Scene check Grandstaircase_hub #2 start PrepareForGoToDADA2.int frame=118 time=4.25 state=GState020 playerCaptures=0
+Level-start cutscene PrepareForGoToDADA2.int
+Scene levelStart_GrandStaircaseHub_GState020.int waiting at line 4, cues 
+Scene check Grandstaircase_hub #2 finish PrepareForGoToDADA2.int frame=118 time=4.25 state=GState020 playerCaptures=0
+Music playing hogwarts_neutral_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+Scene levelStart_GrandStaircaseHub_GState020.int waiting at line 6, cues 
+Pig Pig0 played Critters_sfx.Pig_snort05
+Scene check Grandstaircase_hub #1 finish levelStart_GrandStaircaseHub_GState020.int frame=120 time=4.49 state=GState020 playerCaptures=0
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+DRV CMD cam -132.69 45.26 -12.61 -132.69 45.26 -11.18 42 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-132.69, 45.26, -12.61) target=(-132.69, 45.26, -11.18) fov=42
+DRV CMD waitr .3 pos=(-121.09, 17.34, -9.60)
+Mover Mover23 (MMBathroom_Bars) reached key 0 at (-185.32, 30.07, 40.64)
+Mover Mover24 (MMBathroom_Bars) reached key 0 at (-185.72, 31.70, 40.64)
+Mover Mover55 (charms) reached key 0 at (-163.37, 30.07, 24.38)
+Mover Mover56 (charms) reached key 0 at (-162.97, 31.70, 24.38)
+Mover Mover25 (Transfig) reached key 0 at (-179.63, 30.07, 24.38)
+Mover Mover51 (Transfig) reached key 0 at (-180.04, 31.70, 24.38)
+DRV CMD shot lamp pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-005106-Grandstaircase_hub\lamp.png
+DRV CMD waitr .4 pos=(-121.09, 17.34, -9.60)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+DRV CMD stop pos=(-121.09, 17.34, -9.60)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-005106\light-1230-005106-Grandstaircase_hub
+Grandstaircase_hub glass 243.0876530612245 234.86204081632653 154.86938775510205

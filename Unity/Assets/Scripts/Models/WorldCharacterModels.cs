@@ -55,6 +55,7 @@ namespace Hp2.Models
                 }
             }
             model.ApplySkins(resolved, SkinMaterial, properties.RenderStyle ?? settings.RenderStyle);
+            model.DressStudent(resolved);
         }
 
         private void LoadBeanSkins(UnrealPackage props)
@@ -123,7 +124,8 @@ namespace Hp2.Models
                 shared[i] = material;
                 boardMaterials.Add(material);
             }
-            model.Renderer.sharedMaterials = shared;
+            model.ShadowSlotsChanged();
+            model.Renderer.sharedMaterials=shared;
             boardTextures.Add(texture);
             Debug.Log($"BLACKBOARD {Path.GetFileNameWithoutExtension(map.Path)}/{actorName} variant={variant} " +
                       $"pos={model.Renderer.bounds.center.ToString("F2")} size={model.Renderer.bounds.size.ToString("F2")} " +
@@ -163,22 +165,23 @@ namespace Hp2.Models
             bumps.Initialize(system, player);
             var sliceClock = System.Diagnostics.Stopwatch.StartNew();
             var levelActors = new List<PackageExport>(LevelActors.InLevel(map));
+            bool privet = Path.GetFileNameWithoutExtension(map.Path).Equals("PrivetDr", StringComparison.OrdinalIgnoreCase);
             for (int actorIndex = 0; actorIndex < levelActors.Count; actorIndex++)
             {
                 var actor = levelActors[actorIndex];
                 if (sliceClock.ElapsedMilliseconds >= 18)
                 {
                     progress?.Invoke(actorIndex / (float)Mathf.Max(1, levelActors.Count));
-                    sliceClock.Restart();
                     yield return null;
+                    sliceClock.Restart();
                 }
                 if (System.Environment.GetEnvironmentVariable("HP2_ACTOR_PROBE") != null &&
                     (actor.Name.IndexOf("pnt", StringComparison.OrdinalIgnoreCase) >= 0 ||
                      actor.Name.IndexOf("housepoint", StringComparison.OrdinalIgnoreCase) >= 0))
                     Debug.Log($"LEVELACTOR {actor.Name} classIndex={actor.ClassIndex} class={map.ClassName(actor)}");
                 if (actor.ClassIndex >= 0) continue;
-                var type = map.Imports[-actor.ClassIndex - 1];
-                string origin = map.ObjectName(type.OuterIndex);
+            var type = map.Imports[-actor.ClassIndex - 1];
+            string origin = map.ObjectName(type.OuterIndex);
                 if (System.Environment.GetEnvironmentVariable("HP2_ACTOR_PROBE") != null &&
                     (actor.Name.IndexOf("pnt", StringComparison.OrdinalIgnoreCase) >= 0 ||
                      actor.Name.IndexOf("point", StringComparison.OrdinalIgnoreCase) >= 0 ||
@@ -192,8 +195,8 @@ namespace Hp2.Models
                 var catalogs = origin.Equals("HGame", StringComparison.OrdinalIgnoreCase) ? gameCatalogs :
                     origin.Equals("HProps", StringComparison.OrdinalIgnoreCase) ? propCatalogs : null;
                 bool candleSprite = type.Name is "CandleF" or "CandleF_Sepia" or "candleflame";
-                if (catalogs == null && !candleSprite) continue;
-                var properties = ActorProperties.Read(map, actor);
+            if (catalogs == null && !candleSprite) continue;
+            var properties = ActorProperties.Read(map, actor);
                 if (Hp2.Spells.MapBeanPickups.IsBean(type.Name) &&
                     (!float.IsFinite(properties.Position.sqrMagnitude) ||
                      properties.Position.sqrMagnitude > 25_400f * 25_400f ||
@@ -202,8 +205,8 @@ namespace Hp2.Models
                     Debug.LogWarning($"Ignoring invalid pickup position for {actor.Name}: {properties.Position}");
                     continue;
                 }
-                var settings = defaults.Get(origin, type.Name);
-                float scale = properties.HasDrawScaleOverride ? properties.DrawScale : settings.DrawScale;
+            var settings = defaults.Get(origin, type.Name);
+            float scale = properties.HasDrawScaleOverride ? properties.DrawScale : settings.DrawScale;
                 if (candleSprite)
                 {
                     if (scale != 0f && !(properties.HasHiddenOverride ? properties.Hidden : settings.Hidden) &&
@@ -215,7 +218,9 @@ namespace Hp2.Models
                     }
                     continue;
                 }
-                if (settings.PawnStateGate && stateAtLoad != null && !properties.PresentIn(stateAtLoad)) continue;
+            if (settings.PawnStateGate && stateAtLoad != null && !properties.PresentIn(stateAtLoad)) continue;
+                // The street doubles as a staging area for the later station sequence.
+                if (privet && actor.Name == "Hagrid0") continue;
                 string cutName=catalogs[0].CutName(type.Name, actor.Name, properties.CutName);
                 // The campaign scripts address the playable pawn as Harry on maps with no placed CutName.
                 if (type.Name.Equals("harry", StringComparison.OrdinalIgnoreCase) &&
@@ -225,7 +230,7 @@ namespace Hp2.Models
                 bindings.Declare(cutName);
                 bool lessonDisplay = type.Name == "SpellLessonShape" || type.Name == "SpellLessonInterpolationPoint";
                 bool ectoplasm = type.Name == "Ectoplasma" || type.Name == "EctoplasmaBIG" || type.Name == "Ectoblob";
-                if (!ectoplasm && ((!lessonDisplay && (properties.HasHiddenOverride ? properties.Hidden : settings.Hidden)) || scale == 0f)) continue;
+            if (!ectoplasm && ((!lessonDisplay && (properties.HasHiddenOverride ? properties.Hidden : settings.Hidden)) || scale == 0f)) continue;
                 UnrealPackage source = null;
                 PackageExport mesh = null;
                 if (properties.MeshOverride.HasValue)
@@ -246,7 +251,7 @@ namespace Hp2.Models
                             break;
                         }
                 }
-                if (source == null || mesh == null) continue;
+            if (source == null || mesh == null) continue;
                 var placement = new GameObject(actor.Name).transform;
                 placement.SetParent(parent, false);
                 placement.localPosition = properties.Position;
@@ -254,6 +259,7 @@ namespace Hp2.Models
                 placement.localScale = Vector3.one * scale;
                 var model = CharacterModel.Create(source, mesh, placement);
                 model.AuthoredPlacement = true;
+                if (privet && actor.Name == "ron0") model.Renderer.forceRenderingOff = true;
                 if (System.Environment.GetEnvironmentVariable("HP2_CREST_PROBE") != null && model.Renderer)
                     foreach (var material in model.Renderer.sharedMaterials)
                         if (material && material.mainTexture &&
@@ -282,6 +288,8 @@ namespace Hp2.Models
                 // Cauldron collision cylinders define interaction reach. The meshes use the map pivot.
                 bool walkingPawn = !settings.UseAuthoredMeshPivot && settings.IsWalkingPawn(properties);
                 model.SetPlacement(align && !settings.UseAuthoredMeshPivot, halfHeight, prePivot, walkingPawn);
+                if (type.Name.Equals("LampEntrance", StringComparison.OrdinalIgnoreCase))
+                    Hp2.Rendering.SceneLamps.For(parent).AddLamp(placement);
                 bool ordinaryCharacter = propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "Characters");
                 // LightRay, LightRayBig, ChLightRay and SecretLightRays are translucent
                 // light-shaft effects, not furniture. An invisible support volume around
@@ -289,7 +297,9 @@ namespace Hp2.Models
                 bool lightRay = type.Name.IndexOf("LightRay", StringComparison.OrdinalIgnoreCase) >= 0;
                 bool hProp = !ordinaryCharacter && !lessonDisplay && !ectoplasm && !lightRay &&
                     propertiesByClass.IsSubclassOf(map, actor.ClassIndex, "HProp");
-                if (hProp) model.AddPropSupportSurface(player);
+                // A spinning card can intersect a WalkTo ray and then fly off
+                // on collection, leaving the player standing on empty space.
+                if (hProp && !settings.WizardCard) model.AddPropSupportSurface(player);
                 bool blocksPlayers = properties.BumpBlocksPlayer ?? settings.BumpBlocksPlayer;
                 bool collidesActors = properties.BumpCollides ?? settings.BumpCollides;
                 float solidRadius = properties.HasCollisionRadiusOverride
@@ -337,7 +347,10 @@ namespace Hp2.Models
                     if (!model.SetIdle("Idle")) model.SetIdle("Idle1");
                 if (lessonDisplay) model.Renderer.enabled = false;
                 model.CutsceneEyeHeight = properties.EyeHeight ?? settings.EyeHeight;
-                bindings.Bind(cutName, model);
+            bindings.Bind(cutName, model);
+                if (settings.Pawn && PatrolRoute.HasStart(properties.InitialState, properties.FirstPatrolPoint) &&
+                    !string.IsNullOrEmpty(cutName) && bindings.TryFind(cutName, out var bound) && bound == model)
+                    bindings.PatrolStarts[cutName] = properties.FirstPatrolPoint;
                 if (type.Name.Equals("harry", StringComparison.OrdinalIgnoreCase)) bindings.BindPlayer(cutName, model);
                 if (type.Name == "WhompingWillow")
                 {

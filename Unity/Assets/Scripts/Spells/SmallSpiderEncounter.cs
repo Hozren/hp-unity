@@ -375,6 +375,7 @@ namespace Hp2.Spells
                 if (playerStill && sameHeight && horizontalGap <= AttachDistance * AttachDistance && !WallBetween(spider, toHarry))
                 {
                     spider.mode = Mode.Attached;
+                    Debug.Log($"Small spider {spider.name} attached");
                     spider.coatBone = UnityEngine.Random.Range(0, CoatBones.Length);
                     spider.coatOffset = spider.coatBone == 0
                         ? new Vector3(-UnityEngine.Random.Range(0f, 2f), 17f, UnityEngine.Random.Range(0f, 12f)) * Unit

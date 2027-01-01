@@ -1,0 +1,47 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-172019\Adv7SlythComRoom-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-172019\scenes-261230-172019-Adv7SlythComRoom\player.log
+rry0 sole=1.22 origin=3.72 floor=1.22 gap=0.00
+DRV CMD waitdone 20 pos=(-65.84, 2.31, -2.84)
+DRV DONE pos=(-65.84, 2.31, -2.84)
+SNAPBEGIN Harry0 sole=1.22 stand=1.13
+SNAPPROBE Harry0 sole=1.22 origin=3.72 floor=1.22 gap=0.00
+DRV CMD scene Adv7SlythComRoom.unr.CutScene14 pos=(-65.84, 2.31, -2.84)
+DRV SCENE Adv7SlythComRoom.unr.CutScene14 -> False
+SNAPBEGIN Harry0 sole=1.22 stand=1.13
+SNAPPROBE Harry0 sole=1.22 origin=3.72 floor=1.22 gap=0.00
+DRV CMD wait .3 pos=(-65.84, 2.31, -2.84)
+SNAPBEGIN Harry0 sole=1.22 stand=1.13
+SNAPPROBE Harry0 sole=1.22 origin=3.72 floor=1.22 gap=0.00
+DRV CMD shot Adv7SlythComRoom.unr.CutScene14 pos=(-65.84, 2.31, -2.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-scenes-261230-172019-Adv7SlythComRoom\Adv7SlythComRoom.unr.CutScene14.png
+DRV CMD waitdone 20 pos=(-65.84, 2.31, -2.84)
+DRV DONE pos=(-65.84, 2.31, -2.84)
+DRV CMD scene Adv7SlythComRoom.unr.CutScene15 pos=(-65.84, 2.31, -2.84)
+DRV SCENE Adv7SlythComRoom.unr.CutScene15 -> False
+DRV CMD wait .3 pos=(-65.84, 2.31, -2.84)
+DRV CMD shot Adv7SlythComRoom.unr.CutScene15 pos=(-65.84, 2.31, -2.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-scenes-261230-172019-Adv7SlythComRoom\Adv7SlythComRoom.unr.CutScene15.png
+DRV CMD waitdone 20 pos=(-65.84, 2.31, -2.84)
+DRV DONE pos=(-65.84, 2.31, -2.84)
+DRV CMD scene Adv7SlythComRoom.unr.CutScene16 pos=(-65.84, 2.31, -2.84)
+DRV SCENE Adv7SlythComRoom.unr.CutScene16 -> False
+DRV CMD wait .3 pos=(-65.84, 2.31, -2.84)
+DRV CMD shot Adv7SlythComRoom.unr.CutScene16 pos=(-65.84, 2.31, -2.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-scenes-261230-172019-Adv7SlythComRoom\Adv7SlythComRoom.unr.CutScene16.png
+DRV CMD waitdone 20 pos=(-65.84, 2.31, -2.84)
+DRV DONE pos=(-65.84, 2.31, -2.84)
+DRV CMD scene Adv7SlythComRoom.unr.CutScene18 pos=(-65.84, 2.31, -2.84)
+DRV SCENE Adv7SlythComRoom.unr.CutScene18 -> False
+DRV CMD wait .3 pos=(-65.84, 2.31, -2.84)
+DRV CMD shot Adv7SlythComRoom.unr.CutScene18 pos=(-65.84, 2.31, -2.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-scenes-261230-172019-Adv7SlythComRoom\Adv7SlythComRoom.unr.CutScene18.png
+DRV CMD waitdone 20 pos=(-65.84, 2.31, -2.84)
+DRV DONE pos=(-65.84, 2.31, -2.84)
+DRV CMD waitr .35 pos=(-65.84, 2.31, -2.84)
+DRV CMD stop pos=(-65.84, 2.31, -2.84)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-172019\scenes-261230-172019-Adv7SlythComRoom

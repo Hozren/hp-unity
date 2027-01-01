@@ -1,0 +1,55 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-042838\light-1230-042838-warm\config -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-042838\light-1230-042838-warm\player.log
+light-1230-042838-warm\logsDiffuse.png
+DRV CMD hallcheck 0 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .14 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot logsOn pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042838-warm\logsOn.png
+DRV CMD hallcheck 7 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .14 pos=(-48.95, -0.50, 12.85)
+NPC spawn CreatureGenerator6 CreatureGenerator6_GFemHuf1_0 class=GFemHuf1 at=(-48.641, -1.115, -8.627)
+DRV CMD shot logsOff pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042838-warm\logsOff.png
+DRV CMD hallcheck 8 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .14 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot logsSecond pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042838-warm\logsSecond.png
+DRV CMD hallcheck 9 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .14 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot logsSpec pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042838-warm\logsSpec.png
+DRV CMD hallcheck 10 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .14 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot logsShade pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042838-warm\logsShade.png
+DRV CMD hallcheck 11 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .14 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot logsNeutral pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042838-warm\logsNeutral.png
+DRV CMD hallview -39 1 -18 -42.7 7 -26 66 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-39.00, 1.00, -18.00) target=(-42.70, 7.00, -26.00) fov=66
+DRV CMD hallcheck 6 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .2 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot return pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042838-warm\return.png
+DRV CMD hallcheck 10 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .2 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot noSun pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042838-warm\noSun.png
+DRV CMD hallcheck 0 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .3 pos=(-48.95, -0.50, 12.85)
+DRV CMD stop pos=(-48.95, -0.50, 12.85)
+HALL shafts restored=8
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-042838\light-1230-042838-warm
+stairs 40.663 25.644 13.074 11.237 12.055 0.379 0.062 0.0 0.06233709273182957
+landing 38.512 20.284 8.147 8.027 8.802 1.484 0.128
+lower 7.172 10.349 13.69 2.956 1.219 0.0 1.547 118860
+secret 64.419 27.238 5.632 10.489 16.147 0.05 0.0
+lamp 54.394 28.027 10.43 7.345 11.641 2.986 0.083
+fire 28.677 19.272 10.441 7.043 10.824 0.0 0.008
+logs 62.412 24.064 4.4 10.472 6.381 0.761 0.0 [39.99764411027569, 28.181382623224728, 18.544279448621555]

@@ -1,0 +1,129 @@
+waitr 1
+hallview -35 5 -17 -42.7 7 -19 62
+waitr .2
+shot classic
+debug
+waitr .2
+debuglight
+debug
+waitr .3
+hallview -35 5 -17 -42.7 7 -19 62
+hallcheck 0
+waitr .15
+shot sideOn
+hallcheck 3
+waitr .15
+shot sideMask
+hallcheck 4
+waitr .15
+shot sideOff
+hallview -39 1 -18 -42.7 7 -26 66
+hallcheck 0
+waitr .15
+shot stairsOn
+hallcheck 3
+waitr .15
+shot stairsMask
+hallcheck 4
+waitr .15
+shot stairsOff
+hallview -47 2 -13 -42 6 -21 64
+hallcheck 0
+waitr .15
+shot crossOn
+hallcheck 3
+waitr .15
+shot crossMask
+hallcheck 4
+waitr .15
+shot crossOff
+hallview -33 4 -18 -27 7 -25 66
+hallcheck 0
+waitr .15
+shot eastOn
+hallcheck 3
+waitr .15
+shot eastMask
+hallcheck 4
+waitr .15
+shot eastOff
+hallview -75 3 13 -79 6 7 66
+hallcheck 0
+waitr .15
+shot northOn
+hallcheck 3
+waitr .15
+shot northMask
+hallcheck 4
+waitr .15
+shot northOff
+hallview -69 3 13 -64 6 7 66
+hallcheck 0
+waitr .15
+shot northEastOn
+hallcheck 3
+waitr .15
+shot northEastMask
+hallcheck 4
+waitr .15
+shot northEastOff
+hallview -75 3 -43 -81 6 -48 66
+hallcheck 0
+waitr .15
+shot cornerOn
+hallcheck 3
+waitr .15
+shot cornerMask
+hallcheck 4
+waitr .15
+shot cornerOff
+hallview -68 3 -43 -64 6 -50 66
+hallcheck 0
+waitr .15
+shot southOn
+hallcheck 3
+waitr .15
+shot southMask
+hallcheck 4
+waitr .15
+shot southOff
+hallview 4 -11 -104 11 -8 -108 66
+hallcheck 0
+waitr .15
+shot lowerOn
+hallcheck 3
+waitr .15
+shot lowerMask
+hallcheck 4
+waitr .15
+shot lowerOff
+hallview 4 -11 -130 11 -8 -134 66
+hallcheck 0
+waitr .15
+shot lowerFarOn
+hallcheck 3
+waitr .15
+shot lowerFarMask
+hallcheck 4
+waitr .15
+shot lowerFarOff
+hallview -28 -5.15 3.35 -16.96 -4.6 3.22 60
+hallcheck 0
+waitr .15
+shot wallOn
+hallcheck 3
+waitr .15
+shot wallMask
+hallcheck 4
+waitr .15
+shot wallOff
+hallcheck 0
+hallview -35 5 -17 -42.7 7 -19 62
+debug
+waitr .2
+debuglight
+debug
+waitr .3
+shot restored
+waitr .4
+stop

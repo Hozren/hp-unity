@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <DefineConstants>HP2_COMPILED</DefineConstants>
+    <IsPackable>false</IsPackable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Scripts>../../Unity/Assets/Scripts</Scripts>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.3.0" />
+    <Compile Include="$(Scripts)/Packages/UnrealPackage.cs" />
+    <Compile Include="$(Scripts)/Geometry/BspWorld.cs" />
+    <Compile Include="$(Scripts)/Geometry/CompiledWorld.cs" />
+  </ItemGroup>
+</Project>

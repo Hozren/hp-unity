@@ -93,6 +93,7 @@ namespace Hp2.Preview
                 brush.radius = brush.visible.bounds.extents.magnitude;
             }
             brush.meshRenderer.sharedMaterials = brush.materials.Materials;
+            brush.materials.SetWaterBounds(brush.meshRenderer,brush.visible.bounds);
             brush.nativeLighting?.Apply(brush.meshRenderer.sharedMaterials);
             brush.UpdateSeamWeight();
             if (!props.CollideActors) return null;

@@ -1,0 +1,47 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-165230\Grounds_hub-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-165230\light-1231-165230-Grounds_hub\player.log
+936 HDR=True
+DRV CMD waitr .25 pos=(-58.70, 2.31, 1.96)
+PERF used=ShadowEvents
+DRV CMD shot checked pos=(-58.70, 2.31, 1.96)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-165230-Grounds_hub\checked.png
+DRV CMD debug pos=(-58.70, 2.31, 1.96)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-58.70, 2.31, 1.96)
+Dropped item dropped_ef2d407875b449efb3610b1cc14d560c (Jellybean) requested=(29.395, 1.778, -18.835) placed=(29.395, 1.778, -18.835)
+Dropped item dropped_04db990a2e8040fe8aa269cd9c8a47f1 (Jellybean) requested=(29.395, 1.778, -18.835) placed=(29.395, 1.778, -18.835)
+Gnome ate GNOME0 Horklumps6 beans=2 pos=(29.395, 0.508, -18.835)
+DRV CMD shot trial pos=(-58.70, 2.31, 1.96)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-165230-Grounds_hub\trial.png
+Hedwig Hedwig0 follows HedwigSpline: InterpolationPoint0 -> InterpolationPoint1
+DRV CMD hallcheck 12 pos=(-58.70, 2.31, 1.96)
+DRV CMD waitr .3 pos=(-58.70, 2.31, 1.96)
+Dropped item dropped_cf51704eff374786aa986ab3a1d1de28 (Jellybean) requested=(30.170, 1.778, -91.738) placed=(30.170, 1.778, -91.738)
+Gnome ate GNOME1 Horklumps2 beans=1 pos=(30.170, 0.508, -91.738)
+DRV CMD shot sky pos=(-58.70, 2.31, 1.96)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-165230-Grounds_hub\sky.png
+DRV CMD hallcheck 0 pos=(-58.70, 2.31, 1.96)
+DRV CMD debug pos=(-58.70, 2.31, 1.96)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-58.70, 2.31, 1.96)
+Gnome eating GNOME1 Horklumps1 clip=eatloop pos=(30.377, 0.508, -92.894)
+DRV CMD debuglight pos=(-58.70, 2.31, 1.96)
+Trial lighting 1 enabled=False
+HALL shafts restored=0
+DRV CMD debug pos=(-58.70, 2.31, 1.96)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-58.70, 2.31, 1.96)
+DRV CMD shot restored pos=(-58.70, 2.31, 1.96)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-165230-Grounds_hub\restored.png
+DRV CMD waitr .4 pos=(-58.70, 2.31, 1.96)
+Dropped item dropped_7b1d753e06a3482a91d1a5a97ca758d1 (Jellybean) requested=(30.377, 1.778, -92.894) placed=(30.377, 1.778, -92.894)
+Dropped item dropped_5c2c914f8422454da239bf01e292e186 (Jellybean) requested=(30.377, 1.778, -92.894) placed=(30.377, 1.778, -92.894)
+Gnome ate GNOME1 Horklumps1 beans=2 pos=(30.377, 0.508, -92.894)
+DRV CMD stop pos=(-58.70, 2.31, 1.96)
+PERF used=ModelCache
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-165230\light-1231-165230-Grounds_hub

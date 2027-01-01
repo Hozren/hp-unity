@@ -1,0 +1,41 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Water6\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\Water\quality-0101-235416-463399\floor-profile -screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Water\quality-0101-235416-463399\quality-0101-235416-463399-floor\player.log
+levelStart_GrandStairHub_GState145.int frame=106 time=4.92 state=GState145 playerCaptures=0
+Pig Pig0 played Critters_sfx.Pig_snort06
+PERF used=ShadowEvents
+HALL quality shadows=2 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=1705651 HDR=True
+Music playing sm_wwa_willowLevel1p_01_part1.ogg (loop=True, volume=0.00, isPlaying=True)
+DRV CMD shadowbench medium 0 3 6 pos=(-121.09, 17.85, -9.60)
+BENCH casters=828 moving=66 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.69 lists=4.12 submit=0.24
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+BENCH casters=828 moving=66 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=2.54 lists=3.09 submit=0.14
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 AnnoyanceLeave pos=(-9.191, 7.162, -9.990)
+BENCH 0 medium 1920x1080 cameras=1 vsync=0 profile=1
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+BENCH casters=828 moving=66 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=2.04 lists=3.34 submit=0.20
+BENCH casters=828 moving=66 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=2.21 lists=3.23 submit=0.17
+Peeves Peeves1 AnnoyanceFade pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 Defeated pos=(-9.191, 7.162, -9.990)
+BENCH casters=828 moving=65 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.34 lists=3.16 submit=0.16
+DRV CMD shot first pos=(-121.09, 17.85, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-quality-0101-235416-463399-floor\first.png
+DRV CMD waitr .73 pos=(-121.09, 17.85, -9.60)
+DRV CMD shot second pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-quality-0101-235416-463399-floor\second.png
+DRV CMD waitr .4 pos=(-121.09, 17.34, -9.60)
+DRV CMD stop pos=(-121.09, 17.34, -9.60)
+HALL shafts restored=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\Water\quality-0101-235416-463399\quality-0101-235416-463399-floor

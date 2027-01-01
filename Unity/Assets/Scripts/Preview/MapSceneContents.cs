@@ -11,6 +11,7 @@ namespace Hp2.Preview
 {
     internal sealed class MapSceneContents : MonoBehaviour
     {
+        internal WorldVisibility Visibility { get; private set; }
         private Mesh worldMesh;
         private Mesh collisionMesh;
         private WorldMaterials worldMaterials;
@@ -61,18 +62,22 @@ namespace Hp2.Preview
         public System.Collections.IEnumerator Build(UnrealPackage package, string stateAtLoad, string previousLevel = null, string selectedStart = null)
         {
             var sliceClock = System.Diagnostics.Stopwatch.StartNew();
+            Hp2.Player.PlayerSettings.BeginMap();
             MapLoadingScreen.SetProgress(0f);
             foreach (var actor in LevelActors.InLevel(package))
                 if (package.ClassName(actor) == "DuelTrigger")
                     duelTrigger=ActorProperties.Read(package,actor).Tag ?? "DuelTrigger";
-            var bsp = BspWorld.Load(package);
-            if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+            BspWorld.PackageFolder=Hp2.Player.PlayerSettings.Enabled(Hp2.Player.PlayerSettings.Feature.CompiledMaps)
+                ? System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath,"../PreparedMaps")) : null;
+            var bsp = BspWorld.LoadScene(package);
+            if(bsp.Precompiled) Hp2.Player.PerfStats.Hit(Hp2.Player.PlayerSettings.Feature.CompiledMaps);
+            if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
             Bsp = bsp;
             string name = System.IO.Path.GetFileNameWithoutExtension(package.Path);
             if (string.Equals(name, "Grandstaircase_hub", StringComparison.OrdinalIgnoreCase))
                 GrandStaircasePortraitOverrides.PrepareWalls(bsp, package);
             worldMaterials = new WorldMaterials(package);
-            if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+            if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
             var triggerLights = MapTriggerLights.Install(package, transform, stateAtLoad);
             Hp2.Spells.LumosLightFixtures fixtures = null;
             if (Hp2.Spells.LumosLightFixtures.CanInstall(package))
@@ -80,7 +85,7 @@ namespace Hp2.Preview
                 if (!triggerLights) triggerLights = transform.gameObject.AddComponent<MapTriggerLights>();
                 fixtures = Hp2.Spells.LumosLightFixtures.Prepare(package, transform, triggerLights, stateAtLoad);
             }
-            if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+            if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
             foreach (var actor in LevelActors.InLevel(package))
             {
                 if (package.ClassName(actor) != "SkyZoneInfo") continue;
@@ -102,13 +107,15 @@ namespace Hp2.Preview
                     break;
                 }
             }
-            if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+            if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
             lighting = new BspLighting(package, bsp, triggerLights, 0, null, fixtures?.VirtualLights);
             MapLoadingScreen.SetProgress(.06f);
-            if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+            if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
             worldMesh = null;
+            worldMaterials.DeferHD=Hp2.Player.PlayerSettings.Enabled(Hp2.Player.PlayerSettings.Feature.TextureStream);
             yield return WorldGeometry.LoadRoutine(bsp, name, worldMaterials, lighting, mesh => worldMesh = mesh,
                 separateMirrors: true, separateLumosPanels: true,
+                visibility: Visibility = new WorldVisibility(bsp),
                 progress: f => MapLoadingScreen.SetProgress(.06f + .15f * f));
             ProbeBspNear(package, bsp);
             if (System.Environment.GetEnvironmentVariable("HP2_BSP_PROBE") != null)
@@ -142,7 +149,9 @@ namespace Hp2.Preview
             var geometry = new GameObject("Map geometry");
             geometry.transform.SetParent(transform, false);
             geometry.AddComponent<MeshFilter>().sharedMesh = worldMesh;
+            Visibility.Bind(geometry.GetComponent<MeshFilter>());
             geometry.AddComponent<MeshRenderer>().sharedMaterials = worldMaterials.Materials;
+            worldMaterials.StartStreaming(geometry.GetComponent<MeshRenderer>(),worldMesh);
             Hp2.Spells.LumosBspPanels.Install(bsp, geometry.transform, worldMaterials, lighting);
             lighting.Apply(worldMaterials.Materials);
             if (string.Equals(name, "Grandstaircase_hub", StringComparison.OrdinalIgnoreCase))
@@ -150,16 +159,16 @@ namespace Hp2.Preview
             BspMirror.Create(bsp, geometry.transform);
             collisionMesh = WorldGeometry.LoadCollision(bsp, name);
             MapLoadingScreen.SetProgress(.225f);
-            if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+            if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
             var worldCollider=geometry.AddComponent<MeshCollider>();
             worldCollider.sharedMesh = collisionMesh;
             Blockers = new MapBlockers(package, transform, stateAtLoad);
             MapLoadingScreen.SetProgress(.23f);
-            if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+            if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
 
             foreach (var actor in LevelActors.InLevel(package))
             {
-                if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+                if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
                 string type = package.ClassName(actor);
                 if (type != "Mover" && type != "LoopMover") continue;
                 var props = ActorProperties.Read(package, actor);
@@ -197,7 +206,7 @@ namespace Hp2.Preview
                 }
             }
             MapLoadingScreen.SetProgress(.28f);
-            if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+            if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
 
             if (!MapStart.TryFind(package, null, previousLevel, out var position, out var rotation, selectedStart))
                 throw new InvalidOperationException("This map has no supported player start.");
@@ -218,13 +227,22 @@ namespace Hp2.Preview
             camera.farClipPlane = Mathf.Max(500f, worldMesh.bounds.size.magnitude * 2f);
             player.AddComponent<PreviewMovement>().Initialize(controller, eyes.transform, package, worldCollider);
             MapLoadingScreen.SetProgress(.30f);
-            if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+            if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
             yield return WorldCharacterModels.Create(package, transform, controller, stateAtLoad,
                 f => MapLoadingScreen.SetProgress(.30f + .36f * f));
+            if(Hp2.Player.PlayerSettings.Enabled(Hp2.Player.PlayerSettings.Feature.MeshLod))
+                gameObject.AddComponent<ScreenDetail>();
             MapLoadingScreen.SetProgress(.66f);
             WorldLights.Create(package, transform, bsp, worldCollider, stateAtLoad);
+            if (Hp2.Rendering.HallSources.Supports(name) && worldCollider)
+            {
+                // Forest, flight and cutscene maps may have no interactive lights.
+                if (!fixtures) fixtures = gameObject.AddComponent<Hp2.Spells.LumosLightFixtures>();
+                Hp2.Rendering.SceneLamps.For(transform);
+                gameObject.AddComponent<Hp2.Rendering.HallSources>().Initialize(package, bsp, worldCollider, fixtures);
+            }
             MapLoadingScreen.SetProgress(.68f);
-            if (sliceClock.ElapsedMilliseconds >= 18) { sliceClock.Restart(); yield return null; }
+            if (sliceClock.ElapsedMilliseconds >= 18) { yield return null; sliceClock.Restart(); }
         }
 
         private static bool HasKeyTravel(ActorProperties props)
@@ -350,6 +368,8 @@ namespace Hp2.Preview
 
         public void ReleaseResources()
         {
+            Visibility?.Release();
+            Visibility = null;
             if (worldMesh != null) Destroy(worldMesh);
             if (collisionMesh != null) Destroy(collisionMesh);
             if (sky) { sky.Release(); Destroy(sky); sky = null; }

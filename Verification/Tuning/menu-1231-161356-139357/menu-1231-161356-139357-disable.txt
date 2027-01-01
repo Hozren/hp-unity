@@ -1,0 +1,52 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\Tuning\menu-1231-161356-139357 -screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Tuning\menu-1231-161356-139357\menu-1231-161356-139357-disable\player.log
+s=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Tab page=PerformanceMore focus=perf-GeometryJobs
+DRV CMD waitr .08 pos=(-121.09, 17.34, -9.60)
+DRV CMD frontkey Return pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Return page=PerformanceMore focus=perf-CompiledMaps
+DRV CMD waitr .08 pos=(-121.09, 17.34, -9.60)
+DRV CMD frontkey Tab pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Tab page=PerformanceMore focus=perf-CompiledMaps
+DRV CMD waitr .08 pos=(-121.09, 17.34, -9.60)
+DRV CMD frontkey Return pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Return page=PerformanceMore focus=perf-ModelCache
+DRV CMD waitr .08 pos=(-121.09, 17.34, -9.60)
+DRV CMD frontkey Tab pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Tab page=PerformanceMore focus=perf-ModelCache
+DRV CMD waitr .08 pos=(-121.09, 17.34, -9.60)
+DRV CMD frontkey Return pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Return page=PerformanceMore focus=perf-GpuSkin
+DRV CMD waitr .08 pos=(-121.09, 17.34, -9.60)
+DRV CMD frontkey Tab pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Tab page=PerformanceMore focus=perf-GpuSkin
+DRV CMD waitr .08 pos=(-121.09, 17.34, -9.60)
+DRV CMD frontkey Return pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Return page=PerformanceMore focus=perf-MeshLod
+DRV CMD waitr .08 pos=(-121.09, 17.34, -9.60)
+DRV CMD frontkey Tab pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Tab page=PerformanceMore focus=perf-MeshLod
+DRV CMD waitr .08 pos=(-121.09, 17.34, -9.60)
+DRV CMD frontkey Return pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Return page=PerformanceMore focus=perf-TextureStream
+DRV CMD waitr .08 pos=(-121.09, 17.34, -9.60)
+DRV CMD frontkey Tab pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Tab page=PerformanceMore focus=perf-TextureStream
+DRV CMD waitr .08 pos=(-121.09, 17.34, -9.60)
+DRV CMD waitr .2 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot after1 pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-menu-1231-161356-139357-disable\after1.png
+DRV CMD waitr .2 pos=(-121.09, 17.34, -9.60)
+DRV CMD pause pos=(-121.09, 17.34, -9.60)
+DRV PAUSE now open=False
+DRV CMD waitr .2 pos=(-121.09, 17.34, -9.60)
+Scene check Grandstaircase_hub #1 finish levelStart_GrandStaircaseHub_GState020.int frame=485 time=4.80 state=GState020 playerCaptures=0
+DRV CMD stop pos=(-121.09, 17.34, -9.60)
+HALL shafts restored=17
+PERF used=ModelCache
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\Tuning\menu-1231-161356-139357\menu-1231-161356-139357-disable

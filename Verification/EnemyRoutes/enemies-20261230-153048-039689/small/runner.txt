@@ -1,0 +1,55 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153048-039689-small\player.log
+=156
+HALL lighting view=Preview camera visibleProbes=712439 HDR=True
+MECH CMD health pos=(-50.02, -8.67, -22.70)
+MECH HEALTH 100
+MECH CMD tp -34.7 3.65 26.6 pos=(-50.02, -8.67, -22.70)
+Small spider SpiderSmall9 attached
+MECH CMD lookat -35.17 3.45 26.99 pos=(-34.70, 3.65, 26.60)
+MECH LOOKAT (-35.17, 3.45, 26.99) yaw=-50.3 pitch=-69.1
+MECH CMD wait 1.8 pos=(-34.70, 4.34, 26.60)
+Small spider SpiderSmall9 attached
+Gnome eating GNOME2 Horklumps71 clip=eatloop pos=(8.146, 10.262, 38.696)
+Dropped item dropped_337c6411f7c940a7b8187cb09ed886c5 (Jellybean) requested=(8.146, 11.532, 38.696) placed=(8.146, 11.532, 38.696)
+Dropped item dropped_87fa6b86cb0d40948b0b58560e7fabea (Jellybean) requested=(8.146, 11.532, 38.696) placed=(8.146, 11.532, 38.696)
+Gnome ate GNOME2 Horklumps71 beans=2 pos=(8.146, 10.262, 38.696)
+MECH WAIT health=100 pos=(-34.70, 4.34, 26.60)
+Gnome eating GNOME2 Horklumps16 clip=eatloop pos=(11.283, 10.262, 38.421)
+Small spider SpiderSmall11 attached
+MECH CMD shot coat pos=(-34.70, 4.34, 26.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-v_owff95\coat.png
+MECH CMD npc SpiderSmall .7 pos=(-34.70, 4.34, 26.60)
+MECH NPC target SpiderSmall9 at=(-34.486, 4.109, 26.100)
+Small spider SpiderSmall11 squashed
+Small spider SpiderSmall9 squashed
+Dropped item dropped_4375578732fa4dae95ba5a14eb05a6ac (Jellybean) requested=(11.283, 11.532, 38.421) placed=(11.283, 11.532, 38.421)
+Gnome ate GNOME2 Horklumps16 beans=1 pos=(11.283, 10.262, 38.421)
+MECH NPC finish SpiderSmall9 player=(-34.944, 4.338, 26.404) grounded=True
+MECH CMD move 0 1 .45 pos=(-34.94, 4.34, 26.40)
+MECH MOVE start pos=(-34.944, 4.338, 26.404) axes=(0.00, 1.00)
+Gnome eating GNOME2 Horklumps19 clip=eatloop pos=(12.806, 10.262, 36.688)
+MECH MOVE end pos=(-36.175, 4.338, 26.129)
+MECH CMD wait .6 pos=(-36.18, 4.34, 26.13)
+MECH WAIT health=100 pos=(-36.18, 4.34, 26.05)
+Dropped item dropped_9ab13f7efee94c70974556466bb7349b (Jellybean) requested=(12.806, 11.532, 36.688) placed=(12.806, 11.532, 36.688)
+Dropped item dropped_829c6bee8b6a458d8577f6ed8e5d121b (Jellybean) requested=(12.806, 11.532, 36.688) placed=(12.806, 11.532, 36.688)
+Gnome ate GNOME2 Horklumps19 beans=2 pos=(12.806, 10.262, 36.688)
+MECH CMD shot after pos=(-36.18, 4.34, 26.03)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-v_owff95\after.png
+MECH CMD health pos=(-36.18, 4.34, 26.03)
+MECH HEALTH 100
+MECH CMD wait .25 pos=(-36.18, 4.34, 26.03)
+MECH CMD stop pos=(-36.18, 4.34, 26.03)
+Snail orangesnail0 trail disabled; cause=disabled cleared=22
+Snail orangesnail1 trail disabled; cause=disabled cleared=24
+Snail orangesnail2 trail disabled; cause=disabled cleared=1
+Snail orangesnail3 trail disabled; cause=disabled cleared=1
+Snail orangesnail4 trail disabled; cause=disabled cleared=23
+HALL shafts restored=6
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153048-039689-small

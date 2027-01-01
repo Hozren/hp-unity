@@ -1,0 +1,52 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261231-032841-406426-peeves-near\player.log
+os=(-9.191, 7.162, -9.990)
+Map loading screen hidden
+Loaded campaign slot 6: Grandstaircase_hub.unr
+MECH CMD lookat -9.19 7.25 -9.99 pos=(-9.19, 7.14, -12.25)
+MECH LOOKAT (-9.19, 7.25, -9.99) yaw=0.0 pitch=-29.7
+HALL field (171, 76, 174) spacing=1.2075 daylight probes=1902611 bakeMs=1125
+HALL flames revision=0 updateMs=18
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL shafts active=17
+HALL solar slices=14 openings=14
+HALL transport surfaces=83778 probes=558127 graphMs=146
+HALL lighting view=Preview camera visibleProbes=1705651 HDR=True
+MECH CMD wait .16 pos=(-9.19, 7.43, -12.25)
+MECH WAIT health=100 pos=(-9.19, 7.43, -12.25)
+Scene check Grandstaircase_hub #1 start levelStart_GrandStairHub_GState100.int frame=100 time=4.29 state=GState100 playerCaptures=0
+Level-start cutscene levelStart_GrandStairHub_GState100.int
+Scene check Grandstaircase_hub #2 start SetNickUpForBeingPetrified.int frame=100 time=4.29 state=GState100 playerCaptures=0
+Level-start cutscene SetNickUpForBeingPetrified.int
+Scene levelStart_GrandStairHub_GState100.int waiting at line 5, cues 
+Scene check Grandstaircase_hub #2 finish SetNickUpForBeingPetrified.int frame=100 time=4.29 state=GState100 playerCaptures=0
+Music playing hogwarts_neutral_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+Fast-forward started: levelStart_GrandStairHub_GState100.int
+Scene levelStart_GrandStairHub_GState100.int waiting at line 6, cues 
+Scene levelStart_GrandStairHub_GState100.int waiting at line 7, cues 
+Scene levelStart_GrandStairHub_GState100.int waiting at line 8, cues 
+Scene levelStart_GrandStairHub_GState100.int waiting at line 9, cues 
+Scene levelStart_GrandStairHub_GState100.int waiting at line 10, cues 
+Scene levelStart_GrandStairHub_GState100.int waiting at line 11, cues 
+Scene levelStart_GrandStairHub_GState100.int waiting at line 12, cues 
+Scene levelStart_GrandStairHub_GState100.int waiting at line 13, cues 
+Scene check Grandstaircase_hub #1 finish levelStart_GrandStairHub_GState100.int frame=112 time=4.64 state=GState100 playerCaptures=0
+Pig Pig0 played Critters_sfx.Pig_snort07
+MECH CMD pos pos=(-9.19, 7.43, -12.25)
+MECH POS (-9.190, 7.433, -12.250) ground=True
+Fast-forward ended
+MECH CMD peeves pos=(-9.19, 7.43, -12.25)
+MECH PEEVES VOICE cue=PC_PVS_happy03fx playing=True actor=Peeves1 spatial=1.00 rolloff=Linear distance=3.459 min=4.445 max=17.780 throw=17.780
+MECH PEEVES phase=AnnoyanceTaunt hits=0 elapsed=0.751 yaw=0.000 target=0.000 clip=taunt_2 position=(-9.191, 7.162, -9.990)
+MECH CMD shot taunt pos=(-9.19, 7.43, -12.25)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-x6w0am1o\taunt.png
+MECH CMD wait .25 pos=(-9.19, 7.43, -12.25)
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+MECH CMD stop pos=(-9.19, 7.43, -12.25)
+HALL shafts restored=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261231-032841-406426-peeves-near

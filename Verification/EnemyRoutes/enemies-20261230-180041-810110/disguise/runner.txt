@@ -1,0 +1,42 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-180041-810110-disguise\player.log
+00
+MECH CMD tp -237.90 -7.38 -47.90 pos=(-26.19, -1.35, 0.82)
+MECH CMD lookat -237.90 -7.40 -51.19 pos=(-237.90, -7.38, -47.90)
+MECH LOOKAT (-237.90, -7.40, -51.19) yaw=180.0 pitch=-23.3
+MECH CMD wait 1.5 pos=(-237.90, -7.45, -47.90)
+NPCGROUND GOldMaleSly1 step root=(-240.709, -7.404, -52.657) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-240.230, -7.404, -52.405) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-239.780, -7.404, -52.169) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-239.300, -7.404, -51.917) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+MECH WAIT health=100 pos=(-237.90, -7.45, -47.90)
+NPCGROUND GOldMaleSly1 step root=(-238.851, -7.404, -51.680) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-238.371, -7.404, -51.428) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+MECH CMD shot disguised pos=(-237.90, -7.45, -47.90)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-pzf5mxmt\disguised.png
+MECH CMD wait 2 pos=(-237.90, -7.45, -47.90)
+NPCGROUND GOldMaleSly1 step root=(-237.924, -7.404, -51.193) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 waypoint root=(-237.924, -7.404, -51.193) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-237.416, -7.404, -51.202) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-236.908, -7.404, -51.210) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-236.366, -7.404, -51.220) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-235.825, -7.404, -51.229) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-235.317, -7.404, -51.237) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+MECH WAIT health=100 pos=(-237.90, -7.45, -47.90)
+NPCGROUND GOldMaleSly1 step root=(-234.775, -7.404, -51.247) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-234.233, -7.404, -51.256) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+MECH CMD save pos=(-237.90, -7.45, -47.90)
+Campaign checkpoint Adv7SlythComRoom.unr GState140
+MECH CMD wait .5 pos=(-237.90, -7.45, -47.90)
+NPCGROUND GOldMaleSly1 step root=(-233.691, -7.404, -51.265) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-233.183, -7.404, -51.274) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+MECH CMD wait .25 pos=(-237.90, -7.45, -47.90)
+NPCGROUND GOldMaleSly1 step root=(-232.641, -7.404, -51.283) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+MECH CMD stop pos=(-237.90, -7.45, -47.90)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-180041-810110-disguise

@@ -107,6 +107,7 @@ namespace Hp2.Spells
             body.SetPositionAndRotation(spider.position,spider.facing);
             body.localScale=Vector3.one*spider.scale;
             spider.body=body; spider.model=body.GetComponentInChildren<CharacterModel>(true);
+            Debug.Log($"Aragog attendant appeared {body.name} pos={body.position:F3}");
             if(!spider.model) spider.model=CharacterModel.Create(models,mesh,body);
             if (string.IsNullOrEmpty(spider.visual)) spider.model.PlaySequence(spider.outCold?"idleOnBack":"Walk",true);
             else spider.model.RestoreCheckpoint(spider.visual);
@@ -162,6 +163,7 @@ namespace Hp2.Spells
             if (repeated || --spider.hits <= 0)
             {
                 spider.outCold = true;
+                Debug.Log($"Aragog attendant knocked out {spider.body.name}");
                 spider.terminalTime = 0f;
                 dispatch("OutForTheCount");
                 if (spider.body && spider.model)
@@ -253,7 +255,11 @@ namespace Hp2.Spells
                     if(s.biting)
                     {
                         if(Time.time<s.attackAt) continue;
-                        if(distance<1.4f) health?.Hurt((int)s.damage);
+                        if(distance<1.4f && health)
+                        {
+                            var applied = health.Hurt((int)s.damage);
+                            Debug.Log($"Aragog attendant {s.body.name} bite damage={applied}");
+                        }
                         s.biting=false; s.retreating=true; s.attackAt=Time.time+.65f;
                         s.model.PlaySequence("lungeAttackend",false,1.3f);
                     }

@@ -1,0 +1,58 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --map D:\repos\hp_claude\hp2_campaign\GameData\Maps\Adv9Aragog.unr --play-map --game-state GState150 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\combat-20261229-225159-aragog\player.log
+ne07
+Scene 15060Adv9bLair.int waiting at line 40, cues AragogDone07
+Scene 15060Adv9bLair.int waiting at line 41, cues AragogDone07
+Scene 15060Adv9bLair.int waiting at line 44, cues AragogDone07
+Scene 15060Adv9bLair.int waiting at line 48, cues AragogDone07
+Scene 15060Adv9bLair.int waiting at line 52, cues AragogDone07
+Scene 15060Adv9bLair.int waiting at line 54, cues AragogDone07
+Scene 15060Adv9bLair.int waiting at line 59, cues AragogDone07
+Scene 15060Adv9bLair.int waiting at line 60, cues AragogDone07
+Scene 15060Adv9bLair.int waiting at line 62, cues AragogDone07
+Scene 15060Adv9bLair.int waiting at line 66, cues AragogDone07
+Scene 15060Adv9bLair.int waiting at line 70, cues AragogDone07
+Scene check Adv9Aragog #1 finish 15060Adv9bLair.int frame=4445 time=73.76 state=GState150 playerCaptures=0
+Music playing sm_wwa_willowBoss_01 (loop=True, volume=0.52, isPlaying=True)
+MECH CMD pos pos=(-90.70, -46.06, 116.60)
+MECH POS (-90.700, -46.056, 116.603) ground=True
+MECH CMD lookat -71.49 -46.74 116.86 pos=(-90.70, -46.06, 116.60)
+MECH LOOKAT (-71.49, -46.74, 116.86) yaw=89.2 pitch=-6.2
+MECH CMD shot aragog-spit-before pos=(-90.70, -46.06, 116.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-2zg148hk\aragog-spit-before.png
+MECH CMD wait 2.4 pos=(-90.70, -46.06, 116.60)
+MECH WAIT health=100 pos=(-90.70, -46.06, 116.60)
+MECH WAIT health=100 pos=(-90.70, -46.06, 116.60)
+MECH CMD shot aragog-spit-sequence-one pos=(-90.70, -46.06, 116.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-2zg148hk\aragog-spit-sequence-one.png
+MECH CMD wait .65 pos=(-90.70, -46.06, 116.60)
+MECH CMD shot aragog-spit-sequence-two pos=(-90.70, -46.06, 116.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-2zg148hk\aragog-spit-sequence-two.png
+MECH CMD wait .65 pos=(-90.70, -46.06, 116.60)
+MECH CMD health pos=(-90.70, -46.06, 116.60)
+MECH HEALTH 100
+MECH CMD shot aragog-sticky pos=(-90.70, -46.06, 116.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-2zg148hk\aragog-sticky.png
+MECH CMD wait 2.8 pos=(-90.70, -46.06, 116.60)
+MECH WAIT health=100 pos=(-90.70, -46.06, 116.60)
+Harry damaged 3 (raw 3), health 97
+Harry damaged 3 (raw 3), health 94
+MECH WAIT health=94 pos=(-90.70, -46.06, 116.60)
+MECH CMD health pos=(-90.70, -46.06, 116.60)
+MECH HEALTH 94
+MECH CMD shot aragog-after-spit pos=(-90.70, -46.06, 116.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-2zg148hk\aragog-after-spit.png
+MECH CMD wait 3.0 pos=(-90.70, -46.06, 116.60)
+Harry damaged 3 (raw 3), health 91
+Harry damaged 3 (raw 3), health 88
+MECH WAIT health=88 pos=(-90.70, -46.06, 116.60)
+Harry damaged 3 (raw 3), health 85
+Harry damaged 3 (raw 3), health 82
+Harry damaged 3 (raw 3), health 79
+MECH CMD shot aragog-late-a pos=(-90.70, -46.06, 116.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-2zg148hk\aragog-late-a.png
+MECH CMD wait 3.0 pos=(-90.70, -46.06, 116.60)
+MECH WAIT health=79 pos=(-90.70, -46.06, 116.60)
+Harry damaged 3 (raw 3), health 76
+Harry damaged 3 (raw 3), health 73
+
+exit: timeout output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\combat-20261229-225159-aragog

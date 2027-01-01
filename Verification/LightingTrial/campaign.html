@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Освещение кампании · 39 карт</title>
+<style>
+body{background:#11151e;color:#f5e7cd;margin:4vh auto;width:min(94vw,1120px);font:16px system-ui}
+h1{font:normal clamp(25px,4vw,40px) Georgia;margin:0 0 20px}nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button,select{background:#19202c;color:inherit;border:1px solid #806e55;border-radius:6px;cursor:pointer;font:inherit;padding:8px}
+button:hover{background:#504434}figure{position:relative;margin:16px 0;aspect-ratio:16/9;--x:50%}
+img,input,figure:after{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#classic{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+figure:after{content:"";left:var(--x);width:2px;background:#fee5ab;pointer-events:none}
+input{opacity:0;cursor:ew-resize}figure:focus-within{outline:1px solid #fee5ab}
+footer{justify-content:space-between}small,p{color:#b1bbce}a{color:#edc991}
+</style>
+<h1>Освещение кампании</h1>
+<nav><button id="prev" aria-label="Предыдущая карта">←</button>
+<select id="scene" aria-label="Карта"><option>Ch6WizardCard</option><option>Grounds_hub</option><option>Grounds_Night</option><option>Entryhall_hub</option><option>Grandstaircase_hub</option><option>GreatHall_G</option><option>PrivetDr</option><option>FlyingFordCutScene</option><option>Adv1Willow</option><option>Adv3DungeonQuest</option><option>Adv4Greenhouse</option><option>Adv6Goyle</option><option>Adv7SlythComRoom</option><option>Adv8Forest</option><option>Adv9Aragog</option><option>Adv11aCorridor</option><option>Adv11bSecrets</option><option>Adv12Chamber</option><option>Ch1Rictusempra</option><option>Ch2Skurge</option><option>Ch3Diffindo</option><option>Ch4Spongify</option><option>Ch7Gryffindor</option><option>Quidditch_Intro</option><option>Quidditch</option><option>Sepia_Hallway</option><option>BeanRewardRoom</option><option>Transition</option><option>Arena</option><option>Duel01</option><option>Duel02</option><option>Duel03</option><option>Duel04</option><option>Duel05</option><option>Duel06</option><option>Duel07</option><option>Duel08</option><option>Duel09</option><option>Duel10</option></select>
+<button id="next" aria-label="Следующая карта">→</button>
+<small id="number"></small>
+<select id="run" aria-label="Проход"><option value="0">Первый проход</option><option value="1">Второй проход</option></select>
+<a id="restore">После отключения</a><a id="log">Журнал</a></nav>
+<figure><img id="enhanced" alt="Улучшенное освещение"><img id="classic" alt="Классическое освещение">
+<input aria-label="Граница сравнения" type="range" min="0" max="100" value="50"></figure>
+<footer><span>Классическое</span><small>Перетащите границу или используйте ← →</small><span>Улучшенное</span></footer>
+<p>Контрольные кадры из Windows-версии при 800 × 450. В кат-сценах и на движущихся объектах кадры могут различаться по времени.</p>
+<script>
+const get=id=>document.getElementById(id);
+const scene=get('scene'), run=get('run'), slider=document.querySelector('input');
+const runs=["light-1230-211637","light-1230-211817"];
+function refresh(){
+ const b=runs[run.value], path=b+'/'+b+'-'+scene.value+'/';
+ get('classic').src=path+'classic.png';
+ get('enhanced').src=path+'trial.png';
+ get('restore').href=path+'restored.png';
+ get('log').href=path+'player.log';
+ get('number').textContent=(scene.selectedIndex+1)+' / '+scene.length;
+}
+function step(d){scene.selectedIndex=(scene.selectedIndex+scene.length+d)%scene.length;refresh()}
+get('prev').onclick=()=>step(-1);
+get('next').onclick=()=>step(1);
+scene.onchange=run.onchange=refresh;
+slider.oninput=()=>document.querySelector('figure').style.setProperty('--x',slider.value+'%');
+refresh()
+</script>
+</html>

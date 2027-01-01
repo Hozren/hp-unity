@@ -1,0 +1,42 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-171950-486307-snape\player.log
+e=111 time=3.64 state=GState130 playerCaptures=0
+MECH CMD wait .25 pos=(-243.91, -7.47, -33.77)
+Fast-forward ended
+NPCGROUND GOldMaleSly1 step root=(-231.293, -7.404, -51.306) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+MECH CMD shot returned pos=(-243.91, -7.45, -33.77)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-oild1e11\returned.png
+MECH CMD wait 2 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+NPCGROUND GOldMaleSly1 step root=(-230.785, -7.404, -51.315) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-230.242, -7.404, -51.324) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+MOVER VOICE ElevatorMover0 cue=Adv7SlythComRoom.Adv7_bridge_lock_in_place loop=False authored=1.99219 listener=0.90000 voice=1.00000
+ELEVATOR AUDIO ElevatorMover0 (BridgeSide1) stage=closed cue=Adv7SlythComRoom.Adv7_bridge_lock_in_place played=True requested=1.99219 sourceGain=1.00000 pitch=1.00000 radius=26.0096 reference=6.5024 loop=False current=2 next=2
+Mover Mover24 (SlythDoor) reached key 1 at (-28.85, 2.44, 2.44)
+Mover Mover25 (SlythDoor) reached key 1 at (-28.85, -2.44, 2.44)
+Mover Mover26 (SlythDoor) reached key 1 at (-28.85, -2.44, -0.81)
+NPCGROUND GOldMaleSly1 step root=(-229.734, -7.404, -51.332) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-229.193, -7.404, -51.342) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-228.685, -7.404, -51.350) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 waypoint root=(-228.333, -7.404, -51.356) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-228.335, -7.404, -51.221) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-228.341, -7.404, -50.712) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-228.348, -7.404, -50.171) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+MECH CMD shot walking pos=(-243.91, -7.45, -33.77)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-oild1e11\walking.png
+MECH CMD save pos=(-243.91, -7.45, -33.77)
+Campaign checkpoint Adv7SlythComRoom.unr GState130
+MECH CMD wait .5 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+NPCGROUND GOldMaleSly1 step root=(-228.355, -7.404, -49.629) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+NPCGROUND GOldMaleSly1 step root=(-228.361, -7.404, -49.121) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+MECH CMD wait .25 pos=(-243.91, -7.45, -33.77)
+NPCGROUND GOldMaleSly1 step root=(-228.367, -7.404, -48.613) sole=-8.534 support=Map geometry@-8.534 fall=0.000
+MECH CMD stop pos=(-243.91, -7.45, -33.77)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-171950-486307-snape

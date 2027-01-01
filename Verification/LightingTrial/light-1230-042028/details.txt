@@ -1,0 +1,50 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-042028\config -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-042028\light-1230-042028-details\player.log
+.34, -9.60)
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+DRV CMD hallview -164 62 -101 -168 62 -100 70 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-164.00, 62.00, -101.00) target=(-168.00, 62.00, -100.00) fov=70
+DRV CMD waitr .35 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot upper pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042028-details\upper.png
+DRV CMD hallcheck 3 pos=(-121.09, 17.34, -9.60)
+DRV CMD waitr .25 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot upperSun pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042028-details\upperSun.png
+DRV CMD hallcheck 0 pos=(-121.09, 17.34, -9.60)
+DRV CMD hallview -162.4 30.3 32.6 -163.37 30.2 33.4 84 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-162.40, 30.30, 32.60) target=(-163.37, 30.20, 33.40) fov=84
+DRV CMD waitr .35 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot niche pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042028-details\niche.png
+DRV CMD hallcheck 2 pos=(-121.09, 17.34, -9.60)
+DRV CMD waitr .25 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot niche2 pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042028-details\niche2.png
+DRV CMD hallcheck 0 pos=(-121.09, 17.34, -9.60)
+DRV CMD hallcheck 6 pos=(-121.09, 17.34, -9.60)
+DRV CMD waitr .25 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot niche6 pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042028-details\niche6.png
+DRV CMD hallcheck 0 pos=(-121.09, 17.34, -9.60)
+DRV CMD hallview -138 47 -17 -139 54 -9 68 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-138.00, 47.00, -17.00) target=(-139.00, 54.00, -9.00) fov=68
+DRV CMD debug pos=(-121.09, 17.34, -9.60)
+DRV DEBUG toggled
+DRV CMD waitr .3 pos=(-121.09, 17.34, -9.60)
+DRV CMD debuglight pos=(-121.09, 17.34, -9.60)
+Trial lighting 1 enabled=False
+HALL shafts restored=17
+DRV CMD debug pos=(-121.09, 17.34, -9.60)
+DRV DEBUG toggled
+DRV CMD waitr .45 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot restored pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042028-details\restored.png
+DRV CMD waitr .4 pos=(-121.09, 17.34, -9.60)
+DRV CMD stop pos=(-121.09, 17.34, -9.60)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-042028\light-1230-042028-details

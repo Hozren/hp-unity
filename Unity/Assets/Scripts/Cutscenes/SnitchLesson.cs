@@ -245,10 +245,20 @@ namespace Hp2.Cutscenes
         private bool autoFinal = Array.IndexOf(Environment.GetCommandLineArgs(), "--verify-final-quidditch") >= 0;
         private float autoNextLog;
 
-        private void Update()
-        {
-            if (Hp2.Player.CampaignPauseMenu.BlocksDebugInput) return;
-            if (phase == Phase.Pursuit && autoFinal)
+	private void Update()
+	{
+		if (league != null)
+		{
+			// A league match uses cutscene staging for the repeat intro, the win
+			// hand-off to the hub and the final trench entry; those drops are not
+			// player-caused and must not cost walking health (or kill a low-health
+			// player in a reload loop). Walking falls are not part of a match, so
+			// the protection stays active for every phase of the loaded league.
+			if (!walking) walking = GetComponentInChildren<PreviewMovement>(true);
+			walking?.ProtectFromFall();
+		}
+		if (Hp2.Player.CampaignPauseMenu.BlocksDebugInput) return;
+		if (phase == Phase.Pursuit && autoFinal)
             {
                 if (league != null && Time.time >= nextPenalty && flyingHealth < 60 &&
                     league.DrinkWiggenwell(flyingHealth, out int restored))

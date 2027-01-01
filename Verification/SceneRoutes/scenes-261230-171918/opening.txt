@@ -1,0 +1,40 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-171918\opening-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-171918\scenes-261230-171918-opening\player.log
+5
+NPCHEADING CreatureGenerator3_GFemSly4_1 dot=1.000 frame=577
+DRV CMD shot street pos=(17.87, 6.22, -25.03)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-scenes-261230-171918-opening\street.png
+DRV CMD hallview 31.14 1.6 -30 31.14 1.6 -25.31 55 pos=(17.87, 6.22, -25.03)
+DRV CAM pos=(31.14, 1.60, -30.00) target=(31.14, 1.60, -25.31) fov=55
+NPCHEADING CreatureGenerator4_GOldMaleGry2_1 dot=1.000 frame=582
+NPCHEADING CreatureGenerator4_GFemSly3_2 dot=1.000 frame=582
+DRV CMD waitr .4 pos=(17.87, 6.22, -25.03)
+NPCHEADING CreatureGenerator1_GFemSly4_0 dot=1.000 frame=590
+NPCHEADING CreatureGenerator3_GFemSly4_0 dot=1.000 frame=590
+NPCHEADING CreatureGenerator1_GFemGry3_1 dot=1.000 frame=590
+NPCHEADING CreatureGenerator3_GFemSly4_1 dot=1.000 frame=592
+NPCHEADING CreatureGenerator4_GOldMaleGry2_1 dot=1.000 frame=597
+NPCHEADING CreatureGenerator4_GFemSly3_2 dot=1.000 frame=597
+PAWNFLOOR Harry1 pos=(17.87, 6.22, -25.03) baked=0.002 bottom=4.877 rb=5.884 floor=7.076 Player bip01 L Foot=4.990 bip01 L Toe0=4.871 Bip01 L Toe0Nub=4.871 bip01 R Foot=4.990 bip01 R Toe0=4.871 Bip01 R Toe0Nub=4.871 Cloak01 L Foot=6.048 Cloak01 L Toe0=6.046 Cloak01 L Toe0Nub=6.046 Cloak01 R Foot=6.048 Cloak01 R Toe0=6.046 Cloak01 R Toe0Nub=6.046 Cloak02 L Foot=6.048 Cloak02 L Toe0=6.046 Cloak02 R Foot=6.048 Cloak02 R Toe0=6.046
+NPCHEADING CreatureGenerator1_GFemSly4_0 dot=1.000 frame=605
+NPCHEADING CreatureGenerator3_GFemSly4_0 dot=1.000 frame=605
+NPCHEADING CreatureGenerator1_GFemGry3_1 dot=1.000 frame=605
+NPCHEADING CreatureGenerator3_GFemSly4_1 dot=1.000 frame=607
+DRV CMD shot house pos=(17.87, 6.22, -25.03)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-scenes-261230-171918-opening\house.png
+DRV CMD waitr .35 pos=(17.87, 6.22, -25.03)
+NPCHEADING CreatureGenerator4_GOldMaleGry2_1 dot=1.000 frame=613
+NPCHEADING CreatureGenerator4_GFemSly3_2 dot=1.000 frame=613
+NPCHEADING CreatureGenerator1_GFemSly4_0 dot=1.000 frame=621
+NPCHEADING CreatureGenerator3_GFemSly4_0 dot=1.000 frame=621
+NPCHEADING CreatureGenerator1_GFemGry3_1 dot=1.000 frame=621
+NPCHEADING CreatureGenerator3_GFemSly4_1 dot=1.000 frame=623
+NPCHEADING CreatureGenerator4_GOldMaleGry2_1 dot=1.000 frame=628
+NPCHEADING CreatureGenerator4_GFemSly3_2 dot=1.000 frame=628
+DRV CMD stop pos=(17.87, 6.22, -25.03)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-171918\scenes-261230-171918-opening

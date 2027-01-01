@@ -89,6 +89,10 @@ namespace Hp2.Actors
         internal System.Collections.Generic.Dictionary<string, int> VendorNumbers;
         internal bool? BumpCollides, BumpBlocksPlayer, CouldWatchForHarry;
         internal string[] AlarmLines, AlarmAnimations;
+        internal string[] WatchLines, WatchAnimations;
+        internal float? WatchDistance;
+        internal bool PatrolUseLookDir;
+        internal string PatrolPauseAnim;
         public bool HasCollisionRadiusOverride;
         public string PreviousLevelName, LevelEnterText;
         public bool LeadWait;
@@ -103,6 +107,8 @@ namespace Hp2.Actors
         internal string PickupStatusItem;
         internal float FrogJumpRadius, FrogJumpSeconds;
         internal float PigSightRadius;
+        internal float GnomeHunger = .94f;
+        internal int GnomeMaxGoodies = 15;
         internal bool PigLessFrequentSquealing;
         internal int GoyleWakeDistance;
         internal string[] HedwigPaths;
@@ -366,6 +372,7 @@ namespace Hp2.Actors
                             case "bUseBumpLine": properties.UseBumpLines = value; break;
                             case "bDoRandomBumpLine": properties.RandomBumpLines = value; break;
                             case "bCouldWatchForHarry": properties.CouldWatchForHarry = value; break;
+                            case "bUseLookDir": properties.PatrolUseLookDir = value; break;
                             case "bUseZDistanceCheck": properties.LumosUseZ = value; break;
                             case "bStatic": properties.Static = value; break;
                             case "bSlave": properties.MoverSlave = value; break;
@@ -566,6 +573,11 @@ namespace Hp2.Actors
                                 }
                                 break;
                             case "PatrolAnim": properties.SplinePatrolAnimation = value; break;
+                            case "PauseAnim": properties.PatrolPauseAnim = value; break;
+                            case "BaseWatchAnim":
+                                if ((uint)arrayIndex < 3)
+                                    (properties.WatchAnimations ??= new string[3])[arrayIndex] = value;
+                                break;
                             case "patrolPointTag": properties.PixiePatrolPointTag = value; break;
                             case "RunAnimName": properties.RunAnimName = value; break;
                             case "NavPoint_MoveTagName": properties.RailTag = value; break;
@@ -602,7 +614,7 @@ namespace Hp2.Actors
                     if (type == 1 && name == "NumToCount") properties.CountLimit = reader.ReadByte();
                     if (type == 13 && (name == "ExcludeGameStates" || name == "CountMessage" || name == "CompleteMessage" || name == "Message" || name == "NextLevelName" || name == "NewMapName" || name == "FileName" || name == "CutName" ||
                         name == "GroupName" || name == "Song" || name == "PreviousLevelName" || name == "LevelEnterText" || name == "aThreadScripts" || name == "BumpLineSet" || name == "BumpLineSetPrefix" ||
-                        name == "strVendorOwnedAfterGState" || name == "BaseAlarmSound"))
+                        name == "strVendorOwnedAfterGState" || name == "BaseAlarmSound" || name == "BaseWatchSound"))
                     {
                         int length = UnrealPackage.Compact(reader);
                         int bytes = length < 0 ? checked(-2 * length) : length;
@@ -619,6 +631,11 @@ namespace Hp2.Actors
                         else if (name == "CutName") properties.CutName = text;
                         else if (name == "BumpLineSet") properties.BumpLineSet = text;
                         else if (name == "BumpLineSetPrefix") properties.BumpLinePrefix = text;
+                        else if (name == "BaseWatchSound")
+                        {
+                            if ((uint)arrayIndex < 3)
+                                (properties.WatchLines ??= new string[3])[arrayIndex] = text;
+                        }
                         else if (name == "BaseAlarmSound")
                         {
                             if ((uint)arrayIndex < 3)
@@ -855,6 +872,7 @@ namespace Hp2.Actors
                         if (name == "fDistanceCheck") properties.LumosDistance = reader.ReadSingle() * .0254f;
                         if (name == "fZDistanceCheck") properties.LumosZDistance = reader.ReadSingle() * .0254f;
                         if (name == "PauseTime") properties.PatrolPause = reader.ReadSingle();
+                        if (name == "fWatchForHarryDist") properties.WatchDistance = reader.ReadSingle();
                         if (name == "fGroundspeedNormal") properties.SnailPatrolSpeed = reader.ReadSingle();
                         if (name == "Intellect") properties.DuelIntellect = reader.ReadSingle();
                         if (name == "GroundSpeed") properties.GroundSpeed = reader.ReadSingle();

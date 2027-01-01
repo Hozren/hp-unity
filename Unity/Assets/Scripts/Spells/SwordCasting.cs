@@ -231,6 +231,15 @@ namespace Hp2.Spells
             }
         }
 
+        internal void ReplaySwordShot(Vector3 target)
+        {
+            if (!ReplayInput || basiliskSwordPhase == 0) return;
+            if (!swordSound) LoadSwordSettings();
+            var start = movement.transform.position + Vector3.up * .4f;
+            Debug.Log($"MECH SWORD projectile origin={start:F3} target={target:F3} damage={fullDamage}");
+            StartCoroutine(FlySwordSpell(new Ray(start, target - start), 1f, fullDamage, ++lastSwordShot));
+        }
+
         private IEnumerator FlySwordSpell(Ray ray, float charge, float damage, int shot)
         {
             var effect = CreateSwordEmitter("SwordFireball", ray.origin);

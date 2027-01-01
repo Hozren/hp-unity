@@ -1,0 +1,44 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-004630\light-1230-004630-cast\player.log
+MD wait .2 pos=(-48.95, -0.50, 12.85)
+DRV CMD aimrelease pos=(-48.95, -0.50, 12.85)
+DRV CMD wait 2 pos=(-48.95, -0.50, 12.85)
+Scene 02020GoToDADA.int waiting at line 35, cues HarryDone1,RonDone1,HermioneDone1
+DRV CMD lumosfixtures LampEntrance0 pos=(-48.95, -0.50, 12.85)
+DRV STATUS pos=(-48.95, -0.50, 12.85) scripts=1
+DRV CMD shot LampEntrance0On pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-004630-cast\LampEntrance0On.png
+DRV CMD stage FireHP2_bigtorch0 pos=(-48.95, -0.50, 12.85)
+DRV STATUS pos=(-48.95, -0.50, 12.85) scripts=1
+DRV CMD wait .6 pos=(-48.95, -0.50, 12.85)
+DRV CMD lumosfixtures FireHP2_bigtorch0 pos=(-48.95, -0.50, 12.85)
+DRV STATUS pos=(-48.95, -0.50, 12.85) scripts=1
+DRV CMD shot FireHP2_bigtorch0Before pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-004630-cast\FireHP2_bigtorch0Before.png
+DRV CMD aimhold pos=(-48.95, -0.50, 12.85)
+DRV CMD wait .2 pos=(-48.95, -0.50, 12.85)
+DRV CMD aimrelease pos=(-48.95, -0.50, 12.85)
+DRV CMD wait 2 pos=(-48.95, -0.50, 12.85)
+Scene 02020GoToDADA.int waiting at line 36, cues HarryDone1,RonDone1,HermioneDone1
+Scene 02020GoToDADA.int waiting at line 39, cues HarryDone1,RonDone1,HermioneDone1,HermioneDoneTwice
+DRV CMD lumosfixtures FireHP2_bigtorch0 pos=(-48.95, -0.50, 12.85)
+DRV STATUS pos=(-48.95, -0.50, 12.85) scripts=1
+DRV CMD shot FireHP2_bigtorch0Off pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-004630-cast\FireHP2_bigtorch0Off.png
+DRV CMD aimhold pos=(-48.95, -0.50, 12.85)
+DRV CMD wait .2 pos=(-48.95, -0.50, 12.85)
+DRV CMD aimrelease pos=(-48.95, -0.50, 12.85)
+DRV CMD wait 2 pos=(-48.95, -0.50, 12.85)
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+DRV CMD lumosfixtures FireHP2_bigtorch0 pos=(-48.95, -0.50, 12.85)
+DRV STATUS pos=(-48.95, -0.50, 12.85) scripts=1
+DRV CMD shot FireHP2_bigtorch0On pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-004630-cast\FireHP2_bigtorch0On.png
+DRV CMD waitr .4 pos=(-48.95, -0.50, 12.85)
+DRV CMD stop pos=(-48.95, -0.50, 12.85)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-004630\light-1230-004630-cast

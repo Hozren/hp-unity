@@ -1,5 +1,30 @@
 # Возврат конфет из сундуков и рыцарей, конфета и удар за переход GState
 
+## Повторное открытие и старые сохранения, 29 декабря 2026
+
+Windows `2026-12-29 22:38:16 +01:00`, SHA-256
+
+- Campaign.exe `0E1B64A3C0EBA3482F4C7B57F36CF8811997C0CE3BBED914C116CB9D4799FC7C`
+- Assembly-CSharp.dll `FA32EB83CFF69F06D4F638C13057C6C4822073C26526EC2241BA2F445168996C`
+- resources.assets `D1876C8C28526B136CC5F0A0959CA5C7F02C65CBE894975EE44E6617DE7CAE30`
+
+На [сборке 19:35:39](../Routes/candy-collision-before/player.log) в Entryhall_hub при старых pickedBeans и нулевых счётчиках три сундука ушли на перезарядку без предметов. У статуи сработал звук, конфет не было. Рыцарь успешно пропустил занятые номера. [Промежуточная проверка](../Routes/candy-collision-A/player.log) выявила отдельную проблему ChestIron1. В активном слоте лежала карточка, а унаследованные конфеты за пределами Count включали перезарядку с пустой партией.
+
+В Unity/Assets/Scripts/Spells в KnightCandyRules и ContainerDrops при новой выдаче выбирается свободный идентификатор с сохранением номера слота. Восстановление выпавших предметов сохраняет прежние ключи. Полученная ранее карточка сундука заменяется конфетой, пустое конфетное пополнение получает одну конфету. GenericSpellSpawner и TriggeredItemSpawns применяют тот же выбор ключа. Повторный контакт во время выдачи больше не отменяет анимацию источника с одними конфетами.
+
+Сборка через Unity `-batchmode -quit -projectPath Unity -executeMethod Hp2.Player.Editor.CampaignBuild.Windows` ([журнал](collision-final-build.log)). Добавлены пять случаев в tests/CandyRules.Tests/KnightCandyRulesTests.cs. Команда `dotnet test tests/CandyRules.Tests/CandyRules.Tests.csproj --no-restore` дала [28/28](collision-tests.log).
+
+Для каждого запуска использовался отдельный профиль. В PowerShell задать `$env:HP2_CANDY_COOLDOWN=5` и выполнить `python tools/run_route.py RUN Verification/CandyRespawn/collision.json --input Verification/CandyRespawn/collision.input` с новым именем RUN. В игре по умолчанию 60 секунд.
+
+| Прогон | ChestGold0 / ChestWood2 | ChestIron0 / ChestIron1 | Статуя / рыцарь | Локальные кадры |
+|---|---|---|---|---|
+| [A](../Routes/candy-collision-final-A/player.log) | 8 / 8 | 1 / 1 + 1 после перезарядки | 2 / 2 | [Сундук](../Routes/candy-collision-final-A/chest.png), [статуя](../Routes/candy-collision-final-A/prop.png), [рыцарь](../Routes/candy-collision-final-A/knight.png) |
+| [B](../Routes/candy-collision-final-B/player.log) | 8 / 8 | 1 / 1 + 1 после перезарядки | 4 / 2 | [Сундук](../Routes/candy-collision-final-B/chest.png), [статуя](../Routes/candy-collision-final-B/prop.png), [рыцарь](../Routes/candy-collision-final-B/knight.png) |
+
+[Контроль без карточек](../Routes/candy-collision-card/player.log) с final-slot.json и card.input дал [WCAndros](../Routes/candy-collision-card/card.png), затем [конфету](../Routes/candy-collision-card/refill.png). Проверяли физическое появление по Dropped item. Для ChestWood2, InvisibleSpawn0 и Knightspawn0 запускали снаряд через use, для остальных сундуков вызывали обработчик через open. Ручное наведение, подбор всей партии, одновременные удары, котлы, SpawnThingy и другие карты в этой проверке не проходили.
+
+## Историческая проверка 02:55
+
 > **Проверенная сборка — `2026-12-29 02:55:00 +01:00`**
 > ([build-time.txt](../../Builds/Windows/Campaign_Data/build-time.txt)).
 > `Campaign.exe` — SHA-256

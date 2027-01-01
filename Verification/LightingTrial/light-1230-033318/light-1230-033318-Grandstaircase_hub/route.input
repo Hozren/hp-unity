@@ -1,0 +1,37 @@
+waitr 1
+shot game
+hallview -138 40 -17 -134 44 -11 65
+waitr .3
+shot atriumOff
+hallview -146 15 -17 -143 20 -5 63
+waitr .25
+shot classic
+debug
+waitr .3
+shot panel
+debuglight
+waitr .25
+shot checked
+debug
+waitr .25
+shot trial
+hallcheck 2
+waitr .2
+shot fillOnly
+hallcheck 1
+waitr .2
+shot buffers
+hallcheck 0
+hallview -138 40 -17 -134 44 -11 65
+waitr .4
+shot atrium
+hallview -146 15 -17 -143 20 -5 63
+waitr .2
+debug
+waitr .25
+debuglight
+debug
+waitr .25
+shot restored
+waitr .4
+stop

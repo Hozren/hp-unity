@@ -2,7 +2,16 @@ Shader "HP2/MeshLighting"
 {
     Properties
     {
+        [HideInInspector] _HallGloss ("Hall finish", Float) = .1
+        [HideInInspector] _LumosAlpha ("Hall opacity", Float) = 1
+        [HideInInspector] _Cutoff ("Hall mask", Float) = 0
+        [HideInInspector] _WaterKind ("Water material", Float) = 0
+        [HideInInspector] _WaterRect ("Water bounds", Vector) = (0,0,1,1)
         _MainTex ("Texture", 2D) = "white" {}
+        _StudioTint ("Fabric tint", Vector) = (1,1,1,1)
+        _StudioLens ("Clear lens", Float) = 0
+        _StudioCloth ("Fold shading", Float) = 0
+        _LeatherShine ("Polish", Float) = 0
         _Masked ("Masked", Float) = 0
         _ActorOpacity ("Actor opacity", Range(0,1)) = 1
         _SurfaceUnlit ("Unlit surface", Float) = 0
@@ -17,19 +26,27 @@ Shader "HP2/MeshLighting"
     }
     SubShader
     {
+        Tags { "HallSurface"="Solid" }
         Pass
         {
             Blend [_SrcBlend] [_DstBlend]
             ZWrite [_ZWrite]
             Cull [_Cull]
             CGPROGRAM
-            #pragma target 3.0
+            #pragma target 3.5
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_local _ HP2_WATER
             #pragma multi_compile_local _ HP2_BRUSH_SEAM
             #include "UnityCG.cginc"
+            #include "TrialLighting.cginc"
 
             sampler2D _MainTex;
+            #if defined(HP2_WATER)
+            #include "CampaignWater.cginc"
+            #endif
+            float4 _StudioTint;
+            float _StudioLens, _StudioCloth, _LeatherShine;
             float _Masked, _SurfaceUnlit, _UnlitIntensity, _ActorOpacity;
             float4 _ZoneAmbient, _Specular, _Hp2WandLight, _Hp2WandColor, _Hp2WandSubject;
             float4 _SourcePosition[3], _SourceColor[3], _SourceDirection[3];
@@ -39,6 +56,7 @@ Shader "HP2/MeshLighting"
                 float4 vertex : POSITION;
                 float3 normal : NORMAL;
                 float2 textureUv : TEXCOORD0;
+                float cloth : TEXCOORD1;
                 #if defined(HP2_BRUSH_SEAM)
                 float2 seamUv : TEXCOORD2;
                 float4 seamBounds : TEXCOORD3;
@@ -51,6 +69,7 @@ Shader "HP2/MeshLighting"
                 float2 uv : TEXCOORD0;
                 float3 world : TEXCOORD1;
                 float3 normal : TEXCOORD2;
+                float cloth : TEXCOORD5;
                 #if defined(HP2_BRUSH_SEAM)
                 float2 seamUv : TEXCOORD3;
                 float4 seamBounds : TEXCOORD4;
@@ -67,6 +86,7 @@ Shader "HP2/MeshLighting"
                 MeshOutput o;
                 o.position = UnityObjectToClipPos(v.vertex);
                 o.uv = v.textureUv;
+                o.cloth = v.cloth;
                 o.world = mul(unity_ObjectToWorld, v.vertex).xyz;
                 o.normal = UnityObjectToWorldNormal(v.normal);
                 #if defined(HP2_BRUSH_SEAM)
@@ -78,8 +98,38 @@ Shader "HP2/MeshLighting"
 
             fixed4 frag(MeshOutput i) : SV_Target
             {
-                fixed4 texel = tex2D(_MainTex, i.uv);
+                #if defined(HP2_WATER)
+                fixed4 texel = waterSample(i.uv,i.world) * _StudioTint;
+                #else
+                fixed4 texel = tex2D(_MainTex, i.uv) * _StudioTint;
+                #endif
+                texel.rgb *= 1 + _StudioCloth * i.cloth;
+                #if defined(HP2_WATER)
+                if (_WaterKind==6 && _HpWaterStyle.y>0)
+                {
+                    // The opaque floor has already received scene lighting.
+                    // Only the reflected layer is being blended over it.
+                    return fixed4(texel.rgb,texel.a*_ActorOpacity);
+                }
+                #endif
                 if (_Masked > .5) clip(texel.a - .5);
+                // Transparent lenses are deliberately excluded from the solid depth pass.
+                if (_StudioLens > .5)
+                {
+                    float3 N = normalize(i.normal);
+                    float3 V = normalize(_WorldSpaceCameraPos.xyz-i.world);
+                    float edge = pow(1-saturate(abs(dot(N,V))),5);
+                    float3 R = reflect(-V,N);
+                    float3 sky = lerp(float3(.18,.12,.09),float3(.68,.8,1),saturate(.5+.5*R.y));
+                    float3 reflected = sceneLamps(sky*.48,sky,i.world,N,true);
+                    if (_Hp2TrialProfile == 1)
+                        reflected += physicalHall(sky,i.world,N,_Hp2WandLight,_Hp2WandColor.rgb)*.45;
+                    return fixed4(reflected, saturate(_ActorOpacity*(1+edge*4)));
+                }
+                if (_Hp2TrialProfile == 1 && _SurfaceUnlit <= 0)
+                    return fixed4(sceneLamps(physicalHall(texel.rgb,i.world,i.normal,_Hp2WandLight,_Hp2WandColor.rgb),
+                                  texel.rgb,i.world,i.normal,true),
+                                  texel.a * _ActorOpacity);
                 // Evaluate the local lights, specular and player wand light per pixel rather than per vertex.
                 float3 lighting = _ZoneAmbient.rgb;
                 float scale = _ZoneAmbient.w;
@@ -128,6 +178,13 @@ Shader "HP2/MeshLighting"
                     lighting += meshWeight * amount * attenuation * _Hp2WandColor.rgb;
                 }
                 float3 dynamicColor = texel.rgb * lerp(saturate(lighting), _UnlitIntensity, _SurfaceUnlit);
+                if (_LeatherShine > 0)
+                {
+                    float3 reflectedView = reflect(-view,n);
+                    float highlight = pow(saturate(dot(reflectedView,float3(.42,.87,.25))),14);
+                    float rim = pow(1-saturate(abs(dot(n,view))),4);
+                    dynamicColor += saturate(lighting)*_LeatherShine*(highlight+.28*rim);
+                }
                 #if defined(HP2_BRUSH_SEAM)
                 if (_BrushSeamWeight > 0)
                 {
@@ -138,7 +195,9 @@ Shader "HP2/MeshLighting"
                     dynamicColor = lerp(dynamicColor, bakedColor, _BrushSeamWeight);
                 }
                 #endif
-                return fixed4(dynamicColor, texel.a * _ActorOpacity);
+                if (_Hp2TrialProfile > 0 && _SurfaceUnlit <= 0)
+                    dynamicColor = trialLight(texel.rgb, dynamicColor, p, n, 1);
+                return fixed4(sceneLamps(dynamicColor,texel.rgb,i.world,i.normal,true), texel.a * _ActorOpacity);
             }
             ENDCG
         }

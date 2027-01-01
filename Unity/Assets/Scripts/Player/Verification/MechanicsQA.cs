@@ -39,6 +39,7 @@ public class MechanicsQA : MonoBehaviour
     private static bool jumpSent, jumpMounted;
     private static bool released;
     private static Transform approachedNpc;
+    private static Hp2.Models.CharacterModel stairNpc;
     private static readonly bool traceMount = Environment.GetEnvironmentVariable("HP2_MOUNT_TRACE") != null;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -94,6 +95,7 @@ public class MechanicsQA : MonoBehaviour
             }
             if (dir && dir.ActiveScripts > 0 && (cmd == null || !(cmd.StartsWith("wait") || cmd.StartsWith("shot"))))
             {
+                if (Environment.GetEnvironmentVariable("HP2_MECH_SKIP_INTRO") == "1") dir.StartFastForward();
                 h.ApplyInput(Vector2.zero, false, 0, 0, Mathf.Min(Time.deltaTime, .035f));
                 return;
             }
@@ -114,11 +116,9 @@ public class MechanicsQA : MonoBehaviour
             if (cmd == null)
             {
                 h.ApplyInput(Vector2.zero, false, 0, 0, Mathf.Min(Time.deltaTime, .035f));
-                TraceMount();
                 return;
             }
             Run(cmd);
-            TraceMount();
         }
         catch (Exception error)
         {
@@ -132,6 +132,25 @@ public class MechanicsQA : MonoBehaviour
         var words = text.Split(' ');
         switch (words[0])
         {
+            case "enemy":
+                EnemyVerification.Inspect(m.transform, words, shotDir);
+                cmd = null;
+                return false;
+            case "nearactor":
+            {
+                var actor = EnemyVerification.Actor(m.transform, words[1]);
+                var offset = new Vector3(float.Parse(words[2]), float.Parse(words[3]), float.Parse(words[4]));
+                body.enabled = false;
+                h.transform.position = actor.position + offset;
+                body.enabled = true;
+                LookAt(actor.position);
+                cmd = null;
+                return false;
+            }
+            case "combatroll":
+                EnemyVerification.Pattern = int.Parse(words[1]);
+                cmd = null;
+                return false;
             case "capturestep":
             {
                 float step = float.Parse(words[1]);
@@ -159,7 +178,11 @@ public class MechanicsQA : MonoBehaviour
                 cmd = null;
                 return false;
             case "aim":
-                if (sp != null) Debug.Log("MECH AIM " + words[1] + " hit=" + sp.CastFromActor(words[1], h.transform.position + Vector3.up * .4f));
+                if (sp != null)
+                {
+                    string targetName = text.Substring(4).Trim();
+                    Debug.Log("MECH AIM " + targetName + " hit=" + sp.CastFromActor(targetName, h.transform.position + Vector3.up * .4f));
+                }
                 cmd = null;
                 return false;
             case "duelselect":
@@ -188,6 +211,17 @@ public class MechanicsQA : MonoBehaviour
                 return false;
             case "swordstate":
                 sp?.ReportSwordForVerification();
+                cmd = null;
+                return false;
+            case "swordshot":
+                var basilisk = m.GetComponentInChildren<BasiliskEncounter>();
+                if (basilisk) basilisk.ReplaySwordIfExposed();
+                else
+                {
+                    Debug.Log("MECH SWORD outside chamber");
+                    while (queue.Count > 0 && (queue.Peek() == "swordshot" || queue.Peek() == "wait .55"))
+                        queue.Dequeue();
+                }
                 cmd = null;
                 return false;
             case "wandstate":
@@ -390,6 +424,24 @@ public class MechanicsQA : MonoBehaviour
                             " dist=" + Vector3.Distance(item.position, h.transform.position).ToString("F2"));
                 cmd = null;
                 return false;
+            case "plants":
+                foreach (var plant in m.GetComponentsInChildren<TentaculaMotion>())
+                {
+                    if (words.Length > 1 && words[1] != plant.name) continue;
+                    foreach (var part in plant.GetComponentsInChildren<Hp2.Models.CharacterModel>(true))
+                    {
+                        var mount = part.transform.parent;
+                        var head = part.Bones.FirstOrDefault(b => b.name.Equals("Head", StringComparison.OrdinalIgnoreCase));
+                        var upper = part.Bones.FirstOrDefault(b => b.name == "Dummy01");
+                        var lower = part.Bones.FirstOrDefault(b => b.name == "Dummy02");
+                        float gap = upper && lower ? Vector3.Distance(upper.position, lower.position) : 0;
+                        Debug.Log($"PLANT {mount.name} active={part.gameObject.activeInHierarchy} clip={part.PlayingSequence} " +
+                            $"anchor={mount.parent.name} root={mount.position:F3} head={head?.position:F3} hp={m.State.Health} gap={gap:F3}");
+                    }
+                }
+                if (words.Length > 2) ScreenCapture.CaptureScreenshot(Path.Combine(shotDir, words[2] + ".png"));
+                cmd = null;
+                return false;
             case "targets":
                 foreach (var target in Targets())
                 {
@@ -449,6 +501,18 @@ public class MechanicsQA : MonoBehaviour
             case "npc":
                 approachedNpc = null;
                 return true;
+            case "stairnpc":
+                if (!stairNpc)
+                {
+                    stairNpc = m.GetComponentsInChildren<Hp2.Models.CharacterModel>()
+                        .First(n => n.UsesGroundMotion && n.Renderer.enabled &&
+                            n.transform.parent.name.StartsWith("G", StringComparison.OrdinalIgnoreCase) &&
+                            n.StandingHeight > .6f);
+                    Debug.Log("MECH stair walker " + stairNpc.transform.parent.name);
+                    stairNpc.SetNpcGroundMark(new Vector3(-100.23f,43.33f,5.96f), true);
+                    stairNpc.PlaySequence("Walk", true);
+                }
+                return true;
             case "jump":
                 moveAxes = new Vector2(float.Parse(words[1]), float.Parse(words[2]));
                 jumpStart = h.transform.position;
@@ -460,6 +524,8 @@ public class MechanicsQA : MonoBehaviour
                 Debug.Log("MECH POS " + h.transform.position.ToString("F3") + " ground=" + body.isGrounded);
                 cmd = null;
                 return false;
+            case "waitmeal":
+            case "waitbean":
             case "wait":
             case "stop":
                 return true;
@@ -483,6 +549,39 @@ public class MechanicsQA : MonoBehaviour
     private static void Run(string text)
     {
         var words = text.Split(' ');
+        if (words[0] == "stairnpc")
+        {
+            stairNpc.AdvanceNpcOnGround(new Vector3(-98.32f,40.1f,1.59f), 2.5f * Time.deltaTime);
+            if (Time.time - since >= float.Parse(words[1])) cmd = null;
+            return;
+        }
+        if (words[0] == "waitmeal" || words[0] == "waitbean")
+        {
+            if (Time.time - since > 10f)
+            {
+                Debug.LogError("MECH timeout " + text);
+                Application.Quit(1);
+                return;
+            }
+            if (words[0] == "waitmeal")
+            {
+                var subject = m.GetComponentsInChildren<GnomeAI>().FirstOrDefault(g => g.name == words[1]);
+                if (!subject || !subject.GetComponentInChildren<Hp2.Models.CharacterModel>().IsPlayingSequence("eatloop")) return;
+                subject.ReportForVerification();
+            }
+            else
+            {
+                var bean = m.GetComponentsInChildren<Rigidbody>().FirstOrDefault(b =>
+                    b.name == "Jellybean" && Vector3.Distance(b.position, h.transform.position) < 8f);
+                if (!bean) return;
+                body.enabled = false;
+                h.transform.position = bean.position;
+                body.enabled = true;
+                Debug.Log($"MECH reached loose bean {bean.position:F3}");
+            }
+            cmd = null;
+            return;
+        }
         if (words[0] == "wait")
         {
             h.ApplyInput(Vector2.zero, false, 0, 0, Mathf.Min(Time.deltaTime, .035f));
@@ -652,15 +751,28 @@ public class MechanicsQA : MonoBehaviour
     private static string TargetName(object target) => (string)target.GetType().GetField("Name", bf).GetValue(target);
     private static Vector3 TargetPosition(object target) => (Vector3)target.GetType().GetProperty("Position", bf).GetValue(target);
 
+    private IEnumerator Start()
+    {
+        if (!traceMount) yield break;
+        var end = new WaitForEndOfFrame();
+        while (true)
+        {
+            yield return end;
+            TraceMount();
+        }
+    }
+
     private static void TraceMount()
     {
         if (!traceMount || !h || !body) return;
+        if (stairNpc) Debug.Log($"NTRACE actor={stairNpc.transform.parent.position:F3} npc={stairNpc.transform.position:F3}");
         var visual = h.GetComponent<Hp2.Models.PlayableHarryVisual>();
         var model = visual ? visual.Model : null;
         var root = model && model.Bones != null && model.Bones.Length > 0 ? model.Bones[0] : null;
         Debug.Log($"MTRACE f={Time.frameCount} body={h.transform.position:F3} grounded={body.isGrounded} " +
             $"mount={h.IsMounting} model={(model ? model.transform.position : Vector3.zero):F3} " +
             $"root={(root ? root.position : Vector3.zero):F3} motion={visual?.ActiveMotion} " +
-            $"feet={(model && model.transform.parent ? model.transform.parent.position : Vector3.zero):F3}");
+            $"feet={(model && model.transform.parent ? model.transform.parent.position : Vector3.zero):F3} " +
+            $"eye={(follow ? follow.transform.position : Vector3.zero):F3}");
     }
 }

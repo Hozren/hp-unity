@@ -1,0 +1,22 @@
+wait .8
+health
+learn 13
+tp -26.9 -8.25 27.2
+waitmeal GNOME0
+aim GNOME0
+wait 1.8
+nearactor GNOME0 .2 .7 0
+wait 1.4
+gnomes
+tp -26.31 -8.25 28.6
+wait .5
+lookat -26.31 -8.63 24.32
+wait .3
+shot carried
+aimtap
+wait 2
+gnomes
+shot thrown
+health
+wait .25
+stop

@@ -149,7 +149,8 @@ namespace Hp2.Cutscenes
         }
 
         internal static Texture2D ReadIcon(UnrealPackage menu, SurfaceTextures decoder, string key,
-            bool trimPadding = false, bool masked = true, string textureClass = "Texture", bool luminous = false)
+            bool trimPadding = false, bool masked = true, string textureClass = "Texture", bool luminous = false,
+            bool readable = false)
         {
             if (string.IsNullOrEmpty(key)) return null;
             string name = key.Substring(key.LastIndexOf('.') + 1);
@@ -159,7 +160,7 @@ namespace Hp2.Cutscenes
             // Luminous fire textures keep their original path.
             if (!luminous && UiTextureOverrides.TryLoad(menu, name, out var hd))
             {
-                if (trimPadding) hd = TrimTransparentPadding(hd);
+                if (trimPadding) hd = TrimTransparentPadding(hd, readable);
                 return hd;
             }
             var image = decoder.Read(index + 1, masked);
@@ -182,7 +183,7 @@ namespace Hp2.Cutscenes
                 wrapMode = TextureWrapMode.Clamp
             };
             icon.SetPixelData(image.Rgba, 0);
-            icon.Apply(false, true);
+            icon.Apply(false, !readable);
             return icon;
         }
 
@@ -210,7 +211,7 @@ namespace Hp2.Cutscenes
             image.Rgba = pixels;
         }
 
-        private static Texture2D TrimTransparentPadding(Texture2D source)
+        private static Texture2D TrimTransparentPadding(Texture2D source, bool keepReadable = false)
         {
             int width = source.width, height = source.height;
             var pixels = source.GetPixels32();
@@ -237,7 +238,7 @@ namespace Hp2.Cutscenes
             for (int y = 0; y < newHeight; y++)
                 Array.Copy(pixels, (top + y) * width + left, cropped, y * newWidth, newWidth);
             trimmed.SetPixels32(cropped);
-            trimmed.Apply(false, true);
+            trimmed.Apply(false, !keepReadable);
             Destroy(source);
             return trimmed;
         }

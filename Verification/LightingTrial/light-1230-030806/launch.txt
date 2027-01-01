@@ -1,0 +1,50 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-030806\private -screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-030806\light-1230-030806-bench\player.log
+
+HALL flames revision=0 updateMs=29
+HALL quality shadows=2 bounce=2 shafts=2 reflections=2
+HALL shafts active=8
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+HALL transport surfaces=120456 probes=804279 graphMs=119
+HALL lighting view=Preview camera visibleProbes=1433042 HDR=True
+DRV CMD tp -34 -4 -18 pos=(-17.64, -6.52, -19.01)
+DRV CMD waitr .8 pos=(-34.00, -4.00, -18.00)
+DRV CMD hallview -38 1 -18 -30 -6 -18 63 pos=(-34.00, -5.85, -18.00)
+DRV CAM pos=(-38.00, 1.00, -18.00) target=(-30.00, -6.00, -18.00) fov=63
+HALL quality shadows=2 bounce=2 shafts=2 reflections=2
+HALL lighting view=QA view camera visibleProbes=1433042 HDR=True
+DRV CMD shadowbench sync 0 15 4 pos=(-34.00, -5.85, -18.00)
+BENCH 0 sync 1920x1080 cameras=1 vsync=1 profile=1
+DRV CMD shadowbench off 1 1 4 pos=(-34.00, -5.85, -18.00)
+HALL quality shadows=0 bounce=2 shafts=2 reflections=2
+BENCH 1 off 1920x1080 cameras=1 vsync=0 profile=1
+DRV CMD shadowbench low 2 1 4 pos=(-34.00, -5.85, -18.00)
+HALL quality shadows=1 bounce=2 shafts=2 reflections=2
+BENCH 2 low 1920x1080 cameras=1 vsync=0 profile=1
+DRV CMD shadowbench medium 3 1 4 pos=(-34.00, -5.85, -18.00)
+HALL quality shadows=2 bounce=2 shafts=2 reflections=2
+BENCH 3 medium 1920x1080 cameras=1 vsync=0 profile=1
+DRV CMD shadowbench high 4 1 4 pos=(-34.00, -5.85, -18.00)
+HALL quality shadows=3 bounce=2 shafts=2 reflections=2
+BENCH 4 high 1920x1080 cameras=1 vsync=0 profile=1
+DRV CMD shadowbench frozen 5 1 4 pos=(-34.00, -5.85, -18.00)
+HALL quality shadows=2 bounce=2 shafts=2 reflections=2
+BENCH 5 frozen 1920x1080 cameras=1 vsync=0 profile=1
+DRV CMD shadowbench maps 6 1 4 pos=(-34.00, -5.85, -18.00)
+BENCH 6 maps 1920x1080 cameras=1 vsync=0 profile=1
+DRV CMD shadowbench noField 7 1 4 pos=(-34.00, -5.85, -18.00)
+BENCH 7 noField 1920x1080 cameras=1 vsync=0 profile=1
+DRV CMD shadowbench medium 8 1 4 pos=(-34.00, -5.85, -18.00)
+BENCH 8 medium 1920x1080 cameras=1 vsync=0 profile=1
+DRV CMD shadowbench off 9 1 4 pos=(-34.00, -5.85, -18.00)
+HALL quality shadows=0 bounce=2 shafts=2 reflections=2
+BENCH 9 off 1920x1080 cameras=1 vsync=0 profile=1
+DRV CMD stop pos=(-34.00, -5.85, -18.00)
+HALL shafts restored=8
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-030806\light-1230-030806-bench

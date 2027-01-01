@@ -1,0 +1,34 @@
+wait 1.5
+frontkey Tab
+frontkey Tab
+frontkey Tab
+frontkey Return
+wait 0.4
+shot options-focus-video
+hover 300 235
+wait 0.4
+shot options-hover-video
+hover 300 293
+wait 0.4
+shot options-hover-sound
+nohover
+wait 0.3
+frontkey Return
+wait 0.4
+shot video-page
+hover 300 383
+wait 0.4
+shot video-hover-apply
+hover 480 246
+wait 0.4
+shot video-hover-window
+hover 360 457
+wait 0.4
+shot video-hover-fov
+hover 300 506
+wait 0.4
+shot video-hover-toggle
+nohover
+wait 0.3
+shot video-after-nohover
+stop

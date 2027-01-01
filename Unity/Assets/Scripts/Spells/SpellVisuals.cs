@@ -350,7 +350,9 @@ namespace Hp2.Spells
         {
             if (playIncantation && PickProjectileIncantation(type) is string cue)
                 DialoguePlayback.GetOrCreate(root.gameObject, dataRoot).TryStart(cue, out _);
-            return Spawn(type, position, false, prime: prime, flightRotation: flightRotation);
+            var flight = Spawn(type, position, false, prime: prime, flightRotation: flightRotation);
+            Hp2.Rendering.HallLighting.Flight(flight, type);
+            return flight;
         }
 
         internal static string PickProjectileIncantation(byte type)
@@ -392,6 +394,7 @@ namespace Hp2.Spells
         internal void FinishProjectileTrail(Transform flight, byte type)
         {
             if (!flight) return;
+            Hp2.Rendering.HallLighting.Impact(flight);
             var emitter = flight.GetComponent<OriginalParticleEmitter>();
             if (emitter)
             {

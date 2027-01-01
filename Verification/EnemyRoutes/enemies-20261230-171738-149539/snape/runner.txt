@@ -1,0 +1,51 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-171738-149539-snape\player.log
+2060SnapeCaughtYou.int waiting at line 11, cues Reset,PlacesEveryone
+Scene 12060SnapeCaughtYou.int waiting at line 8, cues Reset,PlacesEveryone
+Scene 12060SnapeCaughtYou.int waiting at line 12, cues Reset,PlacesEveryone,CutEnd
+ResetLevel acknowledged for PotterAsGoyle
+Scene 12060SnapeCaughtYou.int waiting at line 9, cues Reset,PlacesEveryone,CutEnd
+Scene 12060SnapeCaughtYou.int waiting at line 10, cues Reset,PlacesEveryone,CutEnd
+Scene 12060SnapeCaughtYou.int waiting at line 5, cues Reset,PlacesEveryone,CutEnd
+Scene 12060SnapeCaughtYou.int waiting at line 10, cues Reset,PlacesEveryone,CutEnd
+Scene 12060SnapeCaughtYou.int waiting at line 6, cues Reset,PlacesEveryone,CutEnd
+Music playing SM_SCL_StealthSneak_01E.ogg (loop=True, volume=0.00, isPlaying=True)
+Scene 12060SnapeCaughtYou.int waiting at line 11, cues Reset,PlacesEveryone,CutEnd
+Scene check Adv7SlythComRoom #2 finish 12060SnapeCaughtYou.int frame=111 time=3.72 state=GState130 playerCaptures=0
+MECH CMD wait 1 pos=(-243.91, -7.47, -33.77)
+Fast-forward ended
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+MOVER VOICE ElevatorMover0 cue=Adv7SlythComRoom.Adv7_bridge_lock_in_place loop=False authored=1.99219 listener=0.90000 voice=1.00000
+ELEVATOR AUDIO ElevatorMover0 (BridgeSide1) stage=closed cue=Adv7SlythComRoom.Adv7_bridge_lock_in_place played=True requested=1.99219 sourceGain=1.00000 pitch=1.00000 radius=26.0096 reference=6.5024 loop=False current=2 next=2
+Mover Mover24 (SlythDoor) reached key 1 at (-28.85, 2.44, 2.44)
+Mover Mover25 (SlythDoor) reached key 1 at (-28.85, -2.44, 2.44)
+Mover Mover26 (SlythDoor) reached key 1 at (-28.85, -2.44, -0.81)
+MECH CMD shot caught pos=(-243.91, -7.45, -33.77)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mh7e3n5m\caught.png
+MECH CMD wait 24 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+MECH WAIT health=100 pos=(-243.91, -7.45, -33.77)
+MECH CMD shot returned pos=(-243.91, -7.45, -33.77)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-mh7e3n5m\returned.png
+MECH CMD save pos=(-243.91, -7.45, -33.77)
+Campaign checkpoint Adv7SlythComRoom.unr GState130
+MECH CMD wait 1 pos=(-243.91, -7.45, -33.77)
+MECH CMD wait .25 pos=(-243.91, -7.45, -33.77)
+MECH CMD stop pos=(-243.91, -7.45, -33.77)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-171738-149539-snape

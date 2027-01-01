@@ -1,0 +1,46 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-115619\Adv4Greenhouse-config -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-115619\light-1230-115619-Adv4Greenhouse\player.log
+ 44.50) fov=80
+DRV CMD waitr .33 pos=(-39.01, -8.62, 69.93)
+DRV CMD shot floor pos=(-39.01, -8.62, 69.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-115619-Adv4Greenhouse\floor.png
+DRV CMD hallcheck 12 pos=(-39.01, -8.62, 69.93)
+DRV CMD waitr .3 pos=(-39.01, -8.62, 69.93)
+DRV CMD shot sunlight pos=(-39.01, -8.62, 69.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-115619-Adv4Greenhouse\sunlight.png
+DRV CMD hallcheck 0 pos=(-39.01, -8.62, 69.93)
+DRV CMD hallview 16 2 1 16.1 -3 1 85 pos=(-39.01, -8.62, 69.93)
+DRV CAM pos=(16.00, 2.00, 1.00) target=(16.10, -3.00, 1.00) fov=85
+DRV CMD waitr .33 pos=(-39.01, -8.62, 69.93)
+Scene check Adv4Greenhouse #1 finish Adv4Greenhouse.unr.CutScene3 frame=305 time=5.73 state=GState020 playerCaptures=0
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=Preview camera visibleProbes=1306780 HDR=True
+DRV CMD shot yard pos=(-39.01, -8.69, 69.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-115619-Adv4Greenhouse\yard.png
+DRV CMD hallview 19 2 17 19.1 -2 17 80 pos=(-39.01, -8.69, 69.93)
+DRV CAM pos=(19.00, 2.00, 17.00) target=(19.10, -2.00, 17.00) fov=80
+DRV CMD waitr .33 pos=(-39.01, -8.69, 69.93)
+DRV CMD shot pot pos=(-39.01, -8.69, 69.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-115619-Adv4Greenhouse\pot.png
+DRV CMD hallview -32 .5 77 -32 3 83 75 pos=(-39.01, -8.69, 69.93)
+DRV CAM pos=(-32.00, 0.50, 77.00) target=(-32.00, 3.00, 83.00) fov=75
+DRV CMD waitr .33 pos=(-39.01, -8.69, 69.93)
+DRV CMD shot arch pos=(-39.01, -8.69, 69.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-115619-Adv4Greenhouse\arch.png
+DRV CMD tp -5.04 -1.8 -9.73 pos=(-39.01, -8.69, 69.93)
+Forest spider SpiderLarge0 woke (group Spider1, tag Spider1)
+DRV CMD waitr .9 pos=(-5.04, -1.80, -9.73)
+DRV CMD hallview -10 -.5 -10 -10 -2.6 -9.72 75 pos=(-5.49, -2.16, -9.73)
+DRV CAM pos=(-10.00, -0.50, -10.00) target=(-10.00, -2.60, -9.72) fov=75
+DRV CMD waitr .33 pos=(-5.49, -2.16, -9.73)
+DRV CMD shot walk pos=(-5.49, -2.16, -9.73)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-115619-Adv4Greenhouse\walk.png
+DRV CMD waitr .4 pos=(-5.49, -2.16, -9.73)
+DRV CMD stop pos=(-5.49, -2.16, -9.73)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-115619\light-1230-115619-Adv4Greenhouse

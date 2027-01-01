@@ -1,0 +1,17 @@
+#pragma kernel Reduce
+Texture2D<float4> _DepthInput;
+RWTexture2D<float> _Farthest;
+int2 _Pixels;
+groupshared float z[64];
+[numthreads(8,8,1)]
+void Reduce(uint3 pixel:SV_DispatchThreadID,uint3 group:SV_GroupID,uint id:SV_GroupIndex)
+{
+    z[id]=_DepthInput.Load(int3(min(pixel.xy,uint2(_Pixels)-1),0)).z;
+    GroupMemoryBarrierWithGroupSync();
+    [unroll] for(uint n=32;n>0;n>>=1)
+    {
+        if(id<n) z[id]=max(z[id],z[id+n]);
+        GroupMemoryBarrierWithGroupSync();
+    }
+    if(id==0) _Farthest[group.xy]=z[0];
+}

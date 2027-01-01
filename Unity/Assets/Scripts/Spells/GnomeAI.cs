@@ -27,6 +27,11 @@ namespace Hp2.Spells
         private float nextWander, nextSteal;
         private Vector3 wander;
         private Transform beanTarget;
+        private HorklumpsPoison meal;
+        private string resumeMeal;
+        private float eatenSeconds;
+        private bool startedPatrol;
+        private Vector3? patrolGoal;
         private int held;
         private bool running, runningWithCargo;
         private GameObject carry;
@@ -64,6 +69,26 @@ namespace Hp2.Spells
             gnome.speed = (data.GroundSpeed ?? 150f) * Unit;
             gnome.dropHalfHeight = data.CollisionHeight > 0f ? data.CollisionHeight : 20f * Unit;
             skin?.SetIdle(MovementClip(false, false));
+            if (skin && skin.Renderer)
+            {
+                // The bounds include the thrown poses. Use the standing mesh once,
+                // then let TryFloor move the cylinder and its visual together.
+                skin.CancelSettle();
+                skin.SetSurfaceContact(false);
+                skin.transform.position += Vector3.up * (host.position.y - gnome.dropHalfHeight - gnome.Sole());
+            }
+        }
+
+        private float Sole()
+        {
+            var mesh = new Mesh();
+            model.Renderer.BakeMesh(mesh, false);
+            var matrix = model.Renderer.localToWorldMatrix;
+            float bottom = float.PositiveInfinity;
+            foreach (var point in mesh.vertices)
+                bottom = Mathf.Min(bottom, matrix.MultiplyPoint3x4(point).y);
+            Destroy(mesh);
+            return float.IsFinite(bottom) ? bottom : transform.position.y - dropHalfHeight;
         }
 
         private void Update()
@@ -119,13 +144,14 @@ namespace Hp2.Spells
             UpdateCarry();
 
             Vector3 position = transform.position;
-            if (held >= 15)
+            if (held >= data.GnomeMaxGoodies)
             {
                 Move(home);
                 if (Vector3.Distance(position, home) < .6f) { held = 0; Idle(); }
                 return;
             }
 
+            if (UpdateForaging(position)) return;
             float verticalReach = Mathf.Max(.4f, dropHalfHeight + .35f);
             if (beanTarget && (!beanTarget.gameObject.activeInHierarchy ||
                 Mathf.Abs(beanTarget.position.y - position.y) > verticalReach ||
@@ -183,6 +209,81 @@ namespace Hp2.Spells
             Move(wander);
         }
 
+        private bool UpdateForaging(Vector3 position)
+        {
+            if (!pickups || !model || !GnomeFood.CanSeek(held, data.GnomeMaxGoodies, carry && carry.activeSelf)) return false;
+            if (!meal)
+            {
+                bool restoring = !string.IsNullOrEmpty(resumeMeal);
+                var food = habitat.FindFood(position, data.SpiderSightRadius * Unit, restoring ? resumeMeal : null);
+                resumeMeal = null;
+                if (!food) return false;
+                beanTarget = null;
+                if (!startedPatrol && !restoring)
+                {
+                    startedPatrol = true;
+                    patrolGoal = habitat.PatrolPoint(home);
+                }
+                if (patrolGoal.HasValue)
+                {
+                    var point = patrolGoal.Value;
+                    if (Vector3.ProjectOnPlane(point - position, Vector3.up).magnitude > 10 * Unit)
+                    {
+                        Move(point);
+                        if (transform.position != position) return true;
+                    }
+                    patrolGoal = null;
+                }
+                if (!food.BeginMeal(this, Radius, dropHalfHeight))
+                {
+                    Move(food.transform.position, "runattack");
+                    if (transform.position == position)
+                    {
+                        // GNOME.stateHitWall steps away before retrying the target.
+                        var side = Vector3.Cross(Vector3.up, food.transform.position - position).normalized;
+                        Move(position + side * (20 * Unit), "runattack");
+                        if (transform.position == position) Move(position - side * (20 * Unit), "runattack");
+                    }
+                    return true;
+                }
+                meal = food;
+                running = false;
+                if (!restoring || !model.IsPlayingSequence("eatloop"))
+                {
+                    if (!model.PlaySequence("eatloop", holdAtEnd: true))
+                    {
+                        EndMeal();
+                        return false;
+                    }
+                }
+                if (!restoring)
+                {
+                    eatenSeconds = 0;
+                    Vocalize($"gnome_eat{Random.Range(1,5):00}");
+                    Debug.Log($"Gnome eating {name} {meal.name} clip={model.PlayingSequence} pos={position:F3}");
+                }
+            }
+            bool finished = eatenSeconds >= model.SequenceDuration("eatloop");
+            eatenSeconds += Time.deltaTime;
+            if (meal.UpdateMeal(this, GnomeFood.Scale(data.GnomeHunger, eatenSeconds), finished))
+            {
+                if (!finished) return true;
+                int count = Random.Range(1, 3);
+                pickups.Drop(position + Vector3.up * (dropHalfHeight + 30f * Unit), count);
+                Debug.Log($"Gnome ate {name} {meal.name} beans={count} pos={position:F3}");
+            }
+            EndMeal();
+            model.PlaySequence(MovementClip(false, false), true);
+            return true;
+        }
+
+        private void EndMeal()
+        {
+            if (meal) meal.CancelMeal(this);
+            meal = null;
+            resumeMeal = null;
+        }
+
         private void Move(Vector3 target, string movementClip = null)
         {
             Vector3 delta = target - transform.position;
@@ -200,11 +301,12 @@ namespace Hp2.Spells
             transform.position = destination;
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(delta), 8f * Time.deltaTime);
             bool carrying = held > 0;
-            if ((!running || runningWithCargo != carrying) && model?.ActiveOneShot == null)
+            string clip = movementClip ?? MovementClip(true, carrying);
+            if (model && (!running || runningWithCargo != carrying || !model.IsPlayingSequence(clip)) && model.ActiveOneShot == null)
             {
                 running = true;
                 runningWithCargo = carrying;
-                model?.PlaySequence(movementClip ?? MovementClip(true, carrying), true);
+                model?.PlaySequence(clip, true);
             }
         }
 
@@ -239,6 +341,7 @@ namespace Hp2.Spells
             velocity.y = data.FlipPushZ * Unit;
             if (motion == Motion.Flipendo) return true;
 
+            EndMeal();
             beanTarget = null;
             DropHeld();
             running = retreating = false;
@@ -418,7 +521,6 @@ namespace Hp2.Spells
             bool settle = motion == Motion.Settle;
             motion = Motion.Grounded;
             velocity = Vector3.zero;
-            model?.SetSurfaceContact(true);
             if (settle) return;
             knocked = true;
             BeginRecovery();
@@ -484,6 +586,7 @@ namespace Hp2.Spells
 
         private void OnDestroy()
         {
+            EndMeal();
             ReleaseCarry();
             unregisterSpell?.Invoke();
         }
@@ -513,7 +616,9 @@ namespace Hp2.Spells
         {
             public Vector3 wander, retreatTarget;
             public int lives, held;
-            public bool running, runningWithCargo, knocked, retreating;
+            public string meal;
+            public float eatenSeconds;
+            public bool running, runningWithCargo, knocked, retreating, startedPatrol;
             public float voiceWait;
             public KnockStage stage;
             public float knockWait, wanderWait, stealWait, motionWait, despawnWait;
@@ -525,6 +630,8 @@ namespace Hp2.Spells
         public string CaptureCheckpoint() => JsonUtility.ToJson(new Snapshot {
             wander = wander, retreatTarget = retreatTarget, retreating = retreating, voiceWait = Mathf.Max(0f, voiceUntil - Time.time),
             lives = lives, held = held, running = running, runningWithCargo = runningWithCargo,
+            meal = meal ? meal.name : resumeMeal, eatenSeconds = eatenSeconds,
+            startedPatrol = startedPatrol,
             knocked = knocked, stage = knockStage, knockWait = Mathf.Max(0f, knockAt - Time.time),
             wanderWait = Mathf.Max(0f, nextWander - Time.time), stealWait = Mathf.Max(0f, nextSteal - Time.time),
             motion = motion, velocity = velocity, motionWait = Mathf.Max(0f, motionAt - Time.time),
@@ -537,6 +644,11 @@ namespace Hp2.Spells
         public void RestoreCheckpoint(string json)
         {
             var saved = JsonUtility.FromJson<Snapshot>(json);
+            EndMeal();
+            resumeMeal = saved.meal;
+            startedPatrol = saved.startedPatrol;
+            patrolGoal = null;
+            eatenSeconds = saved.eatenSeconds;
             ReleaseCarry();
             StopAllCoroutines();
             wander = saved.wander;
@@ -572,6 +684,8 @@ namespace Hp2.Spells
 
         internal void ReportForVerification() =>
             Debug.Log($"MECH GNOME {name} pos={transform.position:F3} motion={motion} knocked={knocked} " +
-                $"stage={knockStage} velocity={velocity:F3} active={gameObject.activeInHierarchy}");
+                $"stage={knockStage} velocity={velocity:F3} active={gameObject.activeInHierarchy} " +
+                $"clip={model?.PlayingSequence} food={meal?.name} scale={meal?.transform.localScale.x:F3} held={held} sight={data.SpiderSightRadius} " +
+                $"soleGap={(model ? Sole() - transform.position.y + dropHalfHeight : 0):F3}");
     }
 }

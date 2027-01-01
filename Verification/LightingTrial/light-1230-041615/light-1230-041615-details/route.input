@@ -1,0 +1,68 @@
+waitr 1
+debug
+waitr .3
+debuglight
+debug
+waitr .45
+hallview -171 33 -3 -167 33.55 -3 46
+waitr .35
+shot torch
+hallview -138 47 -17 -139 54 -9 68
+waitr .35
+shot tower
+hallcheck 3
+waitr .25
+shot towerSun
+hallcheck 0
+hallview -160 55 -101 -166 60 -101 65
+waitr .35
+shot library
+hallcheck 3
+waitr .25
+shot librarySun
+hallcheck 0
+hallview -148 43.5 -1 -149.6 43.2 .81 80
+waitr .35
+shot corner
+hallview -148 43.5 -1 -149.6 43.2 -2.44 80
+waitr .35
+shot annex
+hallview -62 44 -1 -63 44 1 80
+waitr .35
+shot alcove
+hallview -162.4 30.3 32.6 -163.37 30.2 33.4 84
+waitr .35
+shot niche2
+hallview -162.4 30.3 32.6 -161.75 30.2 33.34 84
+waitr .35
+shot niche3
+hallview -162.4 30.3 32.6 -161.75 30.2 31.7 84
+waitr .35
+shot niche4
+hallview -162.4 30.4 32.6 -163.37 30.2 31.7 84
+waitr .35
+shot niche
+hallview -161 54.3 -110 -165 54 -111.76 75
+waitr .35
+shot study
+hallview -161 62.5 -112 -165 62 -108 72
+waitr .35
+shot book
+hallview -125 32 -47 -128 32 -47 75
+waitr .35
+shot circle
+hallview -141 43 -1 -146 43 -1 72
+waitr .35
+shot archway
+hallview -134 30 24 -131.5 30 24 74
+waitr .35
+shot landing
+hallview -138 47 -17 -139 54 -9 68
+debug
+waitr .3
+debuglight
+debug
+waitr .45
+shot restored
+waitr .4
+stop

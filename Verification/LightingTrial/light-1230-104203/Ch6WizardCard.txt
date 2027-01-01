@@ -1,0 +1,53 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104203\Ch6WizardCard-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104203\light-1230-104203-Ch6WizardCard\player.log
+OT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104203-Ch6WizardCard\game.png
+DRV CMD waitr .2 pos=(65.47, 20.74, -27.95)
+DRV CMD waitr .25 pos=(65.43, 20.73, -26.70)
+DRV CMD shot classic pos=(65.38, 20.71, -25.28)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104203-Ch6WizardCard\classic.png
+DRV CMD debug pos=(65.38, 20.71, -25.19)
+DRV DEBUG toggled
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+DRV CMD waitr .3 pos=(65.38, 20.71, -25.19)
+DRV CMD shot panel pos=(65.38, 20.71, -25.19)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104203-Ch6WizardCard\panel.png
+DRV CMD debuglight pos=(65.38, 20.71, -25.19)
+Trial lighting 1 enabled=True
+HALL field (167, 86, 142) spacing=2.111925 daylight probes=342949 bakeMs=252
+HALL flames revision=0 updateMs=9
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL shafts active=115
+HALL solar slices=57 openings=57
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+HALL transport surfaces=39702 probes=268017 graphMs=67
+HALL lighting view=BaseCam visibleProbes=274800 HDR=True
+DRV CMD waitr .25 pos=(65.38, 20.71, -25.19)
+DRV CMD shot checked pos=(65.38, 20.71, -25.19)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104203-Ch6WizardCard\checked.png
+DRV CMD debug pos=(65.38, 20.71, -25.19)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(65.38, 20.71, -25.10)
+Hedwig Hedwig1 follows Carpath: InterpolationPoint10 -> InterpolationPoint11
+DRV CMD shot trial pos=(65.33, 20.69, -23.68)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104203-Ch6WizardCard\trial.png
+DRV CMD debug pos=(65.33, 20.69, -23.59)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(65.33, 20.69, -23.59)
+DRV CMD debuglight pos=(65.33, 20.69, -23.59)
+Trial lighting 1 enabled=False
+HALL shafts restored=115
+DRV CMD debug pos=(65.33, 20.69, -23.59)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(65.32, 20.69, -23.50)
+DRV CMD shot restored pos=(65.28, 20.67, -22.08)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104203-Ch6WizardCard\restored.png
+DRV CMD waitr .4 pos=(65.27, 20.67, -21.99)
+DRV CMD stop pos=(65.20, 20.64, -19.78)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104203\light-1230-104203-Ch6WizardCard

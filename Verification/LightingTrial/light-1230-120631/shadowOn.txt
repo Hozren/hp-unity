@@ -1,0 +1,48 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-120631\config -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-120631\light-1230-120631-shadowOn\player.log
+ pos=(-22.00, -7.04, -16.00)
+DRV CMD waitr .45 pos=(-19.00, -6.60, -13.00)
+DRV CMD shot returned pos=(-19.00, -7.04, -13.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-120631-shadowOn\returned.png
+DRV CMD tp -34 -4 -18 pos=(-19.00, -7.04, -13.00)
+DRV CMD waitr .45 pos=(-34.00, -4.00, -18.00)
+DRV CMD hallview -38 1 -18 -30 -6 -18 63 pos=(-34.00, -5.85, -18.00)
+DRV CAM pos=(-38.00, 1.00, -18.00) target=(-30.00, -6.00, -18.00) fov=63
+DRV CMD waitr .35 pos=(-34.00, -5.85, -18.00)
+DRV CMD shot stairs pos=(-34.00, -5.85, -18.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-120631-shadowOn\stairs.png
+DRV CMD tp -28 -6.5 -18 pos=(-34.00, -5.85, -18.00)
+DRV CMD waitr .45 pos=(-28.00, -6.50, -18.00)
+DRV CMD shot clear pos=(-28.00, -7.04, -18.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-120631-shadowOn\clear.png
+DRV CMD tp -9.25 -6.5 51 pos=(-28.00, -7.04, -18.00)
+DRV CMD waitr .6 pos=(-9.25, -6.50, 51.00)
+DRV CMD hallview -14 -3 51 -10 -7.5 51 66 pos=(-9.79, -6.63, 50.82)
+DRV CAM pos=(-14.00, -3.00, 51.00) target=(-10.00, -7.50, 51.00) fov=66
+DRV CMD waitr .4 pos=(-9.79, -6.63, 50.82)
+DRV CMD shot hearth pos=(-9.79, -6.63, 50.82)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-120631-shadowOn\hearth.png
+DRV CMD tp -17 -6.7 52 pos=(-9.79, -6.63, 50.82)
+DRV CMD waitr .6 pos=(-17.00, -6.70, 52.00)
+DRV CMD shot logs pos=(-17.00, -7.04, 52.07)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-120631-shadowOn\logs.png
+DRV CMD tp -48 -12.5 3.25 pos=(-17.00, -7.04, 52.07)
+DRV CMD waitr .8 pos=(-48.00, -12.50, 3.25)
+DRV CMD hallview -45 -7.5 3.25 -48 -13 3.25 60 pos=(-48.00, -13.14, 3.25)
+DRV CAM pos=(-45.00, -7.50, 3.25) target=(-48.00, -13.00, 3.25) fov=60
+DRV CMD waitr .4 pos=(-48.00, -13.14, 3.25)
+DRV CMD shot candles pos=(-48.00, -13.14, 3.25)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-120631-shadowOn\candles.png
+DRV CMD tp -40 -7 4 pos=(-48.00, -13.14, 3.25)
+DRV CMD waitr .6 pos=(-40.00, -7.00, 4.00)
+DRV CMD shot chest pos=(-40.00, -9.89, 4.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-120631-shadowOn\chest.png
+DRV CMD waitr .3 pos=(-40.00, -9.89, 4.00)
+DRV CMD stop pos=(-40.00, -9.89, 4.00)
+HALL shafts restored=8
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-120631\light-1230-120631-shadowOn

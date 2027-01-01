@@ -164,12 +164,13 @@ namespace Hp2.Spells
                     state.remaining = plant.SequenceDuration("Idle");
                     break;
                 case Phase.Idle:
-                    if (Vector3.Distance(PlayerCenter, transform.position) < data.SpiderSightRadius * Unit)
+                    if (EnemyRules.WithinSight((PlayerCenter - transform.position).sqrMagnitude, data.SpiderSightRadius * Unit))
                         Fire(permanent: false);
                     else Wait();
                     break;
                 case Phase.Regrowing:
                     ShowBare(false);
+                    Debug.Log($"{name} regrew spikes");
                     Wait();
                     state.remaining += .05f;
                     break;

@@ -81,6 +81,10 @@ namespace Hp2.Spells
                 int slot = Mathf.Min(i, loot.Classes.Length - 1);
                 contents[slot] = loot.Randomize ? RandomDrop(chest, i, beansOnly) : loot.Classes[slot];
             }
+            // Some single-card chests inherit bean slots beyond Count. Only the
+            // active slots are ejected, so their bean-only refill would be empty.
+            if (beansOnly && contents.Length > 0 && !Array.Exists(contents, MapBeanPickups.IsBean))
+                contents[0] = KnightCandyRules.FallbackCandy;
             return contents;
         }
 
@@ -139,7 +143,19 @@ namespace Hp2.Spells
             string id = generation > 0
                 ? container.name + "/" + generation + "/" + attempt
                 : container.name + "/" + attempt;
-            if (pickups.Collected(id)) return false;
+            // Legacy saves can mark the slot as a bean even when it holds a card.
+            // Preserve unowned cards. An owned card gives a bean on reopening.
+            if (chest && !beansOnly && !string.IsNullOrEmpty(type) && !MapBeanPickups.IsBean(type))
+            {
+                OpenCatalogs();
+                if (types.TryGetValue(type, out int index))
+                {
+                    var item = settings.Resolve(game, index);
+                    if (item.WizardCard && cards.Owns(item.WizardCardId))
+                        type = KnightCandyRules.FallbackCandy;
+                }
+            }
+            if (MapBeanPickups.IsBean(type)) id = FreshBeanId(id);
             var velocity = loot.Velocities[slot];
             velocity.z = Mathf.Max(0, velocity.z + (chest ? UnityEngine.Random.Range(-16, 80) : UnityEngine.Random.Range(0, 64)) * .0254f);
             var position = container.position + direction * loot.Points[slot];
@@ -201,6 +217,9 @@ namespace Hp2.Spells
             dynamicFriction = .65f, staticFriction = .75f, bounciness = .05f,
             frictionCombine = PhysicsMaterialCombine.Average, bounceCombine = PhysicsMaterialCombine.Minimum
         };
+
+        // Checkpoint replay calls Spawn directly and must retain its original IDs.
+        internal string FreshBeanId(string id) => KnightCandyRules.FreshDropId(id, pickups.Collected);
 
         internal Rigidbody Spawn(string type, string id, Vector3 position, Quaternion direction, bool chest, out bool card,
             bool resolvePlacement = true, bool verticalOnly = false, Vector3? sourcePosition = null,

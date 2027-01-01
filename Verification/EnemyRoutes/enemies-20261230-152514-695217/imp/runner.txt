@@ -1,0 +1,70 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-152514-695217-imp\player.log
+AIT health=100 pos=(0.20, 1.09, 5.48)
+MECH CMD lookat .088 .95 6.021 pos=(0.20, 1.09, 5.48)
+MECH LOOKAT (0.09, 0.95, 6.02) yaw=-11.7 pitch=-70.2
+MECH CMD trigger Imps1 pos=(0.20, 1.09, 5.48)
+Imp Imp1 woke (Imps1)
+MECH TRIGGER Imps1
+MECH CMD shot standby pos=(0.20, 1.09, 5.48)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-uz1dah_k\standby.png
+MECH CMD wait 1.9 pos=(0.20, 1.09, 5.48)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Harry damaged 48 (raw 40), health 52
+Imp Imp1 bit Harry for 40
+MECH WAIT health=52 pos=(0.20, 1.09, 5.48)
+MECH CMD shot bite pos=(0.20, 1.09, 5.48)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-uz1dah_k\bite.png
+MECH CMD health pos=(0.20, 1.09, 5.48)
+MECH HEALTH 52
+MECH CMD aim Imp1 pos=(0.20, 1.09, 5.48)
+Scripted spell 13 aimed at Imp1
+MECH AIM Imp1 hit=True
+MECH CMD wait .65 pos=(0.20, 1.09, 5.48)
+Imp Imp1 reaction Critters_sfx.imp_ouch_01 voice=-30542 gain=0.929 pitch=0.818
+Imp Imp1 reaction Critters_sfx.imp_die_04 voice=-30546 gain=0.815 pitch=0.958
+Flipendo stunned Imp1
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+MECH CMD npc Imp1 .33 pos=(0.20, 1.09, 5.48)
+MECH NPC target Imp1 at=(-0.369, 1.665, 7.870)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+MECH NPC finish Imp1 player=(-0.187, 1.087, 6.787) grounded=True
+MECH CMD wait 1 pos=(-0.19, 1.09, 6.79)
+Harry picked up Imp1
+MECH WAIT health=52 pos=(-0.34, 1.09, 7.27)
+MECH CMD lookat -2.95 .71 11.44 pos=(-0.34, 1.09, 7.27)
+MECH LOOKAT (-2.95, 0.71, 11.44) yaw=-32.0 pitch=-19.8
+MECH CMD wait .3 pos=(-0.34, 1.09, 7.27)
+MECH CMD shot carried pos=(-0.34, 1.09, 7.27)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-uz1dah_k\carried.png
+MECH CMD aimtap pos=(-0.34, 1.09, 7.27)
+MECH CMD wait 2 pos=(-0.34, 1.09, 7.27)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Harry threw Imp1 from (-1.03, 1.38, 7.16) toward (-2.95, 0.71, 11.44)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+Imp Imp1 reaction Critters_sfx.imp_ouch_03 voice=-30542 gain=0.926 pitch=1.154
+Thrown Imp1 landed at (-3.01, 0.00, 10.38)
+Hedwig Hedwig0 reached InterpolationPoint1 at (-41.52, 36.58, 5.22)
+MECH WAIT health=52 pos=(-0.34, 1.09, 7.27)
+MECH CMD shot thrown pos=(-0.34, 1.09, 7.27)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-uz1dah_k\thrown.png
+MECH CMD health pos=(-0.34, 1.09, 7.27)
+MECH HEALTH 52
+MECH CMD wait .25 pos=(-0.34, 1.09, 7.27)
+Mover LoopMover2 entered Trigger26 (Hammer)
+Played map sound Hammer (pendulum_swing1)
+MECH CMD stop pos=(-0.34, 1.09, 7.27)
+HALL shafts restored=21
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-152514-695217-imp

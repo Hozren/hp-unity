@@ -1,0 +1,51 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\WaterQA\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\Water\views-0101-230903\views-0101-230903-Adv3DungeonQuest\config -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Water\views-0101-230903\views-0101-230903-Adv3DungeonQuest\player.log
+x256
+UIHD HP2_Menu/HP2FlobberwormMucus 256x256
+UIHD HP2_Menu/HP2Bicorn 256x256
+UIHD HP2_Menu/HP2boomslang 256x256
+UIHD HP2_Menu/HP2WiggenwellPotion 256x256
+UIHD HP2_Menu/HP2CardFolio 512x512
+UIHD HP2_Menu/HP2StarCounter 256x256
+Map loading caption dots=3
+LUMOSFIX BIND fixtures=38 missing=0 candle_template=candleflame35 attached_emitters=8 fireplace_fx=FireHP2_bigtorch1
+Small spiders loaded: 7 placed, 0 spawners
+Map loading caption dots=0
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+DRV TRAVEL (-108.38, 0.94, -77.84)
+Snail orangesnail3 trail started
+Snail orangesnail0 trail started
+Map loading screen hidden
+Loaded campaign slot 6: Adv3DungeonQuest.unr
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail6 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+DRV CMD waitr 1 pos=(-108.38, 0.94, -77.84)
+Snail orangesnail6 trail started
+DRV CMD hallview -108 -7 -30 -108 -13.4 -29.8 65 pos=(-108.38, 0.68, -77.84)
+DRV CAM pos=(-108.00, -7.00, -30.00) target=(-108.00, -13.40, -29.80) fov=65
+DRV CMD waitr .5 pos=(-108.38, 0.68, -77.84)
+DRV CMD shot sewer pos=(-108.38, 0.68, -77.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-views-0101-230903-Adv3DungeonQuest\sewer.png
+DRV CMD waitr .73 pos=(-108.38, 0.68, -77.84)
+DRV CMD shot sewer2 pos=(-108.38, 0.68, -77.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-views-0101-230903-Adv3DungeonQuest\sewer2.png
+DRV CMD waitr .3 pos=(-108.38, 0.68, -77.84)
+DRV CMD hallview -36 -69 -37 -36 -74 -37.4 65 pos=(-108.38, 0.68, -77.84)
+DRV CAM pos=(-36.00, -69.00, -37.00) target=(-36.00, -74.00, -37.40) fov=65
+DRV CMD waitr .5 pos=(-108.38, 0.68, -77.84)
+DRV CMD shot gate pos=(-108.38, 0.68, -77.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-views-0101-230903-Adv3DungeonQuest\gate.png
+DRV CMD waitr .73 pos=(-108.38, 0.68, -77.84)
+DRV CMD shot gate2 pos=(-108.38, 0.68, -77.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-views-0101-230903-Adv3DungeonQuest\gate2.png
+DRV CMD waitr .3 pos=(-108.38, 0.68, -77.84)
+DRV CMD stop pos=(-108.38, 0.68, -77.84)
+Snail orangesnail3 trail disabled; cause=disabled cleared=16
+Snail orangesnail6 trail disabled; cause=disabled cleared=16
+Snail orangesnail0 trail disabled; cause=disabled cleared=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\Water\views-0101-230903\views-0101-230903-Adv3DungeonQuest

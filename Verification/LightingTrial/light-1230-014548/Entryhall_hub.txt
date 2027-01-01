@@ -1,0 +1,53 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-014548\light-1230-014548-Entryhall_hub\player.log
+al\Temp\hp2-route-light-1230-014548-Entryhall_hub\checked.png
+DRV CMD debug pos=(-48.62, -0.42, 14.55)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-48.63, -0.42, 14.52)
+Mover Mover38 (CloseDungeon) reached key 0 at (-29.26, -8.13, -30.07)
+Mover Mover39 (CloseDungeon) reached key 0 at (-26.01, -8.13, -29.26)
+DRV CMD shot trial pos=(-48.73, -0.45, 13.99)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-014548-Entryhall_hub\trial.png
+DRV CMD hallcheck 2 pos=(-48.74, -0.45, 13.95)
+DRV CMD waitr .2 pos=(-48.74, -0.45, 13.92)
+Scene 02020GoToDADA.int waiting at line 22, cues 
+DRV CMD shot fillOnly pos=(-48.83, -0.47, 13.45)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-014548-Entryhall_hub\fillOnly.png
+DRV CMD hallcheck 1 pos=(-48.84, -0.47, 13.42)
+DRV CMD waitr .2 pos=(-48.84, -0.47, 13.39)
+DRV CMD shot buffers pos=(-48.93, -0.49, 12.92)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-014548-Entryhall_hub\buffers.png
+DRV CMD hallcheck 0 pos=(-48.94, -0.49, 12.89)
+DRV CMD hallview -30 1.2 -48 -30 -0.61 -65.8 55 pos=(-48.95, -0.50, 12.86)
+DRV CAM pos=(-30.00, 1.20, -48.00) target=(-30.00, -0.61, -65.80) fov=55
+Scene 02020GoToDADA.int waiting at line 24, cues HarryDone1
+DRV CMD waitr .4 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot atrium pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-014548-Entryhall_hub\atrium.png
+DRV CMD hallview -48.4 0.5 10 -48.4 0.5 18 46 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-48.40, 0.50, 10.00) target=(-48.40, 0.50, 18.00) fov=46
+Scene 02020GoToDADA.int waiting at line 29, cues HarryDone1,RonDone1
+DRV CMD waitr .2 pos=(-48.95, -0.50, 12.85)
+DRV CMD debug pos=(-48.95, -0.50, 12.85)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-48.95, -0.50, 12.85)
+DRV CMD debuglight pos=(-48.95, -0.50, 12.85)
+Trial lighting 1 enabled=False
+HALL shafts restored=8
+DRV CMD debug pos=(-48.95, -0.50, 12.85)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-48.95, -0.50, 12.85)
+Scene 02020GoToDADA.int waiting at line 31, cues HarryDone1,RonDone1
+DRV CMD shot restored pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-014548-Entryhall_hub\restored.png
+DRV CMD waitr .4 pos=(-48.95, -0.50, 12.85)
+DRV CMD stop pos=(-48.95, -0.50, 12.85)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-014548\light-1230-014548-Entryhall_hub
+change 17.15724383422324 residual 0.3685418255784389 F1 20.71701388888889
+visibility, occlusion, finish [24.864077040427155, 6.387166285278413, 56.11624332570557]
+additional pass 3.3834077380952383 atrium 34.120811237373736

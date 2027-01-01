@@ -94,6 +94,8 @@ namespace Hp2.Spells
             public readonly List<MapTriggerLights.Light> Lights = new List<MapTriggerLights.Light>();
             public VirtualLight Virtual;
             public bool SpawnBuilt;
+            public bool SceneLamp;
+            public bool Hanging;
         }
 
         [Serializable]
@@ -117,6 +119,51 @@ namespace Hp2.Spells
         private static readonly bool Probe = Environment.GetEnvironmentVariable("HP2_LUMOS_PROBE") == "1";
         private static readonly bool ToggleProbe = Environment.GetEnvironmentVariable("HP2_LUMOS_TOGGLE_PROBE") == "1";
         internal IReadOnlyList<VirtualLight> VirtualLights => virtualLights;
+        // These electric fixtures light the enhanced field, without creating
+        // a flame sprite, a spell target or a legacy engine light.
+        private readonly HashSet<string> masonryFires = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private readonly List<Vector3> fixedLamps = new List<Vector3>();
+        internal int Count => fixtures.Count + fixedLamps.Count;
+        private static bool FixedLamp(string type) =>
+            type.Equals("LampWall",StringComparison.OrdinalIgnoreCase) ||
+            type.Equals("tablelamp",StringComparison.OrdinalIgnoreCase);
+        internal int LightingRevision { get; private set; }
+        internal bool IsLit(string actor) => !byName.TryGetValue(actor,out var f) || f.Lit;
+
+        internal Vector3 FixtureCenter(int index)
+        {
+            if (index>=fixtures.Count) return root.TransformPoint(fixedLamps[index-fixtures.Count]);
+            var f = fixtures[index];
+            return f.Node ? f.Node.TransformPoint(f.CenterLocal) :
+                root.TransformPoint(f.Source.Position + f.Source.Rotation * f.CenterLocal);
+        }
+
+        internal bool TryFlame(int index, out Vector3 center, out float reach)
+        {
+            if (index>=fixtures.Count)
+            {
+                center=FixtureCenter(index);
+                reach=9;
+                return true;
+            }
+            var f = fixtures[index];
+            center = default;
+            reach = 0;
+            if (f.SceneLamp || !f.Lit || (f.Node && !f.Node.gameObject.activeInHierarchy)) return false;
+            center = FixtureCenter(index);
+            if (f.Hanging)
+            {
+                // A bowl may have two sprites. Use one source above its rim.
+                center += Vector3.up*.38f;
+                reach = 14;
+                return true;
+            }
+            reach = FireplaceClasses.Contains(f.ClassName) ? 16 :
+                ChandelierClasses.Contains(f.ClassName) ? 19 :
+                TorchClasses.Contains(f.ClassName) || SconceClasses.Contains(f.ClassName) ? 14 :
+                f.SpawnOffsets.Count > 1 ? 13 : 11;
+            return true;
+        }
 
         private void Start()
         {
@@ -146,7 +193,10 @@ namespace Hp2.Spells
                     foreach (var visual in fixture.Visuals)
                         if (visual.Object && visual.Object.activeInHierarchy &&
                             (!visual.Emitter || visual.Emitter.Emitting)) active++;
-                    if (expected ? active == 0 : active != 0) ok = false;
+                    // LampEntrance emits from the glass shader, without particles.
+                    if (fixture.SceneLamp && fixture.Visuals.Count==0)
+                        ok &= fixture.Node && fixture.Node.gameObject.activeInHierarchy && IsLit(fixture.Name)==expected;
+                    else if (expected ? active == 0 : active != 0) ok = false;
                     foreach (var light in fixture.Lights)
                         if (light.Brightness != (expected ? light.Full : (byte)0)) ok = false;
                     if (fixture.Virtual != null &&
@@ -166,12 +216,14 @@ namespace Hp2.Spells
 
         internal static bool CanInstall(UnrealPackage map)
         {
-            if (ExcludedMaps.Contains(System.IO.Path.GetFileNameWithoutExtension(map.Path))) return false;
+            // Duel maps also need a render-only registry.
             foreach (var actor in LevelActors.InLevel(map))
             {
                 string type = map.ClassName(actor);
                 if (CandleClasses.Contains(type) || TorchClasses.Contains(type) || SconceClasses.Contains(type) ||
-                    ChandelierClasses.Contains(type) || FireplaceClasses.Contains(type)) return true;
+                    ChandelierClasses.Contains(type) || FireplaceClasses.Contains(type) ||
+                    type.Equals("LampEntrance",StringComparison.OrdinalIgnoreCase) ||
+                    type.Equals("hanginglampGS",StringComparison.OrdinalIgnoreCase) || FixedLamp(type)) return true;
             }
             return false;
         }
@@ -195,7 +247,8 @@ namespace Hp2.Spells
             string stateAtLoad)
         {
             string mapName = System.IO.Path.GetFileNameWithoutExtension(map.Path);
-            if (ExcludedMaps.Contains(mapName)) return null;
+            
+            bool Hanging(string type) => type.Equals("hanginglampGS",StringComparison.OrdinalIgnoreCase);
             var settings = new MapLightSettings(map);
             var actors = new List<(PackageExport Actor, string Class, ActorProperties Data)>();
             foreach (var actor in LevelActors.InLevel(map))
@@ -204,20 +257,29 @@ namespace Hp2.Spells
                 if (!CandleClasses.Contains(type) && !TorchClasses.Contains(type) && !SconceClasses.Contains(type) &&
                     !ChandelierClasses.Contains(type) && !FireplaceClasses.Contains(type) &&
                     !CandleFlameClasses.Contains(type) && !TorchSconceFlameClasses.Contains(type) &&
-                    !FireplaceFlameClasses.Contains(type) && type != "Torch_light") continue;
+                    !FireplaceFlameClasses.Contains(type) && type != "Torch_light" &&
+                    !type.Equals("LampEntrance",StringComparison.OrdinalIgnoreCase) && !Hanging(type) && !FixedLamp(type) &&
+                    !actor.Name.StartsWith("FireHP2_bigtorch",StringComparison.OrdinalIgnoreCase)) continue;
                 actors.Add((actor, type, settings.Read(actor)));
             }
             if (!actors.Exists(row => CandleClasses.Contains(row.Class) || TorchClasses.Contains(row.Class) ||
                 SconceClasses.Contains(row.Class) || ChandelierClasses.Contains(row.Class) ||
-                FireplaceClasses.Contains(row.Class))) return null;
+                FireplaceClasses.Contains(row.Class) || Hanging(row.Class) || FixedLamp(row.Class) || row.Class.Equals("LampEntrance",StringComparison.OrdinalIgnoreCase))) return null;
 
             var result = root.gameObject.AddComponent<LumosLightFixtures>();
+            result.renderOnly = ExcludedMaps.Contains(mapName);
             result.root = root;
             if (!triggerLights) triggerLights = root.gameObject.AddComponent<MapTriggerLights>();
             result.sceneTriggerLights = triggerLights;
             var torchLights = new List<(PackageExport Actor, ActorProperties Data)>();
             foreach (var row in actors)
             {
+                if (FixedLamp(row.Class))
+                {
+                    if (row.Data.PresentIn(stateAtLoad))
+                        result.fixedLamps.Add(row.Data.Position+Vector3.up*.22f);
+                    continue;
+                }
                 if (row.Class == "Torch_light")
                 {
                     if (row.Data.LightType > 0 && row.Data.Brightness > 0 && row.Data.Radius > 0f &&
@@ -226,12 +288,12 @@ namespace Hp2.Spells
                 }
                 int kind = CandleClasses.Contains(row.Class) ? 0 : TorchClasses.Contains(row.Class) ? 1 :
                     FireplaceClasses.Contains(row.Class) ? 2 : SconceClasses.Contains(row.Class) ? 3 :
-                    ChandelierClasses.Contains(row.Class) ? 4 : -1;
+                    ChandelierClasses.Contains(row.Class) ? 4 : Hanging(row.Class) ? 5 : -1;
                 if (kind < 0 || !row.Data.PresentIn(stateAtLoad)) continue;
                 var fixture = new Fixture
                 {
                     Actor = row.Actor, ClassName = row.Class, Name = row.Actor.Name, Source = row.Data,
-                    InitiallyLit = false
+                    InitiallyLit = false, Hanging = kind==5
                 };
                 AddAttachedFlames(fixture, row.Data);
                 Fixture duplicate = null;
@@ -274,14 +336,23 @@ namespace Hp2.Spells
                     if ((kind == 0 && !CandleClasses.Contains(candidate.ClassName) &&
                          !ChandelierClasses.Contains(candidate.ClassName)) ||
                         (kind == 1 && !TorchClasses.Contains(candidate.ClassName) &&
-                         !SconceClasses.Contains(candidate.ClassName)) ||
+                         !SconceClasses.Contains(candidate.ClassName) && !candidate.Hanging) ||
                         (kind == 2 && !FireplaceClasses.Contains(candidate.ClassName))) continue;
                     float distance = (candidate.Source.Position - row.Data.Position).sqrMagnitude;
                     if (distance > best) continue;
                     best = distance;
                     nearest = candidate;
                 }
-                if (nearest == null) continue;
+                if (nearest == null)
+                {
+                    // A BSP bracket has no switchable sconce actor. Require a matching authored light.
+                    if (row.Class == "FireHP2" && torchLights.Exists(l => (l.Data.Position-row.Data.Position).sqrMagnitude < .64f))
+                    {
+                        result.fixedLamps.Add(row.Data.Position + Vector3.up*.24f);
+                        result.masonryFires.Add(row.Actor.Name);
+                    }
+                    continue;
+                }
                 nearest.Visuals.Add(new Flame
                 {
                     ActorName = row.Actor.Name, ClassName = row.Class,
@@ -349,6 +420,8 @@ namespace Hp2.Spells
                 fixture.Lit = fixture.InitiallyLit;
             }
 
+            if (result.fixedLamps.Count>0) Debug.Log($"HALL fixed lamps={result.fixedLamps.Count}");
+            if (!result.renderOnly)
             foreach (var lightRow in torchLights)
             {
                 Fixture nearest = null;
@@ -357,7 +430,7 @@ namespace Hp2.Spells
                 {
                     // A light that was already on next to an unlit prop is ambient map
                     // lighting, not this fixture's fire. Leave its energy untouched.
-                    if (!candidate.InitiallyLit) continue;
+                    if (!candidate.InitiallyLit || candidate.Hanging) continue;
                     float distance = (candidate.Source.Position - lightRow.Data.Position).sqrMagnitude;
                     if (distance >= best) continue;
                     best = distance;
@@ -368,9 +441,35 @@ namespace Hp2.Spells
                     nearest.InitiallyLit, lightRow.Data.LightRadiusInner));
             }
 
+            // These are already rendered by SceneLamps. Register only the spell
+            // target and checkpoint state, without duplicating legacy lights.
+            foreach (var row in actors)
+            {
+                bool lamp = row.Class.Equals("LampEntrance",StringComparison.OrdinalIgnoreCase);
+                if (!lamp && !row.Actor.Name.StartsWith("FireHP2_bigtorch",StringComparison.OrdinalIgnoreCase)) continue;
+                if (!row.Data.PresentIn(stateAtLoad)) continue;
+                if (result.fixtures.Exists(f => f.Visuals.Exists(v => v.ActorName==row.Actor.Name))) continue;
+                var target = row.Data.CloneLighting();
+                target.ProjTarget = target.CollideActors = target.InitiallyActive = true;
+                target.VulnerableToSpell = LumosSpell;
+                target.HitJustFromFront = target.OnceOnly = false;
+                target.ReTriggerDelay = target.CollisionWidth = 0;
+                target.Event = null;
+                target.CollideType = 0;
+                target.CollisionHeight = lamp ? .52f : .62f;
+                target.CollisionRadius = lamp ? .48f : .65f;
+                var fixture = new Fixture { Actor=row.Actor, Source=row.Data, Target=target,
+                    Name=row.Actor.Name, ClassName=row.Class, InitiallyLit=true, Lit=true, SceneLamp=true,
+                    CenterLocal=lamp ? Vector3.up*.47f : Vector3.zero };
+                if (!lamp) fixture.Visuals.Add(new Flame { ActorName=row.Actor.Name, ClassName=row.Class });
+                result.fixtures.Add(fixture);
+                result.targetActors.Add((row.Actor,fixture));
+                result.byName.Add(fixture.Name,fixture);
+            }
+
             foreach (var fixture in result.fixtures)
             {
-                if (fixture.Lights.Count > 0) continue;
+                if (result.renderOnly || fixture.SceneLamp || fixture.Hanging || fixture.Lights.Count > 0) continue;
                 bool fireplace = FireplaceClasses.Contains(fixture.ClassName);
                 bool torchOrSconce = TorchClasses.Contains(fixture.ClassName) || SconceClasses.Contains(fixture.ClassName);
                 float radius = fireplace ? 8f : torchOrSconce ? 7f : 6f;
@@ -409,6 +508,8 @@ namespace Hp2.Spells
             foreach (var fixture in fixtures)
             {
                 fixture.Node = root.Find(fixture.Name);
+                if (fixture.SceneLamp && fixture.Visuals.Count>0 && fixture.Node)
+                    fixture.CenterLocal = fixture.Node.InverseTransformVector(Vector3.up*.42f);
                 foreach (var flame in fixture.Visuals)
                 {
                     if (flame.Attached)
@@ -442,6 +543,21 @@ namespace Hp2.Spells
                         candleTemplate = flame.Object;
                 }
             }
+            // Include the freestanding hearth in the common room and the
+            // individual flames attached to switchable fireplace logs.
+            foreach (var fire in emitterPool)
+            {
+                if (!fire) continue;
+                if (masonryFires.Contains(fire.name) || fixtures.Exists(f => (TorchClasses.Contains(f.ClassName) || SconceClasses.Contains(f.ClassName) || f.Hanging) &&
+                    f.Visuals.Exists(v => v.Emitter==fire && v.ClassName!="DeathTorch")))
+                    Hp2.Rendering.SceneLamps.WarmFlame(fire);
+                bool hearth = fixtures.Exists(f => FireplaceClasses.Contains(f.ClassName) &&
+                    f.Visuals.Exists(v => v.Emitter == fire));
+                // Entryhall's common-room grate has one placed emitter and no log actors.
+                if (fire.name=="Fire8" && root.GetComponent<Hp2.Rendering.HallSources>()?.EntryHall == true) hearth=true;
+                if (hearth || fire.name.StartsWith("FireHP2_bigtorch", StringComparison.OrdinalIgnoreCase))
+                    Hp2.Rendering.SceneLamps.For(root).AddFire(fire,hearth);
+            }
             if (Verify && fixtures.Count > 0)
             {
                 var missing = 0;
@@ -455,11 +571,16 @@ namespace Hp2.Spells
             }
         }
 
+        // Duel fixtures illuminate the arena without becoming spell targets.
+        private bool renderOnly;
         internal void RegisterTargets(SpellInteraction spells)
         {
+            if (renderOnly) return;
             foreach (var row in targetActors)
             {
                 var fixture = row.Fixture;
+                if (Verify && fixture.SceneLamp && fixture.Node)
+                    Debug.Log($"LUMOSFIX SOURCE {fixture.Name}");
                 spells.Register(row.Actor, fixture.Target, now => Toggle(fixture),
                     getPosition: () => fixture.Node ? fixture.Node.TransformPoint(fixture.CenterLocal) :
                         fixture.Source.Position + fixture.Source.Rotation * fixture.CenterLocal,
@@ -478,6 +599,7 @@ namespace Hp2.Spells
             if (fixture.Lit == lit) return;
             if (lit && fixture.SpawnOffsets.Count > 0) EnsureSpawnedFlames(fixture);
             fixture.Lit = lit;
+            LightingRevision++;
             foreach (var visual in fixture.Visuals)
             {
                 if (!visual.Object) continue;
@@ -525,6 +647,10 @@ namespace Hp2.Spells
                     effect.name = "LumosFlame_" + fixture.Name + "_" + i;
                     var particle = effect.GetComponent<OriginalParticleEmitter>();
                     if (particle) particle.SetEmission(true);
+                    if (particle && FireplaceClasses.Contains(fixture.ClassName))
+                        Hp2.Rendering.SceneLamps.For(root).AddFire(particle,true);
+                    if (particle && effectName!="DeathTorch" && (TorchClasses.Contains(fixture.ClassName) || SconceClasses.Contains(fixture.ClassName)))
+                        Hp2.Rendering.SceneLamps.WarmFlame(particle);
                     fixture.Visuals.Add(new Flame
                     {
                         ActorName = effect.name, ClassName = effectName, LocalOffset = fixture.SpawnOffsets[i],

@@ -20,6 +20,7 @@ namespace Hp2.Models
                 !TryBoneTracks(bone, name, out var root, out var sequence, out var tracks)) return false;
             var channels = GetComponent<CutsceneBoneAnimation>();
             if (!channels) channels = gameObject.AddComponent<CutsceneBoneAnimation>();
+            ExternalPose=true;
             channels.Play(root, asset.Animations, sequence, tracks, loop, rate, tween, done, saveWithActor, saved, notify);
             return true;
         }
@@ -27,6 +28,7 @@ namespace Hp2.Models
         internal Action<float> PrepareBonePose(string bone, string name)
         {
             if (!TryBoneTracks(bone, name, out _, out var sequence, out var tracks)) return null;
+            ExternalPose=true;
             return phase => CutsceneBoneAnimation.ApplyPose(asset.Animations, sequence, tracks, phase * sequence.TrackTime, 1f);
         }
 

@@ -1,0 +1,36 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-161155\config --studio-lighting -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-161155\light-1231-161155-studio\player.log
+Code) Hp2.Models.WorldCharacterModels/<Create>d__15:MoveNext ()
+0x000001BB6F2433E6 (Mono JIT Code) Hp2.Player.MapLoadingScreen/<Run>d__37:MoveNext ()
+0x000001BB6F2425C0 (Mono JIT Code) UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+0x000001BB6F2426EF (Mono JIT Code) (wrapper runtime-invoke) <Module>:runtime_invoke_void_object_intptr (object,intptr,intptr,intptr)
+0x00007FFCED2F6EBE (mono-2.0-bdwgc) mono_jit_set_domain
+0x00007FFCED238784 (mono-2.0-bdwgc) mono_object_get_virtual_method
+0x00007FFCED238870 (mono-2.0-bdwgc) mono_runtime_invoke
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFCBE16A3F5)
+0x00007FFCBE16A3F5 (UnityPlayer) (function-name not available)
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFCBDDE34A3)
+0x00007FFCBDDE34A3 (UnityPlayer) (function-name not available)
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFCBDF8A6AD)
+0x00007FFCBDF8A6AD (UnityPlayer) (function-name not available)
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFCBDF8A87A)
+0x00007FFCBDF8A87A (UnityPlayer) (function-name not available)
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFCBDF8ACEE)
+0x00007FFCBDF8ACEE (UnityPlayer) (function-name not available)
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFCBE203D7C)
+0x00007FFCBE203D7C (UnityPlayer) (function-name not available)
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFCBE20623B)
+0x00007FFCBE20623B (UnityPlayer) (function-name not available)
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFCBE2090D0)
+0x00007FFCBE2090D0 (UnityPlayer) (function-name not available)
+0x00007FFCBE20933B (UnityPlayer) UnityMain
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FF7770111F6)
+0x00007FF7770111F6 (Campaign) (function-name not available)
+0x00007FFDE681DDA7 (KERNEL32) BaseThreadInitThunk
+0x00007FFDE7459C6C (ntdll) RtlUserThreadStart
+
+========== END OF STACKTRACE ===========
+
+A crash has been intercepted by the crash handler. For call stack and other details, see the latest crash report generated in:
+ * C:/Users/Hozren/AppData/Local/Temp/DefaultCompany/Unity/Crashes
+
+exit: 2147483651 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-161155\light-1231-161155-studio

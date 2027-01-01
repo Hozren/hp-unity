@@ -15,6 +15,8 @@ namespace Hp2.Preview
         private float settleElapsed, settleDuration;
         private Vector3 settleFeet, settleModelStart, settleModelTarget;
         private float settleDrop;
+        private float rootOffset, visibleRise, frameDelta;
+        internal float PlaybackDelta => frameDelta;
         private Collider support;
         private Transform feet;
         private CharacterModel model;
@@ -95,6 +97,9 @@ namespace Hp2.Preview
             model = visual.Model;
             feet = model.transform.parent;
             feetOffset = feet.localPosition;
+            rootOffset = model.Bones[0].position.y - origin.y;
+            visibleRise = frameDelta = 0f;
+            model.ActiveClimb = this;
             elapsed = 0;
             float uu = lift.y / MetresPerUnit;
             bool twoClips = uu >= 80f && !falling;
@@ -124,6 +129,7 @@ namespace Hp2.Preview
 
         public void Advance(float dt)
         {
+            frameDelta = dt;
             if (settleDuration > 0f)
             {
                 float previous = settleElapsed;
@@ -163,6 +169,21 @@ namespace Hp2.Preview
                 BeginSettle(t >= 1f ? to - Vector3.up * (LandingClearance - body.skinWidth) : body.transform.position);
         }
 
+        // Run after playback, so the correction uses this frame's actual pose.
+        internal void AlignPose()
+        {
+            float dt = frameDelta;
+            frameDelta = 0f;
+            if (!support || settleDuration > 0f) return;
+            float bottom = support.transform.TransformPoint(start).y + rootOffset;
+            float rise = support.transform.TransformPoint(destination).y - LandingClearance +
+                player.IdleRootOffset - bottom;
+            float current = model.Bones[0].position.y;
+            visibleRise = GroundHeight.Climb(visibleRise, current - bottom, rise,
+                Mathf.Clamp01(elapsed / duration), dt);
+            feet.position += Vector3.up * (bottom + visibleRise - current);
+        }
+
         // The climb clip leaves the Move bone at the top of the ledge. Idle is
         // entered with a short pose tween from that held frame, so releasing the
         // feet correction immediately would fling the mesh upwards for the length
@@ -171,6 +192,7 @@ namespace Hp2.Preview
         private void BeginSettle(Vector3 targetActor)
         {
             if (settleDuration > 0f) return;
+            AlignPose();
             settleFeet = feet.localPosition;
             settleDrop = Mathf.Max(0f, body.transform.position.y - targetActor.y);
             settleModelStart = model.transform.localPosition;
@@ -191,6 +213,7 @@ namespace Hp2.Preview
             if (!Active) return;
             settleDuration = 0f;
             Active = false;
+            model.ActiveClimb = null;
             feet.localPosition = feetOffset;
             model.transform.localPosition = settleModelTarget;
             model.SetSurfaceContact(true);
@@ -200,6 +223,7 @@ namespace Hp2.Preview
         {
             if (!Active) return;
             Active = false;
+            if (model) model.ActiveClimb = null;
             settleDuration = 0f;
             if (feet) feet.localPosition = feetOffset;
         }

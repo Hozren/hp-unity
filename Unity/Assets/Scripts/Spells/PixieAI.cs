@@ -135,6 +135,7 @@ namespace Hp2.Spells
         private bool Hit()
         {
             if (!CanHit) return false;
+            Debug.Log($"Pixie {name} hit remaining={hitsLeft-1}");
             PlaySound(Critters + "SPI_hit", 2000f, .9f, 1.6f, 2.2f);
             Ouch();
             DrainParticles();
@@ -164,7 +165,7 @@ namespace Hp2.Spells
         private bool CanChase()
         {
             var delta = HarryPosition - transform.position;
-            return delta.sqrMagnitude < sight * sight && ClearPath(HarryPosition);
+            return EnemyRules.WithinSight(delta.sqrMagnitude, sight) && ClearPath(HarryPosition);
         }
 
         private bool ClearPath(Vector3 destination)
@@ -211,6 +212,9 @@ namespace Hp2.Spells
         private void EnterChase()
         {
             if (mode == Mode.Spline) DrainParticles();
+            // Encroachment can leave the spline before its delay expires.
+            // The spline's temporary protection must end on either exit path.
+            spellEnabled = hitsLeft > 0;
             withdrawalHome = transform.position;
             mode = Mode.Flying;
             model.PlaySequence("Fly", true);
@@ -252,7 +256,8 @@ namespace Hp2.Spells
                             PlaySound(Critters + "PIX_talk_" + Random.Range(1, 7).ToString("00", CultureInfo.InvariantCulture), 1000f, .8f);
                         }
                     }
-                    if ((HarryPosition - transform.position).sqrMagnitude < encroachRadius * encroachRadius)
+                    if (EnemyRules.WithinSight((HarryPosition - transform.position).sqrMagnitude, encroachRadius)
+                        && ClearPath(HarryPosition))
                     {
                         EnterChase();
                         return;
@@ -268,8 +273,8 @@ namespace Hp2.Spells
                 case Mode.Flying:
                     float biteDistance = player.radius + radius + 5f * Unit;
                     Vector3 harry = HarryPosition;
-                    if ((harry - transform.position).sqrMagnitude <= biteDistance * biteDistance &&
-                        !(cutscene && cutscene.PlayerCaptured))
+                    if (EnemyRules.BiteInReach((harry - transform.position).sqrMagnitude, biteDistance,
+                        cutscene && cutscene.PlayerCaptured) && ClearPath(harry))
                     {
                         model.PlaySequence("Attack", playbackRate: 3f, holdAtEnd: true);
                         mode = Mode.BiteWindup;
@@ -292,8 +297,12 @@ namespace Hp2.Spells
                     return;
                 case Mode.BiteContact:
                     if ((phaseTime -= delta) > 0f) return;
-                    MapSavePoints.Current?.Hurt((int)damage);
-                    Debug.Log("Pixie attacked for " + damage);
+                    if (EnemyRules.BiteInReach((HarryPosition - transform.position).sqrMagnitude,
+                        player.radius + radius + 5f * Unit, cutscene && cutscene.PlayerCaptured) && ClearPath(HarryPosition))
+                    {
+                        MapSavePoints.Current?.Hurt((int)damage);
+                        Debug.Log("Pixie attacked for " + damage);
+                    }
                     EnterWithdraw();
                     return;
                 case Mode.Lost:

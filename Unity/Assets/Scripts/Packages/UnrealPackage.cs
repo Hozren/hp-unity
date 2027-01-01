@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Text;
 
@@ -51,11 +51,52 @@ namespace Hp2.Packages
             return count;
         }
 
+        internal byte[] Fingerprint()
+        {
+            using var hash=System.Security.Cryptography.SHA256.Create();
+            if(snapshot!=null) return hash.ComputeHash(snapshot);
+            using var file=File.OpenRead(Path);
+            return hash.ComputeHash(file);
+        }
+
+        private byte[] snapshot;
+        private long modified;
+        private static readonly UnrealPackage[] recent = new UnrealPackage[2];
+
         public static UnrealPackage Open(string path)
         {
             if (!File.Exists(path)) path = FindFile(path) ?? path;
-            var p = new UnrealPackage { Path = System.IO.Path.GetFullPath(path) };
-            using (var reader = new BinaryReader(File.OpenRead(p.Path)))
+            var file = new FileInfo(path);
+            if (!file.Extension.Equals(".unr", StringComparison.OrdinalIgnoreCase) ||
+                !file.Exists || file.Length > 24 * 1024 * 1024)
+                return Parse(file.FullName, null);
+            long ticks = file.LastWriteTimeUtc.Ticks;
+            lock (recent)
+            {
+                for (int i = 0; i < recent.Length; i++)
+                {
+                    var hit = recent[i];
+                    if (hit == null || hit.Path != file.FullName || hit.modified != ticks ||
+                        hit.snapshot.Length != file.Length) continue;
+                    recent[i] = recent[0];
+                    return recent[0] = hit;
+                }
+            }
+            // Never hold the cache lock during disk IO or deserialization.
+            var map = Parse(file.FullName, File.ReadAllBytes(file.FullName));
+            map.modified = ticks;
+            lock (recent)
+            {
+                recent[1] = recent[0];
+                recent[0] = map;
+            }
+            return map;
+        }
+
+        private static UnrealPackage Parse(string path, byte[] bytes)
+        {
+            var p = new UnrealPackage { Path = path, snapshot = bytes };
+            using (var reader = new BinaryReader(bytes == null ? (Stream)File.OpenRead(path) : new MemoryStream(bytes, false)))
             {
                 if (reader.ReadUInt32() != 0x9E2A83C1) throw new InvalidDataException("Invalid package tag");
                 p.Version = reader.ReadUInt16();
@@ -146,6 +187,14 @@ namespace Hp2.Packages
 
         public byte[] ReadPayload(PackageExport e)
         {
+            if (snapshot != null)
+            {
+                if (e.SerialOffset < 0 || e.SerialSize < 0 || e.SerialOffset > snapshot.Length - e.SerialSize)
+                    throw new EndOfStreamException();
+                var copy = new byte[e.SerialSize];
+                Buffer.BlockCopy(snapshot, e.SerialOffset, copy, 0, copy.Length);
+                return copy;
+            }
             using (var reader = new BinaryReader(File.OpenRead(Path)))
             {
                 reader.BaseStream.Position = e.SerialOffset;
@@ -156,4 +205,3 @@ namespace Hp2.Packages
         }
     }
 }
-

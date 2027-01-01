@@ -1,0 +1,48 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-001813\light-1230-001813-dark\player.log
+_EntryHallHub_GState020.int waiting at line 9, cues 
+Scene check Entryhall_hub #1 finish levelStart_EntryHallHub_GState020.int frame=96 time=3.97 state=GState020 playerCaptures=1
+Scene 02020GoToDADA.int waiting at line 18, cues 
+Mover Mover40 (Close_Ch1Bars) reached key 0 at (-35.76, -0.81, 15.44)
+Mover Mover41 (Close_Ch1Bars) reached key 0 at (-35.76, 0.81, 15.44)
+DRV CMD hallview -40 -7.15 3.25 -50 -10.2 3.25 46 pos=(-48.39, -0.37, 15.75)
+DRV CAM pos=(-40.00, -7.15, 3.25) target=(-50.00, -10.20, 3.25) fov=46
+Mover Mover61 (CloseDungeon) reached key 0 at (-27.64, -7.32, -29.67)
+Mover Mover62 (CloseDungeon) reached key 0 at (-27.64, -6.10, -29.67)
+DRV CMD waitr .5 pos=(-48.40, -0.37, 15.71)
+Mover Mover45 (Close_Ch2Bars) reached key 0 at (-71.53, 2.44, 24.79)
+Mover Mover46 (Close_Ch2Bars) reached key 0 at (-71.53, 4.06, 25.20)
+Mover Mover42 (Close_Ch4Bars) reached key 0 at (-71.53, 2.44, -59.74)
+Mover Mover44 (Close_Ch4Bars) reached key 0 at (-71.53, 4.06, -59.74)
+Scene 02020GoToDADA.int waiting at line 21, cues 
+Mover Mover38 (CloseDungeon) reached key 0 at (-29.26, -8.13, -30.07)
+Mover Mover39 (CloseDungeon) reached key 0 at (-26.01, -8.13, -29.26)
+DRV CMD shot classic pos=(-48.60, -0.42, 14.68)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-001813-dark\classic.png
+DRV CMD debug pos=(-48.60, -0.42, 14.65)
+DRV DEBUG toggled
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+DRV CMD waitr .25 pos=(-48.60, -0.42, 14.65)
+DRV CMD debuglight pos=(-48.60, -0.42, 14.65)
+Trial lighting 1 enabled=True
+HALL field (135, 71, 252) spacing=1.05 daylight probes=1726016
+HALL lighting view=BaseCam key=138 source=(-82.09, 11.38, 10.57, 58.00) color=RGBA(0.182, 0.237, 0.320, 0.320) HDR=True
+HALL lighting view=QA view camera key=-1 source=(0.00, 0.00, 0.00, 0.00) color=RGBA(0.000, 0.000, 0.000, 1.000) HDR=True
+DRV CMD debug pos=(-48.60, -0.42, 14.65)
+DRV DEBUG toggled
+DRV CMD waitr .5 pos=(-48.61, -0.42, 14.62)
+Scene 02020GoToDADA.int waiting at line 22, cues 
+DRV CMD shot trial pos=(-48.86, -0.47, 13.32)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-001813-dark\trial.png
+DRV CMD waitr .3 pos=(-48.86, -0.48, 13.29)
+Scene 02020GoToDADA.int waiting at line 24, cues HarryDone1
+DRV CMD stop pos=(-48.95, -0.50, 12.85)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-001813\light-1230-001813-dark
+classic 110.16098666666667
+trial 11.176133333333333

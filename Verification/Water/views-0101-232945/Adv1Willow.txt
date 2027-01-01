@@ -1,0 +1,47 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Water2\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\Water\views-0101-232945\views-0101-232945-Adv1Willow\config -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Water\views-0101-232945\views-0101-232945-Adv1Willow\player.log
+rch1 position=(32.39, -8.97, 287.77)
+SCENE FIRE FireHP2_bigtorch1 position=(32.37, -8.97, 281.25)
+SCENE FIRE FireHP2_bigtorch1 position=(48.67, -10.44, 284.50)
+SCENE FIRE FireHP2_bigtorch1 position=(23.66, -8.97, -48.24)
+SCENE FIRE FireHP2_bigtorch1 position=(23.90, -8.97, -29.65)
+SCENE FIRE FireHP2_bigtorch1 position=(34.23, -8.97, -21.40)
+LUMOSFIX BIND fixtures=47 missing=0 candle_template=none attached_emitters=50 fireplace_fx=FireHP2_bigtorch1
+DRV TRAVEL (6.65, -11.54, 23.93)
+Map loading screen hidden
+Loaded campaign slot 6: Adv1Willow.unr
+DRV CMD waitr 1 pos=(6.65, -11.54, 23.93)
+Scene check Adv1Willow #1 start 00020FlyingFordEnd.int frame=38 time=1.99 state=GState000 playerCaptures=0
+Level-start cutscene 00020FlyingFordEnd.int
+Played map sound CarIncomingSound (Anglia_incoming)
+Scene 00020FlyingFordEnd.int waiting at line 6, cues 
+Scene 00020FlyingFordEnd.int waiting at line 5, cues 
+Scene 00020FlyingFordEnd.int waiting at line 3, cues 
+Music playing sm_bur_playfulFail_01.ogg (loop=True, volume=0.53, isPlaying=True)
+DRV CMD hallview 35 -9 -45 40 -12.6 -49 60 pos=(6.65, -11.60, 23.93)
+DRV CAM pos=(35.00, -9.00, -45.00) target=(40.00, -12.60, -49.00) fov=60
+DRV CMD waitr .5 pos=(6.65, -11.60, 23.93)
+Scene 00020FlyingFordEnd.int waiting at line 8, cues 
+DRV CMD shot dragon pos=(6.65, -11.60, 23.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-views-0101-232945-Adv1Willow\dragon.png
+DRV CMD waitr .73 pos=(6.65, -11.60, 23.93)
+DRV CMD shot dragon2 pos=(6.65, -11.60, 23.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-views-0101-232945-Adv1Willow\dragon2.png
+DRV CMD waitr .3 pos=(6.65, -11.60, 23.93)
+Scene 00020FlyingFordEnd.int waiting at line 10, cues 
+DRV CMD hallview -71 -2 19 -66 -6 19 65 pos=(6.65, -11.60, 23.93)
+DRV CAM pos=(-71.00, -2.00, 19.00) target=(-66.00, -6.00, 19.00) fov=65
+DRV CMD waitr .5 pos=(6.65, -11.60, 23.93)
+DRV CMD shot twin pos=(6.65, -11.60, 23.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-views-0101-232945-Adv1Willow\twin.png
+DRV CMD waitr .73 pos=(6.65, -11.60, 23.93)
+DRV CMD shot twin2 pos=(6.65, -11.60, 23.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-views-0101-232945-Adv1Willow\twin2.png
+DRV CMD waitr .3 pos=(6.65, -11.60, 23.93)
+DRV CMD stop pos=(6.65, -11.60, 23.93)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\Water\views-0101-232945\views-0101-232945-Adv1Willow

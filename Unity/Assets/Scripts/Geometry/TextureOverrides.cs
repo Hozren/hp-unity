@@ -17,12 +17,14 @@ namespace Hp2.Geometry
     {
         private sealed class PackagePart
         {
+            internal bool Portraits;
             internal SurfaceTextures Decoder;
             internal Dictionary<string, int> Exports;
         }
 
         private static bool rootResolved;
         private static string root;
+        private static readonly HashSet<string> PortraitPackages = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private static readonly Dictionary<string, List<PackagePart>> Packages =
             new Dictionary<string, List<PackagePart>>(StringComparer.OrdinalIgnoreCase);
 
@@ -32,6 +34,21 @@ namespace Hp2.Geometry
             root = Path.Combine(gameDataFolder, "TexturesHD");
             rootResolved = true;
             Packages.Clear();
+            PortraitPackages.Clear();
+            const string suffix = ".partPortraits.utx";
+            if (Directory.Exists(root))
+                foreach (string path in Directory.GetFiles(root, "*" + suffix))
+                {
+                    string name = Path.GetFileName(path);
+                    PortraitPackages.Add(name.Substring(0, name.Length - suffix.Length));
+                }
+        }
+
+        internal static bool IsPainting(string package, string path)
+        {
+            if (!PortraitPackages.Contains(package) || !Enabled()) return false;
+            var parts = Parts(package);
+            return parts.Count > 0 && parts[0].Portraits && parts[0].Exports.ContainsKey(path);
         }
 
         public static bool TryLoad(string package, string textureName, bool masked, out Texture2D texture)
@@ -94,7 +111,13 @@ namespace Hp2.Geometry
             if (Packages.TryGetValue(package, out var parts)) return parts;
             parts = new List<PackagePart>();
             if (!Directory.Exists(root)) return parts;
-            foreach (string path in Directory.GetFiles(root, "*.utx"))
+            // Curated paintings supersede the generic HD export of the same name.
+            var paths = Directory.GetFiles(root, "*.utx");
+            string portraits = package + ".partPortraits.utx";
+            int preferred = Array.FindIndex(paths, path =>
+                Path.GetFileName(path).Equals(portraits, StringComparison.OrdinalIgnoreCase));
+            if (preferred > 0) (paths[0], paths[preferred]) = (paths[preferred], paths[0]);
+            foreach (string path in paths)
             {
                 string stem = Path.GetFileNameWithoutExtension(path);
                 if (!stem.Equals(package, StringComparison.OrdinalIgnoreCase) &&
@@ -110,6 +133,7 @@ namespace Hp2.Geometry
                     }
                     parts.Add(new PackagePart
                     {
+                        Portraits = Path.GetFileName(path).Equals(portraits, StringComparison.OrdinalIgnoreCase),
                         Decoder = new SurfaceTextures(unreal),
                         Exports = exports
                     });

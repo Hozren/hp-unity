@@ -1,0 +1,27 @@
+test_greenhouse (__main__.Gnomes.test_greenhouse) ... D:\repos\hp_claude\hp2_campaign\Verification\Routes\gnome-20261230-135158-Adv4Greenhouse-test_greenhouse
+FAIL
+test_grounds (__main__.Gnomes.test_grounds) ... D:\repos\hp_claude\hp2_campaign\Verification\Routes\gnome-20261230-135158-Grounds_hub-test_grounds
+ok
+test_forest (__main__.Gnomes.test_forest) ... D:\repos\hp_claude\hp2_campaign\Verification\Routes\gnome-20261230-135158-Adv8Forest-test_forest
+ok
+test_goyle (__main__.Gnomes.test_goyle) ... D:\repos\hp_claude\hp2_campaign\Verification\Routes\gnome-20261230-135158-Adv6Goyle-test_goyle
+ok
+test_diffindo (__main__.Gnomes.test_diffindo) ... D:\repos\hp_claude\hp2_campaign\Verification\Routes\gnome-20261230-135158-Ch3Diffindo-test_diffindo
+ok
+
+======================================================================
+FAIL: test_greenhouse (__main__.Gnomes.test_greenhouse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\GnomeRoutes\test_gnomes.py", line 68, in test_greenhouse
+    def test_greenhouse(self): self.forage('Adv4Greenhouse')
+                               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\repos\hp_claude\hp2_campaign\tests\GnomeRoutes\test_gnomes.py", line 61, in forage
+    self.assertTrue(meals, out)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: [] is not true : D:\repos\hp_claude\hp2_campaign\Verification\Routes\gnome-20261230-135158-Adv4Greenhouse-test_greenhouse
+
+----------------------------------------------------------------------
+Ran 5 tests in 74.974s
+
+FAILED (failures=1)

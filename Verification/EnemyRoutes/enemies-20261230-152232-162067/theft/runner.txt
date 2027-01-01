@@ -1,0 +1,47 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-152232-162067-theft\player.log
+u/HP2BeanCounter 256x256
+UIHD HP2_Menu/HP2StarCounter 256x256
+MECH CMD nearactor GNOME4 0 .4 1 pos=(-0.71, -18.42, 108.72)
+MECH LOOKAT (-58.90, 0.46, 91.75) yaw=-106.3 pitch=16.1
+Dropped item dropped_590847a6f2434e2fb30429d0532f2ed4 (Jellybean) requested=(-58.527, 2.916, 92.505) placed=(-58.527, 2.916, 92.505)
+Gnome stole 1 beans, left=9
+MECH CMD shot before pos=(-58.53, 1.09, 92.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ym79r_ew\before.png
+MECH CMD wait 1.6 pos=(-58.53, 1.09, 92.50)
+MECH WAIT health=100 pos=(-58.53, 1.09, 92.50)
+Collected Ch1Rictusempra/dropped_590847a6f2434e2fb30429d0532f2ed4, beans=10
+MOVER VOICE Mover56 cue=Ch2Skurge.wood_bar_slides_open loop=False authored=1.99219 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover56 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_open played=True gain=1.9922 pitch=1.0000 radius=32.5120 time=4.3815
+MOVER VOICE Mover73 cue=Ch2Skurge.wood_bar_slides_open loop=False authored=1.99219 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover73 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_open played=True gain=1.9922 pitch=1.0000 radius=32.5120 time=4.3815
+MECH CMD beans pos=(-58.53, 1.09, 92.50)
+MECH BEANS 10
+MECH CMD shot after pos=(-58.53, 1.09, 92.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-ym79r_ew\after.png
+MECH CMD wait .25 pos=(-58.53, 1.09, 92.50)
+MECH CMD stop pos=(-58.53, 1.09, 92.50)
+Dropped item dropped_eb90334d122a452dae6bda8720979329 (Jellybean) requested=(-58.527, 2.916, 92.505) placed=(-58.527, 2.916, 92.505)
+Dropped item dropped_1c1478e7d9ac4e30b45dc5070522ff64 (Jellybean) requested=(-58.527, 2.916, 92.505) placed=(-58.527, 2.916, 92.505)
+Dropped item dropped_8139c7856c5542279f68d35e0f8e357a (Jellybean) requested=(-58.527, 2.916, 92.505) placed=(-58.527, 2.916, 92.505)
+Dropped item dropped_6d949e69f45843e5bd246fb3b1863445 (Jellybean) requested=(-58.527, 2.916, 92.505) placed=(-58.527, 2.916, 92.505)
+Dropped item dropped_c6157cb4ddc84e5f92996932593809dd (Jellybean) requested=(-58.527, 2.916, 92.505) placed=(-58.527, 2.916, 92.505)
+Gnome stole 5 beans, left=5
+Snail orangesnail1 trail disabled; cause=disabled cleared=7
+Snail orangesnail2 trail disabled; cause=disabled cleared=3
+Snail orangesnail0 trail disabled; cause=disabled cleared=7
+Snail orangesnail3 trail disabled; cause=disabled cleared=6
+Snail orangesnail5 trail disabled; cause=disabled cleared=7
+Snail orangesnail7 trail disabled; cause=disabled cleared=7
+Snail orangesnail8 trail disabled; cause=disabled cleared=7
+Snail orangesnail6 trail disabled; cause=disabled cleared=8
+Snail orangesnail9 trail disabled; cause=disabled cleared=1
+Snail orangesnail10 trail disabled; cause=disabled cleared=7
+Snail orangesnail11 trail disabled; cause=disabled cleared=7
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-152232-162067-theft

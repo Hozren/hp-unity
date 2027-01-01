@@ -103,6 +103,9 @@ namespace Hp2.Cutscenes
                 instruction = instruction.Trim();
                 if (instruction.Length > 0)
                 {
+                    // Adv12Chamber captures SortingHat, then separates the name on release.
+                    if (instruction.Equals("release sorting hat", StringComparison.OrdinalIgnoreCase))
+                        instruction = "Release SortingHat";
                     string[] args = instruction.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
                     switch (args[0].ToLowerInvariant())
                     {

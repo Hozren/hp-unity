@@ -1,0 +1,54 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow --studio-lighting -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\studio-20261231-183214-752610-walk\player.log
+.5 -1 -24 pos=(-35.36, -0.95, -20.00)
+MECH LOOKAT (-35.50, -1.00, -24.00) yaw=-178.0 pitch=-19.9
+MECH CMD wait .5 pos=(-35.36, -0.95, -20.00)
+MECH WAIT health=100 pos=(-35.36, -0.95, -20.00)
+Dropped item dropped_a3d278dfabce4e78b995c099784af0d3 (Jellybean) requested=(29.371, 1.778, -93.290) placed=(29.371, 1.778, -93.290)
+Gnome ate GNOME1 Horklumps0 beans=1 pos=(29.371, 0.508, -93.290)
+Gnome collected bean, held=1
+Gnome collected bean, held=2
+Dropped item dropped_7b720aa990314f4884b22f27f6a5d936 (Jellybean) requested=(29.316, 1.778, -25.508) placed=(29.316, 1.778, -25.508)
+Gnome ate GNOME0 Horklumps7 beans=1 pos=(29.316, 0.508, -25.508)
+MECH CMD shot idle pos=(-35.36, -0.95, -20.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-aakpd5d_\idle.png
+MECH CMD move 0 1 .8 pos=(-35.36, -0.95, -20.00)
+MECH MOVE start pos=(-35.364, -0.945, -20.000) axes=(0.00, 1.00)
+Gnome eating GNOME0 Horklumps9 clip=eatloop pos=(28.394, 0.508, -26.558)
+MOUNT begin clip=climb96start height=2.249 start=(-35.410, -0.776, -21.341) dest=(-35.410, 1.524, -22.174)
+Gnome collected bean, held=3
+Gnome collected bean, held=4
+MECH MOVE end pos=(-35.410, 0.220, -21.341)
+MECH CMD shot climb pos=(-35.41, 0.22, -21.34)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-aakpd5d_\climb.png
+MECH CMD wait .75 pos=(-35.41, 0.22, -21.34)
+Dropped item dropped_a2949ea419854087845ec0a371e32ed6 (Jellybean) requested=(28.394, 1.778, -26.558) placed=(28.394, 1.778, -26.558)
+Gnome ate GNOME0 Horklumps9 beans=1 pos=(28.394, 0.508, -26.558)
+Gnome eating GNOME0 Horklumps8 clip=eatloop pos=(28.872, 0.508, -27.152)
+MECH WAIT health=100 pos=(-35.41, 1.52, -21.44)
+MECH CMD shot rise pos=(-35.41, 1.52, -21.59)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-aakpd5d_\rise.png
+MECH CMD wait 1.75 pos=(-35.41, 1.52, -21.59)
+Dropped item dropped_288b28e4e4164da5a0076feafb160a0f (Jellybean) requested=(28.872, 1.778, -27.152) placed=(28.872, 1.778, -27.152)
+Dropped item dropped_31d8a4f764634858829bbdd6e8f51f95 (Jellybean) requested=(28.872, 1.778, -27.152) placed=(28.872, 1.778, -27.152)
+Gnome ate GNOME0 Horklumps8 beans=2 pos=(28.872, 0.508, -27.152)
+Gnome collected bean, held=1
+Gnome collected bean, held=2
+MECH CMD shot landed pos=(-35.41, 1.49, -22.17)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-aakpd5d_\landed.png
+MECH CMD lookat -35.41 1.95 -17 pos=(-35.41, 1.49, -22.17)
+MECH LOOKAT (-35.41, 1.95, -17.00) yaw=0.0 pitch=-10.3
+MECH CMD wait .35 pos=(-35.41, 1.49, -22.17)
+MECH WAIT health=100 pos=(-35.41, 1.49, -22.17)
+Gnome collected bean, held=3
+MECH CMD shot face pos=(-35.41, 1.49, -22.17)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-aakpd5d_\face.png
+MECH CMD wait .25 pos=(-35.41, 1.49, -22.17)
+MECH CMD stop pos=(-35.41, 1.49, -22.17)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\studio-20261231-183214-752610-walk

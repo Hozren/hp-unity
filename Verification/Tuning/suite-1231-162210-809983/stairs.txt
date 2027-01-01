@@ -1,0 +1,44 @@
+test_grand (__main__.Performance.test_grand) ... D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-162210
+
+  test_grand (__main__.Performance.test_grand) (view=3) ... FAIL
+  test_grand (__main__.Performance.test_grand) (view=5) ... FAIL
+  test_grand (__main__.Performance.test_grand) (view=6) ... FAIL
+
+======================================================================
+FAIL: test_grand (__main__.Performance.test_grand) (view=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\LightingTrial\test_performance.py", line 70, in measure
+    self.assertLessEqual(times[math.ceil(.95*len(rows))-1],16.7)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 18.363 not less than or equal to 16.7
+
+======================================================================
+FAIL: test_grand (__main__.Performance.test_grand) (view=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\LightingTrial\test_performance.py", line 70, in measure
+    self.assertLessEqual(times[math.ceil(.95*len(rows))-1],16.7)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 18.6121 not less than or equal to 16.7
+
+======================================================================
+FAIL: test_grand (__main__.Performance.test_grand) (view=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\LightingTrial\test_performance.py", line 70, in measure
+    self.assertLessEqual(times[math.ceil(.95*len(rows))-1],16.7)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 18.0956 not less than or equal to 16.7
+
+----------------------------------------------------------------------
+Ran 1 test in 74.522s
+
+FAILED (failures=3)
+['sync', 233, 58.2, 16.93, 18.6, 22.62, 6.38, 109, 2016]
+['off', 379, 94.7, 10.51, 11.33, 12.04, 0.0, 0, 0]
+['low', 238, 59.4, 16.64, 18.72, 20.05, 6.22, 110, 2011]
+['medium', 236, 58.8, 16.89, 18.36, 19.44, 6.22, 111, 2002]
+['high', 238, 59.5, 16.69, 18.16, 19.17, 6.2, 110, 2010]
+['climb', 1146, 57.3, 17.19, 18.61, 19.56, 6.17, 107, 1988]
+['medium', 238, 59.4, 16.67, 18.1, 19.75, 6.14, 111, 2008]

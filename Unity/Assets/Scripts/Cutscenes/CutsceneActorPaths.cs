@@ -49,9 +49,11 @@ namespace Hp2.Cutscenes
             float seconds = 0f;
             bool easeTo = false;
             bool easeBetween = true;
+            bool fixedOffset = false;
             Vector3 offset = Vector3.zero;
             for (int i = 3; i < args.Length; i++)
             {
+                if (args[i].Equals("fixed", StringComparison.OrdinalIgnoreCase)) { fixedOffset = true; continue; }
                 if (args[i].Equals("easeto", StringComparison.OrdinalIgnoreCase)) { easeTo = true; easeBetween = false; }
                 else if (args[i].Equals("easebetween", StringComparison.OrdinalIgnoreCase)) { easeBetween = true; easeTo = false; }
                 else if (args[i].Equals("linear", StringComparison.OrdinalIgnoreCase) ||
@@ -75,7 +77,7 @@ namespace Hp2.Cutscenes
             Stop(actor);
             id = ++nextId;
             active.Add(new Motion { Id = id, ActorName = args[0], Actor = actor, From = actor.position,
-                To = destination + rotation * offset, Seconds = seconds, Started = currentTime,
+                To = destination + (fixedOffset ? offset : rotation * offset), Seconds = seconds, Started = currentTime,
                 EaseTo = easeTo, EaseBetween = easeBetween });
             return true;
         }

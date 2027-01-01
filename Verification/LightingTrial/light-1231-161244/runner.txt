@@ -1,0 +1,47 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-161244\config --studio-lighting -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-161244\light-1231-161244-studio\player.log
+pos=(-19.00, -7.04, -13.00)
+DRV CAM pos=(-19.00, -6.45, -10.40) target=(-19.00, -7.00, -13.00) fov=46
+DRV CMD waitr .35 pos=(-19.00, -7.04, -13.00)
+DRV CMD shot north pos=(-19.00, -7.04, -13.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-161244-studio\north.png
+DRV CMD hallcheck 1 pos=(-19.00, -7.04, -13.00)
+DRV CMD waitr .2 pos=(-19.00, -7.04, -13.00)
+DRV CMD shot northGloss pos=(-19.00, -7.04, -13.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-161244-studio\northGloss.png
+DRV CMD hallcheck 9 pos=(-19.00, -7.04, -13.00)
+DRV CMD waitr .2 pos=(-19.00, -7.04, -13.00)
+DRV CMD shot northReflection pos=(-19.00, -7.04, -13.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-161244-studio\northReflection.png
+DRV CMD hallcheck 0 pos=(-19.00, -7.04, -13.00)
+DRV CMD hallview -19 -6.45 -15.6 -19 -7.0 -13 46 pos=(-19.00, -7.04, -13.00)
+DRV CAM pos=(-19.00, -6.45, -15.60) target=(-19.00, -7.00, -13.00) fov=46
+DRV CMD waitr .35 pos=(-19.00, -7.04, -13.00)
+DRV CMD shot south pos=(-19.00, -7.04, -13.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-161244-studio\south.png
+DRV CMD hallcheck 1 pos=(-19.00, -7.04, -13.00)
+DRV CMD waitr .2 pos=(-19.00, -7.04, -13.00)
+DRV CMD shot southGloss pos=(-19.00, -7.04, -13.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-161244-studio\southGloss.png
+DRV CMD hallcheck 9 pos=(-19.00, -7.04, -13.00)
+DRV CMD waitr .2 pos=(-19.00, -7.04, -13.00)
+DRV CMD shot southReflection pos=(-19.00, -7.04, -13.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-161244-studio\southReflection.png
+DRV CMD hallcheck 0 pos=(-19.00, -7.04, -13.00)
+DRV CMD tp -23 -6.6 -16 pos=(-19.00, -7.04, -13.00)
+DRV CMD waitr .6 pos=(-23.00, -6.60, -16.00)
+DRV CMD shot empty pos=(-23.00, -7.04, -16.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-161244-studio\empty.png
+DRV CMD hallcheck 9 pos=(-23.00, -7.04, -16.00)
+DRV CMD waitr .25 pos=(-23.00, -7.04, -16.00)
+DRV CMD shot emptyReflection pos=(-23.00, -7.04, -16.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-161244-studio\emptyReflection.png
+DRV CMD waitr .25 pos=(-23.00, -7.04, -16.00)
+DRV CMD stop pos=(-23.00, -7.04, -16.00)
+HALL shafts restored=8
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-161244\light-1231-161244-studio

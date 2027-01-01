@@ -1,0 +1,51 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104827\Ch1Rictusempra-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104827\light-1230-104827-Ch1Rictusempra\player.log
+2.79302 daylight probes=26647 bakeMs=81
+HALL flames revision=0 updateMs=7
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL shafts active=0
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+HALL transport surfaces=16258 probes=96518 graphMs=51
+HALL lighting view=BaseCam visibleProbes=23225 HDR=True
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=23225 HDR=True
+DRV CMD waitr .25 pos=(-0.72, -18.13, 118.23)
+DRV CMD shot checked pos=(-0.72, -18.13, 118.23)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104827-Ch1Rictusempra\checked.png
+DRV CMD debug pos=(-0.72, -18.13, 118.23)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-0.72, -18.13, 118.20)
+DRV CMD shot trial pos=(-0.72, -18.15, 117.66)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104827-Ch1Rictusempra\trial.png
+DRV CMD debug pos=(-0.72, -18.15, 117.62)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-0.72, -18.15, 117.62)
+DRV CMD debuglight pos=(-0.72, -18.15, 117.62)
+Trial lighting 1 enabled=False
+HALL shafts restored=0
+DRV CMD debug pos=(-0.72, -18.15, 117.62)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-0.72, -18.15, 117.59)
+DRV CMD shot restored pos=(-0.72, -18.16, 117.05)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104827-Ch1Rictusempra\restored.png
+DRV CMD waitr .4 pos=(-0.72, -18.16, 117.01)
+Scene Ch1RictuIntro.int waiting at line 13, cues FirstTimeThread
+DRV CMD stop pos=(-0.72, -18.19, 116.17)
+Snail orangesnail1 trail disabled; cause=disabled cleared=6
+Snail orangesnail2 trail disabled; cause=disabled cleared=3
+Snail orangesnail0 trail disabled; cause=disabled cleared=6
+Snail orangesnail3 trail disabled; cause=disabled cleared=6
+Snail orangesnail5 trail disabled; cause=disabled cleared=6
+Snail orangesnail7 trail disabled; cause=disabled cleared=6
+Snail orangesnail8 trail disabled; cause=disabled cleared=6
+Snail orangesnail6 trail disabled; cause=disabled cleared=6
+Snail orangesnail9 trail disabled; cause=disabled cleared=1
+Snail orangesnail10 trail disabled; cause=disabled cleared=6
+Snail orangesnail11 trail disabled; cause=disabled cleared=6
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104827\light-1230-104827-Ch1Rictusempra

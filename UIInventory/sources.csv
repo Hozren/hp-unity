@@ -1,0 +1,31 @@
+file,role,screen_ids,note
+Unity/Assets/Scripts/Player/CampaignFrontEnd.cs,"9 страниц FrontEnd, фон, фокус, уведомления",FE-MAIN FE-NEW FE-LOAD FE-OVERWRITE FE-OPTIONS FE-VIDEO FE-CONFIRMVIDEO FE-SOUND FE-CONTROLS FE-QUIT FE-CHROME,IMGUI; IMGUI-навигация и отрисовка.
+Unity/Assets/Scripts/Player/CampaignPauseMenu.cs,"Пауза, её подстраницы, модальное окно выхода, курсор",PAUSE-MAIN PAUSE-HOUSES PAUSE-FOLIO PAUSE-QUIT PAUSE-CHALLENGES PAUSE-DUEL PAUSE-QUIDDITCH PAUSE-MAP PAUSE-CHROME HUD-CURSOR,IMGUI; также вызывает FrontEnd в режиме настроек.
+Unity/Assets/Scripts/Player/WizardCardFolio.cs,Фолиант карточек,PAUSE-FOLIO,IMGUI; данные каталога из hgame.u и HPMenu.rus.
+Unity/Assets/Scripts/Player/CampaignDebugPanel.cs,F1-панель разработчика,DBG-CHROME DBG-LEVEL DBG-HARRY DBG-SPELLS DBG-PROGRESS,IMGUI + GUILayout.
+Unity/Assets/Scripts/Player/CampaignPlayer.cs,"Владелец UI, сообщение WebGL, обработка F1",SYSTEM-MESSAGE DBG-CHROME,OnGUI рисует только debugPanel либо frontEnd.Draw; отдельная надпись — для WebGL.
+Unity/Assets/Scripts/Player/MagicFocus.cs,Фиолетовое свечение фокуса и наведения,FE-CHROME PAUSE-CHROME,"IMGUI; общий помощник MagicFocus для FrontEnd, паузы и F1-панели: ореол по альфа-силуэту иконки слоем под ней, скруглённое внешнее свечение кнопок, мерцающие искры. Наведение мышью и клавиатурный фокус используют один и тот же путь; в F1-панели свечение даёт наведение на кнопки, вкладки и флажки."
+Unity/Assets/Scripts/Player/MapLoadingScreen.cs,Экран загрузки,LOADING,"IMGUI; картинка/видео, подпись, прогресс."
+Unity/Assets/Scripts/Player/CampaignSaveNotice.cs,Плашка сохранения,SAVE-NOTICE,"IMGUI; 1 с, блокирует ввод."
+Unity/Assets/Scripts/Preview/PlayerHealthDisplay.cs,Здоровье Гарри,HUD-HEALTH,IMGUI; 1–6 молний.
+Unity/Assets/Scripts/Preview/PickupBanner.cs,Плашки подбора и их геометрия,HUD-PICKUP HUD-CHALLENGE,OnGUI для плашек; DrawStatus также использует счётчик звёзд испытания.
+Unity/Assets/Scripts/Preview/MixingCauldrons.cs,Счётчики ингредиентов при варке,HUD-BREW,IMGUI.
+Unity/Assets/Scripts/Preview/VendorInteractions.cs,Окно предложения торговца,HUD-VENDOR,IMGUI; две кнопки и цена.
+Unity/Assets/Scripts/Spells/DuelHud.cs,Дуэльный HUD,HUD-DUEL,"IMGUI; три иконки заклинаний, портрет и полоса врага."
+Unity/Assets/Scripts/Spells/BossHealthDisplay.cs,Общая отрисовка здоровья босса,HUD-BOSS,IMGUI; вызывается тремя encounter-классами.
+Unity/Assets/Scripts/Spells/AragogEncounter.cs,Полоса Арагога,HUD-BOSS,OnGUI вызывает BossHealthDisplay.Draw.
+Unity/Assets/Scripts/Spells/BasiliskEncounter.cs,Полоса Василиска,HUD-BOSS,OnGUI вызывает BossHealthDisplay.Draw.
+Unity/Assets/Scripts/Spells/PeevesEncounter.cs,Полоса Пивза (не в режиме annoyance),HUD-BOSS,OnGUI вызывает BossHealthDisplay.Draw.
+Unity/Assets/Scripts/Cutscenes/CutsceneChallenge.cs,"Счёт, звёзды и итоги испытания",HUD-CHALLENGE,DrawChallenge вызывается из CutsceneDirector.OnGUI.
+Unity/Assets/Scripts/Cutscenes/SnitchLesson.cs,"Квиддич: счёт, соперник, прогресс ловца",HUD-QUIDDITCH,OnGUI.
+Unity/Assets/Scripts/Cutscenes/SnitchLeague.cs,Счёт лиги квиддича,HUD-QUIDDITCH,DrawLeagueScore вызывается из SnitchLesson.OnGUI.
+Unity/Assets/Scripts/Spells/SpellLesson.cs,Анонс раунда урока,HUD-SPELL-LESSON,IMGUI; одна надпись.
+Unity/Assets/Scripts/Cutscenes/BeanRoomTimer.cs,Таймер комнаты с бобами,HUD-BEAN-TIMER,IMGUI.
+Unity/Assets/Scripts/Spells/SpellInteraction.cs,Прицел и вызов fallback-глифа,HUD-RETICLE HUD-GLYPH,IMGUI.
+Unity/Assets/Scripts/Spells/SpellVisuals.cs,Отрисовка fallback-глифа,HUD-GLYPH,DrawFallbackGlyph использует GUI.DrawTexture.
+Unity/Assets/Scripts/Cutscenes/CutsceneDirector.cs,"Поля ролика, сообщение, вызовы субтитров и счёта",CUTSCENE CUTSCENE-MESSAGE HUD-CHALLENGE,OnGUI.
+Unity/Assets/Scripts/Dialogue/DialoguePlayback.cs,Игровые субтитры и текст в полосах ролика,HUD-SUBTITLE CUTSCENE,OnGUI и DrawCutsceneText.
+Unity/Assets/Scripts/Cutscenes/CutsceneFastForward.cs,Экран пропуска ролика,CUTSCENE-SKIP,OnGUI-метод DrawFastForward.
+Unity/Assets/Scripts/Cutscenes/CutsceneCredits.cs,Титры,CREDITS,DrawCredits вызывается из CutsceneDirector.OnGUI.
+Unity/Assets/Scripts/Cutscenes/CutsceneCamera.cs,Fade/glow камеры,OVERLAY-FADE,IMGUI-заливки.
+Unity/Assets/Scripts/Spells/EctoplasmTargets.cs,Вспышка урона эктоплазмой,OVERLAY-ECTO,IMGUI-заливка.

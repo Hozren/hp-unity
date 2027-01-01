@@ -69,6 +69,10 @@ namespace Hp2.Preview
                     effects.spawns.Add(spec.Tag, group = new List<ActorProperties>());
                 group.Add(spec);
             }
+            if (map.Path.EndsWith("Adv1Willow.unr",StringComparison.OrdinalIgnoreCase))
+                WaterSpray.Install(parent,effects.placed);
+            else if(map.Path.EndsWith("Adv8Forest.unr",StringComparison.OrdinalIgnoreCase))
+                WaterSpray.InstallMist(parent);
             return effects;
         }
 

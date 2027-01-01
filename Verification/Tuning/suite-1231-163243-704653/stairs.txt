@@ -1,0 +1,34 @@
+test_grand (__main__.Performance.test_grand) ... D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-163243
+
+  test_grand (__main__.Performance.test_grand) (view=3) ... FAIL
+  test_grand (__main__.Performance.test_grand) (view=6) ... FAIL
+
+======================================================================
+FAIL: test_grand (__main__.Performance.test_grand) (view=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\LightingTrial\test_performance.py", line 70, in measure
+    self.assertLessEqual(times[math.ceil(.95*len(rows))-1],16.7)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 19.1982 not less than or equal to 16.7
+
+======================================================================
+FAIL: test_grand (__main__.Performance.test_grand) (view=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\LightingTrial\test_performance.py", line 70, in measure
+    self.assertLessEqual(times[math.ceil(.95*len(rows))-1],16.7)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 17.4174 not less than or equal to 16.7
+
+----------------------------------------------------------------------
+Ran 1 test in 75.117s
+
+FAILED (failures=2)
+['sync', 241, 60.0, 16.66, 16.92, 18.21, 4.34, 83, 339]
+['off', 399, 99.5, 9.73, 11.84, 12.94, 0.0, 0, 0]
+['low', 261, 65.0, 15.35, 16.88, 17.49, 4.58, 83, 335]
+['medium', 261, 65.2, 14.7, 19.2, 33.23, 4.48, 84, 336]
+['high', 296, 73.8, 13.37, 15.11, 16.72, 4.09, 83, 334]
+['climb', 1411, 70.5, 14.05, 15.53, 16.87, 3.83, 81, 320]
+['medium', 268, 66.8, 14.64, 17.42, 18.26, 4.18, 62, 258]

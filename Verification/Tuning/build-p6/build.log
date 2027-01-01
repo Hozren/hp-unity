@@ -1,0 +1,1108 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.0/respin/6000.0.73f1-3ad55a55f786' branch; Version is '6000.0.73f1 (a166abc3bf0e) revision 10577579'; Using compiler version '193933523'; Build Type 'Release'
+[Licensing::IpcConnector] Channel LicenseClient-Hozren doesn't exist
+OS: 'Windows 11  (10.0.26300) Professional' Language: 'en' Physical Memory: 31891 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-31T15:08:27Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 2256)
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+D:/repos/hp_claude/hp2_campaign/Unity
+-executeMethod
+Hp2.Player.Editor.CampaignBuild.Windows
+-logFile
+D:/repos/hp_claude/hp2_campaign/Verification/Tuning/build-p6/build.log
+Successfully changed project path to: D:/repos/hp_claude/hp2_campaign/Unity
+D:/repos/hp_claude/hp2_campaign/Unity
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [15872]  Target information:
+
+Player connection [15872]  * "[IP] 192.168.56.1 [Port] 55504 [Flags] 2 [Guid] 3857424348 [EditorId] 3857424348 [Version] 1048832 [Id] WindowsEditor(7,HOZREN-DESKTOP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [15872]  * "[IP] 192.168.0.28 [Port] 55504 [Flags] 2 [Guid] 3857424348 [EditorId] 3857424348 [Version] 1048832 [Id] WindowsEditor(7,HOZREN-DESKTOP) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [15872] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [15872] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Hozren" at "2026-12-31T15:08:27.9359897Z"
+[Package Manager] Connected to IPC stream "Upm-15688" after 0.2 seconds.
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Artifact Garbage Collection - Removed 5 unused hashed content filesRefreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.0.73f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Unity/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.0.73f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.0.73f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.0.73f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56688
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.17.4+4293ba1
+  Session Id:              693c2a7ce482464291c0c32860775c0b
+  Correlation Id:          d38c4088b31c35bd4abe024dae1968ff
+  External correlation Id: 1674993848475302870
+  Machine Id:              DOhNogzFuvWnVEEXoDnnydosdL4=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Hozren" (connect: 0.16s, validation: 0.03s, handshake: 0.61s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Hozren-notifications" at "2026-12-31T15:08:28.5811803Z"
+[Licensing::Module] Connected to LicensingClient (PId: 2256, launch time: 0.00, total connection time: 0.81s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-XNC7-RUNR-EYEA-SZPD-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 6872834479178-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.01
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-XNC7-RUNR-EYEA-SZPD-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 6872834479178-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Module] Licensing Background thread has ended after 0.83s
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.0.73f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.0.73f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.002902 seconds.
+- Loaded All Assemblies, in  0.236 seconds
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.187 seconds
+Domain Reload Profiling: 422ms
+	BeginReloadAssembly (81ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (23ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (31ms)
+	LoadAllAssembliesAndSetupDomain (93ms)
+		LoadAssemblies (79ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (91ms)
+			TypeCache.Refresh (90ms)
+				TypeCache.ScanAssembly (82ms)
+			BuildScriptInfoCaches (0ms)
+			ResolveRequiredComponents (0ms)
+	FinalizeReload (187ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (165ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (13ms)
+			SetLoadedEditorAssemblies (3ms)
+			BeforeProcessingInitializeOnLoad (33ms)
+			ProcessInitializeOnLoadAttributes (83ms)
+			ProcessInitializeOnLoadMethodAttributes (32ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-XNC7-RUNR-EYEA-SZPD-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 6872834479178-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 12 packages:
+  Built-in packages:
+    com.unity.modules.ai@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.screencapture@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.audio@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.imgui@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.particlesystem@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.video@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.ui@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.unitywebrequest)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.00 seconds
+[Package Manager] Done resolving packages in 53.39 seconds
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Lock file was modified
+[Package Manager] Registered 14 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.burst@1.8.26 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.burst@21aa83e7fd8f)
+    com.unity.mathematics@1.3.2 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.mathematics@8017b507cc74)
+  Built-in packages:
+    com.unity.modules.ai@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.screencapture@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.audio@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.imgui@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.particlesystem@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.video@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.ui@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\repos\hp_claude\hp2_campaign\Unity\Library\PackageCache\com.unity.modules.unitywebrequest)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.00 seconds
+[API Updater] Processing imported assemblies took 33 ms (0/0 assembly(ies)).
+Assembly Updater Post Process Assets time: 0.035156s
+[ScriptCompilation] Requested script compilation because: Assembly Definition File(s) changed
+[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+DisplayProgressbar: Compiling Scripts
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\Tools\netcorerun\netcorerun.exe "C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aE.dag.json" "Library/Bee/1900b0aE-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+ExitCode: 4 Duration: 1s148ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aE-inputdata.json
+*** Tundra requires additional run (1.13 seconds), 1 items updated, 135 evaluated
+ExitCode: 0 Duration: 0s178ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+ExitCode: 0 Duration: 4s616ms
+Finished compiling graph: 209 nodes, 1374 flattened edges (1284 ToBuild, 14 ToUse), maximum node priority 62
+[ 11/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.UnityAdditionalFile.txt
+[ 17/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.rsp2
+[ 89/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.UnityAdditionalFile.txt
+[117/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.rsp2
+[129/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.dll.mvfrm.rsp
+[135/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.dll.mvfrm.rsp
+[136/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.rsp
+[137/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.rsp
+[138/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.Editor.rsp2
+[139/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.CodeGen.UnityAdditionalFile.txt
+[140/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.Editor.rsp2
+[141/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.CodeGen.rsp2
+[142/206    0s] WriteResponseFile Library/Bee/artifacts/rsp/10678863128556690338.rsp
+[143/206    0s] WriteResponseFile Library/Bee/artifacts/rsp/4747638433968585886.rsp
+[144/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.Editor.UnityAdditionalFile.txt
+[145/206    0s] WriteResponseFile Library/Bee/artifacts/rsp/12248871281822510316.rsp
+[146/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.Editor.UnityAdditionalFile.txt
+[147/206    0s] WriteResponseFile Library/Bee/artifacts/rsp/5916180605834378387.rsp
+[148/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.Editor.dll.mvfrm.rsp
+[149/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll.mvfrm.rsp
+[150/206    0s] WriteResponseFile Library/Bee/artifacts/rsp/2781082588993088484.rsp
+[151/206    0s] WriteResponseFile Library/Bee/artifacts/rsp/14814235663552238418.rsp
+[152/206    0s] WriteResponseFile Library/Bee/artifacts/rsp/1418726328684876121.rsp
+[153/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.Editor.rsp
+[154/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.Editor.dll.mvfrm.rsp
+[155/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.CodeGen.dll.mvfrm.rsp
+[156/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.Editor.rsp
+[157/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.CodeGen.rsp
+[158/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.rsp
+[159/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll.mvfrm.rsp
+[160/206    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.rsp
+[161/206    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.dll.mvfrm
+[162/206    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Burst.Unsafe.dll_1E46FCC38D89E5E5.mvfrm
+[163/206    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.CompilationPipeline.Common.dll_C77239B427E5007E.mvfrm
+[164/206    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Burst.Cecil.Rocks.dll_C2498B1D9350086E.mvfrm
+[165/206    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Burst.Cecil.Mdb.dll_C8550FD1D43D890B.mvfrm
+[166/206    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Burst.Cecil.Pdb.dll_DFA7884152F28A8E.mvfrm
+[167/206    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Burst.Cecil.dll_B34ADC19E9EB224E.mvfrm
+[168/206    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.dll.mvfrm
+[169/206    1s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.dll (+2 others) [CacheWrite 00000000000000000000000000000004]
+[170/206    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Burst.ref.dll_F30DFA20C0DD1968.mvfrm
+[171/206    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.CodeGen.dll.mvfrm
+[172/206    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.Editor.dll.mvfrm
+[173/206    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.CodeGen.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.CodeGen.dll (+2 others) [CacheWrite 00000000000000000000000000000004]
+[174/206    0s] CopyFiles Library/ScriptAssemblies/Unity.Burst.CodeGen.pdb
+[175/206    0s] CopyFiles Library/ScriptAssemblies/Unity.Burst.CodeGen.dll
+[176/206    1s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.dll (+2 others) [CacheWrite 00000000000000000000000000000004]
+[177/206    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[178/206    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Mathematics.ref.dll_E8EFDB1B8D5C174E.mvfrm
+[179/206    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.Editor.dll.mvfrm
+[180/206    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.Editor.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.Editor.dll (+2 others) [CacheWrite 00000000000000000000000000000004]
+[181/206    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Unity.Mathematics.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.Editor.dll, with 129 defines and 251 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[182/206    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Unity.Mathematics.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Unity.Mathematics.dll, with 131 defines and 223 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[183/206    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Mathematics.Editor.ref.dll_9A20CFD48BC11F43.mvfrm
+[184/206    0s] CopyFiles Library/ScriptAssemblies/Unity.Mathematics.pdb
+[185/206    0s] CopyFiles Library/ScriptAssemblies/Unity.Mathematics.Editor.pdb
+[186/206    0s] CopyFiles Library/ScriptAssemblies/Unity.Mathematics.Editor.dll
+[187/206    0s] CopyFiles Library/ScriptAssemblies/Unity.Mathematics.dll
+[188/206    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Unity.Burst.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.dll, with 131 defines and 224 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[189/206    0s] CopyFiles Library/ScriptAssemblies/Unity.Burst.pdb
+[190/206    0s] CopyFiles Library/ScriptAssemblies/Unity.Burst.dll
+[191/206    1s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.Editor.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.Editor.dll (+2 others) [CacheWrite 00000000000000000000000000000004]
+[192/206    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Burst.Editor.ref.dll_E2F92DAB6C167CC9.mvfrm
+[193/206    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Unity.Burst.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Unity.Burst.Editor.dll, with 129 defines and 251 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[194/206    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll.mvfrm
+[195/206    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll.mvfrm
+[196/206    0s] CopyFiles Library/ScriptAssemblies/Unity.Burst.Editor.pdb
+[197/206    0s] CopyFiles Library/ScriptAssemblies/Unity.Burst.Editor.dll
+[198/206    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll (+2 others)
+Assets\Scripts\Spells\LumosSparkles.cs(30,34): warning CS0108: 'LumosSparkles.light' hides inherited member 'Component.light'. Use the new keyword if hiding was intended.
+[199/206    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[200/206    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 129 defines and 255 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[201/206    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[202/206    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll, with 131 defines and 224 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[203/206    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[204/206    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+[205/206    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+*** Tundra build success (4.60 seconds), 76 items updated, 206 evaluated
+Assets\Scripts\Spells\LumosSparkles.cs(30,34): warning CS0108: 'LumosSparkles.light' hides inherited member 'Component.light'. Use the new keyword if hiding was intended.
+AssetDatabase: script compilation time: 6.199179s
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  1.425 seconds
+Start importing Packages/com.unity.burst using Guid(201db6882b507f0d423ad86abf69fe7d) (DefaultImporter) -> (artifact id: 'd980e7e80c7078f334686d5ef5ddd4f3') in 0.0101512 seconds
+Start importing Packages/com.unity.mathematics using Guid(1d4cfc07e8b81a929e21c7a84fecef20) (DefaultImporter) -> (artifact id: '597aac1c25025fd36f3464c696a75de5') in 0.0004625 seconds
+Start importing Packages/com.unity.burst/Unity.Burst.CodeGen using Guid(0025085fa936303aa05b328e44651f9c) (DefaultImporter) -> (artifact id: 'da87d48daf8566acca1fe2c6c85e70c9') in 0.0003108 seconds
+Start importing Packages/com.unity.burst/Runtime using Guid(e1700f0d2aa03c568eaedb3efe6720f0) (DefaultImporter) -> (artifact id: '8b92d21c9a23dbc0f6bf20116309d43e') in 0.000273 seconds
+Start importing Packages/com.unity.mathematics/Unity.Mathematics using Guid(b3be5912975a74cc0b42e9039d91daf1) (DefaultImporter) -> (artifact id: 'db7e4658d6f4167db080f5d152bddf79') in 0.0003084 seconds
+Start importing Packages/com.unity.mathematics/Tests using Guid(e3503cbca3a6645cb8298d5cecf03cec) (DefaultImporter) -> (artifact id: '7a7efa4be2c2bba6f2efc8aff051210e') in 0.0002649 seconds
+Start importing Packages/com.unity.burst/Editor using Guid(a6ca3ceb44ad3b13ad15d2de0caf14d0) (DefaultImporter) -> (artifact id: 'b77eb78338e9f974f17eb7df60d7cd81') in 0.0002613 seconds
+Start importing Packages/com.unity.mathematics/Unity.Mathematics.Editor using Guid(ed3cf288b647446a1a4040049eb363d7) (DefaultImporter) -> (artifact id: 'd3eca6a996482eb62a5232eb96f5fb32') in 0.0002617 seconds
+Start importing Packages/com.unity.mathematics/Unity.Mathematics/Geometry using Guid(8179f9b7bb3904f5ba86140bea0a128b) (DefaultImporter) -> (artifact id: 'c49907dbfdabccf49117d4ea50ab372d') in 0.0002729 seconds
+Start importing Packages/com.unity.mathematics/Unity.Mathematics/Properties using Guid(d3e017d9ad3f00a4c9e234b0236911b7) (DefaultImporter) -> (artifact id: 'b01fd5d2b1f671ec0cf32c26fb4e248e') in 0.000269 seconds
+Start importing Packages/com.unity.mathematics/Tests/Properties using Guid(749a3b666b115be46b00490e7232fb1b) (DefaultImporter) -> (artifact id: '09da078a34e113d21562f7936e5f2473') in 0.000256 seconds
+Start importing Packages/com.unity.burst/Runtime/Editor using Guid(c433e85ffb033bc99961d95aba84d010) (DefaultImporter) -> (artifact id: '5eb0c2ed7bac43c0b79310451cd8e81e') in 0.0002809 seconds
+Start importing Packages/com.unity.burst/Runtime/CompilerServices using Guid(d549366794d73f618193482d7f40ae75) (DefaultImporter) -> (artifact id: '464ae15b57cadd431d480396f133d94a') in 0.0002559 seconds
+Start importing Packages/com.unity.mathematics/Unity.Mathematics/Noise using Guid(abc6c021d7cd541b3956a3969c8c3ccb) (DefaultImporter) -> (artifact id: '003a8a6c85eb7df80ed47a48cbdb725f') in 0.0002624 seconds
+Start importing Packages/com.unity.mathematics/Tests/Tests using Guid(bccfda2dc5ad3b84eb3a644147ea0010) (DefaultImporter) -> (artifact id: '8cce2a408292c161b8aead17cb931b57') in 0.0002535 seconds
+Start importing Packages/com.unity.burst/Runtime/Intrinsics using Guid(6fbd9c5e397237e28650cb957742c782) (DefaultImporter) -> (artifact id: 'dc5081b0ab226f1cc403e8e01bf95e97') in 0.0002521 seconds
+Start importing Packages/com.unity.burst/Runtime/Intrinsics/x86 using Guid(3413d06997203e50844bbf4eca32fce8) (DefaultImporter) -> (artifact id: '080781ea9cc8ae422dd286982a3187b7') in 0.0002533 seconds
+Start importing Packages/com.unity.burst/Runtime/Intrinsics/Arm using Guid(2893f6d998ac3104919ec7e11aa597cd) (DefaultImporter) -> (artifact id: '20456fafa43f13a05b05b1d9591955d2') in 0.0002546 seconds
+Start importing Packages/com.unity.mathematics/Tests/Tests/Shared using Guid(1d6d62c94d82bf748b95682fa88ef3b9) (DefaultImporter) -> (artifact id: '5089b55838d26600dfb09310e1a12a53') in 0.0002495 seconds
+Start importing Packages/com.unity.mathematics/Tests/Unity.Mathematics.Tests.asmdef using Guid(904d80dccad704a3f95e42bd0ad5d960) (AssemblyDefinitionImporter) -> (artifact id: '83da058a45d0931d86d85312db6af234') in 0.0011169 seconds
+Start importing Packages/com.unity.mathematics/Unity.Mathematics.Editor/Unity.Mathematics.Editor.asmdef using Guid(329b4ccd385744985bf3f83cfd77dfe7) (AssemblyDefinitionImporter) -> (artifact id: '1973905c62ef572f27533f2f433032d1') in 0.000711 seconds
+Start importing Packages/com.unity.burst/Runtime/Unity.Burst.asmdef using Guid(2665a8d13d1b3f18800f46e256720795) (AssemblyDefinitionImporter) -> (artifact id: '85eefb398227b4dd1c2deef7bd0db3fa') in 0.0007879 seconds
+Start importing Packages/com.unity.burst/Editor/Unity.Burst.Editor.asmdef using Guid(b75d3cd3037d383a8d1e2f9a26d73d8a) (AssemblyDefinitionImporter) -> (artifact id: 'e46244b77da178d6ef504f177967ff9d') in 0.000643 seconds
+Start importing Packages/com.unity.mathematics/Unity.Mathematics/Unity.Mathematics.asmdef using Guid(d8b63aba1907145bea998dd612889d6b) (AssemblyDefinitionImporter) -> (artifact id: '6e50b0b6076b0521e9640933c3861a6b') in 0.0007008 seconds
+Start importing Packages/com.unity.burst/Unity.Burst.CodeGen/Unity.Burst.CodeGen.asmdef using Guid(9c6dda6c7922c624cb7ea9a7f1c7d54a) (AssemblyDefinitionImporter) -> (artifact id: 'eb3bc11260a8fcd65d70d890e37dcb3e') in 0.0006637 seconds
+Start importing Packages/com.unity.burst/Runtime/Editor/Unity.Burst.ForEditor.asmref using Guid(268a64be2367b3248a24f317d458861a) (AssemblyDefinitionReferenceImporter) -> (artifact id: '591b7b5414723d61248373c21d2cf837') in 0.0008229 seconds
+Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-XNC7-RUNR-EYEA-SZPD-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 6872834479178-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.423 seconds
+Domain Reload Profiling: 1846ms
+	BeginReloadAssembly (223ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (8ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (127ms)
+	RebuildCommonClasses (21ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (16ms)
+	LoadAllAssembliesAndSetupDomain (1155ms)
+		LoadAssemblies (1201ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (16ms)
+			TypeCache.Refresh (12ms)
+				TypeCache.ScanAssembly (9ms)
+			BuildScriptInfoCaches (2ms)
+			ResolveRequiredComponents (1ms)
+	FinalizeReload (423ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (361ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (9ms)
+			SetLoadedEditorAssemblies (2ms)
+			BeforeProcessingInitializeOnLoad (57ms)
+			ProcessInitializeOnLoadAttributes (272ms)
+			ProcessInitializeOnLoadMethodAttributes (17ms)
+			AfterProcessingInitializeOnLoad (4ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (9ms)
+Start importing Packages/com.unity.mathematics/Unity.Mathematics/Noise/README using Guid(16687ba1ea1804a9fb7cb7c2410eab23) (DefaultImporter) -> (artifact id: '2929125107863164c206a89898b66aa5') in 0.000607 seconds
+Start importing Packages/com.unity.mathematics/Unity.Mathematics/Noise/LICENSE using Guid(e8895079ca68e498482a3075d7e34508) (DefaultImporter) -> (artifact id: '2ccf915d0b12a895d154feb6c9e1bfa4') in 0.0003579 seconds
+Start importing Packages/com.unity.burst/package.json using Guid(60714b3a36613ab2918a1439869a826f) (PackageManifestImporter) -> (artifact id: '3790591766276d934c3ea8721a99a4e9') in 0.0008687 seconds
+Start importing Packages/com.unity.mathematics/package.json using Guid(d34d0af25c21141a98c0cf3c0066444f) (PackageManifestImporter) -> (artifact id: '44bf611c9ecbcc7700c10339777b7077') in 0.0007266 seconds
+Start importing Packages/com.unity.burst/ValidationExceptions.json using Guid(f383c015504b380698ba4a8681b1223e) (TextScriptImporter) -> (artifact id: '1832c82ee42321e0f5c680b68fbe37eb') in 0.0012806 seconds
+Start importing Packages/com.unity.burst/CHANGELOG.md using Guid(544e4fbf839e39e1b693958db86e8cc8) (TextScriptImporter) -> (artifact id: '21b595787b8b392e7ee00c1f5b642ef1') in 0.0010754 seconds
+Start importing Packages/com.unity.mathematics/CHANGELOG.md using Guid(56de866d5032f461baa43decd9ce3bd8) (TextScriptImporter) -> (artifact id: 'c915c18a00b5a08c993883945607100d') in 0.0011034 seconds
+Start importing Packages/com.unity.mathematics/LICENSE.md using Guid(a7f87992cd1d44040ae42b05e5fbdaa5) (TextScriptImporter) -> (artifact id: 'dcb480f55b9e03877084c202f58984ab') in 0.000825 seconds
+Start importing Packages/com.unity.burst/Third Party Notices.md using Guid(28c762070e0d3359b18a59f9402d5013) (TextScriptImporter) -> (artifact id: '0594e0b44a72c47bdccb3985fe019f76') in 0.0009017 seconds
+Start importing Packages/com.unity.burst/LICENSE.md using Guid(3adebabc9c53348aab08029333dba930) (TextScriptImporter) -> (artifact id: 'd264b669ea15005bcef2308f8066e86e') in 0.000842 seconds
+Start importing Packages/com.unity.mathematics/ValidationExceptions.json using Guid(5ed727127196a4ecc90e24e2cd7af338) (TextScriptImporter) -> (artifact id: '4cc76c19a2de3daa0998756408ae203b') in 0.0029404 seconds
+Start importing Packages/com.unity.burst/Unity.Burst.Unsafe.xml using Guid(1f35a383fc36434aaf9e13a75fba3b24) (TextScriptImporter) -> (artifact id: 'ff3d38efe50ba85b8e613e8b40a302c6') in 0.0010421 seconds
+Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=3bd6436ca13d69d4e8db1b4eb621315a): Total: 61.688 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=38 (actual=38, local cache=0, cache server=0)
+		Asset DB Process Time: managed=2 ms, native=550 ms
+		Asset DB Callback time: managed=63 ms, native=53406 ms
+		Scripting: domain reloads=1, domain reload time=1424 ms, compile time=6235 ms, other=4 ms
+		Project Asset Count: scripts=106, non-scripts=313
+		Asset File Changes: new=295, changed=301, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.001ms
+	InvokePackagesCallback: 53399.299ms
+	ApplyChangesToAssetFolders: 0.207ms
+	Scan: 30.552ms
+	OnSourceAssetsModified: 0.949ms
+	CategorizeAssetsWithTransientArtifact: 1.331ms
+	ProcessAssetsWithTransientArtifactChanges: 4.785ms
+	CategorizeAssets: 4.613ms
+	ImportOutOfDateAssets: 468.391ms (-5811.411ms without children)
+		ImportManagerImport: 44.054ms (3.487ms without children)
+			ImportInProcess: 40.359ms
+			UpdateCategorizedAssets: 0.209ms
+		CompileScripts: 6235.445ms
+		ReloadNativeAssets: 0.000ms
+		UnloadImportedAssets: 0.084ms
+		ReloadImportedAssets: 0.003ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.035ms
+		InitializingProgressBar: 0.004ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.000ms
+		OnDemandSchedulerStart: 0.176ms
+	PostProcessAllAssets: 70.034ms
+	Hotreload: 0.905ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.002ms
+	UnloadStreamsBegin: 0.288ms
+	PersistCurrentRevisions: 0.095ms
+	UnloadStreamsEnd: 0.000ms
+	GenerateScriptTypeHashes: 0.001ms
+	Untracked: 7706.885ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 22.789ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Unity
+GetVirtualKey: Could not map char: z (122) to any virtual key
+GetVirtualKey: Could not map char: y (121) to any virtual key
+GetVirtualKey: Could not map char: u (117) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: i (105) to any virtual key
+GetVirtualKey: Could not map char: x (120) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: v (118) to any virtual key
+GetVirtualKey: Could not map char: V (86) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: k (107) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: l (108) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: P (80) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: g (103) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: o (111) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 510 unused Assets / (0.8 MB). Loaded Objects now: 1034.
+Memory consumption went from 91.3 MB to 90.5 MB.
+Total: 4.747900 ms (FindLiveObjects: 0.083300 ms CreateObjectMapping: 0.021800 ms MarkObjects: 4.225700 ms  DeleteObjects: 0.416700 ms)
+
+GetVirtualKey: Could not map char: z (122) to any virtual key
+GetVirtualKey: Could not map char: y (121) to any virtual key
+GetVirtualKey: Could not map char: u (117) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: i (105) to any virtual key
+GetVirtualKey: Could not map char: x (120) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: v (118) to any virtual key
+GetVirtualKey: Could not map char: V (86) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: k (107) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: l (108) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: P (80) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: g (103) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: o (111) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aESkipCompile.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\Tools\netcorerun\netcorerun.exe "C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aESkipCompile.dag.json" "Library/Bee/1900b0aESkipCompile-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+ExitCode: 4 Duration: 0s222ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aESkipCompile-inputdata.json
+[2/3        0s] BuildPlayerDataGenerator Library/BuildPlayerData/Editor/TypeDb-All.json
+*** Tundra requires additional run (0.20 seconds), 1 items updated, 1 evaluated
+ExitCode: 0 Duration: 0s129ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aESkipCompile.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aESkipCompile.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssembliesAndTypeDB
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+ExitCode: 0 Duration: 0s330ms
+Finished compiling graph: 4 nodes, 5 flattened edges (5 ToBuild, 0 ToUse), maximum node priority 3
+[2/3        0s] BuildPlayerDataGenerator Library/BuildPlayerData/Editor/TypeDb-All.json
+*** Tundra build success (0.31 seconds), 1 items updated, 3 evaluated
+Asset Pipeline Refresh (id=5d850e15331ae5b41bcc45edade5328b): Total: 0.002 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+[ScriptCompilation] Requested script compilation because: Recompiling scripts for player build.
+BuildPlayer: start building target 19
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aP.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+Total cache size 96848054
+Total cache size after purge 96848054, took 00:00:00.2554495
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\Tools\netcorerun\netcorerun.exe "C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aP.dag.json" "Library/Bee/1900b0aP-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+ExitCode: 4 Duration: 0s489ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aP-inputdata.json
+*** Tundra requires additional run (0.47 seconds), 1 items updated, 58 evaluated
+ExitCode: 0 Duration: 0s180ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aP.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aP.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssembliesAndTypeDB
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+ExitCode: 0 Duration: 3s169ms
+Finished compiling graph: 235 nodes, 922 flattened edges (884 ToBuild, 10 ToUse), maximum node priority 38
+[ 89/234    0s] WriteText Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.UnityAdditionalFile.txt
+[ 92/234    0s] WriteText Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.rsp2
+[107/234    0s] WriteText Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.dll.mvfrm.rsp
+[109/234    0s] WriteText Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.rsp
+[161/234    0s] WriteText Library/Bee/artifacts/1900b0aP.dag/Unity.Mathematics.rsp2
+[165/234    0s] WriteText Library/Bee/artifacts/1900b0aP.dag/Unity.Mathematics.UnityAdditionalFile.txt
+[167/234    0s] WriteText Library/Bee/artifacts/1900b0aP.dag/Unity.Burst.rsp2
+[180/234    0s] WriteText Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.CodeGen.rsp2
+[183/234    0s] WriteText Library/Bee/artifacts/1900b0aP.dag/Unity.Burst.UnityAdditionalFile.txt
+[195/234    0s] WriteText Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.CodeGen.UnityAdditionalFile.txt
+[197/234    0s] WriteText Library/Bee/artifacts/1900b0aP.dag/Unity.Mathematics.dll.mvfrm.rsp
+[198/234    0s] WriteText Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.CodeGen.dll.mvfrm.rsp
+[199/234    0s] WriteResponseFile Library/Bee/artifacts/rsp/8031029260432620717.rsp
+[200/234    0s] WriteText Library/Bee/artifacts/1900b0aP.dag/Unity.Burst.dll.mvfrm.rsp
+[201/234    0s] WriteResponseFile Library/Bee/artifacts/rsp/16535624540582444286.rsp
+[202/234    0s] WriteText Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.CodeGen.rsp
+[203/234    0s] WriteResponseFile Library/Bee/artifacts/rsp/18345886388837496740.rsp
+[204/234    0s] WriteResponseFile Library/Bee/artifacts/rsp/4747638433968585886.rsp
+[205/234    0s] WriteText Library/Bee/artifacts/1900b0aP.dag/Unity.Burst.rsp
+[206/234    0s] WriteText Library/Bee/artifacts/1900b0aP.dag/Unity.Mathematics.rsp
+[207/234    0s] WriteText Library/Bee/artifacts/1900b0aP.dag/Assembly-CSharp.rsp
+[208/234    0s] WriteText Library/Bee/artifacts/1900b0aP.dag/Assembly-CSharp.dll.mvfrm.rsp
+[209/234    0s] MovedFromExtractor-Combine Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.dll.mvfrm
+[210/234    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aP.dag/Unity.Burst.dll.mvfrm
+[211/234    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aP.dag/Unity.Mathematics.dll.mvfrm
+[212/234    0s] Csc Library/Bee/artifacts/1900b0aP.dag/Unity.Burst.dll (+2 others)
+[213/234    0s] Csc Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aP.dag/Unity.Burst.dll (+2 others) [CacheWrite 00000000000000000000000000000004]
+[           0s] Csc Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.dll (+2 others) [CacheWrite 00000000000000000000000000000004]
+[214/234    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Burst.ref.dll_14316E70964BB953.mvfrm
+[215/234    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Burst.ref.dll_1FE2D3C1A29D2F04.mvfrm
+[216/234    0s] MovedFromExtractor-Combine Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.CodeGen.dll.mvfrm
+[217/234    0s] Csc Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.CodeGen.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/StandaloneWindows64_CodeGen/Unity.Burst.CodeGen.dll (+2 others) [CacheWrite 00000000000000000000000000000004]
+[218/234    0s] Csc Library/Bee/artifacts/1900b0aP.dag/Unity.Mathematics.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aP.dag/Unity.Mathematics.dll (+2 others) [CacheWrite 00000000000000000000000000000004]
+[219/234    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[220/234    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Mathematics.ref.dll_14D1A32168A0AD59.mvfrm
+[221/234    0s] ILPostProcess Library/Bee/artifacts/1900b0aP.dag/post-processed/Unity.Mathematics.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aP.dag/Unity.Mathematics.dll, with 120 defines and 175 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[222/234    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Mathematics.pdb
+[223/234    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aP.dag/Assembly-CSharp.dll.mvfrm
+[224/234    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Mathematics.dll
+[225/234    0s] ILPostProcess Library/Bee/artifacts/1900b0aP.dag/post-processed/Unity.Burst.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aP.dag/Unity.Burst.dll, with 120 defines and 176 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[226/234    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Burst.pdb
+[227/234    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Burst.dll
+[228/234    0s] Csc Library/Bee/artifacts/1900b0aP.dag/Assembly-CSharp.dll (+2 others)
+[229/234    0s] ILPostProcess Library/Bee/artifacts/1900b0aP.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aP.dag/Assembly-CSharp.dll, with 120 defines and 177 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[230/234    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.pdb
+[231/234    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.dll
+[233/234    0s] BuildPlayerDataGenerator Library/BuildPlayerData/Player/RuntimeInitializeOnLoads.json (+1 other)
+*** Tundra build success (3.15 seconds), 46 items updated, 234 evaluated
+Not rebuilding Data files -- no changes
+GetVirtualKey: Could not map char: z (122) to any virtual key
+GetVirtualKey: Could not map char: y (121) to any virtual key
+GetVirtualKey: Could not map char: u (117) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: i (105) to any virtual key
+GetVirtualKey: Could not map char: x (120) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: v (118) to any virtual key
+GetVirtualKey: Could not map char: V (86) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: k (107) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: l (108) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: P (80) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: g (103) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: o (111) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-XNC7-RUNR-EYEA-SZPD-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 6872834479178-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+
+
+Mono dependencies included in the build
+Dependency assembly - System.Xml.XPath.dll
+Dependency assembly - System.Design.dll
+Dependency assembly - System.Security.Cryptography.Hashing.dll
+Dependency assembly - System.Workflow.ComponentModel.dll
+Dependency assembly - System.Linq.Expressions.dll
+Dependency assembly - System.Buffers.dll
+Dependency assembly - System.ComponentModel.Annotations.dll
+Dependency assembly - System.Net.AuthenticationManager.dll
+Dependency assembly - System.Reflection.Emit.Lightweight.dll
+Dependency assembly - System.Security.Cryptography.Encryption.Aes.dll
+Dependency assembly - System.Runtime.InteropServices.RuntimeInformation.dll
+Dependency assembly - Mono.Profiler.Log.dll
+Dependency assembly - System.Runtime.CompilerServices.VisualC.dll
+Dependency assembly - System.Xml.XPath.XmlDocument.dll
+Dependency assembly - I18N.Other.dll
+Dependency assembly - System.Net.Http.dll
+Dependency assembly - System.Runtime.DurableInstancing.dll
+Dependency assembly - System.Runtime.Caching.dll
+Dependency assembly - I18N.CJK.dll
+Dependency assembly - Microsoft.Build.Engine.dll
+Dependency assembly - System.Net.NetworkInformation.dll
+Dependency assembly - System.ServiceModel.Duplex.dll
+Dependency assembly - System.Web.WebPages.Razor.dll
+Dependency assembly - System.Web.Extensions.Design.dll
+Dependency assembly - System.IO.UnmanagedMemoryStream.dll
+Dependency assembly - System.Runtime.Loader.dll
+Dependency assembly - Mono.Cairo.dll
+Dependency assembly - System.Net.Http.WebRequest.dll
+Dependency assembly - System.Reactive.Linq.dll
+Dependency assembly - System.IO.IsolatedStorage.dll
+Dependency assembly - System.ServiceModel.Primitives.dll
+Dependency assembly - Microsoft.Web.Infrastructure.dll
+Dependency assembly - System.Data.Services.Client.dll
+Dependency assembly - System.IO.dll
+Dependency assembly - System.Globalization.Calendars.dll
+Dependency assembly - System.Security.Cryptography.RSA.dll
+Dependency assembly - System.Runtime.Serialization.Primitives.dll
+Dependency assembly - System.Runtime.Remoting.dll
+Dependency assembly - System.Reactive.PlatformServices.dll
+Dependency assembly - System.Diagnostics.Tracing.dll
+Dependency assembly - System.DirectoryServices.dll
+Dependency assembly - System.Diagnostics.TextWriterTraceListener.dll
+Dependency assembly - System.Windows.Forms.dll
+Dependency assembly - System.Web.Http.SelfHost.dll
+Dependency assembly - System.Net.Primitives.dll
+Dependency assembly - System.Runtime.Serialization.Xml.dll
+Dependency assembly - System.Collections.Concurrent.dll
+Dependency assembly - Assembly-CSharp.dll
+Dependency assembly - System.Threading.Timer.dll
+Dependency assembly - System.Net.Http.Rtc.dll
+Dependency assembly - System.Diagnostics.FileVersionInfo.dll
+Dependency assembly - System.Configuration.Install.dll
+Dependency assembly - System.ServiceModel.Routing.dll
+Dependency assembly - System.Data.Common.dll
+Dependency assembly - System.Xml.XDocument.dll
+Dependency assembly - System.ServiceModel.Http.dll
+Dependency assembly - System.Runtime.Serialization.dll
+Dependency assembly - System.Security.Cryptography.Encoding.dll
+Dependency assembly - System.IO.Compression.FileSystem.dll
+Dependency assembly - monodoc.dll
+Dependency assembly - System.ServiceModel.Activation.dll
+Dependency assembly - I18N.Rare.dll
+Dependency assembly - System.Net.Requests.dll
+Dependency assembly - System.Diagnostics.TraceEvent.dll
+Dependency assembly - System.Reflection.Emit.dll
+Dependency assembly - Mono.Parallel.dll
+Dependency assembly - System.Runtime.InteropServices.WindowsRuntime.dll
+Dependency assembly - System.Reactive.Providers.dll
+Dependency assembly - System.Transactions.dll
+Dependency assembly - System.Diagnostics.Contracts.dll
+Dependency assembly - System.ObjectModel.dll
+Dependency assembly - System.Json.Microsoft.dll
+Dependency assembly - System.Xml.XPath.XDocument.dll
+Dependency assembly - System.Web.RegularExpressions.dll
+Dependency assembly - System.IO.FileSystem.Primitives.dll
+Dependency assembly - System.Data.SqlClient.dll
+Dependency assembly - System.Text.Encoding.dll
+Dependency assembly - System.Web.dll
+Dependency assembly - Mono.Btls.Interface.dll
+Dependency assembly - System.Security.dll
+Dependency assembly - PEAPI.dll
+Dependency assembly - Commons.Xml.Relaxng.dll
+Dependency assembly - SMDiagnostics.dll
+Dependency assembly - System.Configuration.dll
+Dependency assembly - System.Security.Cryptography.Encryption.ECDiffieHellman.dll
+Dependency assembly - Mono.Simd.dll
+Dependency assembly - System.Net.HttpListener.dll
+Dependency assembly - System.Net.Security.dll
+Dependency assembly - System.Security.AccessControl.dll
+Dependency assembly - Mono.Tasklets.dll
+Dependency assembly - Microsoft.Build.Framework.dll
+Dependency assembly - System.IO.Compression.dll
+Dependency assembly - System.ServiceModel.Internals.dll
+Dependency assembly - RabbitMQ.Client.dll
+Dependency assembly - System.Reflection.TypeExtensions.dll
+Dependency assembly - System.Runtime.Serialization.Json.dll
+Dependency assembly - System.Reflection.Context.dll
+Dependency assembly - System.Resources.ResourceManager.dll
+Dependency assembly - System.Reactive.Debugger.dll
+Dependency assembly - System.Threading.dll
+Dependency assembly - System.Globalization.Extensions.dll
+Dependency assembly - System.Threading.Tasks.Dataflow.dll
+Dependency assembly - Microsoft.CSharp.dll
+Dependency assembly - Accessibility.dll
+Dependency assembly - System.Text.RegularExpressions.dll
+Dependency assembly - System.Web.Mobile.dll
+Dependency assembly - System.Security.SecureString.dll
+Dependency assembly - System.Security.Claims.dll
+Dependency assembly - System.ComponentModel.EventBasedAsync.dll
+Dependency assembly - System.Threading.Thread.dll
+Dependency assembly - System.IdentityModel.dll
+Dependency assembly - Mono.Posix.dll
+Dependency assembly - System.Web.WebPages.dll
+Dependency assembly - System.Data.Linq.dll
+Dependency assembly - System.Runtime.dll
+Dependency assembly - System.Linq.Parallel.dll
+Dependency assembly - I18N.West.dll
+Dependency assembly - Mono.CSharp.dll
+Dependency assembly - System.Data.DataSetExtensions.dll
+Dependency assembly - System.Dynamic.dll
+Dependency assembly - System.Linq.Queryable.dll
+Dependency assembly - System.ComponentModel.dll
+Dependency assembly - Microsoft.Win32.Registry.AccessControl.dll
+Dependency assembly - System.Security.Principal.Windows.dll
+Dependency assembly - System.Security.Cryptography.ProtectedData.dll
+Dependency assembly - Mono.Data.Sqlite.dll
+Dependency assembly - Unity.Burst.Unsafe.dll
+Dependency assembly - System.IO.FileSystem.Watcher.dll
+Dependency assembly - System.Diagnostics.Tools.dll
+Dependency assembly - System.Web.Extensions.dll
+Dependency assembly - System.Security.Cryptography.Encryption.ECDsa.dll
+Dependency assembly - Mono.Security.Win32.dll
+Dependency assembly - System.ComponentModel.TypeConverter.dll
+Dependency assembly - System.Web.Abstractions.dll
+Dependency assembly - System.Security.Cryptography.Hashing.Algorithms.dll
+Dependency assembly - Mono.C5.dll
+Dependency assembly - System.Net.WebHeaderCollection.dll
+Dependency assembly - System.Reactive.Runtime.Remoting.dll
+Dependency assembly - System.Net.dll
+Dependency assembly - System.IO.Compression.ZipFile.dll
+Dependency assembly - System.Json.dll
+Dependency assembly - System.Threading.ThreadPool.dll
+Dependency assembly - System.Runtime.Handles.dll
+Dependency assembly - CustomMarshalers.dll
+Dependency assembly - System.ServiceModel.NetTcp.dll
+Dependency assembly - System.Net.NameResolution.dll
+Dependency assembly - System.Threading.Overlapped.dll
+Dependency assembly - System.Security.Cryptography.Pkcs.dll
+Dependency assembly - System.dll
+Dependency assembly - System.Core.dll
+Dependency assembly - System.DirectoryServices.Protocols.dll
+Dependency assembly - System.Runtime.Serialization.Formatters.dll
+Dependency assembly - System.Diagnostics.Debug.dll
+Dependency assembly - I18N.MidEast.dll
+Dependency assembly - System.Data.Entity.dll
+Dependency assembly - System.Data.dll
+Dependency assembly - System.Deployment.dll
+Dependency assembly - System.Console.dll
+Dependency assembly - System.Runtime.Numerics.dll
+Dependency assembly - System.Net.Sockets.dll
+Dependency assembly - System.Diagnostics.TraceSource.dll
+Dependency assembly - Microsoft.Win32.Primitives.dll
+Dependency assembly - System.Drawing.Primitives.dll
+Dependency assembly - System.Globalization.dll
+Dependency assembly - System.Security.Cryptography.DeriveBytes.dll
+Dependency assembly - System.Numerics.Vectors.dll
+Dependency assembly - System.Reactive.Experimental.dll
+Dependency assembly - System.Reactive.Observable.Aliases.dll
+Dependency assembly - System.IO.Pipes.dll
+Dependency assembly - Mono.Http.dll
+Dependency assembly - System.Resources.Writer.dll
+Dependency assembly - System.ServiceModel.Web.dll
+Dependency assembly - System.Text.Encoding.Extensions.dll
+Dependency assembly - System.Web.Routing.dll
+Dependency assembly - System.Xaml.dll
+Dependency assembly - System.Reflection.Primitives.dll
+Dependency assembly - System.Reflection.dll
+Dependency assembly - System.Reflection.Extensions.dll
+Dependency assembly - Microsoft.Build.Tasks.v4.0.dll
+Dependency assembly - System.Numerics.dll
+Dependency assembly - System.Reactive.Interfaces.dll
+Dependency assembly - System.ValueTuple.dll
+Dependency assembly - System.Xml.XmlSerializer.dll
+Dependency assembly - mscorlib.dll
+Dependency assembly - cscompmgd.dll
+Dependency assembly - System.Xml.dll
+Dependency assembly - System.ServiceModel.Security.dll
+Dependency assembly - System.Web.Http.dll
+Dependency assembly - System.Threading.Tasks.dll
+Dependency assembly - System.Resources.ReaderWriter.dll
+Dependency assembly - WebMatrix.Data.dll
+Dependency assembly - System.EnterpriseServices.dll
+Dependency assembly - System.ServiceModel.Discovery.dll
+Dependency assembly - System.IO.FileSystem.AccessControl.dll
+Dependency assembly - System.Xml.ReaderWriter.dll
+Dependency assembly - System.Web.Services.dll
+Dependency assembly - System.AppContext.dll
+Dependency assembly - System.Net.Http.Formatting.dll
+Dependency assembly - System.Security.Principal.dll
+Dependency assembly - System.Reactive.Core.dll
+Dependency assembly - System.Linq.dll
+Dependency assembly - System.Security.Cryptography.OpenSsl.dll
+Dependency assembly - System.Runtime.Serialization.Formatters.Soap.dll
+Dependency assembly - System.IO.FileSystem.dll
+Dependency assembly - Microsoft.Build.Utilities.v4.0.dll
+Dependency assembly - System.Net.ServicePoint.dll
+Dependency assembly - System.Web.WebPages.Deployment.dll
+Dependency assembly - System.Net.WebSockets.Client.dll
+Dependency assembly - Mono.Data.Tds.dll
+Dependency assembly - System.Collections.dll
+Dependency assembly - System.Security.Cryptography.Encryption.dll
+Dependency assembly - System.Resources.Reader.dll
+Dependency assembly - I18N.dll
+Dependency assembly - System.Net.Utilities.dll
+Dependency assembly - IBM.Data.DB2.dll
+Dependency assembly - Mono.Messaging.RabbitMQ.dll
+Dependency assembly - System.Diagnostics.StackTrace.dll
+Dependency assembly - System.ServiceModel.dll
+Dependency assembly - Mono.Messaging.dll
+Dependency assembly - Mono.XBuild.Tasks.dll
+Dependency assembly - System.Xml.Xsl.Primitives.dll
+Dependency assembly - System.Xml.Serialization.dll
+Dependency assembly - System.ComponentModel.DataAnnotations.dll
+Dependency assembly - System.IO.FileSystem.DriveInfo.dll
+Dependency assembly - System.Runtime.Extensions.dll
+Dependency assembly - System.Security.Cryptography.RandomNumberGenerator.dll
+Dependency assembly - Mono.Security.dll
+Dependency assembly - Unity.Burst.dll
+Dependency assembly - System.Workflow.Runtime.dll
+Dependency assembly - System.Web.Http.WebHost.dll
+Dependency assembly - System.Text.Encoding.CodePages.dll
+Dependency assembly - System.Threading.AccessControl.dll
+Dependency assembly - System.Security.Cryptography.Csp.dll
+Dependency assembly - Microsoft.Win32.Registry.dll
+Dependency assembly - ICSharpCode.SharpZipLib.dll
+Dependency assembly - System.ServiceProcess.dll
+Dependency assembly - System.Net.Ping.dll
+Dependency assembly - System.Drawing.Design.dll
+Dependency assembly - System.Xml.Linq.dll
+Dependency assembly - Mono.WebBrowser.dll
+Dependency assembly - System.Runtime.InteropServices.dll
+Dependency assembly - System.Data.Services.dll
+Dependency assembly - System.Reflection.Emit.ILGeneration.dll
+Dependency assembly - System.Net.Mail.dll
+Dependency assembly - System.Collections.Specialized.dll
+Dependency assembly - System.Windows.dll
+Dependency assembly - System.Diagnostics.Process.dll
+Dependency assembly - System.Net.WebSockets.dll
+Dependency assembly - Microsoft.VisualC.dll
+Dependency assembly - System.Xml.XmlDocument.dll
+Dependency assembly - System.IO.MemoryMappedFiles.dll
+Dependency assembly - System.Drawing.dll
+Dependency assembly - SystemWebTestShim.dll
+Dependency assembly - Mono.Management.dll
+Dependency assembly - System.Threading.Tasks.Parallel.dll
+Dependency assembly - System.Security.Cryptography.Cng.dll
+Dependency assembly - System.Management.dll
+Dependency assembly - System.ComponentModel.Primitives.dll
+Dependency assembly - netstandard.dll
+Dependency assembly - Novell.Directory.Ldap.dll
+Dependency assembly - Unity.Mathematics.dll
+Dependency assembly - System.Reactive.Windows.Threading.dll
+Dependency assembly - System.ComponentModel.Composition.dll
+Dependency assembly - System.Web.Mvc.dll
+Dependency assembly - System.Memory.dll
+Dependency assembly - System.Security.Cryptography.X509Certificates.dll
+Dependency assembly - System.Reactive.Windows.Forms.dll
+Dependency assembly - Mono.Options.dll
+Dependency assembly - Mono.CompilerServices.SymbolWriter.dll
+Dependency assembly - System.Net.Cache.dll
+Dependency assembly - System.Security.Cryptography.Algorithms.dll
+Dependency assembly - System.Security.Cryptography.Primitives.dll
+Dependency assembly - Microsoft.Build.dll
+Dependency assembly - System.Web.Razor.dll
+Dependency assembly - System.Reflection.DispatchProxy.dll
+Dependency assembly - System.Windows.Forms.DataVisualization.dll
+Dependency assembly - System.Workflow.Activities.dll
+Dependency assembly - System.IdentityModel.Selectors.dll
+Dependency assembly - WindowsBase.dll
+Dependency assembly - System.Data.OracleClient.dll
+Dependency assembly - System.Messaging.dll
+Dependency assembly - System.ServiceProcess.ServiceController.dll
+Dependency assembly - System.Web.ApplicationServices.dll
+Dependency assembly - System.Web.DynamicData.dll
+Dependency assembly - System.Threading.Tasks.Extensions.dll
+Dependency assembly - System.Collections.NonGeneric.dll
+Dependency assembly - System.Dynamic.Runtime.dll
+
+Asset Pipeline Refresh (id=14f12b6d4d58cf14facc58abe863e871): Total: 0.011 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Total cache size 99849430
+Total cache size after purge 99849430, took 00:00:00.1059577
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\bee_backend.exe --ipc --dagfile="Library/Bee/Player35e8f895.dag" --profile="Library/Bee/backend1.traceevents" Player
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\Tools\netcorerun\netcorerun.exe "C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\PlaybackEngines\WindowsStandaloneSupport\WinPlayerBuildProgram.exe" "C:/Program Files/Unity/Hub/Editor/6000.0.73f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/Bee;C:/Program Files/Unity/Hub/Editor/6000.0.73f1/Editor/Data/Tools/BuildPipeline" "Library/Bee/Player35e8f895.dag.json" "Library/Bee/Player35e8f895-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+ExitCode: 4 Duration: 0s65ms
+DisplayProgressbar: Incremental Player Build
+ExitCode: 0 Duration: 0s246ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\bee_backend.exe --ipc --dagfile="Library/Bee/Player35e8f895.dag" --dagfilejson="Library\Bee\Player35e8f895.dag.json" --profile="Library/Bee/backend2.traceevents" Player
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\Tools\netcorerun\netcorerun.exe "C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\PlaybackEngines\WindowsStandaloneSupport\WinPlayerBuildProgram.exe" "C:/Program Files/Unity/Hub/Editor/6000.0.73f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/Bee;C:/Program Files/Unity/Hub/Editor/6000.0.73f1/Editor/Data/Tools/BuildPipeline" "Library/Bee/Player35e8f895.dag.json" "Library/Bee/Player35e8f895-inputdata.json" "Library\Bee\buildprogram1.traceevents"
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+ExitCode: 4 Duration: 0s352ms
+ExitCode: 0 Duration: 0s197ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\bee_backend.exe --ipc --dagfile="Library/Bee/Player35e8f895.dag" --dagfilejson="Library\Bee\Player35e8f895.dag.json" --profile="Library/Bee/backend3.traceevents" Player
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+D:/repos/hp_claude/hp2_campaign/Unity/Library/PackageCache/com.unity.burst@21aa83e7fd8f/.Runtime\bcl.exe exited after 2328 ms.
+stdout:
+Starting 1 library requests
+Done
+stderr:
+
+ExitCode: 4 Duration: 2s821ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\Tools\netcorerun\netcorerun.exe "C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\PlaybackEngines\WindowsStandaloneSupport\WinPlayerBuildProgram.exe" "C:/Program Files/Unity/Hub/Editor/6000.0.73f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/Bee;C:/Program Files/Unity/Hub/Editor/6000.0.73f1/Editor/Data/Tools/BuildPipeline" "Library/Bee/Player35e8f895.dag.json" "Library/Bee/Player35e8f895-inputdata.json" "Library\Bee\buildprogram2.traceevents"
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+ExitCode: 0 Duration: 0s194ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\bee_backend.exe --ipc --dagfile="Library/Bee/Player35e8f895.dag" --dagfilejson="Library\Bee\Player35e8f895.dag.json" --profile="Library/Bee/backend4.traceevents" Player
+WorkingDir: D:/repos/hp_claude/hp2_campaign/Unity
+ExitCode: 0 Duration: 0s100ms
+Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+
+-------------------------------------------------------------------------------
+Build Report
+Information on used Assets is not available, since player data was not rebuilt.
+Do a clean build to view the Asset build report information.
+-------------------------------------------------------------------------------
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-XNC7-RUNR-EYEA-SZPD-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 6872834479178-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 28 unused Assets / (0.6 MB). Loaded Objects now: 1068.
+Memory consumption went from 92.2 MB to 91.6 MB.
+Total: 5.575600 ms (FindLiveObjects: 0.072000 ms CreateObjectMapping: 0.010000 ms MarkObjects: 5.168300 ms  DeleteObjects: 0.324500 ms)
+
+DisplayProgressNotification: Build Successful
+Build Finished, Result: Success.
+Total cache size 99849430
+Total cache size after purge 99849430, took 00:00:00.1066462
+##utp:{"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1798729780427,"processId":15688,"steps":[{"description":"Preprocess Player","duration":15},{"description":"Prepare For Build","duration":12},{"description":"ProducePlayerScriptAssemblies","duration":4784},{"description":"Verify Build setup","duration":22},{"description":"Prepare assets for target platform","duration":5},{"description":"Prepare splash screen","duration":0},{"description":"Run script only build","duration":36},{"description":"Postprocess built player","duration":4125}],"duration":8999}
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.292 ms
+	Integration:            112.079 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.008 ms
+	Total Operation Time:   112.380 ms
+Unloading 0 unused Assets / (0.8 KB). Loaded Objects now: 1068.
+Memory consumption went from 91.6 MB to 91.6 MB.
+Total: 4.110000 ms (FindLiveObjects: 0.057300 ms CreateObjectMapping: 0.009700 ms MarkObjects: 4.038700 ms  DeleteObjects: 0.003800 ms)
+
+Built Windows player D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe at 2026-12-31 16:09:41 +01:00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Hp2.Player.Editor.CampaignBuild:Windows () (at Assets/Scripts/Player/Editor/CampaignBuild.cs:34)
+
+(Filename: Assets/Scripts/Player/Editor/CampaignBuild.cs Line: 34)
+
+Batchmode quit successfully invoked - shutting down!
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Hozren-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Hozren channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+Exiting batchmode successfully now!
+Exiting without the bug reporter. Application will terminate with return code 0

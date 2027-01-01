@@ -1,0 +1,25 @@
+waitr 1
+debug
+waitr .25
+debuglight
+debug
+waitr .45
+hallview -72 -19 -47 -65 -14 -47 85
+waitr .33
+shot hall
+hallcheck 1
+waitr .3
+shot buffers
+hallcheck 0
+hallview -48 -11 -81 -56 -7 -81 70
+waitr .33
+shot west
+hallview -33 -11 -81 -26 -7 -81 70
+waitr .33
+shot east
+hallcheck 2
+waitr .3
+shot eastRaw
+hallcheck 0
+waitr .4
+stop

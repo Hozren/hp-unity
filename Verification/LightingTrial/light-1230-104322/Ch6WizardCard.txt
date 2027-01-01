@@ -1,0 +1,44 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104322\Ch6WizardCard-config -screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104322\light-1230-104322-Ch6WizardCard\player.log
+0.85, -33.28)
+HALL field (167, 86, 142) spacing=2.111925 daylight probes=342949 bakeMs=220
+HALL flames revision=0 updateMs=8
+HALL quality shadows=2 bounce=2 shafts=2 reflections=2
+HALL shafts active=115
+HALL solar slices=57 openings=57
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+HALL transport surfaces=39702 probes=268017 graphMs=151
+HALL lighting view=Preview camera visibleProbes=274800 HDR=True
+Scene check Ch6WizardCard #1 start Ch6WizardCard.unr.CutScene0 frame=54 time=2.88 state=GState000 playerCaptures=0
+Level-start cutscene Ch6WizardCard.unr.CutScene0
+Scene Ch6WizardCard.unr.CutScene0 waiting at line 12, cues 
+HALL quality shadows=2 bounce=2 shafts=2 reflections=2
+HALL lighting view=BaseCam visibleProbes=274800 HDR=True
+Music playing sm_scl_DayFollow_01_loop.ogg (loop=True, volume=0.00, isPlaying=True)
+DRV CMD hallview -30 22 2 -30 24 13 78 pos=(65.55, 20.77, -30.52)
+DRV CAM pos=(-30.00, 22.00, 2.00) target=(-30.00, 24.00, 13.00) fov=78
+HALL quality shadows=2 bounce=2 shafts=2 reflections=2
+HALL lighting view=QA view camera visibleProbes=274800 HDR=True
+DRV CMD waitr .5 pos=(65.55, 20.77, -30.35)
+DRV CMD shot view pos=(65.45, 20.73, -27.50)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104322-Ch6WizardCard\view.png
+DRV CMD shadowbench medium 0 5 5 pos=(65.45, 20.73, -27.41)
+BENCH casters=407 moving=25 materials=162 scan=0.72 lists=0.51 submit=0.34
+Hedwig Hedwig1 follows Carpath: InterpolationPoint10 -> InterpolationPoint11
+Scene Ch6WizardCard.unr.CutScene0 waiting at line 14, cues 
+Scene check Ch6WizardCard #1 finish Ch6WizardCard.unr.CutScene0 frame=219 time=5.69 state=GState000 playerCaptures=0
+BENCH casters=407 moving=25 materials=162 scan=0.75 lists=0.50 submit=0.31
+BENCH casters=407 moving=25 materials=162 scan=0.91 lists=0.52 submit=0.32
+BENCH 0 medium 1920x1080 cameras=1 vsync=0 profile=1
+BENCH casters=407 moving=25 materials=162 scan=0.74 lists=0.51 submit=0.30
+BENCH casters=407 moving=25 materials=162 scan=0.73 lists=0.50 submit=0.30
+BENCH casters=407 moving=25 materials=162 scan=0.76 lists=0.51 submit=0.33
+DRV CMD stop pos=(65.20, 20.57, -19.65)
+HALL shafts restored=115
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104322\light-1230-104322-Ch6WizardCard

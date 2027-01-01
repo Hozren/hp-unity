@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
@@ -12,6 +12,13 @@ namespace Hp2.Player.Editor
         public static void Windows()
         {
             string output = Build(BuildTarget.StandaloneWindows64, "Windows", "Campaign.exe");
+            string destination=Path.Combine(Path.GetDirectoryName(output),"PreparedMaps");
+            string maps=Path.GetFullPath(Path.Combine(Application.dataPath,"../../GameData/Maps"));
+            foreach(string path in Directory.GetFiles(maps,"*.unr"))
+            {
+                try { Hp2.Geometry.BspWorld.Compile(destination,Hp2.Packages.UnrealPackage.Open(path)); }
+                catch(InvalidDataException error) { Debug.LogWarning($"Using native map {path}: {error.Message}"); }
+            }
             var builtAt = DateTimeOffset.Now;
             string stamp = builtAt.ToString("yyyy-MM-dd HH:mm:ss zzz", System.Globalization.CultureInfo.InvariantCulture);
             string data = Path.Combine(Path.GetDirectoryName(output), Path.GetFileNameWithoutExtension(output) + "_Data");
@@ -86,4 +93,3 @@ namespace Hp2.Player.Editor
         }
     }
 }
-

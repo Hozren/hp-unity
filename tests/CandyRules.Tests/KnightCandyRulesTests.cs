@@ -14,6 +14,22 @@ namespace CandyRules.Tests
             type == "SpottedJellyBean" || type == "GreenPurpleCheckerBean" ||
             type == "RedBlackStripeBean";
 
+        [TestCase("Chest/0", "Chest/retry2/0")]
+        [TestCase("Chest/3/7", "Chest/3/retry2/7")]
+        [TestCase("Statue/1", "Statue/retry2/1")]
+        [TestCase("Parent/2/Child/4", "Parent/2/Child/retry2/4")]
+        public void NewRelease_SkipsCollectedWithoutChangingSlot(string id, string expected)
+        {
+            var taken = new HashSet<string> { id, expected.Replace("retry2", "retry1") };
+            Assert.That(KnightCandyRules.FreshDropId(id, taken.Contains), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void NewRelease_PreservesUnusedId()
+        {
+            Assert.That(KnightCandyRules.FreshDropId("Chest/1/0", _ => false), Is.EqualTo("Chest/1/0"));
+        }
+
         [Test]
         public void EmptyPlan_AddsOneGuaranteedCandy()
         {

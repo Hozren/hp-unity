@@ -23,7 +23,9 @@ namespace Hp2.Cutscenes
         }
         private Dictionary<string, Mark> poses;
         private Dictionary<string, Mark> actorNames;
+        private Dictionary<string, Mark> cutMarks;
         private readonly Dictionary<string, Vector3> movedMarks = new Dictionary<string, Vector3>(StringComparer.OrdinalIgnoreCase);
+        private static readonly HashSet<string> loggedAliases = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public void SetPosition(string name, Vector3 position) => movedMarks[name] = position;
 
         public CutsceneMarks(UnrealPackage map, MapMoverAttachments attachments)
@@ -47,6 +49,7 @@ namespace Hp2.Cutscenes
             {
                 poses = new Dictionary<string, Mark>(StringComparer.OrdinalIgnoreCase);
                 actorNames = new Dictionary<string, Mark>(StringComparer.OrdinalIgnoreCase);
+                cutMarks = new Dictionary<string, Mark>(StringComparer.OrdinalIgnoreCase);
                 foreach (var actor in LevelActors.InLevel(map))
                 {
                     string type = map.ClassName(actor);
@@ -58,9 +61,32 @@ namespace Hp2.Cutscenes
                     var mark = new Mark(actor, properties);
                     if (!poses.ContainsKey(cutName)) poses.Add(cutName, mark);
                     actorNames[actor.Name] = mark;
+                    if (type.Equals("CutMark", StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (!cutMarks.ContainsKey(cutName)) cutMarks.Add(cutName, mark);
+                        if (!cutMarks.ContainsKey(actor.Name)) cutMarks.Add(actor.Name, mark);
+                    }
                 }
             }
-            if (poses.TryGetValue(name, out var pose) || actorNames.TryGetValue(name, out pose))
+            Mark pose;
+            bool found = poses.TryGetValue(name, out pose) || actorNames.TryGetValue(name, out pose);
+            // Some original maps tag a destination CutMark without the "_Loc" suffix
+            // (Quidditch CutMark30 is tagged GFemSly4 while GiveMeKids.int runs
+            // GFemSly4_Loc). Keep the strict lookup first and only fall back to a
+            // CutMark with the base name, never to a character's live transform.
+            if (!found && name.Length > 4 && name.EndsWith("_Loc", StringComparison.OrdinalIgnoreCase))
+            {
+                string baseName = name.Substring(0, name.Length - 4);
+                Mark candidate;
+                if (cutMarks.TryGetValue(baseName, out candidate))
+                {
+                    pose = candidate;
+                    found = true;
+                    if (loggedAliases.Add(name))
+                        Debug.Log($"Cutscene mark alias {name} -> {pose.Actor.Name} ({map.ClassName(pose.Actor)})");
+                }
+            }
+            if (found)
             {
                 var authored = pose.Properties;
                 position = authored.Position;

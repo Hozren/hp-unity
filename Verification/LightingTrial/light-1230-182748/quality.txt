@@ -1,0 +1,51 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\SoftVerified182727\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-182748\settings -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-182748\light-1230-182748-quality\player.log
+ions=1
+DRV CMD frontkey Tab pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Tab page=Lighting focus=shadow-quality
+DRV CMD waitr .16 pos=(-121.09, 17.34, -9.60)
+DRV CMD frontkey LeftArrow pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY LeftArrow page=Lighting focus=bounce-quality
+DRV CMD waitr .16 pos=(-121.09, 17.34, -9.60)
+HALL quality shadows=0 bounce=0 shafts=1 reflections=1
+HALL quality shadows=0 bounce=0 shafts=1 reflections=1
+DRV CMD frontkey Tab pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Tab page=Lighting focus=bounce-quality
+DRV CMD waitr .16 pos=(-121.09, 17.34, -9.60)
+DRV CMD frontkey LeftArrow pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY LeftArrow page=Lighting focus=shaft-quality
+DRV CMD waitr .16 pos=(-121.09, 17.34, -9.60)
+HALL quality shadows=0 bounce=0 shafts=0 reflections=1
+HALL quality shadows=0 bounce=0 shafts=0 reflections=1
+DRV CMD frontkey Tab pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY Tab page=Lighting focus=shaft-quality
+DRV CMD waitr .16 pos=(-121.09, 17.34, -9.60)
+DRV CMD frontkey LeftArrow pos=(-121.09, 17.34, -9.60)
+DRV FRONTKEY LeftArrow page=Lighting focus=reflection-quality
+DRV CMD waitr .16 pos=(-121.09, 17.34, -9.60)
+HALL quality shadows=0 bounce=0 shafts=0 reflections=0
+HALL quality shadows=0 bounce=0 shafts=0 reflections=0
+DRV CMD shot menu0 pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182748-quality\menu0.png
+DRV CMD pause pos=(-121.09, 17.34, -9.60)
+DRV PAUSE now open=False
+DRV CMD waitr .45 pos=(-121.09, 17.34, -9.60)
+DRV CMD hallview -138 40 -17 -134 44 -11 65 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-138.00, 40.00, -17.00) target=(-134.00, 44.00, -11.00) fov=65
+DRV CMD waitr .4 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot steps0 pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182748-quality\steps0.png
+DRV CMD hallview -139 16 -17 -131 18 -17 65 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-139.00, 16.00, -17.00) target=(-131.00, 18.00, -17.00) fov=65
+DRV CMD waitr .4 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot light0 pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-182748-quality\light0.png
+DRV CMD waitr .35 pos=(-121.09, 17.34, -9.60)
+DRV CMD stop pos=(-121.09, 17.34, -9.60)
+HALL shafts restored=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-182748\light-1230-182748-quality

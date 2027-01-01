@@ -1,0 +1,50 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-121402\config -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-121402\light-1230-121402-cast\player.log
+ STATE name=LampEntrance8 class=LampEntrance lit=1 initial=1 active_flames=0 flames=0 engine_lights=0 virtual=-1 center=-131.470,19.247,-19.298
+MECH CMD shot LampEntrance8Before pos=(-130.87, 17.34, -17.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-5e6ml847\LampEntrance8Before.png
+MECH CMD aimhold pos=(-130.87, 17.34, -17.50)
+CURSORFX lock at (-131.25, 18.98, -18.65) rate=60
+CURSOR locked LampEntrance8 at (-130.06, 18.24, -15.09) -> (-0.31, 0.19, -0.93)
+MECH CMD wait .2 pos=(-130.87, 17.34, -17.50)
+MECH CMD aimrelease pos=(-130.87, 17.34, -17.50)
+MECH CMD wait 2 pos=(-130.87, 17.34, -17.50)
+CURSORFX hidden
+ACTOR TALK source=-64628 cue=AllDialog.PC_Hry_SpellCast_03a played replacing=False spatial=True
+WAND AUDIO type=4 effect=Magic_sfx.cast_Lumos played=True talk=PC_Hry_SpellCast_03a spoke=True gain=0.75 radiusUU=1600
+LUMOSFIX TOGGLE name=LampEntrance8 lit=0 engine_lights=0 virtual=0 flames=0
+HALL flames revision=1 updateMs=19
+CURSOR free at (-130.06, 18.24, -15.09) -> (-0.31, 0.19, -0.93)
+MECH WAIT health=100 pos=(-130.87, 17.34, -17.50)
+MECH CMD lumosfixtures LampEntrance8 pos=(-130.87, 17.34, -17.50)
+LUMOSFIX STATE name=LampEntrance8 class=LampEntrance lit=0 initial=1 active_flames=0 flames=0 engine_lights=0 virtual=-1 center=-131.470,19.247,-19.298
+MECH CMD shot LampEntrance8Off pos=(-130.87, 17.34, -17.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-5e6ml847\LampEntrance8Off.png
+MECH CMD aimhold pos=(-130.87, 17.34, -17.50)
+CURSORFX lock at (-131.25, 18.98, -18.65) rate=60
+CURSOR locked LampEntrance8 at (-130.06, 18.24, -15.09) -> (-0.31, 0.19, -0.93)
+MECH CMD wait .2 pos=(-130.87, 17.34, -17.50)
+MECH CMD aimrelease pos=(-130.87, 17.34, -17.50)
+MECH CMD wait 2 pos=(-130.87, 17.34, -17.50)
+CURSORFX hidden
+ACTOR TALK source=-64628 cue=AllDialog.PC_Hry_SpellCast_03b played replacing=False spatial=True
+WAND AUDIO type=4 effect=Magic_sfx.cast_Lumos played=True talk=PC_Hry_SpellCast_03b spoke=True gain=0.75 radiusUU=1600
+LUMOSFIX TOGGLE name=LampEntrance8 lit=1 engine_lights=0 virtual=0 flames=0
+HALL flames revision=2 updateMs=19
+CURSOR free at (-130.06, 18.24, -15.09) -> (-0.31, 0.19, -0.93)
+MECH WAIT health=100 pos=(-130.87, 17.34, -17.50)
+Peeves Peeves1 AnnoyanceFade pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 Defeated pos=(-9.191, 7.162, -9.990)
+MECH CMD lumosfixtures LampEntrance8 pos=(-130.87, 17.34, -17.50)
+LUMOSFIX STATE name=LampEntrance8 class=LampEntrance lit=1 initial=1 active_flames=0 flames=0 engine_lights=0 virtual=-1 center=-131.470,19.247,-19.298
+MECH CMD shot LampEntrance8On pos=(-130.87, 17.34, -17.50)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-5e6ml847\LampEntrance8On.png
+MECH CMD wait .4 pos=(-130.87, 17.34, -17.50)
+MECH CMD stop pos=(-130.87, 17.34, -17.50)
+HALL shafts restored=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-121402\light-1230-121402-cast

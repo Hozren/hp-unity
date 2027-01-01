@@ -28,7 +28,7 @@ namespace Hp2.Spells
         private int lives, serial;
         private CampaignState campaignState;
         private string candyKey;
-        private bool candiesRespawn;
+        private bool candiesRespawn, beansOnly;
         private long candyReadyTicks;
         private int hitSpawned;
         private bool pendingHit;
@@ -188,6 +188,7 @@ namespace Hp2.Spells
             spawner.spawnId = id;
             spawner.campaignState = state;
             spawner.candiesRespawn = candiesRespawn;
+            spawner.beansOnly = HasOnlyBeanOutputs(properties);
             if (candiesRespawn && state != null)
             {
                 spawner.candyKey = CandyRegeneration.Key(mapName, id);
@@ -220,14 +221,14 @@ namespace Hp2.Spells
 
         internal void ReceiveEcto()
         {
-            if (candiesRespawn && !HasAvailableHit) return;
+            if (beansOnly && (pendingHit || phase != Phase.Idle || !HasAvailableHit)) return;
             QueueHit();
         }
 
         internal bool ReceiveSpell(byte spell)
         {
             if (!isActiveAndEnabled || spell is not (1 or 4 or 13 or 19 or 20 or 21 or 22)) return false;
-            if (candiesRespawn && !HasAvailableHit) return false;
+            if (beansOnly && (pendingHit || phase != Phase.Idle || !HasAvailableHit)) return false;
             QueueHit();
             return true;
         }
@@ -439,6 +440,7 @@ namespace Hp2.Spells
             else
             {
                 id = spawnId + "/" + serial++;
+                if (bean) id = drops.FreshBeanId(id);
                 if (candiesRespawn && campaignState != null)
                     campaignState.SetCandyGeneration(candyKey, serial);
             }

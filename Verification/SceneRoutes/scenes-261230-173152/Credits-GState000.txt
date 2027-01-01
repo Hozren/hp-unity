@@ -1,0 +1,32 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --verify-embedded-only --config-dir D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-173152\Credits-GState000-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-173152\scenes-261230-173152-Credits-GState000\player.log
+V SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-scenes-261230-173152-Credits-GState000\Credits.unr.CutScene1.png
+DRV CMD wait .7 pos=(23.57, 3.93, -0.81)
+STAGE Hedwig1 frame=32 pos=(17.265, 5.644, -2.622) yaw=202.8 walk=False still=False gap=na dot=1.000 clip=Drop
+STAGE Hedwig1 frame=34 pos=(16.494, 6.078, -4.454) yaw=202.9 walk=False still=False gap=na dot=1.000 clip=Drop
+STAGE Hedwig1 frame=36 pos=(15.718, 6.487, -6.283) yaw=203.1 walk=False still=False gap=na dot=1.000 clip=Drop
+DRV CMD shot Credits.unr.CutScene1-b pos=(23.57, 3.93, -0.81)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-scenes-261230-173152-Credits-GState000\Credits.unr.CutScene1-b.png
+STAGE Hedwig1 frame=38 pos=(14.933, 6.874, -8.118) yaw=203.2 walk=False still=False gap=na dot=1.000 clip=Drop
+DRV CMD waitdone 95 pos=(23.57, 3.93, -0.81)
+DRV DONE pos=(23.57, 3.93, -0.81)
+DRV CMD waitr .35 pos=(23.57, 3.93, -0.81)
+STAGE Hedwig1 frame=40 pos=(14.140, 7.236, -9.960) yaw=203.4 walk=False still=False gap=na dot=1.000 clip=Drop
+STAGE Hedwig1 frame=42 pos=(13.346, 7.572, -11.791) yaw=203.5 walk=False still=False gap=na dot=1.000 clip=Drop
+STAGE Hedwig1 frame=44 pos=(12.541, 7.884, -13.632) yaw=203.7 walk=False still=False gap=na dot=1.000 clip=Drop
+STAGE Hedwig1 frame=46 pos=(11.731, 8.170, -15.473) yaw=203.8 walk=False still=False gap=na dot=1.000 clip=Drop
+STAGE Hedwig1 frame=48 pos=(10.914, 8.430, -17.316) yaw=204.0 walk=False still=False gap=na dot=1.000 clip=Drop
+STAGE Hedwig1 frame=50 pos=(10.092, 8.663, -19.158) yaw=204.1 walk=False still=False gap=na dot=1.000 clip=Drop
+STAGE Hedwig1 frame=52 pos=(9.264, 8.870, -21.003) yaw=204.3 walk=False still=False gap=na dot=1.000 clip=Drop
+STAGE Hedwig1 frame=54 pos=(8.430, 9.051, -22.848) yaw=204.4 walk=False still=False gap=na dot=1.000 clip=Drop
+STAGE Hedwig1 frame=56 pos=(7.592, 9.205, -24.690) yaw=204.5 walk=False still=False gap=na dot=1.000 clip=Drop
+STAGE Hedwig1 frame=58 pos=(6.748, 9.334, -26.536) yaw=204.6 walk=False still=False gap=na dot=1.000 clip=Drop
+STAGE Hedwig1 frame=60 pos=(5.897, 9.439, -28.386) yaw=204.7 walk=False still=False gap=na dot=1.000 clip=Drop
+STAGE Hedwig1 frame=62 pos=(5.050, 9.519, -30.223) yaw=204.8 walk=False still=False gap=na dot=1.000 clip=Drop
+DRV CMD stop pos=(23.57, 3.93, -0.81)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-173152\scenes-261230-173152-Credits-GState000

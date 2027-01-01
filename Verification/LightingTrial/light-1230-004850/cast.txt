@@ -1,0 +1,49 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-004850\light-1230-004850-cast\player.log
+DIO type=4 effect=Magic_sfx.cast_Lumos played=True talk=PC_Hry_SpellCast_03b spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-46.36, 0.49, -11.99) -> (0.07, 0.76, -0.65)
+LUMOSFIX TOGGLE name=LampEntrance0 lit=1 engine_lights=0 virtual=0 flames=0
+MECH WAIT health=100 pos=(-46.32, -0.54, -12.30)
+MECH CMD lumosfixtures LampEntrance0 pos=(-46.32, -0.54, -12.30)
+LUMOSFIX STATE name=LampEntrance0 class=LampEntrance lit=1 initial=1 active_flames=0 flames=0 engine_lights=0 virtual=-1 center=-46.127,3.317,-14.043
+MECH CMD shot LampEntrance0On pos=(-46.32, -0.54, -12.30)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-a0yd_a2z\LampEntrance0On.png
+MECH CMD stage FireHP2_bigtorch0 pos=(-46.32, -0.54, -12.30)
+MECH STAGE failed FireHP2_bigtorch0 center=(-17.344, -4.462, -10.974)
+MECH CMD wait .6 pos=(-18.30, -8.13, -7.40)
+MECH CMD lumosfixtures FireHP2_bigtorch0 pos=(-18.30, -12.14, -7.40)
+LUMOSFIX STATE name=FireHP2_bigtorch0 class=FireHP2_bigtorch1 lit=1 initial=1 active_flames=1 flames=1 engine_lights=0 virtual=-1 center=-17.344,-4.462,-10.974
+MECH CMD shot FireHP2_bigtorch0Before pos=(-18.30, -12.14, -7.40)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-a0yd_a2z\FireHP2_bigtorch0Before.png
+MECH CMD aimhold pos=(-18.30, -12.14, -7.40)
+CURSORFX seek at (-17.97, -7.32, -10.31) rate=20
+CURSOR free at (-18.33, -11.03, -7.16) -> (0.07, 0.76, -0.65)
+MECH CMD wait .2 pos=(-18.30, -12.14, -7.40)
+MECH CMD aimrelease pos=(-18.30, -14.93, -7.40)
+CURSORFX hidden
+MECH CMD wait 2 pos=(-18.30, -14.93, -7.40)
+MECH WAIT health=100 pos=(-18.30, -33.62, -7.40)
+MECH CMD lumosfixtures FireHP2_bigtorch0 pos=(-18.30, -68.58, -7.40)
+LUMOSFIX STATE name=FireHP2_bigtorch0 class=FireHP2_bigtorch1 lit=1 initial=1 active_flames=1 flames=1 engine_lights=0 virtual=-1 center=-17.344,-4.462,-10.974
+MECH CMD shot FireHP2_bigtorch0Off pos=(-18.30, -68.58, -7.40)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-a0yd_a2z\FireHP2_bigtorch0Off.png
+MECH CMD aimhold pos=(-18.30, -68.58, -7.40)
+CURSORFX seek at (-17.16, -55.36, -17.46) rate=20
+CURSOR free at (-18.34, -67.55, -7.08) -> (0.07, 0.76, -0.65)
+MECH CMD wait .2 pos=(-18.30, -68.58, -7.40)
+MECH CMD aimrelease pos=(-18.30, -78.20, -7.40)
+CURSORFX hidden
+MECH CMD wait 2 pos=(-18.30, -78.20, -7.40)
+MECH WAIT health=100 pos=(-18.30, -107.89, -7.40)
+MECH CMD lumosfixtures FireHP2_bigtorch0 pos=(-18.30, -189.71, -7.40)
+LUMOSFIX STATE name=FireHP2_bigtorch0 class=FireHP2_bigtorch1 lit=1 initial=1 active_flames=1 flames=1 engine_lights=0 virtual=-1 center=-17.344,-4.462,-10.974
+MECH CMD shot FireHP2_bigtorch0On pos=(-18.30, -189.71, -7.40)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-a0yd_a2z\FireHP2_bigtorch0On.png
+MECH CMD wait .4 pos=(-18.30, -189.71, -7.40)
+MECH CMD stop pos=(-18.30, -217.23, -7.40)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-004850\light-1230-004850-cast

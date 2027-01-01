@@ -1,0 +1,50 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-021552\config -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-021552\light-1230-021552-shadowOn\player.log
+00)
+DRV FRONTKEY Tab page=Video focus=back
+DRV CMD waitr .18 pos=(-19.00, -7.04, -13.00)
+DRV CMD frontkey Tab shift pos=(-19.00, -7.04, -13.00)
+DRV FRONTKEY Tab page=Video focus=local-shadows
+DRV CMD waitr .18 pos=(-19.00, -7.04, -13.00)
+DRV CMD frontkey Return pos=(-19.00, -7.04, -13.00)
+DRV FRONTKEY Return page=Video focus=enhanced-lighting
+DRV CMD waitr .18 pos=(-19.00, -7.04, -13.00)
+HALL field (135, 71, 252) spacing=1.05 daylight probes=1726016 bakeMs=779
+HALL flames revision=0 updateMs=29
+HALL shafts active=8
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+HALL transport surfaces=120456 probes=804279 graphMs=145
+HALL lighting view=Preview camera visibleProbes=1433042 HDR=True
+HALL lighting view=QA view camera visibleProbes=1433042 HDR=True
+DRV CMD shot video pos=(-19.00, -7.04, -13.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-021552-shadowOn\video.png
+DRV CMD pause pos=(-19.00, -7.04, -13.00)
+DRV PAUSE now open=False
+DRV CMD waitr .35 pos=(-19.00, -7.04, -13.00)
+DRV CMD shot near pos=(-19.00, -7.04, -13.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-021552-shadowOn\near.png
+DRV CMD tp -22 -6.6 -16 pos=(-19.00, -7.04, -13.00)
+DRV CMD waitr .45 pos=(-22.00, -6.60, -16.00)
+DRV CMD shot away pos=(-22.00, -7.04, -16.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-021552-shadowOn\away.png
+DRV CMD tp -34 -4 -18 pos=(-22.00, -7.04, -16.00)
+DRV CMD waitr .45 pos=(-34.00, -4.00, -18.00)
+DRV CMD hallview -38 1 -18 -30 -6 -18 63 pos=(-34.00, -5.85, -18.00)
+DRV CAM pos=(-38.00, 1.00, -18.00) target=(-30.00, -6.00, -18.00) fov=63
+DRV CMD waitr .35 pos=(-34.00, -5.85, -18.00)
+DRV CMD shot stairs pos=(-34.00, -5.85, -18.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-021552-shadowOn\stairs.png
+DRV CMD tp -28 -6.5 -18 pos=(-34.00, -5.85, -18.00)
+DRV CMD waitr .45 pos=(-28.00, -6.50, -18.00)
+DRV CMD shot clear pos=(-28.00, -7.04, -18.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-021552-shadowOn\clear.png
+DRV CMD waitr .3 pos=(-28.00, -7.04, -18.00)
+DRV CMD stop pos=(-28.00, -7.04, -18.00)
+HALL shafts restored=8
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-021552\light-1230-021552-shadowOn

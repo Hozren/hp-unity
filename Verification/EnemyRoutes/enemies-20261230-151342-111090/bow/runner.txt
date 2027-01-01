@@ -1,0 +1,53 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-151342-111090-bow\player.log
+6x256
+UIHD HP2_Menu/HP2CardFolio 512x512
+UIHD HP2_Menu/HP2StarCounter 256x256
+BSP lighting: 43 mapped surfaces, 64x128 atlas, 2471 shadow bytes
+LUMOSFIX BIND fixtures=2 missing=0 candle_template=none attached_emitters=0 fireplace_fx=FireHP2_bigtorch1
+LUMOSFIX SOURCE LampEntrance0
+LUMOSFIX SOURCE LampEntrance1
+Forest spiders loaded: placed=3 spawners=0 vuln=22
+HALL shafts restored=0
+HALL field (147, 113, 141) spacing=1.05 daylight probes=1542788 bakeMs=881
+HALL flames revision=0 updateMs=7
+Bowtruckle Bowtruckle1 twig hit damage=12
+Diffindo obstacles loaded: 12
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL directional resolution=2048 extent=92.16747 power=(0.52, 0.45, 0.32)
+HALL shafts active=0
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+HALL transport surfaces=55652 probes=565862 graphMs=73
+HALL lighting view=Preview camera visibleProbes=1306780 HDR=True
+Scene check Adv4Greenhouse #1 start Adv4Greenhouse.unr.CutScene3 frame=547 time=10.64 state=GState090 playerCaptures=0
+Level-start cutscene Adv4Greenhouse.unr.CutScene3
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 10, cues 
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=BaseCam visibleProbes=1306780 HDR=True
+MOVER VOICE Mover4 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover4 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=10.7411
+MOVER VOICE Mover10 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover10 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=10.7411
+Fast-forward started: Adv4Greenhouse.unr.CutScene3
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 11, cues 
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 13, cues HarryDoneIntro
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 15, cues HarryDoneIntro
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 17, cues HarryDoneIntro
+Scene check Adv4Greenhouse #1 finish Adv4Greenhouse.unr.CutScene3 frame=601 time=11.61 state=GState090 playerCaptures=0
+MECH CMD shot bark pos=(-39.01, -8.69, 69.93)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wy0wg4ex\bark.png
+Fast-forward ended
+MECH CMD health pos=(-39.01, -8.69, 69.93)
+MECH HEALTH 100
+Mover Mover4 (EntryBars) reached key 1 at (-39.22, -8.94, 81.08)
+Mover Mover10 (EntryBars) reached key 1 at (-38.81, -7.32, 80.87)
+MECH CMD wait .25 pos=(-39.01, -8.69, 69.93)
+MECH CMD stop pos=(-39.01, -8.69, 69.93)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-151342-111090-bow

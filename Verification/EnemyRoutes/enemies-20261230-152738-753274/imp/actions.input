@@ -1,0 +1,26 @@
+wait .8
+health
+learn 13
+tp .20 1.2 5.48
+wait .55
+lookat .088 .95 6.021
+trigger Imps1
+shot standby
+wait 1.9
+shot bite
+health
+aim Imp1
+wait .65
+npc Imp1 .33
+wait 1
+tp -2.95 1.4 6
+wait .5
+lookat -2.95 .71 11.44
+wait .3
+shot carried
+aimtap
+wait 2
+shot thrown
+health
+wait .25
+stop

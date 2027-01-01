@@ -52,7 +52,7 @@ STYLES = [
 ]
 
 FRAME_PAD = 8
-SUPERSAMPLE = 4
+SUPERSAMPLE = 2
 
 
 def frame_thickness(cell_width: int, cell_height: int) -> int:

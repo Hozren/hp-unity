@@ -1,0 +1,73 @@
+waitr 1
+debug
+waitr .25
+debuglight
+debug
+waitr .45
+hallview -76 -20 -47 -83 -21 -47 82
+waitr .33
+shot door
+hallview -77 -21 -47 -79 -21 -51 89
+waitr .33
+shot right
+hallview -77 -21 -47 -78 -21 -44 89
+waitr .33
+shot left
+hallview -72 -19 -47 -65 -14 -47 85
+waitr .33
+shot hall
+hallview -48 -11 -81 -56 -7 -81 70
+waitr .33
+shot archTest
+hallcheck 2
+waitr .3
+shot raw
+hallcheck 9
+waitr .3
+shot reflections
+hallcheck 1
+waitr .3
+shot buffers
+hallcheck 0
+debug
+waitr .2
+debuglight
+debug
+waitr .35
+shot old
+debug
+waitr .2
+debuglight
+debug
+hallview -49 -11 -81 -54 -8 -81 63
+waitr .33
+shot probe0
+hallview -32 -11 -81 -27 -8 -81 63
+waitr .33
+shot probe1
+hallview -40.6 -11 -90 -40.6 -6 -97 66
+waitr .33
+shot probe2
+hallview -40.6 -11 -99 -40.6 -5 -94 66
+waitr .33
+shot probe3
+hallview -40.6 -11 -108 -40.6 -5 -113 66
+waitr .33
+shot probe4
+hallview -40.6 -11 -121 -40.6 -5 -129 66
+waitr .33
+shot probe5
+hallview -40.6 -11 -72 -40.6 -4 -68 66
+waitr .33
+shot probe6
+hallview -40.6 -11 -70 -40.6 -6 -81 66
+waitr .33
+shot probe7
+hallview -40.6 -11 -130 -40.6 -6 -140 66
+waitr .33
+shot probe8
+hallview -45 -11 -115 -53 -11 -115 82
+waitr .33
+shot wall
+waitr .4
+stop

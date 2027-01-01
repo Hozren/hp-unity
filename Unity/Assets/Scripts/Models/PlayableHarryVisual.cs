@@ -42,6 +42,7 @@ namespace Hp2.Models
         internal const float MountSettleTween = .1f;
 
         public CharacterModel Model => model;
+        internal float IdleRootOffset { get; private set; }
         internal bool GoyleAppearance { get; private set; }
         internal bool DrinkingPotion => model && model.GetComponent<Hp2.Models.CutsceneBoneAnimation>() is { } channels &&
             channels.HasOwnedChannel(PotionAnimationBone, PotionAnimation);
@@ -64,8 +65,11 @@ namespace Hp2.Models
             feet.SetParent(actor,false);
             model=CharacterModel.Create(meshPackage,mesh,feet);
             model.SetPlacement(true,cylinderHeight*.5f,Vector3.zero,true);
+            model.SmoothSteps = true;
             model.EnableActorShadow = true;
             authored=cutsceneHarry;
+            model.WearStudio();
+            if (authored) authored.WearStudio();
             var wand = Array.Find(meshPackage.Exports, e => e.Name.Equals("WandMesh", StringComparison.OrdinalIgnoreCase)
                 && meshPackage.ClassName(e) == "SkeletalMesh");
             if (wand != null)
@@ -77,6 +81,10 @@ namespace Hp2.Models
             }
             SetGameplay(true);
             Select(Motion.Idle,true,.8f,0);
+            // Ledge heights are measured from the capsule base. The rendered
+            // sole also includes the model's bottom alignment allowance.
+            IdleRootOffset = model.Bones[0].position.y - feet.position.y +
+                model.StandingHeight - cylinderHeight * .5f;
         }
 
         internal void SetGoyle(bool goyle)

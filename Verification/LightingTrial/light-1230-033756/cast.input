@@ -1,0 +1,20 @@
+wait .8
+learn 4
+stage LampEntrance0
+wait .6
+lumosfixtures LampEntrance0
+shot LampEntrance0Before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures LampEntrance0
+shot LampEntrance0Off
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures LampEntrance0
+shot LampEntrance0On
+wait .4
+stop

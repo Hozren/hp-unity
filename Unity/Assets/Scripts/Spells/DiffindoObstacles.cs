@@ -28,6 +28,7 @@ namespace Hp2.Spells
         private sealed class Obstacle
         {
             public bool vines;
+            public Vector3 ropeSpan;
             public Transform model,cut,shimmer;
             public Collider block;
             public ActorProperties data;
@@ -69,6 +70,13 @@ namespace Hp2.Spells
                     cutBounds=mesh ? mesh.WorldPrimitiveBounds() : blocker.bounds,
                     state=new State {name=actor.Name,interval=data.Diffindo.cutInterval}};
                 node.objects.Add(item);
+                if (mesh && mesh.Renderer && map.ClassName(actor).StartsWith("DiffindoRope",StringComparison.OrdinalIgnoreCase))
+                {
+                    var size = mesh.Renderer.localBounds.size;
+                    var axis = size.x >= Mathf.Max(size.y,size.z) ? Vector3.right * size.x :
+                        size.y >= size.z ? Vector3.up * size.y : Vector3.forward * size.z;
+                    item.ropeSpan = mesh.Renderer.transform.TransformVector(axis);
+                }
                 item.vines = map.ClassName(actor).Equals("DiffindoVines", StringComparison.OrdinalIgnoreCase);
                 spells.RegisterBrush(actor, data, blocker, _ => node.Begin(item),
                     acceptsHit: () => !item.state.cutting && !item.state.removed);
@@ -154,7 +162,13 @@ namespace Hp2.Spells
             if(!obj.shimmer && !string.IsNullOrEmpty(spec.shimmer))
             {
                 obj.shimmer=particles.CreateEmitter(spec.shimmer,transform,obj.data.Position,true);
-                if(obj.shimmer) obj.shimmer.GetComponent<OriginalParticleEmitter>().SetSourceSize(
+                if (obj.shimmer && obj.ropeSpan.sqrMagnitude > .01f)
+                {
+                    obj.shimmer.SetPositionAndRotation(obj.cutBounds.center,
+                        Quaternion.FromToRotation(Vector3.right,obj.ropeSpan.normalized));
+                    obj.shimmer.GetComponent<OriginalParticleEmitter>().SetSourceSize(.94f*obj.ropeSpan.magnitude,.035f,.035f);
+                }
+                else if(obj.shimmer) obj.shimmer.GetComponent<OriginalParticleEmitter>().SetSourceSize(
                     obj.data.CollisionWidth*1.4f,obj.data.CollisionHeight*1.4f,obj.data.CollisionRadius*1.4f);
             }
             if (!obj.state.cutting) return;

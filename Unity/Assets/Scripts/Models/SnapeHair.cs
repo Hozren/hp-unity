@@ -56,7 +56,7 @@ namespace Hp2.Models
                 float thick = Mathf.Lerp(0.88f, 1.14f, (float)rng.NextDouble());
                 float rootOut = Mathf.Lerp(0.0052f, 0.0074f, (float)rng.NextDouble());
                 float midOut = Mathf.Lerp(0.0080f, 0.0108f, (float)rng.NextDouble());
-                float tipOut = Mathf.Lerp(0.0042f, 0.0058f, (float)rng.NextDouble());
+                float tipOut = Mathf.Lerp(0.0012f, 0.0031f, (float)rng.NextDouble());
 
                 int segments = 13, sides = 7;
                 int startVertex = newVerts.Count;
@@ -93,11 +93,12 @@ namespace Hp2.Models
                     if (t < 0.32f) radius = Mathf.Lerp(rootOut, midOut, t / 0.32f);
                     else if (t < 0.62f) radius = midOut * (0.95f + 0.07f * Mathf.Sin(t * 18f + phase));
                     else radius = Mathf.Lerp(midOut, tipOut, (t - 0.62f) / 0.38f);
-                    radius *= thick;
+                    radius *= thick*(.94f+.065f*Mathf.Sin(29*t+phase2));
                     for (int j = 0; j <= sides; j++)
                     {
                         float b = j / (float)sides * Mathf.PI * 2f;
-                        newVerts.Add(c + radius * (Mathf.Cos(b) * e1 + Mathf.Sin(b) * e2));
+                        float turn=b+.78f*t+.19f*Mathf.Sin(7*t+phase2);
+                        newVerts.Add(c + radius * (Mathf.Cos(turn) * e1 + .76f*Mathf.Sin(turn) * e2));
                         float u = 1f - (stripe + (j / (float)sides) * stripeWidth) / 1024f;
                         float v = (40f + t * 200f) / 1024f;
                         newUvs.Add(new Vector2(u, v));

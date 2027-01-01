@@ -58,6 +58,7 @@ namespace Hp2.Geometry
 
         public LightMapIndex[] LightMaps;
         private int editorPolys;
+        public ulong[] Visibility, Connectivity;
         public int[] LightActors, ZoneActors;
         private int[] leafLightStarts;
         public byte[] LightBits;
@@ -110,6 +111,23 @@ namespace Hp2.Geometry
         {
             int count = Index(r);
             Skip(r, count < 0 ? -2L * count : count);
+        }
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<UnrealPackage, BspWorld>
+            prepared = new System.Runtime.CompilerServices.ConditionalWeakTable<UnrealPackage, BspWorld>();
+
+#if !UNITY_5_3_OR_NEWER && !HP2_COMPILED
+        static BspWorld Resolve(UnrealPackage p)=>prepared.GetValue(p,Load);
+#endif
+        internal static void Prepare(UnrealPackage p) => Resolve(p);
+
+        internal static BspWorld LoadScene(UnrealPackage p)
+        {
+            var source = Resolve(p);
+            var scene = (BspWorld)source.MemberwiseClone();
+            // Portrait overrides rewrite surface flags and textures per scene.
+            scene.Surfaces = (BspSurface[])source.Surfaces.Clone();
+            return scene;
         }
 
         public static BspWorld Load(UnrealPackage p)
@@ -199,11 +217,14 @@ namespace Hp2.Geometry
             r.ReadInt32(); // shared BSP sides
             int zones = r.ReadInt32();
             if (zones < 0 || zones > 64) throw new InvalidDataException("Invalid BSP zone count");
+            Visibility = new ulong[zones];
+            Connectivity = new ulong[zones];
             ZoneActors = new int[zones];
             for (int i = 0; i < zones; i++)
             {
                 ZoneActors[i] = Index(r);
-                Skip(r, 16); // connectivity and visibility masks
+                Connectivity[i] = r.ReadUInt64();
+                Visibility[i] = r.ReadUInt64();
             }
             editorPolys = Index(r);
             LightMaps = new LightMapIndex[Count(r, 30)];
@@ -457,4 +478,3 @@ namespace Hp2.Geometry
             new BspVector { X = r.ReadSingle(), Y = r.ReadSingle(), Z = r.ReadSingle() };
     }
 }
-

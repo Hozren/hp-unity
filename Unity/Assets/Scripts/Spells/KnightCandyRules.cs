@@ -39,6 +39,21 @@ namespace Hp2.Spells
             return false;
         }
 
+        // Only for a new release. Keep the last slot numeric for ChestLootForDrop
+        // and keep retries separate from the chest's numbered cooldown cycles.
+        internal static string FreshDropId(string id, Func<string, bool> collected)
+        {
+            if (!collected(id)) return id;
+            int split = id.LastIndexOf('/');
+            string prefix = id.Substring(0, split) + "/retry";
+            string slot = id.Substring(split);
+            for (int retry = 1; ; retry++)
+            {
+                string candidate = prefix + retry.ToString(CultureInfo.InvariantCulture) + slot;
+                if (!collected(candidate)) return candidate;
+            }
+        }
+
         internal static bool NeedsFallback(int physicalCandySpawned) => physicalCandySpawned <= 0;
 
         internal static int GuaranteedCandyCount(int physicalCandySpawned, int fallbackCandy) =>

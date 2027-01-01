@@ -1,0 +1,35 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-151035-912636-Adv8Forest\player.log
+s=(-128.8288, -28.8544, 50.8000) clip=idle3
+MECH CMD enemy CornishPixie2 pos=(-134.22, -18.42, -160.54)
+ENEMY CornishPixie2 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(3.0000, 3.0000, 3.0000) pos=(-137.3774, -21.6385, -77.1214) clip=Fly
+MECH CMD enemy CornishPixie3 pos=(-134.22, -18.42, -160.54)
+ENEMY CornishPixie3 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(3.0000, 3.0000, 3.0000) pos=(-133.0203, -21.5990, -81.4025) clip=Fly
+MECH CMD enemy SpiderLarge0 pos=(-134.22, -18.42, -160.54)
+ENEMY SpiderLarge0 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(0.7000, 0.7000, 0.7000) pos=(-123.5008, -19.2012, -104.4309) clip=Idle
+MECH CMD enemy SpiderLarge1 pos=(-134.22, -18.42, -160.54)
+ENEMY SpiderLarge1 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-140.1519, -14.1648, -101.4890) clip=Idle
+MECH CMD enemy Tentacula0 pos=(-134.22, -18.42, -160.54)
+ENEMY Tentacula0 mesh=skvenomous1Mesh bones=86 verts=523 materials=2 textured=2 active=True scale=(2.5000, 2.5000, 2.5000) pos=(-76.8731, -22.1488, -112.5855) clip=idlemad
+MECH CMD enemy SpiderLarge2 pos=(-134.22, -18.42, -160.54)
+ENEMY SpiderLarge2 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.4000, 1.4000, 1.4000) pos=(-108.1919, -36.0521, 26.8673) clip=Idle
+MECH CMD enemy SpiderLarge3 pos=(-134.22, -18.42, -160.54)
+ENEMY SpiderLarge3 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.4000, 1.4000, 1.4000) pos=(-105.1845, -36.1120, 25.3299) clip=Idle
+MECH CMD enemy SpiderLarge6 pos=(-134.22, -18.42, -160.54)
+ENEMY SpiderLarge6 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.4000, 1.4000, 1.4000) pos=(-102.5841, -36.5511, 8.1627) clip=Idle
+MECH CMD wait .25 pos=(-134.22, -18.42, -160.54)
+MECH WAIT health=100 pos=(-134.22, -18.42, -160.54)
+Dropped item dropped_8f4d81a439ca4ef78987e12e5ed5c115 (Jellybean) requested=(-100.367, -27.220, -107.789) placed=(-100.367, -27.220, -107.789)
+Dropped item dropped_074bf659f70c4c9681c205972f152a25 (Jellybean) requested=(-100.367, -27.220, -107.789) placed=(-100.367, -27.220, -107.789)
+Gnome ate GNOME1 Horklumps25 beans=2 pos=(-100.367, -28.490, -107.789)
+Dropped item dropped_4fb50db6d69b4bd5bfcaf4a1ae6d6125 (Jellybean) requested=(-103.762, -27.483, -107.268) placed=(-103.762, -27.483, -107.268)
+Dropped item dropped_2346818fdd6f48d29c4ab48266f19303 (Jellybean) requested=(-103.762, -27.483, -107.268) placed=(-103.762, -27.483, -107.268)
+Gnome ate GNOME0 Horklumps82 beans=2 pos=(-103.762, -28.753, -107.268)
+MECH CMD stop pos=(-134.22, -18.42, -160.54)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-151035-912636-Adv8Forest

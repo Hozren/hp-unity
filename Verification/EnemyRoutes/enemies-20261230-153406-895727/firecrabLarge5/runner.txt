@@ -1,0 +1,56 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153406-895727-firecrabLarge5\player.log
+emp\hp2-mech-wpxf2bq1\down.png
+MECH CMD aim firecrabLarge5 pos=(-28.72, 4.34, 22.73)
+Scripted spell 13 aimed at firecrabLarge5
+MECH AIM firecrabLarge5 hit=True
+MECH CMD wait .9 pos=(-28.72, 4.34, 22.73)
+MECH WAIT health=100 pos=(-28.72, 4.34, 22.73)
+Crab repeat Flipendo firecrabLarge5 clip=flip2back ouch=True hit=True time=8.870
+Spell 13 hit firecrabLarge5 (Crab)
+Gnome eating GNOME2 Horklumps18 clip=eatloop pos=(8.804, 10.262, 32.281)
+MECH CMD enemy firecrabLarge5 pos=(-28.72, 4.34, 22.73)
+ENEMY firecrabLarge5 mesh=skfirecrabMesh bones=53 verts=333 materials=2 textured=2 active=True scale=(4.0000, 4.0000, 4.0000) pos=(-18.4089, 4.5077, 22.8766) clip=flip2back
+MECH CMD shot pushed pos=(-28.72, 4.34, 22.73)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wpxf2bq1\pushed.png
+MECH CMD wait 10 pos=(-28.72, 4.34, 22.73)
+Dropped item dropped_155d7f2f80d24bb098f3edaea74e51b7 (Jellybean) requested=(8.804, 11.532, 32.281) placed=(8.804, 11.532, 32.281)
+Dropped item dropped_f4c67a6ee259407896095593cb91d491 (Jellybean) requested=(8.804, 11.532, 32.281) placed=(8.804, 11.532, 32.281)
+Gnome ate GNOME2 Horklumps18 beans=2 pos=(8.804, 10.262, 32.281)
+Gnome eating GNOME2 Horklumps17 clip=eatloop pos=(6.727, 10.262, 34.139)
+MECH WAIT health=100 pos=(-28.72, 4.34, 22.73)
+Dropped item dropped_82c57e1ca6c84f5283db068516dc4a97 (Jellybean) requested=(6.727, 11.532, 34.139) placed=(6.727, 11.532, 34.139)
+Dropped item dropped_94c77528a6fb4be88f9d6ada9223a3f4 (Jellybean) requested=(6.727, 11.532, 34.139) placed=(6.727, 11.532, 34.139)
+Gnome ate GNOME2 Horklumps17 beans=2 pos=(6.727, 10.262, 34.139)
+Gnome collected bean, held=1
+Gnome collected bean, held=2
+Gnome collected bean, held=3
+MECH WAIT health=100 pos=(-28.72, 4.34, 22.73)
+Gnome collected bean, held=4
+Gnome collected bean, held=5
+Gnome collected bean, held=6
+Gnome collected bean, held=7
+MECH WAIT health=100 pos=(-28.72, 4.34, 22.73)
+Gnome collected bean, held=8
+Gnome collected bean, held=9
+MECH WAIT health=100 pos=(-28.72, 4.34, 22.73)
+Gnome collected bean, held=10
+MECH WAIT health=100 pos=(-28.72, 4.34, 22.73)
+MECH CMD enemy firecrabLarge5 pos=(-28.72, 4.34, 22.73)
+ENEMY firecrabLarge5 mesh=skfirecrabMesh bones=53 verts=333 materials=2 textured=2 active=True scale=(4.0000, 4.0000, 4.0000) pos=(-18.3105, 4.3696, 22.8780) clip=onback
+MECH CMD shot recover pos=(-28.72, 4.34, 22.73)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-wpxf2bq1\recover.png
+MECH CMD health pos=(-28.72, 4.34, 22.73)
+MECH HEALTH 100
+MECH CMD wait .25 pos=(-28.72, 4.34, 22.73)
+MECH CMD stop pos=(-28.72, 4.34, 22.73)
+Snail orangesnail0 trail disabled; cause=disabled cleared=40
+Snail orangesnail1 trail disabled; cause=disabled cleared=40
+Snail orangesnail4 trail disabled; cause=disabled cleared=40
+HALL shafts restored=6
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-153406-895727-firecrabLarge5

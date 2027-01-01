@@ -1,0 +1,53 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-120139\Sepia_Hallway-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-120139\light-1230-120139-Sepia_Hallway\player.log
+2, -65.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-120139-Sepia_Hallway\game.png
+DRV CMD hallview -40.23 -11.44 -65.84 -37.23 -11.54 -61.84 78 pos=(-40.23, -11.92, -65.84)
+DRV CAM pos=(-40.23, -11.44, -65.84) target=(-37.23, -11.54, -61.84) fov=78
+DRV CMD waitr .25 pos=(-40.23, -11.92, -65.84)
+DRV CMD shot classic pos=(-40.23, -11.92, -65.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-120139-Sepia_Hallway\classic.png
+DRV CMD debug pos=(-40.23, -11.92, -65.84)
+DRV DEBUG toggled
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+DRV CMD waitr .3 pos=(-40.23, -11.92, -65.84)
+DRV CMD shot panel pos=(-40.23, -11.92, -65.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-120139-Sepia_Hallway\panel.png
+DRV CMD debuglight pos=(-40.23, -11.92, -65.84)
+Trial lighting 1 enabled=True
+HALL field (79, 53, 109) spacing=1.05 daylight probes=294596 bakeMs=167
+HALL flames revision=0 updateMs=7
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL shafts active=0
+HALL transport surfaces=11740 probes=93700 graphMs=25
+HALL lighting view=Preview camera visibleProbes=234627 HDR=True
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=234627 HDR=True
+DRV CMD waitr .25 pos=(-40.23, -11.92, -65.84)
+DRV CMD shot checked pos=(-40.23, -11.92, -65.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-120139-Sepia_Hallway\checked.png
+DRV CMD debug pos=(-40.23, -11.92, -65.84)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-40.23, -11.92, -65.84)
+DRV CMD shot trial pos=(-40.23, -11.92, -65.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-120139-Sepia_Hallway\trial.png
+DRV CMD debug pos=(-40.23, -11.92, -65.84)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-40.23, -11.92, -65.84)
+DRV CMD debuglight pos=(-40.23, -11.92, -65.84)
+Trial lighting 1 enabled=False
+HALL shafts restored=0
+DRV CMD debug pos=(-40.23, -11.92, -65.84)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-40.23, -11.92, -65.84)
+DRV CMD shot restored pos=(-40.23, -11.92, -65.84)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-120139-Sepia_Hallway\restored.png
+DRV CMD waitr .4 pos=(-40.23, -11.92, -65.84)
+DRV CMD stop pos=(-40.23, -11.92, -65.84)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-120139\light-1230-120139-Sepia_Hallway

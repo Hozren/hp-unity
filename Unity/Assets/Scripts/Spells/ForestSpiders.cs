@@ -392,7 +392,7 @@ namespace Hp2.Spells
                 var position = spider.body.position;
                 if (TryFindLanding(position, drop, out var floor))
                 {
-                    spider.body.position = floor;
+                    spider.body.position = floor + Vector3.up * spider.biteHalfHeight;
                     state.fallSpeed = 0f;
                     string landing = spider.model && spider.model.HasSequence("Landed") ? "Landed" : "jump2walk";
                     AnimateOpening(spider, Mode.WallLanding, landing);
@@ -457,7 +457,7 @@ namespace Hp2.Spells
         private Vector3 BiteOffset(Spider spider)
         {
             var center = spider.body.position;
-            // The walking controller places the spider root at the floor; authored actors use the cylinder centre.
+            // Older checkpoints can still have a walking root at floor height.
             const float probe = .05f;
             if (TryFindLanding(center + Vector3.up * probe, 2f * probe, out _))
                 center += Vector3.up * spider.biteHalfHeight;
@@ -610,7 +610,7 @@ namespace Hp2.Spells
             Vector3 dest = position + direction * distance;
             if (!Physics.Raycast(dest + Vector3.up * .5f, Vector3.down, out var ground, 1.4f, ~0, QueryTriggerInteraction.Ignore) ||
                 ground.normal.y < .55f) return false;
-            dest.y = ground.point.y;
+            dest.y = ground.point.y + spider.biteHalfHeight;
             spider.body.SetPositionAndRotation(dest, faceTravel ? Quaternion.LookRotation(direction) : spider.body.rotation);
             spider.state.position = dest;
             return true;

@@ -1,5 +1,17 @@
 # Гарри Поттер и Тайная комната — порт кампании на Unity 6
 
+[Вода на восьми картах](Verification/Water/README.md) · [Проверки эффектов, меню и FPS](tests/TextureRoutes/README.md)
+
+[13 настроек производительности P4–P7](Verification/Tuning/README.md) · [График FPS и переходов](Verification/Tuning/index.html) · [Предыдущие P0–P3](Verification/Performance/README.md) · [Тесты производительности](tests/Performance/README.md)
+
+[Комната преподавателей и взрослых](Art/Faculty/README.md) · [Проверка 11 моделей](Verification/Faculty/README.md)
+
+[Ученики, мантия V12 и параметрическая форма с юбкой](Art/Students/README.md) · [Проверка 71 варианта в Windows](Verification/Students/README.md)
+
+[Импорт моделей HPModels.u в Blender](Verification/BlenderHP2/README.md)
+
+[HarryStudio — модель, гардероб и исходники Blender](Art/HarryStudio/README.md) · [Версия Windows V12](Verification/Drape12/README.md) · [Складки V11](Verification/Drape/README.md) · [Предыдущая версия V10](Verification/HarryGame/README.md)
+
 **Неофициальный порт одиночной кампании Harry Potter and the Chamber of Secrets (PC) на Unity 6.** Знакомые карты, герои, заклинания, дуэли, квиддич и кат-сцены — на современном движке, с улучшенной графикой, русскими субтитрами и сохранениями. Играть можно на Windows и в браузере.
 
 [Играть в браузере](https://hozren.github.io/hp-unity/) · [Windows-сборка в GitHub Actions](https://github.com/Hozren/hp-unity/actions/workflows/build.yml) · [Ход разработки](STATUS.md)
@@ -42,6 +54,7 @@
 | Выпить зелье | Q или пробел |
 | Пауза и меню | Esc |
 | Выбор карты | F1 |
+| Экспериментальный свет | В шапке F1 на Entryhall_hub, Grandstaircase_hub и Adv1Willow. Переключается сразу, действует до конца сеанса на этих трёх картах. |
 
 ## Системные требования
 
@@ -86,6 +99,7 @@
 
 - [STATUS.md](STATUS.md) — текущее состояние, проверки и известные ограничения.
 - [INVENTORY.md](INVENTORY.md) — инвентаризация содержимого, история сборок, хеши и ссылки на отчёты.
+- [UIInventory/README.md](UIInventory/README.md) — полный инвентарь экранного интерфейса: экраны, кнопки, окна, флажки, ползунки, HUD, поля и привязки ввода.
 - [Verification/ReadmeGallery/README.md](Verification/ReadmeGallery/README.md) — как сделаны новые кадры для этого README.
 - [Verification/TextureUtx/README.md](Verification/TextureUtx/README.md) — HD-текстуры в DXT `.utx`, новый загрузчик и проверка.
 

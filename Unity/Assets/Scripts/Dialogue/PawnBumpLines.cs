@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Hp2.Dialogue
 {
-    internal sealed class PawnBumpLines : MonoBehaviour
+    internal sealed partial class PawnBumpLines : MonoBehaviour
     {
         private sealed class Speaker
         {
@@ -66,6 +66,7 @@ namespace Hp2.Dialogue
                 Height = props.HasCollisionHeightOverride ? props.CollisionHeight : settings.CollisionHeight
             };
             speakers.Add(model, speaker);
+            if (speaker.CouldWatchForHarry) RegisterWatcher(model, speaker, props, settings);
             if (useBlocker && speaker.Collides && (props.BumpBlocksPlayer ?? settings.BumpBlocksPlayer))
             {
                 speaker.Body = InstallBlocker(model.transform.parent, speaker.Radius, speaker.Height);
@@ -78,6 +79,7 @@ namespace Hp2.Dialogue
             if (!speakers.TryGetValue(model, out var speaker)) return;
             if (speaker.Body) bodies.Remove(speaker.Body);
             speakers.Remove(model);
+            watchers.Remove(model);
         }
         internal bool IsSpeaking(CharacterModel model) => speaking == model;
 
@@ -147,6 +149,8 @@ namespace Hp2.Dialogue
             if (!player || !player.enabled || !movement) return;
             bool canSpeak = movement.enabled && !movement.NpcAlarm && !Hp2.Player.CampaignPauseMenu.BlocksGameplayInput;
             Vector3 center = player.transform.TransformPoint(player.center);
+            if (watchers.Count > 0 && canSpeak && !speaking && preview && director && director.ActiveScripts == 0)
+                WatchHarry(center);
             foreach (var pair in speakers)
             {
                 var model = pair.Key;
@@ -244,6 +248,8 @@ namespace Hp2.Dialogue
                 if (playback.TryStart(line, out var alarm)) duration = alarm.clip.length;
             }
             movement.NpcAlarm = true;
+            ClearPursuit();
+            GetComponent<CutsceneLeadActor>()?.StopPatrol(model);
             pendingAlarm = speaker.AlarmEvent;
             BeginReaction(model, center, duration, PickAlarmOption(speaker.AlarmAnimations) ?? "Idle");
             Debug.Log($"NPC caught Harry {model.transform.parent.name} event={pendingAlarm} line={line}");

@@ -1,0 +1,35 @@
+test_back (__main__.Drape.test_back) ... ok
+test_sag (__main__.Drape.test_sag) ... FAIL
+
+======================================================================
+FAIL: test_sag (__main__.Drape.test_sag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\HarryStudio\test_drape.py", line 15, in test_sag
+    self.assertGreater(depth[1]-depth[2],.020)
+AssertionError: 0.016817808151245117 not greater than 0.02
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.017s
+
+FAILED (failures=1)
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+Read blend: "D:\repos\hp_claude\hp2_campaign\Art\HarryStudio\Harry_HD_v16.blend"
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\HarryStudio\test_drape.py", line 33, in <module>
+    if not r.result.wasSuccessful():raise RuntimeError("drape failed")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: drape failed
+247 mean curvature mm 23.563532452834277 peak 60.408204793930054
+302 mean curvature mm 21.68014567149313 peak 47.14345932006836
+357 mean curvature mm 19.109822417560377 peak 40.467262268066406
+467 mean curvature mm 12.918306024451004 peak 25.85160732269287
+577 mean curvature mm 8.88990846119429 peak 17.48332381248474
+Sag mm 412 100.68
+Sag mm 467 89.81
+Sag mm 522 66.25
+Back projection [0.2706488370895386, 0.24437902867794037, 0.22756122052669525, 0.21273009479045868]
+
+Error: script failed, file: 'D:\repos\hp_claude\hp2_campaign\tests\HarryStudio\test_drape.py', exiting.
+
+Blender quit

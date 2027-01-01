@@ -1,0 +1,41 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-151035-912636-Adv4Greenhouse\player.log
+unattackbite knockback eatloop throw pos=(-39.01, -8.69, 69.93)
+ENEMY GNOME0 mesh=skgnomeMesh bones=38 verts=339 materials=3 textured=3 active=True scale=(1.2500, 1.2500, 1.2500) pos=(-28.4617, -8.8392, 29.6278) clip=runattack
+ENEMY CLIP GNOME0 Breath size=0.67591
+ENEMY CLIP GNOME0 runattack size=0.85138
+ENEMY CLIP GNOME0 runattackbite size=0.83758
+ENEMY CLIP GNOME0 knockback size=0.80857
+ENEMY CLIP GNOME0 eatloop size=0.72411
+ENEMY CLIP GNOME0 throw size=0.86221
+MECH CMD enemy Horklumps11 pos=(-39.01, -8.69, 69.93)
+ENEMY Horklumps11 mesh=skhorklumpsMesh bones=4 verts=92 materials=1 textured=1 active=True scale=(1.2000, 1.2000, 1.2000) pos=(-52.4685, -8.1126, 30.9262) clip=idle1
+Gnome eating GNOME0 Horklumps4 clip=eatloop pos=(-28.502, -8.839, 29.677)
+MECH CMD enemy Horklumps12 pos=(-39.01, -8.69, 69.93)
+ENEMY Horklumps12 mesh=skhorklumpsMesh bones=4 verts=92 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-50.3490, -8.1151, 28.8766) clip=Idle2
+MECH CMD enemy Horklumps13 pos=(-39.01, -8.69, 69.93)
+ENEMY Horklumps13 mesh=skhorklumpsMesh bones=4 verts=92 materials=1 textured=1 active=True scale=(1.4000, 1.4000, 1.4000) pos=(-50.8128, -8.1151, 30.5029) clip=idle1
+MECH CMD enemy SpikyPlant3 pos=(-39.01, -8.69, 69.93)
+ENEMY SpikyPlant3 mesh=skSpikyPlantMesh bones=47 verts=96 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-49.6100, -9.0957, 46.1143) clip=Idle
+MECH CMD enemy SpikyPlant4 pos=(-39.01, -8.69, 69.93)
+ENEMY SpikyPlant4 mesh=skSpikyPlantMesh bones=47 verts=96 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-52.7596, -9.0957, 45.3015) clip=Idle
+MECH CMD enemy SpikyPlant5 pos=(-39.01, -8.69, 69.93)
+ENEMY SpikyPlant5 mesh=skSpikyPlantMesh bones=47 verts=96 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(7.9972, -2.5933, 31.6363) clip=Idle
+MECH CMD enemy SpikyPlant6 Idle preattack attack pos=(-39.01, -8.69, 69.93)
+ENEMY SpikyPlant6 mesh=skSpikyPlantMesh bones=47 verts=96 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(15.0584, -2.5933, 37.8339) clip=Idle
+ENEMY CLIP SpikyPlant6 Idle size=1.23762
+ENEMY CLIP SpikyPlant6 preattack size=1.25979
+ENEMY CLIP SpikyPlant6 attack size=1.26902
+MECH CMD enemy SpikyPlant7 pos=(-39.01, -8.69, 69.93)
+ENEMY SpikyPlant7 mesh=skSpikyPlantMesh bones=47 verts=96 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(8.2512, -2.5933, -5.3461) clip=Idle
+MECH CMD enemy SpikyPlant8 pos=(-39.01, -8.69, 69.93)
+ENEMY SpikyPlant8 mesh=skSpikyPlantMesh bones=47 verts=96 materials=1 textured=1 active=True scale=(1.0000, 1.0000, 1.0000) pos=(5.8636, -2.5933, -7.3781) clip=Idle
+MECH CMD wait .25 pos=(-39.01, -8.69, 69.93)
+MECH CMD stop pos=(-39.01, -8.69, 69.93)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-151035-912636-Adv4Greenhouse

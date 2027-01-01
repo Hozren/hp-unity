@@ -1,0 +1,42 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\SoftVerified181533\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-181658\Ch3Diffindo-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-181658\light-1230-181658-Ch3Diffindo\player.log
+es_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover3 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=5.9858
+MOVER VOICE Mover11 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover11 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=5.9858
+DRV CMD shot sky pos=(49.75, -8.62, -13.31)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-181658-Ch3Diffindo\sky.png
+DRV CMD hallcheck 0 pos=(49.72, -8.62, -13.05)
+DRV CMD debug pos=(49.69, -8.62, -12.78)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(49.69, -8.62, -12.78)
+DRV CMD debuglight pos=(49.69, -8.62, -12.78)
+Trial lighting 1 enabled=False
+HALL shafts restored=3
+DRV CMD debug pos=(49.69, -8.62, -12.78)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(49.68, -8.62, -12.61)
+DRV CMD shot restored pos=(49.53, -8.62, -11.11)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-181658-Ch3Diffindo\restored.png
+DRV CMD waitr .4 pos=(49.52, -8.62, -11.02)
+Dropped item dropped_5a311bc377ea4b98974283b1416cab58 (Jellybean) requested=(9.574, -4.724, -38.105) placed=(9.574, -4.724, -38.105)
+Dropped item dropped_a618f9eaccf243a889a016f8eb868499 (Jellybean) requested=(9.574, -4.724, -38.105) placed=(9.574, -4.724, -38.105)
+Gnome ate GNOME3 Horklumps5 beans=2 pos=(9.574, -5.994, -38.105)
+Dropped item dropped_4c0ffa7bef834fdfb4a15cec157f7325 (Jellybean) requested=(20.079, -4.724, -38.209) placed=(20.079, -4.724, -38.209)
+Gnome ate GNOME5 Horklumps0 beans=1 pos=(20.079, -5.994, -38.209)
+DRV CMD stop pos=(49.45, -8.62, -10.32)
+Snail orangesnail0 trail disabled; cause=disabled cleared=11
+Snail orangesnail2 trail disabled; cause=disabled cleared=12
+Snail orangesnail3 trail disabled; cause=disabled cleared=12
+Snail orangesnail5 trail disabled; cause=disabled cleared=12
+Snail orangesnail7 trail disabled; cause=disabled cleared=13
+Snail orangesnail8 trail disabled; cause=disabled cleared=10
+Snail orangesnail6 trail disabled; cause=disabled cleared=14
+Snail orangesnail11 trail disabled; cause=disabled cleared=13
+Snail orangesnail10 trail disabled; cause=disabled cleared=13
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-181658\light-1230-181658-Ch3Diffindo

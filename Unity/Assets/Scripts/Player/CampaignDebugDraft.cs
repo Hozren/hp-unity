@@ -59,7 +59,7 @@ namespace Hp2.Player
         private static readonly (byte Id, string Name)[] WandSpells =
         {
             (13, "Флипендо"), (1, "Алохомора"), (4, "Люмос"), (22, "Риктусемпра"),
-            (20, "Скурдж"), (19, "Диффиндо"), (21, "Спонджифай")
+            (20, "Скурж"), (19, "Диффиндо"), (21, "Спонгифай")
         };
         private static readonly (byte Id, string Name)[] DuelSpells =
         {

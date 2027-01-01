@@ -17,6 +17,49 @@ namespace Hp2.Player
         private static string audioSection;
 
         internal static bool Loaded { get; private set; }
+        internal static bool EnhancedLighting { get; private set; }
+        internal enum Feature { MaterialCache, ShadowEvents, ShadowMerge, SpatialIndex, Instancing, HiZ, LightCull, GeometryJobs, CompiledMaps, ModelCache, GpuSkin, MeshLod, TextureStream }
+        internal static readonly Feature[] Features=(Feature[])Enum.GetValues(typeof(Feature));
+        static int requested, running;
+        internal static bool Selected(Feature f) => (requested & (1<<(int)f))!=0;
+        internal static bool Enabled(Feature f) => (running & (1<<(int)f))!=0;
+        internal static void SetFeature(Feature f,bool value)
+        {
+            if (!Save(game,"HP2.Performance",(f.ToString(),value.ToString()))) return;
+            int bit=1<<(int)f;
+            requested=value ? requested|bit : requested&~bit;
+        }
+        internal static void BeginMap()
+        {
+            PerfStats.Reset();
+            Hp2.Rendering.WaterView.ResetMap();
+            running=requested;
+            Debug.Log($"PERF active={running}");
+        }
+        internal enum Effect { Shadow, Bounce, Shaft, Reflection }
+        internal enum Water { Ripples, Flow, Highlights, Foam, Tint, Puddles, Rain, Contact, Refraction, Reflection, Caustics, Jets, WetStone, Mist }
+        internal static readonly Water[] WaterEffects=(Water[])Enum.GetValues(typeof(Water));
+        static readonly bool[] water = new bool[WaterEffects.Length];
+        internal static bool WaterEnabled(Water effect) => water[(int)effect];
+        internal static event Action WaterChanged;
+        internal static void SetWater(Water effect,bool enabled)
+        {
+            if (!Save(game,"HP2.Water",(effect.ToString(),enabled.ToString()))) return;
+            water[(int)effect]=enabled;
+            ApplyWater();
+        }
+        static void ApplyWater()
+        {
+            float On(Water effect) => WaterEnabled(effect) ? 1 : 0;
+            Shader.SetGlobalVector("_HpWater",new Vector4(On(Water.Ripples),On(Water.Flow),On(Water.Highlights),On(Water.Foam)));
+            Shader.SetGlobalVector("_HpWaterStyle",new Vector4(On(Water.Tint),On(Water.Puddles),On(Water.Rain),On(Water.Contact)));
+            Shader.SetGlobalVector("_HpWaterOptics",new Vector4(On(Water.Refraction),On(Water.Reflection),On(Water.Caustics),On(Water.WetStone)));
+            WaterChanged?.Invoke();
+            Debug.Log("WATER settings "+string.Join(",",water));
+        }
+        private static readonly int[] quality = {3,3,3,3};
+        internal static int Quality(Effect effect) => quality[(int)effect];
+        internal static bool LocalShadows => Quality(Effect.Shadow)>0;
         internal static bool Crosshair { get; private set; }
         internal static bool AutoAim { get; private set; } = true;
         internal static bool AutoCenterCamera { get; private set; }
@@ -54,6 +97,24 @@ namespace Hp2.Player
             MoveWhileCasting = Flag(user, "HGame.Harry", "bMoveWhileCasting", false);
             KeyboardLook = Flag(user, Pawn, "bEnableKBMove", false);
             UseXInput = Flag(game, WindowsClient, "UseXInput", true);
+            requested=0;
+            foreach(var f in Features)
+                if(Flag(game,"HP2.Performance",f.ToString(),f is Feature.MaterialCache or Feature.LightCull or Feature.ShadowEvents or Feature.ShadowMerge or Feature.GpuSkin)) requested|=1<<(int)f;
+            EnhancedLighting = Flag(game, WindowsClient, "EnhancedLighting", false);
+            foreach (var effect in WaterEffects)
+                water[(int)effect]=Flag(game,"HP2.Water",effect.ToString(),true);
+            ApplyWater();
+            foreach (Effect effect in Enum.GetValues(typeof(Effect)))
+            {
+                int fallback = effect==Effect.Shadow && !Flag(game,WindowsClient,"LocalShadows",true) ? 0 : 3;
+                quality[(int)effect] = Mathf.Clamp(Mathf.RoundToInt(Number(game,WindowsClient,effect+"Quality",fallback)),0,3);
+            }
+            // One-session preview. Do not overwrite the player's saved graphics options.
+            if (Array.IndexOf(Environment.GetCommandLineArgs(),"--studio-lighting")>=0)
+            {
+                EnhancedLighting=true;
+                for(int i=0;i<quality.Length;i++) quality[i]=3;
+            }
             Difficulty = user.Get(Pawn, "Difficulty")?.ToLowerInvariant() switch
             {
                 "difficultyhard" or "hard" => 2,
@@ -108,6 +169,24 @@ namespace Hp2.Player
                 ("BorderlessFullscreen", (mode != FullScreenMode.ExclusiveFullScreen).ToString()));
         }
 
+        internal static bool SetEnhancedLighting(bool value)
+        {
+            if (!Save(game, WindowsClient, ("EnhancedLighting", value.ToString()))) return false;
+            EnhancedLighting = value;
+            return true;
+        }
+
+        internal static void SetQuality(Effect effect, int value)
+        {
+            value = Mathf.Clamp(value,0,3);
+            if (Quality(effect)==value) return;
+            var entry = (effect+"Quality",value.ToString(Invariant));
+            bool saved = effect == Effect.Shadow
+                ? Save(game,WindowsClient,entry,("LocalShadows",(value>0).ToString()))
+                : Save(game,WindowsClient,entry);
+            if (saved) quality[(int)effect]=value;
+        }
+
         internal static void SetCrosshair(bool value)
         {
             if (Save(user, Hud, ("Crosshair", value ? "1" : "0"))) Crosshair = value;
@@ -160,6 +239,16 @@ namespace Hp2.Player
             if (SaveVolume("MusicVolume", gain)) MusicGain = LoadVolume("MusicVolume");
         }
 
+        internal static void ResetControls()
+        {
+            SetMouseGain(Mathf.Clamp(Number(user, Pawn, "MouseSensitivity", 5f, true) / 5f, .2f, 2f));
+            SetInvertMouse(Flag(user, Pawn, "bInvertMouse", false, true));
+            SetCrosshair(Flag(user, Hud, "Crosshair", false, true));
+            SetAutoAim(Flag(user, Pawn, "MyAutoAim", true, true));
+            SetAutoCenterCamera(Flag(user, "HGame.Harry", "bAutoCenterCamera", false, true));
+            SetKeyboardLook(Flag(user, Pawn, "bEnableKBMove", false, true));
+        }
+
         private static float AudioScale => audioSection == LegacyAudio ? 255f : 1f;
         private static float LoadVolume(string key) => Mathf.Clamp01(Number(game, audioSection, key, AudioScale) / AudioScale);
         private static bool SaveVolume(string key, float gain) => Save(game, audioSection,
@@ -171,13 +260,14 @@ namespace Hp2.Player
             int.TryParse(game.Get(WindowsClient, key), NumberStyles.Integer, Invariant, out int value) && value > 0
                 ? value : fallback;
 
-        private static float Number(GameIni ini, string section, string key, float fallback) =>
-            float.TryParse(ini.Get(section, key), NumberStyles.Float, Invariant, out float value) &&
+        private static float Number(GameIni ini, string section, string key, float fallback, bool defaults = false) =>
+            float.TryParse(defaults ? ini.GetDefault(section, key) : ini.Get(section, key),
+                NumberStyles.Float, Invariant, out float value) &&
             !float.IsNaN(value) && !float.IsInfinity(value) ? value : fallback;
 
-        private static bool Flag(GameIni ini, string section, string key, bool fallback)
+        private static bool Flag(GameIni ini, string section, string key, bool fallback, bool defaults = false)
         {
-            string value = ini.Get(section, key);
+            string value = defaults ? ini.GetDefault(section, key) : ini.Get(section, key);
             if (bool.TryParse(value, out bool flag)) return flag;
             return int.TryParse(value, NumberStyles.Integer, Invariant, out int number) ? number != 0 : fallback;
         }

@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>HP2 · Проверка 13 настроек</title>
+<style>
+body{background:#111b26;color:#ecf1f8;font:16px system-ui;margin:4% auto;padding:0 20px;max-width:1040px}
+header,.row{display:grid;grid-template-columns:minmax(175px,1fr) 2fr 70px 86px;gap:10px;align-items:center}
+select{font:inherit;padding:8px 14px;color:inherit;background:#1a293a;border:1px solid #7292a8;border-radius:5px}
+header{margin:20px 0 4px;color:#b3c9de}p,small{color:#abc0d2}h1{font-size:clamp(23px,4vw,38px);margin:0}
+.row{padding:8px 0;border-top:1px solid #304154;font-variant-numeric:tabular-nums}
+a{display:block;background:#2a394b;margin:4px 0}i{display:block;height:10px;background:#65c2ee}
+a+a i{opacity:.67}b{text-align:right}.positive{color:#60e3ae}.negative{color:#ffb079}
+@media(max-width:570px){body{font-size:13px;padding:0 8px}header,.row{grid-template-columns:125px 1fr 52px 60px;gap:4px}}
+</style>
+<h1>Большая лестница → Вестибюль</h1>
+<p>13 отдельных настроек · RTX 4060 · 1920 × 1080 · высокий уровень всех эффектов</p>
+<select aria-label="Показатель">
+<option value="fps">Средний FPS</option><option value="low1">1% low, FPS</option>
+<option value="p95">P95 времени кадра, мс</option><option value="load">Первая загрузка, с</option>
+<option value="travel">Переход, с</option><option value="prepare">Подготовка теней, мс</option>
+<option value="draws">Команды теней за кадр</option><option value="faces">Грани теневых карт</option>
+<option value="changed">Изменённые пиксели</option></select>
+<header><span>Режим</span><span>Два запуска</span><b>Среднее</b><b>Δ</b></header>
+<main></main>
+<p>Δ относительно режима со всеми 13 выключенными настройками. Нажмите на полосу для просмотра журнала. Порог для пикселей — 12 уровней яркости на контрольном кадре лестницы. Небольшие различия между запусками могут быть вызваны анимацией и колебаниями нагрузки.</p>
+<script>
+const data=@@DATA@@;
+const selector=document.querySelector('select');
+function render(){
+ const k=selector.value, max=Math.max(1,...data.map(d=>d[k]));
+ const mean=i=>(data[i][k]+data[i+1][k])/2, base=mean(0);
+ let body='';
+ for(let i=0;i<data.length;i+=2){
+   const v=mean(i),diff=100*(v-base)/(base||1),sign=(k==='fps'||k==='low1')?1:-1;
+   const bars=data.slice(i,i+2).map(d=>'<a title="'+d[k]+'" href="'+d.folder+'/'+d.run+'/player.log"><i style="width:'+100*d[k]/max+'%"></i></a>').join('');
+   body+='<div class="row"><span>'+data[i].label+'</span><div>'+bars+'</div><b>'+v.toFixed(2)+'</b><b class="'+(Math.abs(diff)<1?'':diff*sign>0?'positive':'negative')+'">'+(i?(diff>0?'+':'')+diff.toFixed(1)+'%':'—')+'</b></div>';
+ }
+ document.querySelector('main').innerHTML=body;
+}
+selector.onchange=render;render();
+</script></html>

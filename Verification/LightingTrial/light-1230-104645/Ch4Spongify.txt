@@ -1,0 +1,48 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104645\Ch4Spongify-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104645\light-1230-104645-Ch4Spongify\player.log
+-52.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104645-Ch4Spongify\panel.png
+DRV CMD debuglight pos=(0.02, -5.37, -52.04)
+Trial lighting 1 enabled=True
+HALL field (161, 128, 145) spacing=1.2075 daylight probes=941974 bakeMs=759
+HALL flames revision=0 updateMs=24
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL shafts active=21
+HALL solar slices=18 openings=18
+HALL transport surfaces=106646 probes=642815 graphMs=188
+HALL lighting view=BaseCam visibleProbes=789672 HDR=True
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=789672 HDR=True
+DRV CMD waitr .25 pos=(0.02, -5.37, -52.04)
+DRV CMD shot checked pos=(0.02, -5.37, -52.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104645-Ch4Spongify\checked.png
+DRV CMD debug pos=(0.02, -5.37, -52.04)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(0.02, -5.37, -52.04)
+DRV CMD shot trial pos=(0.02, -5.37, -52.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104645-Ch4Spongify\trial.png
+DRV CMD debug pos=(0.02, -5.37, -52.04)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(0.02, -5.37, -52.04)
+DRV CMD debuglight pos=(0.02, -5.37, -52.04)
+Trial lighting 1 enabled=False
+HALL shafts restored=21
+DRV CMD debug pos=(0.02, -5.37, -52.04)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(0.02, -5.37, -52.04)
+Hedwig Hedwig0 follows Hedwig: InterpolationPoint0 -> InterpolationPoint1
+DRV CMD shot restored pos=(0.02, -5.37, -52.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-104645-Ch4Spongify\restored.png
+DRV CMD waitr .4 pos=(0.02, -5.37, -52.04)
+Scene Ch4SpongifyIntro.int waiting at line 13, cues ThreadPicker,FirstTimeThread,HarryDone1
+MOVER VOICE Mover91 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover91 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=4.6525
+MOVER VOICE Mover92 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover92 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=4.6525
+DRV CMD stop pos=(0.02, -5.37, -52.04)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-104645\light-1230-104645-Ch4Spongify

@@ -1,0 +1,757 @@
+Mono path[0] = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/Managed'
+Mono config path = 'D:/repos/hp_claude/hp2_campaign/Builds/Windows/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.0.73f1 (a166abc3bf0e)
+[Subsystems] Discovering subsystems at path D:/repos/hp_claude/hp2_campaign/Builds/Windows/Campaign_Data/UnitySubsystems
+kGfxThreadingModeSplitJobs is not supported on Direct3D 11. Reverting to kGfxThreadingModeClientWorkerJobs instead.
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4060 (ID=0x2882)
+    Vendor:   NVIDIA
+    VRAM:     7956 MB
+    Driver:   32.0.16.2114
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.069 seconds
+- Finished resetting the current domain, in  0.001 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 0.503700 ms
+Campaign build 2026-12-30 13:57:39 +01:00
+User settings: Crosshair=0 MyAutoAim=1 bMoveWhileCasting=False bEnableKBMove=False
+INI settings: sound=0.9 music=0.52 sensitivity=1 invert=False fov=100 dollyZoom=False
+UIHD FrontEnd/Background 1920x1648
+UIHD FrontEnd/buttonThumbUp 672x612
+UIHD FrontEnd/HP2Slider 700x64
+UIHD FrontEnd/HP2SliderKnob 52x80
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+Map loading clips: 11 available
+Map loading screen shown
+Map loading clip 19-Diffindo
+Map loading caption dots=0
+Unexpected timestamp values detected. This can occur in H.264 videos not encoded with the baseline profile. Timestamps will be skewed to correct the playback for D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign_Data\StreamingAssets\LoadingClips\19-Diffindo.mp4
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign_Data\StreamingAssets\LoadingClips\19-Diffindo.mp4
+Map loading caption dots=1
+HALL fixed lamps=30
+LUMOSFIX PREPARE map=Ch3Diffindo fixtures=42 lit=42 flames=109 engine_linked=33 virtual=9 targets=42
+Map loading caption dots=2
+MECH MAP  state=GState095
+BSP lighting: 5439 mapped surfaces, 1024x1024 atlas, 651818 shadow bytes
+HDTEX Diffindo/Wall.HogBrick2_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.HogBrick2Plain_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.HogBrickGrass_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.exteriorborder_Diff opaque 512x256 DXT1
+Map loading clip ready 19-Diffindo
+HDTEX Diffindo/Arch.LeafTwistArch_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Columns.trim_A_B_Diff opaque 256x64 DXT1
+HDTEX Diffindo/Wall.LeafRunner_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Details.Frame_C_Diff opaque 128x128 DXT1
+HDTEX Diffindo/Wall.palestone_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Columns.GrayColumn_01_1_Diff opaque 128x512 DXT1
+HDTEX Diffindo/Wall.PotionWall_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Columns.darkstonecolumn1_Diff opaque 128x512 DXT1
+HDTEX Diffindo/Window.ExtStained_2_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Details.WallTorch_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Columns.Tallpillar_Diff opaque 128x512 DXT1
+HDTEX Diffindo/Wall.greyslate_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Details.PlantInsert_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.HogBrickTrim_Diff opaque 512x512 DXT1
+HDTEX GroundsHub/Detail.IronArchTop_GH1 masked 256x128 DXT5
+HDTEX Diffindo/Wall.WoodBeam_Diff opaque 128x256 DXT1
+HDTEX Diffindo/Details.devilface_B_Diff opaque 128x128 DXT1
+HDTEX Diffindo/Wall.shingles_1_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Details.GenMetal_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Details.Dfurnace_Diff opaque 256x256 DXT1
+HDTEX HP2_Master/walls.palestone opaque 512x512 DXT1
+HDTEX Diffindo/Wall.DirtnRoots_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Floor.greenstoneFloor_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Arch.LowerTwistArch opaque 512x512 DXT1
+HDTEX GroundsHub/Detail.IronArchTop_GH1 masked 256x128 DXT5
+HDTEX Diffindo/Details.TrellisSide_Diff masked 512x256 DXT5
+HDTEX Diffindo/Wall.shingles_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.HogDeco_Diff opaque 512x256 DXT1
+HDTEX Diffindo/Window.HighSmOutsideWindow_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.ChapelRunner_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Wall.HWStone_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Wall.arch1_R1_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Arch.LowerTwistArch_2 opaque 512x512 DXT1
+HDTEX Diffindo/Wall.greyslateR_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Details.babydragon_B_Diff opaque 128x128 DXT1
+HDTEX Diffindo/Details.IvyTall2_Diff masked 512x512 DXT5
+HDTEX HP2_Master/Details.BTrailing masked 512x128 DXT5
+HDTEX HP2_Master/Exterior_walls.brownExterior_01 opaque 256x512 DXT1
+HDTEX Diffindo/Door.beatupwood_Diff opaque 512x256 DXT1
+HDTEX Diffindo/Arch.TwistArch opaque 512x512 DXT1
+HDTEX Diffindo/Wall.darkhogwall2_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Floor.Forestgrass_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Arch.ChapelArch2_Diff opaque 512x512 DXT1
+Map loading caption dots=3
+HDTEX Diffindo/Window.Win3_R_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.clover_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Details.strail_B_Diff opaque 256x128 DXT1
+HDTEX Diffindo/Details.DoorGrate_Diff opaque 256x128 DXT1
+HDTEX Diffindo/Floor.floor_D_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Arch.ChapelArch_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Details.IvyWide_Diff masked 512x256 DXT5
+HDTEX Diffindo/Window.mossybotExtWindow_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Window.mossytopExtWindow_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Window.bottomextwindow_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Details.railing_1_B_Diff opaque 256x256 DXT1
+HDTEX Diffindo/Window.tallStainedtop_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Window.tallStainedBot_Diff opaque 512x512 DXT1
+HDTEX Rictusempra/Details.SnailMover2 opaque 128x128 DXT1
+HDTEX Diffindo/Wall.HogBrickGrass_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.LeafRunner_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Wall.palestone_Diff opaque 512x512 DXT1
+HDTEX Diffindo/Wall.greyslateR_Diff opaque 256x512 DXT1
+HDTEX Diffindo/Wall.HogBrick2Plain_Diff opaque 512x512 DXT1
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 400 shadow bytes
+BSP lighting: 14 mapped surfaces, 32x32 atlas, 147 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 24 shadow bytes
+BSP lighting: 11 mapped surfaces, 32x64 atlas, 819 shadow bytes
+BSP lighting: 4 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 34 mapped surfaces, 32x32 atlas, 136 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 32 shadow bytes
+BSP lighting: 10 mapped surfaces, 32x16 atlas, 59 shadow bytes
+BSP lighting: 10 mapped surfaces, 16x32 atlas, 46 shadow bytes
+BSP lighting: 10 mapped surfaces, 16x32 atlas, 34 shadow bytes
+BSP lighting: 10 mapped surfaces, 16x32 atlas, 42 shadow bytes
+BSP lighting: 20 mapped surfaces, 32x32 atlas, 162 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 12 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 42 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 30 shadow bytes
+BSP lighting: 10 mapped surfaces, 32x16 atlas, 208 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 4 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 15 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 8 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 32 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 10 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 13 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 31 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 56 shadow bytes
+BSP lighting: 4 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 11 mapped surfaces, 32x32 atlas, 232 shadow bytes
+BSP lighting: 11 mapped surfaces, 32x32 atlas, 196 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 17 shadow bytes
+BSP lighting: 2 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 8 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 16 shadow bytes
+BSP lighting: 13 mapped surfaces, 32x16 atlas, 36 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 56 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 58 shadow bytes
+BSP lighting: 10 mapped surfaces, 32x16 atlas, 46 shadow bytes
+BSP lighting: 12 mapped surfaces, 32x16 atlas, 22 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 0 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 14 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 14 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 12 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 12 shadow bytes
+BSP lighting: 48 mapped surfaces, 32x64 atlas, 320 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 4 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 32 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 16 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 12 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 28 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 52 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x16 atlas, 40 shadow bytes
+MOUNT limit=2.4511
+Map loading caption dots=0
+HDTEX HPModels/Skins.skharryTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skharryTex1 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skharryTex2 opaque 1024x512 DXT1
+HDTEX HPModels/Skins.skharryTex3 masked 512x512 DXT5
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skhorklumpsTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skorangesnailTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skwoodchestTex0 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Ignoring invalid pickup position for BlueJellyBean0: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for GreenJellyBean0: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for GreenPurpleCheckerBean0: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for BlueJellyBean1: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for BlueJellyBean2: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for GreenJellyBean1: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for GreenPurpleCheckerBean1: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for RedBlackStripeBean1: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for SpottedJellyBean1: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for BlueJellyBean3: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for GreenJellyBean2: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for RedBlackStripeBean2: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for SpottedJellyBean2: (0.00, 0.00, 6.82)
+Ignoring invalid pickup position for GreenJellyBean3: (0.00, 0.00, 0.05)
+Ignoring invalid pickup position for GreenPurpleCheckerBean3: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for RedBlackStripeBean3: (0.05, 0.00, 0.00)
+Ignoring invalid pickup position for SpottedJellyBean3: (0.00, 0.00, 0.00)
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skgargoyleTex0 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skbronzecauldronTex0 opaque 256x256 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Ignoring invalid pickup position for BlueJellyBean5: (-4.58, 0.00, -25.65)
+Ignoring invalid pickup position for BlueJellyBean6: (0.00, 0.00, 0.00)
+Ignoring invalid pickup position for GreenJellyBean6: (-2.98, 0.00, -30.84)
+Triggers on concave MeshColliders are not supported
+Ignoring invalid pickup position for SpottedJellyBean5: (-15353720000000000000000.00, 0.00, 0.00)
+Map loading caption dots=1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skvenomous1Tex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skvenomous1Tex1 masked 1024x512 DXT5
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skBowtruckleTex0 opaque 512x512 DXT1
+HDTEX HPModels/Skins.skBowtruckleTex1 opaque 1024x1024 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skSpiderSmallTex0 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skgnomeTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skgnomeTex1 opaque 128x128 DXT1
+HDTEX HPModels/Skins.skgnomeTex2 masked 1024x128 DXT5
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skcornishpixieTex0 opaque 512x512 DXT1
+HDTEX HPModels/Skins.skcornishpixieTex1 opaque 512x512 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HDTEX HPModels/Skins.skfirecrabTex0 opaque 1024x1024 DXT1
+HDTEX HPModels/Skins.skfirecrabTex1 opaque 256x256 DXT1
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+Triggers on concave MeshColliders are not supported
+HALL physical fixtures=72 window samples=152
+HALL pane 0 center=(-3.25, -3.82, 43.16) normal=(-1.00, 0.00, 0.00) marker=(-38.40, 1.47, 69.33) texture=mossybotExtWindow_Diff flags=0 at=(-3.25, -3.82, 43.16)
+Map loading caption dots=2
+UIHD HP2_Menu/HP2beancounter 256x256
+UIHD HP2_Menu/HP2WiggentreeBark 256x256
+UIHD HP2_Menu/HP2FlobberwormMucus 256x256
+UIHD HP2_Menu/HP2Bicorn 256x256
+UIHD HP2_Menu/HP2boomslang 256x256
+UIHD HP2_Menu/HP2WiggenwellPotion 256x256
+UIHD HP2_Menu/HP2CardFolio 512x512
+UIHD HP2_Menu/HP2StarCounter 256x256
+BSP lighting: 112 mapped surfaces, 64x64 atlas, 678 shadow bytes
+BSP lighting: 2 mapped surfaces, 16x32 atlas, 0 shadow bytes
+BSP lighting: 100 mapped surfaces, 64x64 atlas, 448 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 26 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 22 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 130 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 166 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 38 shadow bytes
+BSP lighting: 6 mapped surfaces, 16x32 atlas, 34 shadow bytes
+BSP lighting: 3 mapped surfaces, 16x16 atlas, 28 shadow bytes
+BSP lighting: 16 mapped surfaces, 32x32 atlas, 54 shadow bytes
+BSP lighting: 5 mapped surfaces, 16x32 atlas, 12 shadow bytes
+BSP lighting: 6 mapped surfaces, 32x32 atlas, 78 shadow bytes
+BSP lighting: 34 mapped surfaces, 64x32 atlas, 552 shadow bytes
+Map loading caption dots=3
+HDTEX HPModels/Skins.skvenomous2Tex0 opaque 256x1024 DXT1
+BSP lighting: 6 mapped surfaces, 32x16 atlas, 132 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 0 shadow bytes
+BSP lighting: 1 mapped surfaces, 8x8 atlas, 0 shadow bytes
+LUMOSFIX BIND fixtures=42 missing=0 candle_template=CandleF43 attached_emitters=0 fireplace_fx=FireHP2_bigtorch1
+Small spiders loaded: 28 placed, 0 spawners
+Map loading caption dots=0
+Map loading caption dots=1
+Diffindo obstacles loaded: 43
+Snail orangesnail6 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail0 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail2 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail3 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail10 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+MECH CMD wait .75 pos=(55.17, -8.32, -12.81)
+MECH WAIT health=100 pos=(55.17, -8.33, -12.81)
+Snail orangesnail0 trail started
+Snail orangesnail2 trail started
+Snail orangesnail3 trail started
+Snail orangesnail5 trail started
+Snail orangesnail6 trail started
+Snail orangesnail9 trail started
+Snail orangesnail11 trail started
+Snail orangesnail10 trail started
+Map loading screen hidden
+Loaded campaign slot 6: Ch3Diffindo.unr
+Snail orangesnail5 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail9 trail disabled; cause=falling cleared=1
+Snail orangesnail11 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail7 ectoplasm contacts=0 mode=Patrol speed=40.00 UU/s
+Snail orangesnail8 ectoplasm contacts=0 mode=Patrol speed=30.00 UU/s
+Snail orangesnail7 trail started
+Snail orangesnail8 trail started
+HALL field (174, 88, 174) spacing=1.388625 daylight probes=1590160 bakeMs=920
+HALL flames revision=0 updateMs=12
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL directional resolution=2048 extent=151.7679 power=(0.52, 0.45, 0.32)
+HALL shafts active=3
+HALL solar slices=1 openings=1
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+Material 'HP2 SkyZone' with Shader 'HP2/SkyZone' doesn't have a texture property '_MainTex'
+HALL transport surfaces=121182 probes=1096343 graphMs=157
+HALL lighting view=Preview camera visibleProbes=1502540 HDR=True
+Scene check Ch3Diffindo #1 start Ch3DiffindoIntro.int frame=56 time=2.74 state=GState095 playerCaptures=0
+Level-start cutscene Ch3DiffindoIntro.int
+Scene Ch3DiffindoIntro.int waiting at line 7, cues FirstTimeThread
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=BaseCam visibleProbes=1502540 HDR=True
+Gnome eating GNOME5 Horklumps0 clip=eatloop pos=(20.078, -5.994, -38.218)
+Gnome eating GNOME8 Horklumps19 clip=eatloop pos=(-18.806, -6.401, 42.768)
+Gnome eating GNOME3 Horklumps5 clip=eatloop pos=(9.563, -5.994, -38.102)
+Dropped item dropped_cc945c8b185147e8a2209b7cae04d5f0 (Jellybean) requested=(20.078, -4.724, -38.218) placed=(20.078, -4.724, -38.218)
+Gnome ate GNOME5 Horklumps0 beans=1 pos=(20.078, -5.994, -38.218)
+Dropped item dropped_c63f5f7765764942928ffb7c78c91150 (Jellybean) requested=(-18.806, -5.131, 42.768) placed=(-18.806, -5.131, 42.768)
+Gnome ate GNOME8 Horklumps19 beans=1 pos=(-18.806, -6.401, 42.768)
+Scene Ch3DiffindoIntro.int waiting at line 11, cues FirstTimeThread,HarryDone1
+MOVER VOICE Mover3 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover3 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=4.7820
+MOVER VOICE Mover11 cue=Ch2Skurge.wood_bar_slides_closed loop=False authored=1.50000 listener=0.90000 voice=1.00000
+MOVER AUDIO Mover11 (EntryBars) stage=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=4.7820
+Gnome eating GNOME5 Horklumps7 clip=eatloop pos=(19.186, -5.994, -37.606)
+Gnome eating GNOME8 Horklumps12 clip=eatloop pos=(-19.010, -6.401, 43.545)
+Dropped item dropped_326cec280aa047948844a2254e776f18 (Jellybean) requested=(9.563, -4.724, -38.102) placed=(9.563, -4.724, -38.102)
+Gnome ate GNOME3 Horklumps5 beans=1 pos=(9.563, -5.994, -38.102)
+Gnome eating GNOME3 Horklumps30 clip=eatloop pos=(10.349, -5.994, -38.519)
+Dropped item dropped_204d63468d9044e6a6b50c09da7a31f0 (Jellybean) requested=(19.186, -4.724, -37.606) placed=(19.186, -4.724, -37.606)
+Gnome ate GNOME5 Horklumps7 beans=1 pos=(19.186, -5.994, -37.606)
+Dropped item dropped_7b0004f36ee24dc1a407ad9097508eba (Jellybean) requested=(-19.010, -5.131, 43.545) placed=(-19.010, -5.131, 43.545)
+Dropped item dropped_ca1d475b6ba54566beb4f66467a612c5 (Jellybean) requested=(-19.010, -5.131, 43.545) placed=(-19.010, -5.131, 43.545)
+Gnome ate GNOME8 Horklumps12 beans=2 pos=(-19.010, -6.401, 43.545)
+Gnome eating GNOME5 Horklumps2 clip=eatloop pos=(19.355, -5.994, -36.928)
+Mover Mover3 (EntryBars) reached key 1 at (57.30, -7.32, -14.22)
+Mover Mover11 (EntryBars) reached key 1 at (57.30, -8.94, -14.22)
+Gnome eating GNOME8 Horklumps18 clip=eatloop pos=(-18.190, -6.401, 43.887)
+Dropped item dropped_8620f507795644799640b655fa992ba2 (Jellybean) requested=(10.349, -4.724, -38.519) placed=(10.349, -4.724, -38.519)
+Dropped item dropped_5c354128eb77480b83e31932f9b6d38b (Jellybean) requested=(10.349, -4.724, -38.519) placed=(10.349, -4.724, -38.519)
+Gnome ate GNOME3 Horklumps30 beans=2 pos=(10.349, -5.994, -38.519)
+Dropped item dropped_81d7e50c4cf34d09885bf61b8cc73032 (Jellybean) requested=(19.355, -4.724, -36.928) placed=(19.355, -4.724, -36.928)
+Gnome ate GNOME5 Horklumps2 beans=1 pos=(19.355, -5.994, -36.928)
+Dropped item dropped_5971b5bf8b4146288d73913a38f1c5fe (Jellybean) requested=(-18.190, -5.131, 43.887) placed=(-18.190, -5.131, 43.887)
+Gnome ate GNOME8 Horklumps18 beans=1 pos=(-18.190, -6.401, 43.887)
+Scene Ch3DiffindoIntro.int waiting at line 13, cues FirstTimeThread,HarryDone1
+Gnome eating GNOME3 Horklumps11 clip=eatloop pos=(11.946, -5.994, -33.876)
+Gnome eating GNOME5 Horklumps20 clip=eatloop pos=(14.414, -5.994, -34.055)
+Dropped item dropped_db0e715b0dca45c9b99e78ab339c3ef8 (Jellybean) requested=(11.946, -4.724, -33.876) placed=(11.946, -4.724, -33.876)
+Dropped item dropped_f5b61150471147338d5e0216df6127dc (Jellybean) requested=(11.946, -4.724, -33.876) placed=(11.946, -4.724, -33.876)
+Gnome ate GNOME3 Horklumps11 beans=2 pos=(11.946, -5.994, -33.876)
+Gnome eating GNOME8 Horklumps13 clip=eatloop pos=(-14.731, -6.401, 38.714)
+Gnome eating GNOME4 Horklumps4 clip=eatloop pos=(9.899, -5.994, -49.565)
+Gnome eating GNOME3 Horklumps9 clip=eatloop pos=(11.782, -5.994, -32.938)
+Dropped item dropped_493d4d13357c4d118130bc9da49bb98c (Jellybean) requested=(14.414, -4.724, -34.055) placed=(14.414, -4.724, -34.055)
+Gnome ate GNOME5 Horklumps20 beans=1 pos=(14.414, -5.994, -34.055)
+Dropped item dropped_7b51f888753046338fcc928bae22be8d (Jellybean) requested=(-14.731, -5.131, 38.714) placed=(-14.731, -5.131, 38.714)
+Gnome ate GNOME8 Horklumps13 beans=1 pos=(-14.731, -6.401, 38.714)
+Gnome eating GNOME5 Horklumps1 clip=eatloop pos=(14.360, -5.994, -33.145)
+Dropped item dropped_e0b21a3c9c944120b6608897c5e88f93 (Jellybean) requested=(9.899, -4.724, -49.565) placed=(9.899, -4.724, -49.565)
+Gnome ate GNOME4 Horklumps4 beans=1 pos=(9.899, -5.994, -49.565)
+Gnome eating GNOME8 Horklumps26 clip=eatloop pos=(-14.191, -6.401, 38.380)
+Dropped item dropped_ee286d462d8b479e9d8ad07d2d3a4d12 (Jellybean) requested=(11.782, -4.724, -32.938) placed=(11.782, -4.724, -32.938)
+Gnome ate GNOME3 Horklumps9 beans=1 pos=(11.782, -5.994, -32.938)
+Gnome eating GNOME4 Horklumps3 clip=eatloop pos=(10.992, -5.994, -50.061)
+Gnome eating GNOME3 Horklumps29 clip=eatloop pos=(11.496, -5.994, -31.831)
+Dropped item dropped_992386fafd364153a270692e7cbb19d0 (Jellybean) requested=(14.360, -4.724, -33.145) placed=(14.360, -4.724, -33.145)
+Dropped item dropped_3f74f1b7811a454ebe961567e5e73d86 (Jellybean) requested=(14.360, -4.724, -33.145) placed=(14.360, -4.724, -33.145)
+Gnome ate GNOME5 Horklumps1 beans=2 pos=(14.360, -5.994, -33.145)
+Dropped item dropped_06aef31d491e4ed98150017c45e05446 (Jellybean) requested=(-14.191, -5.131, 38.380) placed=(-14.191, -5.131, 38.380)
+Dropped item dropped_7d99c288a7f940eeaa6227f90ca8cad3 (Jellybean) requested=(-14.191, -5.131, 38.380) placed=(-14.191, -5.131, 38.380)
+Gnome ate GNOME8 Horklumps26 beans=2 pos=(-14.191, -6.401, 38.380)
+Scene Ch3DiffindoIntro.int waiting at line 17, cues FirstTimeThread,HarryDone1
+Gnome eating GNOME5 Horklumps10 clip=eatloop pos=(14.502, -5.994, -32.075)
+Gnome eating GNOME8 Horklumps27 clip=eatloop pos=(-14.617, -6.401, 37.792)
+Dropped item dropped_28157bb1fd054060bf8d06ced3399176 (Jellybean) requested=(10.992, -4.724, -50.061) placed=(10.992, -4.724, -50.061)
+Gnome ate GNOME4 Horklumps3 beans=1 pos=(10.992, -5.994, -50.061)
+Dropped item dropped_4a0b21028c654f9b83cef5917e1d35a1 (Jellybean) requested=(11.496, -4.724, -31.831) placed=(11.496, -4.724, -31.831)
+Gnome ate GNOME3 Horklumps29 beans=1 pos=(11.496, -5.994, -31.831)
+Gnome eating GNOME4 Horklumps8 clip=eatloop pos=(11.811, -5.994, -50.049)
+Dropped item dropped_3fb71c240ac4414a9307305bfb884fbc (Jellybean) requested=(14.502, -4.724, -32.075) placed=(14.502, -4.724, -32.075)
+Gnome ate GNOME5 Horklumps10 beans=1 pos=(14.502, -5.994, -32.075)
+Gnome collected bean, held=1
+Dropped item dropped_da190ce8e8bb465da23da3112cf4755c (Jellybean) requested=(-14.617, -5.131, 37.792) placed=(-14.617, -5.131, 37.792)
+Dropped item dropped_287491cd91fb4968b661d30df67fc8c3 (Jellybean) requested=(-14.617, -5.131, 37.792) placed=(-14.617, -5.131, 37.792)
+Gnome ate GNOME8 Horklumps27 beans=2 pos=(-14.617, -6.401, 37.792)
+Dropped item dropped_e52bc212d0c04c13bce5f86bb777443f (Jellybean) requested=(11.811, -4.724, -50.049) placed=(11.811, -4.724, -50.049)
+Dropped item dropped_b12f0fef7bf34dbdbc19b9d3dd1c47a9 (Jellybean) requested=(11.811, -4.724, -50.049) placed=(11.811, -4.724, -50.049)
+Gnome ate GNOME4 Horklumps8 beans=2 pos=(11.811, -5.994, -50.049)
+Gnome collected bean, held=1
+Gnome eating GNOME8 Horklumps25 clip=eatloop pos=(-13.191, -6.401, 37.802)
+Gnome collected bean, held=2
+Gnome collected bean, held=2
+Gnome eating GNOME4 Horklumps6 clip=eatloop pos=(13.391, -5.994, -50.246)
+Gnome collected bean, held=3
+Gnome collected bean, held=3
+Dropped item dropped_e4d044fac9f64a849137093d4175e6ab (Jellybean) requested=(-13.191, -5.131, 37.802) placed=(-13.191, -5.131, 37.802)
+Dropped item dropped_16c12dddf12e4837a3c6ff11d3edc4b1 (Jellybean) requested=(-13.191, -5.131, 37.802) placed=(-13.191, -5.131, 37.802)
+Gnome ate GNOME8 Horklumps25 beans=2 pos=(-13.191, -6.401, 37.802)
+Gnome eating GNOME8 Horklumps14 clip=eatloop pos=(-12.510, -6.401, 38.153)
+Dropped item dropped_7968ccbe018a48f6949bc500296bb9cc (Jellybean) requested=(13.391, -4.724, -50.246) placed=(13.391, -4.724, -50.246)
+Gnome ate GNOME4 Horklumps6 beans=1 pos=(13.391, -5.994, -50.246)
+Gnome collected bean, held=4
+Gnome eating GNOME4 Horklumps31 clip=eatloop pos=(14.190, -5.994, -49.915)
+Gnome collected bean, held=4
+Dropped item dropped_aa3b5c5961f94ff1b034e75110c39a18 (Jellybean) requested=(-12.510, -5.131, 38.153) placed=(-12.510, -5.131, 38.153)
+Gnome ate GNOME8 Horklumps14 beans=1 pos=(-12.510, -6.401, 38.153)
+Gnome collected bean, held=5
+Gnome collected bean, held=5
+Gnome eating GNOME8 Horklumps16 clip=eatloop pos=(-11.755, -6.401, 37.948)
+Dropped item dropped_71dd88d6de824756a8f87a0a44d4e50d (Jellybean) requested=(14.190, -4.724, -49.915) placed=(14.190, -4.724, -49.915)
+Dropped item dropped_6bd1cfde64fd4a0e920ca34b91480061 (Jellybean) requested=(14.190, -4.724, -49.915) placed=(14.190, -4.724, -49.915)
+Gnome ate GNOME4 Horklumps31 beans=2 pos=(14.190, -5.994, -49.915)
+Gnome eating GNOME4 Horklumps32 clip=eatloop pos=(15.429, -5.994, -50.084)
+Gnome collected bean, held=6
+Dropped item dropped_ea879a77b0e343758a63dbf39383ec39 (Jellybean) requested=(-11.755, -5.131, 37.948) placed=(-11.755, -5.131, 37.948)
+Gnome ate GNOME8 Horklumps16 beans=1 pos=(-11.755, -6.401, 37.948)
+Gnome eating GNOME8 Horklumps28 clip=eatloop pos=(-11.124, -6.401, 37.477)
+Gnome collected bean, held=6
+Dropped item dropped_a8f244ecef9d49979c48490cf77e9a3e (Jellybean) requested=(15.429, -4.724, -50.084) placed=(15.429, -4.724, -50.084)
+Dropped item dropped_11000f62383e4b04837d5e4cc9257bdf (Jellybean) requested=(15.429, -4.724, -50.084) placed=(15.429, -4.724, -50.084)
+Gnome ate GNOME4 Horklumps32 beans=2 pos=(15.429, -5.994, -50.084)
+Gnome collected bean, held=1
+Dropped item dropped_2ab3cecd32784879b2db854e10925939 (Jellybean) requested=(-11.124, -5.131, 37.477) placed=(-11.124, -5.131, 37.477)
+Dropped item dropped_78b4b3e3845546cd89403a95420ab8be (Jellybean) requested=(-11.124, -5.131, 37.477) placed=(-11.124, -5.131, 37.477)
+Gnome ate GNOME8 Horklumps28 beans=2 pos=(-11.124, -6.401, 37.477)
+Gnome collected bean, held=2
+Gnome collected bean, held=3
+Gnome collected bean, held=4
+Gnome collected bean, held=5
+Gnome eating GNOME8 Horklumps15 clip=eatloop pos=(-8.210, -6.401, 43.401)
+Gnome collected bean, held=6
+Gnome collected bean, held=7
+Dropped item dropped_a240f31b0d754b80b0b4953ecea6cf76 (Jellybean) requested=(-8.210, -5.131, 43.401) placed=(-8.210, -5.131, 43.401)
+Dropped item dropped_d736e22a75d7489bba80bde322616e50 (Jellybean) requested=(-8.210, -5.131, 43.401) placed=(-8.210, -5.131, 43.401)
+Gnome ate GNOME8 Horklumps15 beans=2 pos=(-8.210, -6.401, 43.401)
+Scene Ch3DiffindoIntro.int waiting at line 18, cues FirstTimeThread,HarryDone1,SproutDone0
+Gnome eating GNOME8 Horklumps17 clip=eatloop pos=(-7.462, -6.401, 43.767)
+Gnome collected bean, held=7
+Gnome collected bean, held=8
+Dropped item dropped_1e361dd520874ca595d1055634d1a28b (Jellybean) requested=(-7.462, -5.131, 43.767) placed=(-7.462, -5.131, 43.767)
+Gnome ate GNOME8 Horklumps17 beans=1 pos=(-7.462, -6.401, 43.767)
+Gnome collected bean, held=1
+Gnome collected bean, held=2
+Gnome collected bean, held=8
+Gnome collected bean, held=9
+Gnome collected bean, held=3
+Gnome collected bean, held=4
+Scene Ch3DiffindoIntro.int waiting at line 19, cues FirstTimeThread,HarryDone1,SproutDone0
+Gnome collected bean, held=5
+Gnome collected bean, held=6
+Gnome collected bean, held=7
+Gnome collected bean, held=8
+Gnome collected bean, held=9
+Scene Ch3DiffindoIntro.int waiting at line 24, cues FirstTimeThread,HarryDone1,SproutDone0
+Scene Ch3DiffindoIntro.int waiting at line 25, cues FirstTimeThread,HarryDone1,SproutDone0
+Scene Ch3DiffindoIntro.int waiting at line 26, cues FirstTimeThread,HarryDone1,SproutDone0
+Scene Ch3DiffindoIntro.int waiting at line 30, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1
+Scene Ch3DiffindoIntro.int waiting at line 31, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1
+Scene Ch3DiffindoIntro.int waiting at line 34, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2
+Scene Ch3DiffindoIntro.int waiting at line 36, cues FirstTimeThread,HarryDone1,SproutDone0,SproutDone1,SproutDone2
+Challenge Ch3Diffindo started at 1500, star value 200, maximum 3927
+Scene check Ch3Diffindo #1 finish Ch3DiffindoIntro.int frame=3192 time=55.88 state=GState095 playerCaptures=0
+UIHD HP2_Menu/HP2ChallengeScore 512x512
+UIHD HP2_Menu/HP2BigChallengeScore 512x512
+UIHD HP2_Menu/HP2GriffindorCrest 512x512
+UIHD HP2_Menu/HP2BeanCounter 256x256
+UIHD HP2_Menu/HP2StarCounter 256x256
+MECH CMD learn 19 pos=(48.84, -9.50, -4.16)
+MECH LEARN 19
+MECH CMD tp -6.70 6.00 -54.00 pos=(48.84, -9.50, -4.16)
+MECH CMD wait .35 pos=(-6.70, 6.00, -54.00)
+MECH WAIT health=100 pos=(-6.70, 6.00, -54.00)
+MECH CMD pos pos=(-6.70, 5.07, -54.00)
+MECH POS (-6.700, 5.066, -54.000) ground=False
+MECH CMD shot before pos=(-6.70, 5.07, -54.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8i6avuwe\before.png
+MECH CMD aim Bowtruckle0 pos=(-6.70, 5.07, -54.00)
+Scripted spell 19 aimed at Bowtruckle0
+MECH AIM Bowtruckle0 hit=True
+MECH CMD wait 2.5 pos=(-6.70, 5.07, -54.00)
+Dropped item Bowtruckle0/bark (WiggentreeBark) requested=(-7.063, 8.816, -56.579) placed=(-7.063, 8.816, -56.579)
+MECH WAIT health=100 pos=(-6.70, -18.77, -54.00)
+MECH CMD shot after pos=(-6.70, -49.93, -54.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-8i6avuwe\after.png
+MECH CMD wait .2 pos=(-6.70, -49.93, -54.00)
+MECH CMD stop pos=(-6.70, -59.14, -54.00)
+Snail orangesnail0 trail disabled; cause=disabled cleared=40
+Snail orangesnail2 trail disabled; cause=disabled cleared=40
+Snail orangesnail3 trail disabled; cause=disabled cleared=40
+Snail orangesnail5 trail disabled; cause=disabled cleared=39
+Snail orangesnail7 trail disabled; cause=disabled cleared=39
+Snail orangesnail8 trail disabled; cause=disabled cleared=31
+Snail orangesnail6 trail disabled; cause=disabled cleared=40
+Snail orangesnail11 trail disabled; cause=disabled cleared=40
+Snail orangesnail10 trail disabled; cause=disabled cleared=39
+HALL shafts restored=3
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

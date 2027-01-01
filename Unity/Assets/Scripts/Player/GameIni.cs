@@ -11,6 +11,7 @@ namespace Hp2.Player
         private readonly string path;
         private readonly string defaults;
         private readonly Dictionary<string, string> values;
+        private readonly Dictionary<string, string> defaultsValues;
 
         internal GameIni(string path, string defaults)
         {
@@ -18,11 +19,15 @@ namespace Hp2.Player
             this.defaults = defaults;
             values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             Load(defaults);
+            defaultsValues = new Dictionary<string, string>(values, StringComparer.OrdinalIgnoreCase);
             Load(path);
         }
 
         internal string Get(string section, string key, string fallback = null) =>
             values.TryGetValue(section + ":" + key, out var value) ? value : fallback;
+
+        internal string GetDefault(string section, string key, string fallback = null) =>
+            defaultsValues.TryGetValue(section + ":" + key, out var value) ? value : fallback;
 
         private void Load(string file)
         {

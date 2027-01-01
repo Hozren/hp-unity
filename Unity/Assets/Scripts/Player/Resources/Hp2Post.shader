@@ -23,6 +23,7 @@ Shader "Hidden/HP2/Post"
         sampler2D _MainTex, _BloomTex;
         float4 _MainTex_TexelSize;
         float4 _BlurDirection;
+        float _Hp2TrialProfile;
         float _Threshold, _ThresholdKnee, _BloomIntensity, _Contrast, _Saturation, _Vignette;
 
         struct Varyings
@@ -73,6 +74,13 @@ Shader "Hidden/HP2/Post"
         half4 fragComposite(Varyings input) : SV_Target
         {
             half3 color = tex2D(_MainTex, input.uv).rgb + tex2D(_BloomTex, input.uv).rgb * _BloomIntensity;
+            if (_Hp2TrialProfile == 1)
+            {
+                // Compress highlights together to preserve hue and dark detail.
+                float peak = max(color.r, max(color.g, color.b));
+                float excess = max(0, peak - .62);
+                color *= (.62 + .38 * excess / (.38 + excess)) / max(.62, peak);
+            }
             // The game is mostly very dark; keep black anchored and lift the lit midtones.
             color = (color - 0.1) * _Contrast + 0.1;
             half luminance = dot(color, half3(0.2126, 0.7152, 0.0722));

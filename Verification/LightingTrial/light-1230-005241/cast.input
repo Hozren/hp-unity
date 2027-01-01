@@ -1,0 +1,38 @@
+wait .8
+learn 4
+stage LampEntrance0
+wait .6
+lumosfixtures LampEntrance0
+shot LampEntrance0Before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures LampEntrance0
+shot LampEntrance0Off
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures LampEntrance0
+shot LampEntrance0On
+tp -20 -6.6 -14
+wait .65
+lookat -17.34 -4.46 -10.97
+wait .6
+lumosfixtures FireHP2_bigtorch0
+shot FireHP2_bigtorch0Before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures FireHP2_bigtorch0
+shot FireHP2_bigtorch0Off
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures FireHP2_bigtorch0
+shot FireHP2_bigtorch0On
+wait .4
+stop

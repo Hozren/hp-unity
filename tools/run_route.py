@@ -65,7 +65,7 @@ def main():
     parser.add_argument("run", help="run name, also the output folder")
     parser.add_argument("slot", type=Path, help="campaign-slot-6.json to load")
     parser.add_argument("--input", type=Path, help="route input file for HerbWalkQA")
-    parser.add_argument("--exe", type=Path, default=PLAYER)
+    parser.add_argument("--exe", type=Path, default=Path(os.environ.get('HP2_TEST_PLAYER', PLAYER)).resolve())
     parser.add_argument("--output", type=Path, default=VERIFICATION / "Routes",
                         help="Parent directory for per-run evidence")
     parser.add_argument("--timeout", type=int, default=600)

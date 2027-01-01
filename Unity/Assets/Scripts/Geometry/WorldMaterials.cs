@@ -9,6 +9,7 @@ namespace Hp2.Geometry
     public sealed class WorldMaterials : IDisposable
     {
         private readonly SurfaceTextures source;
+        private readonly UnrealPackage map;
         private readonly Dictionary<long,int> slots = new Dictionary<long,int>();
         private readonly List<Material> materials = new List<Material>();
         private readonly List<Texture2D> textures = new List<Texture2D>();
@@ -19,6 +20,69 @@ namespace Hp2.Geometry
         private readonly Dictionary<long, int> seamSlots = new Dictionary<long, int>();
         private readonly Dictionary<int, Vector2> sourceSizes = new Dictionary<int, Vector2>();
         private Material skyPortal;
+
+        // Stream only opaque, stationary world surfaces. Masked geometry must
+        // have its final alpha before the first shadow or collision query.
+        internal bool DeferHD;
+        sealed class Page
+        {
+            internal string package,path;
+            internal int slot;
+            internal Bounds box;
+            internal Texture2D original,hd;
+            internal float seen;
+            internal bool missing;
+        }
+        readonly List<Page> pages=new();
+        readonly Plane[] planes=new Plane[6];
+        MeshRenderer level;
+
+        internal void StartStreaming(MeshRenderer renderer,Mesh mesh)
+        {
+            for(int i=0;i<materials.Count && i<mesh.subMeshCount;i++)
+            {
+                var m=materials[i];
+                if(m && m.IsKeywordEnabled("HP2_WATER"))
+                    Hp2.Rendering.WaterView.Register(mesh.GetSubMesh(i).bounds,m.renderQueue >= 3000);
+            }
+            DeferHD=false;
+            if(pages.Count==0) return;
+            level=renderer;
+            foreach(var page in pages)
+            {
+                page.box=mesh.GetSubMesh(page.slot).bounds;
+                page.box.Expand(1f);
+            }
+            Camera.onPreCull+=Stream;
+        }
+        void Stream(Camera view)
+        {
+            if(!level || !level.gameObject.activeInHierarchy || (view.cullingMask&(1<<level.gameObject.layer))==0) return;
+            GeometryUtility.CalculateFrustumPlanes(view,planes);
+            foreach(var page in pages)
+            {
+                if(page.missing) continue;
+                var m=materials[page.slot];
+                if(!m) continue;
+                // The BSP mesh is authored in world coordinates. Fall back to
+                // full residency if it has been placed in another coordinate frame.
+                if(level.localToWorldMatrix!=Matrix4x4.identity || GeometryUtility.TestPlanesAABB(planes,page.box))
+                {
+                    page.seen=Time.unscaledTime;
+                    if(page.hd || m.mainTexture!=page.original) continue;
+                    if(!TextureOverrides.TryLoad(page.package,page.path,false,out page.hd))
+                    { page.missing=true; continue; }
+                    m.mainTexture=page.hd;
+                    Hp2.Player.PerfStats.Hit(Hp2.Player.PlayerSettings.Feature.TextureStream);
+                }
+                else if(page.hd && Time.unscaledTime-page.seen>12 && m.mainTexture==page.hd)
+                {
+                    m.mainTexture=page.original;
+                    UnityEngine.Object.Destroy(page.hd);
+                    page.hd=null;
+                }
+            }
+        }
 
         internal void EnableBspLighting()
         {
@@ -44,6 +108,7 @@ namespace Hp2.Geometry
 
         public WorldMaterials(UnrealPackage p)
         {
+            map = p;
             source = new SurfaceTextures(p);
             shader = Shader.Find("Standard");
         }
@@ -107,6 +172,7 @@ namespace Hp2.Geometry
             var material = materials[slot];
             if (material.HasProperty("_Cutoff")) material.SetFloat("_Cutoff", masked ? .5f : 0);
             ApplyRenderState(material, surface.Flags, translucent, modulated, alpha);
+            TrackPuddle(material);
             return slot;
         }
 
@@ -149,6 +215,7 @@ namespace Hp2.Geometry
             material.SetFloat("_SurfaceUnlit", (flags & 0x400000u) != 0 ? 1 : 0);
             if (seam) material.EnableKeyword("HP2_BRUSH_SEAM");
             ApplyRenderState(material, flags, translucent, modulated, alpha);
+            TrackPuddle(material);
             return slot;
         }
 
@@ -176,15 +243,18 @@ namespace Hp2.Geometry
                     Debug.Log($"UVTEX {image.Name} {image.Width}x{image.Height} masked={masked} slot={slot}");
                 Texture2D texture;
                 string overridePath = string.IsNullOrEmpty(image.Path) ? image.Name : image.Path;
-                // HD overrides are opted in per surface: horizontal BSP surfaces and
-                // moving brushes must stay original even when they share a sheet
-                // with a wall, otherwise rugs/floors change with the wall set.
-                if (!allowOverride || !TextureOverrides.TryLoad(image.Package, overridePath, masked, out texture))
+                // Portrait doors and puzzle brushes use dedicated painting exports.
+                // Keep the general wall pack off movers, floors and rugs.
+                if (!allowOverride && TextureOverrides.IsPainting(image.Package, overridePath))
+                    allowOverride = true;
+                bool stream=DeferHD && allowOverride && !masked && selected==bakedShader;
+                if (stream || !allowOverride || !TextureOverrides.TryLoad(image.Package, overridePath, masked, out texture))
                 {
                     texture = new Texture2D(image.Width, image.Height, TextureFormat.RGBA32, true);
                     texture.SetPixelData(image.Rgba, 0);
                     texture.Apply(true, true);
                 }
+                if(stream) pages.Add(new Page{package=image.Package,path=overridePath,slot=slot,original=texture});
                 textures.Add(texture);
                 texture.name = image.Name;
                 // Ultra's Forced On already raised AF to 9x; High/WebGL use the per-texture level.
@@ -193,7 +263,44 @@ namespace Hp2.Geometry
                 texture.anisoLevel = 16;
                 texture.mipMapBias = -0.5f;
                 material.name = image.Name;
+                if (material.HasProperty("_HallWindow") && Hp2.Rendering.HallSources.IsWindow(image.Name))
+                    material.SetFloat("_HallWindow", 1);
+                if (material.GetTag("HallSurface", false) == "Solid")
+                {
+                    string keyName = overridePath.ToLowerInvariant();
+                    float gloss = keyName.Contains("metal") || keyName.Contains("gold") ||
+                        keyName.Contains("brass") ? 1.4f :
+                        keyName.Contains("carpet") || keyName.Contains("rug") ||
+                        keyName.Contains("banner") || keyName.Contains("portrait") ? .08f :
+                        keyName.Contains("floor") || keyName.Contains("marble") ? .54f :
+                        keyName.Contains("wood") || keyName.Contains("door") ? .32f : .2f;
+                    material.SetFloat("_HallGloss", gloss);
+                }
                 material.mainTexture = texture;
+                if (material.HasProperty("_WaterKind"))
+                {
+                    string name = map.ObjectName(textureRef);
+                    int kind = name switch
+                    {
+                        "FF_Waterfall" => 2,
+                        "Fountain_SL" => 3,
+                        "liquid4" => 4,
+                        "Neutral1" or "Neutral2" or "liquid6" or "liquid10" => 5,
+                        "liquid3" or "watercos1" when map.Path.EndsWith("Grandstaircase_hub.unr",StringComparison.OrdinalIgnoreCase) => 6,
+                        "liquid7" or "liquid11" when map.Path.EndsWith("Adv1Willow.unr",StringComparison.OrdinalIgnoreCase) => 7,
+                        "liquid3" or "liquid7" when map.Path.EndsWith("Adv6Goyle.unr",StringComparison.OrdinalIgnoreCase) => 8,
+                        "liquid3" or "liquid7" or "liquid8" or "liquid11" or "watercos1" => 1,
+                        _ => 0
+                    };
+                    if (kind != 0)
+                    {
+                        material.SetFloat("_WaterKind",kind);
+                        material.EnableKeyword("HP2_WATER");
+                    }
+                    else if(selected==bakedShader && !masked && !allowOverride &&
+                            map.Path.EndsWith("Adv1Willow.unr",StringComparison.OrdinalIgnoreCase))
+                        material.EnableKeyword("HP2_WET_STONE");
+                }
                 if (masked)
                 {
                     material.SetOverrideTag("RenderType", "TransparentCutout");
@@ -217,8 +324,46 @@ namespace Hp2.Geometry
             return texture == null ? Vector2.one : new Vector2(texture.width, texture.height);
         }
 
+        readonly List<(Material mat,float src,float dst,float depth,int queue)> puddles = new();
+        internal void SetWaterBounds(MeshRenderer renderer,Bounds box)
+        {
+            foreach(var m in materials)
+                if(m && m.IsKeywordEnabled("HP2_WATER") && m.HasProperty("_WaterRect"))
+                {
+                    m.SetVector("_WaterRect",new Vector4(box.center.x,box.center.z,
+                        Mathf.Max(.01f,box.extents.x),Mathf.Max(.01f,box.extents.z)));
+                    Hp2.Rendering.WaterView.RegisterMover(renderer);
+                    if(m.GetFloat("_WaterKind")==3 && box.size.y>Mathf.Max(box.size.x,box.size.z))
+                        Hp2.Rendering.WaterView.RegisterJet(renderer);
+                }
+        }
+        void TrackPuddle(Material m)
+        {
+            if (!m.IsKeywordEnabled("HP2_WATER")) return;
+            Debug.Log($"WATER {m.name} kind={m.GetFloat("_WaterKind")} queue={m.renderQueue} shader={m.shader.name}");
+            if (m.GetFloat("_WaterKind")!=6) return;
+            if (puddles.Count==0) Hp2.Player.PlayerSettings.WaterChanged+=UpdatePuddles;
+            puddles.Add((m,m.GetFloat("_SrcBlend"),m.GetFloat("_DstBlend"),m.GetFloat("_ZWrite"),m.renderQueue));
+            UpdatePuddles();
+        }
+        void UpdatePuddles()
+        {
+            bool on=Hp2.Player.PlayerSettings.WaterEnabled(Hp2.Player.PlayerSettings.Water.Puddles);
+            foreach(var p in puddles)
+            {
+                if(!p.mat) continue;
+                p.mat.SetFloat("_SrcBlend",on?(float)BlendMode.SrcAlpha:p.src);
+                p.mat.SetFloat("_DstBlend",on?(float)BlendMode.OneMinusSrcAlpha:p.dst);
+                p.mat.SetFloat("_ZWrite",on?0:p.depth);
+                p.mat.renderQueue=on?(int)RenderQueue.Transparent:p.queue;
+            }
+        }
         public void Dispose()
         {
+            if(puddles.Count>0) Hp2.Player.PlayerSettings.WaterChanged-=UpdatePuddles;
+            Camera.onPreCull-=Stream;
+            foreach(var page in pages) if(page.hd) UnityEngine.Object.Destroy(page.hd);
+            pages.Clear();
             if (skySlot < 0 && skyPortal) UnityEngine.Object.Destroy(skyPortal);
             foreach (var material in materials) UnityEngine.Object.Destroy(material);
             foreach (var texture in textures) UnityEngine.Object.Destroy(texture);

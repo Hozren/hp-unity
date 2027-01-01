@@ -1,0 +1,48 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-014517\light-1230-014517-receivers\player.log
+ color4 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-014517-receivers\color4.png
+DRV CMD hallview -30.0 1.2 -48 -30 -.61 -65.8 55 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-30.00, 1.20, -48.00) target=(-30.00, -0.61, -65.80) fov=55
+DRV CMD waitr .1 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot color5 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-014517-receivers\color5.png
+DRV CMD hallview -29.4 1.2 -48 -30 -.61 -65.8 55 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-29.40, 1.20, -48.00) target=(-30.00, -0.61, -65.80) fov=55
+DRV CMD waitr .1 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot color6 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-014517-receivers\color6.png
+DRV CMD hallview -28.8 1.2 -48 -30 -.61 -65.8 55 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-28.80, 1.20, -48.00) target=(-30.00, -0.61, -65.80) fov=55
+DRV CMD waitr .1 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot color7 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-014517-receivers\color7.png
+DRV CMD hallview -28.2 1.2 -48 -30 -.61 -65.8 55 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-28.20, 1.20, -48.00) target=(-30.00, -0.61, -65.80) fov=55
+DRV CMD waitr .1 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot color8 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-014517-receivers\color8.png
+DRV CMD hallview -27.6 1.2 -48 -30 -.61 -65.8 55 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-27.60, 1.20, -48.00) target=(-30.00, -0.61, -65.80) fov=55
+DRV CMD waitr .1 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot color9 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-014517-receivers\color9.png
+DRV CMD hallview -27.0 1.2 -48 -30 -.61 -65.8 55 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-27.00, 1.20, -48.00) target=(-30.00, -0.61, -65.80) fov=55
+DRV CMD waitr .1 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot color10 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-014517-receivers\color10.png
+DRV CMD hallcheck 0 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .4 pos=(-48.95, -0.50, 12.85)
+DRV CMD stop pos=(-48.95, -0.50, 12.85)
+HALL shafts restored=8
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-014517\light-1230-014517-receivers
+arch [221.78, 221.77, 221.75, 221.66, 221.61, 221.56, 221.5, 221.42, 221.3, 221.09, 220.78]
+windows [223.94, 223.91, 223.94, 223.66, 223.36, 223.31, 223.58, 223.59, 223.58, 223.52, 223.48]
+hall [232.0, 232.0, 232.0, 232.0, 231.95, 231.91, 232.0, 232.0, 232.0, 232.0, 232.0]
+hall luminance [96.65, 96.29, 95.76, 95.27, 95.2, 95.35, 95.45, 95.54, 95.47, 95.04, 95.53]

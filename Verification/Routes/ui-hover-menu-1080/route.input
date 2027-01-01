@@ -1,0 +1,12 @@
+wait 1.5
+shot main-before-hover
+hover 300 317
+wait 0.4
+shot main-hover-new
+hover 300 423
+wait 0.4
+shot main-hover-options
+nohover
+wait 0.3
+shot main-after-nohover
+stop

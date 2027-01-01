@@ -1,0 +1,43 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-105253\private -screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-105253\light-1230-105253-bench\player.log
+9, 17.32, -9.60)
+HALL quality shadows=3 bounce=2 shafts=2 reflections=2
+BENCH casters=824 moving=67 materials=514 scan=3.48 lists=0.95 submit=0.43
+BENCH 4 high 1920x1080 cameras=1 vsync=0 profile=1
+BENCH casters=824 moving=67 materials=514 scan=3.41 lists=0.94 submit=0.44
+BENCH casters=824 moving=67 materials=514 scan=3.34 lists=0.93 submit=0.42
+BENCH casters=824 moving=67 materials=514 scan=3.63 lists=1.01 submit=0.42
+DRV CMD hallview -139 15 -18 -132 19 -14 70 pos=(-121.09, 17.32, -9.60)
+DRV CAM pos=(-139.00, 15.00, -18.00) target=(-132.00, 19.00, -14.00) fov=70
+DRV CMD shadowbench climb 5 1 20 pos=(-121.09, 17.32, -9.60)
+HALL quality shadows=2 bounce=2 shafts=2 reflections=2
+BENCH 5 climb 1920x1080 cameras=1 vsync=0 profile=1
+BENCH casters=824 moving=67 materials=514 scan=3.59 lists=0.95 submit=0.44
+BENCH casters=824 moving=67 materials=514 scan=3.54 lists=0.96 submit=0.43
+BENCH casters=824 moving=67 materials=514 scan=3.36 lists=0.95 submit=0.43
+BENCH casters=824 moving=67 materials=514 scan=3.39 lists=0.94 submit=0.41
+BENCH casters=824 moving=67 materials=514 scan=4.03 lists=1.01 submit=0.43
+BENCH casters=824 moving=67 materials=514 scan=3.49 lists=0.94 submit=0.42
+BENCH casters=824 moving=67 materials=514 scan=3.83 lists=0.93 submit=0.44
+BENCH casters=824 moving=67 materials=514 scan=3.50 lists=0.95 submit=0.41
+BENCH casters=824 moving=67 materials=514 scan=3.49 lists=0.95 submit=0.42
+BENCH casters=824 moving=67 materials=514 scan=3.59 lists=0.94 submit=0.40
+BENCH casters=824 moving=67 materials=514 scan=3.43 lists=0.98 submit=0.46
+BENCH casters=824 moving=67 materials=514 scan=3.27 lists=0.94 submit=0.44
+BENCH casters=824 moving=67 materials=514 scan=3.51 lists=0.96 submit=0.46
+BENCH travel=30
+DRV CMD hallview -138 40 -17 -134 44 -11 65 pos=(-121.09, 17.32, -9.60)
+DRV CAM pos=(-138.00, 40.00, -17.00) target=(-134.00, 44.00, -11.00) fov=65
+DRV CMD shadowbench medium 6 1 4 pos=(-121.09, 17.32, -9.60)
+BENCH 6 medium 1920x1080 cameras=1 vsync=0 profile=1
+BENCH casters=824 moving=67 materials=514 scan=3.41 lists=0.97 submit=0.44
+BENCH casters=824 moving=67 materials=514 scan=3.31 lists=0.99 submit=0.48
+BENCH casters=824 moving=67 materials=514 scan=4.13 lists=0.95 submit=0.47
+DRV CMD stop pos=(-121.09, 17.32, -9.60)
+HALL shafts restored=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-105253\light-1230-105253-bench

@@ -1,0 +1,54 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-000648\light-1230-000648-Adv1Willow\player.log
+pos=(6.65, -11.54, 23.93)
+Scene check Adv1Willow #1 start 00020FlyingFordEnd.int frame=43 time=1.87 state=GState000 playerCaptures=0
+Level-start cutscene 00020FlyingFordEnd.int
+Played map sound CarIncomingSound (Anglia_incoming)
+Scene 00020FlyingFordEnd.int waiting at line 6, cues 
+Scene 00020FlyingFordEnd.int waiting at line 5, cues 
+Scene 00020FlyingFordEnd.int waiting at line 3, cues 
+Music playing sm_bur_playfulFail_01.ogg (loop=True, volume=0.52, isPlaying=True)
+DRV CMD shot game pos=(6.65, -11.63, 23.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-000648-Adv1Willow\game.png
+DRV CMD cam -18 -5 5 0 -6 5 60 pos=(6.65, -11.63, 23.93)
+DRV CAM pos=(-18.00, -5.00, 5.00) target=(0.00, -6.00, 5.00) fov=60
+DRV CMD waitr .25 pos=(6.65, -11.63, 23.93)
+Scene 00020FlyingFordEnd.int waiting at line 8, cues 
+DRV CMD shot classic pos=(6.65, -11.63, 23.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-000648-Adv1Willow\classic.png
+DRV CMD debug pos=(6.65, -11.63, 23.93)
+DRV DEBUG toggled
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+DRV CMD waitr .3 pos=(6.65, -11.63, 23.93)
+DRV CMD shot panel pos=(6.65, -11.63, 23.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-000648-Adv1Willow\panel.png
+DRV CMD debuglight pos=(6.65, -11.63, 23.93)
+Trial lighting 3 enabled=True
+DRV CMD waitr .25 pos=(6.65, -11.63, 23.93)
+DRV CMD shot checked pos=(6.65, -11.63, 23.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-000648-Adv1Willow\checked.png
+DRV CMD debug pos=(6.65, -11.63, 23.93)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(6.65, -11.63, 23.93)
+DRV CMD shot trial pos=(6.65, -11.63, 23.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-000648-Adv1Willow\trial.png
+DRV CMD debug pos=(6.65, -11.63, 23.93)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(6.65, -11.63, 23.93)
+DRV CMD debuglight pos=(6.65, -11.63, 23.93)
+Trial lighting 3 enabled=False
+DRV CMD debug pos=(6.65, -11.63, 23.93)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(6.65, -11.63, 23.93)
+DRV CMD shot restored pos=(6.65, -11.63, 23.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-000648-Adv1Willow\restored.png
+DRV CMD waitr .4 pos=(6.65, -11.63, 23.93)
+DRV CMD stop pos=(6.65, -11.63, 23.93)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-000648\light-1230-000648-Adv1Willow
+change 12.911675565725908 residual 0.32397915077548944 F1 20.71701388888889

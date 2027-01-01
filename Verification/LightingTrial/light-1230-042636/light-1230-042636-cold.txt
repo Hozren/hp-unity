@@ -1,0 +1,53 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-042636\light-1230-042636-cold\config -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-042636\light-1230-042636-cold\player.log
+os=(-48.76, -0.45, 13.83)
+DRV CAM pos=(4.00, -11.00, -104.00) target=(11.00, -8.00, -108.00) fov=66
+DRV CMD hallcheck 6 pos=(-48.77, -0.45, 13.80)
+Scene 02020GoToDADA.int waiting at line 22, cues 
+DRV CMD waitr .14 pos=(-48.77, -0.46, 13.77)
+DRV CMD shot lowerDiffuse pos=(-48.83, -0.47, 13.44)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042636-cold\lowerDiffuse.png
+DRV CMD hallview -40 -7.15 3.25 -50 -10.2 3.25 46 pos=(-48.84, -0.47, 13.40)
+DRV CAM pos=(-40.00, -7.15, 3.25) target=(-50.00, -10.20, 3.25) fov=46
+DRV CMD hallcheck 6 pos=(-48.85, -0.47, 13.36)
+DRV CMD waitr .14 pos=(-48.86, -0.47, 13.33)
+DRV CMD shot secretDiffuse pos=(-48.92, -0.49, 13.00)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042636-cold\secretDiffuse.png
+DRV CMD hallview -42 2.7 -16 -46.13 2.7 -14.04 40 pos=(-48.93, -0.49, 12.96)
+DRV CAM pos=(-42.00, 2.70, -16.00) target=(-46.13, 2.70, -14.04) fov=40
+DRV CMD hallcheck 6 pos=(-48.93, -0.49, 12.93)
+DRV CMD waitr .14 pos=(-48.94, -0.49, 12.89)
+Scene 02020GoToDADA.int waiting at line 24, cues HarryDone1
+DRV CMD shot lampDiffuse pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042636-cold\lampDiffuse.png
+DRV CMD hallview -22 -4.6 -14 -17.34 -5.4 -10.97 46 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-22.00, -4.60, -14.00) target=(-17.34, -5.40, -10.97) fov=46
+DRV CMD hallcheck 6 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .14 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot fireDiffuse pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042636-cold\fireDiffuse.png
+DRV CMD hallview -14 -6.2 51 -8 -7 51 52 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-14.00, -6.20, 51.00) target=(-8.00, -7.00, 51.00) fov=52
+DRV CMD hallcheck 6 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .14 pos=(-48.95, -0.50, 12.85)
+Scene 02020GoToDADA.int waiting at line 29, cues HarryDone1,RonDone1
+DRV CMD shot logsDiffuse pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-042636-cold\logsDiffuse.png
+DRV CMD hallcheck 0 pos=(-48.95, -0.50, 12.85)
+DRV CMD waitr .3 pos=(-48.95, -0.50, 12.85)
+DRV CMD stop pos=(-48.95, -0.50, 12.85)
+Scene 02020GoToDADA.int waiting at line 31, cues HarryDone1,RonDone1
+HALL shafts restored=8
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-042636\light-1230-042636-cold
+stairs 36.196 23.371 12.112
+landing 26.806 15.753 7.593
+lower 7.392 10.576 13.824
+secret 0.0 0.0 0.0
+lamp 23.508 15.134 8.076
+fire 21.628 16.039 10.021
+logs 11.773 6.139 3.228

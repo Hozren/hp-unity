@@ -1,0 +1,41 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-145535\Adv4Greenhouse-config -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-145535\light-1230-145535-Adv4Greenhouse\player.log
+.90)
+DRV CAM pos=(-1.59, 8.00, 43.90) target=(-1.00, 3.50, 44.50) fov=80
+DRV CMD waitr .33 pos=(-39.01, -8.60, 71.89)
+DRV CMD shot floor pos=(-39.01, -8.61, 71.18)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-145535-Adv4Greenhouse\floor.png
+DRV CMD hallcheck 12 pos=(-39.01, -8.61, 71.14)
+Gnome eating GNOME0 Horklumps1 clip=eatloop pos=(-28.515, -8.839, 31.339)
+DRV CMD waitr .3 pos=(-39.01, -8.61, 71.11)
+DRV CMD shot sunlight pos=(-39.01, -8.62, 70.43)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-145535-Adv4Greenhouse\sunlight.png
+DRV CMD hallcheck 0 pos=(-39.01, -8.62, 70.40)
+DRV CMD tp -5.04 -1.8 -9.73 pos=(-39.01, -8.62, 70.37)
+Forest spider SpiderLarge0 woke (group Spider1, tag Spider1)
+DRV CMD waitr .9 pos=(-5.49, -1.80, -9.76)
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 15, cues HarryDoneIntro
+Dropped item dropped_245eed0067dd45548978fc7c34551562 (Jellybean) requested=(-28.515, -7.569, 31.339) placed=(-28.515, -7.569, 31.339)
+Dropped item dropped_ff5b5e507e2b4d018d7e04b3260e373f (Jellybean) requested=(-28.515, -7.569, 31.339) placed=(-28.515, -7.569, 31.339)
+Gnome ate GNOME0 Horklumps1 beans=2 pos=(-28.515, -8.839, 31.339)
+Gnome eating GNOME0 Horklumps5 clip=eatloop pos=(-27.304, -8.839, 31.898)
+DRV CMD hallview -10 -.5 -10 -10 -2.6 -9.72 75 pos=(-39.01, -8.62, 69.93)
+DRV CAM pos=(-10.00, -0.50, -10.00) target=(-10.00, -2.60, -9.72) fov=75
+DRV CMD waitr .33 pos=(-39.01, -8.62, 69.93)
+Scene check Adv4Greenhouse #1 finish Adv4Greenhouse.unr.CutScene3 frame=301 time=5.79 state=GState020 playerCaptures=0
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=Preview camera visibleProbes=1306780 HDR=True
+DRV CMD shot walk pos=(-39.01, -8.69, 69.93)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-145535-Adv4Greenhouse\walk.png
+DRV CMD waitr .4 pos=(-39.01, -8.69, 69.93)
+Dropped item dropped_c9fd4daa632a448cbdd44258388f8516 (Jellybean) requested=(-27.304, -7.569, 31.898) placed=(-27.304, -7.569, 31.898)
+Dropped item dropped_0bf61c0d3296410e8abe73c9e9636d2a (Jellybean) requested=(-27.304, -7.569, 31.898) placed=(-27.304, -7.569, 31.898)
+Gnome ate GNOME0 Horklumps5 beans=2 pos=(-27.304, -8.839, 31.898)
+DRV CMD stop pos=(-39.01, -8.69, 69.93)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-145535\light-1230-145535-Adv4Greenhouse

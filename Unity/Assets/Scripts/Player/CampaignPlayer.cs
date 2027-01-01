@@ -28,6 +28,37 @@ namespace Hp2.Player
         private CampaignPauseMenu pauseMenu;
         private CampaignDebugPanel debugPanel;
         private bool debugOpen;
+        private bool? trialLighting;
+        private string lightingMap;
+        private int lightingProfile;
+        private static readonly int TrialProfile = Shader.PropertyToID("_Hp2TrialProfile");
+        internal bool LightingAvailable => lightingProfile != 0;
+        internal bool EnhancedLighting => trialLighting ?? PlayerSettings.EnhancedLighting;
+        internal bool LightingEnabled => EnhancedLighting && LightingAvailable;
+
+        internal void SetEnhancedLighting(bool enabled)
+        {
+            if (!PlayerSettings.SetEnhancedLighting(enabled)) return;
+            trialLighting = null;
+            Shader.SetGlobalFloat(TrialProfile, LightingEnabled ? lightingProfile : 0);
+        }
+
+        private void SyncLighting()
+        {
+            string path = active ? active.MapPath : null;
+            if (path == lightingMap) return;
+            lightingMap = path;
+            lightingProfile = Hp2.Rendering.HallSources.Supports(Path.GetFileNameWithoutExtension(path)) ? 1 : 0;
+            Shader.SetGlobalFloat(TrialProfile, LightingEnabled ? lightingProfile : 0);
+        }
+
+        internal void ToggleLighting()
+        {
+            if (!debugOpen || !LightingAvailable) return;
+            trialLighting = !EnhancedLighting;
+            Shader.SetGlobalFloat(TrialProfile, LightingEnabled ? lightingProfile : 0);
+            Debug.Log($"Trial lighting {lightingProfile} enabled={LightingEnabled}");
+        }
 #if UNITY_WEBGL && !UNITY_EDITOR
         private Font webFont;
 #endif
@@ -74,6 +105,17 @@ namespace Hp2.Player
                 folder = Option("--game-data") ?? FindGameData();
 #endif
                 TextureOverrides.SetRoot(folder);
+                if(Array.IndexOf(Environment.GetCommandLineArgs(),"--faculty-room")>=0)
+                {
+                    gameObject.AddComponent<FacultyRoom>().Open(folder,Option("--faculty-qa"));
+                    return;
+                }
+                string schoolOutput = Option("--school-preview");
+                if (schoolOutput != null)
+                {
+                    StartCoroutine(SchoolPreview.Render(folder,schoolOutput));
+                    return;
+                }
                 string clipOutput = Option("--render-loading-clip");
                 if (clipOutput != null)
                 {
@@ -211,15 +253,15 @@ namespace Hp2.Player
                             if (sliceClock.ElapsedMilliseconds < 18) continue;
                             float local = .3f + .7f * (total > 0 ? Mathf.Clamp01((float)done / total) : 1f);
                             MapLoadingScreen.SetProgress((i + local) / archives.Length, stage);
-                            sliceClock.Restart();
                             yield return null;
+                            sliceClock.Restart();
                         }
                         if (sliceClock.ElapsedMilliseconds >= 18)
                         {
                             float local = .3f + .7f * (total > 0 ? Mathf.Clamp01((float)done / total) : 1f);
                             MapLoadingScreen.SetProgress((i + local) / archives.Length, stage);
-                            sliceClock.Restart();
                             yield return null;
+                            sliceClock.Restart();
                         }
                     }
                     MapLoadingScreen.SetProgress((i + 1f) / archives.Length, stage);
@@ -502,6 +544,7 @@ namespace Hp2.Player
 
         private void OnDestroy()
         {
+            Shader.SetGlobalFloat(TrialProfile, 0);
             if (menuMusic && menuMusic.clip) Destroy(menuMusic.clip);
         }
 
@@ -558,22 +601,13 @@ namespace Hp2.Player
 
         private void Update()
         {
+            SyncLighting();
             if (!active && menuMusic) menuMusic.volume = CampaignFrontEnd.MusicGain;
             if (debugPanel == null) return;
             if (MapLoadingScreen.Active || CampaignSaveNotice.Active || Hp2.Spells.WizardCardPickups.Celebrating) return;
             if (Input.GetKeyDown(KeyCode.F1))
             {
-                if (debugOpen) CloseDebug();
-                else
-                {
-                    debugOpen = true;
-                    if (active)
-                    {
-                        pauseMenu.OpenDebug();
-                        active.DebugSceneComponent<Hp2.Spells.SpellInteraction>()?.CancelPlayerAim();
-                    }
-                    debugPanel.Open();
-                }
+                ToggleDebugPanel();
             }
             else if (debugOpen && Input.GetKeyDown(KeyCode.Escape)) CloseDebug();
             if (debugOpen) debugPanel.Update();
@@ -588,6 +622,28 @@ namespace Hp2.Player
 #endif
             if (debugOpen) debugPanel.Draw();
             else if (!active && frontEnd && !MapLoadingScreen.Active) frontEnd.Draw(message);
+        }
+
+        internal void ToggleDebugPanel()
+        {
+            if (debugPanel == null) return;
+            if (debugOpen)
+            {
+                CloseDebug();
+                return;
+            }
+            debugOpen = true;
+            if (active)
+            {
+                pauseMenu.OpenDebug();
+                active.DebugSceneComponent<Hp2.Spells.SpellInteraction>()?.CancelPlayerAim();
+            }
+            debugPanel.Open();
+        }
+
+        internal void ShowDebugTab(int index, int progressPage = 0)
+        {
+            debugPanel?.ShowTab(index, progressPage);
         }
     }
 }

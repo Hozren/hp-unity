@@ -44,12 +44,56 @@ namespace Hp2.Spells
         private CutsceneBoneAnimation.SavedChannel restoredCarry;
         private HeadMotion beforePickup;
         private bool stemWilting;
+        private GnomeAI eater;
+        private bool eaten;
+        private Vector3 wholeScale;
+        private ActorProperties target;
+        private float targetRadius, targetHeight;
+
+        internal bool AvailableToGnome => isActiveAndEnabled && !stem && !eaten && !eater &&
+            !(director && director.HoldsActor(cutName));
+
+        internal bool BeginMeal(GnomeAI gnome, float radius, float height)
+        {
+            var delta = transform.position - gnome.transform.position;
+            if (!AvailableToGnome || !GnomeFood.Touching(delta.x * delta.x + delta.z * delta.z,
+                delta.y, radius + headRadius, height + headHalfHeight)) return false;
+            eater = gnome;
+            return true;
+        }
+
+        private void MealScale(float scale)
+        {
+            transform.localScale = wholeScale * scale;
+            if (target == null) return;
+            target.CollisionRadius = targetRadius * scale;
+            target.CollisionHeight = targetHeight * scale;
+        }
+
+        internal bool UpdateMeal(GnomeAI gnome, float scale, bool finish)
+        {
+            if (eater != gnome || stem || eaten || !isActiveAndEnabled) return false;
+            if (!finish) { MealScale(scale); return true; }
+            eaten = true;
+            eater = null;
+            model.Renderer.enabled = false;
+            MealScale(1);
+            return true;
+        }
+
+        internal void CancelMeal(GnomeAI gnome)
+        {
+            if (eater != gnome) return;
+            eater = null;
+            MealScale(1);
+        }
 
         internal static void Install(Transform host, CharacterModel model, Transform player, ActorProperties data,
             string cutName, UnrealPackage models, Collider world)
         {
             var mushroom = host.gameObject.AddComponent<HorklumpsPoison>();
             mushroom.model = model;
+            mushroom.wholeScale = host.localScale;
             mushroom.cutName = cutName;
             mushroom.harry = player;
             mushroom.models = models;
@@ -75,8 +119,11 @@ namespace Hp2.Spells
             var mushroom = host ? host.GetComponent<HorklumpsPoison>() : null;
             if (!mushroom) return;
             data.ProjTarget = data.CollideActors = true;
+            mushroom.target = data;
+            mushroom.targetRadius = data.CollisionRadius;
+            mushroom.targetHeight = data.CollisionHeight;
             spells.Register(actor, data, _ => mushroom.Cut(), () => host.position,
-                () => mushroom.isActiveAndEnabled && !mushroom.stem);
+                () => mushroom.isActiveAndEnabled && !mushroom.stem && !mushroom.eaten);
         }
 
         private void Start()
@@ -95,6 +142,7 @@ namespace Hp2.Spells
                 controller = harry ? harry.GetComponent<CharacterController>() : null;
             }
             UpdateClouds();
+            if (eaten) return;
             if (stem)
             {
                 if (!stemWilting && Time.time >= wiltAt)
@@ -123,7 +171,9 @@ namespace Hp2.Spells
 
         private bool Cut()
         {
-            if (stem || !CreatePieces()) return false;
+            if (eaten || stem) return false;
+            if (eater) CancelMeal(eater);
+            if (!CreatePieces()) return false;
             wiltAt = Time.time + 2f;
             headMotion = world ? HeadMotion.Falling : HeadMotion.Dropped;
             headVelocity = Vector3.zero;
@@ -423,7 +473,10 @@ namespace Hp2.Spells
                 if (Vector3.Distance(harry.position, cloud.position) > controller.radius + cloudRadius) continue;
                 cloud.ready = false;
                 if ((!director || !director.PlayerCaptured) && damage > 0f)
-                    MapSavePoints.Current?.Hurt((int)damage);
+                {
+                    var applied = MapSavePoints.Current?.Hurt((int)damage);
+                    if (Verify) Debug.Log($"HORK spores {name} damage={applied}");
+                }
             }
         }
 
@@ -439,7 +492,7 @@ namespace Hp2.Spells
             public Vector3 headDrift, headFallDirection;
             public string stem, head;
             public Vector3 headVelocity;
-            public bool headFalling, stemWilting;
+            public bool headFalling, stemWilting, eaten;
             public HeadMotion headMotion, beforePickup;
             public CutsceneBoneAnimation.SavedChannel carry;
             public List<Cloud> activeClouds;
@@ -454,7 +507,7 @@ namespace Hp2.Spells
             headFallOver = headFallOver, headTurning = headTurnAt > 0f,
             headTurnWait = Mathf.Max(0f, headTurnAt - Time.time), headDrift = headDrift,
             headFallDirection = headFallDirection,
-            stemWilting = stemWilting, activeClouds = clouds,
+            stemWilting = stemWilting, activeClouds = clouds, eaten = eaten,
             carry = carryClip != null && carrier && carrier.Model
                 ? carrier.Model.GetComponent<CutsceneBoneAnimation>()?.CaptureOwnedChannel(CarryBone, carryClip)
                 : restoredCarry
@@ -463,6 +516,9 @@ namespace Hp2.Spells
         public void RestoreCheckpoint(string json)
         {
             var saved = JsonUtility.FromJson<Snapshot>(json);
+            eater = null;
+            eaten = saved.eaten;
+            MealScale(1);
             nextDecision = Time.time + saved.decision;
             nextCloud = Time.time + saved.cloud;
             foreach (var cloud in clouds) StopCloud(cloud);
@@ -476,6 +532,7 @@ namespace Hp2.Spells
                 }
             if (string.IsNullOrEmpty(saved.stem) || string.IsNullOrEmpty(saved.head))
             {
+                model.Renderer.enabled = !eaten;
                 if (!stem) return;
                 Destroy(stem.transform.parent.gameObject);
                 Destroy(head.transform.parent.gameObject);
@@ -484,7 +541,6 @@ namespace Hp2.Spells
                 headFallOver = false;
                 headTurnAt = 0f;
                 ReleaseCarry();
-                model.Renderer.enabled = true;
                 return;
             }
             if (!stem && !CreatePieces()) return;

@@ -1,0 +1,44 @@
+waitr 1
+learn 4
+debug
+waitr .2
+debuglight
+debug
+waitr .4
+hallview -41.35 10.5 53 -41.35 9.7 47.56 52
+waitr .3
+shot common
+stage LampEntrance0
+wait .6
+lumosfixtures LampEntrance0
+shot LampEntrance0Before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures LampEntrance0
+shot LampEntrance0Off
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures LampEntrance0
+shot LampEntrance0On
+stage FireHP2_bigtorch0
+wait .6
+lumosfixtures FireHP2_bigtorch0
+shot FireHP2_bigtorch0Before
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures FireHP2_bigtorch0
+shot FireHP2_bigtorch0Off
+aimhold
+wait .2
+aimrelease
+wait 2
+lumosfixtures FireHP2_bigtorch0
+shot FireHP2_bigtorch0On
+waitr .4
+stop

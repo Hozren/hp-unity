@@ -23,9 +23,21 @@ namespace Hp2.Models
             public WorldMaterials Materials;
             public Material[] Slots;
             public int Users;
+            public StudioSkin Studio;
+            public SchoolWardrobe School;
         }
 
         private static readonly Dictionary<string,Asset> cache = new Dictionary<string,Asset>(StringComparer.OrdinalIgnoreCase);
+        static readonly LinkedList<string> idleModels=new();
+        static void Trim(int limit)
+        {
+            while(idleModels.Count>limit)
+            {
+                string path=idleModels.First.Value;
+                idleModels.RemoveFirst();
+                if(cache.TryGetValue(path,out var unused) && unused.Users==0) Free(path,unused);
+            }
+        }
         private Asset asset;
         private string key;
         private MeshSequence playing;
@@ -38,9 +50,17 @@ namespace Hp2.Models
         private string scriptedIdle;
         private float scriptedIdleSpeed = 1f;
         private Material[] opaqueSlots, fadingSlots;
+        internal bool ExternalPose;
+        internal int ShadowRevision, MaterialRevision;
+        internal void ShadowSlotsChanged()
+        {
+            MaterialRevision++;
+            ShadowRevision++;
+        }
         public float Opacity { get; private set; } = 1f;
         public void SetOpacity(float value)
         {
+            if(value!=Opacity) ShadowSlotsChanged();
             Opacity = Mathf.Clamp01(value);
             if (Opacity >= 1f)
             {
@@ -66,7 +86,7 @@ namespace Hp2.Models
                 Renderer.sharedMaterials = fadingSlots;
             }
             foreach (var material in fadingSlots)
-                if (material) material.SetFloat("_ActorOpacity", Opacity);
+                if (material) material.SetFloat("_ActorOpacity", material.HasProperty("_StudioLens") && material.GetFloat("_StudioLens")>.5f ? Opacity*.075f : Opacity);
         }
 
         private void ReleaseFadeMaterials()
@@ -330,24 +350,50 @@ namespace Hp2.Models
             npcStandingPosition = actor.position;
             needsNpcSupport = false;
             retryNpcSupportAt = Time.time + .25f;
-            bool found = initialNpcPlacement ? TryNpcMarkFloor(actor.position, out var support) :
+            bool initial = initialNpcPlacement;
+            bool found = initial ? TryNpcMarkFloor(actor.position, out var support) :
                 TryNpcStep(actor.position - Vector3.up * standingHeight, out support);
             initialNpcPlacement = false;
             if (found)
                 PutOnNpcFloor(actor.position, support);
+            else if (initial)
+                BeginNpcPlacementFall(actor.position);
         }
 
         internal void SetNpcGroundMark(Vector3 position, bool teleport, bool preserveHeight = false)
         {
             transform.parent.position = position;
-            SetSurfaceContact(teleport && !preserveHeight);
+            var contact = GroundHeight.AtMark(teleport, preserveHeight, TryNpcMarkFloor(position, out var support));
+            SetSurfaceContact(contact != MarkContact.KeepHeight);
             ClearNpcSupport();
-            if (teleport && sampleFloor)
-            {
-                if (TryNpcMarkFloor(position, out var support)) PutOnNpcFloor(position, support);
-                else BeginNpcPlacementFall(position);
-            }
+            if (contact == MarkContact.Stand) PutOnNpcFloor(position, support);
+            else if (contact == MarkContact.CheckFall && sampleFloor) BeginNpcPlacementFall(position);
             ReportNpcGround(preserveHeight ? "authored-mark" : teleport ? "teleport" : "fly");
+        }
+
+        internal void CheckGroundMark(string pair, Vector3 target, bool teleport)
+        {
+            if (!UsesGroundMotion)
+            {
+                Debug.Log($"MARKCHECK {pair} nonwalker");
+                return;
+            }
+            var sole = target - Vector3.up * standingHeight;
+            if (!TryNpcFloor(sole, NpcStepHeight, 15f, out var hit))
+            {
+                Debug.Log($"MARKCHECK {pair} no-floor");
+                return;
+            }
+            var actor = transform.parent;
+            var original = actor.position;
+            bool contact = sampleFloor;
+            SetNpcGroundMark(target, teleport);
+            float after = actor.position.y - standingHeight - hit.point.y;
+            Debug.Log($"MARKCHECK {pair} before={sole.y-hit.point.y:F3} after={after:F3} grounded={sampleFloor} floor={hit.collider.name}");
+            actor.position = original;
+            SetSurfaceContact(contact);
+            ClearNpcSupport();
+            initialNpcPlacement = true;
         }
 
         private bool TryNpcMarkFloor(Vector3 target, out RaycastHit support)
@@ -695,12 +741,21 @@ namespace Hp2.Models
             }
         }
 
+        private GroundHeight groundHeight;
+        private Vector3 floorLocal;
+        internal bool SmoothSteps { get; set; }
+        internal Hp2.Preview.LedgeMount ActiveClimb { get; set; }
+
         private void FollowSupportingFloor()
         {
             var actor = transform.parent;
-            if (actor.position == lastPlacement) return;
+            if (actor.position == lastPlacement)
+            {
+                if (SmoothSteps) transform.localPosition = floorLocal;
+                return;
+            }
             lastPlacement = actor.position;
-            transform.localPosition = AlignedLocalPositionAt(actor.position);
+            transform.localPosition = floorLocal = AlignedLocalPositionAt(actor.position);
         }
 
         // Local placement that puts the sole on the supporting floor at the
@@ -750,6 +805,7 @@ namespace Hp2.Models
         internal void SeekNormalizedPhase(float phase)
         {
             if (playing != null) SeekSequence(Mathf.Clamp01(phase) * playing.CycleSeconds);
+            FitTrain();
         }
 
         public int PlaybackVersion { get; private set; }
@@ -839,6 +895,8 @@ namespace Hp2.Models
 
         private void Build(UnrealPackage p, PackageExport e)
         {
+            bool retain=Hp2.Player.PlayerSettings.Enabled(Hp2.Player.PlayerSettings.Feature.ModelCache);
+            if(!retain) Trim(0);
             key = p.Path + "|" + e.Name;
             if (!cache.TryGetValue(key, out asset))
             {
@@ -846,6 +904,8 @@ namespace Hp2.Models
                 asset = new Asset { Model=model, Package=p, Materials=new WorldMaterials(p) };
                 cache.Add(key,asset);
             }
+            if(asset.Users==0 && idleModels.Remove(key))
+                Debug.Log("PERF model cache reused "+e.Name);
             asset.Users++;
             var data = asset.Model;
             transform.localRotation = Quaternion.Euler(-data.OriginPitch*360f/65536f, data.OriginYaw*360f/65536f, -data.OriginRoll*360f/65536f);
@@ -869,13 +929,84 @@ namespace Hp2.Models
                 Bones[i] = bone;
                 bind[i] = bone.worldToLocalMatrix * transform.localToWorldMatrix;
             }
-            if (!asset.Mesh) CreateMesh(bind,e.Name);
+            if (!asset.Mesh)
+            {
+                CreateMesh(bind,e.Name);
+                asset.School=SchoolWardrobe.Load(asset);
+            }
+            StudentHouse=asset.School?.house ?? -1;
             Renderer = gameObject.AddComponent<SkinnedMeshRenderer>();
             Renderer.sharedMesh = asset.Mesh;
             Renderer.bones = Bones;
             Renderer.rootBone = Bones[0];
             Renderer.sharedMaterials = asset.Slots;
             Renderer.localBounds = asset.Mesh.bounds;
+            if(StudentHouse>=0)PrepareTrain();
+        }
+
+        private Transform waist,leftAnkle,rightAnkle;
+        private Matrix4x4 waistRest;
+        private Mesh train;
+        private bool pleatedTrain;
+        private float legScale;
+
+        // One pair of shared shape keys per uniform. The rear panel hangs
+        // from the pelvis, so bending the knee cannot turn the cloth inside out.
+        private void PrepareTrain()
+        {
+            int Joint(string name)=>Array.FindIndex(Bones,t=>t.name.Equals("bip01 "+name,StringComparison.OrdinalIgnoreCase));
+            int hip=Joint("Pelvis"),l=Joint("L Foot"),r=Joint("R Foot");
+            if(hip<0||l<0||r<0)return;
+            waist=Bones[hip];leftAnkle=Bones[l];rightAnkle=Bones[r];
+            train=Renderer.sharedMesh;
+            pleatedTrain=train.name=="skhermioneMesh";
+            waistRest=train.bindposes[hip].inverse;
+            legScale=waistRest.m13;
+            if(train.blendShapeCount==0)
+            {
+                var points=train.vertices;
+                var weights=train.boneWeights;
+                var left=new Vector3[points.Length];
+                var right=new Vector3[points.Length];
+                var fabric=new bool[points.Length];
+                var slots=Renderer.sharedMaterials;
+                for(int i=0;i<slots.Length;i++)
+                    if(slots[i] && (slots[i].name=="school16_wool.jpg" || slots[i].name=="School/wool" || slots[i].name.StartsWith("School/trim")))
+                        foreach(int v in train.GetTriangles(i))fabric[v]=true;
+                for(int i=0;i<points.Length;i++)
+                {
+                    if(!fabric[i])continue;
+                    var p=points[i]/legScale;
+                    if(!SchoolRig.IsTrain(p.x,p.y,p.z,Bones[weights[i].boneIndex0].name))continue;
+                    float back=Mathf.SmoothStep(0,1,(.08f-p.z)/.28f);
+                    float low=Mathf.SmoothStep(0,1,(.99f-p.y)/.70f);
+                    float side=Mathf.SmoothStep(0,1,(p.x+.28f)/.56f);
+                    var sweep=new Vector3(0,.30f*low,-1)*legScale*back*low;
+                    // Leave the return at ankle height free to clear the heel.
+                    if(pleatedTrain)sweep*=1-.18f*Mathf.SmoothStep(0,1,(p.y-.21f)/.16f);
+                    left[i]=sweep*(1-.82f*side);
+                    right[i]=sweep*(.18f+.82f*side);
+                    if(!pleatedTrain && p.z<-.08f)weights[i]=new BoneWeight{boneIndex0=hip,weight0=1};
+                }
+                train.boneWeights=weights;
+                train.AddBlendShapeFrame("Train L",100,left,null,null);
+                train.AddBlendShapeFrame("Train R",100,right,null,null);
+            }
+            FitTrain();
+        }
+
+        private void FitTrain()
+        {
+            if(!train || Renderer.sharedMesh!=train)return;
+            var bind=waistRest*waist.worldToLocalMatrix;
+            float Reach(Transform foot)
+            {
+                var p=bind.MultiplyPoint3x4(foot.position)/legScale;
+                float reach=SchoolRig.HemReach(p.z,p.y,studio!=null);
+                return pleatedTrain ? SchoolRig.PleatedReach(reach) : reach;
+            }
+            Renderer.SetBlendShapeWeight(0,100*Reach(leftAnkle));
+            Renderer.SetBlendShapeWeight(1,100*Reach(rightAnkle));
         }
 
         private Material[] harryMaterials;
@@ -907,9 +1038,10 @@ namespace Hp2.Models
                 foreach (var bone in Bones) byName[bone.name] = bone;
                 rig = Array.ConvertAll(skin.Bones, bone => byName[bone.name]);
             }
-            Renderer.sharedMesh = source.Mesh;
+            ShadowSlotsChanged();
+            Renderer.sharedMesh = !skin && studio!=null ? studio.mesh : source.Mesh;
             Renderer.bones = rig;
-            Renderer.localBounds = source.Mesh.bounds;
+            Renderer.localBounds = Renderer.sharedMesh.bounds;
             Renderer.sharedMaterials = skin ? source.Slots : harryMaterials;
             wornSkin = skin;
         }
@@ -947,7 +1079,7 @@ namespace Hp2.Models
                 if (slots == null) slots = (Material[])asset.Slots.Clone();
                 slots[i] = resolve(skin, part.Flags | actorFlags);
             }
-            if (slots != null) Renderer.sharedMaterials = slots;
+            if (slots != null) { ShadowSlotsChanged(); Renderer.sharedMaterials = slots; }
         }
 
         private void CreateMesh(Matrix4x4[] bind, string assetName)
@@ -1091,22 +1223,35 @@ namespace Hp2.Models
 
         // Pawn.StringToAnimName accepts script aliases such as "fidget3" or
         // "talkbothhands" for bank sequences "fidget_3"/"talk_bothhands".
-        private string ResolveSequence(string name)
-        {
+private string ResolveSequence(string name)
+{
             if (String.IsNullOrEmpty(name) || name.Equals("None", StringComparison.OrdinalIgnoreCase) ||
                 asset.Model.Animation <= 0) return null;
             LoadAnimations();
             if (asset.Animations.Sequences.ContainsKey(name)) return name;
             string compact = name.Replace("_", "");
-            string match = null;
-            foreach (var candidate in asset.Animations.Sequences.Keys)
-            {
-                if (!String.Equals(candidate.Replace("_", ""), compact, StringComparison.OrdinalIgnoreCase)) continue;
-                if (match != null) return null; // ambiguous alias: keep the original name
-                match = candidate;
-            }
-            return match;
-        }
+string match = null;
+ string query = compact;
+ for (int pass = 0; pass < 2 && match == null; pass++)
+ {
+ if (pass == 1)
+ {
+ // The original scripts misspell fidget_* as "Figet_2" in GiveMeKids.int.
+ // Keep the normal alias lookup first; only retry that known typo.
+ if (query.StartsWith("figet", StringComparison.OrdinalIgnoreCase))
+ query = "fidget" + query.Substring(5);
+ else
+ break;
+ }
+ foreach (var candidate in asset.Animations.Sequences.Keys)
+ {
+ if (!String.Equals(candidate.Replace("_", ""), query, StringComparison.OrdinalIgnoreCase)) continue;
+ if (match != null) return null; // ambiguous alias: keep the original name
+ match = candidate;
+ }
+ }
+ return match;
+}
 
         public bool HasSequence(string name)
         {
@@ -1145,11 +1290,13 @@ namespace Hp2.Models
             this.holdAtEnd=holdAtEnd;
             SampleSequence(0);
             if (tweenSeconds>0) BlendPose(0);
+            FitTrain();
             return true;
         }
 
         private void ResetBindPose()
         {
+            ShadowRevision++;
             for(int i=0; i<Bones.Length; i++)
             {
                 var b=asset.Model.Bones[i];
@@ -1181,10 +1328,60 @@ namespace Hp2.Models
                 }
                 else FollowSupportingFloor();
             }
+            if (UsesGroundMotion || SmoothSteps)
+            {
+                if (UsesGroundMotion && sampleFloor) transform.localPosition = placementOffset;
+                var position = transform.position;
+                position.y = groundHeight.Follow(position.y, Time.deltaTime, sampleFloor && !NpcFalling);
+                if (sampleFloor) transform.position = position;
+            }
             UpdateActorShadow();
+            if (auditScenes) AuditPlacement();
             ProbePawnPlacement();
-            if (playing == null || holdingPose) return;
-            AdvancePlayback(Time.deltaTime, true);
+            // The feet tween and pose must consume the same time, even on the
+            // frame which starts Idle or when scripted input pauses for a shot.
+            if (playing != null && !holdingPose) AdvancePlayback(ActiveClimb?.PlaybackDelta ?? Time.deltaTime, true);
+            ActiveClimb?.AlignPose();
+            FitTrain();
+        }
+
+        private static readonly bool auditScenes =
+            System.Environment.GetEnvironmentVariable("HP2_SCENE_AUDIT") == "1";
+        private float nextAudit;
+        private Vector3 previousAudit;
+        private int auditSamples;
+
+        private void AuditPlacement()
+        {
+            if (!AuthoredPlacement || !Renderer || !Renderer.enabled || Renderer.forceRenderingOff || Time.time < nextAudit) return;
+            var actor = transform.parent;
+            var pos = actor.position;
+            var delta = Vector3.ProjectOnPlane(pos - previousAudit, Vector3.up);
+            bool walk = sampleFloor && !NpcFalling && (UsesGroundMotion || floorPlacement);
+            float dot = auditSamples > 0 && walk && delta.magnitude > .04f && delta.magnitude < 1.8f
+                ? Vector3.Dot(delta.normalized, actor.forward) : 1f;
+            nextAudit = Time.time + .2f;
+            bool stationary = auditSamples > 0 && (pos - previousAudit).sqrMagnitude < .0001f;
+            previousAudit = pos;
+            auditSamples++;
+            if (auditSamples > 1 && !walk && !UsesGroundMotion && stationary) return;
+            if (auditSamples > 1 && stationary && auditSamples % 5 != 0) return;
+            var sole = pos - Vector3.up * (standingHeight - settledOffset * actor.lossyScale.y);
+            sole.y += transform.position.y - actor.TransformPoint(placementOffset).y;
+            string gap = (walk || UsesGroundMotion) && TryNpcFloor(sole, .35f, 12f, out var hit)
+                ? (sole.y - hit.point.y).ToString("F3") : "na";
+            if (UsesGroundMotion && stationary)
+            {
+                probeMeshUnscaled ??= new Mesh { hideFlags = HideFlags.HideAndDontSave };
+                Renderer.BakeMesh(probeMeshUnscaled, false);
+                var matrix = Renderer.transform.localToWorldMatrix;
+                float bottom = float.PositiveInfinity;
+                foreach (var vertex in probeMeshUnscaled.vertices)
+                    bottom = Mathf.Min(bottom, matrix.MultiplyPoint3x4(vertex).y);
+                if (TryNpcFloor(sole, .35f, 12f, out var surface))
+                    Debug.Log($"SOLE {actor.name} frame={Time.frameCount} grounded={sampleFloor} gap={gap} mesh={bottom-surface.point.y:F3} clip={playing?.Name}");
+            }
+            Debug.Log($"STAGE {actor.name} frame={Time.frameCount} pos={pos:F3} yaw={actor.eulerAngles.y:F1} walk={walk} still={stationary} gap={gap} dot={dot:F3} clip={playing?.Name}");
         }
 
         private static readonly bool probePawns =
@@ -1549,6 +1746,7 @@ namespace Hp2.Models
 
         private void BlendPose(float t)
         {
+            ShadowRevision++;
             for(int i=0; i<Bones.Length; i++)
             {
                 Bones[i].localPosition = Vector3.Lerp(tweenPositions[i],Bones[i].localPosition,t);
@@ -1558,6 +1756,7 @@ namespace Hp2.Models
 
         private void SampleSequence(float seconds)
         {
+            ShadowRevision++;
             var animations=asset.Animations;
             foreach(var track in playing.Tracks)
             {
@@ -1598,7 +1797,20 @@ namespace Hp2.Models
             if (actorShadowMaterial) Destroy(actorShadowMaterial);
             actorShadowMaterial = null;
             if (asset == null || --asset.Users != 0) return;
+            if(Hp2.Player.PlayerSettings.Enabled(Hp2.Player.PlayerSettings.Feature.ModelCache))
+            {
+                idleModels.AddLast(key);
+                Trim(24);
+                Hp2.Player.PerfStats.Hit(Hp2.Player.PlayerSettings.Feature.ModelCache);
+                return;
+            }
+            Free(key,asset);
+        }
+        static void Free(string key,Asset asset)
+        {
             cache.Remove(key);
+            asset.School?.Release();
+            asset.Studio?.Dispose();
             asset.Materials.Dispose();
             if (asset.Mesh) Destroy(asset.Mesh);
         }

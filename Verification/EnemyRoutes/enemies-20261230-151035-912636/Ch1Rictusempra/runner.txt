@@ -1,0 +1,40 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-151035-912636-Ch1Rictusempra\player.log
+7 mesh=skfirecrabMesh bones=53 verts=333 materials=2 textured=2 active=True scale=(1.9000, 1.9000, 1.9000) pos=(-1.9178, -12.4460, 63.6590) clip=Walk
+MECH CMD enemy orangesnail6 pos=(-0.71, -18.42, 108.72)
+ENEMY orangesnail6 mesh=skorangesnailMesh bones=54 verts=268 materials=1 textured=1 active=True scale=(2.3000, 2.3000, 2.3000) pos=(2.0426, -12.9032, -19.6957) clip=locomotion
+MECH CMD enemy orangesnail9 pos=(-0.71, -18.42, 108.72)
+ENEMY orangesnail9 mesh=skorangesnailMesh bones=54 verts=268 materials=1 textured=1 active=True scale=(2.3000, 2.3000, 2.3000) pos=(-21.5885, 0.1016, -29.9232) clip=locomotion
+MECH CMD enemy orangesnail10 pos=(-0.71, -18.42, 108.72)
+ENEMY orangesnail10 mesh=skorangesnailMesh bones=54 verts=268 materials=1 textured=1 active=True scale=(2.3000, 2.3000, 2.3000) pos=(-44.3101, -12.4968, 10.4031) clip=locomotion
+MECH CMD enemy orangesnail11 pos=(-0.71, -18.42, 108.72)
+ENEMY orangesnail11 mesh=skorangesnailMesh bones=54 verts=268 materials=1 textured=1 active=True scale=(2.3000, 2.3000, 2.3000) pos=(-59.7464, -2.7432, 16.0008) clip=locomotion
+MECH CMD enemy GNOME4 pos=(-0.71, -18.42, 108.72)
+ENEMY GNOME4 mesh=skgnomeMesh bones=38 verts=339 materials=3 textured=3 active=True scale=(1.2500, 1.2500, 1.2500) pos=(-58.5040, 0.4572, 92.4906) clip=runnormal
+MECH CMD enemy GNOME5 pos=(-0.71, -18.42, 108.72)
+ENEMY GNOME5 mesh=skgnomeMesh bones=38 verts=339 materials=3 textured=3 active=True scale=(1.2500, 1.2500, 1.2500) pos=(21.7963, -12.5476, -32.0397) clip=runnormal
+MECH CMD enemy firecrabSmall3 pos=(-0.71, -18.42, 108.72)
+ENEMY firecrabSmall3 mesh=skfirecrabMesh bones=53 verts=333 materials=2 textured=2 active=True scale=(1.9000, 1.9000, 1.9000) pos=(9.9639, 3.8100, 87.6403) clip=Walk
+MECH CMD enemy firecrabSmall7 pos=(-0.71, -18.42, 108.72)
+ENEMY firecrabSmall7 mesh=skfirecrabMesh bones=53 verts=333 materials=2 textured=2 active=True scale=(1.9000, 1.9000, 1.9000) pos=(-37.6697, 0.9652, -23.8495) clip=Walk
+MECH CMD wait .25 pos=(-0.71, -18.42, 108.72)
+MECH WAIT health=100 pos=(-0.71, -18.42, 108.72)
+MECH CMD stop pos=(-0.71, -18.42, 108.72)
+Snail orangesnail1 trail disabled; cause=disabled cleared=6
+Snail orangesnail2 trail disabled; cause=disabled cleared=3
+Snail orangesnail0 trail disabled; cause=disabled cleared=6
+Snail orangesnail3 trail disabled; cause=disabled cleared=6
+Snail orangesnail5 trail disabled; cause=disabled cleared=6
+Snail orangesnail7 trail disabled; cause=disabled cleared=6
+Snail orangesnail8 trail disabled; cause=disabled cleared=6
+Snail orangesnail6 trail disabled; cause=disabled cleared=6
+Snail orangesnail9 trail disabled; cause=disabled cleared=1
+Snail orangesnail10 trail disabled; cause=disabled cleared=6
+Snail orangesnail11 trail disabled; cause=disabled cleared=6
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-151035-912636-Ch1Rictusempra

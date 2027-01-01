@@ -1,0 +1,32 @@
+pause
+speed 1
+wait 0.6
+menupage 2
+wait 0.9
+pausekey DownArrow
+wait 0.3
+shot pages-bronze
+pausekey PageDown
+wait 0.3
+shot pages-1
+pausekey RightArrow
+wait 0.3
+shot pages-1-card2
+pausekey PageDown
+wait 0.3
+pausekey RightArrow
+wait 0.3
+shot pages-2-card3
+pausekey PageDown
+wait 0.3
+shot pages-3
+pausekey RightArrow
+wait 0.3
+shot pages-3-last
+pausekey LeftArrow
+wait 0.3
+shot pages-3-first
+pausekey PageUp
+wait 0.3
+shot pages-2-again
+stop

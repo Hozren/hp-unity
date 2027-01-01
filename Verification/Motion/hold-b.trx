@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="7371a34c-a12f-47b8-a140-0229f9709924" name="Hozren@HOZREN-DESKTOP 2026-12-30 16:38:34" runUser="HOZREN-DESKTOP\Hozren" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-30T16:38:34.8013789+01:00" queuing="2026-12-30T16:38:34.8013793+01:00" start="2026-12-30T16:38:34.4298570+01:00" finish="2026-12-30T16:38:34.8041483+01:00" />
+  <TestSettings name="default" id="961971f8-bdf6-457e-bbe2-14add07a7c82">
+    <Deployment runDeploymentRoot="Hozren_HOZREN-DESKTOP_2026-12-30_16_38_34" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="104b3aa5-33dd-4355-89b4-42a75ce4681a" testId="024607ca-1d04-44d4-5c5a-fc44a5bac71e" testName="Staircase(30,1)" computerName="HOZREN-DESKTOP" duration="00:00:00.0006800" startTime="2026-12-30T16:38:34.7362727+01:00" endTime="2026-12-30T16:38:34.7369531+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="104b3aa5-33dd-4355-89b4-42a75ce4681a" />
+    <UnitTestResult executionId="1ea17414-0f95-4271-bc3a-1e4e78bb68d4" testId="5ccf2cbc-e5c3-1258-2070-ed4788a07b68" testName="Staircase(60,-1)" computerName="HOZREN-DESKTOP" duration="00:00:00.0002240" startTime="2026-12-30T16:38:34.7369657+01:00" endTime="2026-12-30T16:38:34.7371898+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1ea17414-0f95-4271-bc3a-1e4e78bb68d4" />
+    <UnitTestResult executionId="a0b13db8-0dfe-4ccf-98cf-819b58dc0668" testId="514170c7-3357-59f6-3e43-f9636494bdba" testName="RootDoesNotDipOrPopAtClipChange" computerName="HOZREN-DESKTOP" duration="00:00:00.0024470" startTime="2026-12-30T16:38:34.7332344+01:00" endTime="2026-12-30T16:38:34.7356476+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a0b13db8-0dfe-4ccf-98cf-819b58dc0668" />
+    <UnitTestResult executionId="5d0cafde-f593-4604-a53e-c467e26c9cb7" testId="525aa076-8427-40e4-8e13-0e2c6a6ff848" testName="Staircase(120,1)" computerName="HOZREN-DESKTOP" duration="00:00:00.0001190" startTime="2026-12-30T16:38:34.7371993+01:00" endTime="2026-12-30T16:38:34.7373186+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5d0cafde-f593-4604-a53e-c467e26c9cb7" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RootDoesNotDipOrPopAtClipChange" storage="d:\repos\hp_claude\hp2_campaign\tests\motion.tests\bin\debug\net9.0\motion.tests.dll" id="514170c7-3357-59f6-3e43-f9636494bdba">
+      <Execution id="a0b13db8-0dfe-4ccf-98cf-819b58dc0668" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\Motion.Tests\bin\Debug\net9.0\Motion.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="HeightTests" name="RootDoesNotDipOrPopAtClipChange" />
+    </UnitTest>
+    <UnitTest name="Staircase(120,1)" storage="d:\repos\hp_claude\hp2_campaign\tests\motion.tests\bin\debug\net9.0\motion.tests.dll" id="525aa076-8427-40e4-8e13-0e2c6a6ff848">
+      <Execution id="5d0cafde-f593-4604-a53e-c467e26c9cb7" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\Motion.Tests\bin\Debug\net9.0\Motion.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="HeightTests" name="Staircase(120,1)" />
+    </UnitTest>
+    <UnitTest name="Staircase(60,-1)" storage="d:\repos\hp_claude\hp2_campaign\tests\motion.tests\bin\debug\net9.0\motion.tests.dll" id="5ccf2cbc-e5c3-1258-2070-ed4788a07b68">
+      <Execution id="1ea17414-0f95-4271-bc3a-1e4e78bb68d4" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\Motion.Tests\bin\Debug\net9.0\Motion.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="HeightTests" name="Staircase(60,-1)" />
+    </UnitTest>
+    <UnitTest name="Staircase(30,1)" storage="d:\repos\hp_claude\hp2_campaign\tests\motion.tests\bin\debug\net9.0\motion.tests.dll" id="024607ca-1d04-44d4-5c5a-fc44a5bac71e">
+      <Execution id="104b3aa5-33dd-4355-89b4-42a75ce4681a" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\Motion.Tests\bin\Debug\net9.0\Motion.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="HeightTests" name="Staircase(30,1)" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="024607ca-1d04-44d4-5c5a-fc44a5bac71e" executionId="104b3aa5-33dd-4355-89b4-42a75ce4681a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ccf2cbc-e5c3-1258-2070-ed4788a07b68" executionId="1ea17414-0f95-4271-bc3a-1e4e78bb68d4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="514170c7-3357-59f6-3e43-f9636494bdba" executionId="a0b13db8-0dfe-4ccf-98cf-819b58dc0668" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="525aa076-8427-40e4-8e13-0e2c6a6ff848" executionId="5d0cafde-f593-4604-a53e-c467e26c9cb7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 6.3.0.0: Test execution started&#xD;
+Running all tests in D:\repos\hp_claude\hp2_campaign\tests\Motion.Tests\bin\Debug\net9.0\Motion.Tests.dll&#xD;
+   NUnit3TestExecutor discovered 4 of 4 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -201,11 +201,24 @@ namespace Hp2.Cutscenes
             if (won) gryffScore += 150;
             else opponentScore += 150;
             league.RecordQuidditch(Mathf.Clamp(league.QuidditchMatchIndex,0,5),gryffScore,opponentScore,won);
+            // A finished match advances the league counter. Death returns the
+            // player to the hub to replay the same match, so it must not skip it.
+            if (!died) league.QuidditchMatchIndex = Mathf.Min(5, league.QuidditchMatchIndex + 1);
             resultEvent = died ? (finalMatch ? rules.LeagueFinalDied : rules.LeagueDied) : finalMatch ? (won ? rules.LeagueFinalWon : rules.LeagueFinalLost) :
                 (won ? rules.MockWonEvent : rules.MockLostEvent);
             resultEventTime = Time.time + Mathf.Max(3f, SpeechRemaining());
             resultPending = true;
             Debug.Log($"Quidditch league result {gryffScore}-{opponentScore}, Gryffindor won={won}, event={resultEvent}");
+        }
+
+        // Test hook: make the opponent catch the snitch without killing Harry,
+        // so QA can exercise the normal (non-death) league completion path.
+        internal bool DebugRivalCatch()
+        {
+            if (league == null || phase != Phase.Pursuit || seeker == null) return false;
+            BeginCatch(seeker);
+            ResolveLeague(false);
+            return true;
         }
 
         private void SendLeagueResult()

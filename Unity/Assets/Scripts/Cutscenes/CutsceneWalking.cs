@@ -261,7 +261,17 @@ namespace Hp2.Cutscenes
                     // them before submission so the original MoveTo speed is maintained.
                     if (step.magnitude >= move.Player.minMoveDistance)
                     {
+                        // A high destination beyond a wall must not lift the cylinder
+                        // while horizontal movement is blocked. Follow local treads.
+                        var sole = move.Player.transform.position - Vector3.up * move.Model.StandingHeight;
+                        const float tread = 24f * .0254f;
+                        if (CharacterModel.TryNearestFloor(sole + Vector3.up * tread, tread * 2, out var floor))
+                            step.y = Mathf.Min(0f, floor.point.y - sole.y);
+                        var before = move.Player.transform.position;
                         move.Player.Move(step);
+                        Vector3 travel = Vector3.ProjectOnPlane(move.Player.transform.position - before, Vector3.up);
+                        if (travel.sqrMagnitude > .000001f)
+                            move.Player.transform.rotation = move.Actor.rotation = Quaternion.LookRotation(travel);
                         move.PendingDistance = 0;
                     }
                     move.Actor.position = move.Player.transform.position;

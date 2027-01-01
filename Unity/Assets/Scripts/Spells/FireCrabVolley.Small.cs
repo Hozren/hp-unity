@@ -216,9 +216,9 @@ namespace Hp2.Spells
             // HPawn.SpawnSpell inherits the small crab's Location. The large crab instead specifies Spawn's offset.
             Vector3 origin = transform.position;
             if (large) origin += (Vector3.up * 13f - transform.forward * 3f) * Unit;
-            int angle = Random.Range(0, 65536);
+            int angle = EnemyVerification.Pattern.HasValue ? 16384 : Random.Range(0, 65536);
             var scatter = Quaternion.Euler(0f, angle * RotatorDegrees, 0f) * Vector3.forward *
-                ((rules.accuracyMin + Random.Range(0, rules.accuracyMax)) * Unit);
+                ((rules.accuracyMin + (EnemyVerification.Pattern ?? Random.Range(0, rules.accuracyMax))) * Unit);
             Vector3 target = HarryCenter + scatter;
             float distance = Vector3.Distance(origin, HarryCenter);
             float travelTime = Mathf.Max(.0001f, distance / (rules.flightDistance * Unit) * rules.flightInterval);

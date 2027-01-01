@@ -1,0 +1,54 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\SoftVerified181533\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-181853\Grandstaircase_hub-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-181853\light-1230-181853-Grandstaircase_hub\player.log
+7.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-181853-Grandstaircase_hub\classic.png
+DRV CMD debug pos=(-121.09, 17.34, -9.60)
+DRV DEBUG toggled
+Mover Mover25 (Transfig) reached key 0 at (-179.63, 30.07, 24.38)
+Mover Mover51 (Transfig) reached key 0 at (-180.04, 31.70, 24.38)
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+DRV CMD waitr .3 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot panel pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-181853-Grandstaircase_hub\panel.png
+DRV CMD debuglight pos=(-121.09, 17.34, -9.60)
+Trial lighting 1 enabled=True
+HALL field (171, 76, 174) spacing=1.2075 daylight probes=1902611 bakeMs=1351
+HALL flames revision=0 updateMs=23
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL shafts active=17
+HALL solar slices=14 openings=14
+HALL transport surfaces=83778 probes=558127 graphMs=120
+HALL lighting view=Preview camera visibleProbes=1705651 HDR=True
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=1705651 HDR=True
+DRV CMD waitr .25 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot checked pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-181853-Grandstaircase_hub\checked.png
+DRV CMD debug pos=(-121.09, 17.34, -9.60)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-121.09, 17.34, -9.60)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+DRV CMD shot trial pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-181853-Grandstaircase_hub\trial.png
+DRV CMD debug pos=(-121.09, 17.34, -9.60)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-121.09, 17.34, -9.60)
+DRV CMD debuglight pos=(-121.09, 17.34, -9.60)
+Trial lighting 1 enabled=False
+HALL shafts restored=17
+DRV CMD debug pos=(-121.09, 17.34, -9.60)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot restored pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-181853-Grandstaircase_hub\restored.png
+DRV CMD waitr .4 pos=(-121.09, 17.34, -9.60)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+DRV CMD stop pos=(-121.09, 17.34, -9.60)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-181853\light-1230-181853-Grandstaircase_hub

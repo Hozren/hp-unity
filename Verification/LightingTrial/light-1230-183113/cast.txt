@@ -1,0 +1,50 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-183113\config -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-183113\light-1230-183113-cast\player.log
+7.04, -14.00)
+LUMOSFIX STATE name=FireHP2_bigtorch0 class=FireHP2_bigtorch1 lit=1 initial=1 active_flames=1 flames=1 engine_lights=0 virtual=-1 center=-17.344,-4.462,-10.974
+MECH CMD shot FireHP2_bigtorch0Before pos=(-20.00, -7.04, -14.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-m30cfsf8\FireHP2_bigtorch0Before.png
+MECH CMD aimhold pos=(-20.00, -7.04, -14.00)
+CURSORFX lock at (-16.30, -4.00, -9.79) rate=60
+CURSOR locked FireHP2_bigtorch0 at (-21.44, -6.29, -15.65) -> (0.63, 0.28, 0.72)
+MECH CMD wait .2 pos=(-20.00, -7.04, -14.00)
+MECH CMD aimrelease pos=(-20.00, -7.04, -14.00)
+MECH CMD wait 2 pos=(-20.00, -7.04, -14.00)
+CURSORFX hidden
+ACTOR TALK source=-58828 cue=AllDialog.PC_Hry_SpellCast_03b played replacing=False spatial=True
+WAND AUDIO type=4 effect=Magic_sfx.cast_Lumos played=True talk=PC_Hry_SpellCast_03b spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-21.44, -6.29, -15.65) -> (0.63, 0.28, 0.72)
+MECH WAIT health=100 pos=(-20.00, -7.04, -14.00)
+LUMOSFIX TOGGLE name=FireHP2_bigtorch0 lit=0 engine_lights=0 virtual=0 flames=1
+HALL flames revision=3 updateMs=30
+MECH CMD lumosfixtures FireHP2_bigtorch0 pos=(-20.00, -7.04, -14.00)
+LUMOSFIX STATE name=FireHP2_bigtorch0 class=FireHP2_bigtorch1 lit=0 initial=1 active_flames=0 flames=1 engine_lights=0 virtual=-1 center=-17.344,-4.462,-10.974
+MECH CMD shot FireHP2_bigtorch0Off pos=(-20.00, -7.04, -14.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-m30cfsf8\FireHP2_bigtorch0Off.png
+MECH CMD aimhold pos=(-20.00, -7.04, -14.00)
+CURSORFX lock at (-16.30, -4.00, -9.79) rate=60
+CURSOR locked FireHP2_bigtorch0 at (-21.44, -6.29, -15.65) -> (0.63, 0.28, 0.72)
+MECH CMD wait .2 pos=(-20.00, -7.04, -14.00)
+MECH WAIT health=100 pos=(-20.00, -7.04, -14.00)
+MECH CMD aimrelease pos=(-20.00, -7.04, -14.00)
+MECH CMD wait 2 pos=(-20.00, -7.04, -14.00)
+CURSORFX hidden
+ACTOR TALK source=-58828 cue=AllDialog.PC_Hry_SpellCast_03b played replacing=False spatial=True
+WAND AUDIO type=4 effect=Magic_sfx.cast_Lumos played=True talk=PC_Hry_SpellCast_03b spoke=True gain=0.75 radiusUU=1600
+CURSOR free at (-21.44, -6.29, -15.65) -> (0.63, 0.28, 0.72)
+LUMOSFIX TOGGLE name=FireHP2_bigtorch0 lit=1 engine_lights=0 virtual=0 flames=1
+HALL flames revision=4 updateMs=30
+MECH WAIT health=100 pos=(-20.00, -7.04, -14.00)
+MECH CMD lumosfixtures FireHP2_bigtorch0 pos=(-20.00, -7.04, -14.00)
+LUMOSFIX STATE name=FireHP2_bigtorch0 class=FireHP2_bigtorch1 lit=1 initial=1 active_flames=1 flames=1 engine_lights=0 virtual=-1 center=-17.344,-4.462,-10.974
+MECH CMD shot FireHP2_bigtorch0On pos=(-20.00, -7.04, -14.00)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-m30cfsf8\FireHP2_bigtorch0On.png
+MECH CMD wait .4 pos=(-20.00, -7.04, -14.00)
+MECH CMD stop pos=(-20.00, -7.04, -14.00)
+HALL shafts restored=8
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-183113\light-1230-183113-cast

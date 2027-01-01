@@ -1,0 +1,54 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-152232-162067-throw\player.log
+age=opening cue=Ch2Skurge.wood_bar_slides_closed played=True gain=1.5000 pitch=1.0000 radius=26.0096 time=2.1548
+Fast-forward started: Adv4Greenhouse.unr.CutScene3
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 11, cues 
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 13, cues HarryDoneIntro
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 15, cues HarryDoneIntro
+Scene Adv4Greenhouse.unr.CutScene3 waiting at line 17, cues HarryDoneIntro
+Scene check Adv4Greenhouse #1 finish Adv4Greenhouse.unr.CutScene3 frame=67 time=2.57 state=GState090 playerCaptures=0
+MECH CMD health pos=(-39.01, -8.69, 69.93)
+MECH HEALTH 100
+Fast-forward ended
+MECH CMD learn 13 pos=(-39.01, -8.69, 69.93)
+MECH LEARN 13
+MECH CMD tp -26.9 -8.68 27.2 pos=(-39.01, -8.69, 69.93)
+MECH CMD waitmeal GNOME0 pos=(-26.90, -8.68, 27.20)
+Mover Mover4 (EntryBars) reached key 1 at (-39.22, -8.94, 81.08)
+Mover Mover10 (EntryBars) reached key 1 at (-38.81, -7.32, 80.87)
+Gnome eating GNOME0 Horklumps4 clip=eatloop pos=(-28.499, -8.839, 29.673)
+MECH GNOME GNOME0 pos=(-28.499, -8.839, 29.673) motion=Grounded knocked=False stage=Falling velocity=(0.000, 0.000, 0.000) active=True clip=eatloop food=Horklumps4 scale=1.034 held=0 sight=400 soleGap=-0.023
+MECH CMD aim GNOME0 pos=(-26.90, -8.68, 27.20)
+Scripted spell 13 aimed at GNOME0
+MECH AIM GNOME0 hit=True
+MECH CMD wait 1.2 pos=(-26.90, -8.68, 27.20)
+Gnome Flipendo knockdown GNOME0, lives=1
+MECH WAIT health=100 pos=(-26.90, -14.40, 27.20)
+Gnome downbreath GNOME0
+MECH CMD npc GNOME0 1.7 pos=(-26.90, -22.38, 27.20)
+MECH NPC finish missing player=(-26.900, -72.022, 27.200) grounded=False
+MECH CMD wait .8 pos=(-26.90, -72.02, 27.20)
+MECH WAIT health=100 pos=(-26.90, -72.69, 27.20)
+MECH CMD gnomes pos=(-26.90, -109.09, 27.20)
+MECH GNOME GNOME0 pos=(-30.839, -9.246, 33.293) motion=Grounded knocked=True stage=FirstRest velocity=(0.000, 0.000, 0.000) active=True clip=downbreath food= scale= held=0 sight=400 soleGap=-0.003
+MECH CMD shot carried pos=(-26.90, -109.09, 27.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-513zby09\carried.png
+MECH CMD aimtap pos=(-26.90, -109.09, 27.20)
+MECH CMD wait 2 pos=(-26.90, -109.09, 27.20)
+Gnome downdizzy GNOME0
+MECH WAIT health=100 pos=(-26.90, -175.82, 27.20)
+MECH CMD gnomes pos=(-26.90, -230.86, 27.20)
+MECH GNOME GNOME0 pos=(-30.839, -9.246, 33.293) motion=Grounded knocked=True stage=SecondRest velocity=(0.000, 0.000, 0.000) active=True clip=downbreath food= scale= held=0 sight=400 soleGap=-0.003
+MECH CMD shot thrown pos=(-26.90, -230.86, 27.20)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-513zby09\thrown.png
+MECH CMD health pos=(-26.90, -230.86, 27.20)
+MECH HEALTH 100
+MECH CMD wait .25 pos=(-26.90, -230.86, 27.20)
+MECH CMD stop pos=(-26.90, -248.85, 27.20)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-152232-162067-throw

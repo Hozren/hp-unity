@@ -1,6 +1,6 @@
 # Апскейл текстур интерфейса — реализовано (меню паузы, настройки, фолиант, гербы)
 
-> **Актуальное состояние (сборка `2026-12-29 00:56:40 +01:00`).** UI-HD расширен до 98 уникальных HD-текстур + 4 HUD-копии = 102 PNG в `StreamingAssets/UIHD`; добавлены все используемые иконки HUD (см. [HudIcons](../HudIcons/README.md)) и две masked-HD-заглушки пустых карточек фолианта (см. [FolioHD](../FolioHD/README.md)). Числа 61/44/36 ниже относятся к историческим сборкам `17:51:42`/`17:28:03`.
+> **Актуальное состояние (сборка `2026-12-29 18:58:16 +01:00`).** В `StreamingAssets/UIHD` — 100 PNG: 96 уникальных HD-текстур и 4 HUD-копии. Готовые оригинальные кнопки FrontEnd (`buttonUp`/`buttonDown` из `Resources/FrontEnd`) используются напрямую — UIHD-подмены этих кнопок и `buttonHover` удалены; чекбоксы, ползунок, ручка и рамки слотов (`buttonThumbUp`/`buttonThumbDown`) остаются перерисованными. Медальоны и стрелки фолианта перерисованы, пустые карточки-заглушки возвращены к прежним Lanczos-версиям; загрузчик UI-текстур получил mipmaps и трилинейную фильтрацию, а свечение фокуса теперь строится по силуэту иконки и внешнему краю кнопки, а в сборке `15:42:30` такое же наведение добавлено кнопкам/вкладкам/флажкам F1 (см. [UiVisualPass](../UiVisualPass/README.md), [UiControls](../UiControls/README.md), [UiFrontEndMenu](../UiFrontEndMenu/README.md)). Остальные AI-апскейлы и HUD-иконки сохранены (см. [HudIcons](../HudIcons/README.md), [FolioHD](../FolioHD/README.md)). Числа 61/44/36/98/102 ниже относятся к историческим сборкам `17:51:42`, `17:28:03` и `00:56:40`.
 
 Историческая проверка на установленной сборке **`2026-12-28 17:51:42 +01:00`**
 ([Builds/Windows/Campaign.exe](../../Builds/Windows/Campaign.exe)): в неё вошли
@@ -38,6 +38,8 @@ SHA-256 каждого файла — в [ui-hd-manifest.csv](ui-hd-manifest.csv
 | `CheckBoxOn`, `CheckBoxOff` | 13×12 | 104×96 | AI ×4 + Lanczos ×2 (×8) |
 | `HP2Slider` | 200×24 | 800×96 | AI ×4 |
 | `HP2SliderKnob` | 11×21 | 44×84 | AI ×4 |
+
+Позже, 29.12.2026, `CheckBoxOn`, `CheckBoxOff`, `HP2Slider`, `HP2SliderKnob`, `buttonThumbUp` и `buttonThumbDown` были заменены геометрической перерисовкой; `buttonUp`/`buttonDown`/`buttonHover` сначала тоже перерисовывались, но в сборке `15:22:49` возвращены готовые оригинальные кнопки, а эти три строки удалены из UIHD и манифеста. Актуальные размеры и хеши — в [манифесте](ui-hd-manifest.csv), [отчёте UiControls](../UiControls/README.md) и [отчёте UiFrontEndMenu](../UiFrontEndMenu/README.md). Таблица выше описывает исходный апскейл сборки `17:51:42`.
 
 `UiTextureOverrides` получил перегрузку
 `TryLoad(string packageName, string textureName, out Texture2D texture)`, а

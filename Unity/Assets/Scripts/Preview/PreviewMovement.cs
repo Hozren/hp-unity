@@ -31,7 +31,6 @@ namespace Hp2.Preview
         internal SpellInteraction SwordCaster { get; set; }
         private float speed, airSpeed, jumpVelocity, groundJumpSpeed, acceleration, airControl, terminalVelocity, maxStepHeight;
         private bool ordinaryJump, checkingMountContact;
-        private bool suppressHeldInput;
         private RaycastHit mountWall;
         private readonly HashSet<SpikyPlantBehavior> plantContacts = new HashSet<SpikyPlantBehavior>();
         private readonly RaycastHit[] stepDownHits = new RaycastHit[32];
@@ -196,7 +195,6 @@ namespace Hp2.Preview
             if (mount != null && mount.Active)
             {
                 mount.Advance(dt);
-                if (axes.sqrMagnitude <= .0001f && !jump) suppressHeldInput = false;
                 return;
             }
             if (!ReplayInput && follow && SwordCaster && SwordCaster.TryReadWandLook(out float baseY))
@@ -335,18 +333,6 @@ namespace Hp2.Preview
         public void Simulate(Vector2 input,bool jump,float delta)
         {
             if(!controller || delta<=0f) return;
-            if (suppressHeldInput)
-            {
-                // An auto-mount starts from a held movement key. Carrying that
-                // key through the climb makes Harry run straight off a narrow
-                // ledge; wait for a fresh press instead.
-                if (input.sqrMagnitude <= .0001f) suppressHeldInput = false;
-                else
-                {
-                    input = Vector2.zero;
-                    jump = false;
-                }
-            }
             if (restoredEctoplasmSlowdownReleased.HasValue)
             {
                 // The wand and blobs restore separately. Resolve the saved speed
@@ -414,6 +400,8 @@ namespace Hp2.Preview
             var collision = MoveController(controller,
                 (horizontalMove + Vector3.up * (.5f * (startVerticalSpeed + verticalSpeed))) * delta, SwordCaster);
             if (RailPeeves) RailPeeves.CheckHarryRailTouch(railContactStart);
+            if (controller.isGrounded && walking && horizontalMove.sqrMagnitude>.04f)
+                Hp2.Rendering.WaterView.Step(controller);
             if (railAcceleration != Vector3.zero && PeevesEncounter.TraceRailTouch)
                 Debug.Log(FormattableString.Invariant($"PEEVES RAIL INPUT frame={Time.frameCount} delta={delta:F6} accel={railAcceleration:F5} request={horizontal:F5} moved={(transform.position - start):F5} walking={walking}"));
             checkingMountContact = false;
@@ -446,7 +434,6 @@ namespace Hp2.Preview
             if(!visual) visual=GetComponent<PlayableHarryVisual>();
             if (mountWall.collider && mount.TryBegin(mountWall, visual, !walking))
             {
-                suppressHeldInput = true;
                 SwordCaster?.ReleaseHorklumpCarry("mount", cancelPickup: true);
                 if (follow) follow.FaceMount(transform.eulerAngles.y);
                 groundVelocity = Vector3.zero;
@@ -659,13 +646,21 @@ namespace Hp2.Preview
             return source;
         }
 
-        private void ResetSpongifyFlight()
-        {
-            spongifyAirborne = SpongifyExtendedAim = measuringFall = false;
-            if (SpongifyPads) SpongifyPads.ResetContacts();
-        }
+	private void ResetSpongifyFlight()
+	{
+		spongifyAirborne = SpongifyExtendedAim = measuringFall = false;
+		if (SpongifyPads) SpongifyPads.ResetContacts();
+	}
 
-        internal void ResetAfterCutscene()
+	// Cutscene staging can release Harry above the floor before a scripted
+	// sequence takes control. The fall damage trigger grants one second the
+	// same way, so callers can keep that protection alive for their transition.
+	internal void ProtectFromFall(float seconds = .5f)
+	{
+		fallProtectionTime = Mathf.Max(fallProtectionTime, seconds);
+	}
+
+	internal void ResetAfterCutscene()
         {
             verticalSpeed = 0f;
             groundVelocity = Vector3.zero;
@@ -675,7 +670,6 @@ namespace Hp2.Preview
             lastPlatformContact = -2;
             platformVelocity = Vector3.zero;
             mount?.Cancel();
-            suppressHeldInput = false;
         }
 
         internal bool TryRootKnockback(Vector3 velocity)
@@ -692,7 +686,6 @@ namespace Hp2.Preview
         {
             plantContacts.Clear();
             mount?.Cancel();
-            suppressHeldInput = false;
             verticalSpeed = 0f;
             groundVelocity = Vector3.zero;
             ResetSpongifyFlight();

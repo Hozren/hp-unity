@@ -312,6 +312,12 @@ namespace Hp2.Actors
                 if (TaggedDefaults.TryFloat(source, cls, "fJumpTime", out float jumpSeconds))
                     result.FrogJumpSeconds = jumpSeconds;
             }
+            if (cls.Name == "GNOME")
+            {
+                if (TaggedDefaults.TryFloat(source, cls, "SightRadius", out float gnomeSight)) result.SpiderSightRadius = gnomeSight;
+                if (TaggedDefaults.TryFloat(source, cls, "hunger", out float hunger)) result.GnomeHunger = hunger;
+                if (TaggedDefaults.TryInt(source, cls, "MaxGoodies", out int limit)) result.GnomeMaxGoodies = limit;
+            }
             if (cls.Name == "Tentacula")
             {
                 if (TaggedDefaults.TryInt(source, cls, "NumLimbs", out int plantLimbs)) result.TentaculaLimbs = plantLimbs;

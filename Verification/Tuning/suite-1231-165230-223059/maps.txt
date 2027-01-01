@@ -1,0 +1,113 @@
+test_maps (__main__.CampaignLighting.test_maps) ... D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-165230
+Adv12Chamber (0.01, 1.73, -93.19) 20.73 14.92 11.2 0.72
+Adv11bSecrets (-89.57, -50.72, -74.75) 14.19 7.98 8.94 2.62
+Adv11aCorridor (10.36, 7.65, -0.15) 14.14 6.56 9.33 0.0
+Adv1Willow (7.46, -11.54, 316.53) 19.7 9.64 11.39 0.01
+Adv3DungeonQuest (-108.38, 0.94, -77.84) 27.97 23.23 12.7 5.85
+Adv4Greenhouse (-38.99, -8.38, 76.46) 30.93 16.74 13.9 0.0
+Adv6Goyle (-50.02, -8.36, -22.7) 41.24 30.11 12.39 1.07
+Adv7SlythComRoom (-26.19, -1.3, 0.82) 8.34 2.05 7.26 1.61
+
+  test_maps (__main__.CampaignLighting.test_maps) (map='Adv7SlythComRoom') ... FAIL
+Adv9Aragog (-103.36, -41.02, 116.99) 26.05 10.89 13.14 0.38
+Adv8Forest (-133.3, -18.08, -161.06) 23.44 9.15 9.04 0.0
+Bean platform shade / direct / final 0.0 94.59 102.81
+BeanRewardRoom (34.71, -19.1, -0.88) 63.98 35.77 23.5 0.0
+Arena (-20.98, -8.32, 45.14) 45.92 33.98 28.73 0.64
+Ch1Rictusempra (-0.72, -17.95, 120.47) 17.41 7.2 14.22 0.0
+Ch2Skurge (33.26, 20.8, -0.03) 43.07 26.73 13.5 0.16
+Ch4Spongify (0.15, -5.13, -55.36) 42.61 28.62 20.08 0.27
+Ch3Diffindo (55.17, -8.32, -12.81) 36.95 29.03 16.16 0.01
+Ch7Gryffindor (23.6, 20.8, 0.04) 28.87 30.79 12.53 2.62
+Ch6WizardCard None 142.95 33.66 61.93 0.0
+Duel01 (-21.05, -8.37, 45.16) 46.83 34.28 30.42 0.29
+Duel02 (-21.05, -8.37, 45.16) 46.19 34.01 29.63 0.26
+Duel03 (-21.05, -8.37, 45.16) 46.46 34.08 29.71 0.29
+Duel04 (-21.05, -8.37, 45.16) 45.09 33.01 28.3 0.29
+Duel05 (-21.05, -8.37, 45.16) 43.63 32.83 29.27 0.28
+Duel06 (-21.05, -8.37, 45.16) 43.64 32.02 28.78 0.23
+Duel07 (-21.05, -8.37, 45.16) 45.4 33.66 29.13 0.29
+Duel08 (-21.05, -8.37, 45.16) 44.7 31.41 29.32 0.31
+Duel09 (-21.05, -8.37, 45.16) 45.07 33.24 28.85 0.25
+Duel10 (-21.05, -8.37, 45.13) 40.36 35.18 26.49 0.35
+FlyingFordCutScene (802.85, -13.31, -483.75) 8.91 3.44 4.82 0.64
+Entryhall_hub (-17.64, -6.5, -19.01) 38.7 32.31 18.88 0.26
+  test_maps (__main__.CampaignLighting.test_maps) (map='FlyingFordCutScene') ... FAIL
+GreatHall_G None 34.6 17.7 32.85 0.05
+Grandstaircase_hub (-121.09, 17.88, -9.6) 8.77 6.97 24.53 5.91
+  test_maps (__main__.CampaignLighting.test_maps) (map='Grandstaircase_hub') ... FAIL
+Grounds_Night (60.1, 7.82, -1.65) 11.82 6.8 11.82 1.82
+PrivetDr (15.85, 18.29, -42.27) 43.29 23.27 22.2 0.0
+Grounds_hub (-58.7, 1.78, 1.96) 76.59 55.98 20.47 0.01
+Quidditch (-0.88, -24.18, -429.78) 82.07 38.26 38.59 0.0
+Quidditch_Intro (-320.65, -23.98, -55.68) 56.76 45.37 21.72 1.27
+Sepia_Hallway (-40.23, -11.79, -65.84) 15.53 11.89 8.4 1.09
+Transition (-65.84, 2.44, -2.84) 19.26 12.53 13.65 1.64
+
+======================================================================
+FAIL: test_maps (__main__.CampaignLighting.test_maps) (map='Adv7SlythComRoom')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\CampaignLighting\test_maps.py", line 32, in test_maps
+    job.result()
+    ~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 450, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 395, in __get_result
+    raise self._exception
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "D:\repos\hp_claude\hp2_campaign\tests\CampaignLighting\test_maps.py", line 114, in render
+    self.assertGreater(mean.mean[0],10)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 8.34031746031746 not greater than 10
+
+======================================================================
+FAIL: test_maps (__main__.CampaignLighting.test_maps) (map='FlyingFordCutScene')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\CampaignLighting\test_maps.py", line 32, in test_maps
+    job.result()
+    ~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 395, in __get_result
+    raise self._exception
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "D:\repos\hp_claude\hp2_campaign\tests\CampaignLighting\test_maps.py", line 114, in render
+    self.assertGreater(mean.mean[0],10)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 8.91405257936508 not greater than 10
+
+======================================================================
+FAIL: test_maps (__main__.CampaignLighting.test_maps) (map='Grandstaircase_hub')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\repos\hp_claude\hp2_campaign\tests\CampaignLighting\test_maps.py", line 32, in test_maps
+    job.result()
+    ~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 450, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 395, in __get_result
+    raise self._exception
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "C:\Python314\Lib\concurrent\futures\thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "D:\repos\hp_claude\hp2_campaign\tests\CampaignLighting\test_maps.py", line 114, in render
+    self.assertGreater(mean.mean[0],10)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 8.77033234126984 not greater than 10
+
+----------------------------------------------------------------------
+Ran 1 test in 106.198s
+
+FAILED (failures=3)

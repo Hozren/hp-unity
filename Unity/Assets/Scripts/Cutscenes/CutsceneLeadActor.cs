@@ -27,6 +27,7 @@ namespace Hp2.Cutscenes
             public int LoopAt = -1;
             public bool FreePatrol;
             public bool Walking, Paused;
+            public float PauseRemaining;
         }
 
         [Serializable]
@@ -37,47 +38,114 @@ namespace Hp2.Cutscenes
         }
 
         private readonly List<Patrol> patrols = new List<Patrol>();
+        private static readonly HashSet<string> loggedPathFailures =
+            new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private Dictionary<string, Point> names, cutNames;
         private CutsceneWalking walking;
         private int nextId;
 
         public bool SetPath(UnrealPackage map, CutActorRegistry actors, CutsceneWalking movement, string[] words)
         {
-            if (words.Length != 3 && (words.Length != 4 || words[3] != "*")) return false;
-            if (!actors || !actors.TryFind(words[0], out var actor)) return false;
-            if (names == null) ReadPoints(map);
-            if (!cutNames.TryGetValue(words[2], out var point)) return false;
-            var route = new List<Point>();
-            var visits = new Dictionary<Point, int>();
-            int loopAt = -1;
-            while (point != null)
+            if (words.Length != 3 && (words.Length != 4 || words[3] != "*"))
             {
-                if (visits.TryGetValue(point, out int visited)) { loopAt = visited; break; }
-                visits.Add(point, route.Count);
-                route.Add(point);
-                if (string.IsNullOrEmpty(point.Properties.NextPatrolName)) break;
-                names.TryGetValue(point.Properties.NextPatrolName, out point);
+                FailPath("SetOnPatrolPointPath invalid words: " + string.Join(" ", words));
+                return false;
             }
+            if (!actors || !actors.TryFind(words[0], out var actor))
+            {
+                FailPath("SetOnPatrolPointPath actor not found: " + words[0]);
+                // The placed actor can be excluded by the current game state
+                // (Percy0 is excluded in Entryhall_hub GState030 while
+                // PinkLadyCut0 still references him). The original cut acts
+                // on a missing actor as a no-op and continues its thread;
+                // blocking here hangs the whole scene forever.
+                return true;
+            }
+            if (names == null) ReadPoints(map);
+            if (!cutNames.TryGetValue(words[2], out var point))
+            {
+                FailPath("SetOnPatrolPointPath point not found: " + words[2] + " for " + words[0]);
+                return false;
+            }
+            return StartFreePatrol(words[0], actor, point, movement);
+        }
+
+        public void StartWatchers(UnrealPackage map, CutActorRegistry actors, CutsceneWalking movement)
+        {
+            var bumps = GetComponent<Hp2.Dialogue.PawnBumpLines>();
+            if (!bumps) return;
+            foreach (var start in actors.PatrolStarts)
+                if (actors.TryFind(start.Key, out var actor) && actor && bumps.Watches(actor))
+                    ResumeWatcher(map, start.Key, actor, start.Value, movement);
+        }
+
+        internal void ResumeWatcher(UnrealPackage map, string key, CharacterModel actor, string first, CutsceneWalking movement)
+        {
+            if (names == null) ReadPoints(map);
+            if (names.TryGetValue(first, out var point)) StartFreePatrol(key, actor, point, movement);
+        }
+
+        public void RestartPatrols(UnrealPackage map, CutActorRegistry actors, CutsceneWalking movement)
+        {
+            if (names == null) ReadPoints(map);
+            foreach (var start in actors.PatrolStarts)
+            {
+                if (!actors.TryFind(start.Key, out var actor) || !actor ||
+                    !names.TryGetValue(start.Value, out var point)) continue;
+                // HPawn.RestartPatrol teleports, clears bPlayRunAnim and follows the saved path.
+                StopPatrol(actor);
+                actor.SetNpcGroundMark(point.Properties.Position, true);
+                StartFreePatrol(start.Key, actor, point, movement);
+            }
+        }
+
+        private bool StartFreePatrol(string actorName, CharacterModel actor, Point point, CutsceneWalking movement)
+        {
+            var route = PatrolRoute.Follow(point, names, p => p.Properties.NextPatrolName, out int loopAt);
             walking = movement;
-            var patrol = new Patrol { Route = route, Leader = actor, ActorName = words[0], FreePatrol = true, LoopAt = loopAt };
-            if (!StartSegment(patrol)) return false;
+            var patrol = new Patrol { Route = route, Leader = actor, ActorName = actorName, FreePatrol = true, LoopAt = loopAt };
+            if (!StartSegment(patrol))
+            {
+                FailPath("Patrol walk start failed: " + actorName + " -> " + route[0].Name);
+                return false;
+            }
             patrols.RemoveAll(p => p.Leader == actor);
             patrols.Add(patrol);
             return true;
         }
 
+        private static void FailPath(string message)
+        {
+            if (loggedPathFailures.Add(message)) Debug.LogWarning(message);
+        }
+
         public bool StartPatrol(UnrealPackage map, CutActorRegistry actors, CutsceneWalking movement, string[] words, out int id)
         {
             id = 0;
-            if ((words.Length != 6 && words.Length != 7) ||
-                !words[1].Equals("LeadActor", StringComparison.OrdinalIgnoreCase) || !words[words.Length - 1].StartsWith("*", StringComparison.Ordinal))
-                return false;
-            string animation = null;
-            if (words.Length == 7)
+        if ((words.Length != 6 && words.Length != 7) ||
+            !words[1].Equals("LeadActor", StringComparison.OrdinalIgnoreCase))
+            return false;
+        // Original scripts write the cue marker before or after the optional
+        // anim= argument: "... * anim=Wave" (CutScene29) and
+        // "... anim=Wave *" (the form the old parser expected).
+        string animation = null;
+        bool star = false;
+        for (int i = 5; i < words.Length; i++)
+        {
+            if (words[i].StartsWith("*", StringComparison.Ordinal))
             {
-                if (!words[5].StartsWith("anim=", StringComparison.OrdinalIgnoreCase)) return false;
-                animation = words[5].Substring(5);
+                if (star) return false;
+                star = true;
             }
+            else if (animation == null &&
+                words[i].StartsWith("anim=", StringComparison.OrdinalIgnoreCase) &&
+                words[i].Length > 5)
+            {
+                animation = words[i].Substring(5);
+            }
+            else return false;
+        }
+        if (!star) return false;
             if (!actors || !actors.TryFind(words[0], out var leader)) return false;
             if (animation != null && !leader.HasSequence(animation)) return false;
             Transform follower = FindFollower(actors, words[2]);
@@ -200,6 +268,14 @@ namespace Hp2.Cutscenes
                 var point = patrol.Route[patrol.Next++];
                 if (patrol.Next == patrol.Route.Count && patrol.LoopAt >= 0) patrol.Next = patrol.LoopAt;
                 patrol.Walking = false;
+                if (patrol.FreePatrol && patrol.Leader)
+                {
+                    var data = point.Properties;
+                    if (data.PatrolUseLookDir) patrol.Leader.transform.parent.rotation = data.Rotation;
+                    patrol.PauseRemaining = Mathf.Max(0, data.PatrolPause);
+                    if (patrol.PauseRemaining > 0 && !string.IsNullOrEmpty(data.PatrolPauseAnim))
+                        patrol.Leader.PlaySequence(data.PatrolPauseAnim, true, tween: .15f);
+                }
                 patrol.Paused = !patrol.FreePatrol && patrol.Follower &&
                     (patrol.Next == patrol.Route.Count || (point.Properties.LeadWait && !FollowerNear(patrol)));
                 if (patrol.Paused && patrol.WaitAnimation != null && patrol.Leader)
@@ -227,6 +303,12 @@ namespace Hp2.Cutscenes
                 if (patrol.Walking) continue;
                 if (patrol.FreePatrol)
                 {
+                    if (patrol.PauseRemaining > 0)
+                    {
+                        patrol.PauseRemaining -= Time.deltaTime;
+                        if (patrol.PauseRemaining > 0) continue;
+                        patrol.Leader.ResumeIdle();
+                    }
                     if (patrol.Next == patrol.Route.Count) patrol.Next = patrol.LoopAt;
                     if (patrol.Next < 0 || !StartSegment(patrol)) patrols.RemoveAt(i);
                     continue;

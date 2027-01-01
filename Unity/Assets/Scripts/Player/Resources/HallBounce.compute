@@ -1,0 +1,248 @@
+﻿#pragma kernel Trace
+#pragma kernel Clear
+#pragma kernel Bake
+#pragma kernel Inject
+#pragma kernel Reflect
+#pragma kernel Gather
+
+struct Probe { int cell; uint hit[6]; };
+struct Patch { float3 pos, normal, albedo; uint probe; };
+StructuredBuffer<Probe> _Links;
+StructuredBuffer<Patch> _Patches;
+StructuredBuffer<float4> _Lamps, _First, _Next;
+RWStructuredBuffer<float4> _Flux, _Second, _Cached;
+StructuredBuffer<float4> _Base;
+RWTexture3D<float4> _Output;
+Texture3D<float4> _Field, _Sky;
+Texture3D<float> _Walls;
+Texture2DArray<float4> _SunAtlas;
+Texture2D<float4> _Outdoor;
+SamplerState sampler_Outdoor;
+float4x4 _SkyMatrix;
+float4 _SkyColor, _ToSky;
+SamplerState sampler_SunAtlas;
+float4 _Centers[64];
+float4 _SunX[64], _SunY[64], _SunPlanes[64], _SunDir[64];
+int3 _Dims;
+int _SunCount, _SkipSun, _LampCount, _Neutral, _BoostMask;
+int _BounceQuality;
+uint _Faces, _Probes;
+float4 _Grid, _Wand, _WandColor, _Spell, _Power;
+
+int3 cellAt(uint i)
+{
+    uint3 d=(uint3)_Dims;
+    return int3(i%d.x,(i/d.x)%d.y,i/(d.x*d.y));
+}
+
+[numthreads(8,8,8)]
+void Clear(uint3 id:SV_DispatchThreadID)
+{
+    if(all(id<(uint3)_Dims)) _Output[id]=0;
+}
+
+StructuredBuffer<uint> _Lookup, _Diagonals;
+RWStructuredBuffer<uint> _Rays;
+float3 diagonal(uint i)
+{
+    return (float3(i&1,(i>>1)&1,(i>>2)&1)*2-1);
+}
+
+// Trace eight oblique paths once. Each grid edge must be open before
+// stepping across it, including when passing a corner.
+[numthreads(64,1,1)]
+void Trace(uint id:SV_DispatchThreadID)
+{
+    if(id>=_Probes) return;
+    [loop] for(uint r=0;r<8;r++)
+    {
+        int3 pos=cellAt(_Links[id].cell);
+        int3 d=(int3)diagonal(r);
+        uint hit=0;
+        [loop] for(uint j=0;j<42;j++)
+        {
+            int axis=j%3;
+            uint side=axis*2+(d[axis]<0?1:0);
+            if((uint)round(_Walls[pos]*255)&(1u<<side))
+            {
+                int p=pos.x+_Dims.x*(pos.y+_Dims.y*pos.z);
+                uint index=_Lookup[p];
+                if(index>0) hit=(_Links[index].hit[side]&0xffffffu)|((uint)(j*.577)<<24);
+                break;
+            }
+            pos+=d*int3(axis==0,axis==1,axis==2);
+            if(any(pos<0)||any(pos>=_Dims)) break;
+        }
+        _Rays[id*8+r]=hit;
+    }
+}
+
+// Walk the same inter-probe barriers that stop the static field.
+float visible(int3 cell,float3 light)
+{
+    float3 d=(light-_Grid.xyz)/_Grid.w-cell;
+    int3 stepDir=int3(sign(d));
+    float3 stride=rcp(max(.00001,abs(d)));
+    float3 next=stride*.5;
+    [loop] for(int j=0;j<96;j++)
+    {
+        float t=min(next.x,min(next.y,next.z));
+        if(t>=1) return 1;
+        uint mask=(uint)round(_Walls[cell]*255);
+        if(next.x==t)
+        {
+            if(mask & (stepDir.x>0?1u:2u)) return 0;
+            cell.x+=stepDir.x;
+            next.x+=stride.x;
+        }
+        else if(next.y==t)
+        {
+            if(mask & (stepDir.y>0?4u:8u)) return 0;
+            cell.y+=stepDir.y;
+            next.y+=stride.y;
+        }
+        else
+        {
+            if(mask & (stepDir.z>0?16u:32u)) return 0;
+            cell.z+=stepDir.z;
+            next.z+=stride.z;
+        }
+    }
+    return 0;
+}
+
+float pointLight(Patch p,int3 cell,float4 light)
+{
+    float3 d=light.xyz-p.pos;
+    float r2=dot(d,d);
+    if(light.w<=0 || r2>=light.w*light.w) return 0;
+    float cosine=saturate(dot(p.normal,d)*rsqrt(max(.001,r2)));
+    if(cosine<=0) return 0;
+    return cosine*visible(cell,light.xyz)*(1-r2/(light.w*light.w))/(1+.12*r2);
+}
+
+// Fixed sources only need fresh visibility when a fixture changes.
+[numthreads(64,1,1)]
+void Bake(uint id:SV_DispatchThreadID)
+{
+    if(id==0 || id>=_Faces) return;
+    Patch p=_Patches[id];
+    int3 cell=cellAt(_Links[p.probe].cell);
+    float3 sky=_Sky[cell].xyz*2-1;
+    float4 field=_Field[cell];
+    float3 light=float3(.57,.74,1)*(.32*field.b*saturate(dot(sky,p.normal))+.18*field.g);
+    float fire=0;
+    [loop] for(int i=0;i<_LampCount;i++)
+    {
+        float gain=(i<16 && (_BoostMask & (1<<(i&15)))!=0) ? 1.5 : 1;
+        fire+=gain*pointLight(p,cell,_Lamps[i]);
+    }
+    _Cached[id]=float4(light+float3(1,.63,.29)*fire*.82,0);
+}
+
+[numthreads(64,1,1)]
+void Inject(uint id:SV_DispatchThreadID)
+{
+    if(id>=_Faces) return;
+    if(id==0) { _Flux[0]=0; return; }
+    Patch p=_Patches[id];
+    if(_Neutral) p.albedo=dot(p.albedo,float3(.299,.587,.114));
+    int3 cell=cellAt(_Links[p.probe].cell);
+    float3 light=_Base[id].rgb;
+    float4 pointWS=float4(p.pos,1);
+    if(_SkyColor.w>0 && !_SkipSun)
+    {
+        float3 uvz=mul(_SkyMatrix,pointWS).xyz;
+        float depth=_Outdoor.SampleLevel(sampler_Outdoor,uvz.xy*.5+.5,0).z;
+        if(depth<.001 || depth+_SkyColor.w>=uvz.z)
+            light+=_SkyColor.rgb*saturate(dot(p.normal,_ToSky.xyz));
+    }
+    [loop] for(int k=0;k<_SunCount && !_SkipSun;k++)
+    {
+        float z=dot(_SunPlanes[k],pointWS);
+        float2 q=float2(dot(_SunX[k],pointWS),dot(_SunY[k],pointWS));
+        float facing=saturate(-dot(p.normal,_SunDir[k].xyz));
+        if(z<=.002 || z>=1) continue;
+        // Translucent glass also spreads a fraction of the incoming sunlight
+        // over the room. Sample the opening, then test the path to the surface.
+        float3 delta=_Centers[k].xyz-p.pos;
+        float r2=dot(delta,delta);
+        if(r2<400 && dot(delta,p.normal)>0)
+        {
+            float area=_SunAtlas.SampleLevel(sampler_SunAtlas,float3(.5,.5,k),6).r;
+            float cosine=saturate(dot(delta,p.normal)*rsqrt(max(.01,r2)));
+            float solidAngle=saturate((z*28)/sqrt(1+r2))*20/(20+r2);
+            light+=float3(.78,.87,1)*area*solidAngle*cosine*visible(cell,_Centers[k].xyz);
+        }
+        if(any(abs(q)>=1) || facing==0) continue;
+        float2 t=_SunAtlas.SampleLevel(sampler_SunAtlas,float3(.5*q+.5,k),1.2+3.15*z).rg;
+        if(_SunDir[k].w>.5) t.r=.4*(1-smoothstep(.03,.26,dot(q,q)));
+        float energy=t.r*(1-smoothstep(1-t.g,1.004-t.g,z))*(1-smoothstep(.8,1,z))*exp2(-.72*z);
+        light+=float3(.78,.87,1)*1.35*energy*facing*saturate((1-max(abs(q.x),abs(q.y)))*10);
+    }
+    light+=_WandColor.rgb*pointLight(p,cell,_Wand)+_Power.rgb*pointLight(p,cell,_Spell);
+    _Flux[id]=float4(p.albedo*light,0);
+}
+
+float weight(uint link)
+{
+    float range=link>>24;
+    // Each ray covers a fixed solid angle. Distance already reduces the
+    // fraction of rays hitting a small object. Only apply air extinction.
+    return exp2(-.035*range);
+}
+
+// Project six solid-angle sectors onto the receiving hemisphere. The
+// four lateral sectors contribute less, the rear sector contributes zero.
+[numthreads(64,1,1)]
+void Reflect(uint id:SV_DispatchThreadID)
+{
+    if(id>=_Faces) return;
+    if(id==0) { _Second[0]=0; return; }
+    Patch p=_Patches[id];
+    if(_Neutral) p.albedo=dot(p.albedo,float3(.299,.587,.114));
+    Probe probe=_Links[p.probe];
+    float3 irradiance=0;
+    float coverage=0;
+    [unroll] for(int k=0;k<6;k++)
+    {
+        uint link=probe.hit[k];
+        float cosine=p.normal[k/2]*(k%2==0?1:-1);
+        float projected=.45*max(0,.13+.35*cosine);
+        if(link&0xffffff) coverage+=projected;
+        irradiance+=_First[link&0xffffff].rgb*weight(link)*projected;
+    }
+    [unroll] for(uint r=0;r<8;r++)
+    {
+        uint hit=_Diagonals[p.probe*8+r];
+        float cosine=saturate(dot(p.normal,diagonal(r)*.57735));
+        if(hit&0xffffff) coverage+=.26*cosine;
+        irradiance+=_First[hit&0xffffff].rgb*weight(hit)*(.26*cosine);
+    }
+    _Second[id]=float4(irradiance*p.albedo/max(.5,coverage),0);
+}
+
+[numthreads(64,1,1)]
+void Gather(uint id:SV_DispatchThreadID)
+{
+    if(!id || id>=_Probes) return;
+    Probe p=_Links[id];
+    float3 first=0,second=0;
+    float count=0;
+    [unroll] for(int k=0;k<6;k++)
+    {
+        uint link=p.hit[k], index=link&0xffffff;
+        if(index) count++;
+        float w=weight(link);
+        first+=_First[index].rgb*w;
+        if (_BounceQuality==3) second+=_Next[index].rgb*w;
+    }
+    [loop] for(uint r=0;r<(_BounceQuality>1 ? 8 : 0);r++)
+    {
+        uint hit=_Diagonals[id*8+r];
+        if(hit&0xffffff) count++;
+        first+=_First[hit&0xffffff].rgb*weight(hit);
+        if (_BounceQuality==3) second+=_Next[hit&0xffffff].rgb*weight(hit);
+    }
+    _Output[cellAt(p.cell)]=float4(first+second,dot(second,float3(.299,.587,.114)))/max(6,count);
+}

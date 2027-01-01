@@ -1,0 +1,36 @@
+waitr 1
+tp -19 -6.6 -13
+waitr .45
+hallview -24 -1 -13 -17.7 -6.15 -13 62
+waitr .35
+pause
+waitr .25
+settings sound
+waitr .3
+frontkey Return
+waitr .18
+frontkey Tab shift
+waitr .18
+frontkey Tab shift
+waitr .18
+frontkey Tab shift
+waitr .18
+frontkey Return
+waitr .18
+shot video
+pause
+waitr .35
+shot near
+tp -22 -6.6 -16
+waitr .45
+shot away
+tp -34 -4 -18
+waitr .45
+hallview -38 1 -18 -30 -6 -18 63
+waitr .35
+shot stairs
+tp -28 -6.5 -18
+waitr .45
+shot clear
+waitr .3
+stop

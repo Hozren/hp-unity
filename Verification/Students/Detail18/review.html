@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гермиона · Проверка модели</title>
+<style>body{margin:4vh auto;width:min(96%,820px);font:16px system-ui;color:#f6f3ef;background:#181923}
+h1{font:32px Georgia}button{font:inherit;background:#32333f;border:none;border-radius:6px;color:inherit;padding:7px 11px;margin:3px;cursor:pointer}
+button[aria-pressed=true]{background:#f4ce89;color:#201a18}main{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+img{display:block;width:100%;margin-top:8px;border-radius:6px}p{color:#cdcbd5}</style>
+<h1>Гермиона · Школьная форма</h1><p>Windows · 2027-01-01 23:21:33 +01:00</p>
+<nav></nav><main><p>До<img alt="До правок"></p><p>После<img alt="После правок"></p></main>
+<script>for(const [name,urls] of Object.entries({"Спереди":["../cast-20261231-185800/Hermione-0.png","../cast-20270101-232220/Hermione-0.png"],"Сзади":["../cast-20261231-185800/Hermione-1.png","../cast-20270101-232220/Hermione-1.png"],"Бег спереди":["../cast-20261231-185800/Hermione-16.png","../cast-20270101-232220/Hermione-16.png"],"Шаг справа":["../cast-20261231-185800/Hermione-17.png","../cast-20270101-232220/Hermione-17.png"],"Шаг слева":["../cast-20261231-185800/Hermione-19.png","../cast-20270101-232220/Hermione-19.png"],"Лицо":["../../Fit17/poses-20261231-185609/Hermione-30.png","../../Fit17/poses-20270101-232238/Hermione-30.png"],"Подбородок":["../../Fit17/poses-20261231-185609/Hermione-31.png","../../Fit17/poses-20270101-232238/Hermione-31.png"],"Три четверти":["../../Fit17/poses-20261231-185609/Hermione-32.png","../../Fit17/poses-20270101-232238/Hermione-32.png"],"Ходьба":["../../Fit17/poses-20261231-185609/Hermione-109.png","../../Fit17/poses-20270101-232238/Hermione-109.png"],"Манжеты":["../../Fit17/poses-20261231-185609/Hermione-204.png","../../Fit17/poses-20270101-232238/Hermione-204.png"],"Бег":["../../Fit17/poses-20261231-185609/Hermione-207.png","../../Fit17/poses-20270101-232238/Hermione-207.png"],"Подол":["../../Fit17/poses-20261231-185609/Hermione-215.png","../../Fit17/poses-20270101-232238/Hermione-215.png"]})){
+ const button=document.createElement('button');button.textContent=name;
+ button.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===button));
+ document.querySelectorAll('img').forEach((img,i)=>img.src=urls[i])};
+ document.querySelector('nav').append(button)
+}document.querySelector('button').click()</script></html>

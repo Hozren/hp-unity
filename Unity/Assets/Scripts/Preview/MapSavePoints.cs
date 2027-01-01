@@ -268,8 +268,7 @@ namespace Hp2.Preview
             bool ordinaryKnockBack = true)
         {
             if (CampaignPauseMenu.DebugOpen || owner.State.DebugInvulnerable || owner.State.Health <= 0) return 0;
-            if (damageMultiplier <= 0f) damageMultiplier = 1f;
-            int damage = suppressHealthDamage ? 0 : (int)Mathf.Max(rawDamage * damageMultiplier, minimumDamage);
+            int damage = Hp2.Spells.EnemyRules.Damage(rawDamage, damageMultiplier, minimumDamage, suppressHealthDamage);
             // Harry.TakeDamage drops the forearm bottle and exits the drink state before damage.
             if (potionState != null && visual && visual.DrinkingPotion) FinishPotion();
             var spells = GetComponent<Hp2.Spells.SpellInteraction>();

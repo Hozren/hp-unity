@@ -1,0 +1,31 @@
+waitr 1
+shot game
+hallview -48.4 0.5 10 -48.4 0.5 18 46
+waitr .25
+shot classic
+debug
+waitr .3
+shot panel
+debuglight
+waitr .25
+shot checked
+debug
+waitr .25
+shot trial
+hallcheck 1
+waitr .2
+shot buffers
+hallcheck 0
+hallview -30 1.2 -48 -30 -0.61 -65.8 55
+waitr .4
+shot atrium
+hallview -48.4 0.5 10 -48.4 0.5 18 46
+waitr .2
+debug
+waitr .25
+debuglight
+debug
+waitr .25
+shot restored
+waitr .4
+stop

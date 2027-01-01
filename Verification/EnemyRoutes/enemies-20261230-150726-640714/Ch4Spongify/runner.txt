@@ -1,0 +1,37 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-150726-640714-Ch4Spongify\player.log
+82 verts=529 materials=1 textured=1 active=True scale=(1.3000, 1.3000, 1.3000) pos=(0.0876, 0.4064, 6.0209) clip=Idle
+MECH CMD enemy Imp2 pos=(0.02, -5.42, -52.04)
+ENEMY Imp2 mesh=skimpMesh bones=82 verts=529 materials=1 textured=1 active=True scale=(1.3000, 1.3000, 1.3000) pos=(40.0593, 13.5128, 51.0315) clip=Walk
+MECH CMD enemy Imp3 pos=(0.02, -5.42, -52.04)
+ENEMY Imp3 mesh=skimpMesh bones=82 verts=529 materials=1 textured=1 active=True scale=(1.3000, 1.3000, 1.3000) pos=(40.9585, 13.5128, 48.7623) clip=Walk
+MECH CMD enemy Imp4 pos=(0.02, -5.42, -52.04)
+ENEMY Imp4 mesh=skimpMesh bones=82 verts=529 materials=1 textured=1 active=True scale=(1.3000, 1.3000, 1.3000) pos=(40.0636, 13.5128, 46.6106) clip=Walk
+MECH CMD enemy GNOME2 pos=(0.02, -5.42, -52.04)
+ENEMY GNOME2 mesh=skgnomeMesh bones=38 verts=339 materials=3 textured=3 active=True scale=(1.2500, 1.2500, 1.2500) pos=(-2.1938, 0.5080, 8.1512) clip=runnormal
+MECH CMD enemy CornishPixie7 pos=(0.02, -5.42, -52.04)
+ENEMY CornishPixie7 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(3.1000, 3.1000, 3.1000) pos=(-35.3568, 28.0289, 16.2560) clip=Fly
+MECH CMD enemy CornishPixie8 pos=(0.02, -5.42, -52.04)
+ENEMY CornishPixie8 mesh=skcornishpixieMesh bones=49 verts=310 materials=2 textured=2 active=True scale=(3.1000, 3.1000, 3.1000) pos=(50.0062, 18.5928, 5.5111) clip=Fly
+MECH CMD enemy SpiderLarge0 pos=(0.02, -5.42, -52.04)
+ENEMY SpiderLarge0 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.2000, 1.2000, 1.2000) pos=(-71.5217, 33.3583, -42.4140) clip=Idle
+MECH CMD enemy SpiderLarge1 pos=(0.02, -5.42, -52.04)
+ENEMY SpiderLarge1 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.2000, 1.2000, 1.2000) pos=(-70.6509, 33.3583, -46.9158) clip=Idle
+Mover Mover91 (EntryBars) reached key 1 at (-0.20, -5.69, -59.74)
+Mover Mover92 (EntryBars) reached key 1 at (0.20, -4.06, -59.74)
+MECH CMD enemy SpiderLarge2 pos=(0.02, -5.42, -52.04)
+ENEMY SpiderLarge2 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-40.7598, 20.3664, -27.6468) clip=Idle
+MECH CMD enemy SpiderLarge3 pos=(0.02, -5.42, -52.04)
+ENEMY SpiderLarge3 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.0000, 1.0000, 1.0000) pos=(-50.2969, 20.3641, -27.6589) clip=Idle
+MECH CMD enemy SpiderLarge4 pos=(0.02, -5.42, -52.04)
+ENEMY SpiderLarge4 mesh=skSpiderLargeMesh bones=71 verts=309 materials=3 textured=3 active=True scale=(1.2000, 1.2000, 1.2000) pos=(1.3296, 33.4303, -24.5241) clip=Idle
+MECH CMD wait .25 pos=(0.02, -5.42, -52.04)
+MECH WAIT health=100 pos=(0.02, -5.42, -52.04)
+MECH CMD stop pos=(0.02, -5.42, -52.04)
+HALL shafts restored=21
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-150726-640714-Ch4Spongify

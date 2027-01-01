@@ -1,0 +1,76 @@
+﻿<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HP2 · Персонажи V15</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101719;color:#f6f0df;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1290px;margin:auto;padding:26px 3vw}header,nav,aside{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid #314045;padding-bottom:16px}
+h1{font:normal clamp(28px,3.4vw,44px) Georgia;margin:12px 0}small{color:#d6b97c;letter-spacing:2px}
+p{color:#a9babb;font-size:14px;margin:14px 0}nav{margin-bottom:16px}
+button,select{background:#1b272b;color:inherit;border:1px solid #425257;border-radius:6px;padding:9px 13px;font:inherit;cursor:pointer}
+select{max-width:60vw}button:hover{border-color:#c7ad73}button[aria-pressed=true]{background:#e1c384;color:#142023}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}figure{margin:0}
+img{display:block;width:100%;border-radius:6px;cursor:zoom-in}figcaption{font-size:17px;margin:8px 0}figure:last-child figcaption{color:#e7c788}
+dialog{background:#121416;border:0;padding:0}dialog img{max-height:92vh;width:auto;max-width:92vw;cursor:zoom-out}
+dialog::backdrop{background:#040808dc}
+details{border-top:1px solid #354345;padding:12px 0}summary{cursor:pointer;color:#e1c384}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(127px,1fr));gap:8px}
+#grid button{padding:0 0 5px;overflow:hidden;font-size:12px;overflow-wrap:anywhere}
+#grid img{cursor:pointer;margin:0 0 5px}h2{grid-column:1/-1;font:normal 25px Georgia;margin:16px 0 4px}
+@media(max-width:700px){section{grid-template-columns:1fr}main{padding:16px}img{max-height:75vh;object-fit:contain}}
+</style>
+<main><header><small>HP2 CAMPAIGN　 /　 V15</small><aside>
+<button id="prev" aria-label="Предыдущий">←</button><select id="choice" aria-label="Персонаж"></select><button id="next" aria-label="Следующий">→</button><span id="count"></span>
+</aside></header>
+<h1></h1><nav></nav><section></section>
+<details><summary>Все персонажи · 82 портрета</summary><div id="grid"></div></details>
+<p>Стрелки ← → переключают персонажей. Клавиши 1–5 меняют ракурс. Нажми на изображение, чтобы рассмотреть детали.</p>
+<p>Все кадры сняты в Unity. Слева показана исходная геометрия из HPModels.u с текстурами порта. В центре предыдущая HD-версия. Справа новая версия. Крупные планы парных моделей ориентированы на первого персонажа. Для осмотра обоих выбери полный рост.</p></main>
+<dialog><img alt=""></dialog>
+<script>
+const roster=ROSTER_DATA;
+const names={Ron:'Рон Уизли',Hermione:'Гермиона Грейнджер',Draco:'Драко Малфой',Ginny:'Джинни Уизли',FredWeasley:'Фред Уизли',GeorgeWeasley:'Джордж Уизли',Percy:'Перси Уизли',Crabbe:'Крэбб',Goyle:'Гойл',OliverWood:'Оливер Вуд',TomRiddle:'Том Реддл',HagridYoung:'Молодой Хагрид',skProfDumbledoreMesh:'Дамблдор',skdumbledoreMesh:'Дамблдор · вторая модель',skProfSnapeMesh:'Снейп',skProfLockhartMesh:'Локхарт',skProfMcGonagallMesh:'Макгонагалл',skProfFlitwickMesh:'Флитвик',skHagridMesh:'Хагрид',skProfSproutMesh:'Стебль',skFilchMesh:'Филч',skLuciousMalfoyMesh:'Люциус Малфой',skmadamepomfreyMesh:'Мадам Помфри'};
+const $=q=>document.querySelector(q),sel=$('select'),box=$('dialog');
+const views=[[20,'Анфас'],[21,'Три четверти'],[22,'Затылок'],[0,'В полный рост'],[1,'Со спины']];
+let side=21;
+for(const category of [...new Set(roster.map(x=>x[1]))]){
+ const group=document.createElement('optgroup');group.label=category;sel.append(group);
+ for(const [key,cat] of roster)if(cat===category)group.append(new Option(names[key]||key,key));
+}
+function render(){
+ const name=sel.value;
+ $('h1').textContent=names[name]||name;
+ $('#count').textContent=(sel.selectedIndex+1)+' / '+roster.length;
+ for(const b of $('nav').children)b.setAttribute('aria-pressed',String(+b.value===side));
+ $('section').replaceChildren();
+ for(const [dir,title] of [['original','Модель 2002 года'],['before','До правок'],['after','V15']]){
+  const fig=document.createElement('figure'),label=document.createElement('figcaption'),img=new Image();
+  img.alt=title+' · '+name;img.src=dir+'/'+name+'-'+side+'.png';label.textContent=title;
+  img.onclick=()=>{box.firstChild.src=img.src;box.showModal()};
+  fig.append(img,label);$('section').append(fig);
+ }
+}
+for(const [id,title] of views){
+ const b=document.createElement('button');b.value=id;b.textContent=title;
+ b.onclick=()=>{side=id;render()};$('nav').append(b);
+}
+function step(n){sel.selectedIndex=(sel.selectedIndex+roster.length+n)%roster.length;render()}
+box.onclick=()=>box.close();sel.onchange=render;
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+document.onkeydown=e=>{
+ if(box.open||e.target===sel)return;
+ if(e.key==='ArrowRight')step(1);
+ if(e.key==='ArrowLeft')step(-1);
+ if(/^[1-5]$/.test(e.key))$('nav').children[+e.key-1].click();
+};
+for(const group of sel.children){
+ const h=document.createElement('h2');h.textContent=group.label;$('#grid').append(h);
+ for(const option of group.children){
+  const thumb=document.createElement('button'),im=new Image();
+  im.loading='lazy';im.src='after/'+option.value+'-20.png';im.alt=option.text;
+  thumb.append(im,option.text);$('#grid').append(thumb);
+  thumb.onclick=()=>{sel.value=option.value;render();window.scrollTo(0,0)};
+ }
+}
+sel.value='Hermione';render();
+</script></html>

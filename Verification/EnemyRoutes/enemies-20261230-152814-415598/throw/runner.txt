@@ -1,0 +1,55 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines -popupwindow -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-152814-415598-throw\player.log
+ -8.69, 69.93)
+MECH CMD waitmeal GNOME0 pos=(-26.90, -8.25, 27.20)
+Mover Mover4 (EntryBars) reached key 1 at (-39.22, -8.94, 81.08)
+Mover Mover10 (EntryBars) reached key 1 at (-38.81, -7.32, 80.87)
+Gnome eating GNOME0 Horklumps4 clip=eatloop pos=(-28.516, -8.839, 29.700)
+MECH GNOME GNOME0 pos=(-28.516, -8.839, 29.700) motion=Grounded knocked=False stage=Falling velocity=(0.000, 0.000, 0.000) active=True clip=eatloop food=Horklumps4 scale=1.034 held=0 sight=400 soleGap=-0.023
+MECH CMD aim GNOME0 pos=(-26.90, -8.25, 27.20)
+Scripted spell 13 aimed at GNOME0
+MECH AIM GNOME0 hit=True
+MECH CMD wait 1.8 pos=(-26.90, -8.25, 27.20)
+Gnome Flipendo knockdown GNOME0, lives=1
+MECH WAIT health=100 pos=(-26.86, -8.26, 29.39)
+Gnome downbreath GNOME0
+MECH CMD nearactor GNOME0 .2 .7 0 pos=(-26.86, -8.26, 29.39)
+MECH LOOKAT (-33.41, -9.25, 30.61) yaw=-79.5 pitch=-19.7
+MECH CMD wait 1.4 pos=(-33.21, -8.67, 30.61)
+Harry picked up gnome GNOME0
+MECH WAIT health=100 pos=(-33.21, -8.67, 30.61)
+Harry damaged 24 (raw 20), health 76
+MECH CMD gnomes pos=(-33.21, -8.67, 30.61)
+MECH GNOME GNOME0 pos=(-32.991, -8.332, 31.283) motion=Held knocked=True stage=FirstRest velocity=(0.000, 0.000, 0.000) active=True clip=Pickup food= scale= held=0 sight=400 soleGap=-0.494
+MECH CMD tp -26.31 -8.25 28.6 pos=(-33.21, -8.67, 30.61)
+MECH CMD wait .5 pos=(-26.31, -8.25, 28.60)
+Pickup HUD wall handoff BlueJellyBean3
+Collected Adv4Greenhouse/BlueJellyBean3, beans=1
+MECH CMD lookat -26.31 -8.63 24.32 pos=(-26.31, -8.26, 28.60)
+MECH LOOKAT (-26.31, -8.63, 24.32) yaw=180.0 pitch=-22.4
+MECH CMD wait .3 pos=(-26.31, -8.26, 28.60)
+MECH CMD shot carried pos=(-26.31, -8.26, 28.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-5riwhtpq\carried.png
+MECH CMD aimtap pos=(-26.31, -8.26, 28.60)
+MECH CMD wait 2 pos=(-26.31, -8.26, 28.60)
+Harry threw gnome GNOME0 from (-25.661, -7.952, 28.483) velocity=(-1.303, 1.884, -8.316)
+MECH WAIT health=76 pos=(-26.31, -8.26, 28.60)
+Dropped item dropped_054732ac71fa4b389687e27c8a640243 (Jellybean) requested=(-26.187, -7.399, 26.517) placed=(-26.187, -7.399, 27.279)
+Gnome burrow at (-26.127, -8.113, 25.503) released 1 beans
+Pickup HUD wall handoff Jellybean
+Collected Adv4Greenhouse/dropped_054732ac71fa4b389687e27c8a640243, beans=2
+MECH CMD gnomes pos=(-26.31, -8.26, 28.60)
+MECH GNOME GNOME0 pos=(-26.127, -8.113, 25.503) motion=Gone knocked=True stage=FirstRest velocity=(-1.303, -2.884, -8.316) active=False clip=knockback food= scale= held=0 sight=400 soleGap=-0.008
+MECH CMD shot thrown pos=(-26.31, -8.26, 28.60)
+MECH SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-mech-5riwhtpq\thrown.png
+MECH CMD health pos=(-26.31, -8.26, 28.60)
+MECH HEALTH 76
+MECH CMD wait .25 pos=(-26.31, -8.26, 28.60)
+MECH CMD stop pos=(-26.31, -8.26, 28.60)
+HALL shafts restored=0
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 output: D:\repos\hp_claude\hp2_campaign\Verification\Routes\enemies-20261230-152814-415598-throw

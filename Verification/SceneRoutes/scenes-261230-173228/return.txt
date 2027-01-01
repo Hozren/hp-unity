@@ -1,0 +1,30 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-173228\return-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-173228\scenes-261230-173228-return\player.log
+(44.157, 1.410, 155.223) yaw=179.5 walk=True still=True gap=0.000 dot=1.000 clip=
+STAGE Harry1 frame=334 pos=(4.055, 1.130, 152.823) yaw=358.4 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+STAGE ron0 frame=334 pos=(4.017, 1.080, 154.186) yaw=178.4 walk=True still=True gap=0.000 dot=1.000 clip=talk_flustered
+STAGE dobby0 frame=385 pos=(6.055, 0.876, -30.260) yaw=138.8 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+STAGE LuciousMalfoy0 frame=385 pos=(27.216, 1.689, 144.861) yaw=275.2 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+STAGE ProfLockhart1 frame=385 pos=(48.335, 1.664, 155.767) yaw=225.5 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+STAGE LockHarry0 frame=385 pos=(44.317, 1.664, 150.829) yaw=264.6 walk=True still=True gap=0.000 dot=1.000 clip=grabharry
+STAGE GinnyLucious0 frame=385 pos=(44.157, 1.410, 155.223) yaw=179.5 walk=True still=True gap=0.000 dot=1.000 clip=
+Scene 00001PrivetIntroPart3.int waiting at line 11, cues LetsAllGoOutside,HarryDoneWalking
+STAGE Harry1 frame=398 pos=(4.055, 1.130, 152.823) yaw=358.4 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+STAGE ron0 frame=398 pos=(4.017, 1.080, 154.186) yaw=178.4 walk=True still=True gap=0.000 dot=1.000 clip=talk_flustered
+STAGE dobby0 frame=448 pos=(6.055, 0.876, -30.260) yaw=138.8 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+STAGE LuciousMalfoy0 frame=448 pos=(27.216, 1.689, 144.861) yaw=275.2 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+STAGE ProfLockhart1 frame=448 pos=(48.335, 1.664, 155.767) yaw=225.5 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+STAGE LockHarry0 frame=448 pos=(44.317, 1.664, 150.829) yaw=264.6 walk=True still=True gap=0.000 dot=1.000 clip=grabharry
+STAGE GinnyLucious0 frame=448 pos=(44.157, 1.410, 155.223) yaw=179.5 walk=True still=True gap=0.000 dot=1.000 clip=
+DRV CMD shot ron-speaking pos=(4.05, 1.13, 152.82)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-scenes-261230-173228-return\ron-speaking.png
+DRV CMD waitr .35 pos=(4.05, 1.13, 152.82)
+STAGE Harry1 frame=461 pos=(4.055, 1.130, 152.823) yaw=358.4 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+STAGE ron0 frame=461 pos=(4.017, 1.080, 154.186) yaw=178.4 walk=True still=True gap=0.000 dot=1.000 clip=talk_flustered
+DRV CMD stop pos=(4.05, 1.13, 152.82)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-173228\scenes-261230-173228-return

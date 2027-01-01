@@ -1,0 +1,22 @@
+waitr 1
+shot game
+cam -11 -8 5 0 -7 5 60
+waitr .25
+shot classic
+debug
+waitr .3
+shot panel
+debuglight
+waitr .25
+shot checked
+debug
+waitr .25
+shot trial
+debug
+waitr .25
+debuglight
+debug
+waitr .25
+shot restored
+waitr .4
+stop

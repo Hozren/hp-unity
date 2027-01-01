@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="eabb447b-6438-4588-8fff-cb279bd49ed8" name="Hozren@HOZREN-DESKTOP 2026-12-29 23:05:40" runUser="HOZREN-DESKTOP\Hozren" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-29T23:05:40.1963604+01:00" queuing="2026-12-29T23:05:40.1963605+01:00" start="2026-12-29T23:05:39.8573584+01:00" finish="2026-12-29T23:05:40.1994047+01:00" />
+  <TestSettings name="default" id="543314ab-0036-47ba-a5ad-9e9130518752">
+    <Deployment runDeploymentRoot="Hozren_HOZREN-DESKTOP_2026-12-29_23_05_40" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="9faf3fa3-c67a-48f1-9268-2f2b9b7ba1e1" testId="9d610a56-f301-a7a6-f112-c4f9353d39e5" testName="CheckpointRestoresByNameAfterReorderingWithoutReplayingSound" computerName="HOZREN-DESKTOP" duration="00:00:00.0081530" startTime="2026-12-29T23:05:40.1280817+01:00" endTime="2026-12-29T23:05:40.1362142+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9faf3fa3-c67a-48f1-9268-2f2b9b7ba1e1" />
+    <UnitTestResult executionId="3015b159-5c75-43ce-887e-182cea4430fa" testId="c688b585-3c76-41dd-73e4-59b09122db16" testName="RestoreReplacesOldProgressAndIgnoresUnknownAndDuplicateNames" computerName="HOZREN-DESKTOP" duration="00:00:00.0001150" startTime="2026-12-29T23:05:40.1374442+01:00" endTime="2026-12-29T23:05:40.1375591+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3015b159-5c75-43ce-887e-182cea4430fa" />
+    <UnitTestResult executionId="41feee02-cd84-4801-8d28-7f47b40672ae" testId="b2b33381-7581-8d56-1190-88dc1017b802" testName="TotalExcludesUnrelatedAndInactiveActors" computerName="HOZREN-DESKTOP" duration="00:00:00.0001510" startTime="2026-12-29T23:05:40.1375638+01:00" endTime="2026-12-29T23:05:40.1377145+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="41feee02-cd84-4801-8d28-7f47b40672ae" />
+    <UnitTestResult executionId="abc8713b-73ce-4ff4-903b-8df139852a91" testId="6c0e89ce-4a39-ab7a-c694-9bab2b307bc6" testName="TouchAndEventShareDiscoveryButEventOnlyMarkerWaits" computerName="HOZREN-DESKTOP" duration="00:00:00.0013530" startTime="2026-12-29T23:05:40.1377200+01:00" endTime="2026-12-29T23:05:40.1390728+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="abc8713b-73ce-4ff4-903b-8df139852a91" />
+    <UnitTestResult executionId="fdd7b6ec-7dc3-4510-ae67-bdcec149f390" testId="c4a7a42a-a094-266e-d14c-8219fdb113c8" testName="FourOfTwelve_RevisitDoesNotCountTwice" computerName="HOZREN-DESKTOP" duration="00:00:00.0006489" startTime="2026-12-29T23:05:40.1366612+01:00" endTime="2026-12-29T23:05:40.1373097+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fdd7b6ec-7dc3-4510-ae67-bdcec149f390" />
+    <UnitTestResult executionId="854dfb82-76ae-499c-ab80-c2cda44501b7" testId="d22f15e1-0feb-77bc-a70e-116fbc946f85" testName="OutOfEarshotStillCounts" computerName="HOZREN-DESKTOP" duration="00:00:00.0001210" startTime="2026-12-29T23:05:40.1373183+01:00" endTime="2026-12-29T23:05:40.1374392+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="854dfb82-76ae-499c-ab80-c2cda44501b7" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TotalExcludesUnrelatedAndInactiveActors" storage="d:\repos\hp_claude\hp2_campaign\tests\secretcounter.tests\bin\debug\net9.0\secretcounter.tests.dll" id="b2b33381-7581-8d56-1190-88dc1017b802">
+      <Execution id="41feee02-cd84-4801-8d28-7f47b40672ae" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\SecretCounter.Tests\bin\Debug\net9.0\SecretCounter.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="SecretCounter.Tests.SecretCounterTests" name="TotalExcludesUnrelatedAndInactiveActors" />
+    </UnitTest>
+    <UnitTest name="CheckpointRestoresByNameAfterReorderingWithoutReplayingSound" storage="d:\repos\hp_claude\hp2_campaign\tests\secretcounter.tests\bin\debug\net9.0\secretcounter.tests.dll" id="9d610a56-f301-a7a6-f112-c4f9353d39e5">
+      <Execution id="9faf3fa3-c67a-48f1-9268-2f2b9b7ba1e1" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\SecretCounter.Tests\bin\Debug\net9.0\SecretCounter.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="SecretCounter.Tests.SecretCounterTests" name="CheckpointRestoresByNameAfterReorderingWithoutReplayingSound" />
+    </UnitTest>
+    <UnitTest name="OutOfEarshotStillCounts" storage="d:\repos\hp_claude\hp2_campaign\tests\secretcounter.tests\bin\debug\net9.0\secretcounter.tests.dll" id="d22f15e1-0feb-77bc-a70e-116fbc946f85">
+      <Execution id="854dfb82-76ae-499c-ab80-c2cda44501b7" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\SecretCounter.Tests\bin\Debug\net9.0\SecretCounter.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="SecretCounter.Tests.SecretCounterTests" name="OutOfEarshotStillCounts" />
+    </UnitTest>
+    <UnitTest name="RestoreReplacesOldProgressAndIgnoresUnknownAndDuplicateNames" storage="d:\repos\hp_claude\hp2_campaign\tests\secretcounter.tests\bin\debug\net9.0\secretcounter.tests.dll" id="c688b585-3c76-41dd-73e4-59b09122db16">
+      <Execution id="3015b159-5c75-43ce-887e-182cea4430fa" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\SecretCounter.Tests\bin\Debug\net9.0\SecretCounter.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="SecretCounter.Tests.SecretCounterTests" name="RestoreReplacesOldProgressAndIgnoresUnknownAndDuplicateNames" />
+    </UnitTest>
+    <UnitTest name="TouchAndEventShareDiscoveryButEventOnlyMarkerWaits" storage="d:\repos\hp_claude\hp2_campaign\tests\secretcounter.tests\bin\debug\net9.0\secretcounter.tests.dll" id="6c0e89ce-4a39-ab7a-c694-9bab2b307bc6">
+      <Execution id="abc8713b-73ce-4ff4-903b-8df139852a91" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\SecretCounter.Tests\bin\Debug\net9.0\SecretCounter.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="SecretCounter.Tests.SecretCounterTests" name="TouchAndEventShareDiscoveryButEventOnlyMarkerWaits" />
+    </UnitTest>
+    <UnitTest name="FourOfTwelve_RevisitDoesNotCountTwice" storage="d:\repos\hp_claude\hp2_campaign\tests\secretcounter.tests\bin\debug\net9.0\secretcounter.tests.dll" id="c4a7a42a-a094-266e-d14c-8219fdb113c8">
+      <Execution id="fdd7b6ec-7dc3-4510-ae67-bdcec149f390" />
+      <TestMethod codeBase="D:\repos\hp_claude\hp2_campaign\tests\SecretCounter.Tests\bin\Debug\net9.0\SecretCounter.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="SecretCounter.Tests.SecretCounterTests" name="FourOfTwelve_RevisitDoesNotCountTwice" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="9d610a56-f301-a7a6-f112-c4f9353d39e5" executionId="9faf3fa3-c67a-48f1-9268-2f2b9b7ba1e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c688b585-3c76-41dd-73e4-59b09122db16" executionId="3015b159-5c75-43ce-887e-182cea4430fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b2b33381-7581-8d56-1190-88dc1017b802" executionId="41feee02-cd84-4801-8d28-7f47b40672ae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c0e89ce-4a39-ab7a-c694-9bab2b307bc6" executionId="abc8713b-73ce-4ff4-903b-8df139852a91" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c4a7a42a-a094-266e-d14c-8219fdb113c8" executionId="fdd7b6ec-7dc3-4510-ae67-bdcec149f390" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d22f15e1-0feb-77bc-a70e-116fbc946f85" executionId="854dfb82-76ae-499c-ab80-c2cda44501b7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 6.3.0.0: Test execution started&#xD;
+Running all tests in D:\repos\hp_claude\hp2_campaign\tests\SecretCounter.Tests\bin\Debug\net9.0\SecretCounter.Tests.dll&#xD;
+   NUnit3TestExecutor discovered 6 of 6 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

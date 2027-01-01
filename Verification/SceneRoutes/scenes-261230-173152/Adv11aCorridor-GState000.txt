@@ -1,0 +1,30 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --verify-embedded-only --config-dir D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-173152\Adv11aCorridor-GState000-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-173152\scenes-261230-173152-Adv11aCorridor-GState000\player.log
+till=True gap=0.000 dot=1.000 clip=Idle
+STAGE SpiderLarge4 frame=687 pos=(-51.933, -46.326, 12.965) yaw=272.1 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+STAGE firecrabSmall3 frame=687 pos=(-111.960, -57.922, -30.003) yaw=359.4 walk=True still=True gap=0.000 dot=1.000 clip=roar
+STAGE Imp3 frame=687 pos=(-136.989, -38.631, -22.591) yaw=90.1 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+Mover LoopMover0 entered Trigger13 (BladesSP1)
+STAGE firecrabSmall0 frame=689 pos=(-28.969, 2.591, 16.981) yaw=278.3 walk=True still=False gap=0.061 dot=1.000 clip=Walk
+STAGE firecrabSmall1 frame=689 pos=(-44.161, 2.591, 1.517) yaw=25.9 walk=True still=False gap=0.061 dot=1.000 clip=Walk
+STAGE SavePoint0 frame=689 pos=(-50.714, -37.174, 0.121) yaw=180.4 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint1 frame=689 pos=(-48.748, -37.174, 25.961) yaw=180.1 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint2 frame=689 pos=(-112.117, -37.174, 8.118) yaw=90.5 walk=False still=False gap=na dot=1.000 clip=
+STAGE firecrabSmall0 frame=691 pos=(-29.361, 2.591, 17.039) yaw=278.3 walk=True still=False gap=0.061 dot=1.000 clip=Walk
+STAGE firecrabSmall1 frame=691 pos=(-43.988, 2.591, 1.873) yaw=25.9 walk=True still=False gap=0.061 dot=1.000 clip=Walk
+STAGE SavePoint0 frame=691 pos=(-50.714, -37.243, 0.151) yaw=180.4 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint1 frame=691 pos=(-48.748, -37.243, 25.992) yaw=180.1 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint2 frame=691 pos=(-112.148, -37.243, 8.118) yaw=90.5 walk=False still=False gap=na dot=1.000 clip=
+STAGE firecrabSmall0 frame=693 pos=(-29.120, 2.591, 17.003) yaw=98.3 walk=True still=False gap=0.061 dot=1.000 clip=Walk
+STAGE firecrabSmall1 frame=693 pos=(-43.815, 2.591, 2.230) yaw=25.9 walk=True still=False gap=0.061 dot=1.000 clip=Walk
+STAGE SavePoint0 frame=693 pos=(-50.713, -37.598, 0.190) yaw=180.4 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint1 frame=693 pos=(-48.748, -37.598, 26.031) yaw=180.1 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint2 frame=693 pos=(-112.187, -37.598, 8.119) yaw=90.5 walk=False still=False gap=na dot=1.000 clip=
+DRV CMD stop pos=(-112.14, -50.95, -11.41)
+Mover LoopMover2 entered Trigger15 (BladesSP3)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-173152\scenes-261230-173152-Adv11aCorridor-GState000

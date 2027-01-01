@@ -1,0 +1,47 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-023148\light-1230-023148-cold\config -screen-fullscreen 0 -screen-width 1280 -screen-height 720 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-023148\light-1230-023148-cold\player.log
+4, -7.32, -29.67)
+Mover Mover62 (CloseDungeon) reached key 0 at (-27.64, -6.10, -29.67)
+Mover Mover45 (Close_Ch2Bars) reached key 0 at (-71.53, 2.44, 24.79)
+Mover Mover46 (Close_Ch2Bars) reached key 0 at (-71.53, 4.06, 25.20)
+Mover Mover42 (Close_Ch4Bars) reached key 0 at (-71.53, 2.44, -59.74)
+Mover Mover44 (Close_Ch4Bars) reached key 0 at (-71.53, 4.06, -59.74)
+Scene 02020GoToDADA.int waiting at line 21, cues 
+DRV CMD hallview -41.35 10.5 53 -41.35 9.7 47.56 52 pos=(-48.65, -0.43, 14.38)
+DRV CAM pos=(-41.35, 10.50, 53.00) target=(-41.35, 9.70, 47.56) fov=52
+HALL lighting view=QA view camera visibleProbes=1433042 HDR=True
+DRV CMD waitr .3 pos=(-48.67, -0.43, 14.30)
+Mover Mover38 (CloseDungeon) reached key 0 at (-29.26, -8.13, -30.07)
+Mover Mover39 (CloseDungeon) reached key 0 at (-26.01, -8.13, -29.26)
+Scene 02020GoToDADA.int waiting at line 22, cues 
+DRV CMD shot common pos=(-48.81, -0.47, 13.54)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-023148-cold\common.png
+DRV CMD hallview -14 -6.2 51 -8 -7 51 52 pos=(-48.83, -0.47, 13.46)
+DRV CAM pos=(-14.00, -6.20, 51.00) target=(-8.00, -7.00, 51.00) fov=52
+DRV CMD waitr .25 pos=(-48.85, -0.47, 13.38)
+Scene 02020GoToDADA.int waiting at line 24, cues HarryDone1
+DRV CMD shot hearth0 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-023148-cold\hearth0.png
+DRV CMD hallview -42 2.7 -16 -46.13 2.7 -14.04 40 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-42.00, 2.70, -16.00) target=(-46.13, 2.70, -14.04) fov=40
+DRV CMD waitr .2 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot lamp pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-023148-cold\lamp.png
+DRV CMD hallview -22 -4.6 -14 -17.34 -5.4 -10.97 46 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-22.00, -4.60, -14.00) target=(-17.34, -5.40, -10.97) fov=46
+DRV CMD waitr .2 pos=(-48.95, -0.50, 12.85)
+Scene 02020GoToDADA.int waiting at line 29, cues HarryDone1,RonDone1
+DRV CMD shot column pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-023148-cold\column.png
+DRV CMD waitr .3 pos=(-48.95, -0.50, 12.85)
+Scene 02020GoToDADA.int waiting at line 31, cues HarryDone1,RonDone1
+DRV CMD stop pos=(-48.95, -0.50, 12.85)
+HALL shafts restored=8
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-023148\light-1230-023148-cold
+common [253.04219948849104, 171.52557544757033, 54.43520886615516]
+hearth [[24.659714285714287, 23.396714285714285, 19.784], [27.6463, 26.3438, 24.6438], [119.28076436053874, 132.26073443075862, 106.87935996316335], [44.5088, 42.10794666666666, 35.12042666666667], [44.66593503072871, 41.726733977172955, 32.83428446005268]]

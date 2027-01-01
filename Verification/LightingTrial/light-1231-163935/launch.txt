@@ -1,0 +1,30 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-163935\private -screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-163935\light-1231-163935-bench\player.log
+apture cameras=1 mirror=False scan=2.45 lists=1.97 submit=1.00
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.95 lists=1.84 submit=0.54
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=0.99 lists=1.82 submit=0.55
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.48 lists=1.81 submit=0.51
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.36 lists=1.88 submit=0.53
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.22 lists=1.89 submit=0.57
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.42 lists=1.85 submit=0.44
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.50 lists=2.27 submit=0.43
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.36 lists=1.84 submit=0.42
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.44 lists=1.80 submit=0.37
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.55 lists=1.84 submit=0.42
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.69 lists=1.88 submit=0.38
+BENCH travel=30
+DRV CMD hallview -138 40 -17 -134 44 -11 65 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-138.00, 40.00, -17.00) target=(-134.00, 44.00, -11.00) fov=65
+DRV CMD shadowbench medium 6 1 4 pos=(-121.09, 17.34, -9.60)
+BENCH 6 medium 1920x1080 cameras=1 vsync=0 profile=1
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.36 lists=1.83 submit=0.38
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.32 lists=1.88 submit=0.38
+BENCH casters=824 moving=67 materials=297 single=True view=Entry hall capture cameras=1 mirror=False scan=1.30 lists=1.86 submit=0.37
+DRV CMD stop pos=(-121.09, 17.34, -9.60)
+HALL shafts restored=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-163935\light-1231-163935-bench

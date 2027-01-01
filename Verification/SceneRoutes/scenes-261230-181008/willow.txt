@@ -1,0 +1,31 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-181008\willow-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-181008\scenes-261230-181008-willow\player.log
+.000 dot=1.000 clip=
+STAGE SpottedJellyBean2 frame=2385 pos=(30.681, -12.250, 285.132) yaw=0.0 walk=True still=True gap=0.000 dot=1.000 clip=
+STAGE SpottedJellyBean4 frame=2385 pos=(28.483, -12.250, 286.317) yaw=0.0 walk=True still=True gap=0.000 dot=1.000 clip=
+STAGE FordFlying1 frame=2385 pos=(59.577, 26.648, 317.404) yaw=251.2 walk=True still=True gap=na dot=1.000 clip=
+STAGE SavePoint0 frame=2385 pos=(36.694, -11.180, -41.165) yaw=89.5 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint1 frame=2385 pos=(-19.877, -7.642, 39.068) yaw=180.6 walk=False still=False gap=na dot=1.000 clip=
+NPCHEADING ron0 dot=1.000 frame=2397
+STAGE ron0 frame=2398 pos=(-10.833, -11.925, 38.471) yaw=314.4 walk=True still=False gap=0.000 dot=1.000 clip=run
+STAGE FordAngliaDamagedLow1 frame=2398 pos=(38.531, 10.566, -73.135) yaw=192.1 walk=False still=False gap=na dot=1.000 clip=
+STAGE ChocolateFrog0 frame=2398 pos=(-52.732, -7.519, 39.796) yaw=67.5 walk=False still=False gap=na dot=1.000 clip=Breath
+STAGE SavePoint0 frame=2398 pos=(36.669, -11.249, -41.166) yaw=89.5 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint1 frame=2398 pos=(-19.877, -7.712, 39.093) yaw=180.6 walk=False still=False gap=na dot=1.000 clip=
+Scene check Adv1Willow #2 finish 00050WhompFree.int frame=2405 time=41.25 state=GState010 playerCaptures=0
+DRV DONE pos=(-6.95, -11.94, 26.01)
+DRV CMD waitr .35 pos=(-6.95, -11.94, 26.01)
+STAGE ron0 frame=2410 pos=(-18.473, -7.861, 39.041) yaw=138.5 walk=True still=False gap=0.000 dot=1.000 clip=StuckInTree
+STAGE ChocolateFrog0 frame=2410 pos=(-52.414, -7.382, 39.928) yaw=67.5 walk=False still=False gap=na dot=1.000 clip=Breath
+STAGE SavePoint0 frame=2410 pos=(36.639, -11.534, -41.166) yaw=89.5 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint1 frame=2410 pos=(-19.877, -7.997, 39.123) yaw=180.6 walk=False still=False gap=na dot=1.000 clip=
+STAGE ChocolateFrog0 frame=2423 pos=(-52.069, -7.821, 40.070) yaw=67.5 walk=False still=False gap=na dot=1.000 clip=Breath
+STAGE SavePoint0 frame=2423 pos=(36.611, -11.658, -41.166) yaw=89.5 walk=False still=False gap=na dot=1.000 clip=
+STAGE SavePoint1 frame=2423 pos=(-19.876, -8.121, 39.150) yaw=180.6 walk=False still=False gap=na dot=1.000 clip=
+DRV CMD stop pos=(-6.95, -11.92, 26.01)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-181008\scenes-261230-181008-willow

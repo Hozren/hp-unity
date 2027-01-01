@@ -10,6 +10,8 @@ namespace Hp2.Preview
         private const float Metres = 0.0254f;
         private const float Degrees = 360f/65536f;
         private Transform player;
+        private CharacterController controller;
+        private Hp2.Models.GroundHeight groundHeight;
         private Collider world;
         private readonly System.Collections.Generic.List<(Transform actor, float radius, float height)> blockers =
             new System.Collections.Generic.List<(Transform, float, float)>();
@@ -150,6 +152,7 @@ namespace Hp2.Preview
             minPitch*=Degrees; maxPitch*=Degrees;
             Hp2.Player.PlayerSettings.Load(Path.GetDirectoryName(Path.GetDirectoryName(game.Path)));
             player=subject; world=worldCollider; view=GetComponent<Camera>();
+            controller = player.GetComponent<CharacterController>();
             yaw=OrbitYaw=subject.eulerAngles.y;
             Snap();
         }
@@ -262,6 +265,7 @@ namespace Hp2.Preview
             pitch=Mathf.Lerp(pitch,desiredPitch,alpha);
             var rotation=Quaternion.Euler(-pitch,yaw,0f);
             var center=player.position;
+            center.y = groundHeight.Follow(center.y, delta, positioned && controller && controller.isGrounded);
             var target=center+player.rotation*offset;
             var up=target-center;
             if(up.sqrMagnitude>0 && world.Raycast(new Ray(center,up.normalized),out var ceiling,up.magnitude))

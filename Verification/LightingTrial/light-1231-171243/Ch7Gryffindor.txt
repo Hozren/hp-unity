@@ -1,0 +1,57 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-171243\Ch7Gryffindor-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-171243\light-1231-171243-Ch7Gryffindor\player.log
+(it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+DRV CMD shot panel pos=(23.60, 20.59, 0.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-171243-Ch7Gryffindor\panel.png
+DRV CMD debuglight pos=(23.60, 20.59, 0.04)
+Trial lighting 1 enabled=True
+HALL field (146, 116, 144) spacing=1.05 daylight probes=961121 bakeMs=653
+HALL flames revision=0 updateMs=17
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+BSP capture excluded 22/74 groups, 0 zone boundaries
+PERF used=MaterialCache
+PERF used=SpatialIndex
+PERF used=Instancing
+PERF used=GpuSkin
+PERF used=ShadowMerge
+PERF used=HiZ
+HALL shafts active=7
+HDTEX BL_CocaCola/Ceiling.Dada_ceiling_coca opaque 512x512 DXT1
+HDTEX BL_CocaCola/Floor.DumbleWood_coca opaque 256x256 DXT1
+HDTEX GrandStaircase/wall_runners.arch1_R1_GS opaque 256x512 DXT1
+HDTEX BL_CocaCola/Arch.arch2_02_coca opaque 512x512 DXT1
+HDTEX GrandStaircase/windows.window13_GS opaque 512x512 DXT1
+HALL solar slices=7 openings=7
+HALL transport surfaces=58958 probes=434452 graphMs=72
+HALL lighting view=Preview camera visibleProbes=791498 HDR=True
+HALL quality shadows=3 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=791498 HDR=True
+DRV CMD waitr .25 pos=(23.60, 20.59, 0.04)
+PERF used=ShadowEvents
+DRV CMD shot checked pos=(23.60, 20.59, 0.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-171243-Ch7Gryffindor\checked.png
+DRV CMD debug pos=(23.60, 20.59, 0.04)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(23.60, 20.59, 0.04)
+DRV CMD shot trial pos=(23.60, 20.59, 0.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-171243-Ch7Gryffindor\trial.png
+DRV CMD debug pos=(23.60, 20.59, 0.04)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(23.60, 20.59, 0.04)
+DRV CMD debuglight pos=(23.60, 20.59, 0.04)
+Trial lighting 1 enabled=False
+HALL shafts restored=7
+DRV CMD debug pos=(23.60, 20.59, 0.04)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(23.60, 20.59, 0.04)
+DRV CMD shot restored pos=(23.60, 20.59, 0.04)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1231-171243-Ch7Gryffindor\restored.png
+DRV CMD waitr .4 pos=(23.60, 20.59, 0.04)
+DRV CMD stop pos=(23.60, 20.59, 0.04)
+PERF used=ModelCache
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1231-171243\light-1231-171243-Ch7Gryffindor

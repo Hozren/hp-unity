@@ -29,6 +29,17 @@ namespace Hp2.Preview
         }
 
         private readonly List<Marker> markers = new List<Marker>();
+        internal (int found, int total) Progress
+        {
+            get
+            {
+                int found = 0;
+                foreach (var marker in markers)
+                    if (marker.Found) found++;
+                return (found, markers.Count);
+            }
+        }
+
         private CharacterController player;
         private AudioListener listener;
         private MapSoundEffects sounds;

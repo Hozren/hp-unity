@@ -36,6 +36,17 @@
 Текущий отчёт по дыму, пару и звуку кипения у котлов для зелий: [CauldronSmoke](CauldronSmoke/README.md).
 Исторический прототип одного Alohomora-ролика: [LoadingClip](LoadingClip/README.md).
 Инвентаризация локализаций оригинала: [LocalizationInventory](LocalizationInventory/README.md).
+Инвентаризация экранного интерфейса Unity-порта: [UiInventory](UiInventory/README.md).
+Текущий отчёт по результатам квиддича и подложке настроек: [UiPolish](UiPolish/README.md).
+Текущий отчёт по масштабируемым субтитрам и подписи пропуска: [UiTypography](UiTypography/README.md).
+Текущий отчёт по локализованным названиям карт и испытаний: [UiLabels](UiLabels/README.md).
+Текущий отчёт по кнопке сброса параметров управления: [UiSettingsReset](UiSettingsReset/README.md).
+Текущий отчёт по клавиатурной навигации в меню паузы: [UiKeyboard](UiKeyboard/README.md).
+Текущий отчёт по перерисовке кнопок и чекбоксов FrontEnd: [UiControls](UiControls/README.md).
+Текущий отчёт по клавиатурной навигации в фолианте карточек: [UiFolioKeyboard](UiFolioKeyboard/README.md).
+Текущий отчёт по перерисовке панели F1 в стиле игры: [UiDebugPanel](UiDebugPanel/README.md).
+Текущий отчёт по главному меню, экрану сохранений и рамке карточки слота: [UiFrontEndMenu](UiFrontEndMenu/README.md).
+Текущий отчёт по доработке кнопок, швов панелей и фиолетовому свечению фокуса: [UiVisualPass](UiVisualPass/README.md).
 Анализ enhanced-текстур из HP2 Extended Mod: [EnhancedTextureAnalysis](EnhancedTextureAnalysis/README.md).
 Текстуры сундуков и котлов, HD-апскейл ×4: [ChestAndCauldronTextures](ChestAndCauldronTextures/README.md).
 

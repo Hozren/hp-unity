@@ -1,0 +1,45 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Water6\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\Water\steps-0101-235724-890883\steps-0101-235724-890883-off-config -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\Water\steps-0101-235724-890883\steps-0101-235724-890883-off\player.log
+nt frame=105 time=4.27 state=GState145 playerCaptures=0
+Level-start cutscene SetRonUpGStairs_GState145.int
+Scene check Grandstaircase_hub #2 finish SetRonUpGStairs_GState145.int frame=105 time=4.27 state=GState145 playerCaptures=0
+Scene check Grandstaircase_hub #1 finish levelStart_GrandStairHub_GState145.int frame=105 time=4.27 state=GState145 playerCaptures=0
+Music playing sm_wwa_willowLevel1p_01_part1.ogg (loop=True, volume=0.00, isPlaying=True)
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+DRV CMD hallview -200 30.7 42 -198.1 29.3 42.8 56 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-200.00, 30.70, 42.00) target=(-198.10, 29.30, 42.80) fov=56
+DRV CMD waitr .5 pos=(-121.09, 17.34, -9.60)
+Pig Pig0 played Critters_sfx.Pig_snort01
+DRV CMD tp -199.15 30.4 42.75 pos=(-121.09, 17.34, -9.60)
+DRV CMD wait .4 pos=(-199.15, 30.40, 42.75)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+DRV CMD walk -197.75 30.37 42.8 pos=(-199.15, 30.37, 42.75)
+DRV POS (-199.15, 30.37, 42.74) Map geometry@2.5
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+DRV ARRIVED walk -197.75 30.37 42.8 pos=(-197.97, 30.37, 42.78)
+DRV CMD wait .19 pos=(-197.97, 30.37, 42.78)
+DRV CMD tp -121.09 17.34 -9.60 pos=(-197.46, 30.37, 42.82)
+DRV CMD wait .08 pos=(-121.09, 17.34, -9.60)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+DRV CMD shot near pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-steps-0101-235724-890883-off\near.png
+DRV CMD wait .16 pos=(-121.09, 17.34, -9.60)
+DRV CMD shot far pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-steps-0101-235724-890883-off\far.png
+DRV CMD wait 1.1 pos=(-121.09, 17.34, -9.60)
+Peeves Peeves1 AnnoyanceLeave pos=(-9.191, 7.162, -9.990)
+Peeves spellEcto hit Map geometry, effect=DustCloud02_small
+DRV CMD shot still pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-steps-0101-235724-890883-off\still.png
+DRV CMD wait .3 pos=(-121.09, 17.34, -9.60)
+DRV CMD stop pos=(-121.09, 17.34, -9.60)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\Water\steps-0101-235724-890883\steps-0101-235724-890883-off

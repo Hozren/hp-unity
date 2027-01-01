@@ -1,0 +1,50 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-103645\Adv8Forest-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-103645\light-1230-103645-Adv8Forest\player.log
+
+Scene check Adv8Forest #1 start Adv8ForrestDitchRon.int frame=60 time=2.47 state=GState000 playerCaptures=0
+Level-start cutscene Adv8ForrestDitchRon.int
+Campaign objective 
+Scene Adv8ForrestDitchRon.int waiting at line 4, cues 
+Scene Adv8ForrestDitchRon.int waiting at line 1, cues 
+Scene Adv8ForrestDitchRon.int waiting at line 2, cues 
+Music playing sm_wwa_willowLevel1p_01_part2 (loop=True, volume=0.00, isPlaying=True)
+DRV CMD shot game pos=(-137.61, -16.88, -163.55)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-103645-Adv8Forest\game.png
+DRV CMD hallview -133.3 -17.729999999999997 -161.06 -130.3 -17.83 -157.06 78 pos=(-137.69, -16.83, -163.60)
+DRV CAM pos=(-133.30, -17.73, -161.06) target=(-130.30, -17.83, -157.06) fov=78
+DRV CMD waitr .25 pos=(-137.76, -16.79, -163.64)
+DRV CMD shot classic pos=(-138.09, -16.79, -164.49)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-103645-Adv8Forest\classic.png
+DRV CMD debug pos=(-138.15, -16.79, -164.55)
+DRV DEBUG toggled
+UIHD FrontEnd/CheckBoxOn 96x96
+UIHD FrontEnd/CheckBoxOff 96x96
+DRV CMD waitr .3 pos=(-138.15, -16.79, -164.55)
+DRV CMD shot panel pos=(-138.15, -16.79, -164.55)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-103645-Adv8Forest\panel.png
+DRV CMD debuglight pos=(-138.15, -16.79, -164.55)
+DRV CMD waitr .25 pos=(-138.15, -16.79, -164.55)
+DRV CMD shot checked pos=(-138.15, -16.79, -164.55)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-103645-Adv8Forest\checked.png
+DRV CMD debug pos=(-138.15, -16.79, -164.55)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-138.20, -16.79, -164.61)
+DRV CMD shot trial pos=(-138.20, -16.79, -164.61)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-103645-Adv8Forest\trial.png
+DRV CMD debug pos=(-138.20, -16.79, -164.61)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-138.20, -16.79, -164.61)
+DRV CMD debuglight pos=(-138.20, -16.79, -164.61)
+DRV CMD debug pos=(-138.20, -16.79, -164.61)
+DRV DEBUG toggled
+DRV CMD waitr .25 pos=(-138.20, -16.79, -164.61)
+DRV CMD shot restored pos=(-138.20, -16.79, -164.61)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-103645-Adv8Forest\restored.png
+DRV CMD waitr .4 pos=(-138.20, -16.79, -164.61)
+DRV CMD stop pos=(-138.20, -16.79, -164.61)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-103645\light-1230-103645-Adv8Forest

@@ -1,0 +1,33 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-180412\bedroom020-config -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-180412\scenes-261230-180412-bedroom020\player.log
+4) yaw=178.2 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+STAGE Jellybean80 frame=309 pos=(-18.637, -1.219, -40.115) yaw=0.0 walk=True still=True gap=0.000 dot=1.000 clip=
+STAGE ProfSnape0 frame=309 pos=(14.746, -7.226, -25.642) yaw=0.0 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+STAGE SavePoint3 frame=309 pos=(-41.633, 9.498, 51.589) yaw=90.7 walk=False still=False gap=na dot=1.000 clip=
+STAGE MrsNorris0 frame=309 pos=(-69.494, 2.045, -55.677) yaw=0.0 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+NPCGROUND CreatureGenerator6_GMaleSly3_0 step root=(-48.715, -0.495, -0.303) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND CreatureGenerator7_GFemRav1_0 step root=(-72.455, 2.756, -45.775) sole=1.626 support=Map geometry@1.626 fall=0.000
+NPCGROUND CreatureGenerator20_GFemGry4_0 step root=(-47.125, -0.495, 15.791) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCHEADING CreatureGenerator6_GMaleSly3_0 dot=1.000 frame=313
+NPCHEADING CreatureGenerator7_GFemRav1_0 dot=1.000 frame=313
+NPCHEADING CreatureGenerator20_GFemGry4_0 dot=1.000 frame=313
+DRV CMD shot turn pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-scenes-261230-180412-bedroom020\turn.png
+DRV CMD waitr .35 pos=(-48.95, -0.50, 12.85)
+STAGE Harry1 frame=322 pos=(-48.946, -0.495, 12.855) yaw=202.0 walk=True still=True gap=0.000 dot=1.000 clip=Idle
+STAGE SavePoint3 frame=322 pos=(-41.619, 9.702, 51.589) yaw=90.7 walk=False still=False gap=na dot=1.000 clip=
+NPCGROUND CreatureGenerator6_GMaleSly3_0 step root=(-48.720, -0.495, 0.239) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCGROUND CreatureGenerator7_GFemRav1_0 step root=(-72.457, 2.756, -45.233) sole=1.626 support=Map geometry@1.626 fall=0.000
+NPCGROUND CreatureGenerator20_GFemGry4_0 step root=(-47.123, -0.495, 15.182) sole=-1.626 support=Map geometry@-1.626 fall=0.000
+NPCHEADING CreatureGenerator6_GMaleSly3_0 dot=1.000 frame=329
+NPCHEADING CreatureGenerator7_GFemRav1_0 dot=1.000 frame=329
+NPCHEADING CreatureGenerator20_GFemGry4_0 dot=1.000 frame=329
+Scene 02020GoToDADA.int waiting at line 32, cues HarryDone1,RonDone1
+STAGE SavePoint3 frame=335 pos=(-41.591, 9.536, 51.588) yaw=90.7 walk=False still=False gap=na dot=1.000 clip=
+DRV CMD stop pos=(-48.95, -0.50, 12.85)
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\SceneRoutes\scenes-261230-180412\scenes-261230-180412-bedroom020

@@ -1,0 +1,13 @@
+pause
+speed 1
+wait 0.6
+menupage 4
+wait 0.4
+pausekey LeftArrow
+wait 0.2
+shot quit-yes-focus
+pausekey Return
+waitr 3
+shot after-quit
+waitr 2
+stop

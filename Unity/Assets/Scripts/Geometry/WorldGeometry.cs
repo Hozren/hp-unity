@@ -82,10 +82,10 @@ namespace Hp2.Geometry
 
         internal static IEnumerator LoadRoutine(BspWorld world, string name, WorldMaterials materials, BspLighting lighting,
             Action<Mesh> onComplete, bool separateMirrors = false, bool separateLumosPanels = false,
-            bool allowHdOverrides = true, Action<float> progress = null)
+            bool allowHdOverrides = true, Action<float> progress = null, WorldVisibility visibility = null)
         {
             yield return BuildRoutine(world, name, false, materials, lighting, separateMirrors, -1, false, null,
-                separateLumosPanels, -1, -1, allowHdOverrides, onComplete, progress);
+                separateLumosPanels, -1, -1, allowHdOverrides, onComplete, progress, visibility);
         }
 
         private static Mesh Build(BspWorld world, string name, bool collision, WorldMaterials materials = null,
@@ -105,10 +105,12 @@ namespace Hp2.Geometry
             BspLighting lighting = null, bool separateMirrors = false, int mirrorSurface = -1,
             bool movingBrush = false, BspBrushSeams.Projection projection = null,
             bool separateLumosPanels = false, int onlyNode = -1, int onlyMaterialSlot = -1, bool allowHdOverrides = true,
-            Action<Mesh> onComplete = null, Action<float> progress = null)
+            Action<Mesh> onComplete = null, Action<float> progress = null, WorldVisibility visibility = null)
         {
             if (lighting != null) materials.EnableBspLighting();
             bool uvProbe = Environment.GetEnvironmentVariable("HP2_UV_PROBE") != null;
+            var parallel=world.Points.Length>=1024 && Hp2.Player.PlayerSettings.Enabled(Hp2.Player.PlayerSettings.Feature.GeometryJobs)
+                ? ParallelGeometry.Get(world) : null;
             var vertices = new List<Vector3>();
             var normals = new List<Vector3>();
             var uv = new List<Vector2>();
@@ -130,8 +132,8 @@ namespace Hp2.Geometry
                 if (sliceClock.ElapsedMilliseconds >= 18)
                 {
                     progress?.Invoke((nodeIndex - firstNode) / (float)Mathf.Max(1, endNode - firstNode));
-                    sliceClock.Restart();
                     yield return null;
+                    sliceClock.Restart();
                 }
                 var node = world.Nodes[nodeIndex];
                 if (node.VertexCount < 3) continue;
@@ -139,7 +141,7 @@ namespace Hp2.Geometry
                 if (collision ? !surface.IsSolid : !surface.IsVisible) continue;
                 if ((separateMirrors && surface.IsMirror) || (mirrorSurface >= 0 && node.Surface != mirrorSurface)) continue;
                 if (separateLumosPanels && surface.IsLumosPanel) continue;
-                var normal = Axis(world.Vectors[surface.Normal]).normalized;
+                var normal = parallel!=null ? parallel.normals[surface.Normal] : Axis(world.Vectors[surface.Normal]).normalized;
                 // Coplanar BSP nodes can share a surface while facing opposite sides.
                 if (Vector3.Dot(normal, Axis(node.PlaneNormal)) < 0f) normal = -normal;
                 bool hasSeam = projection != null && projection.HasMatch(nodeIndex);
@@ -149,6 +151,7 @@ namespace Hp2.Geometry
                     : materials.Slot(surface, allowHdOverrides && verticalWall);
                 int slot = onlyMaterialSlot >= 0 ? 0 : textureSlot;
                 if (slot == groups.Count) groups.Add(new List<int>());
+                visibility?.Include(slot,node);
                 var triangles = groups[slot];
                 var size = materials == null ? Vector2.one : materials.Size(textureSlot);
                 var frame = materials == null ? default : world.TextureProjection(surface);
@@ -189,7 +192,7 @@ namespace Hp2.Geometry
                 {
                     int point = world.VertexPool[node.FirstVertex + i];
                     var position = Axis(world.Points[point]);
-                    vertices.Add(position * 0.0254f);
+                    vertices.Add(parallel!=null ? parallel.positions[point] : position * 0.0254f);
                     if (!collision) normals.Add(normal);
                     if (materials != null)
                     {

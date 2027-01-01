@@ -1,0 +1,43 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\SoftVerified181533\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-181803\Grandstaircase_hub0-config -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-181803\light-1230-181803-Grandstaircase_hub0\player.log
+27 time=5.13 state=GState020 playerCaptures=0
+Pig Pig0 played Critters_sfx.Pig_snort06
+Music playing hogwarts_neutral_mx.ogg (loop=True, volume=0.00, isPlaying=True)
+DRV CMD hallview -171 33 5.81 -167 33 5.81 52 pos=(-121.09, 17.32, -9.60)
+DRV CAM pos=(-171.00, 33.00, 5.81) target=(-167.00, 33.00, 5.81) fov=52
+Scene levelStart_GrandStaircaseHub_GState020.int waiting at line 6, cues 
+HALL quality shadows=0 bounce=3 shafts=3 reflections=3
+HALL lighting view=QA view camera visibleProbes=1705651 HDR=True
+DRV CMD waitr .33 pos=(-121.09, 17.32, -9.60)
+Scene check Grandstaircase_hub #1 finish levelStart_GrandStaircaseHub_GState020.int frame=129 time=5.43 state=GState020 playerCaptures=0
+Peeves Peeves1 AnnoyanceAim pos=(-9.191, 7.162, -9.990)
+DRV CMD shot bracket pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-181803-Grandstaircase_hub0\bracket.png
+DRV CMD hallview -148 32 -15 -149 32.4 -10 55 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-148.00, 32.00, -15.00) target=(-149.00, 32.40, -10.00) fov=55
+DRV CMD waitr .33 pos=(-121.09, 17.34, -9.60)
+Mover Mover23 (MMBathroom_Bars) reached key 0 at (-185.32, 30.07, 40.64)
+Mover Mover24 (MMBathroom_Bars) reached key 0 at (-185.72, 31.70, 40.64)
+DRV CMD shot portraits pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-181803-Grandstaircase_hub0\portraits.png
+DRV CMD hallview -148 32 -14 -148 31 -10 68 pos=(-121.09, 17.34, -9.60)
+DRV CAM pos=(-148.00, 32.00, -14.00) target=(-148.00, 31.00, -10.00) fov=68
+DRV CMD waitr .33 pos=(-121.09, 17.34, -9.60)
+Peeves Peeves1 AnnoyanceThrow pos=(-9.191, 7.162, -9.990)
+Mover Mover55 (charms) reached key 0 at (-163.37, 30.07, 24.38)
+Mover Mover56 (charms) reached key 0 at (-162.97, 31.70, 24.38)
+Mover Mover25 (Transfig) reached key 0 at (-179.63, 30.07, 24.38)
+Mover Mover51 (Transfig) reached key 0 at (-180.04, 31.70, 24.38)
+DRV CMD shot cross pos=(-121.09, 17.34, -9.60)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-181803-Grandstaircase_hub0\cross.png
+DRV CMD waitr .4 pos=(-121.09, 17.34, -9.60)
+Peeves cast spellEcto speed=10.160 m/s trail=Ecto_fly
+Peeves Peeves1 AnnoyanceRecover pos=(-9.191, 7.162, -9.990)
+DRV CMD stop pos=(-121.09, 17.34, -9.60)
+HALL shafts restored=17
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-181803\light-1230-181803-Grandstaircase_hub0

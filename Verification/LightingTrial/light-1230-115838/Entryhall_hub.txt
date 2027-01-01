@@ -1,0 +1,43 @@
+launch: D:\repos\hp_claude\hp2_campaign\Builds\Windows\Campaign.exe --game-data D:\repos\hp_claude\hp2_campaign\GameData --load-slot 6 --verify-scenes --trace-cutscene-lines --verify-npc-ground --config-dir D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-115838\Entryhall_hub-config -screen-fullscreen 0 -screen-width 960 -screen-height 540 -logFile D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-115838\light-1230-115838-Entryhall_hub\player.log
+ -40 -5 -95 70 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-40.00, -11.00, -104.00) target=(-40.00, -5.00, -95.00) fov=70
+DRV CMD waitr .33 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot probe7 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-115838-Entryhall_hub\probe7.png
+DRV CMD hallview -39 -11 -126 -40 -6 -116 70 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-39.00, -11.00, -126.00) target=(-40.00, -6.00, -116.00) fov=70
+DRV CMD waitr .33 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot probe8 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-115838-Entryhall_hub\probe8.png
+DRV CMD hallview -57 -14 -57 -70 -10 -57 70 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-57.00, -14.00, -57.00) target=(-70.00, -10.00, -57.00) fov=70
+DRV CMD waitr .33 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot probe9 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-115838-Entryhall_hub\probe9.png
+DRV CMD hallview -69 -14 -57 -57 -10 -57 70 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-69.00, -14.00, -57.00) target=(-57.00, -10.00, -57.00) fov=70
+DRV CMD waitr .33 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot probe10 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-115838-Entryhall_hub\probe10.png
+DRV CMD hallview -57 -14 -62 -57 -9 -49 70 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-57.00, -14.00, -62.00) target=(-57.00, -9.00, -49.00) fov=70
+DRV CMD waitr .33 pos=(-48.95, -0.50, 12.85)
+DRV CMD shot probe11 pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-115838-Entryhall_hub\probe11.png
+DRV CMD hallview -45 -11 -115 -53 -11 -115 82 pos=(-48.95, -0.50, 12.85)
+DRV CAM pos=(-45.00, -11.00, -115.00) target=(-53.00, -11.00, -115.00) fov=82
+DRV CMD waitr .33 pos=(-48.95, -0.50, 12.85)
+Scene 02020GoToDADA.int waiting at line 36, cues HarryDone1,RonDone1,HermioneDone1
+DRV CMD shot wall pos=(-48.95, -0.50, 12.85)
+DRV SHOT C:\Users\Hozren\AppData\Local\Temp\hp2-route-light-1230-115838-Entryhall_hub\wall.png
+Scene 02020GoToDADA.int waiting at line 39, cues HarryDone1,RonDone1,HermioneDone1,HermioneDoneTwice
+DRV CMD waitr .4 pos=(-48.95, -0.50, 12.85)
+DRV CMD stop pos=(-48.95, -0.50, 12.85)
+HALL shafts restored=8
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+
+exit: 0 missing: [] output: D:\repos\hp_claude\hp2_campaign\Verification\LightingTrial\light-1230-115838\light-1230-115838-Entryhall_hub

@@ -363,7 +363,7 @@ namespace Hp2.Spells
             {
                 case Phase.Hunt:
                     battle.ranged=!battle.ranged;
-                    battle.shotPattern=UnityEngine.Random.Range(0,3);
+                    battle.shotPattern=EnemyVerification.Pattern ?? UnityEngine.Random.Range(0,3);
                     if (battle.ranged) BeginSpitWindup();
                     else Set(Phase.Charge,0,"run");
                     break;
